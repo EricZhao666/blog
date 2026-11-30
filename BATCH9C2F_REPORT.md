@@ -178,18 +178,32 @@
 
 ## 11. 提交、PR 与 CI 状态
 
-- 基线核对：本地 `git fetch origin` **失败**（`RPC failed; curl 28 … github.com:443`，多次重试与 `ls-remote` 均超时），
-  因此**无法**拉到需求中给出的 `6d7fb40`。本地最新可用提交为 `61bd83f`（Batch 9C-2E-R 修正，已包含 9C-2E 全部内容）。
-- 分支基于本地 `61bd83f` 创建，`git status` 修改前为干净工作树。
-- 推送与 PR 创建结果见文末"最终状态"（若网络仍不可用，将如实记为本地就绪、推送受阻）。
+- 基线核对：开发开始时 `git fetch origin` 失败（`RPC failed; curl 28 … github.com:443`），
+  本地最新可用提交为 `61bd83f`（Batch 9C-2E-R，含 9C-2E 全部内容），据此创建分支。
+- 推送阶段网络恢复，`git fetch` 得到 `origin/main = 6d7fb40`（PR #44 squash 合并）。
+  核对 `git diff --stat origin/main HEAD`：**只有本批次 18 个文件**（4299 insertions / 32 deletions），
+  说明 9C-2E 内容与 main 完全一致，本批次没有夹带前一批次改动。
+- PR 初次创建后 GitHub 报 `CONFLICTING`（squash 合并导致 9C-2E 提交在两侧重复）。
+  处理：`git merge -X ours origin/main` 生成同步提交 `7fd03ff`，内容 diff 与合并前**逐文件相同**，
+  PR 状态变为 `MERGEABLE`。未使用 force-push，未改写已有提交。
+- 提交链：`79465b5`（功能提交）→ `7fd03ff`（同步 main 的合并提交）。
 
-CI：**未知**（未等待云端完整 96 套串行回归结束；本地已完成定向回归）。PR 链接与实际 CI 结论见文末补记。
+| 项 | 值 |
+| --- | --- |
+| PR | https://github.com/EricZhao666/blog/pull/45 |
+| 状态 | OPEN / MERGEABLE |
+| CI 工作流 | `content-gate` **PASS（7s）**；`tests`（node-22 / python-3.12，96 套串行）**in progress** |
+| 云端完整回归结论 | **未知**（按交付约定不等待云端全量 CI 结束） |
+
+CI 补记（以 PR 页面为准）：若云端出现失败，需与本地定向回归结果对照判断是环境差异还是产品缺陷；
+本地 `lab`/`audit`/`content-check`/`performance-accessibility`/`sw-consistency`/`sw-upgrade` 均已通过。
 
 ---
 
 ## 12. 剩余限制与风险
 
-1. **网络/同步风险**：基线提交 `6d7fb40` 未在本地出现，若远端 main 与 `61bd83f` 的内容不一致，PR 的 diff 可能包含额外提交；合并前需确认 `git log origin/main..HEAD` 只包含本批次提交。
+1. **历史形态风险**：本分支相对 main 的提交列表包含 9C-2E 的两个提交（squash 合并导致），但**文件树差异只有本批次内容**；
+   建议按 squash 方式合并，避免把 9C-2E 提交重复带入历史。
 2. **ui-refresh 偶发**：见 §9，属测试时序，仍可能在 CI 复现。
 3. **数学方法局限**：旋转用 `MᵀM` + Jacobi，非 SVD；条件数 >1e8 时只拒绝/警告。平移条件数为 QR 对角比估计。
 4. **噪声模型**：仅相机观测右扰动，不建模机器人位姿误差与时间同步误差。
@@ -234,4 +248,6 @@ CI：**未知**（未等待云端完整 96 套串行回归结束；本地已完�
 B9C2F_PR_READY
 ```
 
-（若推送/PR 因网络失败，改为 `B9C2F_LOCAL_READY`，并在下方「补记」列出真实原因。）
+- PR #45：https://github.com/EricZhao666/blog/pull/45（OPEN / MERGEABLE）
+- 本地定向回归全部通过（含一次记录在案的 ui-refresh 偶发并已重跑通过）
+- 云端 96 套完整回归仍在运行，按约定不等待其结束；未自动合并、未部署
