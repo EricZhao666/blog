@@ -349,6 +349,19 @@ CI 补记（以 PR 页面为准）：若云端出现失败，需与本地定向�
 
 `CACHE_VERSION` 保持 `2026-11-30-2`；未改其他实验算法、SW 策略、知识管理与 CI 配置。
 
+### 14.10 云端 CI 证据（修订前 head 326ed32）
+
+PR #45 在修订前提交 `326ed32` 上的 **96 套串行回归已全部通过**：
+
+| 工作流 / 任务 | 结果 | 耗时 |
+| --- | --- | --- |
+| `content-gate` / python-3.12 | **pass** | 7 s |
+| `tests` / node-22 · python-3.12（PR 触发） | **pass** | 12 m 49 s |
+| `tests` / node-22 · python-3.12（push 触发） | **pass** | 13 m 35 s |
+
+本次修订提交 `23e67bc` 的云端回归需在推送成功后重新触发；推送时 GitHub 连接被重置
+（`Recv failure: Connection was reset` / `Failed to connect to github.com:443`），已按"不伪造状态"原则如实记录。
+
 ### 14.9 返工耗时与平台成本
 
 | 项目 | 实测 |
