@@ -111,8 +111,8 @@ async function click(page, id) {
     check('K1.1 导航「实验」保持原 href，页面标题正确',
       entry.navHref === '#/lab/robot-2r' && /卡尔曼滤波与传感器融合实验室/.test(entry.title),
       JSON.stringify({ href: entry.navHref }));
-    check('K1.2 九项实验互链（含 AGV/RGV 调度）与当前页标注，五张图的容器与全部控件齐备',
-      entry.links.join(',') === '#/lab,#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling' &&
+    check('K1.2 十项实验互链（含 AGV/RGV 调度与手眼标定）与当前页标注，五张图的容器与全部控件齐备',
+      entry.links.join(',') === '#/lab,#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling,#/lab/hand-eye-calibration' &&
       entry.current === '#/lab/kalman-filter' && entry.cards);
 
     await p1.evaluate(() => { location.hash = '#/lab'; });
@@ -121,8 +121,8 @@ async function click(page, id) {
       cards: Array.from(document.querySelectorAll('.lab-hub-card')).map(a => a.getAttribute('href')),
       title: document.title
     }));
-    check('K1.3 #/lab 八张卡片：含 AGV/RGV 调度均可深链',
-      hub.cards.join(',') === '#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling' &&
+    check('K1.3 #/lab 九张卡片：含 AGV/RGV 调度均可深链',
+      hub.cards.join(',') === '#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling,#/lab/hand-eye-calibration' &&
       /实验室/.test(hub.title), JSON.stringify(hub.cards));
 
     for (const [hash, sel, label] of [
