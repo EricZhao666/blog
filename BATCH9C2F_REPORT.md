@@ -375,11 +375,16 @@ PR #45 在修订前提交 `326ed32` 上的 **96 套串行回归已全部通过**
 ## 最终状态
 
 ```
-B9C2FR_PR_READY
+B9C2FR_PARTIAL
 ```
 
-- PR #45：https://github.com/EricZhao666/blog/pull/45（在本分支追加修订提交，未新建分支）
+- 修订代码、测试与文档已**全部本地完成并通过定向回归**，但**推送被网络阻断**：
+  `github.com:443` 连接被重置/超时（`Recv failure: Connection was reset`、`Failed to connect … after 21099 ms`），
+  先后重试 6 次（含 90–100 s 间隔与 `http.version=HTTP/1.1`）均失败。
+- 本地领先 `origin/feat/batch9c2f-hand-eye-calibration-lab` **3 个提交**（修订实现、修正文档、CI/成本补记），
+  网络恢复后执行 `git push` 即可完成交付，无需再次改动。
+- PR #45：https://github.com/EricZhao666/blog/pull/45（在本分支追加修订提交，未新建分支；未自动合并、未部署）
 - 数学专项：**64 / 64 PASS**（原 47 项 + 新增 M9–M11 共 17 项）
 - 浏览器验收：**44 / 44 PASS**（Chromium + Firefox + WebKit）
 - 定向回归：`lab` 18/18、`ui-refresh` 59/59、`performance-accessibility`、`sw-consistency` 全部 PASS
-- 云端 96 套完整回归交由 PR CI；未自动合并、未部署、未进入 Batch 9 Final
+- 修订前 head `326ed32` 的云端 96 套回归已 PASS（见 §14.10）；修订提交的云端回归需推送后触发
