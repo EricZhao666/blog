@@ -183,6 +183,32 @@ M2.1 / M3.1 / M3.3 分别验证。
 **至少为 1**，这是模型固有的，不是退化。退化判定只看**额外秩亏**：
 第 2 小奇异值 `σ₂` 是否同样塌缩（`σ₂ ≤ σ_max × 1e-3`）。
 
+### 5.1.1 四元数符号一致性（Batch 9C-2F-R 修复）
+
+**根因**：`q` 与 `-q` 表示同一个 `SO(3)` 旋转，但齐次方程 `q_A q_X = q_X q_B` 只在 A、B 的符号**相容**时成立。
+`quatFromMat` 按最大对角分支（trace / x / y / z 四支）恢复四元数，不同分支给出的标量符号不一致：
+
+| 输入 | 标量部分 `w` |
+| --- | --- |
+| `Rz(120°)` | `+0.5` |
+| `Rz(240°)`（与 −120° 同一矩阵） | `−0.5` |
+
+修复前，若某一相对运动的 `A` 与 `B` 恰好落在不同分支，`M` 的零空间里就不再有真实 `q_X`，
+最小特征向量给出一个**错误但看起来完全正常**的旋转，典型表现是**误差恰好 180°**且仍报告 `level=solved`。
+
+**修复**：
+
+1. 由 `A = X B X⁻¹` 可知共轭保持标量部分，因此恒有 `w_A = w_B`。
+   对**非 180° 相对运动**（`|w| > 1e-7`）把 `q_A`、`q_B` 各自规范化为 `w ≥ 0`：
+   两者必然**同时翻转或同时不翻转**，符号自动相容。
+2. **相对旋转接近/恰好 180°**（`|w| ≤ 1e-7`）时标量符号不可判，改用"以当前解评估两种符号的
+   4 维方程残差、逐对取更小者、最多 3 轮"的确定性迭代（`observability.ambiguousPairs` /
+   `signIterations` 记录诊断）。
+3. 迭代后仍无法得到低残差解 → 由 §6.3 的拟合一致性判定拒绝（`rotation-sign-ambiguous`），
+   不返回伪成功。
+4. 注意：**真实 `X` 接近 180°** 与**相对运动 `A`、`B` 接近 180°** 是两件不同的事。
+   前者对本方法没有奇点（M5.2/M5.3 验证）；后者才是符号歧义来源（M9.5/M9.6 专项验证）。
+
 ### 5.2 平移：最小二乘
 
 由 `R_A t_X + t_A = R_X t_B + t_X` 得
@@ -222,6 +248,14 @@ M2.1 / M3.1 / M3.3 分别验证。
 | `translationCondition` | 平移 QR 对角条件数 |
 | `maxAngleDeg` | 所有相对运动中的最大旋转角 |
 | `axisSpreadDeg` / `axisMaxDeviationDeg` | 相对旋转轴相对"角度加权平均轴"的平均/最大偏离 |
+| `axisCovarianceSpreadDeg` | **几何跨度**：`acos(R)`，`R = Σw|n_i·n_mean|/Σw`（只用机器人侧相对运动 `A`） |
+| `ambiguousPairs` / `signIterations` | 相对运动处于 180° 符号歧义的对数 / 符号重选轮数 |
+| `quality.relativeRotationFit` / `relativeTranslationFit` | `AX=XB` 残差相对运动幅度/平移尺度的比例 |
+| `quality.outlierPairs` | 残差高于中位数 10 倍以上的相对运动对数 |
+
+`axisCovarianceSpreadDeg` **刻意不用轴协方差矩阵的最小特征值**：只有 2 组相对运动时该矩阵必然秩 ≤ 2，
+`λ_min` 恒为 0，会把任何"两运动"数据误判为共轴。改用平均合成长度 `R` 后，共轴时 `R≈1`、
+三维充分分散时 `R≈0`，与运动组数无关。
 
 ### 6.2 判定规则
 
@@ -229,17 +263,40 @@ M2.1 / M3.1 / M3.3 分别验证。
 | --- | --- | --- |
 | 位姿数 < 3 | `poseCount < 3` | `unobservable / insufficient-samples` |
 | 无有效旋转 | `maxAngle < 1e-4 rad`（0.0057°） | `unobservable / no-rotation`（纯平移） |
-| 旋转不可唯一确定 | `σ₂ ≤ σ_max·1e-3` | `unobservable / rotation-not-unique`（共轴） |
+| 旋转不可唯一确定 | `σ₂ ≤ σ_max·1e-3` 或 `axisCovarianceSpread < 0.05°` | `unobservable / rotation-not-unique`（共轴） |
 | 平移秩亏 | QR 秩 < 3 | `unobservable / translation-not-unique` |
+| 数据不一致 | `relativeRotationFit > 8%` 或 `relativeTranslationFit > 25%` | `unobservable / inconsistent-data`（拒绝） |
+| 稀疏离群 | 离群对占比 > 20% | `unobservable / outlier-observations`（拒绝） |
+| 180° 符号歧义且拟合不精确 | `ambiguousPairs > 0` 且拟合非一致 | `unobservable / rotation-sign-ambiguous`（拒绝） |
 | 旋转幅度过小 | `maxAngle < 2°` | `ill-conditioned` |
-| 近似共轴 | `axisMaxDev < 3°` | `ill-conditioned` |
+| 近似共轴 | `axisCovarianceSpread < 3°` | `ill-conditioned` |
 | 旋转条件数过大 | `rotationCondition > 30` | `ill-conditioned` |
 | 平移条件数过大 | `translationCondition > 50` | `ill-conditioned` |
+| 拟合偏弱 | `relativeRotationFit > 5%` 或 `relativeTranslationFit > 10%` | `ill-conditioned` |
+| 稀疏离群（未超 20%） | `outlierPairs > 0` | `ill-conditioned`（附计数） |
 
 阈值均为**教学用经验阈值**（写在 `observability.thresholds` 中，随结果一起返回），
 不代表任何物理极限。
 
-### 6.3 三种结论的含义
+### 6.3 拟合一致性诊断（Batch 9C-2F-R 新增）
+
+对最终解 `X` 逐对计算 `R_A R_X` 与 `R_X R_B` 的测地角、以及 `(R_A t_X + t_A)` 与 `(R_X t_B + t_X)` 的距离，
+再**除以运动幅度 / 平移尺度**得到无量纲比例，避免使用固定绝对残差门槛（否则会把正常带噪声数据全判死）：
+
+```
+relativeRotationFit    = RMS(旋转残差) / maxAngle
+relativeTranslationFit = RMS(平移残差) / mean(|t_A| + |t_B|)
+```
+
+- `consistent`：两项均在阈值内 → 正常求解；
+- `marginal`：旋转 > 5% 或平移 > 10% → `ill-conditioned`，返回结果并说明偏弱；
+- `inconsistent`：旋转 > 8% 或平移 > 25% → **拒绝**（`X = null`），不返回伪完整标定。
+
+另外按"残差 > 10×中位数且 > 1e-9 rad"标记离群对。**注意其局限**：当离群观测的比例较大时，
+最小二乘解本身会被拉偏，所有对的残差会整体抬高，离群计数可能为 0；此时仍会由上面的
+`inconsistent` 判据拒绝（M10.3/M10.4 是这种情形）。本轮**未实现** RANSAC 等鲁棒估计。
+
+### 6.4 三种结论的含义
 
 1. `solved`：秩满、条件数低，返回结果。
 2. `ill-conditioned`：**返回结果但必须带警告**，`reasons` 列出具体原因；UI 状态为黄色警告而不是"成功"。
@@ -287,17 +344,21 @@ M2.1 / M3.1 / M3.3 分别验证。
 ## 8. 噪声模型
 
 - **只对相机观测施加噪声**：机器人位姿 `G_i` 保持精确（本轮默认，降低模型复杂度）。
-- 施加方式：**右扰动**（在相机观测自身的坐标系内）
+- 施加方式：**右乘复合扰动**（在相机观测自身的坐标系内）
 
 ```
-C_noisy = C_i · exp(ξ),   ξ = (ω, v)
-ω = axis · N(0, σ_rot)     （随机轴，轴角扰动，严格作用在 SO(3) 上）
-v = [N(0, σ_t), N(0, σ_t), U(-σ_t, σ_t)]
+C_noisy = C_i · N,     N = [ Rot(n̂, θ),  Δt ]
+θ  = N(0, σ_rot)          （n̂ 为随机单位轴）
+Δt = [N(0, σ_t), N(0, σ_t), N(0, σ_t)]   （三个独立同分布高斯分量）
 ```
 
-- 旋转扰动通过 `axisAngleToMat` 构造，再与 `C_i` 相乘，因此**扰动后的旋转矩阵仍是合法 SO(3)**
+- **口径说明（Batch 9C-2F-R 修正）**：早期版本平移的 z 分量用 `U(-σ, σ)`，导致三轴实际标准差不同
+  （x/y 为 σ，z 为 σ/√3）。现在统一为**三个独立高斯分量**，`translationNoiseMm` 就是每轴标准差。
+- **不是严格的 SE(3) 指数映射**：旋转部分是 `exp([ω̂]θ)`，但平移是直接加性叠加，
+  **没有**实现 `exp(ξ^)` 的旋转-平移耦合项（也没有对应 Jacobian）。文档与 UI 不再宣称"严格指数映射"。
+- 旋转扰动通过 `axisAngleToMat` 构造后再相乘，因此**扰动后的旋转矩阵仍是合法 `SO(3)`**
   （不会出现"逐元素加高斯后不再正交"的非法矩阵）。M6.1 用 `validateRigid(C, 1e-9)` 逐条验证。
-- 平移噪声与旋转噪声分别由独立随机数生成，参数独立暴露给用户（`rotationNoiseDeg` 0–5°、`translationNoiseMm` 0–5 mm）。
+- 噪声序列由固定种子驱动，同种子完全确定（M6.2）。
 - 噪声落在毫秒级不可见的位置：UI 只展示统计影响，不展示单条噪声实现。
 
 ---
@@ -372,7 +433,11 @@ v = [N(0, σ_t), N(0, σ_t), U(-σ_t, σ_t)]
 - 不使用真实相机内参、不做棋盘格角点识别、不做 PnP 位姿估计，因此**没有**"像素重投影误差"。
 - 不实现真实机器人运动学/运动控制，机器人位姿是合成的独立刚体变换（不做可达性检查）。
 - 不实现多相机联合标定、手眼+机器人本体参数联合优化。
-- 不实现鲁棒估计（M 估计 / RANSAC），因此离群观测会直接进入最小二乘。
+- 不实现鲁棒估计（M 估计 / RANSAC），因此离群观测会直接进入最小二乘；仅提供离群计数与拟合一致性诊断。
+- 相对运动恰好 180° 时四元数符号只能靠"残差最小"判定；若数据同时无法约束该符号，
+  只能拒绝（`rotation-sign-ambiguous`），不保证一定可解。
+- 几何可观测性指标只使用机器人侧相对运动；若真实系统中机器人位姿本身有误差（本轮未建模），
+  该指标会偏乐观。
 - 旋转求解使用 `MᵀM` 的 Jacobi 特征分解，未使用 SVD；对极端病态（条件数 >1e8）只做拒绝/警告，不做高精度补救。
 - 平移条件数由 QR 对角比估计，是量级指标而非精确 2-范数条件数。
 - 噪声模型只覆盖相机观测的右扰动，不建模机器人位姿误差、时间同步误差或标定板热变形。

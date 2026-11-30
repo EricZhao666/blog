@@ -75,3 +75,30 @@ R73,sw-consistency,run_tests.py --only sw-consistency,37/37 PASS,PASS
 R74,sw-upgrade,run_tests.py --only sw-upgrade,25/25 PASS,PASS
 R75,CACHE_VERSION 递增,sw.js,grep 2026-11-30-1 → 2026-11-30-2,PASS
 R76,REQUIRED/FIRST_SCREEN 不变,sw.js,只向 OPTIONAL_ASSETS 追加两个脚本,PASS
+R77,复现四元数符号缺陷（随机真值 100+100）,临时复现脚本（未提交）＋ M11 基线,Eye-in-Hand 29/100 失败、Eye-to-Hand 22/100 失败；最大旋转 180°、最大平移 542.08mm；失败全部报 solved,REPRODUCED
+R78,确定性最小反例（独立参考矩阵）,hand-eye-calibration-math / M9.2,修复前 EIH 180° / 75.46788378327mm（与任务书逐位一致）,REPRODUCED
+R79,同反例 Eye-to-Hand,hand-eye-calibration-math / M9.3,修复前 180° / 38.74708198421662mm（与任务书逐位一致）,REPRODUCED
+R80,反例数据本身满足 A·X=X·B（失败只能来自求解器）,hand-eye-calibration-math / M9.4,参考实现逐对残差 <1e-12,PASS
+R81,根因定位：quatFromMat 分支符号不一致,hand-eye-calibration-math / M9.1,Rz(120°) → w=+0.5；Rz(240°) → w=−0.5,PASS
+R82,符号一致性修复（非 180° 统一 w≥0）,hand-eye-calibration-math / M9.2、M9.3,EIH 1.96e-15° / 3.73e-14mm；ETH 2.41e-15° / 4.56e-14mm,PASS
+R83,相对运动 179.999° 边界,hand-eye-calibration-math / M9.5,solved，旋转误差 1.00e-14°,PASS
+R84,相对运动恰好 180° 边界,hand-eye-calibration-math / M9.6,solved，旋转误差 4.48e-15°，ambiguousPairs=3 已记录,PASS
+R85,含噪共轴运动不得靠噪声抬秩,hand-eye-calibration-math / M10.1,numericalNullDim=0 但几何跨度 0.000° → unobservable,PASS
+R86,含噪近似共轴,hand-eye-calibration-math / M10.2,ill-conditioned（几何跨度 2.18°），附原因,PASS
+R87,数据不一致（错误对应）拒绝输出,hand-eye-calibration-math / M10.3,inconsistent-data，X=null，相对旋转残差 9.02% > 8%,PASS
+R88,奇异值全部远离 0 仍拒绝,hand-eye-calibration-math / M10.4,σ1/σ4 = 0.080，仍判不一致,PASS
+R89,带噪声数据不被绝对残差门槛误杀,hand-eye-calibration-math / M10.5,2° 噪声 → solved，旋转误差 0.298°,PASS
+R90,无噪声正常数据保持原精度门禁,hand-eye-calibration-math / M10.6,solved，4.60e-15° / 4.96e-14mm,PASS
+R91,200 次随机真值无噪声（随机 X/标定板/位姿）,hand-eye-calibration-math / M11.1,200 = solved 200 + ill 0 + rejected 0，无静默丢失,PASS
+R92,200 次全部门禁,hand-eye-calibration-math / M11.2,failGate=0；最差 8.77e-14° / 9.90e-13mm；AX=XB 残差 ≤1e-6,PASS
+R93,两种模式输出方向一致,hand-eye-calibration-math / M11.3,200/200 点变换一致,PASS
+R94,随机验证确定性,hand-eye-calibration-math / M11.4,20/20 重复求解逐元素一致,PASS
+R95,平移噪声三轴口径统一,hand-eye-calibration-math / 代码 + 文档 §8,x/y/z 均为独立高斯 N(0,σ)；文档明确非严格 SE(3) 指数映射,PASS
+R96,ui-refresh U1.3 真实时序缺陷修复,ui-refresh / U1.3 用例内等待目录与阅读进度就绪（≤15s，超时仍走原断言）,59/59 PASS,PASS
+R97,修订后数学套件,run_tests.py --only hand-eye-calibration-math,64/64 PASS,PASS
+R98,修订后浏览器套件,run_tests.py --only hand-eye-calibration,44/44 PASS（三引擎）,PASS
+R99,修订后 lab 分组,run_tests.py --group lab,18/18 PASS,PASS
+R100,修订后 ui-refresh,run_tests.py --only ui-refresh,59/59 PASS,PASS
+R101,修订后 performance-accessibility,run_tests.py --only performance-accessibility,PASS,PASS
+R102,修订后 sw-consistency,run_tests.py --only sw-consistency,PASS,PASS
+R103,CACHE_VERSION 不变,sw.js,保持 2026-11-30-2,PASS

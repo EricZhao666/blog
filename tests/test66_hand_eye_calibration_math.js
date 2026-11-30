@@ -563,6 +563,234 @@ const EIH_C = EIH_G.map(G => refMul(refInv(EIH_X), refMul(refInv(G), EIH_Z)));
     JSON.stringify({ nullDim: normal.observability.nullDim, level: normal.level }));
 }
 
+// ================================================================ Batch 9C-2F-R 追加
+// 独立参考实现（与模块无关）：Rodrigues 轴角 + 4×4 乘法/求逆/点变换
+function refAxisAngle(axis, deg) {
+  const n = axis.map(v => v / Math.hypot(axis[0], axis[1], axis[2]));
+  const a = deg * D2R, c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+  const [x, y, z] = n;
+  return [
+    [c + x * x * t, x * y * t - z * s, x * z * t + y * s],
+    [y * x * t + z * s, c + y * y * t, y * z * t - x * s],
+    [z * x * t - y * s, z * y * t + x * s, c + z * z * t]
+  ];
+}
+function refRefForm(r) { return [[r[0][0], r[1][0], r[2][0]], [r[0][1], r[1][1], r[2][1]], [r[0][2], r[1][2], r[2][2]]]; }
+function refLcg(seed) {
+  let s = seed >>> 0;
+  return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+}
+function refRandAxis(r) {
+  const z = r() * 2 - 1, phi = r() * 2 * Math.PI, rad = Math.sqrt(Math.max(0, 1 - z * z));
+  return [rad * Math.cos(phi), rad * Math.sin(phi), z];
+}
+
+// ---------------------------------------------------------------- M9 四元数符号一致性
+{
+  // M9.1 根因：同一旋转族中 quatFromMat 的分支选择会给出不同符号
+  const q120 = HEC.quatFromMat(refRot(2, 120));
+  const q240 = HEC.quatFromMat(refRot(2, 240));
+  check('M9.1 根因复现：quatFromMat 对 Rz(120°)/Rz(240°) 给出相反符号的标量部分',
+    q120[0] > 0 && q240[0] < 0 && Math.abs(Math.abs(q240[0]) - Math.abs(Math.cos(120 * D2R))) < 1e-12,
+    JSON.stringify({ w120: +q120[0].toFixed(6), w240: +q240[0].toFixed(6) }));
+
+  // M9.2/M9.3 确定性最小反例（独立参考实现构造 C_i）
+  const Xc = refT(refRot(2, 180), [20, -30, 40]);
+  const Fc = refT(refRot(0, 20), [100, 50, 80]);
+  const Gc = [
+    refT(I3, [0, 0, 0]),
+    refT(refRot(0, 150), [20, 0, 0]),
+    refT(refRot(1, 60), [0, 30, 0]),
+    refT(refRot(2, 70), [0, 0, 40])
+  ];
+  const Ceih = Gc.map(g => refMul(refInv(Xc), refMul(refInv(g), Fc)));
+  const Ceth = Gc.map(g => refMul(refInv(Xc), refMul(g, Fc)));
+
+  const rEih = HEC.solveFromPoses('eye-in-hand', Gc, Ceih);
+  const eEih = rEih.ok ? HEC.orientationErrorDeg(HEC.rigidFromMat4(rEih.X).R, refRot(2, 180)) : Infinity;
+  const tEih = rEih.ok ? HEC.translationErrorMm(rEih.X, Xc) : Infinity;
+  check('M9.2 最小反例 Eye-in-Hand：修复后旋转 ≤1e-4°、平移 ≤1e-6mm（修复前 180° / 75.46788378327mm）',
+    rEih.ok && rEih.level === 'solved' && eEih <= 1e-4 && tEih <= 1e-6,
+    'rot=' + eEih.toExponential(2) + '° trans=' + tEih.toExponential(2) + 'mm');
+
+  const rEth = HEC.solveFromPoses('eye-to-hand', Gc, Ceth);
+  const eEth = rEth.ok ? HEC.orientationErrorDeg(HEC.rigidFromMat4(rEth.X).R, refRot(2, 180)) : Infinity;
+  const tEth = rEth.ok ? HEC.translationErrorMm(rEth.X, Xc) : Infinity;
+  check('M9.3 最小反例 Eye-to-Hand：修复后旋转 ≤1e-4°、平移 ≤1e-6mm（修复前 180° / 38.74708198421662mm）',
+    rEth.ok && rEth.level === 'solved' && eEth <= 1e-4 && tEth <= 1e-6,
+    'rot=' + eEth.toExponential(2) + '° trans=' + tEth.toExponential(2) + 'mm');
+
+  // M9.4 反例本身满足 A·X = X·B（参考实现验证；符号不相容时该关系无法由同一组四元数满足）
+  let axxbOk = true;
+  for (let i = 0; i < Gc.length; i++) {
+    for (let j = i + 1; j < Gc.length; j++) {
+      const A = refMul(refInv(Gc[j]), Gc[i]);
+      const B = refMul(Ceih[j], refInv(Ceih[i]));
+      if (maxAbsDiff(refMul(A, Xc), refMul(Xc, B)) > 1e-12) axxbOk = false;
+    }
+  }
+  check('M9.4 反例数据严格满足 A·X_true = X_true·B（因此失败只能来自求解器符号处理）', axxbOk);
+
+  // M9.5/M9.6 相对运动边界：179.999° 与恰好 180°
+  function relBoundaryProbe(deg) {
+    const Xp = refT(refRot(0, 25), [12, -8, 44]);
+    const Fp = refT(refRot(2, 15), [120, 30, 90]);
+    const G = [refT(I3, [0, 0, 0]), refT(refRot(2, deg), [30, 0, 0]),
+      refT(refRot(0, 70), [0, 40, 10]), refT(refRot(1, 45), [5, 5, 60])];
+    const C = G.map(g => refMul(refInv(Xp), refMul(refInv(g), Fp)));
+    const r = HEC.solveFromPoses('eye-in-hand', G, C);
+    return {
+      deg: deg, ok: r.ok, code: r.code, level: r.level,
+      rot: r.ok ? HEC.orientationErrorDeg(HEC.rigidFromMat4(r.X).R, refRot(0, 25)) : null,
+      amb: r.observability ? r.observability.ambiguousPairs : null
+    };
+  }
+  const b179 = relBoundaryProbe(179.999);
+  check('M9.5 相对运动 179.999°：正常求解且误差 ≤1e-4°',
+    b179.ok && b179.rot <= 1e-4, JSON.stringify(b179));
+  const b180 = relBoundaryProbe(180);
+  check('M9.6 相对运动恰好 180°：符号歧义被识别（ambiguousPairs>0）且结果精确或明确拒绝',
+    (b180.ok && b180.rot <= 1e-4 && b180.amb > 0) ||
+    (!b180.ok && /ambiguous|sign|180/.test(b180.code + '')),
+    JSON.stringify(b180));
+}
+
+// ---------------------------------------------------------------- M10 可观测性与拟合一致性
+{
+  const coaxNoisy = HEC.calibrate({
+    mode: 'eye-in-hand', motionMode: 'single-axis', poseCount: 8,
+    rotationNoiseDeg: 0.5, translationNoiseMm: 0.5, seed: 5
+  });
+  check('M10.1 含噪共轴运动：几何跨度≈0、数值零空间维度被噪声抬起（≠2），仍判为不可观测',
+    !coaxNoisy.ok && coaxNoisy.level === 'unobservable' &&
+    coaxNoisy.observability.axisCovarianceSpreadDeg < 0.05 &&
+    coaxNoisy.observability.numericalNullDim !== 2,
+    JSON.stringify({
+      level: coaxNoisy.level, code: coaxNoisy.code,
+      cov: coaxNoisy.observability && coaxNoisy.observability.axisCovarianceSpreadDeg,
+      numNull: coaxNoisy.observability && coaxNoisy.observability.numericalNullDim
+    }));
+
+  const nearNoisy = HEC.calibrate({
+    mode: 'eye-in-hand', motionMode: 'near-coaxial', poseCount: 8,
+    rotationNoiseDeg: 0.5, translationNoiseMm: 0.5, seed: 5
+  });
+  check('M10.2 含噪近似共轴：不得报告 solved（至少 ill-conditioned 并给出原因）',
+    nearNoisy.ok && nearNoisy.level === 'ill-conditioned' && nearNoisy.reasons.length > 0,
+    JSON.stringify({ level: nearNoisy.level, cov: nearNoisy.observability.axisCovarianceSpreadDeg }));
+
+  // 错误对应：篡改一条观测 → 拟合残差与运动幅度不相称
+  const ds = HEC.generateDataset(HEC.validateConfig({ mode: 'eye-in-hand', poseCount: 8, validationCount: 0, seed: 7 }).config);
+  const corrupted = ds.C.slice();
+  corrupted[3] = HEC.mat4Mul(corrupted[3],
+    HEC.mat4FromRigid(HEC.axisAngleToMat([0, 0, 1], 20 * D2R), [50, 20, -30]));
+  const inc = HEC.solveFromPoses('eye-in-hand', ds.G, corrupted);
+  check('M10.3 数据不一致（错误对应）：拒绝输出完整标定并给出诊断，X 为空',
+    !inc.ok && inc.level === 'unobservable' &&
+    /inconsistent-data|outlier-observations/.test(inc.code) && inc.X === null,
+    JSON.stringify({ code: inc.code, quality: inc.quality && inc.quality.relativeRotationFit }));
+
+  check('M10.4 该案例的旋转奇异值全部远离 0（最小/最大 ≈ ' +
+    (inc.observability.sigma[0] / inc.observability.sigma[3]).toFixed(3) +
+    '），仍不被当作可靠解',
+    inc.observability.sigma[0] > 0.05 * inc.observability.sigma[3] && !inc.ok);
+
+  const noisyNormal = HEC.calibrate({
+    mode: 'eye-in-hand', poseCount: 8, validationCount: 3,
+    rotationNoiseDeg: 2, translationNoiseMm: 2, seed: 20261132
+  });
+  check('M10.5 带 2° 噪声的正常几何数据不被"绝对残差门槛"误杀（仍返回可用结果）',
+    noisyNormal.ok && (noisyNormal.level === 'solved' || noisyNormal.level === 'ill-conditioned') &&
+    isFinite(noisyNormal.metrics.truthError.rotationDeg),
+    JSON.stringify({ level: noisyNormal.level, rot: noisyNormal.metrics && noisyNormal.metrics.truthError.rotationDeg }));
+
+  const cleanNormal = HEC.calibrate({ mode: 'eye-in-hand', seed: 20261130, poseCount: 10, validationCount: 4 });
+  check('M10.6 无噪声正常数据仍满足原精度门禁（solved + ≤1e-4° / ≤1e-6mm）',
+    cleanNormal.ok && cleanNormal.level === 'solved' &&
+    cleanNormal.metrics.truthError.rotationDeg <= 1e-4 &&
+    cleanNormal.metrics.truthError.translationMm <= 1e-6,
+    JSON.stringify(cleanNormal.metrics.truthError));
+}
+
+// ---------------------------------------------------------------- M11 扩大独立随机验证（200 次随机真值）
+{
+  const gateRot = 1e-4, gateTrans = 1e-6, gateRes = 1e-6;
+  const stats = { 'eye-in-hand': { runs: 0, solved: 0, ill: 0, rejected: 0, failGate: 0, worstRot: 0, worstTrans: 0 } };
+  stats['eye-to-hand'] = { runs: 0, solved: 0, ill: 0, rejected: 0, failGate: 0, worstRot: 0, worstTrans: 0 };
+  let determinism = 0, determinismRuns = 0;
+  let directionOk = 0;
+
+  for (const mode of ['eye-in-hand', 'eye-to-hand']) {
+    const rng = refLcg(mode === 'eye-in-hand' ? 20261131 : 20261137);
+    for (let i = 0; i < 100; i++) {
+      // 真值：随机轴 + 随机角度（覆盖 5°–180°）+ 随机平移（正负、不同量级）
+      const Xt = refT(refAxisAngle(refRandAxis(rng), 5 + 175 * rng()),
+        [(rng() - 0.5) * 600, (rng() - 0.5) * 600, (rng() - 0.5) * 600]);
+      const Ft = refT(refAxisAngle(refRandAxis(rng), 5 + 175 * rng()),
+        [(rng() - 0.5) * 400, (rng() - 0.5) * 400, (rng() - 0.5) * 400]);
+      const poses = [];
+      const nPose = 4 + (i % 5);
+      for (let k = 0; k < nPose; k++) {
+        poses.push(refT(refAxisAngle(refRandAxis(rng), 10 + 165 * rng()),
+          [(rng() - 0.5) * 400, (rng() - 0.5) * 400, (rng() - 0.5) * 400]));
+      }
+      const C = poses.map(g => mode === 'eye-in-hand'
+        ? refMul(refInv(Xt), refMul(refInv(g), Ft))
+        : refMul(refInv(Xt), refMul(g, Ft)));
+      const r = HEC.solveFromPoses(mode, poses, C);
+      const st = stats[mode];
+      st.runs++;
+      if (!r.ok) { st.rejected++; continue; }
+      if (r.level === 'solved') st.solved++; else st.ill++;
+      const re = HEC.orientationErrorDeg(HEC.rigidFromMat4(r.X).R, HEC.rigidFromMat4(Xt).R);
+      const te = HEC.translationErrorMm(r.X, Xt);
+      st.worstRot = Math.max(st.worstRot, re);
+      st.worstTrans = Math.max(st.worstTrans, te);
+      // AX=XB 残差（用独立参考实现逐对计算）
+      let maxRes = 0;
+      for (let a = 0; a < poses.length; a++) {
+        for (let b = a + 1; b < poses.length; b++) {
+          const A = mode === 'eye-in-hand'
+            ? refMul(refInv(poses[b]), poses[a])
+            : refMul(poses[b], refInv(poses[a]));
+          const B = refMul(C[b], refInv(C[a]));
+          maxRes = Math.max(maxRes, maxAbsDiff(refMul(A, r.X), refMul(r.X, B)));
+        }
+      }
+      if (re > gateRot || te > gateTrans || maxRes > gateRes) st.failGate++;
+      // 输出方向：把一点用 X_est 变换必须与用 X_true 变换一致
+      const p = [11, -7, 55];
+      const q1 = refApply(r.X, p), q2 = refApply(Xt, p);
+      if (Math.hypot(q1[0] - q2[0], q1[1] - q2[1], q1[2] - q2[2]) < 1e-6) directionOk++;
+      if (i < 10) {
+        determinismRuns++;
+        const r2 = HEC.solveFromPoses(mode, poses, C);
+        if (maxAbsDiff(r.X, r2.X) === 0) determinism++;
+      }
+    }
+  }
+  const total = stats['eye-in-hand'].runs + stats['eye-to-hand'].runs;
+  const solved = stats['eye-in-hand'].solved + stats['eye-to-hand'].solved;
+  const ill = stats['eye-in-hand'].ill + stats['eye-to-hand'].ill;
+  const rejected = stats['eye-in-hand'].rejected + stats['eye-to-hand'].rejected;
+  const failGate = stats['eye-in-hand'].failGate + stats['eye-to-hand'].failGate;
+  const worstRot = Math.max(stats['eye-in-hand'].worstRot, stats['eye-to-hand'].worstRot);
+  const worstTrans = Math.max(stats['eye-in-hand'].worstTrans, stats['eye-to-hand'].worstTrans);
+
+  check('M11.1 200 次随机真值无噪声标定：无静默丢失（正常 + 病态 + 拒绝 = 200）',
+    total === 200 && (solved + ill + rejected) === 200,
+    JSON.stringify({ total, solved, ill, rejected }));
+  check('M11.2 200 次全部满足旋转 ≤1e-4° / 平移 ≤1e-6mm / AX=XB 残差 ≤1e-6 门禁',
+    failGate === 0,
+    JSON.stringify({ failGate, worstRot: worstRot.toExponential(2), worstTrans: worstTrans.toExponential(2) }));
+  check('M11.3 两种模式输出方向一致（X_est 与 X_true 的点变换逐点相同）', directionOk === 200, String(directionOk));
+  check('M11.4 同输入完全确定（20 次重复求解逐元素一致）',
+    determinismRuns === 20 && determinism === 20, determinism + '/' + determinismRuns);
+  check('M11.5 随机真值覆盖：正常求解占多数（不依赖固定 X_true）',
+    solved >= 190 && worstRot <= gateRot,
+    JSON.stringify({ solved, ill, rejected, worstRot: worstRot.toExponential(2) }));
+}
+
 // ---------------------------------------------------------------- 汇总
 console.log('');
 console.log('共 ' + (pass + fail) + ' 项，PASS ' + pass + '，FAIL ' + fail);

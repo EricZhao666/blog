@@ -479,7 +479,15 @@
           ? fmtDeg(m.validation.rotationVsTruth.mean) + ' / ' + fmt(m.validation.translationVsTruth.mean, 4) + ' mm'
           : '—'],
         ['训练 / 验证样本数', m.training.poseCount + ' / ' + (m.validation ? m.validation.poseCount : 0)],
-        ['有效相对运动数（求解方程数）', String(r.observability.pairCount)]
+        ['有效相对运动数（求解方程数）', String(r.observability.pairCount)],
+        ['拟合一致性（相对旋转 / 相对平移）', r.quality
+          ? (r.quality.relativeRotationFit * 100).toFixed(2) + '% / ' +
+            (r.quality.relativeTranslationFit * 100).toFixed(2) + '%（' +
+            ({ consistent: '一致', marginal: '偏弱', inconsistent: '不一致' }[r.quality.verdict] || r.quality.verdict) + '）'
+          : '—'],
+        ['离群相对运动组数 / 180° 符号歧义组数', r.quality
+          ? r.quality.outlierPairs + ' / ' + (r.observability.ambiguousPairs || 0)
+          : '—']
       ];
       body.innerHTML = rows.map(function (row) {
         return '<div class="spc-stat"><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
@@ -501,6 +509,9 @@
         ['平移系统秩 / 条件数', (o.translationRank === undefined ? '—' : o.translationRank) + ' / ' + fmt(o.translationCondition, 3)],
         ['最大相对旋转 / 累计旋转 (deg)', fmt(o.maxAngleDeg, 3) + ' / ' + fmt(o.totalAngleDeg, 1)],
         ['轴向平均离散度 / 最大轴偏离 (deg)', fmt(o.axisSpreadDeg, 3) + ' / ' + fmt(o.axisMaxDeviationDeg, 3)],
+        ['轴向几何跨度（不受相机噪声影响，deg）', fmt(o.axisCovarianceSpreadDeg, 3)],
+        ['180° 符号歧义组数 / 符号重选迭代', (o.ambiguousPairs === undefined ? '—' : o.ambiguousPairs) +
+          ' / ' + (o.signIterations === undefined ? '—' : o.signIterations)],
         ['阈值（旋转条件数 / 平移条件数）',
           (o.thresholds ? o.thresholds.rotationConditionLimit + ' / ' + o.thresholds.translationConditionLimit : '—')]
       ];
@@ -984,11 +995,16 @@
       residualRotDeg: m ? m.training.rotationResidual.max : null,
       residualTransMm: m ? m.training.translationResidual.max : null,
       reasons: r ? (r.reasons || []) : [],
+      fitVerdict: r && r.quality ? r.quality.verdict : null,
+      fitRotationPct: r && r.quality ? r.quality.relativeRotationFit * 100 : null,
+      outlierPairs: r && r.quality ? r.quality.outlierPairs : null,
       observability: r && r.observability ? {
         nullDim: r.observability.nullDim,
         extraNull: r.observability.extraNull,
         rotationCondition: r.observability.rotationCondition,
-        translationRank: r.observability.translationRank
+        translationRank: r.observability.translationRank,
+        axisCovarianceSpreadDeg: r.observability.axisCovarianceSpreadDeg,
+        ambiguousPairs: r.observability.ambiguousPairs
       } : null
     };
   }
