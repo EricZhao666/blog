@@ -1,0 +1,22 @@
+id,area,suite,target,coverage,type,engines,items,result,evidence
+M-01,独立手算案例,agv-scheduling-math,单机单车单载具精确手算,t=6卸料/t=16耗尽/t=22回收/t=24补料/产量2/缺料20s/完成任务3,node,node,5,PASS,M1.1-M1.5
+M-02,资源约束与负向捕获,agv-scheduling-math,双车竞争/站台互斥/载具守恒/verifyInvariants负向,双车零违规；故意超载超容停机生产可全部捕获,node,node,2,PASS,M2.1-M2.2
+M-03,故障停机与恢复,agv-scheduling-math,停机零产量/续接剩余周期/过期事件防护,t=4故障10s，t=25产量严格=1、failedTime=10,node,node,1,PASS,M3.1
+M-04,事件边界,agv-scheduling-math,同时刻故障优先/maxEvents上限,t=10同时刻故障不误计产量；maxEvents=60安全终止,node,node,2,PASS,M4.1-M4.2
+M-05,策略与场景,agv-scheduling-math,5场景齐全/动态评分构成,5预设场景；breakdown含完整归一化分量,node,node,2,PASS,M5.1-M5.2
+M-06,公平对照,agv-scheduling-math,同外生故障流/独立状态/场景A无虚构优势,场景A均衡下fixed=60 vs dyn=60，外生故障一致,node,node,2,PASS,M6.1-M6.2
+M-07,统计指标守恒,agv-scheduling-math,5场景×3策略机台/车辆时长守恒与利用率口径,15组仿真全部满足机台/车辆时长守恒与载具守恒,node,node,1,PASS,M7.1
+M-08,随机性质测试,agv-scheduling-math,50组固定种子×3策略（150次仿真）与确定性,150次仿真零硬约束违规；同输入逐位一致,node,node,2,PASS,M8.1-M8.2
+M-09,长期回收闭环,agv-scheduling-math,有限载具池长期不增发、补料延迟限制产出,300s运行载具守恒；slowRep(39)<fastRep(64),node,node,2,PASS,M9.1-M9.2
+M-10,非法参数拒绝,agv-scheduling-math,机台0/车辆3/NaN时长/未知策略,非法参数明确拒绝不静默掩盖,node,node,4,PASS,M10.1-M10.4
+B-01,路由与默认渲染,agv-scheduling,导航/9项互链/8张卡片/27控件齐备,深链接、#/lab卡片与互链全部匹配,browser,chromium,3,PASS,A1.1-A1.3
+B-02,五类场景验证,agv-scheduling,均衡/非均衡/故障/拥堵/有限池,5场景零违规载具守恒；故障与拥堵指标非零可观测,browser,chromium,5,PASS,A2.*
+B-03,策略与图表日志,agv-scheduling,3策略切换/评分构成/日志/时间线/3曲线,评分构成、最近日志、时间线与三曲线渲染正常,browser,chromium,1,PASS,A3
+B-04,参数与非法失效,agv-scheduling,dirty提示/非法禁用回放/恢复场景,改参提示旧结果；非法清除结果并禁用播放；恢复正常,browser,chromium,3,PASS,A4.1-A4.3
+B-05,回放控制解耦,agv-scheduling,重置/单步/4×倍速/播放暂停,回放推进帧序且不改变仿真产量,browser,chromium,1,PASS,A5
+B-06,视口/深色/快速切页,agv-scheduling,390/768/1440无溢出+深色对比+快速路由清理,三档视口无溢出、深色可读、快速切页零异常,browser,chromium,5,PASS,A6.*
+B-07,双脚本加载降级,agv-scheduling,分别阻断agv-scheduling.js与demo.js,两脚本单独404均显示加载失败与重试提示,browser,chromium,2,PASS,A7.*
+B-08,SW缓存与离线重载,agv-scheduling,等待双脚本进入Cache Storage后离线重载,真实缓存等待通过；离线重载仿真可用,browser,chromium,2,PASS,A8.1-A8.2
+B-09,三引擎兼容,agv-scheduling,Chromium + Firefox + WebKit本地全测,三引擎全通过；未安装可选引擎按SKIP处理,browser,chromium+firefox+webkit,2,PASS,A9.*
+M-11,Batch 9C-2E-R 数学边界,agv-scheduling-math,5场景全完成/提前终止/6项独立负向/恢复时间/零剩余/重叠/200组随机,5场景comparable=true；提前终止actualEndTime截断；6类违规单独捕获；rec=2s守恒；200×3=600次仿真零违规,node,node,12,PASS,M11.1-M11.7
+B-10,提前终止不可比,agv-scheduling,comparable=false 与 actualEndTime 截断校验,验证未完成策略明确标记不可比较且统计截断至实际时间,browser,chromium,1,PASS,A2.B
