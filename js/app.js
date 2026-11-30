@@ -269,14 +269,15 @@ const STATIC_META = {
   '/about': ['关于', '关于 Eric 与这个博客'],
   '/links': ['友情链接', '志同道合的技术博客与工具'],
   '/editor': ['编辑器', '在线撰写并发布文章'],
-  '/lab': ['实验室', '交互实验列表：二连杆机器人运动学、PID 控制、OEE 生产效率分析、SPC 统计过程控制、卡尔曼滤波传感器融合、栅格路径规划与运动轨迹规划'],
+  '/lab': ['实验室', '交互实验列表：二连杆机器人运动学、PID 控制、OEE 生产效率分析、SPC 统计过程控制、卡尔曼滤波传感器融合、栅格路径规划、运动轨迹规划与 AGV/RGV 动态调度'],
   '/lab/robot-2r': ['二连杆机器人运动学演示', '平面 2R 机械臂交互演示：正运动学、解析逆运动学、肘上/肘下分支与工作空间边界'],
   '/lab/pid-control': ['PID 控制系统交互实验室', '一阶被控对象离散 PID 阶跃响应：P/PI/PID 对比、控制饱和与积分抗饱和、时域指标'],
   '/lab/oee-analysis': ['OEE 工业生产效率与损失分析实验室', 'OEE = A×P×Q 统一口径：多穴模具、时间损失守恒分解、A/B 改善情景与假设投影'],
   '/lab/spc-analysis': ['SPC 统计过程控制与过程能力实验室', 'I-MR 控制图与 Cp/Cpk/Pp/Ppk：单列测量数据解析、四项异常规则、冻结基线、理论参数与实测数据分离'],
   '/lab/kalman-filter': ['卡尔曼滤波与传感器融合实验室', '标量随机游走与位置—速度二维状态滤波：预测/创新/增益/更新、Joseph 协方差更新、传感器融合与测量缺失'],
   '/lab/path-planning': ['A* 与 Dijkstra 路径规划实验室', '二维栅格地图上的全局静态路径规划：四/八邻域、地形权重与对角穿角规则、Dijkstra 与 A* 的搜索过程回放与指标对比'],
-  '/lab/motion-profile': ['梯形与七段 S 曲线运动轨迹规划实验室', '单轴点对点运动轨迹规划：三段梯形与七段加加速度有界 S 曲线对比、全退化工况、分段边界状态与未修正终点残差']
+  '/lab/motion-profile': ['梯形与七段 S 曲线运动轨迹规划实验室', '单轴点对点运动轨迹规划：三段梯形与七段加加速度有界 S 曲线对比、全退化工况、分段边界状态与未修正终点残差'],
+  '/lab/agv-scheduling': ['AGV/RGV 动态调度实验室', '生产物流离散事件仿真：有限载具池与空料回收闭环、共享仓库站台互斥、三种调度策略公平对照']
 };
 
 const SITE_ORIGIN = 'https://ericzhao666.github.io/blog/';
@@ -701,6 +702,26 @@ function loadMotionProfileLab() {
   return _motionProfileLabPromise;
 }
 
+// Batch 9C-2E：AGV/RGV 动态调度实验室脚本按需加载。
+let _agvSchedulingLabPromise = null;
+function loadAgvSchedulingLab() {
+  if (window.AgvScheduling && window.AgvSchedulingDemo) return Promise.resolve(true);
+  if (_agvSchedulingLabPromise) return _agvSchedulingLabPromise;
+  _agvSchedulingLabPromise = loadScriptOnce('js/agv-scheduling.js')
+    .then(function () { return loadScriptOnce('js/agv-scheduling-demo.js'); })
+    .then(function () {
+      const ok = !!(window.AgvScheduling && window.AgvSchedulingDemo);
+      if (!ok) _agvSchedulingLabPromise = null;
+      return ok;
+    })
+    .catch(function (err) {
+      console.warn('AGV/RGV 动态调度演示脚本加载失败:', err && err.message);
+      _agvSchedulingLabPromise = null;
+      return false;
+    });
+  return _agvSchedulingLabPromise;
+}
+
 // Batch 9B-2：内容引用契约 / 反向索引 / 知识图谱 —— 全部按需加载，绝不成为首页首屏前置条件。
 // 与 loadRobotLab/loadPidLab/loadOeeLab 相同契约：缓存 Promise；失败清除以便重试。
 let _contentLinksPromise = null;
@@ -860,7 +881,8 @@ function renderLabLinks(active) {
     ['/lab/spc-analysis', 'SPC 分析'],
     ['/lab/kalman-filter', '卡尔曼滤波'],
     ['/lab/path-planning', '路径规划'],
-    ['/lab/motion-profile', '运动轨迹规划']
+    ['/lab/motion-profile', '运动轨迹规划'],
+    ['/lab/agv-scheduling', 'AGV/RGV 调度']
   ];
   return '<nav class="lab-links" aria-label="实验导航">' + items.map(function (it) {
     const cur = it[0] === active ? ' aria-current="page"' : '';
@@ -888,6 +910,8 @@ function renderLabHub() {
     '<span>二维栅格上的全局静态规划：可编辑障碍与高代价地形、四/八邻域与穿角规则、逐步回放搜索过程、同地图算法对比。</span></a>' +
     '<a class="lab-hub-card" href="#/lab/motion-profile"><strong>梯形与 S 曲线运动轨迹规划</strong>' +
     '<span>单轴点对点轨迹规划：三段梯形与七段加加速度有界 S 曲线对比、全退化工况、四联波形与终点残差分析。</span></a>' +
+    '<a class="lab-hub-card" href="#/lab/agv-scheduling"><strong>AGV/RGV 动态调度</strong>' +
+    '<span>生产物流离散事件仿真：有限载具池与空料回收闭环、共享仓库站台互斥、三种调度策略公平对照。</span></a>' +
     '</div>';
 }
 
@@ -8030,6 +8054,8 @@ async function router() {
   if (window.PathPlanningDemo && typeof window.PathPlanningDemo.unmount === 'function') window.PathPlanningDemo.unmount();
   // Batch 9C-2D：离开运动轨迹规划页清理回放动画帧（幂等）
   if (window.MotionProfileDemo && typeof window.MotionProfileDemo.unmount === 'function') window.MotionProfileDemo.unmount();
+  // Batch 9C-2E：离开 AGV/RGV 调度页清理回放定时器（幂等）
+  if (window.AgvSchedulingDemo && typeof window.AgvSchedulingDemo.unmount === 'function') window.AgvSchedulingDemo.unmount();
   const hash = location.hash.slice(1) || '/';
   const app = document.getElementById('app');
   const searchBar = document.getElementById('searchBar');
@@ -8370,6 +8396,17 @@ async function router() {
       }
       app.innerHTML = renderLabLinks('/lab/motion-profile') + window.MotionProfileDemo.renderPage();
       window.MotionProfileDemo.mount(document.getElementById('mpDemoRoot'));
+    } else if (hash === '/lab/agv-scheduling') {
+      // Batch 9C-2E：AGV/RGV 动态调度实验室。按需加载 + 降级 + token 防串页。
+      app.innerHTML = renderLoading('AGV/RGV 动态调度实验室');
+      const agvReady = await loadAgvSchedulingLab();
+      if (token !== _routeToken) return;
+      if (!agvReady) {
+        app.innerHTML = renderLoadError('AGV/RGV 动态调度实验室');
+        return;
+      }
+      app.innerHTML = renderLabLinks('/lab/agv-scheduling') + window.AgvSchedulingDemo.renderPage();
+      window.AgvSchedulingDemo.mount(document.getElementById('agvDemoRoot'));
     } else if (hash === '/editor') {
       app.innerHTML = renderEditor(null);
       setupEditorListeners();

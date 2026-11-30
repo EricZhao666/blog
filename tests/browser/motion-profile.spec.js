@@ -106,16 +106,16 @@ async function selectScene(page, id) {
     }));
     check('M1.1 导航「实验」保持原 href，页面标题正确',
       entry.navHref === '#/lab/robot-2r' && /运动轨迹规划实验室/.test(entry.title), entry.title);
-    check('M1.2 八项实验互链（含运动轨迹规划）与当前页标注，全部控件齐备',
-      entry.links.join(',') === '#/lab,#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile' &&
+    check('M1.2 九项实验互链（含 AGV/RGV 调度）与当前页标注，全部控件齐备',
+      entry.links.join(',') === '#/lab,#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling' &&
       entry.current === '#/lab/motion-profile' && entry.controls,
       entry.links.join(','));
 
     await p1.evaluate(() => { location.hash = '#/lab'; });
     await p1.waitForSelector('.lab-hub', { timeout: 20000 });
     const hubCards = await p1.evaluate(() => Array.from(document.querySelectorAll('.lab-hub-card')).map(a => a.getAttribute('href')));
-    check('M1.3 #/lab 七张卡片包含 /lab/motion-profile',
-      hubCards.join(',') === '#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile',
+    check('M1.3 #/lab 八张卡片包含 /lab/motion-profile 与 /lab/agv-scheduling',
+      hubCards.join(',') === '#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling',
       hubCards.join(','));
 
     await p1.evaluate(() => { location.hash = '#/lab/motion-profile'; });

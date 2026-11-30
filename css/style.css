@@ -7261,3 +7261,36 @@ mark.search-hit {
 @media (max-width: 720px) {
   .mp-charts-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Batch 9C-2E: AGV/RGV Scheduling Lab */
+.agv-layout-wrap, .agv-timeline-wrap { overflow-x: auto; }
+.agv-svg { width: 100%; height: auto; display: block; min-width: 300px; }
+.agv-wh-box { fill: var(--color-bg-soft); stroke: var(--color-primary); stroke-width: 1.8; }
+.agv-track { stroke: var(--color-border); stroke-width: 3; stroke-dasharray: 6 4; }
+.agv-m-box { stroke-width: 1.6; fill: var(--color-surface); }
+.agv-m-prod { stroke: #16a34a; }
+.agv-m-starve { stroke: #d97706; }
+.agv-m-fail { stroke: #dc2626; }
+.agv-node-title { font-size: 11px; font-weight: 700; fill: var(--color-text); text-anchor: middle; }
+.agv-node-sub { font-size: 9.5px; fill: var(--color-text-muted); text-anchor: middle; }
+.agv-veh-box { fill: var(--color-primary); opacity: .9; }
+.agv-veh-text { font-size: 9.5px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+.agv-decision-box {
+  margin-top: 8px; padding: 8px 10px; border-radius: var(--radius-sm);
+  background: var(--color-bg-soft); border: 1px solid var(--color-border);
+  font-size: .84rem; color: var(--color-text);
+}
+.agv-charts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.agv-tl-prod { fill: #22c55e; }
+.agv-tl-starve { fill: #f59e0b; }
+.agv-tl-fail { fill: #ef4444; }
+.agv-log-list {
+  list-style: none; margin: 0; padding: 0; max-height: 210px; overflow: auto;
+  display: grid; gap: 4px; font-size: .8rem; color: var(--color-text);
+}
+.agv-log-t { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.agv-speed-wrap { display: inline-flex; align-items: center; gap: 4px; font-size: .82rem; }
+.agv-speed-select { width: auto; padding: 4px 8px; }
+@media (max-width: 720px) {
+  .agv-charts-grid { grid-template-columns: minmax(0, 1fr); }
+}
