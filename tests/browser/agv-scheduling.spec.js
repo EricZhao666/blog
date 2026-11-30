@@ -136,16 +136,16 @@ async function waitForCachedAssets(page, urls, timeoutMs) {
     }));
     check('A1.1 导航「实验」保持原 href，页面标题正确',
       entry.navHref === '#/lab/robot-2r' && /AGV\/RGV 动态调度实验室/.test(entry.title), entry.title);
-    check('A1.2 九项实验互链与当前页标注，全部控件齐备',
-      entry.links.join(',') === '#/lab,#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling' &&
+    check('A1.2 十项实验互链与当前页标注，全部控件齐备',
+      entry.links.join(',') === '#/lab,#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling,#/lab/hand-eye-calibration' &&
       entry.current === '#/lab/agv-scheduling' && entry.controls,
       entry.links.join(','));
 
     await p1.evaluate(() => { location.hash = '#/lab'; });
     await p1.waitForSelector('.lab-hub', { timeout: 20000 });
     const hubCards = await p1.evaluate(() => Array.from(document.querySelectorAll('.lab-hub-card')).map(a => a.getAttribute('href')));
-    check('A1.3 #/lab 八张卡片包含 /lab/agv-scheduling',
-      hubCards.join(',') === '#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling',
+    check('A1.3 #/lab 九张卡片包含 /lab/agv-scheduling 与 /lab/hand-eye-calibration',
+      hubCards.join(',') === '#/lab/robot-2r,#/lab/pid-control,#/lab/oee-analysis,#/lab/spc-analysis,#/lab/kalman-filter,#/lab/path-planning,#/lab/motion-profile,#/lab/agv-scheduling,#/lab/hand-eye-calibration',
       hubCards.join(','));
 
     await p1.evaluate(() => { location.hash = '#/lab/agv-scheduling'; });

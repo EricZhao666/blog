@@ -1,0 +1,104 @@
+Requirement ID,Requirement,Verification (suite / case),Measured result,Status
+R1,新增路由 #/lab/hand-eye-calibration 与中文名,hand-eye-calibration / K1.1,深链渲染成功；标题「手眼标定与三维坐标变换实验室」,PASS
+R2,九张实验室卡片,hand-eye-calibration / K1.3,卡片列表含 9 项且末项为 /lab/hand-eye-calibration,PASS
+R3,十项实验互链,hand-eye-calibration / K1.2,links 长度 10 且 aria-current 指向当前页,PASS
+R4,八个既有实验室导航断言同步,lab 分组 18 套（含 7 个被修改的旧 spec）,18/18 PASS,PASS
+R5,纯计算模块无 DOM/网络依赖,hand-eye-calibration-math（Node require）,模块可被 node 直接 require 并运行 47 项用例,PASS
+R6,M1 独立手算刚体变换,hand-eye-calibration-math / M1.1–M1.8,恒等/单轴 90°/多轴组合/平移/逆/组合顺序/点变换/±q 全部命中参考值,PASS
+R7,M1 非法输入拒绝,hand-eye-calibration-math / M1.8,底行/非正交/反射/NaN 分别返回 bad-bottom-row / not-orthonormal / reflection / non-finite,PASS
+R8,M2 Eye-in-Hand 方程与相对运动,hand-eye-calibration-math / M2.1,相对运动与参考实现逐元素误差 <1e-12；A·X_true = X_true·B,PASS
+R9,M2 无噪声精度门禁,hand-eye-calibration-math / M2.2,旋转 2.68e-14°（门禁 ≤1e-4°）、平移 1.48e-14 mm（门禁 ≤1e-6mm）,PASS
+R10,M2 输出方向为 T_G_C,hand-eye-calibration-math / M2.3,点变换与真值误差 <1e-9mm，与逆变换相差 >20mm,PASS
+R11,M2 AX=XB 残差,hand-eye-calibration-math / M2.4,旋转 3.78e-14°、平移 6.67e-14mm（阈值 1e-9）,PASS
+R12,M2 固定标定板恢复,hand-eye-calibration-math / M2.5,Z 恢复旋转误差 7.02e-15°,PASS
+R13,M3 Eye-to-Hand 构造与方向,hand-eye-calibration-math / M3.1–M3.3,相对运动与 EIH 不同；输出 T_B_C；与逆矩阵相差 2010mm,PASS
+R14,M3 无噪声精度门禁,hand-eye-calibration-math / M3.2,旋转 9.30e-15°、平移 1.61e-13mm,PASS
+R15,M4 零运动/纯平移,hand-eye-calibration-math / M4.1–M4.2,no-rotation 明确拒绝,PASS
+R16,M4 单轴共轴额外秩亏,hand-eye-calibration-math / M4.3,rotation-not-unique，numericalNullDim=2,PASS
+R17,M4 近似共轴病态,hand-eye-calibration-math / M4.4,ill-conditioned，rotationCondition 39.19 > 阈值 30,PASS
+R18,M4 微小旋转,hand-eye-calibration-math / M4.5,ill-conditioned 且给出「旋转幅度过小 0.309°」原因,PASS
+R19,M4 样本不足,hand-eye-calibration-math / M4.6,2 个位姿返回 insufficient-samples,PASS
+R20,M4 病态/秩亏平移区分,hand-eye-calibration-math / M4.7,零相对平移但多轴旋转时平移系统仍满秩（rank=3）,PASS
+R21,M4 非法变换不静默修正,hand-eye-calibration-math / M4.8,invalid-transform，不进入求解,PASS
+R22,M5 极小角度与接近 180°,hand-eye-calibration-math / M5.1–M5.3,1e-5 rad 明确判定；179.999° 与 180° 误差 ≤1e-14°,PASS
+R23,M5 四元数符号,hand-eye-calibration-math / M5.4,180° 时 w≈0，q/-q 规范化后一致,PASS
+R24,M5 平移尺度 1e-3…1e5mm,hand-eye-calibration-math / M5.5,四种尺度相对误差 ≤1.6e-15,PASS
+R25,M5 混合正负平移,hand-eye-calibration-math / M5.6,平移误差 4.92e-14mm,PASS
+R26,M5 反射/Infinity/非法底行,hand-eye-calibration-math / M5.7,全部 invalid-transform,PASS
+R27,M6 噪声保持 SO(3) 合法,hand-eye-calibration-math / M6.1,10 条训练 + 4 条验证观测 validateRigid(1e-9) 全部通过,PASS
+R28,M6 同种子确定性,hand-eye-calibration-math / M6.2,两次求解 X 逐元素相同,PASS
+R29,M6 零噪声优于高噪声,hand-eye-calibration-math / M6.4,零噪声 4.6e-15° vs 高噪声 1.17°，相差 >100 倍,PASS
+R30,M7 训练/验证分离,hand-eye-calibration-math / M7.1–M7.2,9 个训练位姿与 4 个验证位姿无重复；误差独立统计,PASS
+R31,M7 负向方向反转检出,hand-eye-calibration-math / M7.3,误用 T_C_B 时真值误差 49.9°/2148.7mm、验证旋转均值 >1°,PASS
+R32,M7 独立参考数据,hand-eye-calibration-math / M7.4,手工 90°/180° 矩阵案例误差 2.68e-14°,PASS
+R33,M8 200 次无噪声随机标定,hand-eye-calibration-math / M8.1–M8.4,200/200 求解成功、200/200 满足全部门禁、200/200 确定,PASS
+R34,M8 最差误差（200 次）,hand-eye-calibration-math / M8.3,最差旋转 4.47e-14°、平移 8.90e-13mm、残差 5.87e-14°/1.56e-12mm,PASS
+R35,M8 30 组带噪声统计,hand-eye-calibration-math / M8.5,0 失败；旋转均值 0.2149°（max 0.4929°），平移均值 2.883mm（max 8.361mm）,PASS
+R36,M8 退化数据不丢弃,hand-eye-calibration-math / M8.6,20/20 退化数据被拒绝，0 例伪成功,PASS
+R37,M8 正常数据不误判,hand-eye-calibration-math / M8.7,nullDim=1、extraNull=0、level=solved,PASS
+R38,六种预设场景,hand-eye-calibration / K4,K4 六个场景逐项 ok/level 与预期一致,PASS
+R39,退化场景 UI 失败态,hand-eye-calibration / K4.fail,状态「标定失败」、回放禁用、矩阵区无结果、原因列表 2 条,PASS
+R40,场景 A Eye-in-Hand 无噪声实测,hand-eye-calibration / K2.1–K2.2,旋转 4.60e-15°、平移 4.96e-14mm、验证 6.30e-15°/8.24e-14mm,PASS
+R41,场景 B Eye-to-Hand 无噪声实测,hand-eye-calibration / K3.1–K3.2,旋转 1.50e-14°、平移 5.80e-13mm,PASS
+R42,场景 C 中等噪声实测,hand-eye-calibration / K4(noisy),旋转 0.1609°、平移 1.4577mm、验证旋转均值 0.4810°,PASS
+R43,场景 D 少量位姿高噪声实测,hand-eye-calibration / K4(few-noisy),旋转 2.1889°、平移 2.7359mm、验证旋转均值 2.2344°,PASS
+R44,场景 E 单轴退化实测,hand-eye-calibration / K4(degenerate),unobservable，numericalNullDim=2,PASS
+R45,场景 F 近似共轴实测,hand-eye-calibration / K4(ill-near-coaxial),ill-conditioned，rotationCondition 38.75,PASS
+R46,参数编辑与旧结果失效,hand-eye-calibration / K5.1,noise 改动后 dirty=true 且显示旧参数提示,PASS
+R47,重算后误差合理有界,hand-eye-calibration / K5.2,0.5°/0.5mm 噪声下旋转 0.1296°、验证旋转 0.2014°,PASS
+R48,非法参数清除结果,hand-eye-calibration / K6.1,poseCount=2 → 错误文案明确、回放禁用、矩阵区显示无结果,PASS
+R49,恢复场景,hand-eye-calibration / K6.2,错误清空、控件恢复、矩阵 16 格重新渲染,PASS
+R50,估计/真值/固定变换矩阵展示,hand-eye-calibration / K2.3,4×4×3 张表 + 当前位姿 G/C 表，共 16 个数值单元,PASS
+R51,训练与验证区分,hand-eye-calibration / K2.4,13 行（9 训练 + 4 验证），标签明确,PASS
+R52,可观测性面板,hand-eye-calibration / K2.5,显示零空间维度、条件数、平移秩与阈值,PASS
+R53,图表与扫描曲线,hand-eye-calibration / K2.6,三维视图 34 条线、残差柱、样本数扫描曲线 1 条,PASS
+R54,三维视角交互,hand-eye-calibration / K7.2–K7.4,缩放/重置/拖拽/方向键均改变投影坐标,PASS
+R55,逐位姿查看与播放,hand-eye-calibration / K7.1/K7.5,上一位姿/下一位姿循环；播放推进、暂停停止且不改结果,PASS
+R56,坐标点正/反向变换,hand-eye-calibration / K8.1–K8.3,与模块计算一致（<1e-3）；逆变换不同；非有限输入被拒绝,PASS
+R57,390/768/1440 响应式,hand-eye-calibration / K9.390–1440,三档视口横向溢出 0,PASS
+R58,深浅主题,hand-eye-calibration / K9.dark,深色下三维视图与矩阵渲染正常、文字对比正常,PASS
+R59,键盘与无障碍,hand-eye-calibration / K10.1–K10.2,SVG tabindex=0 且 aria-label 34 字；5 个 aria-live；表单标签齐全,PASS
+R60,快速路由切换,hand-eye-calibration / K11,切到 AGV 再返回无串页、无未捕获异常,PASS
+R61,双脚本分别加载失败降级,hand-eye-calibration / K12,两个脚本分别 abort 均显示「加载失败 / 重试」,PASS
+R62,SW 缓存就绪后才离线,hand-eye-calibration / K13.1,两个脚本均命中 Cache Storage,PASS
+R63,真实离线重载,hand-eye-calibration / K13.2,离线刷新后仍完成标定且精度 <1e-6°,PASS
+R64,Chromium 实机,hand-eye-calibration（本机 chrome 158.0.8127.89）,44/44 项 PASS,PASS
+R65,Firefox 实机,hand-eye-calibration / K14.firefox,标定成功、SVG 34 条线、矩阵 16 格、0 pageerror,PASS
+R66,WebKit 实机,hand-eye-calibration / K14.webkit,标定成功、SVG 34 条线、矩阵 16 格、0 pageerror,PASS
+R67,正式套件 94→96,run_tests.py --only hand-eye-calibration-math hand-eye-calibration,2/2 PASS（0.2s + 6.1s）,PASS
+R68,lab 分组回归,run_tests.py --group lab,18/18 PASS,PASS
+R69,audit,run_tests.py --only audit,PASS,PASS
+R70,content-check,run_tests.py --only content-check,PASS,PASS
+R71,ui-refresh,run_tests.py --only ui-refresh,首轮 U1.3 失败（文章目录/进度未就绪）；立即重跑 59/59 PASS — 判定测试时序偶发,PASS(FLAKY)
+R72,performance-accessibility,run_tests.py --only performance-accessibility,59/59 PASS,PASS
+R73,sw-consistency,run_tests.py --only sw-consistency,37/37 PASS,PASS
+R74,sw-upgrade,run_tests.py --only sw-upgrade,25/25 PASS,PASS
+R75,CACHE_VERSION 递增,sw.js,grep 2026-11-30-1 → 2026-11-30-2,PASS
+R76,REQUIRED/FIRST_SCREEN 不变,sw.js,只向 OPTIONAL_ASSETS 追加两个脚本,PASS
+R77,复现四元数符号缺陷（随机真值 100+100）,临时复现脚本（未提交）＋ M11 基线,Eye-in-Hand 29/100 失败、Eye-to-Hand 22/100 失败；最大旋转 180°、最大平移 542.08mm；失败全部报 solved,REPRODUCED
+R78,确定性最小反例（独立参考矩阵）,hand-eye-calibration-math / M9.2,修复前 EIH 180° / 75.46788378327mm（与任务书逐位一致）,REPRODUCED
+R79,同反例 Eye-to-Hand,hand-eye-calibration-math / M9.3,修复前 180° / 38.74708198421662mm（与任务书逐位一致）,REPRODUCED
+R80,反例数据本身满足 A·X=X·B（失败只能来自求解器）,hand-eye-calibration-math / M9.4,参考实现逐对残差 <1e-12,PASS
+R81,根因定位：quatFromMat 分支符号不一致,hand-eye-calibration-math / M9.1,Rz(120°) → w=+0.5；Rz(240°) → w=−0.5,PASS
+R82,符号一致性修复（非 180° 统一 w≥0）,hand-eye-calibration-math / M9.2、M9.3,EIH 1.96e-15° / 3.73e-14mm；ETH 2.41e-15° / 4.56e-14mm,PASS
+R83,相对运动 179.999° 边界,hand-eye-calibration-math / M9.5,solved，旋转误差 1.00e-14°,PASS
+R84,相对运动恰好 180° 边界,hand-eye-calibration-math / M9.6,solved，旋转误差 4.48e-15°，ambiguousPairs=3 已记录,PASS
+R85,含噪共轴运动不得靠噪声抬秩,hand-eye-calibration-math / M10.1,numericalNullDim=0 但几何跨度 0.000° → unobservable,PASS
+R86,含噪近似共轴,hand-eye-calibration-math / M10.2,ill-conditioned（几何跨度 2.18°），附原因,PASS
+R87,数据不一致（错误对应）拒绝输出,hand-eye-calibration-math / M10.3,inconsistent-data，X=null，相对旋转残差 9.02% > 8%,PASS
+R88,奇异值全部远离 0 仍拒绝,hand-eye-calibration-math / M10.4,σ1/σ4 = 0.080，仍判不一致,PASS
+R89,带噪声数据不被绝对残差门槛误杀,hand-eye-calibration-math / M10.5,2° 噪声 → solved，旋转误差 0.298°,PASS
+R90,无噪声正常数据保持原精度门禁,hand-eye-calibration-math / M10.6,solved，4.60e-15° / 4.96e-14mm,PASS
+R91,200 次随机真值无噪声（随机 X/标定板/位姿）,hand-eye-calibration-math / M11.1,200 = solved 200 + ill 0 + rejected 0，无静默丢失,PASS
+R92,200 次全部门禁,hand-eye-calibration-math / M11.2,failGate=0；最差 8.77e-14° / 9.90e-13mm；AX=XB 残差 ≤1e-6,PASS
+R93,两种模式输出方向一致,hand-eye-calibration-math / M11.3,200/200 点变换一致,PASS
+R94,随机验证确定性,hand-eye-calibration-math / M11.4,20/20 重复求解逐元素一致,PASS
+R95,平移噪声三轴口径统一,hand-eye-calibration-math / 代码 + 文档 §8,x/y/z 均为独立高斯 N(0,σ)；文档明确非严格 SE(3) 指数映射,PASS
+R96,ui-refresh U1.3 真实时序缺陷修复,ui-refresh / U1.3 用例内等待目录与阅读进度就绪（≤15s，超时仍走原断言）,59/59 PASS,PASS
+R97,修订后数学套件,run_tests.py --only hand-eye-calibration-math,64/64 PASS,PASS
+R98,修订后浏览器套件,run_tests.py --only hand-eye-calibration,44/44 PASS（三引擎）,PASS
+R99,修订后 lab 分组,run_tests.py --group lab,18/18 PASS,PASS
+R100,修订后 ui-refresh,run_tests.py --only ui-refresh,59/59 PASS,PASS
+R101,修订后 performance-accessibility,run_tests.py --only performance-accessibility,PASS,PASS
+R102,修订后 sw-consistency,run_tests.py --only sw-consistency,PASS,PASS
+R103,CACHE_VERSION 不变,sw.js,保持 2026-11-30-2,PASS

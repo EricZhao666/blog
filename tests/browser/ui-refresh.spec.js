@@ -188,6 +188,12 @@ const POST_ID = 'digital-twin-manufacturing';
       check('U1.2 首页文章卡片渲染且宽屏两列', home.cards >= 5 && home.cols === 2, 'cards=' + home.cards + ' cols=' + home.cols);
 
       await hashTo(p, '/post/' + POST_ID, '.article-detail');
+      // 目录与阅读进度在正文（data/posts/<id>.md）按需加载完成后才创建，
+      // 因此等待真实就绪状态再断言；捕获超时后仍由下面的断言给出明确 FAIL（不降低标准、不加固定 sleep）。
+      await p.waitForFunction(
+        () => !!document.querySelector('.toc-panel .toc-link') && !!document.querySelector('.reading-progress'),
+        null, { timeout: 15000 }
+      ).catch(() => {});
       const post = await p.evaluate(() => ({
         title: (document.querySelector('.article-detail-title') || {}).textContent || '',
         toc: !!document.querySelector('.toc-panel'),
