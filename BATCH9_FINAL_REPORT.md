@@ -24,7 +24,7 @@
 3. **知识管理、推荐与图谱**：`knowledge-store`、`knowledge-center`、`knowledge-import`、`knowledge-management`、`learning-stats`、`learning-analytics`、`related-content`、`related-reading`、`content-links`、`knowledge-graph`、`graph-experience` 全部 **PASS**。
 4. **时序稳定性（Phase G）**：高风险套件 `ui-refresh`、`related-reading`、`path-planning` 连续 3 次定向执行 **3/3 PASS**。
 5. **性能与无障碍（Phase E）**：
-   - `tests/perf/perf.spec.js` 实测通过（`verdict: BATCH6A_READY`，耗时 `1875.61s`）：桌面端冷首屏 FCP `180ms` / LCP `184ms` / CLS `0`；桌面端暖首屏 FCP `32ms` / LCP `44ms`；整形移动网冷首屏 FCP `3240ms` / LCP `7344ms`；路由循环渲染中位耗时桌面 `2.2ms` / 移动 `8.7ms`。
+   - `tests/perf/perf.spec.js` 完成基准采样（`verdict: BATCH6A_READY` 表示性能测量样本完整，不代表所有性能指标均已达标，耗时 `1875.61s`）：桌面端冷首屏 FCP `180ms` / LCP `184ms` / CLS `0`；桌面端暖首屏 FCP `32ms` / LCP `44ms`；整形移动网冷首屏 FCP `3240ms` / LCP `7344ms`（记录为未来性能优化项，不宣称为已证实的新增回归）；路由循环渲染中位耗时桌面 `2.2ms` / 移动 `8.7ms`。
    - Lighthouse CLI：**NOT_RUN**（本地实验室整形测量不宣称为线上 RUM 数据）。
    - 无障碍：`ui-refresh`（59/59）与 `performance-accessibility`（59/59）全部 **PASS**。
 6. **Service Worker（Phase F）**：`browser`（`26.4s`）、`sw-consistency`（`86.1s`, 37/37）、`sw-upgrade`（`22.4s`, 25/25）全部 **PASS**。

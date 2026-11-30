@@ -15,7 +15,7 @@
 | [data/search-index.json](data/search-index.json)、[data/content-links.json](data/content-links.json) | 全文搜索语料与构建期内容引用/图谱索引 |
 | [js/courses.js](js/courses.js)、[js/course-notes.js](js/course-notes.js)、[notes/](notes/) | 课程目录（45 门）、笔记数据与预渲染静态笔记 HTML（15 篇） |
 | [js/papers.js](js/papers.js)、[js/codefiles.js](js/codefiles.js)、[js/projects.js](js/projects.js) | 论文/学习资料（32 篇 / 74 份）、代码库（6 个 / 7799 文件）、工程项目（6 个） |
-| [js/knowledge.js](js/knowledge.js)、[js/learning-stats.js](js/learning-stats.js) | 本地知识管理（IndexedDB + localStorage 降级、收藏/待读/历史/导入导出） |
+| [js/knowledge.js](js/knowledge.js)、[js/learning-stats.js](js/learning-stats.js) | 本地知识管理（IndexedDB 主存储，不可用时降级至内存；`localStorage` 用于同步通知回退与会话偏好等机制；收藏/待读/历史/导入导出） |
 | [js/related.js](js/related.js)、[js/knowledge-graph.js](js/knowledge-graph.js)、[js/graph-demo.js](js/graph-demo.js) | 相关推荐与知识图谱 |
 | 九大工程实验室（`js/*`） | 纯计算模块 + 独立 UI 模块（按需加载） |
 | [sw.js](sw.js) | Service Worker 离线缓存与版本切换 |
@@ -53,7 +53,7 @@
 
 ## 5. 知识管理、推荐与知识图谱
 
-- **知识管理（`js/knowledge.js`）**：IndexedDB 主存储（含 v1→v2 迁移、未知未来版本保护、字段级并发安全），IndexedDB 不可用时降级至内存态并明确提示非持久化；历史清理受保护规则约束，不会删除收藏或待读记录。
+- **知识管理（`js/knowledge.js`）**：IndexedDB 主存储（IndexedDB 结构版本 `DB_VERSION = 1`，知识数据 Schema 版本 `SCHEMA_VERSION = 2`，含 v1→v2 迁移、未知未来版本保护、字段级并发安全）；IndexedDB 不可用时降级至内存态并明确提示非持久化，`localStorage` 用于跨标签同步通知回退（`storage` 事件）与会话偏好等机制；历史清理受保护规则约束，不会删除收藏或待读记录。
 - **相关推荐（`js/related.js`）**：结合显式内链（最高权重）、同系列、同标签、同分类与标题相似度，支持跨内容类型推荐，排除当前页自身并保持确定性排序。
 - **知识图谱（`js/knowledge-graph.js`）**：区分显式边（`explicit`）、系列边（`series`）与推断关联，避免将统计/标签共现误标为显式知识依赖。
 
@@ -71,7 +71,7 @@
 
 ## 7. 测试运行器与 CI 门禁
 
-- **统一入口**：`python scripts/run_tests.py`（默认全量 96 套串行执行；`--workers 1`、`--only <names>`、`--group <name>`、`--list`、`--report`、`--json`）。
+- **统一入口**：`python scripts/run_tests.py`（默认全量 96 套串行执行；`--workers 1`、`--only <names>`、`--group <name>`、`--list-groups`、`--report`、`--json`）。
 - **退出码**：`0` 全部通过、`1` 存在失败、`2` 环境或依赖阻塞。
 - **CI 工作流**（`.github/workflows/`）：
   - `tests.yml`：固定 `ubuntu-24.04`（避免 `ubuntu-26.04` 源 403）、Node.js 22、Python 3.12、`npm ci`、Chromium、默认串行运行 `run_tests.py`。
