@@ -189,6 +189,25 @@
       return err('invalid-policy');
     }
 
+    var validatedFaults = null;
+    if (o.exogenousFaults !== undefined && o.exogenousFaults !== null) {
+      if (!Array.isArray(o.exogenousFaults)) return err('invalid-faults');
+      validatedFaults = [];
+      for (var fi = 0; fi < o.exogenousFaults.length; fi++) {
+        var f = o.exogenousFaults[fi];
+        if (!f || !isIntInRange(Number(f.machineId), 0, machineCount - 1) ||
+            typeof Number(f.startTime) !== 'number' || !isFinite(Number(f.startTime)) || Number(f.startTime) < 0 ||
+            !isFinitePos(Number(f.duration))) {
+          return err('invalid-faults');
+        }
+        validatedFaults.push({
+          machineId: Number(f.machineId),
+          startTime: Number(f.startTime),
+          duration: Number(f.duration)
+        });
+      }
+    }
+
     return {
       ok: true,
       config: {
@@ -213,21 +232,45 @@
         maxEvents: maxEvents,
         initialMachineFull: initialMachineFull,
         faultProfile: o.faultProfile || 'none',
-        exogenousFaults: Array.isArray(o.exogenousFaults) ? o.exogenousFaults : null
+        exogenousFaults: validatedFaults
       }
     };
+  }
+
+  // 合并同一机台的重叠故障区间，确保故障时长为并集且不提前误恢复
+  function mergeFaultIntervals(rawList, machineCount) {
+    var byM = [];
+    for (var m = 0; m < machineCount; m++) byM.push([]);
+    for (var i = 0; i < rawList.length; i++) {
+      var f = rawList[i];
+      if (f.machineId >= 0 && f.machineId < machineCount) {
+        byM[f.machineId].push({ start: f.startTime, end: f.startTime + f.duration });
+      }
+    }
+    var merged = [];
+    for (var mid = 0; mid < machineCount; mid++) {
+      var arr = byM[mid];
+      if (!arr.length) continue;
+      arr.sort(function (a, b) { return a.start - b.start; });
+      var cur = { machineId: mid, startTime: arr[0].start, endTime: arr[0].end };
+      for (var j = 1; j < arr.length; j++) {
+        if (arr[j].start <= cur.endTime) {
+          if (arr[j].end > cur.endTime) cur.endTime = arr[j].end;
+        } else {
+          merged.push({ machineId: mid, startTime: cur.startTime, duration: cur.endTime - cur.startTime });
+          cur = { machineId: mid, startTime: arr[j].start, endTime: arr[j].end };
+        }
+      }
+      merged.push({ machineId: mid, startTime: cur.startTime, duration: cur.endTime - cur.startTime });
+    }
+    merged.sort(function (a, b) { return a.startTime - b.startTime || a.machineId - b.machineId; });
+    return merged;
   }
 
   // 外生故障序列生成（独立于策略，确保公平对照）
   function generateExogenousFaults(cfg) {
     if (cfg.exogenousFaults) {
-      return cfg.exogenousFaults.map(function (f) {
-        return {
-          machineId: f.machineId,
-          startTime: f.startTime,
-          duration: f.duration
-        };
-      });
+      return mergeFaultIntervals(cfg.exogenousFaults, cfg.machineCount);
     }
     if (cfg.faultProfile === 'none') return [];
     var rng = createRng(cfg.seed + 7919);
@@ -273,9 +316,15 @@
       MACHINE_EMPTY_WAIT: 0
     };
     var violations = [];
+    var carrierMap = {};
 
     for (var i = 0; i < sim.carriers.length; i++) {
       var c = sim.carriers[i];
+      if (carrierMap[c.id] !== undefined) {
+        violations.push('duplicate-carrier-id:' + c.id);
+      } else {
+        carrierMap[c.id] = c;
+      }
       if (!counts.hasOwnProperty(c.state)) {
         violations.push('unknown-carrier-state:' + c.id);
       } else {
@@ -292,28 +341,44 @@
       violations.push('carrier-conservation:' + totalCarriers + '!=' + cfg.carrierPoolSize);
     }
 
-    // 校验车辆负载与任务互斥
-    var transitIds = {};
+    // 物理容器归属核对：每个非仓库载具必须有唯一对应的真实容器，且 state/locationType/locationId 一致
+    var ownerOf = {}; // cid -> { type, id, expectedState }
+    function claimContainer(cid, cType, cId, expectedState) {
+      if (!carrierMap[cid]) {
+        violations.push('unknown-carrier-in-container:' + cid);
+        return;
+      }
+      if (ownerOf[cid]) {
+        violations.push('duplicate-carrier-container:' + cid);
+        return;
+      }
+      ownerOf[cid] = { type: cType, id: cId, expectedState: expectedState };
+      var car = carrierMap[cid];
+      if (car.state !== expectedState || car.locationType !== cType || car.locationId !== cId) {
+        violations.push('carrier-container-state-mismatch:' + cid);
+      }
+    }
+
     for (var vIdx = 0; vIdx < sim.vehicles.length; vIdx++) {
       var veh = sim.vehicles[vIdx];
       if (veh.cargo.length > cfg.vehicleCapacity) {
         violations.push('vehicle-over-capacity:' + veh.id);
       }
       for (var q = 0; q < veh.cargo.length; q++) {
-        var cid = veh.cargo[q];
-        if (transitIds[cid]) violations.push('duplicate-vehicle-cargo:' + cid);
-        transitIds[cid] = true;
-        if (sim.carriers[cid].state !== 'VEHICLE_TRANSIT') {
-          violations.push('cargo-state-mismatch:' + cid);
+        claimContainer(veh.cargo[q], 'vehicle', veh.id, 'VEHICLE_TRANSIT');
+      }
+      // 车辆与活动任务一一对应
+      if (veh.taskId !== null) {
+        var vt = sim.activeTasks[veh.taskId];
+        if (!vt || vt.vehicleId !== veh.id) {
+          violations.push('vehicle-task-mismatch:' + veh.id);
         }
       }
     }
-    if (Object.keys(transitIds).length !== counts.VEHICLE_TRANSIT) {
-      violations.push('transit-count-mismatch');
-    }
 
-    // 校验机台缓存容量与停机无生产约束
+    var actualReservedFullSlots = [];
     for (var mIdx = 0; mIdx < sim.machines.length; mIdx++) {
+      actualReservedFullSlots.push(0);
       var m = sim.machines[mIdx];
       var fullCount = m.fullBuffer.length + (m.consumingCarrierId !== null ? 1 : 0);
       if (fullCount > cfg.machineBufferCap) {
@@ -322,27 +387,71 @@
       if (fullCount + m.reservedFullSlots > cfg.machineBufferCap) {
         violations.push('machine-reserved-overflow:' + m.id);
       }
-      if ((m.state === 'FAILED' || m.state === 'STARVED') && m.cycleActive) {
+      if ((m.state === 'FAILED' || m.state === 'STARVED' || m.state === 'RECOVERING') && m.cycleActive) {
         violations.push('production-during-downtime:' + m.id);
+      }
+      for (var fb = 0; fb < m.fullBuffer.length; fb++) {
+        claimContainer(m.fullBuffer[fb], 'machine', m.id, 'MACHINE_FULL_BUFFER');
+      }
+      if (m.consumingCarrierId !== null) {
+        claimContainer(m.consumingCarrierId, 'machine', m.id, 'MACHINE_CONSUMING');
+      }
+      var eBuf = m.emptyBuffer || [];
+      for (var eb = 0; eb < eBuf.length; eb++) {
+        claimContainer(eBuf[eb], 'machine', m.id, 'MACHINE_EMPTY_WAIT');
       }
     }
 
-    // 校验共享仓库站台互斥
-    if (sim.dockInUse < 0 || sim.dockInUse > cfg.warehouseDockCap) {
-      violations.push('dock-capacity-violation:' + sim.dockInUse);
+    // 所有非仓库载具必须有真实容器，仓库载具不得有非仓库归属
+    for (var cIdx = 0; cIdx < sim.carriers.length; cIdx++) {
+      var cc = sim.carriers[cIdx];
+      var isWh = cc.state === 'WAREHOUSE_FULL' || cc.state === 'WAREHOUSE_EMPTY';
+      if (isWh) {
+        if (cc.locationType !== 'warehouse' || ownerOf[cc.id]) {
+          violations.push('warehouse-carrier-mismatch:' + cc.id);
+        }
+      } else if (!ownerOf[cc.id]) {
+        violations.push('orphan-non-warehouse-carrier:' + cc.id);
+      }
     }
 
-    // 校验预留唯一性（同一载具不被多个任务重复预留）
-    var resCheck = {};
+    // 任务预留与活动任务一一对应 + reservedFullSlots 一致性
+    var taskIds = Object.keys(sim.activeTasks);
+    for (var tIdx = 0; tIdx < taskIds.length; tIdx++) {
+      var task = sim.activeTasks[taskIds[tIdx]];
+      var tVeh = sim.vehicles[task.vehicleId];
+      var tCar = carrierMap[task.carrierId];
+      if (!tVeh || tVeh.taskId !== task.id) {
+        violations.push('task-vehicle-mismatch:' + task.id);
+      }
+      if (!tCar || tCar.reservedByTaskId !== task.id) {
+        violations.push('task-carrier-reservation-mismatch:' + task.id);
+      }
+      if (task.type === 'DELIVER_FULL' && task.machineId >= 0 && task.machineId < actualReservedFullSlots.length) {
+        actualReservedFullSlots[task.machineId]++;
+      }
+    }
+    for (var mr = 0; mr < sim.machines.length; mr++) {
+      if (sim.machines[mr].reservedFullSlots !== actualReservedFullSlots[mr]) {
+        violations.push('reserved-full-slots-mismatch:' + mr);
+      }
+    }
     for (var rIdx = 0; rIdx < sim.carriers.length; rIdx++) {
       var car = sim.carriers[rIdx];
       if (car.reservedByTaskId !== null) {
-        if (!sim.activeTasks[car.reservedByTaskId]) {
+        var rTask = sim.activeTasks[car.reservedByTaskId];
+        if (!rTask || rTask.carrierId !== car.id) {
           violations.push('dangling-carrier-reservation:' + car.id);
         }
-        if (resCheck[car.id]) violations.push('duplicate-carrier-reservation:' + car.id);
-        resCheck[car.id] = true;
       }
+    }
+
+    // 共享仓库站台资源持有者一致性校验
+    if (sim.dockInUse < 0 || sim.dockInUse > cfg.warehouseDockCap) {
+      violations.push('dock-capacity-violation:' + sim.dockInUse);
+    }
+    if (sim.dockHolders !== undefined && sim.dockHolders !== sim.dockInUse) {
+      violations.push('dock-holder-mismatch:' + sim.dockHolders + '!=' + sim.dockInUse);
     }
 
     return {
@@ -366,6 +475,7 @@
       policy: cfg.policy,
       rrCursor: 0,
       dockInUse: 0,
+      dockHolders: 0,
       dockWaitQueue: [], // { kind: 'VEHICLE_LOAD'|'VEHICLE_RETURN'|'REPLENISH', vehicleId?, carrierId, enqueuedAt }
       replenishingIds: {},
       activeTasks: {},
@@ -405,6 +515,7 @@
         reservedFullSlots: 0,
         produced: 0,
         cycleActive: false,
+        hasPausedCycle: false,
         cycleToken: 0,
         cycleStartTime: 0,
         remainingCycleTime: cfg.cycleTimes[m],
@@ -519,7 +630,14 @@
         machine.cycleActive = true;
         machine.cycleToken++;
         machine.cycleStartTime = t;
-        var dur = machine.remainingCycleTime > 0 ? machine.remainingCycleTime : machine.cycleTime;
+        var dur;
+        if (machine.hasPausedCycle) {
+          dur = Math.max(0, machine.remainingCycleTime);
+          machine.hasPausedCycle = false;
+        } else {
+          dur = machine.cycleTime;
+          machine.remainingCycleTime = machine.cycleTime;
+        }
         scheduleEvent(t + dur, 'PROD_CYCLE_COMPLETE', {
           machineId: machine.id,
           token: machine.cycleToken
@@ -550,6 +668,7 @@
     function tryAcquireDockOrQueue(req) {
       if (sim.dockInUse < cfg.warehouseDockCap) {
         sim.dockInUse++;
+        sim.dockHolders++;
         return true;
       }
       sim.dockWaitQueue.push(req);
@@ -558,6 +677,7 @@
 
     function releaseDockAndServeNext(t) {
       if (sim.dockInUse > 0) sim.dockInUse--;
+      if (sim.dockHolders > 0) sim.dockHolders--;
       while (sim.dockWaitQueue.length > 0 && sim.dockInUse < cfg.warehouseDockCap) {
         var nextReq = sim.dockWaitQueue.shift();
         if (nextReq.kind === 'VEHICLE_LOAD') {
@@ -565,6 +685,7 @@
           var taskL = sim.activeTasks[vLoad.taskId];
           if (!taskL) continue;
           sim.dockInUse++;
+          sim.dockHolders++;
           setVehicleState(vLoad, 'LOADING', t);
           scheduleEvent(t + cfg.loadUnloadTime, 'LOAD_COMPLETE', {
             vehicleId: vLoad.id,
@@ -575,6 +696,7 @@
           var taskR = sim.activeTasks[vRet.taskId];
           if (!taskR) continue;
           sim.dockInUse++;
+          sim.dockHolders++;
           setVehicleState(vRet, 'RETURNING', t);
           scheduleEvent(t + cfg.loadUnloadTime, 'EMPTY_RETURN_COMPLETE', {
             vehicleId: vRet.id,
@@ -584,6 +706,7 @@
           var car = sim.carriers[nextReq.carrierId];
           if (!car || car.state !== 'WAREHOUSE_EMPTY') continue;
           sim.dockInUse++;
+          sim.dockHolders++;
           scheduleEvent(t + cfg.replenishTime, 'CARRIER_REPLENISH_DONE', {
             carrierId: car.id
           });
@@ -903,14 +1026,14 @@
 
     while (queue.size() > 0) {
       var peek = queue._a[0];
-      if (peek.time > cfg.simDuration + EPS) break;
+      if (peek.time > cfg.simDuration) break;
 
       var ev = queue.pop();
-      if (ev.time < sim.now - EPS) {
+      if (ev.time < sim.now) {
         sim.terminationReason = 'non-monotonic-time';
         break;
       }
-      if (Math.abs(ev.time - lastEventTime) <= EPS) {
+      if (ev.time === lastEventTime) {
         sameTimeCount++;
         if (sameTimeCount > 1000) {
           sim.terminationReason = 'zero-time-loop';
@@ -934,12 +1057,13 @@
         var fm = sim.machines[pl.machineId];
         if (fm.state === 'PRODUCING' && fm.cycleActive) {
           fm.remainingCycleTime = Math.max(0, fm.remainingCycleTime - (sim.now - fm.cycleStartTime));
+          fm.hasPausedCycle = true;
           fm.cycleActive = false;
           fm.cycleToken++; // 使已入队的旧 PROD_CYCLE_COMPLETE 失效
         }
         setMachineState(fm, 'FAILED', sim.now);
         addLog(sim.now, 'FAULT', fm.name + ' 发生故障停机（持续 ' + pl.duration.toFixed(1) + 's）');
-        if (sim.now + pl.duration <= cfg.simDuration + EPS) {
+        if (sim.now + pl.duration <= cfg.simDuration) {
           scheduleEvent(sim.now + pl.duration, 'MACHINE_RECOVER', { machineId: fm.id });
         }
       } else if (ev.type === 'MACHINE_RECOVER') {
@@ -1146,13 +1270,13 @@
       } else if (ev.type === 'RESOURCE_RELEASE') {
         releaseDockAndServeNext(sim.now);
       } else if (ev.type === 'DISPATCH_TRIGGER') {
-        // 若队列同一时刻仍有更多状态变更事件等待处理，先让出，等状态变更完再调度
+        // 精确同刻判断：若队列同一精确时刻仍有更多状态变更事件等待处理，先让出，等状态变更完再调度
         var nextEv = queue.size() > 0 ? queue._a[0] : null;
-        if (nextEv && Math.abs(nextEv.time - sim.now) <= EPS && nextEv.type !== 'DISPATCH_TRIGGER') {
+        if (nextEv && nextEv.time === sim.now && nextEv.type !== 'DISPATCH_TRIGGER') {
           scheduleEvent(sim.now, 'DISPATCH_TRIGGER', {});
         } else {
           // 跳过同刻冗余连续 DISPATCH_TRIGGER
-          while (queue.size() > 0 && Math.abs(queue._a[0].time - sim.now) <= EPS && queue._a[0].type === 'DISPATCH_TRIGGER') {
+          while (queue.size() > 0 && queue._a[0].time === sim.now && queue._a[0].type === 'DISPATCH_TRIGGER') {
             queue.pop();
           }
           runDispatcher(sim.now);
@@ -1191,11 +1315,13 @@
       }
     }
 
-    // 截断至仿真截止时间 simDuration，累计最后一段状态持续时间（保留未完成任务）
-    var T = cfg.simDuration;
+    // 截断至实际仿真截止时间（若提前终止，仅计算实际已执行时间 sim.now，不虚构剩余时间）
+    var isCompleted = sim.terminationReason === 'completed';
+    var T = isCompleted ? cfg.simDuration : sim.now;
     var totalProduced = 0;
     var totalStarvedTime = 0;
     var totalFailedTime = 0;
+    var totalRecoveringTime = 0;
     var totalProducingTime = 0;
     var machineOutputs = [];
     var endEmptyBacklog = 0;
@@ -1212,6 +1338,7 @@
       totalProducingTime += mEnd.stateDurations.PRODUCING;
       totalStarvedTime += mEnd.stateDurations.STARVED;
       totalFailedTime += mEnd.stateDurations.FAILED;
+      totalRecoveringTime += mEnd.stateDurations.RECOVERING;
       endEmptyBacklog += mEnd.emptyBuffer.length;
       machineOutputs.push({
         id: mEnd.id,
@@ -1220,6 +1347,7 @@
         producingTime: mEnd.stateDurations.PRODUCING,
         starvedTime: mEnd.stateDurations.STARVED,
         failedTime: mEnd.stateDurations.FAILED,
+        recoveringTime: mEnd.stateDurations.RECOVERING,
         fullBufferCount: mEnd.fullBuffer.length,
         emptyBufferCount: mEnd.emptyBuffer.length,
         stateAtEnd: mEnd.state
@@ -1276,6 +1404,9 @@
 
     return {
       ok: true,
+      completed: isCompleted,
+      actualEndTime: T,
+      plannedDuration: cfg.simDuration,
       config: cfg,
       policy: cfg.policy,
       terminationReason: sim.terminationReason,
@@ -1285,6 +1416,7 @@
         producingTime: totalProducingTime,
         starvedTime: totalStarvedTime,
         failedTime: totalFailedTime,
+        recoveringTime: totalRecoveringTime,
         machineOutputs: machineOutputs,
         vehicleMovingTime: totalMovingTime,
         vehicleServiceTime: totalServiceTime,
@@ -1339,6 +1471,8 @@
     var sharedFaults = generateExogenousFaults(cfg);
     var policies = ['fixed-cycle', 'urgent-starvation', 'dynamic-priority'];
     var results = {};
+    var allCompleted = true;
+    var incompletePolicies = [];
     for (var i = 0; i < policies.length; i++) {
       var pOpts = Object.assign({}, opts || {}, {
         policy: policies[i],
@@ -1346,10 +1480,16 @@
       });
       var r = runSimulation(pOpts);
       if (!r.ok) return r;
+      if (!r.completed) {
+        allCompleted = false;
+        incompletePolicies.push(policies[i]);
+      }
       results[policies[i]] = r;
     }
     return {
       ok: true,
+      comparable: allCompleted,
+      incompletePolicies: incompletePolicies,
       scenarioId: cfg.scenarioId,
       config: cfg,
       exogenousFaults: sharedFaults,

@@ -390,24 +390,31 @@
       var run = activeRun();
       if (!cmp || !run || state.invalid) return;
 
-      var rF = cmp.results['fixed-cycle'].metrics;
-      var rU = cmp.results['urgent-starvation'].metrics;
-      var rD = cmp.results['dynamic-priority'].metrics;
+      var rF = cmp.results['fixed-cycle'];
+      var rU = cmp.results['urgent-starvation'];
+      var rD = cmp.results['dynamic-priority'];
+      var mF = rF.metrics, mU = rU.metrics, mD = rD.metrics;
 
       var rows = [
-        ['实际完成产量（件）', rF.totalProduced, rU.totalProduced, rD.totalProduced],
-        ['缺料停机总时间（s）', fmt(rF.starvedTime, 1), fmt(rU.starvedTime, 1), fmt(rD.starvedTime, 1)],
-        ['故障停机总时间（s）', fmt(rF.failedTime, 1), fmt(rU.failedTime, 1), fmt(rD.failedTime, 1)],
-        ['正常生产时间（s）', fmt(rF.producingTime, 1), fmt(rU.producingTime, 1), fmt(rD.producingTime, 1)],
-        ['车辆忙碌率（含等站台）', fmtPct(rF.vehicleBusyRate), fmtPct(rU.vehicleBusyRate), fmtPct(rD.vehicleBusyRate)],
-        ['有效服务利用率（不含等待）', fmtPct(rF.vehicleEffectiveRate), fmtPct(rU.vehicleEffectiveRate), fmtPct(rD.vehicleEffectiveRate)],
-        ['共享资源等待时间（s）', fmt(rF.vehicleWaitResourceTime, 1), fmt(rU.vehicleWaitResourceTime, 1), fmt(rD.vehicleWaitResourceTime, 1)],
-        ['已完成任务 / 空料回收数', rF.completedTasks + ' / ' + rF.emptyReturnedCount, rU.completedTasks + ' / ' + rU.emptyReturnedCount, rD.completedTasks + ' / ' + rD.emptyReturnedCount],
-        ['期末空料积压 / 未完成任务', rF.endEmptyBacklog + ' / ' + rF.pendingTasks, rU.endEmptyBacklog + ' / ' + rU.pendingTasks, rD.endEmptyBacklog + ' / ' + rD.pendingTasks],
-        ['期末等待债务（s）', fmt(rF.pendingWaitDebt, 1), fmt(rU.pendingWaitDebt, 1), fmt(rD.pendingWaitDebt, 1)],
-        ['硬约束违规 / 载具守恒', rF.hardConstraintViolations + ' / ' + (rF.carrierConservationOk ? 'OK' : 'ERR'),
-          rU.hardConstraintViolations + ' / ' + (rU.carrierConservationOk ? 'OK' : 'ERR'),
-          rD.hardConstraintViolations + ' / ' + (rD.carrierConservationOk ? 'OK' : 'ERR')]
+        ['完成状态 / 实际时长 (s)',
+          (rF.completed ? '已完成' : '提前终止(' + rF.terminationReason + ')') + ' / ' + fmt(rF.actualEndTime, 1),
+          (rU.completed ? '已完成' : '提前终止(' + rU.terminationReason + ')') + ' / ' + fmt(rU.actualEndTime, 1),
+          (rD.completed ? '已完成' : '提前终止(' + rD.terminationReason + ')') + ' / ' + fmt(rD.actualEndTime, 1)],
+        ['实际完成产量（件）', mF.totalProduced, mU.totalProduced, mD.totalProduced],
+        ['缺料停机总时间（s）', fmt(mF.starvedTime, 1), fmt(mU.starvedTime, 1), fmt(mD.starvedTime, 1)],
+        ['故障停机 / 恢复时间（s）', fmt(mF.failedTime, 1) + ' / ' + fmt(mF.recoveringTime, 1),
+          fmt(mU.failedTime, 1) + ' / ' + fmt(mU.recoveringTime, 1),
+          fmt(mD.failedTime, 1) + ' / ' + fmt(mD.recoveringTime, 1)],
+        ['正常生产时间（s）', fmt(mF.producingTime, 1), fmt(mU.producingTime, 1), fmt(mD.producingTime, 1)],
+        ['车辆忙碌率（含等站台）', fmtPct(mF.vehicleBusyRate), fmtPct(mU.vehicleBusyRate), fmtPct(mD.vehicleBusyRate)],
+        ['有效服务利用率（不含等待）', fmtPct(mF.vehicleEffectiveRate), fmtPct(mU.vehicleEffectiveRate), fmtPct(mD.vehicleEffectiveRate)],
+        ['共享资源等待时间（s）', fmt(mF.vehicleWaitResourceTime, 1), fmt(mU.vehicleWaitResourceTime, 1), fmt(mD.vehicleWaitResourceTime, 1)],
+        ['已完成任务 / 空料回收数', mF.completedTasks + ' / ' + mF.emptyReturnedCount, mU.completedTasks + ' / ' + mU.emptyReturnedCount, mD.completedTasks + ' / ' + mD.emptyReturnedCount],
+        ['期末空料积压 / 未完成任务', mF.endEmptyBacklog + ' / ' + mF.pendingTasks, mU.endEmptyBacklog + ' / ' + mU.pendingTasks, mD.endEmptyBacklog + ' / ' + mD.pendingTasks],
+        ['期末等待债务（s）', fmt(mF.pendingWaitDebt, 1), fmt(mU.pendingWaitDebt, 1), fmt(mD.pendingWaitDebt, 1)],
+        ['硬约束违规 / 载具守恒', mF.hardConstraintViolations + ' / ' + (mF.carrierConservationOk ? 'OK' : 'ERR'),
+          mU.hardConstraintViolations + ' / ' + (mU.carrierConservationOk ? 'OK' : 'ERR'),
+          mD.hardConstraintViolations + ' / ' + (mD.carrierConservationOk ? 'OK' : 'ERR')]
       ];
       var tbody = $('agvCompareBody');
       if (tbody) {
@@ -418,7 +425,10 @@
 
       var note = $('agvCompareNote');
       if (note) {
-        note.textContent = '外生故障数：' + cmp.exogenousFaults.length +
+        var prefix = cmp.comparable
+          ? '三策略均正常完成至计划截止时间，可直接对比。'
+          : '警告：部分策略提前终止（' + cmp.incompletePolicies.join(', ') + '），统计仅截断至实际执行时间，不可直接对比！';
+        note.textContent = prefix + ' 外生故障数：' + cmp.exogenousFaults.length +
           '；当前查看策略事件总数：' + run.eventCount + '（终止状态：' + run.terminationReason + '）。';
       }
 
@@ -648,6 +658,9 @@
       invalid: _current.invalid,
       dirty: _current.dirty,
       lastError: _current.lastError,
+      comparable: _current.comparison ? _current.comparison.comparable : null,
+      completed: r ? r.completed : null,
+      actualEndTime: r ? r.actualEndTime : null,
       totalProduced: r ? r.metrics.totalProduced : null,
       hardConstraintViolations: r ? r.metrics.hardConstraintViolations : null,
       carrierConservationOk: r ? r.metrics.carrierConservationOk : null,

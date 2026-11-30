@@ -157,10 +157,27 @@ async function waitForCachedAssets(page, urls, timeoutMs) {
       const st = await getState(p1);
       const extraOk = (scId === 'fault-recovery' ? st.failedTime > 0 : true) &&
         (scId === 'dock-congestion' ? st.vehicleWaitResourceTime > 0 : true);
-      check('A2 场景 ' + scId + ' 仿真完成、零违规、载具守恒',
+      check('A2 场景 ' + scId + ' 仿真完成、可比较、零违规、载具守恒',
+        st.completed === true && st.comparable === true &&
         st.hardConstraintViolations === 0 && st.carrierConservationOk && st.totalProduced > 0 && extraOk,
-        JSON.stringify({ prod: st.totalProduced, failT: st.failedTime, waitT: st.vehicleWaitResourceTime }));
+        JSON.stringify({ comp: st.completed, cmp: st.comparable, prod: st.totalProduced, failT: st.failedTime, waitT: st.vehicleWaitResourceTime }));
     }
+
+    // ---------------------------------------------------------------- A2.B 提前终止不可比较状态验证
+    const earlyCheck = await p1.evaluate(() => {
+      const cmp = window.AgvScheduling.comparePolicies({
+        machineCount: 4, vehicleCount: 2, carrierPoolSize: 10, cycleTime: 0.5, travelTime: 1,
+        loadUnloadTime: 0.2, replenishTime: 0.2, simDuration: 1000, maxEvents: 60
+      });
+      return {
+        comparable: cmp.comparable,
+        incompleteCount: cmp.incompletePolicies.length,
+        endT: cmp.results['fixed-cycle'].actualEndTime
+      };
+    });
+    check('A2.B 提前终止策略返回 comparable=false 且截断 actualEndTime',
+      earlyCheck.comparable === false && earlyCheck.incompleteCount > 0 && earlyCheck.endT < 1000,
+      JSON.stringify(earlyCheck));
 
     // ---------------------------------------------------------------- A3 三策略切换、评分解释、图表与日志
     await selectScene(p1, 'unbalanced');

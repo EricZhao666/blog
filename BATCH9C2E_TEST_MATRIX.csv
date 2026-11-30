@@ -18,3 +18,5 @@ B-06,视口/深色/快速切页,agv-scheduling,390/768/1440无溢出+深色对�
 B-07,双脚本加载降级,agv-scheduling,分别阻断agv-scheduling.js与demo.js,两脚本单独404均显示加载失败与重试提示,browser,chromium,2,PASS,A7.*
 B-08,SW缓存与离线重载,agv-scheduling,等待双脚本进入Cache Storage后离线重载,真实缓存等待通过；离线重载仿真可用,browser,chromium,2,PASS,A8.1-A8.2
 B-09,三引擎兼容,agv-scheduling,Chromium + Firefox + WebKit本地全测,三引擎全通过；未安装可选引擎按SKIP处理,browser,chromium+firefox+webkit,2,PASS,A9.*
+M-11,Batch 9C-2E-R 数学边界,agv-scheduling-math,5场景全完成/提前终止/6项独立负向/恢复时间/零剩余/重叠/200组随机,5场景comparable=true；提前终止actualEndTime截断；6类违规单独捕获；rec=2s守恒；200×3=600次仿真零违规,node,node,12,PASS,M11.1-M11.7
+B-10,提前终止不可比,agv-scheduling,comparable=false 与 actualEndTime 截断校验,验证未完成策略明确标记不可比较且统计截断至实际时间,browser,chromium,1,PASS,A2.B

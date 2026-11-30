@@ -98,13 +98,13 @@ const near = (a, b, eps) => Math.abs(a - b) <= (eps === undefined ? 1e-9 : eps);
 
 // ---------------------------------------------------------------- M4 事件边界
 {
-  // 同时刻故障与周期完成：cycleTime=10，t=10 发生故障，故障优先级高于周期完成，t=10 不计产量
+  // 同时刻故障与周期完成：cycleTime=10，t=10 发生故障（持续6s），故障优先级高于周期完成，t=15 仍在故障期且产量=0
   const tieFault = AGV.runSimulation({
     machineCount: 1, vehicleCount: 1, vehicleCapacity: 1, machineBufferCap: 1,
     carrierPoolSize: 1, warehouseDockCap: 1, travelTime: 2, loadUnloadTime: 1,
     replenishTime: 1, cycleTime: 10, cycleTimes: [10], unitsPerCarrier: 2,
     simDuration: 15, seed: 9, initialMachineFull: 1, policy: 'fixed-cycle',
-    exogenousFaults: [{ machineId: 0, startTime: 10, duration: 5 }]
+    exogenousFaults: [{ machineId: 0, startTime: 10, duration: 6 }]
   });
   check('M4.1 同时刻故障优先于周期完成：t=10 故障不误计产量',
     tieFault.ok && tieFault.metrics.totalProduced === 0 && near(tieFault.metrics.failedTime, 5),
@@ -240,6 +240,162 @@ const near = (a, b, eps) => Math.abs(a - b) <= (eps === undefined ? 1e-9 : eps);
   check('M10.4 未知策略被拒绝', !AGV.runSimulation({ policy: 'unknown' }).ok);
 }
 
-console.log('\n合计 ' + (pass + fail) + ' 项，PASS ' + pass + '，FAIL ' + fail);
-if (failures.length) console.log('失败项：' + failures.join(' / '));
+// ---------------------------------------------------------------- M11 Batch 9C-2E-R：浮点近邻、提前终止、载具归属负向、恢复时长、重叠故障与 200 组随机
+{
+  // 11.1 五个预设场景全部正常完成且可比（重点验证 fault-recovery 不再 zero-time-loop）
+  let allScOk = true;
+  let allScErr = '';
+  for (const sc of AGV.scenarioList()) {
+    const cmp = AGV.comparePolicies(sc.params);
+    if (!cmp.ok || !cmp.comparable) {
+      allScOk = false; allScErr = sc.id + ' comparable=' + cmp.comparable; break;
+    }
+    const failTimes = ['fixed-cycle', 'urgent-starvation', 'dynamic-priority'].map(p => cmp.results[p].metrics.failedTime);
+    if (!near(failTimes[0], failTimes[1]) || !near(failTimes[1], failTimes[2])) {
+      allScOk = false; allScErr = sc.id + ' failTimes=' + JSON.stringify(failTimes); break;
+    }
+    for (const p of ['fixed-cycle', 'urgent-starvation', 'dynamic-priority']) {
+      const r = cmp.results[p];
+      if (!r.completed || r.terminationReason !== 'completed' || !near(r.actualEndTime, r.plannedDuration)) {
+        allScOk = false; allScErr = sc.id + '/' + p + ' term=' + r.terminationReason; break;
+      }
+    }
+  }
+  check('M11.1 五个预设场景全部三策略正常完成、外生故障时长一致且可比', allScOk, allScErr || '5/5');
+
+  // 11.2 提前终止结果不可比较且不虚构剩余时间
+  const earlyCmp = AGV.comparePolicies({
+    machineCount: 4, vehicleCount: 2, carrierPoolSize: 10, cycleTime: 0.5, travelTime: 1,
+    loadUnloadTime: 0.2, replenishTime: 0.2, simDuration: 1000, maxEvents: 60
+  });
+  const earlyR = earlyCmp.results['fixed-cycle'];
+  const earlyM0 = earlyR.metrics.machineOutputs[0];
+  const earlySumM = earlyM0.producingTime + earlyM0.starvedTime + earlyM0.failedTime + earlyM0.recoveringTime;
+  check('M11.2 提前终止：completed=false, comparable=false, actualEndTime<1000 且状态时长=actualEndTime',
+    !earlyR.completed && !earlyCmp.comparable && earlyR.actualEndTime < 1000 && near(earlySumM, earlyR.actualEndTime, 1e-6),
+    JSON.stringify({ comp: earlyR.completed, cmpOk: earlyCmp.comparable, endT: earlyR.actualEndTime, sumM: earlySumM }));
+
+  // 11.3 单独负向测试验证每种载具归属/任务预留/站台违规均可被精确捕获
+  const baseSim = () => ({
+    config: { carrierPoolSize: 1, vehicleCapacity: 1, machineBufferCap: 2, warehouseDockCap: 1 },
+    carriers: [{ id: 0, state: 'MACHINE_FULL_BUFFER', locationType: 'machine', locationId: 0, reservedByTaskId: null }],
+    vehicles: [{ id: 0, cargo: [], taskId: null }],
+    machines: [
+      { id: 0, fullBuffer: [0], emptyBuffer: [], consumingCarrierId: null, reservedFullSlots: 0, state: 'PRODUCING', cycleActive: true },
+      { id: 1, fullBuffer: [], emptyBuffer: [], consumingCarrierId: null, reservedFullSlots: 0, state: 'STARVED', cycleActive: false }
+    ],
+    dockInUse: 0,
+    dockHolders: 0,
+    activeTasks: {}
+  });
+  const sDup = baseSim(); sDup.machines[1].fullBuffer = [0];
+  check('M11.3a 负向：两机台同时持有同一载具 [0] 被 duplicate-carrier-container 捕获',
+    !AGV.verifyInvariants(sDup).ok && AGV.verifyInvariants(sDup).violations.includes('duplicate-carrier-container:0'));
+
+  const sLoc = baseSim(); sLoc.carriers[0].locationId = 1;
+  check('M11.3b 负向：载具 locationId 与所在容器不一致被 carrier-container-state-mismatch 捕获',
+    !AGV.verifyInvariants(sLoc).ok && AGV.verifyInvariants(sLoc).violations.includes('carrier-container-state-mismatch:0'));
+
+  const sOrph = baseSim(); sOrph.machines[0].fullBuffer = [];
+  check('M11.3c 负向：非仓库载具无真实容器被 orphan-non-warehouse-carrier 捕获',
+    !AGV.verifyInvariants(sOrph).ok && AGV.verifyInvariants(sOrph).violations.includes('orphan-non-warehouse-carrier:0'));
+
+  const sSlot = baseSim(); sSlot.machines[0].reservedFullSlots = 1;
+  check('M11.3d 负向：reservedFullSlots 与活动配送任务不一致被 reserved-full-slots-mismatch 捕获',
+    !AGV.verifyInvariants(sSlot).ok && AGV.verifyInvariants(sSlot).violations.includes('reserved-full-slots-mismatch:0'));
+
+  const sVehTask = baseSim(); sVehTask.vehicles[0].taskId = 'T_NONE';
+  check('M11.3e 负向：车辆指向不存在任务被 vehicle-task-mismatch 捕获',
+    !AGV.verifyInvariants(sVehTask).ok && AGV.verifyInvariants(sVehTask).violations.includes('vehicle-task-mismatch:0'));
+
+  const sDock = baseSim(); sDock.dockInUse = 1; sDock.dockHolders = 0;
+  check('M11.3f 负向：站台占用与持有者不一致被 dock-holder-mismatch 捕获',
+    !AGV.verifyInvariants(sDock).ok && AGV.verifyInvariants(sDock).violations.includes('dock-holder-mismatch:0!=1'));
+
+  // 11.4 非零 recoveryTime 统计守恒（18 + 0 + 10 + 2 = 30s）
+  const recSim = AGV.runSimulation({
+    machineCount: 1, vehicleCount: 1, carrierPoolSize: 2, initialMachineFull: 1,
+    cycleTime: 10, cycleTimes: [10], unitsPerCarrier: 5, simDuration: 30, recoveryTime: 2,
+    exogenousFaults: [{ machineId: 0, startTime: 4, duration: 10 }]
+  });
+  check('M11.4 非零 recoveryTime=2：producing=18, failed=10, recovering=2, 合计=30s',
+    recSim.ok && recSim.completed && near(recSim.metrics.producingTime, 18) &&
+    near(recSim.metrics.failedTime, 10) && near(recSim.metrics.recoveringTime, 2) &&
+    near(recSim.metrics.starvedTime, 0),
+    JSON.stringify({
+      prod: recSim.metrics.producingTime, fail: recSim.metrics.failedTime,
+      rec: recSim.metrics.recoveringTime, starved: recSim.metrics.starvedTime
+    }));
+
+  // 11.5 故障发生在周期恰好剩余 0 的边界（t=10 故障，t=15 恢复后立即完成第 1 件，t=25 完成第 2 件）
+  const zeroRemSim = AGV.runSimulation({
+    machineCount: 1, vehicleCount: 1, carrierPoolSize: 2, initialMachineFull: 1,
+    cycleTime: 10, cycleTimes: [10], unitsPerCarrier: 5, simDuration: 25, recoveryTime: 0,
+    exogenousFaults: [{ machineId: 0, startTime: 10, duration: 5 }]
+  });
+  check('M11.5 剩余周期=0 边界：t=15 恢复后不重算完整周期，t=25 产量=2',
+    zeroRemSim.ok && zeroRemSim.metrics.totalProduced === 2 && near(zeroRemSim.metrics.failedTime, 5),
+    JSON.stringify({ prod: zeroRemSim.metrics.totalProduced, fail: zeroRemSim.metrics.failedTime }));
+
+  // 11.6 重叠故障区间合并：[4,14] 与 [10,18] 合并为 [4,18] -> failedTime=14
+  const ovSim = AGV.runSimulation({
+    machineCount: 1, vehicleCount: 1, carrierPoolSize: 2, initialMachineFull: 1,
+    cycleTime: 10, cycleTimes: [10], unitsPerCarrier: 5, simDuration: 30, recoveryTime: 0,
+    exogenousFaults: [{ machineId: 0, startTime: 4, duration: 10 }, { machineId: 0, startTime: 10, duration: 8 }]
+  });
+  check('M11.6 重叠故障区间正确合并：failedTime=14',
+    ovSim.ok && near(ovSim.metrics.failedTime, 14) && ovSim.metrics.hardConstraintViolations === 0,
+    String(ovSim.metrics.failedTime));
+
+  // 11.7 200 组固定种子随机配置 × 3 策略（600 次仿真）全面验收
+  let seed200 = 20261130;
+  const rnd200 = () => { seed200 = (seed200 * 1664525 + 1013904223) >>> 0; return seed200 / 4294967296; };
+  let r200Ok = true;
+  let r200Err = '';
+  for (let i = 0; i < 200; i++) {
+    const cfg = {
+      machineCount: 1 + Math.floor(rnd200() * 7),
+      vehicleCount: 1 + Math.floor(rnd200() * 2),
+      vehicleCapacity: 1 + Math.floor(rnd200() * 2),
+      machineBufferCap: 1 + Math.floor(rnd200() * 3),
+      carrierPoolSize: 2 + Math.floor(rnd200() * 16),
+      warehouseDockCap: 1 + Math.floor(rnd200() * 2),
+      travelTime: 0.8 + rnd200() * 5,
+      loadUnloadTime: 0.3 + rnd200() * 2.5,
+      replenishTime: 0.3 + rnd200() * 3,
+      cycleTime: 1.5 + rnd200() * 7,
+      recoveryTime: rnd200() < 0.3 ? 1.5 : 0,
+      unitsPerCarrier: 1 + Math.floor(rnd200() * 4),
+      simDuration: 40 + Math.floor(rnd200() * 100),
+      seed: 3000 + i,
+      initialMachineFull: rnd200() < 0.5 ? 0 : 1,
+      faultProfile: rnd200() < 0.5 ? 'random' : 'none'
+    };
+    const cmp = AGV.comparePolicies(cfg);
+    if (!cmp.ok || !cmp.comparable) {
+      r200Ok = false; r200Err = 'incomplete at i=' + i + ' (' + JSON.stringify(cmp.incompletePolicies) + ')'; break;
+    }
+    for (const pName of ['fixed-cycle', 'urgent-starvation', 'dynamic-priority']) {
+      const r = cmp.results[pName];
+      const m = r.metrics;
+      if (!r.completed || r.terminationReason !== 'completed' || m.hardConstraintViolations !== 0 || !m.carrierConservationOk) {
+        r200Ok = false; r200Err = 'fail at i=' + i + '/' + pName; break;
+      }
+      for (const mo of m.machineOutputs) {
+        if (!near(mo.producingTime + mo.starvedTime + mo.failedTime + mo.recoveringTime, r.actualEndTime, 1e-6)) {
+          r200Ok = false; r200Err = 'machine time sum at i=' + i + '/' + pName; break;
+        }
+      }
+      const vSum = m.vehicleIdleTime + m.vehicleMovingTime + m.vehicleServiceTime + m.vehicleWaitResourceTime;
+      if (!near(vSum, cfg.vehicleCount * r.actualEndTime, 1e-6)) {
+        r200Ok = false; r200Err = 'vehicle time sum at i=' + i + '/' + pName; break;
+      }
+    }
+    if (!r200Ok) break;
+  }
+  check('M11.7 200 组固定种子随机配置 × 3 策略（600 次仿真）全部正常完成、零违规且统计守恒', r200Ok, r200Err || '600/600');
+}
+
+console.log('\n[9C-2E-R] 扩展后合计 ' + (pass + fail) + ' 项，PASS ' + pass + '，FAIL ' + fail);
+if (failures.length) console.log('扩展失败项：' + failures.join(' / '));
 process.exit(fail ? 1 : 0);

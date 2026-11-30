@@ -66,3 +66,12 @@
 - **利用率口径**：
   - 车辆忙碌率 = $(N_{\text{veh}} T_{\text{sim}} - T_{\text{IDLE}}) / (N_{\text{veh}} T_{\text{sim}})$（含等待共享站台时间）
   - 有效服务利用率 = $(T_{\text{MOVING}} + T_{\text{LOADING}} + T_{\text{UNLOADING}} + T_{\text{RETURNING}}) / (N_{\text{veh}} T_{\text{sim}})$（不含等待拥堵时间）
+
+---
+
+## 6. 精确时间语义、提前终止与恢复状态口径（Batch 9C-2E-R）
+
+- **精确同刻判断**：`DISPATCH_TRIGGER` 的让出与冗余清理、零时间循环保护均采用严格精确相等（`===`），避免浮点近邻时间（如 `28.899999999999995` 与 `28.9`）被误判为同刻而触发伪 `zero-time-loop`。
+- **提前终止截断**：若仿真因 `event-limit` 或 `zero-time-loop` 提前结束，`completed = false`、`actualEndTime = sim.now`（不补齐至 `plannedDuration`），且 `comparePolicies` 返回 `comparable = false`，禁止将未完成策略纳入正常性能对比。
+- **故障恢复时间与重叠区间**：`recoveringTime` 纳入互斥机台状态统计（`producingTime + starvedTime + failedTime + recoveringTime === actualEndTime`）；同一机台的重叠故障区间先合并后再注入；通过 `hasPausedCycle` 标志精确区分 `remainingCycleTime === 0` 的暂停周期与新周期。
+- **物理容器与预留一致性**：`verifyInvariants` 逐一核对非仓库载具的唯一物理容器归属、`state/locationType/locationId` 一致性、车辆与活动任务 1:1 映射、`reservedFullSlots` 一致性及共享站台 `dockHolders === dockInUse`。
