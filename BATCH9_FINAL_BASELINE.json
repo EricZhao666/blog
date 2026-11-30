@@ -1,0 +1,93 @@
+{
+  "schema": "batch9-final-baseline-v1",
+  "generatedAt": "2026-11-30T17:42:00+08:00",
+  "branch": "chore/batch9-final-release-validation",
+  "baseMainSha": "ef6753d6788d9bc5b8c5d5d9500deda177e414c1",
+  "environment": {
+    "os": "Microsoft Windows 11 (10.0.26300, x64)",
+    "cpu": "Intel(R) Core(TM) i7-14650HX (16 cores / 24 threads)",
+    "memoryGb": 15.73,
+    "node": "v22.23.5",
+    "python": "3.12.7",
+    "playwright": "1.64.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "ciRunner": "ubuntu-24.04"
+  },
+  "serviceWorker": {
+    "cacheVersion": "2026-11-30-3",
+    "requiredAssetsCount": 8,
+    "firstScreenAssetsCount": 7,
+    "optionalAssetsCount": 27
+  },
+  "contentInventory": {
+    "posts": 18,
+    "courses": 45,
+    "notesHtml": 15,
+    "papers": 32,
+    "learningMaterials": 74,
+    "codeLibraries": 6,
+    "codeFiles": 7799,
+    "projects": 6,
+    "labs": 9,
+    "labNavLinks": 10,
+    "staticMetaRoutes": 19,
+    "knowledgeGraph": {
+      "nodes": 195,
+      "explicitEdges": 6,
+      "seriesEdges": 4,
+      "unresolvedLinks": 0
+    }
+  },
+  "keyAssetSizesBytes": {
+    "index.html": 5776,
+    "css/style.css": 172613,
+    "sw.js": 23279,
+    "js/app.js": 394502,
+    "js/data.js": 8010,
+    "js/knowledge.js": 80089,
+    "js/related.js": 18369,
+    "js/knowledge-graph.js": 10520,
+    "js/codefiles.js": 380654,
+    "data/search-index.json": 106904,
+    "data/content-links.json": 76230
+  },
+  "testRegression": {
+    "registeredSuites": 96,
+    "mode": "serial (workers=1)",
+    "pass": 96,
+    "fail": 0,
+    "skip": 0,
+    "blocked": 0,
+    "wallSeconds": 956.6,
+    "categorySeconds": {
+      "browser": 666.6,
+      "jsdom": 202.4,
+      "python": 83.3
+    },
+    "residualProcesses": 0,
+    "residualLocks": 0
+  },
+  "performanceMedians": {
+    "source": "tests/perf/reports/baseline.json",
+    "coldHomeDesktop": { "fcpMs": 180, "lcpMs": 184, "cls": 0, "requests": 11 },
+    "coldHomeMobileShaped": { "fcpMs": 3240, "lcpMs": 7344, "cls": 0.14, "requests": 11 },
+    "warmHomeDesktop": { "fcpMs": 32, "lcpMs": 44, "cls": 0.11, "requests": 11 },
+    "warmHomeMobileShaped": { "fcpMs": 212, "lcpMs": 260, "cls": 0, "requests": 11 },
+    "longPostDesktop": { "fcpMs": 136, "lcpMs": 192, "cls": 0.11, "requests": 17 },
+    "longPostMobileShaped": { "fcpMs": 212, "lcpMs": 1212, "cls": 0.18, "requests": 17 },
+    "searchFirstFinalDesktopMs": 193.9,
+    "searchFirstFinalMobileMs": 217,
+    "routeLoopRenderMedianDesktopMs": 2.2,
+    "routeLoopRenderMedianMobileMs": 8.7
+  },
+  "knownLimitations": [
+    "部分恰好 180° 手眼标定相对运动组合因四元数符号歧义返回 rotation-sign-ambiguous 并拒绝输出。",
+    "AGV/RGV 调度仅实现任务级资源互斥预留，不含物理道路防碰撞与交叉口死锁控制。",
+    "九大工程实验室均采用合成教学数据，不代表真实工厂或硬件系统验证结果。",
+    "notes/*.html 历史静态页保持独立静态生成与既有样式。"
+  ]
+}

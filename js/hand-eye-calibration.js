@@ -875,9 +875,12 @@
       } else if (outlierCount === 0) {
         incReasons.push('观测之间不存在一致的刚体关系（对应关系错误或数据非刚性）。');
       }
+      var incPrefix = incCode === 'rotation-sign-ambiguous'
+        ? '180° 旋转符号歧义，拒绝输出完整标定：'
+        : '数据不一致，拒绝输出完整标定：';
       return {
         ok: false, code: incCode, level: 'unobservable',
-        message: '数据不一致，拒绝输出完整标定：' + incReasons[0],
+        message: incPrefix + incReasons[0],
         reasons: incReasons,
         X: null,
         quality: quality,
