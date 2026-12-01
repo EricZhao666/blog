@@ -3,7 +3,7 @@
 - **执行日期**：2026-12-01
 - **基线提交**：`51b712b`（`main`，含 PR #48）
 - **工作分支**：`content/r1-robotics-embodied-ai`
-- **交付状态**：`CONTENT_R1_PR_READY`
+- **交付状态**：`CONTENT_R1R_PR_READY`（含 Content-R1-R 稳定 ID 契约与技术内容修订）
 
 ---
 
@@ -11,7 +11,7 @@
 
 | 内容类型 | 基线规模（PR #48） | 本轮增量 | 交付规模 | 核实来源 |
 | --- | ---: | ---: | ---: | --- |
-| 技术文章 | 18 | +12（另修订 8 篇） | **30**（154,068 字符） | `build_content.py --check` / `js/data.js` |
+| 技术文章 | 18 | +12（另修订 8 篇 + R1-R 修订 4 篇） | **30**（154,475 字符） | `build_content.py --check` / `js/data.js` |
 | 论文条目 | 32 | +30（`pub-*` 公开源） | **62**（32 Zotero + 30 公开） | `public_papers.py --check` / `js/papers.js` |
 | 学习资料 | 74 | 0（完整保留） | **74**（`lm-000001`–`lm-000074`） | `test22_registry_consistency.py` |
 | 课程 / 静态笔记页 | 45 / 15 | 0 | **45 / 15** | `js/courses.js` / `notes/` |
@@ -56,10 +56,10 @@
 ### 3.2 ID 命名、去重、深链接与迁移兼容风险
 
 1. **ID 命名隔离**：现有 Zotero 论文保留 `paper-<itemID>`（32 篇完整不动），学习资料保留 `lm-000001`–`lm-000074`（74 条完整不动）；公开增补文献使用独立前缀 `pub-<slug>`（匹配 `^pub-[a-z0-9][a-z0-9-]*$`），永不占用 `paper-N` 或 `lm-N` 号段。
-2. **去重优先级**：`scripts/public_papers.py::merge_papers()` 对标准化的 `arXiv ID`、`DOI`、`IEEE 文档号` 与标准化标题建索引。已有 `paper-74`（OpenVLA）、`paper-38`（FAST-LIO2）、`paper-41`（ORB-SLAM）、`paper-42`（VINS-Mono）保留原 ID；当未来本地 Zotero 导入同一文献并重扫时，Zotero `paper-<itemID>` 优先保留并自动跳过重复的 `pub-*` 条目。
-3. **生成器与构建行为**：`scripts/scan_papers.py` 仅在输出目标为仓库正式 `js/papers.js` 且未传入 `--no-public-papers` 时合并 `data/papers/public-papers.json`，不会干扰 `test21` 等临时目录隔离测试；无 Zotero 环境下 `python scripts/public_papers.py --sync` 会原样保留 `js/papers.js` 内的 `paper-*` 与 `LEARNING_MATERIALS`，仅同步 `pub-*` 并重算 `PAPER_CATEGORIES`。
-4. **知识图谱与深链接**：`scripts/content_links.py` 直接读取 `js/papers.js`，为 30 篇新论文生成 `paper:pub-*` 节点；站内深链接 `#/papers?kind=paper&target=pub-...` 经 `papers-deeplink` 与 `content-links` 验证可精确解析。
-5. **迁移兼容风险**：若站点所有者日后使用 `robotics_r1_papers.bib` 将某篇 `pub-*` 论文导入 Zotero 并重新全量扫描，该论文将切换为新的 `paper-<itemID>`；届时已发布的文章正文引用链接或用户浏览器 IndexedDB 收藏中指向旧 `pub-*` 的记录将失效（显示提示但不串项）。建议：（a）公开前沿论文长期通过 `data/papers/public-papers.json` 维护，不重复录入个人 Zotero；（b）若确需迁入 Zotero，可在替换前于站内正文链接同步更新目标 ID。
+2. **去重优先级与稳定 ID 契约（Content-R1-R 修订）**：`scripts/public_papers.py::merge_papers()` 对标准化 `arXiv ID`（限定 `arxiv.org` 路径/`arXiv:` 前缀与显式 `arxivId` 字段，避免误识别普通 URL/DOI 数字）、`DOI`、`IEEE 文档号` 与标准化标题建索引，并依据 `published_ids` 锁定已发布条目。已有 `paper-74`（OpenVLA）、`paper-38`（FAST-LIO2）、`paper-41`（ORB-SLAM）、`paper-42`（VINS-Mono）保留原 ID；已发布 `pub-*`（如 `pub-rt1-2022`）在未来被导入 Zotero 产生新 `paper-999` 时仍保留原 `pub-*` ID，不被覆盖；若两个冲突 ID 此前均已正式发布，则抛出 `PublicPapersError` 安全拒绝。
+3. **生成器统一与零破坏保护**：`scripts/scan_papers.py` 与 `scripts/public_papers.py` 统一复用 `render_papers_js()`，确保两者输出结构与文件头完全一致（`scan_papers.py` 执行后 `public_papers.py --check` 直接通过）。当现有 `js/papers.js` 已含 `pub-*` 条目时，若 `public-papers.json` 缺失/损坏或传入 `--no-public-papers`，`scan_papers.py` 直接中止并拒绝覆盖写入。
+4. **知识图谱与深链接**：`scripts/content_links.py` 直接读取 `js/papers.js`，为 30 篇新论文生成 `paper:pub-*` 节点；站内深链接 `#/papers?kind=paper&target=pub-...` 经 `papers-deeplink`（63/63）与 `content-links` 验证可精确解析。
+5. **迁移兼容说明**：`tests/test22_registry_consistency.py` 通过合成 Zotero fixture（不接触真实文献库）端到端验证了批量导入 `robotics_r1_papers.bib` 后 30 个 `pub-*` ID 与 `paper-74` 全部稳定保留、非重复 Zotero 新增正常入库、资料 ID `lm-*` 不变。
 
 ---
 
@@ -91,21 +91,21 @@
 ## 6. 知识图谱与 SW 变更
 
 - **知识图谱（`data/content-links.json`）**：节点 `195 → 237`（含 30 篇新 `paper:pub-*` 与 12 篇新 `post:*`），显式引用边 `6 → 219`，系列边 `4 → 50`，孤立节点 `183 → 164`，`unresolved = 0`、`invalidWikilinks = 0`。
-- **Service Worker（`sw.js`）**：因生产静态数据 `js/data.js`（位于 `REQUIRED_ASSETS` / `FIRST_SCREEN_ASSETS`）、`js/papers.js` 与 `data/content-links.json`（位于 `OPTIONAL_ASSETS`）发生实质内容更新，按架构契约将 `CACHE_VERSION` 由 `2026-11-30-3` 递增至 `2026-12-01-1`，并通过 `sw-consistency`（37/37）与 `sw-upgrade`（25/25）回归验证。
-- **测试套件适配修复（消除旧硬编码基线脆弱性）**：
-  - `tests/audit.js`：补充识别已注册的 `/lab/<slug>`、`/knowledge`、`/graph` 路由；
-  - `tests/test20_publish_search.js`：`pickMark()` 避开 Markdown 表格/加粗标记字符；
-  - `tests/test22_registry_consistency.py`：保留 32 篇 Zotero 论文与 74 条学习资料基线不变量，并新增 `public_papers` 一致性与去重断言（`A8`、`A9`）；
-  - `tests/test33_import_post.py`：改为相对基线文章数量校验 `+1` / `+2`；
-  - `tests/test60_knowledge_graph.js`、`tests/browser/graph-experience.spec.js`、`tests/browser/sw-upgrade.spec.js`：改为读取真实索引/生成后文章数，并将 `sw-upgrade` 的 `buildOldSite()` 返回语句移至写入旧 `sw.js` 之后、修复 `waitController()` 竞态。
+- **Service Worker（`sw.js`）**：因生产静态数据 `js/data.js`、`js/papers.js` 与 `data/content-links.json` 发生更新，按架构契约将 `CACHE_VERSION` 递增至 `2026-12-01-2`，并通过 `sw-consistency`（37/37）与 `sw-upgrade`（25/25）回归验证。
+- **Content-R1-R 技术内容与文献元数据修订**：
+  - **RT-2（`arXiv:2307.15818`）**：统一 `vla-evolution-rt1-to-pi07`、`vla-model-intro`、`vla-industrial-challenges` 与 `public-papers.json` 口径，明确覆盖 **PaLI-X 5B/55B** 与 **PaLM-E 12B**，并限定 `1–3 Hz`（55B）与 `~5 Hz`（5B）为论文多 TPU 云端部署条件下的推理速度；
+  - **GraspNet-1Billion（`pub-graspnet-1b-2020`）**：保留稳定 ID 不变，区分 CVPR 2020 正式会议版（`10.1109/CVPR42600.2020.01146`, 2020-06-14）与早期 2019-12 `arXiv:1912.13470` 预印本（题为 *GraspNet: A Large-Scale Clustered and Densely Annotated Dataset for Object Grasping*），同步更新 `public-papers.json`、`visual-grasping-graspnet-anygrasp-hand-eye` 与 `CONTENT_R1_SOURCE_REGISTER.csv`；
+  - **高风险数字核查**：`π₀.₇` 标注约 `5B` 参数量及尚未在 `openpi` 释放基础权重；`1–20` 小时真机微调数据建议明确限定为 `openpi` 单任务微调文档建议。
+- **测试套件适配修复**：
+  - `tests/test22_registry_consistency.py`：保留 32 篇 Zotero 与 74 条学习资料基线完整性验证（不作为未来扩充上限），新增 Section C（`C1`–`C11`，共 21 项断言）覆盖合成 Zotero 重复导入 BibTeX、OpenVLA `paper-74` 保留、已发布冲突拒绝、缺失/损坏/禁用源零破坏、`ARXIV_RE` 防误判、生成器一致性与重复构建幂等性。
 
 ---
 
 ## 7. 构建、定向测试与渲染验收
 
-完整构建校验及 **27 套定向回归测试全部通过（PASS 27 / FAIL 0 / SKIP 0 / BLOCKED 0）**，同时完成 12 篇新文章的真实 Chromium 浏览器逐篇加载抽查（0 JS 运行报错、0 未解析 WikiLink、0 原始 `$$` 泄漏）。详细逐套结果见 [CONTENT_R1_TEST_MATRIX.csv](CONTENT_R1_TEST_MATRIX.csv)。
+Content-R1-R 修订后重新执行 `public_papers.py --check`、`build_content.py --check` 及 **13 套受影响定向回归测试全部通过（8 套 Python/JSDOM + 5 套 JSDOM/Chromium 浏览器，PASS 13 / FAIL 0 / SKIP 0 / BLOCKED 0）**。详细逐套结果见 [CONTENT_R1_TEST_MATRIX.csv](CONTENT_R1_TEST_MATRIX.csv)。
 
-> **说明**：全量 96 套本地全跑未在本轮重复执行（如任务要求，其余非内容/实验室数学与独立模块套件交由 PR CI 全量回归执行）。
+> **说明**：全量 96 套本地全跑未在本轮重复执行，交由最新 PR CI 全量回归门禁执行。
 
 ---
 

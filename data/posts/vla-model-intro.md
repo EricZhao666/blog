@@ -40,7 +40,7 @@ action_tokens = tokenize_action(
 
 - **优势**: 继承了 VLM（PaLI-X 5B/55B、PaLM-E 12B）的常识推理能力
 - **突破**: 可以理解复杂指令（"拿那个不太像其他东西的物体"）
-- **代价与口径**: RT-2-PaLI-X (55B) 推理仅 **1–3 Hz**（5B 变体约 5 Hz），且模型权重与训练集未开源
+- **代价与口径**: 在论文多 TPU 云端部署条件下，RT-2-PaLI-X (55B) 推理仅 **1–3 Hz**（5B 变体约 **5 Hz**），且模型权重与训练集未开源
 
 ### 3. [OpenVLA](#/papers?kind=paper&target=paper-74) (Stanford / UC Berkeley 等, 2024, arXiv:2406.09246)
 
@@ -56,7 +56,7 @@ OpenVLA 是早期开源 VLA 的代表工作：
 | 模型 | 参数量 | 推理速度（含硬件/口径） | 开放范围 | 核心创新 |
 |------|--------|---------|------|---------|
 | RT-1 (`2212.06817`) | ~35M | 3 Hz（真机闭环） | 仅部分推理代码/框架 | EfficientNet-FiLM + TokenLearner |
-| RT-2 (`2307.15818`) | 5B / 55B (PaLI-X) | 1–3 Hz (55B) / ~5 Hz (5B) | 闭源（仅论文） | 动作即文本 token + VLM 共微调 |
+| RT-2 (`2307.15818`) | PaLI-X 5B/55B、PaLM-E 12B | 1–3 Hz (55B) / ~5 Hz (5B，论文部署条件) | 闭源（仅论文） | 动作即文本 token + VLM 共微调 |
 | OpenVLA (`2406.09246`) | 7B | ~6 Hz（RTX 4090, `bfloat16` 无量化） | 代码 MIT / 权重随 Llama-2 协议 | 双视觉编码器 + 开源可 LoRA 微调 |
 
 ## 实践建议

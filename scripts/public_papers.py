@@ -30,7 +30,10 @@ DEFAULT_PAPERS_JS = os.path.join(BASE_DIR, 'js', 'papers.js')
 
 PUB_ID_RE = re.compile(r'^pub-[a-z0-9][a-z0-9-]*$')
 ZOTERO_ID_RE = re.compile(r'^paper-\d+$')
-ARXIV_RE = re.compile(r'(\d{4}\.\d{4,5})(?:v\d+)?')
+ARXIV_URL_OR_PREFIX_RE = re.compile(
+    r'(?:arxiv\.org/(?:abs|pdf|html)/|arxiv:\s*)(\d{4}\.\d{4,5})(?:v\d+)?\b', re.I
+)
+ARXIV_BARE_RE = re.compile(r'^(\d{4}\.\d{4,5})(?:v\d+)?$', re.I)
 IEEE_DOC_RE = re.compile(r'ieeexplore\.ieee\.org/document/(\d+)', re.I)
 
 PAPER_EXPORT_FIELDS = (
@@ -48,11 +51,18 @@ class PublicPapersError(Exception):
     """公开文献源校验或合并错误。"""
 
 
-def normalize_arxiv_id(raw):
+def normalize_arxiv_id(raw, allow_bare=False):
     if not raw or not isinstance(raw, str):
         return ''
-    m = ARXIV_RE.search(raw.strip())
-    return m.group(1) if m else ''
+    s = raw.strip()
+    m = ARXIV_URL_OR_PREFIX_RE.search(s)
+    if m:
+        return m.group(1)
+    if allow_bare:
+        m = ARXIV_BARE_RE.match(s)
+        if m:
+            return m.group(1)
+    return ''
 
 
 def normalize_doi(raw):
@@ -72,7 +82,8 @@ def normalize_title(raw):
 def dedup_keys(paper):
     """返回用于跨源去重的标准化键集合（arXiv / DOI / IEEE doc / title）。"""
     keys = set()
-    ax = normalize_arxiv_id(paper.get('arxivId') or '') or normalize_arxiv_id(paper.get('url') or '')
+    ax = (normalize_arxiv_id(paper.get('arxivId') or '', allow_bare=True)
+          or normalize_arxiv_id(paper.get('url') or '', allow_bare=False))
     if ax:
         keys.add('arxiv:' + ax)
     doi = normalize_doi(paper.get('doi') or '')
@@ -145,30 +156,74 @@ def load_public_papers(path=DEFAULT_PUBLIC_JSON):
     return out
 
 
-def merge_papers(zotero_papers, public_papers):
-    """合并 Zotero 论文与公开文献源；Zotero 原 ID 优先，按 arXiv/DOI/title 去重。"""
-    merged = [project_paper(p) for p in zotero_papers]
-    used_ids = {p['id'] for p in merged}
-    used_keys = set()
-    for p in zotero_papers:
-        used_keys.update(dedup_keys(p))
+def merge_papers(zotero_papers, public_papers, published_ids=None):
+    """合并 Zotero 论文与公开文献源；已发布 ID 不可被跨源覆盖，按 arXiv/DOI/IEEE/title 去重。"""
+    pub_set = set(published_ids or [])
+    key_owner = {}
+    used_ids = set()
 
-    added = []
+    def _check_and_register(paper, strict_published_conflict=False):
+        pid = paper['id']
+        if pid in used_ids:
+            raise PublicPapersError('文献 ID 冲突：%s' % pid)
+        dkeys = dedup_keys(paper)
+        for k in sorted(dkeys):
+            if k in key_owner:
+                other_id = key_owner[k]
+                if strict_published_conflict and pid in pub_set and other_id in pub_set:
+                    raise PublicPapersError(
+                        '两个已发布文献发生跨源冲突：%s 与 %s（同键 %s）' % (other_id, pid, k)
+                    )
+                return False, k
+        used_ids.add(pid)
+        for k in dkeys:
+            key_owner[k] = pid
+        return True, ''
+
+    # 1. 先锁定所有已发布的 Zotero 条目（例如 paper-74 OpenVLA）
+    kept_zotero_ids = set()
+    for p in zotero_papers:
+        if p['id'] in pub_set:
+            ok, _ = _check_and_register(p, strict_published_conflict=True)
+            if ok:
+                kept_zotero_ids.add(p['id'])
+
+    # 2. 再锁定所有已发布的 pub-* 条目（例如 pub-rt1-2022），若与已发布 Zotero 冲突则安全拒绝
+    kept_pub_ids = set()
     skipped = []
     for pub in public_papers:
-        pid = pub['id']
-        if pid in used_ids:
-            raise PublicPapersError('公开文献 ID 与现有 Zotero 条目冲突：%s' % pid)
-        dkeys = dedup_keys(pub)
-        dup = sorted(dkeys & used_keys)
-        if dup:
-            skipped.append({'id': pid, 'reason': dup[0]})
+        if pub['id'] in pub_set:
+            ok, reason = _check_and_register(pub, strict_published_conflict=True)
+            if ok:
+                kept_pub_ids.add(pub['id'])
+            else:
+                skipped.append({'id': pub['id'], 'reason': reason})
+
+    # 3. 接纳未发布过的新 Zotero 条目；若与已锁定 pub-* 重复则跳过，保留原 pub-* ID
+    for p in zotero_papers:
+        if p['id'] in pub_set:
             continue
-        used_ids.add(pid)
-        used_keys.update(dkeys)
-        rec = project_paper(pub)
-        merged.append(rec)
-        added.append(rec['id'])
+        ok, reason = _check_and_register(p, strict_published_conflict=False)
+        if ok:
+            kept_zotero_ids.add(p['id'])
+        else:
+            skipped.append({'id': p['id'], 'reason': reason})
+
+    # 4. 接纳未发布过的新 pub-* 条目；若与已保留 Zotero 重复则跳过
+    for pub in public_papers:
+        if pub['id'] in pub_set:
+            continue
+        ok, reason = _check_and_register(pub, strict_published_conflict=False)
+        if ok:
+            kept_pub_ids.add(pub['id'])
+        else:
+            skipped.append({'id': pub['id'], 'reason': reason})
+
+    added = [pub['id'] for pub in public_papers if pub['id'] in kept_pub_ids]
+    merged = (
+        [project_paper(p) for p in zotero_papers if p['id'] in kept_zotero_ids]
+        + [project_paper(pub) for pub in public_papers if pub['id'] in kept_pub_ids]
+    )
     return merged, added, skipped
 
 
@@ -217,6 +272,15 @@ def _extract_js_json(text, var_name):
             if depth == 0:
                 return json.loads(text[start:idx + 1])
     raise PublicPapersError('%s JSON 结构不完整' % var_name)
+
+
+def load_existing_paper_ids(path=DEFAULT_PAPERS_JS):
+    if not os.path.isfile(path):
+        return set()
+    with open(path, 'r', encoding='utf-8') as fh:
+        text = fh.read()
+    papers = _extract_js_json(text, 'PAPERS')
+    return {str(p.get('id') or '') for p in papers if p.get('id')}
 
 
 def load_existing_papers_js(path=DEFAULT_PAPERS_JS):
@@ -314,7 +378,8 @@ def main(argv=None):
                 return 0
 
         current_text, zotero_papers, materials, learn_categories = load_existing_papers_js(args.papers_js)
-        merged, added, skipped = merge_papers(zotero_papers, public_papers)
+        published_ids = load_existing_paper_ids(args.papers_js)
+        merged, added, skipped = merge_papers(zotero_papers, public_papers, published_ids=published_ids)
         rendered = render_papers_js(merged, materials, learn_categories)
     except PublicPapersError as e:
         print('[FAIL] ' + str(e), file=sys.stderr)

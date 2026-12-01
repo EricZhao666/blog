@@ -42,7 +42,7 @@ while not inserted:
 
 ## 挑战二：推理速度
 
-早期大模型 VLA（如 RT-2-PaLI-X 55B，`arXiv:2307.15818`）的推理速度仅 1–3 Hz；即使后续通过并行解码（[OpenVLA-OFT](#/papers?kind=paper&target=pub-openvla-oft-2025)）与连续流匹配（[π₀](#/papers?kind=paper&target=pub-pi0-2024) / [SmolVLA](#/papers?kind=paper&target=pub-smolvla-2025)）大幅提高了动作块吞吐，工业硬实时力控与安全回路仍要求独立的高频底层控制器，不能把策略推理直接等价于安全 PLC。
+早期大模型 VLA（如 RT-2-PaLI-X 55B，`arXiv:2307.15818`，论文部署条件下 55B 仅 1–3 Hz、5B 约 5 Hz）的推理速度远低于工业节拍；即使后续通过并行解码（[OpenVLA-OFT](#/papers?kind=paper&target=pub-openvla-oft-2025)）与连续流匹配（[π₀](#/papers?kind=paper&target=pub-pi0-2024) / [SmolVLA](#/papers?kind=paper&target=pub-smolvla-2025)）大幅提高了动作块吞吐，工业硬实时力控与安全回路仍要求独立的高频底层控制器，不能把策略推理直接等价于安全 PLC。
 
 解法思路：
 

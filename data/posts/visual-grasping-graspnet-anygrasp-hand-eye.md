@@ -35,7 +35,7 @@
 
 ### 2.1 GraspNet-1Billion：大规模基准与可微力闭合评价
 
-[GraspNet-1Billion](#/papers?kind=paper&target=pub-graspnet-1b-2020)（Fang et al., CVPR 2020）解决了 6-DoF 抓取长期缺乏统一真实数据与物理一致评价指标的瓶颈：
+[GraspNet-1Billion](#/papers?kind=paper&target=pub-graspnet-1b-2020)（Fang et al., CVPR 2020 正式会议版；早期 2019-12 arXiv 预印本 `arXiv:1912.13470` 题为 *GraspNet: A Large-Scale Clustered and Densely Annotated Dataset for Object Grasping*）解决了 6-DoF 抓取长期缺乏统一真实数据与物理一致评价指标的瓶颈：
 
 - **数据规模**：包含 190 个真实杂乱桌面场景、88 个日常物体、97,280 帧 RGB-D 图像（RealSense D435 与 Kinect Azure），并利用物体精确 3D 模型和力闭合分析自动标注超过 10 亿个 6-DoF 抓取候选。
 - **端到端网络结构**：输入单视角点云，先用 PointNet++ 提取局部几何特征并预测可能抓点（ApproachNet 评估各接近方向的抓取概率），再围绕每个候选抓点构建局部圆柱体区域（Cylinder Grouping）并由 OperationNet 与 ToleranceNet 联合回归夹爪平面内旋转角、抓取深度、宽度以及抓取置信度。
@@ -146,7 +146,7 @@ def select_and_plan_grasp(
 
 ## 6. 参考文献与原始链接
 
-1. Fang H.-S., Wang C., Gou M., Lu C. *GraspNet-1Billion: A Large-Scale Benchmark for General Object Grasping*. CVPR 2020. [arXiv:1912.13470](https://arxiv.org/abs/1912.13470) | DOI: `10.1109/CVPR42600.2020.01146` | [站内论文条目](#/papers?kind=paper&target=pub-graspnet-1b-2020)
+1. Fang H.-S., Wang C., Gou M., Lu C. *GraspNet-1Billion: A Large-Scale Benchmark for General Object Grasping*. CVPR 2020 正式会议版（DOI: `10.1109/CVPR42600.2020.01146`；早期 2019-12 预印本为 *GraspNet: A Large-Scale Clustered and Densely Annotated Dataset for Object Grasping*, [arXiv:1912.13470](https://arxiv.org/abs/1912.13470)） | [站内论文条目](#/papers?kind=paper&target=pub-graspnet-1b-2020)
 2. Fang H.-S., Wang C., Fang H., et al. *AnyGrasp: Robust and Efficient Grasp Perception in Spatial and Temporal Domains*. IEEE Transactions on Robotics, 2023. [arXiv:2212.08333](https://arxiv.org/abs/2212.08333) | DOI: `10.1109/TRO.2023.3281153` | [站内论文条目](#/papers?kind=paper&target=pub-anygrasp-2023)
 3. Park F. C., Martin B. J. *Robot sensor calibration: solving AX = XB on the Euclidean group*. IEEE Transactions on Robotics and Automation, 1994.
 4. Daniilidis K. *Hand-eye calibration using dual quaternions*. IJRR, 1999.

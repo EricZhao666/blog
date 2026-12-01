@@ -11,9 +11,9 @@
       "readingMinutes": 14
     },
     {
-      "contentBytes": 12832,
-      "contentChars": 8648,
-      "contentSha256": "bfa2074734b44f3369b1c683375d07a0c6422da7adc62ed89e0836d1e38210ee",
+      "contentBytes": 13046,
+      "contentChars": 8748,
+      "contentSha256": "9afc68415badd6a40dfaa408ba12b43af6fb33bfdf4577a11514315c7a934c26",
       "file": "data/posts/vla-evolution-rt1-to-pi07.md",
       "id": "vla-evolution-rt1-to-pi07",
       "metaSha256": "05a20c9808c39c095d34dac98dbad87e44244fed49f4d6440c2d7fa706f460ed",
@@ -101,9 +101,9 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 11463,
-      "contentChars": 6892,
-      "contentSha256": "cfb303b36b4c0206baa113600e98fbf6980294135a9b792d0da0bf79a9324870",
+      "contentBytes": 11759,
+      "contentChars": 7134,
+      "contentSha256": "e3776ec952fe6d15574bffeb13cbadd614697ef410e56eb636995467a0891198",
       "file": "data/posts/visual-grasping-graspnet-anygrasp-hand-eye.md",
       "id": "visual-grasping-graspnet-anygrasp-hand-eye",
       "metaSha256": "f72421c6aa6c7f5ba3a03719b15c6db1e0c7fefbf1efb1e5795f8573c476429a",
@@ -119,9 +119,9 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 6511,
-      "contentChars": 4117,
-      "contentSha256": "49d5803c0dcec7aa59951f3c826945866ad1501ca511b996d2a251e54457f9d0",
+      "contentBytes": 6586,
+      "contentChars": 4152,
+      "contentSha256": "7ab945c9d4c191a38ef24edfde9cf51de4a9a3b9a20ad5b2dcfea6c30e28d80d",
       "file": "data/posts/vla-model-intro.md",
       "id": "vla-model-intro",
       "metaSha256": "867bbbeebc41120fa5707f14e74a00ab6079a78b7fc4515cfff05017bb7f65fe",
@@ -173,9 +173,9 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 4498,
-      "contentChars": 2512,
-      "contentSha256": "32af50ccb62d66b71898495c952a0fb9503c65a91228eb8fcd91884684149d1f",
+      "contentBytes": 4562,
+      "contentChars": 2542,
+      "contentSha256": "bc0c550d29fb82d43ac6e49abd021d648c05824745144e23e70708c5e1b9ec5f",
       "file": "data/posts/vla-industrial-challenges.md",
       "id": "vla-industrial-challenges",
       "metaSha256": "bb482f8e0836b4d49667afdc553350353e8e3aa8e5e38675d1dfc5cfbef79087",
@@ -274,9 +274,9 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 250123,
+    "bytes": 250772,
     "path": "data/search-index.json",
-    "sha256": "47d2352082d8ab9c0e285b6eb1b170ed34a29804ce10a966da72edfb4d676521"
+    "sha256": "30697bf696186cb8b2a3341b64a381f100b4b8b75a933a10a136d858120ded4a"
   },
   "source": {
     "bytes": 14368,

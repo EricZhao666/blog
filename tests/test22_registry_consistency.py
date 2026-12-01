@@ -14,11 +14,16 @@
 用法：python tests/test22_registry_consistency.py
 退出码：0 全部通过（含 SKIP）；1 有失败。
 """
+import hashlib
 import io
 import json
 import os
 import re
+import shutil
+import sqlite3
+import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLISHED = os.path.join(ROOT, 'js', 'papers.js')
@@ -92,9 +97,9 @@ def main():
     expected_pub = len(json.load(io.open(pub_json, encoding='utf-8'))) if os.path.isfile(pub_json) else 0
     zotero_papers = [p for p in papers if re.match(r'^paper-\d+$', str(p.get('id') or ''))]
     pub_papers = [p for p in papers if re.match(r'^pub-[a-z0-9][a-z0-9-]*$', str(p.get('id') or ''))]
-    check('A1 Zotero 论文 32 条、公开增补 %d 条、资料 74 条' % expected_pub,
-          len(zotero_papers) == 32 and len(pub_papers) == expected_pub and
-          len(papers) == 32 + expected_pub and len(mats) == 74,
+    check('A1 Zotero 论文 >=32 条、公开增补 %d 条、资料 >=74 条' % expected_pub,
+          len(zotero_papers) >= 32 and len(pub_papers) == expected_pub and
+          len(papers) == len(zotero_papers) + expected_pub and len(mats) >= 74,
           '%d + %d = %d / %d' % (len(zotero_papers), len(pub_papers), len(papers), len(mats)))
 
     pids = [p.get('id') for p in papers]
@@ -103,7 +108,7 @@ def main():
     mids = [m.get('id') for m in mats]
     bad = [i for i in mids if not (i and re.match(r'^lm-\d{6}$', i))]
     check('A3 资料 ID 全部为不透明 lm-NNNNNN', not bad, bad[:3])
-    check('A4 资料 ID 唯一', len(set(mids)) == len(mids) == 74, len(set(mids)))
+    check('A4 资料 ID 唯一', len(set(mids)) == len(mids) >= 74, len(set(mids)))
     # 基线断言：这一行就是"ID 被重排/重号"的哨兵。
     # 如果确实新增或删除了资料，请同步更新期望值（不是把断言删掉）。
     check('A5 资料 ID 为 1..N 连续（首次迁移基线；增删资料后请同步本行）',
@@ -120,8 +125,8 @@ def main():
     back = {}
     for k, m in zip(legacy, mats):
         back.setdefault(k, set()).add(m.get('id'))
-    check('A6b 74 个 lgx: 旧键一一映射到自身（不串项）',
-          len(set(legacy)) == 74 and all(len(v) == 1 for v in back.values()) and
+    check('A6b %d 个 lgx: 旧键一一映射到自身（不串项）' % len(mats),
+          len(set(legacy)) == len(mats) and all(len(v) == 1 for v in back.values()) and
           all(list(v)[0] == m.get('id') for k, m in zip(legacy, mats) for v in [back[k]]),
           len(back))
 
@@ -163,13 +168,13 @@ def main():
 
         check('B1 Registry 版本/命名空间', reg.get('version') == 1 and
               reg.get('namespace') == 'learning-materials', (reg.get('version'), reg.get('namespace')))
-        check('B2 74 条在用、0 条退役', len(active) == 74 and not retired,
+        check('B2 %d 条在用、0 条退役' % len(mats), len(active) == len(mats) and not retired,
               '%d active / %d retired' % (len(active), len(retired)))
         check('B3 Registry ID 与产物 ID 完全一致',
               set(reg_ids) == set(mids), 'missing=%d extra=%d'
               % (len(set(mids) - set(reg_ids)), len(set(reg_ids) - set(mids))))
         check('B4 每条资料在 Registry 中恰好一条在用记录',
-              len(active) == 74 and len(set(e['id'] for e in active)) == 74)
+              len(active) == len(mats) and len(set(e['id'] for e in active)) == len(mats))
         check('B5 来源路径唯一', len(set(e.get('source') for e in entries)) == len(entries))
         check('B6 来源全部是相对路径（无盘符/前导斜杠/反斜杠）',
               not [e for e in entries if ':' in e['source'] or e['source'].startswith('/')
@@ -192,9 +197,270 @@ def main():
         leaked = [t for t in tops if (t + '/') in text]
         check('B11 产物不含 Registry 的一级目录名（路径形态）', not leaked, leaked[:2] or tops[:2])
 
+    test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_json, pp)
+
     total = passed[0] + failed[0]
     print('\n共 %d 项，PASS %d，FAIL %d，SKIP %d' % (total, passed[0], failed[0], skipped[0]))
     return 1 if failed[0] else 0
+
+
+def _build_synthetic_zotero(db_path, items_spec):
+    if os.path.isfile(db_path):
+        os.remove(db_path)
+    conn = sqlite3.connect(db_path)
+    c = conn.cursor()
+    c.executescript("""
+        CREATE TABLE items (itemID INTEGER PRIMARY KEY, itemTypeID INTEGER);
+        CREATE TABLE itemTypes (itemTypeID INTEGER PRIMARY KEY, typeName TEXT);
+        CREATE TABLE itemData (itemID INTEGER, fieldID INTEGER, valueID INTEGER);
+        CREATE TABLE itemDataValues (valueID INTEGER PRIMARY KEY, value TEXT);
+        CREATE TABLE fields (fieldID INTEGER PRIMARY KEY, fieldName TEXT);
+        CREATE TABLE creators (creatorID INTEGER PRIMARY KEY, lastName TEXT, firstName TEXT);
+        CREATE TABLE itemCreators (itemID INTEGER, creatorID INTEGER, orderIndex INTEGER);
+        CREATE TABLE collections (collectionID INTEGER PRIMARY KEY, collectionName TEXT);
+        CREATE TABLE collectionItems (itemID INTEGER, collectionID INTEGER);
+        CREATE TABLE itemAttachments (itemID INTEGER, parentItemID INTEGER, path TEXT);
+    """)
+    c.execute("INSERT INTO itemTypes VALUES (1, 'journalArticle')")
+    field_names = ['title', 'date', 'publicationName', 'abstractNote', 'url', 'DOI']
+    for fid, name in enumerate(field_names, 1):
+        c.execute("INSERT INTO fields VALUES (?, ?)", (fid, name))
+    c.execute("INSERT INTO collections VALUES (1, '具身智能')")
+    c.execute("INSERT INTO creators VALUES (1, 'Author', 'A')")
+    val_id = 1
+    for item_id, title, date, venue, url, doi in items_spec:
+        c.execute("INSERT INTO items VALUES (?, 1)", (item_id,))
+        for fid, val in [(1, title), (2, date), (3, venue), (4, 'Synthetic abstract'), (5, url), (6, doi)]:
+            if val:
+                c.execute("INSERT INTO itemDataValues VALUES (?, ?)", (val_id, val))
+                c.execute("INSERT INTO itemData VALUES (?, ?, ?)", (item_id, fid, val_id))
+                val_id += 1
+        c.execute("INSERT INTO itemCreators VALUES (?, 1, 0)", (item_id,))
+        c.execute("INSERT INTO collectionItems VALUES (?, 1)", (item_id,))
+    conn.commit()
+    conn.close()
+
+
+def _parse_bib_items(bib_path):
+    text = io.open(bib_path, encoding='utf-8').read()
+    entries = re.split(r'\n(?=@)', text.strip())
+    items = []
+    for idx, block in enumerate(entries, start=900):
+        def _field(name):
+            m = re.search(r'\b' + name + r'\s*=\s*\{([^}]*)\}', block, re.IGNORECASE)
+            return m.group(1).strip() if m else ''
+        title = _field('title')
+        url = _field('url')
+        eprint = _field('eprint')
+        doi = _field('doi')
+        if not url and eprint:
+            url = 'https://arxiv.org/abs/' + eprint
+        year = _field('year') or '2025'
+        items.append((idx, title, year + '-01-01', 'arXiv', url, doi))
+    return items
+
+
+def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_json, pp):
+    print('\n== C. 公开论文稳定 ID 与数据保护契约（合成 Fixture）==')
+    # A. 当前基线数量：32 Zotero + 30 pub-* = 62
+    check('C1(A) 当前基线 32 Zotero + 30 公开论文 = 62',
+          len(zotero_papers) == 32 and len(pub_papers) == 30 and len(papers) == 62,
+          '%d + %d = %d' % (len(zotero_papers), len(pub_papers), len(papers)))
+
+    # arXiv ID 提取不应把普通 URL 或 DOI 数字误判为 arXiv ID
+    bad_urls = [
+        pp.normalize_arxiv_id('https://example.org/reports/2020.12345/index.html'),
+        pp.normalize_arxiv_id('https://doi.org/10.1109/2020.12345'),
+        pp.normalize_arxiv_id('10.1109/CVPR42600.2020.01146'),
+    ]
+    good_urls = [
+        pp.normalize_arxiv_id('https://arxiv.org/abs/2212.06817v2'),
+        pp.normalize_arxiv_id('https://arxiv.org/html/2307.15818v1'),
+        pp.normalize_arxiv_id('arXiv:2410.24164'),
+    ]
+    check('C2(H) ARXIV_RE 不误识别非 arXiv URL/DOI',
+          bad_urls == ['', '', ''] and good_urls == ['2212.06817', '2307.15818', '2410.24164'],
+          (bad_urls, good_urls))
+
+    tmp = tempfile.mkdtemp(prefix='test22_pub_contract_')
+    try:
+        scan_py = os.path.join(ROOT, 'scripts', 'scan_papers.py')
+        pub_list = pp.load_public_papers(pub_json)
+        pub_ids_all = set(p['id'] for p in pub_list)
+        published_ids = set(p['id'] for p in papers)
+
+        # B. 重复导入 RT-1 至 Zotero (paper-999)，仍保留 pub-rt1-2022
+        rt1_dup_z = list(zotero_papers) + [{
+            'id': 'paper-999',
+            'title': 'RT-1: Robotics Transformer for Real-World Control at Scale',
+            'authors': 'Anthony Brohan et al.',
+            'type': 'preprint',
+            'date': '2022-12-13',
+            'url': 'https://arxiv.org/abs/2212.06817',
+            'doi': '',
+            'category': '具身智能',
+            'collections': ['具身智能'],
+        }]
+        merged_b, _, _ = pp.merge_papers(rt1_dup_z, pub_list, published_ids=published_ids)
+        ids_b = [p['id'] for p in merged_b]
+        check('C3(B) RT-1 重复导入 Zotero 后仍保留 pub-rt1-2022（不替换为 paper-999）',
+              'pub-rt1-2022' in ids_b and 'paper-999' not in ids_b and len(merged_b) == 62,
+              ('pub-rt1-2022' in ids_b, 'paper-999' in ids_b, len(merged_b)))
+
+        # C. OpenVLA 重复源仍保留 paper-74
+        check('C4(C) OpenVLA 重复源仍保留 paper-74',
+              any(p.get('id') == 'paper-74' for p in merged_b) and 'pub-dup-openvla' not in ids_b)
+
+        # 两个均已正式发布的 ID 发生冲突必须拒绝
+        conflict_pub = list(pub_list) + [{
+            'id': 'pub-conflict-openvla',
+            'title': 'OpenVLA Conflict',
+            'authors': 'Test',
+            'type': 'preprint',
+            'date': '2024-06-13',
+            'url': 'https://arxiv.org/abs/2406.09246',
+            'arxivId': '2406.09246',
+            'doi': '',
+            'category': '具身智能',
+            'collections': ['具身智能'],
+            'retrievedAt': '2026-12-01',
+        }]
+        conflict_rejected = False
+        try:
+            pp.merge_papers(zotero_papers, conflict_pub,
+                            published_ids=published_ids | {'pub-conflict-openvla'})
+        except pp.PublicPapersError:
+            conflict_rejected = True
+        check('C5 两个已发布冲突 ID 必须安全拒绝', conflict_rejected)
+
+        # D/E/F/G/H/I/J: 通过合成 Zotero + 学习资料 + scan_papers.py / public_papers.py 端到端验证
+        learn_dir = os.path.join(tmp, 'learn')
+        os.makedirs(os.path.join(learn_dir, '机械臂'), exist_ok=True)
+        io.open(os.path.join(learn_dir, '机械臂', 'guide.pdf'), 'wb').write(b'%PDF-1.4\n')
+
+        z_db = os.path.join(tmp, 'zotero.sqlite')
+        z_storage = os.path.join(tmp, 'storage')
+        os.makedirs(z_storage, exist_ok=True)
+        out_js = os.path.join(tmp, 'js', 'papers.js')
+        reg_json = os.path.join(tmp, '.papers-id', 'registry.json')
+
+        # 初始合成 Zotero（含 OpenVLA paper-74）+ public-papers.json
+        base_items = [
+            (74, 'OpenVLA: An Open-Source Vision-Language-Action Model', '2024-06-13',
+             'arXiv', 'https://arxiv.org/abs/2406.09246', ''),
+        ]
+        _build_synthetic_zotero(z_db, base_items)
+
+        def run_scan(extra=None):
+            cmd = [sys.executable, scan_py,
+                   '--zotero-db', z_db, '--zotero-storage', z_storage,
+                   '--learn-dir', learn_dir, '--out', out_js, '--registry', reg_json]
+            if extra:
+                cmd.extend(extra)
+            env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
+            return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                                  encoding='utf-8', errors='replace', env=env)
+
+        r1 = run_scan(['--public-papers', pub_json])
+        out1 = io.open(out_js, encoding='utf-8').read() if os.path.isfile(out_js) else ''
+        mats1 = grab(out1, 'LEARNING_MATERIALS') if out1 else []
+        lm_id_1 = mats1[0]['id'] if mats1 else ''
+
+        # I. scan_papers.py 输出后，public_papers.py --check 必须通过
+        rc_chk_after_scan = pp.main(['--check', '--public-json', pub_json, '--papers-js', out_js]) if out1 else 1
+        check('C6(I) scan_papers.py 生成后 public_papers.py --check 通过',
+              r1.returncode == 0 and rc_chk_after_scan == 0,
+              (r1.returncode, rc_chk_after_scan))
+
+        # J. 重复构建无变化
+        sha1 = hashlib.sha256(out1.encode('utf-8')).hexdigest()
+        r2 = run_scan(['--public-papers', pub_json])
+        out2 = io.open(out_js, encoding='utf-8').read() if os.path.isfile(out_js) else ''
+        sha2 = hashlib.sha256(out2.encode('utf-8')).hexdigest()
+        check('C7(J) 重复执行 scan_papers.py 产物字节一致',
+              r2.returncode == 0 and sha1 == sha2 and sha1 != '')
+
+        # D & E & G: 批量导入 robotics_r1_papers.bib 到合成 Zotero，并新增一条非重复 Zotero 论文
+        bib_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r1', 'robotics_r1_papers.bib')
+        bib_items = _parse_bib_items(bib_path)
+        new_zotero_item = (2001, 'Unique Synthetic Robotics Paper 2026', '2026-01-15',
+                           'ICRA', 'https://example.org/unique-paper-2026', '10.9999/unique.2026.001')
+        _build_synthetic_zotero(z_db, base_items + bib_items + [new_zotero_item])
+        r3 = run_scan(['--public-papers', pub_json])
+        out3 = io.open(out_js, encoding='utf-8').read() if os.path.isfile(out_js) else ''
+        papers3 = grab(out3, 'PAPERS') if out3 else []
+        mats3 = grab(out3, 'LEARNING_MATERIALS') if out3 else []
+        ids3 = set(p['id'] for p in papers3)
+        check('C8(D/E/G) 批量导入 BibTeX + 新增 Zotero 后 pub-* 全保留、paper-2001 入库、资料 ID 不变',
+              r3.returncode == 0 and pub_ids_all.issubset(ids3) and
+              'paper-74' in ids3 and 'paper-2001' in ids3 and
+              len(papers3) == 1 + len(pub_list) + 1 and
+              len(mats3) == 1 and mats3[0]['id'] == lm_id_1,
+              (r3.returncode, len(papers3), len(pub_ids_all - ids3)))
+
+        # F. 正常新增公开论文可通过
+        ext_pub_json = os.path.join(tmp, 'public-papers-ext.json')
+        ext_list = list(pub_list) + [{
+            'id': 'pub-new-test-2026',
+            'title': 'Synthetic Public Paper 2026',
+            'authors': 'Test Author',
+            'type': 'preprint',
+            'date': '2026-05-01',
+            'url': 'https://arxiv.org/abs/2605.99999',
+            'arxivId': '2605.99999',
+            'doi': '',
+            'category': '具身智能',
+            'collections': ['具身智能'],
+            'retrievedAt': '2026-12-01',
+        }]
+        io.open(ext_pub_json, 'w', encoding='utf-8').write(json.dumps(ext_list, ensure_ascii=False, indent=2))
+        r_ext = run_scan(['--public-papers', ext_pub_json])
+        out_ext = io.open(out_js, encoding='utf-8').read() if os.path.isfile(out_js) else ''
+        papers_ext = grab(out_ext, 'PAPERS') if out_ext else []
+        check('C9(F) 正常新增公开论文 pub-new-test-2026 可通过',
+              r_ext.returncode == 0 and any(p.get('id') == 'pub-new-test-2026' for p in papers_ext))
+        # 还原 out_js 到 30 篇状态
+        run_scan(['--public-papers', pub_json])
+        sha_clean = hashlib.sha256(io.open(out_js, 'rb').read()).hexdigest()
+
+        # H. 缺失/损坏/禁用公开文献源/重复ID/冲突DOI 零破坏写入
+        missing_json = os.path.join(tmp, 'does-not-exist.json')
+        corrupt_json = os.path.join(tmp, 'corrupt.json')
+        io.open(corrupt_json, 'w', encoding='utf-8').write('{bad json')
+        dup_id_json = os.path.join(tmp, 'dup_id.json')
+        io.open(dup_id_json, 'w', encoding='utf-8').write(
+            json.dumps([pub_list[0], pub_list[0]], ensure_ascii=False))
+        dup_arxiv_json = os.path.join(tmp, 'dup_arxiv.json')
+        dup_item = dict(pub_list[0], id='pub-rt1-clone-2022', title='RT-1 Clone')
+        io.open(dup_arxiv_json, 'w', encoding='utf-8').write(
+            json.dumps([pub_list[0], dup_item], ensure_ascii=False))
+
+        r_miss = run_scan(['--public-papers', missing_json])
+        r_corr = run_scan(['--public-papers', corrupt_json])
+        r_nopub = run_scan(['--no-public-papers'])
+        r_dupid = run_scan(['--public-papers', dup_id_json])
+        r_duparx = run_scan(['--public-papers', dup_arxiv_json])
+        sha_after_guards = hashlib.sha256(io.open(out_js, 'rb').read()).hexdigest()
+        check('C10(H) 缺失/损坏/禁用/重复ID/重复arXiv 均拒绝写入且零破坏',
+              all(r.returncode != 0 for r in (r_miss, r_corr, r_nopub, r_dupid, r_duparx)) and
+              sha_after_guards == sha_clean,
+              ([r.returncode for r in (r_miss, r_corr, r_nopub, r_dupid, r_duparx)], sha_after_guards == sha_clean))
+
+        # K. 知识图谱与内容引用中所有论文目标均可解析
+        links_path = os.path.join(ROOT, 'data', 'content-links.json')
+        links = json.load(io.open(links_path, encoding='utf-8'))
+        all_paper_ids = set(p['id'] for p in papers)
+        broken_refs = []
+        for src_id, info in (links.get('posts') or {}).items():
+            for pid in (info.get('papers') or []):
+                if pid not in all_paper_ids:
+                    broken_refs.append((src_id, pid))
+        check('C11(K) content-links.json 全部论文引用可解析（含 pub-* 与 paper-74）',
+              not broken_refs and 'pub-rt1-2022' in all_paper_ids and 'paper-74' in all_paper_ids and
+              'pub-graspnet-1b-2020' in all_paper_ids,
+              broken_refs[:3])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == '__main__':
