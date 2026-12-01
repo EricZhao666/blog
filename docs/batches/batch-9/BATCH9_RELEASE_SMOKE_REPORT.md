@@ -55,7 +55,7 @@
 ## 3. 文档准确性核对与修订
 
 对照源码核查并完成以下仅限文档的准确性修订（未修改生产算法，无需递增 `CACHE_VERSION`）：
-1. [BLOG_ARCHITECTURE_AND_MAINTENANCE.md](BLOG_ARCHITECTURE_AND_MAINTENANCE.md)：将 `run_tests.py` 的列表参数更正为 `--list-groups`；明确说明 `js/knowledge.js` 在 IndexedDB 不可用时降级至内存，`localStorage` 用于跨标签同步通知回退与会话偏好等机制；明确区分 IndexedDB 结构版本 `DB_VERSION = 1` 与知识数据 Schema 版本 `SCHEMA_VERSION = 2`。
+1. [BLOG_ARCHITECTURE_AND_MAINTENANCE.md](../../maintenance/BLOG_ARCHITECTURE_AND_MAINTENANCE.md)：将 `run_tests.py` 的列表参数更正为 `--list-groups`；明确说明 `js/knowledge.js` 在 IndexedDB 不可用时降级至内存，`localStorage` 用于跨标签同步通知回退与会话偏好等机制；明确区分 IndexedDB 结构版本 `DB_VERSION = 1` 与知识数据 Schema 版本 `SCHEMA_VERSION = 2`。
 2. [BATCH9_FINAL_FINDINGS.csv](BATCH9_FINAL_FINDINGS.csv)：将手眼标定数学测试名称统一为实际注册名称 `hand-eye-calibration-math`。
 3. [BATCH9_FINAL_REPORT.md](BATCH9_FINAL_REPORT.md)：明确说明 `verdict: BATCH6A_READY` 仅代表性能测量样本完整，不代表所有性能指标均已达标；并将整形移动网络冷首屏 LCP `7344ms` 记录为未来性能优化项，不宣称为已证实的新增回归。
 

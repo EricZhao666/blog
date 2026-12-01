@@ -8,19 +8,19 @@
 
 | 目录 / 文件 | 用途 |
 | --- | --- |
-| [index.html](index.html) | 单页应用（SPA）入口外壳 |
-| [css/style.css](css/style.css) | 全站样式（浅色/深色主题、响应式断点 `390px`/`768px`/`1440px`、实验室与图谱样式） |
-| [js/app.js](js/app.js) | 核心路由器（hash 路由）、视图渲染、按需脚本加载器、知识管理 UI 挂载 |
-| [js/data.js](js/data.js)、[data/posts/](data/posts/) | 文章元数据与按需加载的正文 Markdown（由 `scripts/split_posts.py` / `scripts/build_content.py` 管理） |
-| [data/search-index.json](data/search-index.json)、[data/content-links.json](data/content-links.json) | 全文搜索语料与构建期内容引用/图谱索引 |
-| [js/courses.js](js/courses.js)、[js/course-notes.js](js/course-notes.js)、[notes/](notes/) | 课程目录（45 门）、笔记数据与预渲染静态笔记 HTML（15 篇） |
-| [js/papers.js](js/papers.js)、[js/codefiles.js](js/codefiles.js)、[js/projects.js](js/projects.js) | 论文/学习资料（32 篇 / 74 份）、代码库（6 个 / 7799 文件）、工程项目（6 个） |
-| [js/knowledge.js](js/knowledge.js)、[js/learning-stats.js](js/learning-stats.js) | 本地知识管理（IndexedDB 主存储，不可用时降级至内存；`localStorage` 用于同步通知回退与会话偏好等机制；收藏/待读/历史/导入导出） |
-| [js/related.js](js/related.js)、[js/knowledge-graph.js](js/knowledge-graph.js)、[js/graph-demo.js](js/graph-demo.js) | 相关推荐与知识图谱 |
+| [index.html](../../index.html) | 单页应用（SPA）入口外壳 |
+| [css/style.css](../../css/style.css) | 全站样式（浅色/深色主题、响应式断点 `390px`/`768px`/`1440px`、实验室与图谱样式） |
+| [js/app.js](../../js/app.js) | 核心路由器（hash 路由）、视图渲染、按需脚本加载器、知识管理 UI 挂载 |
+| [js/data.js](../../js/data.js)、[data/posts/](../../data/posts/) | 文章元数据与按需加载的正文 Markdown（由 `scripts/split_posts.py` / `scripts/build_content.py` 管理） |
+| [data/search-index.json](../../data/search-index.json)、[data/content-links.json](../../data/content-links.json) | 全文搜索语料与构建期内容引用/图谱索引 |
+| [js/courses.js](../../js/courses.js)、[js/course-notes.js](../../js/course-notes.js)、[notes/](../../notes/) | 课程目录（45 门）、笔记数据与预渲染静态笔记 HTML（15 篇） |
+| [js/papers.js](../../js/papers.js)、[js/codefiles.js](../../js/codefiles.js)、[js/projects.js](../../js/projects.js) | 论文/学习资料（32 篇 / 74 份）、代码库（6 个 / 7799 文件）、工程项目（6 个） |
+| [js/knowledge.js](../../js/knowledge.js)、[js/learning-stats.js](../../js/learning-stats.js) | 本地知识管理（IndexedDB 主存储，不可用时降级至内存；`localStorage` 用于同步通知回退与会话偏好等机制；收藏/待读/历史/导入导出） |
+| [js/related.js](../../js/related.js)、[js/knowledge-graph.js](../../js/knowledge-graph.js)、[js/graph-demo.js](../../js/graph-demo.js) | 相关推荐与知识图谱 |
 | 九大工程实验室（`js/*`） | 纯计算模块 + 独立 UI 模块（按需加载） |
-| [sw.js](sw.js) | Service Worker 离线缓存与版本切换 |
-| [scripts/](scripts/) | 内容构建（`build_content.py`）、导入（`import_post.py`）、测试运行器（`run_tests.py`） |
-| [tests/](tests/) | 96 套正式回归测试（jsdom 数学/单元 + Python 内容门禁 + Playwright 浏览器验收） |
+| [sw.js](../../sw.js) | Service Worker 离线缓存与版本切换 |
+| [scripts/](../../scripts/) | 内容构建（`build_content.py`）、导入（`import_post.py`）、测试运行器（`run_tests.py`） |
+| [tests/](../../tests/) | 96 套正式回归测试（jsdom 数学/单元 + Python 内容门禁 + Playwright 浏览器验收） |
 
 ---
 

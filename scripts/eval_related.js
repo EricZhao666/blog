@@ -24,7 +24,7 @@ const path = require('path');
 const ROOT = path.dirname(__dirname);
 const WITH_PROJECTS = process.argv.indexOf('--projects') !== -1;
 const ARGS = process.argv.slice(2).filter((a) => a.indexOf('--') !== 0);
-const OUT = ARGS[0] || path.join(ROOT, WITH_PROJECTS
+const OUT = ARGS[0] || path.join(ROOT, 'docs', 'batches', 'batch-9', WITH_PROJECTS
   ? 'BATCH9D_PROJECT_RECOMMENDATION_EVAL.csv'
   : 'BATCH9B1_RECOMMENDATION_EVAL.csv');
 

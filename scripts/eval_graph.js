@@ -67,6 +67,7 @@ function synthetic(n) {
 measure(synthetic(500), 'synthetic500');
 measure(synthetic(1000), 'synthetic1000');
 
-const out = process.argv[2] || path.join(ROOT, 'BATCH9B2_GRAPH_EVAL.csv');
+const out = process.argv[2] || path.join(ROOT, 'docs', 'batches', 'batch-9', 'BATCH9B2_GRAPH_EVAL.csv');
+fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, '\uFEFF' + rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\r\n') + '\r\n', 'utf8');
 console.log('已写入 ' + out + '（' + (rows.length - 1) + ' 行实测数据）');
