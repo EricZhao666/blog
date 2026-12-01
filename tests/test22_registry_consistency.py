@@ -88,8 +88,14 @@ def main():
     mats = grab(text, 'LEARNING_MATERIALS')
 
     print('== A. 公开产物不变量 ==')
-    check('A1 论文 32 条、资料 74 条', len(papers) == 32 and len(mats) == 74,
-          '%d / %d' % (len(papers), len(mats)))
+    pub_json = os.path.join(ROOT, 'data', 'papers', 'public-papers.json')
+    expected_pub = len(json.load(io.open(pub_json, encoding='utf-8'))) if os.path.isfile(pub_json) else 0
+    zotero_papers = [p for p in papers if re.match(r'^paper-\d+$', str(p.get('id') or ''))]
+    pub_papers = [p for p in papers if re.match(r'^pub-[a-z0-9][a-z0-9-]*$', str(p.get('id') or ''))]
+    check('A1 Zotero 论文 32 条、公开增补 %d 条、资料 74 条' % expected_pub,
+          len(zotero_papers) == 32 and len(pub_papers) == expected_pub and
+          len(papers) == 32 + expected_pub and len(mats) == 74,
+          '%d + %d = %d / %d' % (len(zotero_papers), len(pub_papers), len(papers), len(mats)))
 
     pids = [p.get('id') for p in papers]
     check('A2 论文 ID 唯一且非空', all(pids) and len(set(pids)) == len(pids), len(set(pids)))
@@ -120,6 +126,30 @@ def main():
           len(back))
 
     check('A7 产物不含私人路径', not private_hits(text), private_hits(text)[:2])
+
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import public_papers as pp  # noqa: E402
+    dedup_seen = {}
+    dup_hits = []
+    for p in papers:
+        for k in pp.dedup_keys(p):
+            if k in dedup_seen:
+                dup_hits.append((dedup_seen[k], p.get('id'), k))
+            else:
+                dedup_seen[k] = p.get('id')
+    check('A8 论文 arXiv/DOI/标题全局无重复', not dup_hits, dup_hits[:2])
+
+    rc_pp = pp.main(['--check', '--public-json', pub_json, '--papers-js', PUBLISHED])
+    sample_dup = [{
+        'id': 'pub-dup-openvla', 'title': 'OpenVLA Duplicate', 'authors': 'Test',
+        'type': 'preprint', 'date': '2024-09-05', 'url': 'https://arxiv.org/abs/2406.09246',
+        'arxivId': '2406.09246', 'doi': '', 'category': '具身智能',
+        'collections': ['具身智能'], 'retrievedAt': '2026-12-01',
+    }]
+    merged_dup, added_dup, skipped_dup = pp.merge_papers(zotero_papers, sample_dup)
+    check('A9 public_papers 一致性校验及 Zotero 优先去重',
+          rc_pp == 0 and len(merged_dup) == len(zotero_papers) and not added_dup and len(skipped_dup) == 1,
+          'rc=%d skipped=%s' % (rc_pp, skipped_dup))
 
     print('\n== B. 私有 Registry 一致性（本机存在才执行）==')
     if not os.path.isfile(REGISTRY):

@@ -11,12 +11,132 @@
 
 const POSTS = [
   {
+    id: 'robotics-embodied-ai-panorama',
+    title: '机器人技术全景：从传统控制到具身智能',
+    date: '2026-12-01',
+    tags: ['机器人', '具身智能', 'VLA', 'SLAM', '技术笔记'],
+    excerpt: '机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 1,
+    readingMinutes: 14
+  },
+  {
+    id: 'vla-evolution-rt1-to-pi07',
+    title: 'VLA模型技术演进：从RT-1到π₀.₇',
+    date: '2026-11-30',
+    tags: ['VLA', '具身智能', '机器人', '深度学习'],
+    excerpt: '系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 2,
+    readingMinutes: 10
+  },
+  {
+    id: 'action-generation-act-diffusion-flow',
+    title: 'ACT、Diffusion Policy与Flow Matching动作生成原理',
+    date: '2026-11-29',
+    tags: ['VLA', '具身智能', '机械臂', '深度学习'],
+    excerpt: '深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 3,
+    readingMinutes: 8
+  },
+  {
+    id: 'vla-architecture-vision-llm-action-head',
+    title: 'VLA架构解析：视觉编码器、语言骨干与Action Head',
+    date: '2026-11-28',
+    tags: ['VLA', '具身智能', '深度学习', '技术笔记'],
+    excerpt: '拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 4,
+    readingMinutes: 8
+  },
+  {
+    id: 'robot-training-data-oxe-droid-lerobot',
+    title: '机器人训练数据体系：Open X-Embodiment、DROID与LeRobot',
+    date: '2026-11-27',
+    tags: ['VLA', '具身智能', '机器人', '技术笔记'],
+    excerpt: '解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 5,
+    readingMinutes: 9
+  },
+  {
+    id: 'evaluating-vla-benchmarks-generalization-real-robot',
+    title: '如何正确评价VLA：Benchmark、泛化与真实机器人验证',
+    date: '2026-11-26',
+    tags: ['VLA', '具身智能', '机器人', '智能制造'],
+    excerpt: '建立严谨的机器人策略评价框架：剖析 LIBERO、CALVIN、RoboCasa 与 SIMPLER 等基准的协议差异，拆解零样本与微调、多维泛化轴、延迟抖动以及工业级可靠性要求。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 6,
+    readingMinutes: 7
+  },
+  {
+    id: 'world-models-and-world-action-models',
+    title: 'World Model、World-Action Model与具身智能',
+    date: '2026-11-25',
+    tags: ['具身智能', 'VLA', '强化学习', '深度学习'],
+    excerpt: '解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 7,
+    readingMinutes: 8
+  },
+  {
+    id: 'orb-slam3-vins-mono-visual-inertial',
+    title: 'ORB-SLAM3、VINS-Mono与视觉惯性定位',
+    date: '2026-11-24',
+    tags: ['SLAM', '机器人', '技术笔记'],
+    excerpt: '解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 4,
+    readingMinutes: 8
+  },
+  {
+    id: 'fast-lio2-vs-lio-sam-math-architecture',
+    title: 'FAST-LIO2与LIO-SAM的数学及系统架构对比',
+    date: '2026-11-23',
+    tags: ['SLAM', '机器人', '运动控制', '技术笔记'],
+    excerpt: '从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 5,
+    readingMinutes: 7
+  },
+  {
+    id: 'lvi-sam-and-fast-livo2-tightly-coupled',
+    title: 'LVI-SAM与FAST-LIVO2：多传感器紧耦合',
+    date: '2026-11-22',
+    tags: ['SLAM', '机器人', '技术笔记'],
+    excerpt: '深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 6,
+    readingMinutes: 8
+  },
+  {
+    id: 'droid-slam-to-vggt-slam-learned-3d',
+    title: '从DROID-SLAM到VGGT-SLAM：学习型三维空间感知',
+    date: '2026-11-21',
+    tags: ['SLAM', '深度学习', '机器学习', '机器人'],
+    excerpt: '解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 7,
+    readingMinutes: 8
+  },
+  {
+    id: 'visual-grasping-graspnet-anygrasp-hand-eye',
+    title: '从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定',
+    date: '2026-11-20',
+    tags: ['机械臂', '具身智能', '深度学习', '运动控制'],
+    excerpt: '打通机械臂抓取的完整坐标与感知链路：从六维抓取位姿参数化、GraspNet-1Billion 与 AnyGrasp 的几何感知，到 Eye-in-Hand / Eye-to-Hand 手眼标定与力控安全兜底。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 8,
+    readingMinutes: 9
+  },
+  {
     id: 'embodied-ai-notes',
     title: '具身智能：让AI真正"住进"物理世界',
     date: '2026-08-09',
     tags: ['具身智能', 'AI', '机器人'],
     excerpt: '当大语言模型学会了推理与对话，下一步是什么？具身智能（Embodied AI）试图回答这个问题——让AI不仅能思考，还能在物理世界中感知、交互和行动。',
-    readingMinutes: 2
+    readingMinutes: 3
   },
   {
     id: 'vla-model-intro',
@@ -24,7 +144,7 @@ const POSTS = [
     date: '2026-07-28',
     tags: ['VLA', '深度学习', '机器人'],
     excerpt: 'Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。',
-    readingMinutes: 4
+    readingMinutes: 5
   },
   {
     id: 'arm-trajectory-planning',
@@ -72,7 +192,7 @@ const POSTS = [
     date: '2026-07-25',
     tags: ['VLA', '智能制造', '产线'],
     excerpt: 'VLA模型在实验室里已经能倒水、收衣服了，但放到产线上做装配、检测、上下料？还差得远。本文聊聊VLA落地工业场景的几道硬坎。',
-    readingMinutes: 3
+    readingMinutes: 4
   },
   {
     id: 'robot-grasping-survey',
@@ -80,7 +200,7 @@ const POSTS = [
     date: '2026-07-10',
     tags: ['机械臂', '深度学习', '技术笔记'],
     excerpt: '抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。',
-    readingMinutes: 3
+    readingMinutes: 4
   },
   {
     id: 'industrial-protocols-notes',
@@ -167,4 +287,4 @@ const POSTS = [
 ];
 
 // 标签信息（自动从文章中提取，这里用于排序）
-const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线'];
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI'];

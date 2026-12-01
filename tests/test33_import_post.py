@@ -121,6 +121,8 @@ try:
     # ================================================================ I1 正常导入
     root = make_repo()
     before = snapshot(root)
+    with io.open(os.path.join(root, 'data', 'posts', 'manifest.json'), encoding='utf-8') as f:
+        base_count = len(json.load(f)['posts'])
     f1 = write_json(tmpdir, 'batch8a-import-ok.json', ARTICLE)
 
     rc, out = run_cli(['--file', f1, '--dry-run', '--root', root])
@@ -164,7 +166,7 @@ try:
         check('I10 contentBytes 与正文一致', rec['contentBytes'] == len(raw))
         check('I10 contentChars 与正文一致', rec['contentChars'] == len(ARTICLE['content']))
         check('I10 file 指向新正文', rec['file'] == 'data/posts/%s.md' % ARTICLE['id'])
-    check('I10 manifest 文章数 +1', len(manifest['posts']) == 19, len(manifest['posts']))
+    check('I10 manifest 文章数 +1', len(manifest['posts']) == base_count + 1, len(manifest['posts']))
 
     # I11 其余文章完全不变
     import split_posts as sp
@@ -325,7 +327,7 @@ try:
           snapshot(legacy_root).get('js/user-posts.js') == legacy_before.get('js/user-posts.js'))
     with io.open(os.path.join(legacy_root, 'data', 'posts', 'manifest.json'), encoding='utf-8') as f:
         m2 = json.load(f)
-    check('I13 manifest 同时记录内置与兼容期文章', len(m2['posts']) == 20, len(m2['posts']))
+    check('I13 manifest 同时记录内置与兼容期文章', len(m2['posts']) == base_count + 2, len(m2['posts']))
     shutil.rmtree(legacy_root, ignore_errors=True)
 
     # ================================================================ I9 导入中断 → 回滚

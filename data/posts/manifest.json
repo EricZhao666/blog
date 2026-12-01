@@ -2,22 +2,130 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 2720,
-      "contentChars": 1425,
-      "contentSha256": "38983b603e8b08731ce76360b733d95cefccbc5139c90904ade92e687933f36e",
-      "file": "data/posts/embodied-ai-notes.md",
-      "id": "embodied-ai-notes",
-      "metaSha256": "c581feb3ef57ca672398577d293a0231d65efa2ba6c1f16532c5989526180c67",
-      "readingMinutes": 2
+      "contentBytes": 20164,
+      "contentChars": 13310,
+      "contentSha256": "de068f88a018cdc55c2872c20353f2ab370daed0797ca4853c46f90a886f8dc4",
+      "file": "data/posts/robotics-embodied-ai-panorama.md",
+      "id": "robotics-embodied-ai-panorama",
+      "metaSha256": "e15b0e7f51dbe5c540d62cc7410c5b7774f30d671b6294eee24eaf79bce18334",
+      "readingMinutes": 14
     },
     {
-      "contentBytes": 4591,
-      "contentChars": 2807,
-      "contentSha256": "3c7e9ba24805f4090a1be6568ca48f4c2c679c25811a93323d6d676bd9d89592",
+      "contentBytes": 12832,
+      "contentChars": 8648,
+      "contentSha256": "bfa2074734b44f3369b1c683375d07a0c6422da7adc62ed89e0836d1e38210ee",
+      "file": "data/posts/vla-evolution-rt1-to-pi07.md",
+      "id": "vla-evolution-rt1-to-pi07",
+      "metaSha256": "05a20c9808c39c095d34dac98dbad87e44244fed49f4d6440c2d7fa706f460ed",
+      "readingMinutes": 10
+    },
+    {
+      "contentBytes": 10720,
+      "contentChars": 6725,
+      "contentSha256": "f06c94fa28f7040a690f7d9cb6811249b552b7e5f611e924dcad8e4e9c62cfe1",
+      "file": "data/posts/action-generation-act-diffusion-flow.md",
+      "id": "action-generation-act-diffusion-flow",
+      "metaSha256": "143e18a7a09a03d142a12e00789005a96b0f14ff5eaa48131f429ebbdd798cb8",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 10257,
+      "contentChars": 6494,
+      "contentSha256": "c8c692d0ca4eef5659cef84823230adb8e2b39ac5c1731197be552ff91b80708",
+      "file": "data/posts/vla-architecture-vision-llm-action-head.md",
+      "id": "vla-architecture-vision-llm-action-head",
+      "metaSha256": "f4c15a9d1628ff25f215ff8db731aab9a1d7817c256c79365562df75fde292f1",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 11126,
+      "contentChars": 6412,
+      "contentSha256": "e5ceecc98d10c3565dd78247b836fc53a986000066e984d311d0b1cc85b4c02a",
+      "file": "data/posts/robot-training-data-oxe-droid-lerobot.md",
+      "id": "robot-training-data-oxe-droid-lerobot",
+      "metaSha256": "113a3b3177b7d0a357bae2eb07e98252f7efabe1cc04e14de5f830173d919d95",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 9296,
+      "contentChars": 5637,
+      "contentSha256": "c7fd70887361854093564787c58dcdfa8a0e2c748a8d2298ff6afef90bbd7936",
+      "file": "data/posts/evaluating-vla-benchmarks-generalization-real-robot.md",
+      "id": "evaluating-vla-benchmarks-generalization-real-robot",
+      "metaSha256": "17bddd235607414e12f97bb2e5e4b68ce80d23c847a06ad9db1574bcb3ae90d4",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9992,
+      "contentChars": 5972,
+      "contentSha256": "ff3403c54198c8e05d91f8d16f12d8124add2bc29803761bb4770760eeabf6c7",
+      "file": "data/posts/world-models-and-world-action-models.md",
+      "id": "world-models-and-world-action-models",
+      "metaSha256": "270847e7dde0d76d1f28a53cbdc25b524f33df46b595d2f7f2fb7cfb0e30d840",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9893,
+      "contentChars": 5924,
+      "contentSha256": "e1a2148bc06167ef3825fcbff8823c1964920d7d34ee09951f1fd9163a7d183e",
+      "file": "data/posts/orb-slam3-vins-mono-visual-inertial.md",
+      "id": "orb-slam3-vins-mono-visual-inertial",
+      "metaSha256": "db32bade4efb32a6c79e3fda1a347198138677e7eddda10e143eae96a80026cd",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9131,
+      "contentChars": 5367,
+      "contentSha256": "6f7a37ccd374001fe0ca5e1bf4153ead1fe52a659528add8633ad86a21d908ce",
+      "file": "data/posts/fast-lio2-vs-lio-sam-math-architecture.md",
+      "id": "fast-lio2-vs-lio-sam-math-architecture",
+      "metaSha256": "df17af3580f5fb6336219cf19675f257d974cf9eb8e263499812a0655766fec3",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9957,
+      "contentChars": 5762,
+      "contentSha256": "7767ab4b2963150ef6ecc8f9c2eec0858655085fa1cd6520986b235d6f46b161",
+      "file": "data/posts/lvi-sam-and-fast-livo2-tightly-coupled.md",
+      "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+      "metaSha256": "9c1854573370b207582a8a79fae1e469620a7542d937ca3420e4ae084df7dbda",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 10253,
+      "contentChars": 6144,
+      "contentSha256": "bdf9afc580b6f85b5156a46c6aa3ae388c283a151b50968abdbdc7fe10ab90ed",
+      "file": "data/posts/droid-slam-to-vggt-slam-learned-3d.md",
+      "id": "droid-slam-to-vggt-slam-learned-3d",
+      "metaSha256": "52018a6a8e27639cbb96ada7558ac4b46ebba804dc479390120d78766417a84a",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 11463,
+      "contentChars": 6892,
+      "contentSha256": "cfb303b36b4c0206baa113600e98fbf6980294135a9b792d0da0bf79a9324870",
+      "file": "data/posts/visual-grasping-graspnet-anygrasp-hand-eye.md",
+      "id": "visual-grasping-graspnet-anygrasp-hand-eye",
+      "metaSha256": "f72421c6aa6c7f5ba3a03719b15c6db1e0c7fefbf1efb1e5795f8573c476429a",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 3182,
+      "contentChars": 1726,
+      "contentSha256": "7f00ec36a528035395d332668bae41a08d73793ce01ef7ebfc0c074b40412edd",
+      "file": "data/posts/embodied-ai-notes.md",
+      "id": "embodied-ai-notes",
+      "metaSha256": "7ee3fbc2429f347201407e0df99e62eb00bd5b3f03ce38fac4295212e440e34f",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 6511,
+      "contentChars": 4117,
+      "contentSha256": "49d5803c0dcec7aa59951f3c826945866ad1501ca511b996d2a251e54457f9d0",
       "file": "data/posts/vla-model-intro.md",
       "id": "vla-model-intro",
-      "metaSha256": "dbec2169cd002c1926578ed6a4f592b624928b2966a057dad0e3b602c734cb58",
-      "readingMinutes": 4
+      "metaSha256": "867bbbeebc41120fa5707f14e74a00ab6079a78b7fc4515cfff05017bb7f65fe",
+      "readingMinutes": 5
     },
     {
       "contentBytes": 3364,
@@ -56,31 +164,31 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 3061,
-      "contentChars": 1707,
-      "contentSha256": "af59a0b70184ee3c10ad7528c4db62fa19d0774c7c689fe76c47c643e4725e00",
+      "contentBytes": 3505,
+      "contentChars": 1991,
+      "contentSha256": "b5835833a70f231b4b4b9e7b81a966ed2b9bd6aa7b2eb6a7a0a029a64d957c18",
       "file": "data/posts/sim-to-real-gap.md",
       "id": "sim-to-real-gap",
       "metaSha256": "5dcb1fe1a5890677e83de7d9e3f120d04478d7830f52e8abfe8eb30da8600aa7",
       "readingMinutes": 3
     },
     {
-      "contentBytes": 3701,
-      "contentChars": 1983,
-      "contentSha256": "35072c1d8f3043f68827cf67f0939c7857b209c92b1e9898667ce6f261946402",
+      "contentBytes": 4498,
+      "contentChars": 2512,
+      "contentSha256": "32af50ccb62d66b71898495c952a0fb9503c65a91228eb8fcd91884684149d1f",
       "file": "data/posts/vla-industrial-challenges.md",
       "id": "vla-industrial-challenges",
-      "metaSha256": "626991ef457cd2c6e9521443dc4da6beef211c0c64a710af8997b913b0a8e253",
-      "readingMinutes": 3
+      "metaSha256": "bb482f8e0836b4d49667afdc553350353e8e3aa8e5e38675d1dfc5cfbef79087",
+      "readingMinutes": 4
     },
     {
-      "contentBytes": 4659,
-      "contentChars": 2765,
-      "contentSha256": "6873c8d617136d52fdb3276d367edf07f30567598bea97591e41d26cabcfe12c",
+      "contentBytes": 5358,
+      "contentChars": 3258,
+      "contentSha256": "8725276b709bc9e88bb092d52ca0d337c66bd26c709a144831c3a30c125fa72e",
       "file": "data/posts/robot-grasping-survey.md",
       "id": "robot-grasping-survey",
-      "metaSha256": "58bbd423ef28d891e5a8e2651ced312447ec0d24b51ca5873483c24d1828e969",
-      "readingMinutes": 3
+      "metaSha256": "93aa93ae8f2995c841ec8d9883adf30e4c06697c3419a938cce6e12508b6cf35",
+      "readingMinutes": 4
     },
     {
       "contentBytes": 4750,
@@ -128,9 +236,9 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 10472,
-      "contentChars": 7131,
-      "contentSha256": "d687b170de8f4307b0367659b8933cd3faeafdffa9091473ac69c2fcb074bad0",
+      "contentBytes": 11301,
+      "contentChars": 7752,
+      "contentSha256": "307e7df4e5d525adea2250c5a4d19b13cfdb992e5ef0fe40b9a74234dbeb00bb",
       "file": "data/posts/slam-overview-filtering-to-graph.md",
       "id": "slam-overview-filtering-to-graph",
       "metaSha256": "731a044618c4cc97e1855c2e3b4fa29e97cfde3f8b982423fda32fa17d360453",
@@ -146,18 +254,18 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 8839,
-      "contentChars": 6335,
-      "contentSha256": "426ffeb402108395af0b6d716ebff0416259790b7b835ba696e946cf8af5783c",
+      "contentBytes": 9241,
+      "contentChars": 6597,
+      "contentSha256": "84b0702e1a60e68d8590213761f2facac0d288947c4ea880b73979b195505fa0",
       "file": "data/posts/visual-slam-frontend.md",
       "id": "visual-slam-frontend",
       "metaSha256": "2f9c43cd3a833cbc891ad49d084a89193d7cd1bcfb8bb977e424da8be8737f30",
       "readingMinutes": 6
     },
     {
-      "contentBytes": 10647,
-      "contentChars": 8097,
-      "contentSha256": "4a2134e8025a0faf3db7ed36a74673459b0cf0f18020475b17eddd850a1d8e77",
+      "contentBytes": 11271,
+      "contentChars": 8583,
+      "contentSha256": "23a390a6694bbd793e27b1528838190135c50aecf4e1dd96248197a5a7acc8a0",
       "file": "data/posts/deep-learning-in-slam.md",
       "id": "deep-learning-in-slam",
       "metaSha256": "d733c36b57d2b5df0881f6ac27ee450c4ceeabf532b51e360b9272b3de4bbbb4",
@@ -166,17 +274,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 106904,
+    "bytes": 250123,
     "path": "data/search-index.json",
-    "sha256": "395089e282229a9e4372281aa5bfef22dbce561d5f41a51dfee8c936709e5bc7"
+    "sha256": "47d2352082d8ab9c0e285b6eb1b170ed34a29804ce10a966da72edfb4d676521"
   },
   "source": {
-    "bytes": 8010,
-    "contentChars": 66495,
+    "bytes": 14368,
+    "contentChars": 154068,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 18,
-    "sha256": "ae985f24b94171deab45fd749a9dac1218232c094174ae274a9e86c6530ea552"
+    "posts": 30,
+    "sha256": "6fed056fc7d31907f23d04cf32ceeacefbaf5cebce26556c6bda988466f4fab7"
   },
   "tagOrder": [
     "具身智能",
@@ -194,7 +302,8 @@
     "随笔",
     "生活",
     "深圳",
-    "产线"
+    "产线",
+    "AI"
   ],
   "version": 2
 }

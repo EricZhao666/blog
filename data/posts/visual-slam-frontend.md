@@ -296,3 +296,9 @@ def need_new_keyframe(current_frame, last_keyframe):
 ## 总结
 
 视觉SLAM前端的演进方向：从手工特征（ORB/SIFT）到学习特征（SuperPoint），从暴力匹配到图神经网络匹配（SuperGlue）。但在工程实践中，ORB + FLANN 仍然是性价比最高的选择——简单、快速、不需要GPU。学习型方法在极端条件下更鲁棒，但部署成本也更高。
+
+## 延伸阅读
+
+- 从前端进入完整视觉惯性系统：[[post:orb-slam3-vins-mono-visual-inertial|ORB-SLAM3、VINS-Mono与视觉惯性定位]]
+- 从几何特征到前馈 3D 基础模型：[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]
+- 回到系列导论：[[post:slam-overview-filtering-to-graph|SLAM技术全景：从滤波到图优化]]

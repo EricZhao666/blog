@@ -32,6 +32,7 @@ _SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 import papers_id_registry as idreg  # noqa: E402
+import public_papers as pubpapers  # noqa: E402
 
 # 默认路径（仅本机可用；测试请用参数覆盖）
 ZOTERO_DB = "D:/zotero/zotero.sqlite"
@@ -64,6 +65,8 @@ def _parse_args(argv=None):
                     help='同一次扫描新增 ID 超过在用数量的一半时仍然生成'
                          '（默认中止：通常意味着网盘未挂载 / 文件系统身份失效）')
     ap.add_argument('--today', help='首次分配/退役日期（YYYY-MM-DD，默认今天；测试用）')
+    ap.add_argument('--public-papers', help='公开增补文献 JSON 路径（默认在写入仓库 js/papers.js 时启用 data/papers/public-papers.json）')
+    ap.add_argument('--no-public-papers', action='store_true', help='禁用公开增补文献合并')
     ap.add_argument('--dry-run', action='store_true', help='只打印将要发生的变更，不写任何文件')
     ap.add_argument('--report', help='把本次迁移结果写成 JSON 报告')
     return ap.parse_args(argv)
@@ -430,6 +433,23 @@ if applied_migrations:
 if reconcile['created'] and reconcile['retired']:
     print('  [WARN] 同一次扫描里既有新增又有退役：如果是重命名/移动，'
           '请用 --migrations 显式声明，否则旧链接会失效（不会串项）。')
+
+# ========================================
+# 2c. 合并公开增补文献（去重且保留 Zotero ID）
+# ========================================
+if not _args.no_public_papers:
+    pub_path = _args.public_papers
+    if not pub_path and os.path.abspath(OUTPUT) == os.path.abspath(os.path.join(BASE_DIR, 'js', 'papers.js')):
+        candidate = pubpapers.DEFAULT_PUBLIC_JSON
+        if os.path.isfile(candidate):
+            pub_path = candidate
+    if pub_path:
+        try:
+            pub_list = pubpapers.load_public_papers(pub_path)
+            papers, pub_added, pub_skipped = pubpapers.merge_papers(papers, pub_list)
+            print(f"Merged public papers: +{len(pub_added)} (dedup skipped {len(pub_skipped)})")
+        except pubpapers.PublicPapersError as e:
+            sys.exit('[ABORT] 公开文献源校验失败：%s' % e)
 
 # ========================================
 # 3. Generate JS

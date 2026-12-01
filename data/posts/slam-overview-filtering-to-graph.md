@@ -313,3 +313,10 @@ P = (eye(size(K, 1)) - K * H) * P;
 
 完整源码 → [代码库：matlab备份](#/codelib/matlab_backup)
 
+## 延伸阅读（SLAM 技术系列后续）
+
+- 视觉惯性定位：[[post:orb-slam3-vins-mono-visual-inertial|ORB-SLAM3、VINS-Mono与视觉惯性定位]]（[ORB-SLAM3](#/papers?kind=paper&target=pub-orb-slam3-2020) / [VINS-Mono](#/papers?kind=paper&target=paper-42)）
+- 激光惯性对比：[[post:fast-lio2-vs-lio-sam-math-architecture|FAST-LIO2与LIO-SAM的数学及系统架构对比]]（[FAST-LIO2](#/papers?kind=paper&target=paper-38) / [LIO-SAM](#/papers?kind=paper&target=pub-lio-sam-2020)）
+- 三模态紧耦合：[[post:lvi-sam-and-fast-livo2-tightly-coupled|LVI-SAM与FAST-LIVO2：多传感器紧耦合]]
+- 学习型三维感知：[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]
+- 交互实验：[卡尔曼滤波与传感器融合实验室](#/lab/kalman-filter)

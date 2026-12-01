@@ -14,51 +14,50 @@ VLA模型接收**视觉输入**（摄像头画面）和**语言指令**（"把�
 
 ## 技术演进路线
 
-### 1. RT-1 (Google, 2022)
+### 1. [RT-1](#/papers?kind=paper&target=pub-rt1-2022) (Google, 2022, arXiv:2212.06817)
 
-RT-1 是第一个在大规模真实机器人数据上训练的Transformer-based VLA模型。
+RT-1 是早期在大规模真实机器人数据上验证多任务泛化的代表性 Transformer 控制模型。
 
-- **架构**: ViT + Tokenizer + Transformer
-- **输入**: 图像历史 + 语言指令
-- **输出**: 离散化的动作token（11维）
-- **数据量**: 13万+ episodes
-- **意义**: 证明了端到端VLA在真实机器人上可行
+- **架构**: 语言 FiLM 调制的 EfficientNet-B3 + TokenLearner 压缩 + Decoder-only Transformer（约 35M 参数）
+- **输入**: 6 帧图像历史 + 语言指令
+- **输出**: 11 维离散动作 token（7 维机械臂 + 3 维移动底座 + 1 维模式/终止，每维 256 桶）
+- **数据量**: 约 130k 条真机演示（13 台机器人），真机闭环频率 **3 Hz**
+- **意义**: 证明了端到端大规模真实数据驱动策略的工程可行性
 
-### 2. RT-2 (Google, 2023)
+### 2. [RT-2](#/papers?kind=paper&target=pub-rt2-2023) (Google DeepMind, 2023, arXiv:2307.15818)
 
-RT-2 的核心创新是**把机器人动作当作语言token**，直接复用大语言模型的推理能力。
+RT-2 的核心创新是**把机器人动作表示为文本 token**，将互联网级 VLM 与机器人轨迹联合微调。
 
 ```python
-# RT-2的核心思路：动作即语言
-# 将连续动作离散化为token
+# 概念示意（未运行）：RT-2 8 维动作文本 token 化
 action_tokens = tokenize_action(
-    arm_action,    # 7维机械臂动作
-    gripper_action # 1维夹爪动作
+    terminate_flag,   # 1 维离散终止标志
+    delta_pose_6dof,  # 6-DoF 末端位移与旋转增量（各 256 桶）
+    gripper_action    # 1 维夹爪开合（256 桶）
 )
-# 嵌入到语言模型的词表中
-# 模型像"说话"一样输出动作
+# 复用 VLM 词表，模型像生成文本一样自回归输出动作串
 ```
 
-- **优势**: 继承了VLM的常识推理能力
+- **优势**: 继承了 VLM（PaLI-X 5B/55B、PaLM-E 12B）的常识推理能力
 - **突破**: 可以理解复杂指令（"拿那个不太像其他东西的物体"）
-- **代价**: 推理速度慢（1-3Hz）
+- **代价与口径**: RT-2-PaLI-X (55B) 推理仅 **1–3 Hz**（5B 变体约 5 Hz），且模型权重与训练集未开源
 
-### 3. OpenVLA (Stanford, 2024)
+### 3. [OpenVLA](#/papers?kind=paper&target=paper-74) (Stanford / UC Berkeley 等, 2024, arXiv:2406.09246)
 
-OpenVLA 是开源VLA的里程碑：
+OpenVLA 是早期开源 VLA 的代表工作：
 
-- **架构**: 基于Prismatic VLM，Llama 2 7B骨干
-- **数据**: Open X-Embodiment数据集（970k episodes）
-- **特点**: 完全开源、可微调、支持LoRA
-- **性能**: 在多个benchmark上接近甚至超过RT-2
+- **架构**: 基于 Prismatic VLM（DINOv2 + SigLIP 双视觉编码器 + Llama 2 7B 语言骨干）
+- **数据**: Open X-Embodiment 清洗子集（约 970k 机器人演示轨迹）
+- **开源口径**: 训练与推理代码采用 **MIT 协议**，权重公开并继承 **Llama-2 社区许可条款**，支持 LoRA/QLoRA 微调
+- **性能口径**: 论文报告在 BridgeData V2（WidowX, 17 任务 170 次 rollout）零样本测试取得 **70.6%** 平均成功率（对比同期闭源 RT-2-X 的 50.6%），并在 SIMPLER Google Robot 评测中表现具竞争力；具体得分受本体与测试协议约束，不能直接跨基准横向排名
 
 ## 关键技术对比
 
-| 模型 | 参数量 | 推理速度 | 开源 | 核心创新 |
+| 模型 | 参数量 | 推理速度（含硬件/口径） | 开放范围 | 核心创新 |
 |------|--------|---------|------|---------|
-| RT-1 | 35M | ~5Hz | 否 | 大规模真实数据训练 |
-| RT-2 | 55B | 1-3Hz | 否 | 动作即语言token |
-| OpenVLA | 7B | ~6Hz | 是 | 开源+可微调 |
+| RT-1 (`2212.06817`) | ~35M | 3 Hz（真机闭环） | 仅部分推理代码/框架 | EfficientNet-FiLM + TokenLearner |
+| RT-2 (`2307.15818`) | 5B / 55B (PaLI-X) | 1–3 Hz (55B) / ~5 Hz (5B) | 闭源（仅论文） | 动作即文本 token + VLM 共微调 |
+| OpenVLA (`2406.09246`) | 7B | ~6 Hz（RTX 4090, `bfloat16` 无量化） | 代码 MIT / 权重随 Llama-2 协议 | 双视觉编码器 + 开源可 LoRA 微调 |
 
 ## 实践建议
 
@@ -116,3 +115,8 @@ class ActionHead(nn.Module):
 
 完整源码 → [代码库：pythoncodeplace](#/codelib/pythoncodeplace)
 
+## 延伸阅读
+
+- 完整演进到 π₀.₇ 与 GR00T N1.7：[[post:vla-evolution-rt1-to-pi07|VLA模型技术演进：从RT-1到π₀.₇]]
+- 架构与动作头深挖：[[post:vla-architecture-vision-llm-action-head|VLA架构解析]]、[[post:action-generation-act-diffusion-flow|ACT、Diffusion Policy 与 Flow Matching]]
+- 数据集与评测方法：[[post:robot-training-data-oxe-droid-lerobot|Open X-Embodiment、DROID 与 LeRobot]]、[[post:evaluating-vla-benchmarks-generalization-real-robot|如何正确评价 VLA]]

@@ -88,7 +88,7 @@ class GQCNN(nn.Module):
 训练：Q-learning + 大规模离线数据
 ```
 
-在真实机器人上训练了 580k 次抓取，成功率 96%。
+据原论文（Kalashnikov et al., CoRL 2018, `arXiv:1806.10293`）报告，在 7 台机械臂、约 580k 次抓取试验后，其在特定 bin-picking 协议下对未见物体的抓取成功率达到 96%。
 
 ### Grasp Diffusion Policy
 
@@ -148,3 +148,9 @@ def tactile_guided_grasp(vision_grasp, tactile_sensor):
 ## 总结
 
 抓取技术的发展趋势：从"精确建模→搜索最优"到"数据驱动→学习泛化"。但在工业场景，精度和可靠性仍然是底线，学习方法+传统控制+触觉反馈的融合，才是落地的正确姿势。
+
+## 延伸阅读
+
+- 6-DoF 点云抓取与坐标落地专题：[[post:visual-grasping-graspnet-anygrasp-hand-eye|从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定]]（含 [GraspNet-1Billion](#/papers?kind=paper&target=pub-graspnet-1b-2020) 与 [AnyGrasp](#/papers?kind=paper&target=pub-anygrasp-2023)）
+- 交互实验室：[手眼标定与三维坐标变换实验室](#/lab/hand-eye-calibration)
+- 扩散与流匹配动作生成：[[post:action-generation-act-diffusion-flow|ACT、Diffusion Policy与Flow Matching动作生成原理]]

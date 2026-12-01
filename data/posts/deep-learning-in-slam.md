@@ -313,3 +313,8 @@ DROID-SLAM 在多个benchmark上超越传统方法，但：
 ## 总结
 
 深度学习在SLAM中的最大价值不是替代几何方法，而是**解决几何方法的短板**——纹理缺乏、大视角变化、光照变化、语义理解。理解传统方法的瓶颈在哪，再有针对性地用深度学习去补，才是正确的工程思路。
+
+## 延伸阅读（2021–2026 学习型三维感知演进）
+
+- 深度展开专题（涵盖 [DROID-SLAM](#/papers?kind=paper&target=pub-droid-slam-2021)、[MASt3R-SLAM](#/papers?kind=paper&target=pub-mast3r-slam-2024)、[VGGT-SLAM](#/papers?kind=paper&target=pub-vggt-slam-2025) 与 [VGGT-SLAM 2.0](#/papers?kind=paper&target=pub-vggt-slam2-2026) 的 `Sim(3)` / `SL(4)` 数学与评测口径）：[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]
+- 多传感器直接法对比：[[post:lvi-sam-and-fast-livo2-tightly-coupled|LVI-SAM与FAST-LIVO2：多传感器紧耦合]]

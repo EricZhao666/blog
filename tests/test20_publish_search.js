@@ -220,8 +220,9 @@ async function typeSearch(doc, window, text, waitMs) {
         const firstBody = fs.readFileSync(path.join(ROOT, 'data', 'posts', first + '.md'), 'utf8');
         const secondBody = fs.readFileSync(path.join(ROOT, 'data', 'posts', second + '.md'), 'utf8');
         const pickMark = (body) => {
-          const mid = Math.floor(body.length / 2);
-          return body.slice(mid, mid + 24).replace(/\s+/g, '');
+          const lines = body.split(/\r?\n/).filter(l => l.trim() && !/^[#|>`\-*\s]/.test(l) && !/[`|\[\]()*]/.test(l));
+          const candidate = (lines[Math.floor(lines.length / 2)] || body).replace(/\s+/g, '');
+          return candidate.slice(0, 20);
         };
         const firstMark = pickMark(firstBody);
         const secondMark = pickMark(secondBody);

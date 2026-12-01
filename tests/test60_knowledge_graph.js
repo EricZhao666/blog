@@ -56,7 +56,8 @@ const model = KG.buildModel(INDEX, Related, {});
 {
   const rels = KG.nodeRelations(model, 'lib:matlab_backup');
   const incoming = rels.filter(r => r.edge.kind === 'explicit');
-  check('G13 反向关系方向标注正确（← 引用本文）', incoming.length === 2 && incoming.every(r => r.label === '← 引用本文' && r.note === '正文站内链接'));
+  const expectedIncoming = (INDEX.byTarget && INDEX.byTarget['lib:matlab_backup'] || []).length;
+  check('G13 反向关系方向标注正确（← 引用本文）', incoming.length >= 2 && incoming.length === expectedIncoming && incoming.every(r => r.label === '← 引用本文' && r.note === '正文站内链接'));
   const postRels = KG.nodeRelations(model, 'post:rl-from-mdp-to-ppo');
   const seriesRel = postRels.find(r => r.edge.kind === 'series');
   check('G14 同系列关系独立说明（非正文引用）', !!seriesRel && /系列：强化学习系列/.test(seriesRel.note) && /非正文引用/.test(seriesRel.note));
@@ -69,7 +70,8 @@ const model = KG.buildModel(INDEX, Related, {});
 // ================================================================ 筛选 / 搜索 / 一跳
 {
   const f1 = KG.filterModel(model, { types: ['post'] });
-  check('G17 类型筛选：仅 post 节点且边两端可见', f1.nodes.length === 18 && f1.nodes.every(n => n.type === 'post') &&
+  const expectedPosts = (INDEX.stats && INDEX.stats.byType && INDEX.stats.byType.post) || 0;
+  check('G17 类型筛选：仅 post 节点且边两端可见', f1.nodes.length === expectedPosts && f1.nodes.length >= 18 && f1.nodes.every(n => n.type === 'post') &&
     f1.edges.every(e => model.byKey[e.a].type === 'post' && model.byKey[e.b].type === 'post'));
   const f2 = KG.filterModel(model, { kinds: ['explicit'] });
   check('G18 关系筛选：仅显式边', f2.edges.length === model.stats.explicit && f2.edges.every(e => e.kind === 'explicit'));
