@@ -79,7 +79,22 @@
 
 ---
 
-## 8. 已知限制与技术债务
+## 8. 长期增补机器人/具身智能公开论文标准操作
+
+当后续长期新增机器人、VLA、SLAM 或具身智能论文（不依赖或尚未录入本地 Zotero 库）时，按以下 8 步标准流程执行，**禁止手工直接修改 `js/papers.js`、禁止硬编码固定总数上限**：
+
+1. **核实原始来源**：确认论文正式标题、作者、发布日期、会议/期刊版本与预印本区别（如 arXiv ID、DOI、官方仓库/主页及许可协议）。
+2. **更新 `data/papers/public-papers.json`**：使用稳定 ID（`^pub-[a-z0-9][a-z0-9-]*$`）追加条目，补全必填字段与 `retrievedAt`；同 ID 仅允许合法元数据修订，禁止静默删除已发布 ID。
+3. **遵循稳定 ID 与去重契约**：`scripts/public_papers.py` 按 `published_ids`、标准化 `arXiv ID`（仅识别 `arxiv.org` 路径/`arXiv:` 前缀与显式 `arxivId`）、`DOI`、`IEEE 文档号`与标准化标题执行跨源保护与去重，已发布的 `paper-*` 与 `pub-*` 均不会被新导入的重复条目覆盖。
+4. **同步论文产物**：执行 `python scripts/public_papers.py --sync`（或同时 `--export-bib` 更新可导入 BibTeX），并运行 `python scripts/public_papers.py --check` 确认无冲突。
+5. **构建搜索与知识图谱**：在文章中通过 `#/papers?kind=paper&target=pub-...` 引用后，执行 `python scripts/build_content.py --sync` 同步更新 `js/data.js`、`data/search-index.json`、`data/posts/manifest.json`（含最新 `source` 统计）、`feed.xml` 与 `data/content-links.json`。
+6. **校验内容与论文引用**：执行 `python scripts/build_content.py --check`，并运行 `test13`、`test18`、`test21`、`test22`、`test23`、`content-links`、`knowledge-graph` 与 `papers-deeplink`。
+7. **更新统计快照**：同步更新 `README.md` 与交付文档中的文章/论文统计快照（测试脚本本身通过权威源文件动态计算期望值，无需为新增论文反复修改固定数量断言）。
+8. **按 SW 契约判断是否递增版本**：若本次变更修改了 `js/papers.js`、`js/data.js`、`data/content-links.json` 等生产资源，按第 6 节递增 `sw.js` 的 `CACHE_VERSION` 并复验 `sw-consistency` 与 `sw-upgrade`；仅改文档或测试时无需升级 SW。
+
+---
+
+## 9. 已知限制与技术债务
 
 1. 历史静态课程笔记页（`notes/*.html`）存在独立于 SPA 模板的历史排版与无障碍限制，不在本轮重构范围。
 2. 局部实验的特定数学边界属于既定教学范围限制：如手眼标定中部分恰好 180° 相对运动组合因四元数符号几何歧义返回 `rotation-sign-ambiguous` 并拒绝输出；AGV/RGV 调度仅实现任务级资源互斥，不含物理防碰撞与交叉口控制。

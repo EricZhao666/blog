@@ -426,9 +426,8 @@ def verify_original(state, p, ups, index):
 # --------------------------------------------------------------------- 计划
 def _assemble_state(p, state, metas, bodies, tag_order):
     merged = bc.assemble(metas, bodies, tag_order, state['legacy'])
-    source_info = bc.resolve_source_info(p, state['source_info'])
     try:
-        artifacts, manifest = bc.build_artifacts(p, merged, source_info)
+        artifacts, manifest = bc.build_artifacts_synced(p, merged, state['source_info'], mode='sync')
     except (bc.BuildError, sp.SplitError) as e:
         raise ImportFailure('生成派生数据失败：%s' % e)
     if 'js/data.js' not in artifacts:

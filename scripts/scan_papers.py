@@ -437,6 +437,9 @@ if reconcile['created'] and reconcile['retired']:
 # ========================================
 # 2c. 合并公开增补文献（去重且保留已发布 ID）
 # ========================================
+if not papers:
+    sys.exit('[ABORT] 未从 Zotero 解析到任何论文，已中止（不覆盖 %s）' % OUTPUT)
+
 try:
     existing_paper_ids = pubpapers.load_existing_paper_ids(OUTPUT) if os.path.isfile(OUTPUT) else set()
 except pubpapers.PublicPapersError as e:
@@ -479,9 +482,6 @@ for m in learning_materials:
 
 paper_categories = pubpapers.compute_paper_categories(papers)
 output = pubpapers.render_papers_js(papers, learning_materials, learn_categories)
-
-if not papers:
-    sys.exit('[ABORT] 未从 Zotero 解析到任何论文，已中止（不覆盖 %s）' % OUTPUT)
 
 summary = {
     'papers': len(papers),

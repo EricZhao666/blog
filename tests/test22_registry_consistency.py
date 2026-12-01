@@ -262,9 +262,15 @@ def _parse_bib_items(bib_path):
 
 def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_json, pp):
     print('\n== C. 公开论文稳定 ID 与数据保护契约（合成 Fixture）==')
-    # A. 当前基线数量：32 Zotero + 30 pub-* = 62
-    check('C1(A) 当前基线 32 Zotero + 30 公开论文 = 62',
-          len(zotero_papers) == 32 and len(pub_papers) == 30 and len(papers) == 62,
+    # A. 基线与权威源一致性（不把当前数量作为未来扩充上限）
+    pub_list = pp.load_public_papers(pub_json)
+    pub_ids_all = set(p['id'] for p in pub_list)
+    baseline_keep_ids = {'paper-74', 'paper-38', 'paper-41', 'paper-42', 'pub-rt1-2022', 'pub-graspnet-1b-2020'}
+    actual_ids = {p['id'] for p in papers}
+    check('C1(A) 基线稳定 ID 保留且 Zotero + 公开源与产物一致',
+          len(zotero_papers) >= 32 and len(pub_papers) == len(pub_list) and
+          len(papers) == len(zotero_papers) + len(pub_papers) and
+          baseline_keep_ids.issubset(actual_ids),
           '%d + %d = %d' % (len(zotero_papers), len(pub_papers), len(papers)))
 
     # arXiv ID 提取不应把普通 URL 或 DOI 数字误判为 arXiv ID
@@ -285,8 +291,6 @@ def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_jso
     tmp = tempfile.mkdtemp(prefix='test22_pub_contract_')
     try:
         scan_py = os.path.join(ROOT, 'scripts', 'scan_papers.py')
-        pub_list = pp.load_public_papers(pub_json)
-        pub_ids_all = set(p['id'] for p in pub_list)
         published_ids = set(p['id'] for p in papers)
 
         # B. 重复导入 RT-1 至 Zotero (paper-999)，仍保留 pub-rt1-2022
@@ -304,7 +308,7 @@ def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_jso
         merged_b, _, _ = pp.merge_papers(rt1_dup_z, pub_list, published_ids=published_ids)
         ids_b = [p['id'] for p in merged_b]
         check('C3(B) RT-1 重复导入 Zotero 后仍保留 pub-rt1-2022（不替换为 paper-999）',
-              'pub-rt1-2022' in ids_b and 'paper-999' not in ids_b and len(merged_b) == 62,
+              'pub-rt1-2022' in ids_b and 'paper-999' not in ids_b and len(merged_b) == len(papers),
               ('pub-rt1-2022' in ids_b, 'paper-999' in ids_b, len(merged_b)))
 
         # C. OpenVLA 重复源仍保留 paper-74
@@ -398,7 +402,9 @@ def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_jso
               len(mats3) == 1 and mats3[0]['id'] == lm_id_1,
               (r3.returncode, len(papers3), len(pub_ids_all - ids3)))
 
-        # F. 正常新增公开论文可通过
+        # F. 正常新增公开论文可通过（使用隔离快照还原状态，不依赖生产函数静默删除已发布 ID）
+        snap_out_bytes = io.open(out_js, 'rb').read()
+        snap_reg_bytes = io.open(reg_json, 'rb').read()
         ext_pub_json = os.path.join(tmp, 'public-papers-ext.json')
         ext_list = list(pub_list) + [{
             'id': 'pub-new-test-2026',
@@ -419,11 +425,12 @@ def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_jso
         papers_ext = grab(out_ext, 'PAPERS') if out_ext else []
         check('C9(F) 正常新增公开论文 pub-new-test-2026 可通过',
               r_ext.returncode == 0 and any(p.get('id') == 'pub-new-test-2026' for p in papers_ext))
-        # 还原 out_js 到 30 篇状态
-        run_scan(['--public-papers', pub_json])
+        # 通过隔离快照恢复 C8 洁净状态
+        io.open(out_js, 'wb').write(snap_out_bytes)
+        io.open(reg_json, 'wb').write(snap_reg_bytes)
         sha_clean = hashlib.sha256(io.open(out_js, 'rb').read()).hexdigest()
 
-        # H. 缺失/损坏/禁用公开文献源/重复ID/冲突DOI 零破坏写入
+        # H. 缺失/损坏/禁用/重复ID/冲突DOI/部分删除/Zotero空库/Zotero遗漏 零破坏写入
         missing_json = os.path.join(tmp, 'does-not-exist.json')
         corrupt_json = os.path.join(tmp, 'corrupt.json')
         io.open(corrupt_json, 'w', encoding='utf-8').write('{bad json')
@@ -434,31 +441,80 @@ def test_public_paper_stability(papers, mats, zotero_papers, pub_papers, pub_jso
         dup_item = dict(pub_list[0], id='pub-rt1-clone-2022', title='RT-1 Clone')
         io.open(dup_arxiv_json, 'w', encoding='utf-8').write(
             json.dumps([pub_list[0], dup_item], ensure_ascii=False))
+        partial_pub_json = os.path.join(tmp, 'partial_pub.json')
+        io.open(partial_pub_json, 'w', encoding='utf-8').write(
+            json.dumps(pub_list[:-1], ensure_ascii=False, indent=2))
 
         r_miss = run_scan(['--public-papers', missing_json])
         r_corr = run_scan(['--public-papers', corrupt_json])
         r_nopub = run_scan(['--no-public-papers'])
         r_dupid = run_scan(['--public-papers', dup_id_json])
         r_duparx = run_scan(['--public-papers', dup_arxiv_json])
-        sha_after_guards = hashlib.sha256(io.open(out_js, 'rb').read()).hexdigest()
-        check('C10(H) 缺失/损坏/禁用/重复ID/重复arXiv 均拒绝写入且零破坏',
-              all(r.returncode != 0 for r in (r_miss, r_corr, r_nopub, r_dupid, r_duparx)) and
-              sha_after_guards == sha_clean,
-              ([r.returncode for r in (r_miss, r_corr, r_nopub, r_dupid, r_duparx)], sha_after_guards == sha_clean))
+        r_partial = run_scan(['--public-papers', partial_pub_json])
+        # Zotero 遗漏已发布 paper-74 与 Zotero 扫描为空均必须中止
+        empty_z_db = os.path.join(tmp, 'zotero_empty.sqlite')
+        _build_synthetic_zotero(empty_z_db, [])
+        r_empty_z = subprocess.run(
+            [sys.executable, scan_py, '--zotero-db', empty_z_db, '--zotero-storage', z_storage,
+             '--learn-dir', learn_dir, '--out', out_js, '--registry', reg_json, '--public-papers', pub_json],
+            cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace',
+            env=dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1'))
+        missing_z_db = os.path.join(tmp, 'zotero_missing_p74.sqlite')
+        _build_synthetic_zotero(missing_z_db, [new_zotero_item])
+        r_miss_z = subprocess.run(
+            [sys.executable, scan_py, '--zotero-db', missing_z_db, '--zotero-storage', z_storage,
+             '--learn-dir', learn_dir, '--out', out_js, '--registry', reg_json, '--public-papers', pub_json],
+            cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace',
+            env=dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1'))
 
-        # K. 知识图谱与内容引用中所有论文目标均可解析
+        sha_after_guards = hashlib.sha256(io.open(out_js, 'rb').read()).hexdigest()
+        check('C10(H) 缺失/损坏/禁用/重复/部分删减/空Zotero/遗漏paper-* 均拒绝且零破坏',
+              all(r.returncode != 0 for r in (r_miss, r_corr, r_nopub, r_dupid, r_duparx, r_partial, r_empty_z, r_miss_z)) and
+              sha_after_guards == sha_clean,
+              ([r.returncode for r in (r_miss, r_corr, r_nopub, r_dupid, r_duparx, r_partial, r_empty_z, r_miss_z)],
+               sha_after_guards == sha_clean))
+
+        # 同 ID 合法元数据更新允许通过
+        upd_list = [dict(p) for p in pub_list]
+        upd_list[0]['abstract'] = upd_list[0]['abstract'] + ' [metadata updated]'
+        upd_pub_json = os.path.join(tmp, 'upd_pub.json')
+        io.open(upd_pub_json, 'w', encoding='utf-8').write(json.dumps(upd_list, ensure_ascii=False, indent=2))
+        r_upd = run_scan(['--public-papers', upd_pub_json])
+        check('C10b 同 ID 合法元数据更新可通过且保留原 ID',
+              r_upd.returncode == 0 and pub_list[0]['id'] in {p['id'] for p in grab(io.open(out_js, encoding='utf-8').read(), 'PAPERS')})
+
+        # K. 知识图谱与内容引用中所有论文目标均可解析（真实 nodes + explicit 结构）
+        def _verify_paper_graph_refs(graph_data, valid_paper_ids):
+            nodes = graph_data.get('nodes') or []
+            node_keys = {(n.get('key') or n.get('id')) for n in nodes if isinstance(n, dict) and (n.get('key') or n.get('id'))}
+            explicit = graph_data.get('explicit') or []
+            paper_edges = [e for e in explicit if str(e.get('target') or '').startswith('paper:')]
+            broken = []
+            pub_edge_count = 0
+            for e in paper_edges:
+                tgt = str(e.get('target') or '')
+                pid = tgt[len('paper:'):]
+                if pid.startswith('pub-'):
+                    pub_edge_count += 1
+                if pid not in valid_paper_ids or tgt not in node_keys:
+                    broken.append((e.get('source'), tgt))
+            return paper_edges, pub_edge_count, broken
+
         links_path = os.path.join(ROOT, 'data', 'content-links.json')
         links = json.load(io.open(links_path, encoding='utf-8'))
         all_paper_ids = set(p['id'] for p in papers)
-        broken_refs = []
-        for src_id, info in (links.get('posts') or {}).items():
-            for pid in (info.get('papers') or []):
-                if pid not in all_paper_ids:
-                    broken_refs.append((src_id, pid))
-        check('C11(K) content-links.json 全部论文引用可解析（含 pub-* 与 paper-74）',
-              not broken_refs and 'pub-rt1-2022' in all_paper_ids and 'paper-74' in all_paper_ids and
-              'pub-graspnet-1b-2020' in all_paper_ids,
-              broken_refs[:3])
+        p_edges, pub_edge_cnt, broken_refs = _verify_paper_graph_refs(links, all_paper_ids)
+        # 隔离 fixture 验证：故意缺失论文目标时必须被检出
+        broken_fixture = {
+            'nodes': [{'key': 'post:demo'}, {'key': 'paper:pub-missing-9999'}],
+            'explicit': [{'source': 'post:demo', 'target': 'paper:pub-missing-9999'}],
+        }
+        _, _, fx_broken = _verify_paper_graph_refs(broken_fixture, all_paper_ids)
+        check('C11(K) content-links.json 真实图谱 explicit->paper:* 全解析且非空',
+              len(p_edges) > 0 and pub_edge_cnt > 0 and not broken_refs and
+              len(fx_broken) == 1 and 'pub-rt1-2022' in all_paper_ids and
+              'paper-74' in all_paper_ids and 'pub-graspnet-1b-2020' in all_paper_ids,
+              (len(p_edges), pub_edge_cnt, broken_refs[:3], fx_broken))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

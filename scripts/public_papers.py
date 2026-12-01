@@ -156,9 +156,26 @@ def load_public_papers(path=DEFAULT_PUBLIC_JSON):
     return out
 
 
-def merge_papers(zotero_papers, public_papers, published_ids=None):
-    """合并 Zotero 论文与公开文献源；已发布 ID 不可被跨源覆盖，按 arXiv/DOI/IEEE/title 去重。"""
+def merge_papers(zotero_papers, public_papers, published_ids=None, allow_remove_published=False):
+    """合并 Zotero 论文与公开文献源；已发布 ID 不可被跨源覆盖或静默删除，按 arXiv/DOI/IEEE/title 去重。"""
+    if not zotero_papers:
+        raise PublicPapersError('Zotero 论文列表为空，禁止仅凭公开文献源继续合并')
     pub_set = set(published_ids or [])
+    if pub_set and not allow_remove_published:
+        zot_ids = {p['id'] for p in zotero_papers}
+        pub_ids = {p['id'] for p in public_papers}
+        missing_zot = sorted(pid for pid in pub_set if ZOTERO_ID_RE.match(pid) and pid not in zot_ids)
+        missing_pub = sorted(pid for pid in pub_set if PUB_ID_RE.match(pid) and pid not in pub_ids)
+        if missing_zot:
+            raise PublicPapersError(
+                '以下已发布 Zotero paper-* 文献在新扫描结果中缺失（禁止静默删除）：%s'
+                % ', '.join(missing_zot)
+            )
+        if missing_pub:
+            raise PublicPapersError(
+                '以下已发布 pub-* 文献在公开文献源中缺失（禁止静默删除）：%s'
+                % ', '.join(missing_pub)
+            )
     key_owner = {}
     used_ids = set()
 
@@ -224,6 +241,15 @@ def merge_papers(zotero_papers, public_papers, published_ids=None):
         [project_paper(p) for p in zotero_papers if p['id'] in kept_zotero_ids]
         + [project_paper(pub) for pub in public_papers if pub['id'] in kept_pub_ids]
     )
+    if pub_set and not allow_remove_published:
+        merged_ids = {p['id'] for p in merged}
+        dropped_pub = sorted(pid for pid in pub_set if PUB_ID_RE.match(pid) and pid not in merged_ids)
+        dropped_zot = sorted(pid for pid in pub_set if ZOTERO_ID_RE.match(pid) and pid not in merged_ids)
+        if dropped_pub or dropped_zot:
+            raise PublicPapersError(
+                '以下已发布文献未出现在最终合并结果中（禁止静默删除）：%s'
+                % ', '.join(dropped_zot + dropped_pub)
+            )
     return merged, added, skipped
 
 
@@ -358,6 +384,8 @@ def main(argv=None):
     ap.add_argument('--dry-run', action='store_true', help='预演合并结果，不写入')
     ap.add_argument('--sync', action='store_true', help='将公开文献源合并写入 js/papers.js')
     ap.add_argument('--export-bib', help='导出可导入 Zotero 的 BibTeX 文件路径')
+    ap.add_argument('--allow-remove-published', action='store_true',
+                    help='允许删除或迁移已发布的 pub-*/paper-* 条目（默认拒绝）')
     args = ap.parse_args(argv)
 
     modes = [m for m, on in (('check', args.check), ('dry-run', args.dry_run), ('sync', args.sync)) if on]
@@ -379,7 +407,11 @@ def main(argv=None):
 
         current_text, zotero_papers, materials, learn_categories = load_existing_papers_js(args.papers_js)
         published_ids = load_existing_paper_ids(args.papers_js)
-        merged, added, skipped = merge_papers(zotero_papers, public_papers, published_ids=published_ids)
+        merged, added, skipped = merge_papers(
+            zotero_papers, public_papers,
+            published_ids=published_ids,
+            allow_remove_published=args.allow_remove_published,
+        )
         rendered = render_papers_js(merged, materials, learn_categories)
     except PublicPapersError as e:
         print('[FAIL] ' + str(e), file=sys.stderr)

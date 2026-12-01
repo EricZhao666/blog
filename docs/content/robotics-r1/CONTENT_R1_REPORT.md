@@ -3,7 +3,7 @@
 - **执行日期**：2026-12-01
 - **基线提交**：`51b712b`（`main`，含 PR #48）
 - **工作分支**：`content/r1-robotics-embodied-ai`
-- **交付状态**：`CONTENT_R1R_PR_READY`（含 Content-R1-R 稳定 ID 契约与技术内容修订）
+- **交付状态**：`CONTENT_R1R2_PR_READY`（含 Content-R1-R2 CI 修复与长期内容维护契约收尾）
 
 ---
 
@@ -96,16 +96,20 @@
   - **RT-2（`arXiv:2307.15818`）**：统一 `vla-evolution-rt1-to-pi07`、`vla-model-intro`、`vla-industrial-challenges` 与 `public-papers.json` 口径，明确覆盖 **PaLI-X 5B/55B** 与 **PaLM-E 12B**，并限定 `1–3 Hz`（55B）与 `~5 Hz`（5B）为论文多 TPU 云端部署条件下的推理速度；
   - **GraspNet-1Billion（`pub-graspnet-1b-2020`）**：保留稳定 ID 不变，区分 CVPR 2020 正式会议版（`10.1109/CVPR42600.2020.01146`, 2020-06-14）与早期 2019-12 `arXiv:1912.13470` 预印本（题为 *GraspNet: A Large-Scale Clustered and Densely Annotated Dataset for Object Grasping*），同步更新 `public-papers.json`、`visual-grasping-graspnet-anygrasp-hand-eye` 与 `CONTENT_R1_SOURCE_REGISTER.csv`；
   - **高风险数字核查**：`π₀.₇` 标注约 `5B` 参数量及尚未在 `openpi` 释放基础权重；`1–20` 小时真机微调数据建议明确限定为 `openpi` 单任务微调文档建议。
-- **测试套件适配修复**：
-  - `tests/test22_registry_consistency.py`：保留 32 篇 Zotero 与 74 条学习资料基线完整性验证（不作为未来扩充上限），新增 Section C（`C1`–`C11`，共 21 项断言）覆盖合成 Zotero 重复导入 BibTeX、OpenVLA `paper-74` 保留、已发布冲突拒绝、缺失/损坏/禁用源零破坏、`ARXIV_RE` 防误判、生成器一致性与重复构建幂等性。
+- **Content-R1-R2 CI 修复与长期维护契约收尾**：
+  - `tests/test13.py`：将 `T29` 改为从权威源 `js/data.js` 与 `js/user-posts.js` 动态计算期望 RSS 条目数与 ID 集合（不再写死 18 条）；
+  - `scripts/build_content.py` & `scripts/import_post.py`：抽出共享 `build_artifacts_synced()`，在 `--sync` 与导入更新时同步刷新 `manifest.source`（`posts`、`contentChars` 与规范化 `js/data.js` 哈希/字节数），同时在 `--check`/`--dry-run` 下兼容保留历史 `mode == 'extract'` 来源快照；并于 `tests/test23_content_build.py` 新增 `C25` 覆盖改正文、新增、删除、重复幂等与旧 `extract` 快照兼容；
+  - `scripts/public_papers.py` & `scripts/scan_papers.py`：新增已发布 `pub-*`/`paper-*` ID 缺失前置校验（默认拒绝静默删除，显式 `--allow-remove-published` 才允许移除），并将 `scan_papers.py` 空库保护前置到合并公开论文之前（防止 Zotero 为空时仅凭公开论文通过空库保护）；
+  - `tests/test22_registry_consistency.py`：更新 `C1`（保留稳定基线 ID 集合与权威源一致，不把 62 篇设为上限）、`C9`（隔离快照恢复，不依赖生产合并函数静默删除）、`C10/C10b`（新增部分删减、空 Zotero、遗漏 `paper-*` 拒绝与同 ID 元数据合法更新）与 `C11`（验证真实 `content-links.json` `nodes` 与 `explicit->paper:*` 引用非空且全解析，并以隔离 fixture 验证故意缺失目标必报错）；
+  - `docs/maintenance/BLOG_ARCHITECTURE_AND_MAINTENANCE.md`：新增第 8 节「长期增补机器人/具身智能公开论文标准操作」。
 
 ---
 
 ## 7. 构建、定向测试与渲染验收
 
-Content-R1-R 修订后重新执行 `public_papers.py --check`、`build_content.py --check` 及 **13 套受影响定向回归测试全部通过（8 套 Python/JSDOM + 5 套 JSDOM/Chromium 浏览器，PASS 13 / FAIL 0 / SKIP 0 / BLOCKED 0）**。详细逐套结果见 [CONTENT_R1_TEST_MATRIX.csv](CONTENT_R1_TEST_MATRIX.csv)。
+Content-R1-R2 修订后重新执行 `public_papers.py --check`、`build_content.py --check` 及 **13 套受影响定向回归测试（12 套 Python/JSDOM + `papers-deeplink` Chromium 浏览器测试）全部通过（PASS 13 / FAIL 0 / SKIP 0 / BLOCKED 0）**。详细逐套结果见 [CONTENT_R1_TEST_MATRIX.csv](CONTENT_R1_TEST_MATRIX.csv)。
 
-> **说明**：全量 96 套本地全跑未在本轮重复执行，交由最新 PR CI 全量回归门禁执行。
+> **说明**：完整 96 套回归交由最新 PR CI 执行，须全部通过后方可合并。
 
 ---
 

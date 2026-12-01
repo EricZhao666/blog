@@ -320,7 +320,7 @@ _exp_pub = _dt.datetime.strptime('2026-03-01', '%Y-%m-%d').strftime('%a, %d %b %
 check('T28c RSS pubDate 与数据源日期一致',
       get0(items).get('pubDate') == _exp_pub, get0(items).get('pubDate'))
 
-# 8) 真实数据：18 篇且 id 集合一致（输出到临时目录，不动仓库产物）
+# 8) 真实数据：与权威数据源（data.js + user-posts.js）条数及 id 集合完全一致（输出到临时目录，不动仓库产物）
 real_out = os.path.join(TMP, 'feed_real.xml')
 r = run(['--data', os.path.join(REPO, 'js', 'data.js'),
          '--user-posts', os.path.join(REPO, 'js', 'user-posts.js'),
@@ -328,9 +328,13 @@ r = run(['--data', os.path.join(REPO, 'js', 'data.js'),
 real_items = feed_items(real_out) if os.path.exists(real_out) else []
 real_ids = [it['link'].rsplit('/', 1)[-1] for it in real_items]
 src = parse_data(io.open(os.path.join(REPO, 'js', 'data.js'), encoding='utf-8').read())
-check('T29 真实数据生成 18 条', r.returncode == 0 and len(real_items) == 18, len(real_items))
+user_src = parse_user(io.open(os.path.join(REPO, 'js', 'user-posts.js'), encoding='utf-8').read())
+expected_ids = [x['id'] for x in src] + [x['id'] for x in user_src]
+check('T29 真实数据生成 %d 条（与权威数据源一致且 >=18）' % len(expected_ids),
+      r.returncode == 0 and len(real_items) == len(expected_ids) and len(expected_ids) >= 18,
+      (len(real_items), len(expected_ids)))
 check('T29b RSS id 与数据源完全一致',
-      sorted(real_ids) == sorted([x['id'] for x in src]),
+      sorted(real_ids) == sorted(expected_ids),
       len(real_ids))
 from email.utils import parsedate_to_datetime
 
