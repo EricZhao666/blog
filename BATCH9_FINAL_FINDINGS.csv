@@ -1,0 +1,5 @@
+id,module,priority,title,repro_steps,actual_result,expected_result,evidence,fix_action,related_test,status
+F-01,hand-eye-calibration,P2,180° 旋转符号歧义错误前缀误称为“数据不一致”,输入含恰好 180° 相对运动的无噪一致手眼观测触发 rotation-sign-ambiguous,code='rotation-sign-ambiguous' 但 message 前缀为“数据不一致，拒绝输出完整标定：”,明确区分为“180° 旋转符号歧义，拒绝输出完整标定：”,js/hand-eye-calibration.js:878-882,在 js/hand-eye-calibration.js 区分 incCode==='rotation-sign-ambiguous' 诊断前缀，并同步递增 sw.js CACHE_VERSION 至 2026-11-30-3,hand-eye-math / hand-eye-calibration,FIXED
+F-02,hand-eye-calibration,P3,恰好 180° 相对运动四元数符号几何歧义（教学范围已知限制）,特定 180° 对偶相对运动导致 q 与 -q 等价,明确拒绝求解并返回 rotation-sign-ambiguous（X=null）,明确拒绝且不输出错误标定，文档如实记录,HAND_EYE_CALIBRATION_MATH.md,保留既有明确拒绝契约与文档说明，不重写求解器,hand-eye-math,KNOWN_LIMIT
+F-03,agv-scheduling,P3,未实现物理道路防碰撞与交叉口死锁控制（教学范围已知限制）,双车同轨相向运行,仅做任务级资源互斥预留与共享站台互斥,文档与 UI 明确区分任务级互斥与物理防碰撞,AGV_SCHEDULING_MODEL.md,保留教学范围边界声明,agv-scheduling-math,KNOWN_LIMIT
+F-04,notes-static,P3,历史静态生成笔记页已知无障碍与样式独立性,检查 notes/*.html 静态页,保持独立静态生成产物且通过 mobile-notes / course-seo / test17,不重构历史静态生成流水线,tests/test17.py,保留现状，不扩大本轮范围,mobile-notes / test17,KNOWN_LIMIT

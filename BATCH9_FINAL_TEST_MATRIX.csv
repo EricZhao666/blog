@@ -1,0 +1,19 @@
+area,feature,suite,gate,actual_result,evidence,release_blocking
+全站巡检,路由/死链/静态页/404资源,audit,PASS (0 errors),PASS (14.2s+),tests/reports/last-run.md,YES
+内容一致性,18篇文章/元数据/语料/清单/feed,content-check / split-check / test18-23 / test33-34,PASS,PASS (build_content.py --check + all content suites),tests/reports/last-run.md,YES
+知识管理,收藏/待读/历史/导入导出/IDB迁移/降级,knowledge-store / knowledge-center / knowledge-import / knowledge-management / learning-stats / learning-analytics,PASS,PASS (6/6 suites),tests/reports/last-run.md,YES
+推荐与图谱,相关阅读/显式边/反向链接/195节点图谱,related-content / related-reading / content-links / knowledge-graph / graph-experience,PASS,PASS (5/5 suites + 3x stability),tests/reports/last-run.md,YES
+实验室 C1,二连杆机器人运动学,robot-math / robot-kinematics,PASS (50/50 + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C2,PID 控制系统,pid-math / pid-control,PASS (all + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C3,OEE 生产效率分析,oee-math / oee-analysis,PASS (all + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C4,SPC 统计过程控制,spc-math / spc-analysis,PASS (all + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C5,卡尔曼滤波与传感器融合,kalman-math / kalman-filter,PASS (all + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C6,A* 与 Dijkstra 路径规划,path-planning-math / path-planning,PASS (all + 3 engines + 3x stability),PASS,tests/reports/last-run.md,YES
+实验室 C7,梯形与七段 S 曲线运动轨迹规划,motion-profile-math / motion-profile,PASS (all + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C8,AGV/RGV 动态调度仿真,agv-scheduling-math / agv-scheduling,PASS (all + 3 engines),PASS,tests/reports/last-run.md,YES
+实验室 C9,手眼标定与三维变换,hand-eye-calibration-math / hand-eye-calibration,PASS (64/64 + 3 engines),PASS,tests/reports/last-run.md,YES
+UI/响应式/无障碍,五档视口/深浅主题/键盘/对比度/焦点,ui-refresh / performance-accessibility / mobile-notes,PASS (59/59 + 59/59 + 224/224),PASS (incl. 3x ui-refresh stability),tests/reports/last-run.md,YES
+Service Worker,版本一致性/离线预热/升级回退,browser / sw-consistency / sw-upgrade,PASS (37/37 + 37/37 + 25/25),PASS (CACHE_VERSION=2026-11-30-3),tests/reports/last-run.md,YES
+性能基线,冷热首屏/长文/搜索/路由循环释放,perf.spec.js,BATCH6A_READY,PASS (1875.61s),tests/perf/reports/baseline.json,NO
+测试基础设施,动态端口/构建锁/并行调度/中断清理,runner-infrastructure / port-isolation / build-lock / parallel-scheduler,PASS (4/4 suites),PASS,tests/reports/last-run.md,YES
+全量串行回归,默认 96 套完整串行门禁,run_tests.py --workers 1,96 PASS / 0 FAIL / 0 SKIP / 0 BLOCKED,PASS (96/96 in 956.6s),tests/reports/last-run.md,YES
