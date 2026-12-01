@@ -35,7 +35,7 @@
 
 详见 [BATCH9_FINAL_FINDINGS.csv](BATCH9_FINAL_FINDINGS.csv)：
 - **P0 / P1**：`0` 项。
-- **P2（已修复）**：`F-01` —— [js/hand-eye-calibration.js](js/hand-eye-calibration.js) 在 `incCode === 'rotation-sign-ambiguous'` 时错误消息前缀误用 `'数据不一致，拒绝输出完整标定：'`，已最小化修订为 `'180° 旋转符号歧义，拒绝输出完整标定：'`，并依 SW 发布契约递增 `CACHE_VERSION` 至 `'2026-11-30-3'`。
+- **P2（已修复）**：`F-01` —— [js/hand-eye-calibration.js](../../../js/hand-eye-calibration.js) 在 `incCode === 'rotation-sign-ambiguous'` 时错误消息前缀误用 `'数据不一致，拒绝输出完整标定：'`，已最小化修订为 `'180° 旋转符号歧义，拒绝输出完整标定：'`，并依 SW 发布契约递增 `CACHE_VERSION` 至 `'2026-11-30-3'`。
 - **P3（已知限制保留）**：`F-02`（手眼标定特定 180° 四元数符号歧义拒绝求解）、`F-03`（AGV/RGV 仅任务级互斥不含物理防碰撞）、`F-04`（`notes/*.html` 历史静态页保持独立生成）。
 
 ---
