@@ -62,7 +62,8 @@ async function gotoKnowledge(page, tab) {
 }
 
 async function openScrollablePost(page) {
-  let postId = await openFirstPost(page);
+  const firstHash = await openFirstPost(page);
+  let postId = String(firstHash || '').replace(/^#\/post\//, '');
   await page.waitForSelector('#readingProgress', { timeout: 15000 });
   const span = await page.evaluate(() => {
     const body = document.querySelector('.article-detail-body');
@@ -103,7 +104,7 @@ async function waitContinueReady(page, postId) {
   return page.waitForFunction(async pid => {
     const rows = await Knowledge.list({ type: 'post' });
     const rec = rows.find(r => r.refId === pid);
-    const btn = document.querySelector('#kmList [data-km-resume]');
+    const btn = document.querySelector('#kmList [data-km-resume="post:' + pid + '"]');
     return !!rec && rec.readState === 'reading' && rec.progress >= 0.05 && rec.progress < 0.95 && !!btn;
   }, postId, { timeout: 5000 }).then(() => true).catch(() => false);
 }
@@ -183,11 +184,13 @@ async function waitContinueReady(page, postId) {
     await p1.waitForSelector('#app a[href^="#/post/"]', { timeout: 20000 });
     const k5PostId = await openScrollablePost(p1);
     await scrollPostBodyToRatio(p1, 0.45);
-    await waitContinueReady(p1, k5PostId);
+    const k5Ready = await waitContinueReady(p1, k5PostId);
+    const k5Resume = p1.locator('#kmList [data-km-resume="post:' + k5PostId + '"]');
     const contItems = await p1.locator('.km-item').count();
-    check('K5.1 继续阅读出现', contItems >= 1, 'items=' + contItems);
-    if (contItems) {
-      await p1.locator('[data-km-resume]').first().click();
+    check('K5.1 继续阅读出现', k5Ready && contItems >= 1 && (await k5Resume.count()) === 1,
+      'ready=' + k5Ready + ' items=' + contItems + ' id=' + k5PostId);
+    if (k5Ready && (await k5Resume.count()) > 0) {
+      await k5Resume.click();
       await p1.waitForSelector('.article-detail-body', { timeout: 20000 });
       await sleep(900);
       const scrollY = await p1.evaluate(() => window.scrollY);
@@ -406,7 +409,7 @@ async function waitContinueReady(page, postId) {
     const k17PostId = await openScrollablePost(s8.page);
     await scrollPostBodyToRatio(s8.page, 0.5);
     const k17Ready = await waitContinueReady(s8.page, k17PostId);
-    const resumeBtn = s8.page.locator('[data-km-resume]').first();
+    const resumeBtn = s8.page.locator('#kmList [data-km-resume="post:' + k17PostId + '"]');
     if (k17Ready && (await resumeBtn.count()) > 0) {
       await resumeBtn.click();
       // 恢复回调尚未执行就立即切走
