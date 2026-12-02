@@ -57,3 +57,10 @@ class VLAModel(nn.Module):
 具身智能还处在早期阶段。目前的VLA模型在仿真中表现不错，但迁移到真实世界（sim-to-real gap）仍然是一大挑战。力觉反馈、触觉感知、长期记忆……每一个都是硬骨头。
 
 但方向是对的。AI不应该只活在屏幕里。
+
+## 延伸阅读
+
+- 知识总导航：[[post:robotics-embodied-ai-panorama|机器人技术全景：从传统控制到具身智能]]
+- VLA 技术谱系：[[post:vla-evolution-rt1-to-pi07|VLA模型技术演进：从RT-1到π₀.₇]]
+- 前沿世界动作模型：[[post:world-models-and-world-action-models|World Model、World-Action Model与具身智能]]
+- 仿真与真机迁移：[[post:sim-to-real-gap|Sim-to-Real Gap：具身智能落地的最后一公里]]

@@ -479,6 +479,82 @@ sync(root12)
 s1, s2 = split_chk(root12), chk(root12).returncode
 check('C24c 同步后两个门禁同时通过（不再出现语义分叉）', s1 == 0 and s2 == 0, (s1, s2))
 
+print('\n== C25 manifest.source 统计契约与旧 extract 快照兼容 ==')
+root13 = make_fixture('source_contract')
+sync(root13)
+m0 = json.loads(read(os.path.join(root13, 'data', 'posts', 'manifest.json')))
+chars0 = sum(p['contentChars'] for p in m0['posts'])
+check('C25a 初始 sync 后 source.contentChars 与正文总长一致',
+      m0['source']['mode'] == 'sync' and m0['source']['posts'] == len(m0['posts']) and
+      m0['source']['contentChars'] == chars0,
+      (m0['source']['contentChars'], chars0))
+
+# 修改正文后重新构建
+old_md = read(os.path.join(root13, 'data', 'posts', 'post-a.md'))
+write(os.path.join(root13, 'data', 'posts', 'post-a.md'), old_md + '\n补充一段新内容用于验证来源统计。\n')
+r_edit = sync(root13)
+m1 = json.loads(read(os.path.join(root13, 'data', 'posts', 'manifest.json')))
+chars1 = sum(p['contentChars'] for p in m1['posts'])
+check('C25b 修改正文后 sync 更新 source.contentChars 且两门禁通过',
+      r_edit.returncode == 0 and m1['source']['contentChars'] == chars1 and chars1 > chars0 and
+      chk(root13).returncode == 0 and split_chk(root13) == 0,
+      (chars0, chars1, m1['source']['contentChars']))
+
+# 无变化重复构建
+before_repeat = snap(root13)
+r_repeat = sync(root13)
+check('C25c 无变化重复 sync 不改写任何产物',
+      r_repeat.returncode == 0 and snap(root13) == before_repeat)
+
+# 新增文章
+src_js = read(os.path.join(root13, 'js', 'data.js'))
+src_js = src_js.replace(
+    "\n];",
+    ",\n  {\n    id: 'post-d',\n    title: 'Post D',\n    date: '2026-10-15',\n    tags: ['AI'],\n    excerpt: 'd'\n  }\n];",
+    1
+)
+write(os.path.join(root13, 'js', 'data.js'), src_js)
+write(os.path.join(root13, 'data', 'posts', 'post-d.md'), '# Post D\n\n新增正文。\n')
+r_add = sync(root13)
+m2 = json.loads(read(os.path.join(root13, 'data', 'posts', 'manifest.json')))
+chars2 = sum(p['contentChars'] for p in m2['posts'])
+check('C25d 新增文章后 source.posts 与 source.contentChars 同步递增',
+      r_add.returncode == 0 and m2['source']['posts'] == m0['source']['posts'] + 1 and
+      m2['source']['contentChars'] == chars2 and chk(root13).returncode == 0,
+      (m2['source']['posts'], m2['source']['contentChars'], chars2))
+
+# 删除文章
+src_js2 = re.sub(r",\n  \{\n    id: 'post-d',[\s\S]*?\n  \}", '', read(os.path.join(root13, 'js', 'data.js')), count=1)
+write(os.path.join(root13, 'js', 'data.js'), src_js2)
+os.remove(os.path.join(root13, 'data', 'posts', 'post-d.md'))
+r_del = sync(root13)
+m3 = json.loads(read(os.path.join(root13, 'data', 'posts', 'manifest.json')))
+chars3 = sum(p['contentChars'] for p in m3['posts'])
+check('C25e 删除文章后 source.posts 与 source.contentChars 同步回落',
+      r_del.returncode == 0 and m3['source']['posts'] == m0['source']['posts'] and
+      m3['source']['contentChars'] == chars3 and chk(root13).returncode == 0,
+      (m3['source']['posts'], m3['source']['contentChars'], chars3))
+
+# 旧 extract 来源快照兼容
+m_ext = json.loads(read(os.path.join(root13, 'data', 'posts', 'manifest.json')))
+m_ext['source'] = {
+    'mode': 'extract',
+    'path': 'js/data.js',
+    'sha256': '0' * 64,
+    'bytes': 999999,
+    'posts': m_ext['source']['posts'],
+    'contentChars': chars3,
+}
+write(os.path.join(root13, 'data', 'posts', 'manifest.json'),
+      json.dumps(m_ext, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
+check('C25f 旧 extract 来源快照在 --check 模式下保持兼容通过',
+      chk(root13).returncode == 0 and split_chk(root13) == 0)
+r_ext_sync = sync(root13)
+m_after_ext = json.loads(read(os.path.join(root13, 'data', 'posts', 'manifest.json')))
+check('C25g 对旧 extract 快照执行 --sync 后平滑转为 sync 来源统计',
+      r_ext_sync.returncode == 0 and m_after_ext['source']['mode'] == 'sync' and
+      m_after_ext['source']['contentChars'] == chars3 and chk(root13).returncode == 0)
+
 shutil.rmtree(TMP, ignore_errors=True)
 print('\n共 %d 项，PASS %d，FAIL %d' % (passed[0] + failed[0], passed[0], failed[0]))
 sys.exit(1 if failed[0] else 0)

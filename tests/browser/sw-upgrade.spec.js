@@ -76,13 +76,12 @@ function buildOldSite(dest) {
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')
     .replace(/CACHE_VERSION = '[^']+'/, "CACHE_VERSION = '" + OLD_CACHE_VERSION + "'");
   fs.writeFileSync(path.join(dest, 'sw.js'), sw, 'utf8');
+  return posts.length;
 }
 
 // ---------------------------------------------------------------- 工具
 async function waitController(page, timeout = 20000) {
   return page.evaluate(async (ms) => {
-    const reg = await navigator.serviceWorker.getRegistration();
-    if (!reg) return false;
     const t0 = Date.now();
     while (Date.now() - t0 < ms) {
       if (navigator.serviceWorker.controller) return true;
@@ -118,7 +117,7 @@ const bodyRendered = (page, timeout = 15000) => page.waitForFunction(() => {
 async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
   const oldDir = fs.mkdtempSync(path.join(os.tmpdir(), 'blog-oldsite-'));
-  buildOldSite(oldDir);
+  const EXPECTED_POSTS = buildOldSite(oldDir);
   console.log('旧站点生成: ' + oldDir);
 
   const { server, state } = createSwitchServer({ roots: [oldDir, ROOT], prefix: PREFIX });
@@ -251,7 +250,7 @@ async function main() {
         posts: (typeof POSTS !== 'undefined') ? POSTS.length : -1,
         title: document.title
       }));
-      check('U4 安装失败后页面仍可正常打开', u4State.cards > 5 && u4State.posts === 18 && !!u4State.title,
+      check('U4 安装失败后页面仍可正常打开', u4State.cards > 5 && u4State.posts === EXPECTED_POSTS && !!u4State.title,
         JSON.stringify(u4State));
 
       // 恢复后重新升级

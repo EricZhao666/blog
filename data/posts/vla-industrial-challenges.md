@@ -42,7 +42,7 @@ while not inserted:
 
 ## 挑战二：推理速度
 
-RT-2 的推理速度是 1-3Hz，产线节拍通常要求 2-5 秒完成一个动作。这意味着 VLA 只能做高层决策，不能做底层控制。
+早期大模型 VLA（如 RT-2-PaLI-X 55B，`arXiv:2307.15818`，论文部署条件下 55B 仅 1–3 Hz、5B 约 5 Hz）的推理速度远低于工业节拍；即使后续通过并行解码（[OpenVLA-OFT](#/papers?kind=paper&target=pub-openvla-oft-2025)）与连续流匹配（[π₀](#/papers?kind=paper&target=pub-pi0-2024) / [SmolVLA](#/papers?kind=paper&target=pub-smolvla-2025)）大幅提高了动作块吞吐，工业硬实时力控与安全回路仍要求独立的高频底层控制器，不能把策略推理直接等价于安全 PLC。
 
 解法思路：
 
@@ -99,3 +99,9 @@ VLA 在工业场景的落地不会是一步到位的，而是分阶段：
 3. **远期（5年+）**：端到端 VLA 在特定产线场景达到工业级可靠性
 
 不要指望 VLA 替代传统控制，而是**VLA 赋能传统控制**——让产线从"只能做预设动作"进化到"能听懂指令并自主执行"。
+
+## 延伸阅读
+
+- 技术总纲：[[post:robotics-embodied-ai-panorama|机器人技术全景：从传统控制到具身智能]]
+- 评估协议与真机可靠性：[[post:evaluating-vla-benchmarks-generalization-real-robot|如何正确评价VLA：Benchmark、泛化与真实机器人验证]]
+- 底层控制与力控：[[post:force-compliance-control|机械臂力控与柔顺控制]]、[[post:vla-evolution-rt1-to-pi07|VLA模型技术演进：从RT-1到π₀.₇]]

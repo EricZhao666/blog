@@ -162,16 +162,14 @@ def collect(p):
     return state
 
 
-def resolve_source_info(p, fallback):
-    """manifest 里的 source 块记录"当初由哪次输入生成"，沿用磁盘上的那份。
-
-    否则"改过 data.js 但没 --sync"时，生成的 source 块会和 split-check 的判定不一致。
-    """
-    if os.path.exists(p['manifest']):
+def resolve_source_info(p, fallback, mode='sync'):
+    """manifest 里的 source 块记录来源统计；仅在非 sync 模式下兼容保留历史 extract 快照。"""
+    if mode != 'sync' and os.path.exists(p['manifest']):
         try:
             disk = json.loads(_read_text(p['manifest']))
-            if isinstance(disk.get('source'), dict):
-                return disk['source']
+            src = disk.get('source')
+            if isinstance(src, dict) and src.get('mode') == 'extract':
+                return src
         except Exception:
             pass
     return fallback
@@ -198,6 +196,36 @@ def build_artifacts(p, state, source_info):
     # --sync 在 BuildLock 内调用本函数；--check/--dry-run 保持只读无锁契约。
     artifacts['data/content-links.json'] = cl.build_artifact(p, state)
 
+    return artifacts, manifest
+
+
+def build_artifacts_synced(p, state, fallback_source=None, mode='sync'):
+    """生成全部派生产物并同步更新 manifest.source（兼容保留非 sync 模式下的历史 extract 快照）。"""
+    computed_source = {
+        'mode': 'sync',
+        'path': 'js/data.js',
+        'sha256': '',
+        'bytes': 0,
+        'posts': len(state['metas']),
+        'contentChars': sum(len(state['bodies'][m['id']]) for m in state['metas']),
+    }
+    if fallback_source and fallback_source.get('sha256'):
+        computed_source['sha256'] = fallback_source['sha256']
+        computed_source['bytes'] = fallback_source.get('bytes', 0)
+    source_info = resolve_source_info(p, computed_source, mode=mode)
+    artifacts, manifest = build_artifacts(p, state, source_info)
+    if source_info.get('mode') != 'extract' and 'js/data.js' in artifacts:
+        data_bytes = artifacts['js/data.js']
+        updated_source = {
+            'mode': 'sync',
+            'path': 'js/data.js',
+            'sha256': sp.sha256_bytes(data_bytes),
+            'bytes': len(data_bytes),
+            'posts': len(state['metas']),
+            'contentChars': sum(len(state['bodies'][m['id']]) for m in state['metas']),
+        }
+        if updated_source != source_info:
+            artifacts, manifest = build_artifacts(p, state, updated_source)
     return artifacts, manifest
 
 
@@ -229,10 +257,7 @@ def _build_bundle(p, args):
         raise BuildError('存在没有元数据引用的正文文件（不会被自动删除）：' +
                          '、'.join('data/posts/%s.md' % o for o in state['orphans']))
 
-    # source 块：沿用磁盘上的那份（与 split_posts 保持一致，避免"改过 data.js 但没 --sync"时
-    # 产生与 split-check 不一致的判定）
-    source_info = resolve_source_info(p, state['source_info'])
-    artifacts, manifest = build_artifacts(p, state, source_info)
+    artifacts, manifest = build_artifacts_synced(p, state, state['source_info'], mode=args.mode)
     ids = [post['id'] for post in state['all']]
     summary = ('文章 %d 篇（内置 %d + 旧编辑器 %d），正文 %d 字符'
                % (len(ids), len(state['built_in']), len(state['legacy']),

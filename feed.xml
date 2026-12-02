@@ -5,7 +5,91 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 23 Oct 2026 04:06:26 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 10:06:58 +0000</lastBuildDate>
+    <item>
+      <title>机器人技术全景：从传统控制到具身智能</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robotics-embodied-ai-panorama</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robotics-embodied-ai-panorama</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <description>机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。</description>
+    </item>
+    <item>
+      <title>VLA模型技术演进：从RT-1到π₀.₇</title>
+      <link>https://ericzhao666.github.io/blog/#/post/vla-evolution-rt1-to-pi07</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/vla-evolution-rt1-to-pi07</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。</description>
+    </item>
+    <item>
+      <title>ACT、Diffusion Policy与Flow Matching动作生成原理</title>
+      <link>https://ericzhao666.github.io/blog/#/post/action-generation-act-diffusion-flow</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/action-generation-act-diffusion-flow</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+      <description>深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。</description>
+    </item>
+    <item>
+      <title>VLA架构解析：视觉编码器、语言骨干与Action Head</title>
+      <link>https://ericzhao666.github.io/blog/#/post/vla-architecture-vision-llm-action-head</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/vla-architecture-vision-llm-action-head</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <description>拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。</description>
+    </item>
+    <item>
+      <title>机器人训练数据体系：Open X-Embodiment、DROID与LeRobot</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robot-training-data-oxe-droid-lerobot</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robot-training-data-oxe-droid-lerobot</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <description>解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。</description>
+    </item>
+    <item>
+      <title>如何正确评价VLA：Benchmark、泛化与真实机器人验证</title>
+      <link>https://ericzhao666.github.io/blog/#/post/evaluating-vla-benchmarks-generalization-real-robot</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/evaluating-vla-benchmarks-generalization-real-robot</guid>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>建立严谨的机器人策略评价框架：剖析 LIBERO、CALVIN、RoboCasa 与 SIMPLER 等基准的协议差异，拆解零样本与微调、多维泛化轴、延迟抖动以及工业级可靠性要求。</description>
+    </item>
+    <item>
+      <title>World Model、World-Action Model与具身智能</title>
+      <link>https://ericzhao666.github.io/blog/#/post/world-models-and-world-action-models</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/world-models-and-world-action-models</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <description>解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。</description>
+    </item>
+    <item>
+      <title>ORB-SLAM3、VINS-Mono与视觉惯性定位</title>
+      <link>https://ericzhao666.github.io/blog/#/post/orb-slam3-vins-mono-visual-inertial</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/orb-slam3-vins-mono-visual-inertial</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。</description>
+    </item>
+    <item>
+      <title>FAST-LIO2与LIO-SAM的数学及系统架构对比</title>
+      <link>https://ericzhao666.github.io/blog/#/post/fast-lio2-vs-lio-sam-math-architecture</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/fast-lio2-vs-lio-sam-math-architecture</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <description>从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。</description>
+    </item>
+    <item>
+      <title>LVI-SAM与FAST-LIVO2：多传感器紧耦合</title>
+      <link>https://ericzhao666.github.io/blog/#/post/lvi-sam-and-fast-livo2-tightly-coupled</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/lvi-sam-and-fast-livo2-tightly-coupled</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+      <description>深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。</description>
+    </item>
+    <item>
+      <title>从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</title>
+      <link>https://ericzhao666.github.io/blog/#/post/droid-slam-to-vggt-slam-learned-3d</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/droid-slam-to-vggt-slam-learned-3d</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <description>解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。</description>
+    </item>
+    <item>
+      <title>从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</title>
+      <link>https://ericzhao666.github.io/blog/#/post/visual-grasping-graspnet-anygrasp-hand-eye</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/visual-grasping-graspnet-anygrasp-hand-eye</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <description>打通机械臂抓取的完整坐标与感知链路：从六维抓取位姿参数化、GraspNet-1Billion 与 AnyGrasp 的几何感知，到 Eye-in-Hand / Eye-to-Hand 手眼标定与力控安全兜底。</description>
+    </item>
     <item>
       <title>机器学习入门：从线性回归到深度学习</title>
       <link>https://ericzhao666.github.io/blog/#/post/ml-fundamentals-overview</link>

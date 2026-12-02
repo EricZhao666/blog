@@ -1,0 +1,33 @@
+suite,kind,status,assertions,duration_s,scope_and_notes
+build_content --check,python,PASS,consistency_gate,0.3,30 posts / 154475 chars / manifest + search-index + feed + content-links (R1-R)
+build_content --dry-run,python,PASS,idempotency,0.3,0 files pending update on consecutive run
+public_papers --check,python,PASS,papers_consistency,0.2,32 Zotero + 30 public-curated = 62 papers / 74 materials (R1-R)
+audit,jsdom,PASS,site_audit,14.9,Routes + 30 posts + 45 courses + 6 libs + 6 projects + 9 lab routes (R1-R)
+test7,jsdom,PASS,search_theme_sw_rss,10.8,Search / theme / static notes / SW / RSS
+test13,python,PASS,40/40,1.3,RSS feed parsing & dynamic data.js + user-posts.js count consistency (R1-R2)
+test14,jsdom,PASS,sort_and_timezone,20.2,3 timezones sorting consistency
+test16,jsdom,PASS,20/20,5.0,Markdown sanitization & inline handler encoding
+test18,jsdom,PASS,18/18,0.1,Split post metadata/body/search-index/SHA256 & manifest.source integrity (R1-R2)
+split-check,python,PASS,split_gate,0.2,split_posts.py --check on 30 posts (R1-R2)
+test20,jsdom,PASS,24/24,15.1,Publish & search consistency (updated pickMark prose selection)
+test21,python,PASS,42/42,3.4,Learning material persistent ID registry lifecycle (R1-R2)
+test22,python,PASS,22/22,2.5,Registry & public_papers stable ID contract / synthetic BibTeX / deletion guards / real graph refs (R1-R2)
+test23,python,PASS,48/48,10.2,Unified content build lifecycle & manifest.source edit/add/del/repeat/extract-compat (R1-R2)
+test33,python,PASS,95/95,27.9,Local post importer (R1-R2)
+test34,python,PASS,80/80,24.9,Existing post update contract & rollback (R1-R2)
+test39,jsdom,PASS,37/37,3.2,Unified search scoring & deep links
+test40,jsdom,PASS,35/35,18.9,On-demand search sources & race protection
+test41,jsdom,PASS,44/44,7.9,Search filters / sorting / keyboard nav
+test43,jsdom,PASS,40/40,11.0,TOC / reading progress / code copy / tables
+image-check,python,PASS,image_gate,0.1,Image asset existence & path safety
+content-check,python,PASS,content_gate,0.3,Unified build_content.py --check (R1-R2)
+feed-check,python,PASS,rss_gate,0.1,RSS feed consistency check (R1-R2)
+sw-consistency,browser,PASS,37/37,84.5,SW version 2026-12-01-2 consistency / slow network / offline / restart (R1-R)
+sw-upgrade,browser,PASS,25/25,23.4,SW upgrade U1-U6 (R1-R)
+papers-deeplink,browser,PASS,63/63,45.6,Papers & 74 materials deep links in Chromium (R1-R2)
+related-content,jsdom,PASS,related_algo,0.0,Related content recommendation algorithm (R1-R)
+related-reading,browser,PASS,related_ui,5.9,Related reading UI in Chromium
+content-links,jsdom,PASS,97/97,5.6,WikiLink contract & content-links.json determinism (R1-R2)
+knowledge-graph,jsdom,PASS,kg_pure,1.2,KnowledgeGraph pure computation (R1-R2)
+graph-experience,browser,PASS,kg_ui,15.1,KnowledgeGraph & backlinks in Chromium (R1-R)
+spot-check-12-posts,browser,PASS,12/12,27.0,Direct Chromium load of all 12 new posts: 0 pageerror / 0 unresolved WikiLinks / 0 raw $$

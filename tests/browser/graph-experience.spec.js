@@ -109,8 +109,9 @@ const clickNode = (page, key) => page.evaluate(k => {
       hidden: document.querySelector('.graph-detail').hidden
     }));
     check('R2.1 点击节点显示详情（标题/有效跳转）', okClick && !r2.hidden && /matlab/i.test(r2.title || '') && r2.link === '#/codelib/matlab_backup', JSON.stringify(r2).slice(0, 140));
+    const expectedBacklinks = (REAL_INDEX.byTarget && REAL_INDEX.byTarget['lib:matlab_backup'] || []).length;
     check('R2.2 反向显式引用标注方向与来源（← 引用本文 · 正文站内链接）',
-      r2.rels.filter(t => /← 引用本文/.test(t) && /正文站内链接/.test(t)).length === 2, r2.rels.length);
+      r2.rels.filter(t => /← 引用本文/.test(t) && /正文站内链接/.test(t)).length === expectedBacklinks && expectedBacklinks >= 2, r2.rels.length);
     await clickNode(p1, 'post:rl-from-mdp-to-ppo');
     await sleep(150);
     const r2c = await p1.evaluate(() => Array.from(document.querySelectorAll('.graph-detail-rel')).map(li => li.textContent));
@@ -126,7 +127,8 @@ const clickNode = (page, key) => page.evaluate(k => {
     await p1.click('.graph-chip[data-type="post"]');
     await sleep(150);
     const f1 = await p1.evaluate(() => document.querySelectorAll('.graph-node').length);
-    check('R3.1 类型筛选：仅 post（18）', f1 === 18, f1);
+    const expectedPosts = (REAL_INDEX.stats && REAL_INDEX.stats.byType && REAL_INDEX.stats.byType.post) || 0;
+    check('R3.1 类型筛选：仅 post（' + expectedPosts + '）', f1 === expectedPosts && f1 >= 18, f1);
     await p1.click('.graph-chip[data-type="post"]');
     await p1.click('.graph-chip-kind-explicit');
     await sleep(150);
@@ -134,7 +136,8 @@ const clickNode = (page, key) => page.evaluate(k => {
       edges: document.querySelectorAll('.graph-edges line').length,
       nonExplicit: document.querySelectorAll('.graph-edge-series, .graph-edge-inferred').length
     }));
-    check('R3.2 关系筛选：仅显式边（6）', f2.edges === 6 && f2.nonExplicit === 0, JSON.stringify(f2));
+    const expectedExplicit = (REAL_INDEX.stats && REAL_INDEX.stats.explicitEdges) || 0;
+    check('R3.2 关系筛选：仅显式边（' + expectedExplicit + '）', f2.edges === expectedExplicit && f2.nonExplicit === 0, JSON.stringify(f2));
     await p1.click('.graph-chip-kind-explicit');
     await p1.fill('.graph-search-input', 'SLAM');
     await p1.press('.graph-search-input', 'Enter');
@@ -307,8 +310,9 @@ const clickNode = (page, key) => page.evaluate(k => {
     await s11.ctx.close();
     delete server.state.overrides['/data/content-links.json'];
 
-    // 无反向引用时隐藏（真实数据里文章无入边）
-    const s11b = await newSession(browser, base, { route: '/post/rl-from-mdp-to-ppo' });
+    // 无反向引用时隐藏（真实数据里选取无入边的文章）
+    const noBacklinkPost = (REAL_INDEX.nodes || []).find(n => n.type === 'post' && !(REAL_INDEX.byTarget && REAL_INDEX.byTarget[n.key] && REAL_INDEX.byTarget[n.key].length));
+    const s11b = await newSession(browser, base, { route: '/post/' + (noBacklinkPost ? noBacklinkPost.refId : 'shenzhen-weekend') });
     await sleep(800);
     const r11b = await s11b.page.evaluate(() => ({
       hidden: document.querySelector('.backlinks').hidden,
