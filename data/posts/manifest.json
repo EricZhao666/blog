@@ -2,9 +2,117 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 20164,
-      "contentChars": 13310,
-      "contentSha256": "de068f88a018cdc55c2872c20353f2ab370daed0797ca4853c46f90a886f8dc4",
+      "contentBytes": 8720,
+      "contentChars": 5132,
+      "contentSha256": "e786e31d87270fd22e19d2b203a11b751f1173b4241646af8b3625bc971851b8",
+      "file": "data/posts/robot-visual-grasping-ur5-system-design.md",
+      "id": "robot-visual-grasping-ur5-system-design",
+      "metaSha256": "1bb734a1b5fde9f12c6f0da1264d100cc5ebd6cb053eee5c826d0846ac4c2e79",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 4476,
+      "contentChars": 2771,
+      "contentSha256": "024407ddd758c86e0c8e0ef7f92c28fd33476a52d2e0d56b9e2391e8ebf11b83",
+      "file": "data/posts/open-vocabulary-robotic-manipulation.md",
+      "id": "open-vocabulary-robotic-manipulation",
+      "metaSha256": "73321fed80b0702a7b4110035438f63de5d7cded4606dd9d3cafd8b6af7894b6",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4550,
+      "contentChars": 2848,
+      "contentSha256": "6608d50d4b6b6cb0ff828d97bcd6448fdb476738c9e319afd9285ed8d262b400",
+      "file": "data/posts/6d-grasp-detection-contact-graspnet-anygrasp.md",
+      "id": "6d-grasp-detection-contact-graspnet-anygrasp",
+      "metaSha256": "ed6cc0ccba6d18b10bf66ae69421bd9d84797da58578d5382e3cefba5052ac73",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 10481,
+      "contentChars": 6769,
+      "contentSha256": "1d3f037ca5bed01b7833c3773d365de1abaa88f0dec58285bc43a4c3eea30139",
+      "file": "data/posts/planar-grasp-detection-ggcnn-grconvnet.md",
+      "id": "planar-grasp-detection-ggcnn-grconvnet",
+      "metaSha256": "75d6adff0a7042d907d3aa0f690df994570056ce9c96a2742d085c8c30873252",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 4357,
+      "contentChars": 2635,
+      "contentSha256": "a283591fcdf6cef848d97d50de8dccb726e95ebc04ee6242ffc402cc9e46aa74",
+      "file": "data/posts/object-6d-pose-estimation-foundationpose.md",
+      "id": "object-6d-pose-estimation-foundationpose",
+      "metaSha256": "7a2272617b254fbc3b351f3c745e367ff23d6ea4a1ba43f6bc9bbb40d75aad50",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5026,
+      "contentChars": 3032,
+      "contentSha256": "85609fc25cbad3923c92a841a3afc5f439132b974ea7c56d14d6d6fcbaa69d95",
+      "file": "data/posts/3d-reconstruction-dust3r-mast3r-vggt.md",
+      "id": "3d-reconstruction-dust3r-mast3r-vggt",
+      "metaSha256": "712ee08adc6c92fcbc74b3e0d5f47ddcf29cc07ca2250c7a7f731aa927422f5a",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 6161,
+      "contentChars": 3845,
+      "contentSha256": "4a5fb62397afd6e872ed8e64008b3fdc26451fd98bd880a6a2aac29a9d479818",
+      "file": "data/posts/rgbd-pointcloud-open3d-processing.md",
+      "id": "rgbd-pointcloud-open3d-processing",
+      "metaSha256": "cdeb8dcfe83f9b95c00d75b9b0851cec1c58e689ddca35d1ab687ee2ce17b1f6",
+      "readingMinutes": 5
+    },
+    {
+      "contentBytes": 5787,
+      "contentChars": 3414,
+      "contentSha256": "8aeae47cce89d7111a863f9874e73094e39f1aac13322fb1714a427c6a0d71e4",
+      "file": "data/posts/depth-anything-metric-depth-estimation.md",
+      "id": "depth-anything-metric-depth-estimation",
+      "metaSha256": "9528f9d2b0455fed87c64d9fb68892f1925185fa4301a7e7c34a773274cdbc3a",
+      "readingMinutes": 5
+    },
+    {
+      "contentBytes": 5164,
+      "contentChars": 3223,
+      "contentSha256": "5cf481f0288066cdd08eb0043fdabf1d17ef20cb27d4d5fc4127cd34a63b734f",
+      "file": "data/posts/segment-anything-sam-to-sam3.md",
+      "id": "segment-anything-sam-to-sam3",
+      "metaSha256": "741d6c9d6e581509da3ed9518ee7d668f78638ac8b7c7a1401e9095ebe7aa476",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 6172,
+      "contentChars": 3832,
+      "contentSha256": "cfd20cc4376335a5b9a3d668283113d532224a2ef5a0a61fe08f1e2aa67bb390",
+      "file": "data/posts/object-detection-yolo-to-grounding-dino.md",
+      "id": "object-detection-yolo-to-grounding-dino",
+      "metaSha256": "2a1156893756af7b23e6c6e5a12bf1a1ddc5ce4ef9c4a6381a8be716e51a472d",
+      "readingMinutes": 5
+    },
+    {
+      "contentBytes": 6824,
+      "contentChars": 4051,
+      "contentSha256": "0429efa0754164e0390088980f4ed7d2f84d419ce6c27ea4ee0b586a1908cefb",
+      "file": "data/posts/camera-model-calibration-geometry.md",
+      "id": "camera-model-calibration-geometry",
+      "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 17453,
+      "contentChars": 12061,
+      "contentSha256": "888cd28f677dfbf89884924afc669aa2fad943aba9ceb8a990cd667d320739e4",
+      "file": "data/posts/robot-perception-manipulation-panorama.md",
+      "id": "robot-perception-manipulation-panorama",
+      "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
+      "readingMinutes": 13
+    },
+    {
+      "contentBytes": 20343,
+      "contentChars": 13411,
+      "contentSha256": "805d020f4bec65d28454909efc98fde937a862ebb98d1136fea4f2b7250bf6e5",
       "file": "data/posts/robotics-embodied-ai-panorama.md",
       "id": "robotics-embodied-ai-panorama",
       "metaSha256": "e15b0e7f51dbe5c540d62cc7410c5b7774f30d671b6294eee24eaf79bce18334",
@@ -29,9 +137,9 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 10257,
-      "contentChars": 6494,
-      "contentSha256": "c8c692d0ca4eef5659cef84823230adb8e2b39ac5c1731197be552ff91b80708",
+      "contentBytes": 10411,
+      "contentChars": 6578,
+      "contentSha256": "c0b77e7327c661af323868afc6c5cf41d46ff6331e08c56baaa72a3f7f960de1",
       "file": "data/posts/vla-architecture-vision-llm-action-head.md",
       "id": "vla-architecture-vision-llm-action-head",
       "metaSha256": "f4c15a9d1628ff25f215ff8db731aab9a1d7817c256c79365562df75fde292f1",
@@ -92,22 +200,22 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 10253,
-      "contentChars": 6144,
-      "contentSha256": "bdf9afc580b6f85b5156a46c6aa3ae388c283a151b50968abdbdc7fe10ab90ed",
+      "contentBytes": 10400,
+      "contentChars": 6229,
+      "contentSha256": "af71aaf4eec678d7b20ab00a72841b35352ff6540e21b7fe81945de1ac50aa8e",
       "file": "data/posts/droid-slam-to-vggt-slam-learned-3d.md",
       "id": "droid-slam-to-vggt-slam-learned-3d",
-      "metaSha256": "52018a6a8e27639cbb96ada7558ac4b46ebba804dc479390120d78766417a84a",
-      "readingMinutes": 8
+      "metaSha256": "3a43b4aa103c09a3a129637fc87dd2537a804025784a8e02d729c5a76778f60a",
+      "readingMinutes": 9
     },
     {
-      "contentBytes": 11759,
-      "contentChars": 7134,
-      "contentSha256": "e3776ec952fe6d15574bffeb13cbadd614697ef410e56eb636995467a0891198",
+      "contentBytes": 12287,
+      "contentChars": 7508,
+      "contentSha256": "4d91630e67294a3df23e0b35f894ad52f83b2137506f5bf73ea00ba32ea4ca53",
       "file": "data/posts/visual-grasping-graspnet-anygrasp-hand-eye.md",
       "id": "visual-grasping-graspnet-anygrasp-hand-eye",
-      "metaSha256": "f72421c6aa6c7f5ba3a03719b15c6db1e0c7fefbf1efb1e5795f8573c476429a",
-      "readingMinutes": 9
+      "metaSha256": "18fa9ef5229c5f411e60351a20d315a77255af410bde79b55f017c4fdcbc9e97",
+      "readingMinutes": 10
     },
     {
       "contentBytes": 3182,
@@ -128,9 +236,9 @@
       "readingMinutes": 5
     },
     {
-      "contentBytes": 3364,
-      "contentChars": 2060,
-      "contentSha256": "b15905915e9dc60bd1c7036f8b59629c79fe01854abcec061f2e19a9702785f3",
+      "contentBytes": 3558,
+      "contentChars": 2180,
+      "contentSha256": "beb40cbfc9c14a368388ac57b65e169007ae34bf551e34be4bbb86a1d0929c9e",
       "file": "data/posts/arm-trajectory-planning.md",
       "id": "arm-trajectory-planning",
       "metaSha256": "4ae661a54b75c2f2cf7dda567a7eb0f116e63a7eaa857baeb5bc3516ce2a7f3c",
@@ -182,9 +290,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5358,
-      "contentChars": 3258,
-      "contentSha256": "8725276b709bc9e88bb092d52ca0d337c66bd26c709a144831c3a30c125fa72e",
+      "contentBytes": 5617,
+      "contentChars": 3453,
+      "contentSha256": "917a89b234b73396e505d2018025b488898217fcc279a8125b18c60a64e94959",
       "file": "data/posts/robot-grasping-survey.md",
       "id": "robot-grasping-survey",
       "metaSha256": "93aa93ae8f2995c841ec8d9883adf30e4c06697c3419a938cce6e12508b6cf35",
@@ -200,9 +308,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 4793,
-      "contentChars": 2893,
-      "contentSha256": "cf31e25b7f59d023e394dc1d4b556fb0919ba7d7041076b07986a6cad1d28e00",
+      "contentBytes": 4972,
+      "contentChars": 2994,
+      "contentSha256": "eb0b6aee2ba20471277066b0d7728b19cd704f70b156a791bf9a78fa045af6a8",
       "file": "data/posts/force-compliance-control.md",
       "id": "force-compliance-control",
       "metaSha256": "130f04774ae25afc82f37828a8d9359635dc710b792c47afce9dba0d597d8b72",
@@ -254,18 +362,18 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 9241,
-      "contentChars": 6597,
-      "contentSha256": "84b0702e1a60e68d8590213761f2facac0d288947c4ea880b73979b195505fa0",
+      "contentBytes": 9356,
+      "contentChars": 6666,
+      "contentSha256": "ab60ac8778100dc32f785ed57c1f672ddc937f4a25e5f24bf2228713b78ddfc4",
       "file": "data/posts/visual-slam-frontend.md",
       "id": "visual-slam-frontend",
       "metaSha256": "2f9c43cd3a833cbc891ad49d084a89193d7cd1bcfb8bb977e424da8be8737f30",
       "readingMinutes": 6
     },
     {
-      "contentBytes": 11271,
-      "contentChars": 8583,
-      "contentSha256": "23a390a6694bbd793e27b1528838190135c50aecf4e1dd96248197a5a7acc8a0",
+      "contentBytes": 11408,
+      "contentChars": 8664,
+      "contentSha256": "652b41c7f721b5359dd126e15282b7a2085f4cf8502e64413b2440799e38e5a8",
       "file": "data/posts/deep-learning-in-slam.md",
       "id": "deep-learning-in-slam",
       "metaSha256": "d733c36b57d2b5df0881f6ac27ee450c4ceeabf532b51e360b9272b3de4bbbb4",
@@ -274,17 +382,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 250772,
+    "bytes": 339379,
     "path": "data/search-index.json",
-    "sha256": "30697bf696186cb8b2a3341b64a381f100b4b8b75a933a10a136d858120ded4a"
+    "sha256": "96996a1f0046fcca91612baecda499c570fb3c4d68442007b62fd9debf06e610"
   },
   "source": {
-    "bytes": 14368,
-    "contentChars": 154475,
+    "bytes": 20723,
+    "contentChars": 209298,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 30,
-    "sha256": "6fed056fc7d31907f23d04cf32ceeacefbaf5cebce26556c6bda988466f4fab7"
+    "posts": 42,
+    "sha256": "b914f2abb3345ff7b5ab41d9fc3260535c63a4bbb82ed078062a032083ee62a4"
   },
   "tagOrder": [
     "具身智能",
@@ -303,7 +411,8 @@
     "生活",
     "深圳",
     "产线",
-    "AI"
+    "AI",
+    "三维视觉"
   ],
   "version": 2
 }

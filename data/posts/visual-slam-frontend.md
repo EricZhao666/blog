@@ -302,3 +302,4 @@ def need_new_keyframe(current_frame, last_keyframe):
 - 从前端进入完整视觉惯性系统：[[post:orb-slam3-vins-mono-visual-inertial|ORB-SLAM3、VINS-Mono与视觉惯性定位]]
 - 从几何特征到前馈 3D 基础模型：[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]
 - 回到系列导论：[[post:slam-overview-filtering-to-graph|SLAM技术全景：从滤波到图优化]]
+- 成像与标定基础：[[post:camera-model-calibration-geometry|相机模型、畸变与标定的数学原理]]

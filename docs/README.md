@@ -8,6 +8,8 @@
 
 | 目录 | 用途 | 核心入口 |
 | --- | --- | --- |
+| [docs/content/robotics-r1/](content/robotics-r1/) | Content-R1：机器人、VLA、SLAM 与具身智能知识体系交付报告与论文清单 | [R1 交付报告](content/robotics-r1/CONTENT_R1_REPORT.md)、[R1 测试矩阵](content/robotics-r1/CONTENT_R1_TEST_MATRIX.csv) |
+| [docs/content/robotics-r2/](content/robotics-r2/) | Content-R2：机器人感知、三维视觉与智能抓取知识体系交付报告与论文清单 | [R2 交付报告](content/robotics-r2/CONTENT_R2_REPORT.md)、[R2 测试矩阵](content/robotics-r2/CONTENT_R2_TEST_MATRIX.csv) |
 | [docs/maintenance/](maintenance/) | 架构设计、维护契约与原开发指南 | [架构与维护指南](maintenance/BLOG_ARCHITECTURE_AND_MAINTENANCE.md)、[完整开发指南（原 README）](maintenance/DEVELOPMENT_GUIDE.md) |
 | [docs/labs/](labs/) | 九大工程实验室数学建模与仿真边界说明 | [2R 运动学](labs/ROBOT_KINEMATICS_MATH.md)、[PID 控制](labs/PID_CONTROL_MATH.md)、[OEE](labs/OEE_CALCULATION_MATH.md)、[SPC](labs/SPC_CAPABILITY_MATH.md)、[卡尔曼滤波](labs/KALMAN_FILTER_MATH.md)、[路径规划](labs/PATH_PLANNING_MATH.md)、[运动轨迹](labs/MOTION_PROFILE_MATH.md)、[AGV/RGV 调度](labs/AGV_SCHEDULING_MODEL.md)、[手眼标定](labs/HAND_EYE_CALIBRATION_MATH.md) |
 | [docs/specifications/](specifications/) | 数据格式、内容引用、图谱与 SW 校验规范 | [内容引用格式](specifications/CONTENT_LINK_FORMAT.md)、[知识数据格式](specifications/KNOWLEDGE_DATA_FORMAT.md)、[知识图谱规范](specifications/KNOWLEDGE_GRAPH_SPEC.md)、[项目数据指南](specifications/PROJECT_DATA_GUIDE.md)、[SW 正确性校验](specifications/SW_CORRECTNESS_VALIDATION.md) |

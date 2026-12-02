@@ -92,7 +92,10 @@ const model = KG.buildModel(INDEX, Related, {});
 {
   const cap = KG.capEdges(model, 300);
   const realCount = model.stats.explicit + model.stats.series;
-  check('G24 裁剪上限生效（可见边 ≤ 300）', cap.edges.length <= 300, cap.edges.length);
+  check('G24 裁剪上限生效（真实关系全保留，总边数 ≤ max(300, realCount)）',
+    cap.edges.length <= Math.max(300, realCount) &&
+    (realCount >= 300 ? cap.edges.filter(e => e.kind === 'inferred').length === 0 : true),
+    cap.edges.length);
   check('G25 真实关系永不裁剪（显式+系列全在）', cap.edges.filter(e => e.kind !== 'inferred').length === realCount);
   check('G26 裁剪数量如实报告', cap.trimmedInferred === model.stats.inferred - cap.edges.filter(e => e.kind === 'inferred').length &&
     cap.totalInferred === model.stats.inferred);

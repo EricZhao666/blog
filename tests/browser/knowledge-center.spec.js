@@ -61,6 +61,54 @@ async function gotoKnowledge(page, tab) {
   await sleep(400);
 }
 
+async function openScrollablePost(page) {
+  const firstHash = await openFirstPost(page);
+  let postId = String(firstHash || '').replace(/^#\/post\//, '');
+  await page.waitForSelector('#readingProgress', { timeout: 15000 });
+  const span = await page.evaluate(() => {
+    const body = document.querySelector('.article-detail-body');
+    if (!body) return 0;
+    const rect = body.getBoundingClientRect();
+    return Math.max(0, rect.height - window.innerHeight);
+  });
+  if (span < 400) {
+    postId = 'robotics-embodied-ai-panorama';
+    await page.evaluate(id => { location.hash = '#/post/' + id; }, postId);
+    await page.waitForSelector('.article-detail-body', { timeout: 20000 });
+    await page.waitForSelector('#readingProgress', { timeout: 15000 });
+    await sleep(350);
+  }
+  return postId;
+}
+
+async function scrollPostBodyToRatio(page, ratio) {
+  const info = await page.evaluate(r => {
+    const body = document.querySelector('.article-detail-body');
+    const rect = body.getBoundingClientRect();
+    const start = rect.top + window.scrollY;
+    const end = Math.max(start, start + rect.height - window.innerHeight);
+    const target = start + r * (end - start);
+    window.scrollTo(0, target);
+    return { start, end, target, scrollY: window.scrollY };
+  }, ratio);
+  await page.waitForFunction(() => {
+    const bar = document.querySelector('#readingProgress i');
+    const w = bar ? parseFloat(bar.style.width || '0') : 0;
+    return w >= 5 && w < 95;
+  }, null, { timeout: 5000 });
+  return info;
+}
+
+async function waitContinueReady(page, postId) {
+  await gotoKnowledge(page, 'continue');
+  return page.waitForFunction(async pid => {
+    const rows = await Knowledge.list({ type: 'post' });
+    const rec = rows.find(r => r.refId === pid);
+    const btn = document.querySelector('#kmList [data-km-resume="post:' + pid + '"]');
+    return !!rec && rec.readState === 'reading' && rec.progress >= 0.05 && rec.progress < 0.95 && !!btn;
+  }, postId, { timeout: 5000 }).then(() => true).catch(() => false);
+}
+
 (async function main() {
   const server = createServer(ROOT, PREFIX);
   const port = await listen(server.server, 0);
@@ -134,16 +182,15 @@ async function gotoKnowledge(page, tab) {
     // K5 继续阅读：滚动后离开，出现并恢复位置
     await p1.evaluate(() => { location.hash = '#/'; });
     await p1.waitForSelector('#app a[href^="#/post/"]', { timeout: 20000 });
-    await openFirstPost(p1);
-    await p1.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.45));
-    await sleep(700);
-    await p1.evaluate(() => { location.hash = '#/knowledge?tab=continue'; });
-    await p1.waitForSelector('#kmList', { timeout: 15000 });
-    await sleep(800);
+    const k5PostId = await openScrollablePost(p1);
+    await scrollPostBodyToRatio(p1, 0.45);
+    const k5Ready = await waitContinueReady(p1, k5PostId);
+    const k5Resume = p1.locator('#kmList [data-km-resume="post:' + k5PostId + '"]');
     const contItems = await p1.locator('.km-item').count();
-    check('K5.1 继续阅读出现', contItems >= 1, 'items=' + contItems);
-    if (contItems) {
-      await p1.locator('[data-km-resume]').first().click();
+    check('K5.1 继续阅读出现', k5Ready && contItems >= 1 && (await k5Resume.count()) === 1,
+      'ready=' + k5Ready + ' items=' + contItems + ' id=' + k5PostId);
+    if (k5Ready && (await k5Resume.count()) > 0) {
+      await k5Resume.click();
       await p1.waitForSelector('.article-detail-body', { timeout: 20000 });
       await sleep(900);
       const scrollY = await p1.evaluate(() => window.scrollY);
@@ -320,10 +367,15 @@ async function gotoKnowledge(page, tab) {
 
     // 并发：A 收藏，B 更新阅读进度；两字段都保留
     await A.locator('.km-actions [data-km-toggle="fav"]').first().click();
-    await B.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.5));
-    await sleep(600);
+    await scrollPostBodyToRatio(B, 0.5);
     await B.evaluate(() => { location.hash = '#/knowledge?tab=continue'; });
-    await sleep(900);
+    await B.waitForSelector('#kmList', { timeout: 15000 });
+    await A.waitForFunction(async h => {
+      const id = h.replace('#/post/', '');
+      const rows = await Knowledge.list({ type: 'post' });
+      const r = rows.find(x => x.refId === id);
+      return !!r && r.fav === 1 && r.progress > 0.05;
+    }, postHash, { timeout: 5000 }).catch(() => {});
     const merged = await A.evaluate((h) => {
       const id = h.replace('#/post/', '');
       return Knowledge.list({ type: 'post' }).then(rows => {
@@ -354,12 +406,11 @@ async function gotoKnowledge(page, tab) {
 
     // K17 继续阅读的延迟恢复必须绑定路由（KM-004）
     const s8 = await newSession(browser, base);
-    await openFirstPost(s8.page);
-    await s8.page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.5));
-    await sleep(600);
-    await gotoKnowledge(s8.page, 'continue');
-    const resumeBtn = s8.page.locator('[data-km-resume]').first();
-    if ((await resumeBtn.count()) > 0) {
+    const k17PostId = await openScrollablePost(s8.page);
+    await scrollPostBodyToRatio(s8.page, 0.5);
+    const k17Ready = await waitContinueReady(s8.page, k17PostId);
+    const resumeBtn = s8.page.locator('#kmList [data-km-resume="post:' + k17PostId + '"]');
+    if (k17Ready && (await resumeBtn.count()) > 0) {
       await resumeBtn.click();
       // 恢复回调尚未执行就立即切走
       await s8.page.evaluate(() => { location.hash = '#/'; });

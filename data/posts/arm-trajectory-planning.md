@@ -111,3 +111,7 @@ trajectory = problem.solve()
 ## 总结
 
 轨迹规划没有银弹。理解每种方法的适用场景，根据实际需求选择（或组合使用），才是工程上的正确做法。
+
+## 延伸阅读
+
+- 视觉抓取中的 Pre-Grasp 与 MoveIt 2 规划链路：[[post:robot-visual-grasping-ur5-system-design|视觉抓取系统工程实践：UR5、固定相机与闭环执行]]
