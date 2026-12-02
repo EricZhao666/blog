@@ -6,7 +6,7 @@
 - **工作分支**：`content/r2-robotics-perception-and-grasping`
 - **实际耗时**：约 25 分钟（60 分钟预算内完成）
 - **Token / 平台积分**：`UNKNOWN`
-- **交付状态**：`CONTENT_R2R_PR_READY`（含 Content-R2-R 数学、MoveIt 2/IBVS、许可与文献日期修订）
+- **交付状态**：`CONTENT_R2R2_PR_READY`（含 Content-R2-R2 知识中心 CI 修复与 R2-09/R2-12 公式收尾）
 
 ---
 
@@ -14,13 +14,13 @@
 
 | 内容类型 | R1 基线（`50864b7`） | 本轮增量 | R2 交付规模 | 核实来源 |
 | --- | ---: | ---: | ---: | --- |
-| 技术文章 | 30 | +12（另双向互链更新 9 篇；R2-R 修订 6 篇） | **42**（207,980 字符） | `build_content.py --check` / `js/data.js` |
+| 技术文章 | 30 | +12（另双向互链更新 9 篇；R2-R/R2-R2 修订 6 篇） | **42**（209,298 字符） | `build_content.py --check` / `js/data.js` |
 | 论文条目 | 62（32 Zotero + 30 `pub-*`） | +30（`pub-*` 公开源） | **92**（32 Zotero + 60 `pub-*`） | `public_papers.py --check` / `js/papers.js` |
 | 学习资料 | 74 | 0（完整保留） | **74**（`lm-000001`–`lm-000074`） | `test22_registry_consistency.py` |
 | 课程 / 静态笔记页 | 45 / 15 | 0 | **45 / 15** | `js/courses.js` / `notes/` |
 | 代码库 / 示例工程 / 实验室 | 6 / 6 / 9 | 0 | **6 / 6 / 9** | `js/codefiles.js` / `js/projects.js` / `js/app.js` |
 | 知识图谱节点 / 显式边 / 系列边 | 237 / 219 / 50 | +42 / +111 / +66 | **279 / 330 / 116** | `data/content-links.json` (`unresolved=0`, `invalidWikilinks=0`) |
-| Service Worker 版本 | `2026-12-01-2` | 递增至 `2026-12-02-2` | **`2026-12-02-2`** | `sw.js` (`sw-consistency` 37/37, `sw-upgrade` 25/25) |
+| Service Worker 版本 | `2026-12-01-2` | 递增至 `2026-12-02-3` | **`2026-12-02-3`** | `sw.js` (`sw-consistency` 37/37, `sw-upgrade` 25/25) |
 
 ---
 
@@ -57,10 +57,10 @@
 
 - **A–H 专项核查全部完成**：像素反投影去畸变前提、双目 `Z = fB/d` 单位与 `d → 0` 保护、Eye-to-Hand `T_base_grasp = T_base_camera · T_camera_grasp` 与 `T_base_tcp = T_base_grasp · T_grasp_tcp` 矩阵顺序、PCA 180° 符号与 `λ1 ≈ λ2` 退化歧义、2D/6D 抓取评分与物理成功率区分、`Sim(3)/SE(3)/SL(4)` 尺度区分、物体对称多解与 ADD-S/BOP 口径、IBVS vs PBVS 局部收敛限制。
 - **已实际执行的最小示例**：R2-06 的像素反投影（`X=0.0433 m`, `dX_u=1.62 mm`, `dX_Z=0.33 mm`）与合成 2D PCA（`major_angle=30.00°`, `λ1=0.005000`, `λ2=0.000600`）、R2-09 的一般宽度公式合成验证（`fx=fy=600` 与 `fx=600, fy=450` 各角度、`0.066667 m` 端点深度差三维距离、无效深度与退化向量拒绝）以及 R2-12 的 Eye-to-Hand 齐次变换算例（`p_base_grasp=(0.54, 0.05, 0.38)`, `p_base_tcp=(0.54, 0.05, 0.54)`）均经本地 Python 脚本实际计算验证；未运行模板均已显式标注为伪代码或概念示例。
-- **Content-R2-R 补充核查修订**：
-  - **R2-09**：补充一般宽度公式 `width_m = Z · width_px · sqrt(cos(θ)²/fx² + sin(θ)²/fy²)` 及适用前提（去畸变、局部等深度、闭合方向像素长度）、裁剪缩放还原、端点深度差异时的 3D 距离、图像角 `θ` 到相机/基座姿态转换及完整校验伪代码；
-  - **R2-12**：明确经典 IBVS `v_c` 为相机运动控制律，Eye-to-Hand 固定相机下需追踪末端/夹爪特征并通过机器人运动学雅可比与手眼变换映射关节速度；核对 MoveIt 2 `MoveGroupInterface::computeCartesianPath`（不自动保证恒速，需检查 `fraction`、时间参数化、碰撞与关节限位）；明确 `0.5 px / 2 mm / 0.5° / 3–5 mm` 为教学设计示例，抓取成功判定需结合几何、尺寸、力/电流与视觉确认；
-  - **许可与文献元数据**：核对 `graspnet/graspnet-baseline/LICENSE` 与 `graspnetAPI/LICENSE`，分别标注 `graspnetAPI`（MIT）、`graspnet-baseline`（上海交大学术/非营利非商用软件许可）与数据集/权重非商用条款；统一 `pub-fp3-2025` 提交日期为 `2025-03-11`（UTC），统一 R2 资源清单为 **28** 项。
+- **Content-R2-R2 收尾修订与 `knowledge-center` CI 修复**：
+  - **`knowledge-center` K17/K5/K15.3**：实机诊断确认原 K17 因滚动 `document.body.scrollHeight * 0.5`（`2878 px`）超过 `.article-detail-body` 有效阅读区间（`bodyTop=382.875, bodyHeight=3414.75, end=2997.625`）导致进度 `95.4%` 被标为 `done`（`continue` 列表为 0 条），属测试前置条件问题而非生产逻辑缺陷。已改用正文几何区间 `start + ratio * (end - start)` 滚动（必要时切换至足够长的文章）、有界等待 `progress ∈ [0.05, 0.95)` 与 `readState === 'reading'`（不修改生产知识管理逻辑），并修复 `K15.3` 双标签并发持久化等待，连续 **3 次**运行全部 PASS（`[0, 0, 0]`）；
+  - **R2-09 统一几何向量**：改用 `delta_u = width_net·cos(θ_net)/sx`、`delta_v = width_net·sin(θ_net)/sy`、`delta_p_camera = Z·[delta_u/fx, delta_v/fy, 0]`、`width_m = norm(delta_p_camera)`、`d_cam = normalize(delta_p_camera)`，补充非垂直桌面时以工作台法向作为 `a_cam` 及 `det(R)=+1` 校验，并完成 `fx=600, fy=450, θ=45°`（`53.130102°`, `0.058925565 m`）及 `sx≠sy` 合成验证；
+  - **R2-12 固定相机 IBVS**：直接给出 `p_C(q) = R_C_B·p_B(q) + t_C_B`、`s = projection(p_C)`、`ṡ = J_projection(p_C)·R_C_B·J_point(q)·q̇`（含特征点相对末端偏置），明确固定目标、静止相机、局部可微条件及相机运动与目标运动符号区分。
 
 ---
 

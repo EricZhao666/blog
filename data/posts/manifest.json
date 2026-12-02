@@ -2,9 +2,9 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 8109,
-      "contentChars": 4788,
-      "contentSha256": "d7b8c53bfe9e81db9e7dad759bc186a93c97e6da078d65b1de1d9ed2b683734d",
+      "contentBytes": 8720,
+      "contentChars": 5132,
+      "contentSha256": "e786e31d87270fd22e19d2b203a11b751f1173b4241646af8b3625bc971851b8",
       "file": "data/posts/robot-visual-grasping-ur5-system-design.md",
       "id": "robot-visual-grasping-ur5-system-design",
       "metaSha256": "1bb734a1b5fde9f12c6f0da1264d100cc5ebd6cb053eee5c826d0846ac4c2e79",
@@ -29,13 +29,13 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 9146,
-      "contentChars": 5795,
-      "contentSha256": "2d2f147a5126b38cd91d976ada30d00875ac95d45a6ac78d0ba073f22e405930",
+      "contentBytes": 10481,
+      "contentChars": 6769,
+      "contentSha256": "1d3f037ca5bed01b7833c3773d365de1abaa88f0dec58285bc43a4c3eea30139",
       "file": "data/posts/planar-grasp-detection-ggcnn-grconvnet.md",
       "id": "planar-grasp-detection-ggcnn-grconvnet",
-      "metaSha256": "b11287953d392223f5580c2852b8535437cf7dbda15e754418d227ed181fe975",
-      "readingMinutes": 7
+      "metaSha256": "75d6adff0a7042d907d3aa0f690df994570056ce9c96a2742d085c8c30873252",
+      "readingMinutes": 8
     },
     {
       "contentBytes": 4357,
@@ -382,17 +382,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 337403,
+    "bytes": 339379,
     "path": "data/search-index.json",
-    "sha256": "231c3997dcb3072d38e12bd1bd3617718763d8f5d3602f4beed301b6327d6378"
+    "sha256": "96996a1f0046fcca91612baecda499c570fb3c4d68442007b62fd9debf06e610"
   },
   "source": {
     "bytes": 20723,
-    "contentChars": 207980,
+    "contentChars": 209298,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 42,
-    "sha256": "f49c149ac09215520153e338e0b8c988233060d04a977e559009e0807bc96d4e"
+    "sha256": "b914f2abb3345ff7b5ab41d9fc3260535c63a4bbb82ed078062a032083ee62a4"
   },
   "tagOrder": [
     "具身智能",

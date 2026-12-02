@@ -69,20 +69,38 @@ width_m = Z · width_px · sqrt(cos(θ)² / fx² + sin(θ)² / fy²)
 - **裁剪与缩放还原**：若网络输入是经过 `ROI` 裁剪（偏移 `(u_roi, v_roi)`）并缩放到固定尺寸（如 `224×224` 或 `300×300`，缩放比例 `s_x, s_y`）的特征图，必须先把峰值恢复到原图去畸变像素坐标 `(u_full, v_full)`，并在 `s_x ≠ s_y` 时把 `(cos θ, sin θ)` 与 `width_px` 映射回原图尺度后再代入公式。
 - **端点深度不一致**：若抓取两指尖落点处的局部深度 `Z_1, Z_2` 存在明显差异（例如斜坡或阶梯边缘），上述局部等深度公式不再准确，应分别对两端点像素 `(u_1, v_1, Z_1)` 与 `(u_2, v_2, Z_2)` 反投影为三维点 `P_1, P_2`，取欧氏距离 `‖P_2 - P_1‖` 并核查指尖倾斜角是否仍在夹爪可包容范围内。
 
-### 5.2 图像角 `θ` 到相机与基座坐标的转换
+### 5.2 统一几何向量：从非等比例 ROI 到 `d_cam`、`width_m` 与 `SO(3)` 姿态
 
-**不能直接把图像抓取角 `θ` 当作机器人基座 `yaw`！** 图像角度 `θ` 定义在相机像素平面的 `(u, v)` 轴上；必须先在相机坐标系 `{C}` 中构造夹爪闭合方向单位向量 `d_cam = [cos θ, sin θ, 0]^T`（及预设垂直接近轴 `a_cam = [0, 0, 1]^T`），组成相机系抓取旋转矩阵 `R_camera_grasp`，再左乘标定好的固定外参旋转矩阵 `R_base_camera` 得到基座系姿态 `R_base_grasp = R_base_camera · R_camera_grasp`，最后才提取对应的末端欧拉角或四元数。
+**不能直接把图像抓取角 `θ` 当作机器人基座 `yaw`，也不能在 `fx ≠ fy` 或 `sx ≠ sy` 时直接写 `d_cam = [cos θ, sin θ, 0]^T`！**
+
+设网络输入图相对原图去畸变 ROI 的缩放比例为 `(sx, sy)`，网络预测方向角为 `θ_net`、预测宽度为 `width_net`。先将位移向量还原到原图去畸变像素坐标，再由相机内参映射为相机系三维闭合位移向量 `delta_p_camera`：
+
+```text
+delta_u = width_net · cos(θ_net) / sx
+delta_v = width_net · sin(θ_net) / sy
+delta_p_camera = Z · [delta_u / fx,  delta_v / fy,  0]^T
+width_m = norm(delta_p_camera)
+d_cam   = normalize(delta_p_camera)
+```
+
+当 `sx = sy = 1` 时，上式自然退化为 `d_cam = normalize([cos(θ)/fx, sin(θ)/fy, 0]^T)` 与 `width_m = Z · width_px · sqrt(cos(θ)²/fx² + sin(θ)²/fy²)`，**保证宽度与方向由同一个真实几何向量导出**。
+
+随后由闭合方向 `d_cam` 与固定平面抓取接近轴 `a_cam` 构造右手正交旋转矩阵 `R_camera_grasp`：
+- 若相机光轴未严格垂直桌面，平面抓取接近轴 `a_cam` 应取**由标定或点云平面拟合得到的实际工作台法向**（指向桌面方向），而不是默认 `[0, 0, 1]^T`；
+- 先将 `d_cam` 投影到垂直于 `a_cam` 的切平面并归一化得 `x_axis`，再取 `y_axis = normalize(a_cam × x_axis)` 与 `x_axis = y_axis × a_cam`，组成 `R_camera_grasp = [x_axis, y_axis, a_cam]` 并核验 `det(R_camera_grasp) = +1`；
+- 最后左乘手眼标定旋转矩阵得 `R_base_grasp = R_base_camera · R_camera_grasp`，再转换为末端欧拉角或四元数。
 
 ### 5.3 已实际执行的合成数值验证（Python 校验通过）
 
-在 `Z = 0.60 m`、`width_px = 50 px` 及不同内参与角度下的验证结果如下（与端点反投影 `3D` 欧氏距离对比）：
+使用统一向量 `delta_p_camera` 与右手系构造在 `Z = 0.60 m` 下验证结果如下：
 
-| 测试条件 | 角度 `θ` | 计算结果 / 状态 | 说明 |
-| --- | :---: | --- | --- |
-| `fx = fy = 600` | `0° / 45° / 90°` | `0.050000 m`（各向同性） | 各向同性时与简化公式一致 |
-| `fx = 600, fy = 450` | `0° / 45° / 90°` | `0.050000 m / 0.058926 m / 0.066667 m` | 必须使用含 `fx, fy` 的一般公式 |
-| 端点深度差（`Z1=0.60, Z2=0.64 m`） | `0°` | 三维端点距 `0.066667 m`（对比平面公式 `0.050000 m`） | 深度差显著时需改用两端点 3D 反投影距离 |
-| 无效深度 `Z = 0` / 退化向量 `(1e-5, 1e-5)` | `—` | `invalid-depth` / `degenerate-angle-vector` | 必须在解算前显式拒绝 |
+| 测试条件 | 物理宽度 `width_m` | 相机系空间方向角 | `det(R)` / 状态 |
+| --- | :---: | :---: | :---: |
+| `fx = 600, fy = 450, θ = 45°, width = 50 px` | `0.058925565 m` | `53.130102°` | `1.000000`（各向异性内参修正） |
+| `fx = fy = 600, θ = 45°, width = 50 px` | `0.050000000 m` | `45.000000°` | `1.000000`（各向同性基准） |
+| 非等比例缩放 `sx=0.5, sy=0.75, width_net=30 px, θ_net=45°` (`fx=fy=600`) | `0.050990195 m` | `33.690068°` | `1.000000`（先还原位移向量） |
+| 端点深度差（`Z1=0.60, Z2=0.64 m`） | `0.066667 m`（3D 距） | `—` | 深度差显著时需改用两端点反投影 |
+| 无效深度 `Z = 0` / 退化向量 `(1e-5, 1e-5)` | `—` | `—` | `invalid-depth` / `degenerate-angle-vector` |
 
 ---
 
@@ -107,20 +125,22 @@ c_val, s_val = cos_map[v_net, u_net], sin_map[v_net, u_net]
 if hypot(s_val, c_val) < 1e-3:
     return reject("degenerate-angle-vector")
 theta = 0.5 * atan2(s_val, c_val)
-# 4. 恢复原图去畸变坐标 (u_full, v_full) 与真实像素宽度 width_px
-u_full, v_full, width_px = restore_to_full_undistorted_pixels(
+# 4. 恢复原图去畸变中心 (u_full, v_full) 与原图尺度下的像素位移向量 (delta_u, delta_v)
+u_full, v_full, delta_u, delta_v = restore_to_full_undistorted_pixels(
     u_net, v_net, w_map[v_net, u_net], theta, tf_roi
 )
-# 5. 检查有效度量深度，计算 3D 位置与物理宽度
+# 5. 检查有效度量深度，由统一几何向量计算 3D 位置、物理宽度与相机系闭合方向
 Z = median_valid_depth_patch(depth_aligned, u_full, v_full, radius=2)
 if Z is None or Z < z_min or Z > z_max:
     return reject("invalid-metric-depth")
 X = (u_full - cx) * Z / fx
 Y = (v_full - cy) * Z / fy
-width_m = Z * width_px * sqrt(cos(theta)**2 / fx**2 + sin(theta)**2 / fy**2)
+delta_p_camera = Z * array([delta_u / fx, delta_v / fy, 0.0])
+width_m = norm(delta_p_camera)
 if width_m < w_min or width_m > w_max:
     return reject("width-out-of-gripper-range")
-# 6. 由 (cos theta, sin theta) 构建 R_camera_grasp，经 T_base_camera 变换至基座后做 IK 与碰撞校验
+d_cam = delta_p_camera / width_m
+# 6. 结合桌面法向接近轴 a_cam 与 d_cam 构造右手正交 R_camera_grasp（det=+1），经 T_base_camera 变换至基座做 IK 与碰撞校验
 ```
 
 ---

@@ -48,7 +48,7 @@ const POSTS = [
     excerpt: '深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。',
     series: '机器人视觉与操作系列',
     seriesOrder: 9,
-    readingMinutes: 7
+    readingMinutes: 8
   },
   {
     id: 'object-6d-pose-estimation-foundationpose',
