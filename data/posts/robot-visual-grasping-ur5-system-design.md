@@ -50,7 +50,9 @@ T_base_tcp   = T_base_grasp  · T_grasp_tcp
 
 在基于 ROS 2 与 `Universal_Robots_ROS2_Driver`（Apache 2.0）的工程架构中：
 1. **状态与 TF 树**：驱动通过 `ros2_control` 以固定控制周期上报 6 轴关节角，发布 `base_link → tool0` 实时 TF，静态节点发布标定后的 `base_link → camera_color_optical_frame`。
-2. **两段式规划（Pre-Grasp → Grasp）**：先由 MoveIt 2（OMPL / Pilz 工业规划器）在完整场景碰撞体（桌面、相机支架、围栏、点云 OctoMap）约束下规划到沿抓取接近轴后退 `8–12 cm` 的 `Pre-Grasp` 位姿，再切换至笛卡尔直线插补（`computeCartesianPath`）匀速接近 `Grasp` 位姿，最后执行闭合夹爪并垂直抬升（[[post:arm-trajectory-planning|机械臂轨迹规划]]）。
+2. **两段式规划（Pre-Grasp → Grasp）与 `computeCartesianPath` 契约**：先由 MoveIt 2（OMPL / Pilz 工业规划器）在完整场景碰撞体（桌面、相机支架、围栏、点云 OctoMap）约束下规划到沿抓取接近轴后退 `8–12 cm` 的 `Pre-Grasp` 位姿，再调用 `MoveGroupInterface::computeCartesianPath` 生成沿接近轴的笛卡尔几何路径。需严格遵守 MoveIt 2 官方接口语义：
+   - **`computeCartesianPath` 仅计算运动学几何路径，不自动保证恒定笛卡尔速度**，执行前必须经过时间参数化（如 TOTG / IPTP 或 Ruckig 平滑）分配时间戳、速度与加速度；
+   - **路径完成比例（`fraction`）门禁**：仅当 `fraction == 1.0`（或明确达到任务要求的完整路径阈值）且通过碰撞检测、关节限位与跳变阈值核验后才允许下发执行，**绝不可把部分路径直接当作完整可执行轨迹**；随后闭合夹爪并垂直抬升（[[post:arm-trajectory-planning|机械臂轨迹规划]]）。
 
 ---
 
@@ -60,21 +62,23 @@ T_base_tcp   = T_base_grasp  · T_grasp_tcp
 
 | 类型 | 误差定义空间 | 控制律核心 | 优势与局限 |
 | --- | --- | --- | --- |
-| **IBVS（基于图像）** | 二维图像特征误差 `e = s - s*` | `v_c = -λ · L̂_s^+ · (s - s*)` | 对相机内参和手眼粗误差鲁棒；但图像雅可比/交互矩阵 `L_s` 仅局部有效，大旋转下可能退化或把特征点移出视野 |
-| **PBVS（基于位姿）** | 三维 `SE(3)` 空间位姿误差 | 直接在三维空间控制相机/末端沿直线趋近目标位姿 | 三维路径直观；但严重依赖外参标定与目标 6D 位姿估计精度，且图像特征可能中途跑出视野 |
+| **IBVS（基于图像）** | 二维图像特征误差 `e = s - s*` | 经典相机运动形式 `v_c = -λ · L̂_s^+ · (s - s*)` | 对内参与手眼粗误差更鲁棒；`L_s` 仅局部有效，大旋转下可能退化或导致特征出视野 |
+| **PBVS（基于位姿）** | 三维 `SE(3)` 空间位姿误差 | 直接在三维任务空间控制目标相对位姿趋近零 | 三维路径直观；但高度依赖标定与 6D 位姿估计精度，且特征可能中途移出视野 |
 
-两类方法均受限于**局部收敛性、机械臂工作空间边界与关节奇异点**，工业上通常在末端配备保护性力/力矩限制（[[post:force-compliance-control|机械臂力控与柔顺控制]]）。
+**Eye-to-Hand 固定相机关键修正**：经典 IBVS 公式中的 `v_c` 是**相机自身运动的速度旋量（Eye-in-Hand 语义）**。在固定顶部相机（Eye-to-Hand）场景下，相机静止而机械臂末端运动，因此不能直接把经典相机速度控制律作为机器人控制指令；正确做法是追踪**机器人末端或夹爪上的特征点/标志**，并结合手眼伴随变换与机器人运动学雅可比 `J_r(q)`，建立图像特征变化率与机器人关节速度 `q̇` 的映射关系（`ṡ = L_s · V_ee = L_s · Ad_{C←B} · J_r(q) · q̇`，具体符号取决于特征在相机系还是末端系表达）。两类方法均受限于**局部收敛性、工作空间边界与奇异构型**，工业上常配合末端力/力矩限制（[[post:force-compliance-control|机械臂力控与柔顺控制]]）。
 
 ---
 
 ## 5. 误差预算、失败恢复与安全边界
 
-| 误差来源 | 典型量级控制目标 | 验证方法 |
+> 说明：下表中的 `0.5 px`、`2 mm`、`0.5°`、`3–5 mm` 等数值均为**教学设计示例量级**，并非通用行业验收标准；实际产线指标必须根据具体工件公差、夹爪指尖容差与工艺节拍单独制定。
+
+| 误差来源 | 教学设计示例指标 | 验证与失败恢复方法 |
 | --- | --- | --- |
-| **相机内参 + 去畸变** | 重投影 RMSE `< 0.5 px` | 独立已知间距靶标三维距离复测 |
-| **Eye-to-Hand 手眼标定** | 平移 `< 2 mm`，旋转 `< 0.5°` | 在 [手眼标定实验室](#/lab/hand-eye-calibration) 验证 `AX=XB` 可观测性，并用末端探针轻触已知网格点核验 |
-| **深度与分割边缘** | 腐蚀边缘 + 中值滤波 `< 3–5 mm` | 对反光/透明物体接入多帧或结构化约束 |
-| **系统延迟与安全边界** | 急停/安全区域电子围栏、夹爪宽度/电流状态闭环 | 夹爪闭合后读取手指行程 `w_fb`：若 `w_fb ≈ 0` 说明抓空，立即退回安全高度重试 |
+| **相机内参 + 去畸变** | 重投影 RMSE `< 0.5 px`（示例） | 独立已知间距靶标三维距离复测 |
+| **Eye-to-Hand 手眼标定** | 平移 `< 2 mm`，旋转 `< 0.5°`（示例） | 在 [手眼标定实验室](#/lab/hand-eye-calibration) 验证 `AX=XB` 可观测性，并用末端探针轻触已知网格点核验 |
+| **深度与分割边缘** | 腐蚀边缘 + 中值滤波 `< 3–5 mm`（示例） | 对反光/透明物体接入多帧或结构化约束 |
+| **系统延迟与抓取状态闭环** | 急停/电子围栏 + 联合抓取确认 | 抓取成功判定不能仅看单一夹爪行程，应结合**夹爪几何与目标预期尺寸比对、手指电机电流/力反馈，以及抬升后的必要视觉确认**；判定抓空时退回安全高度重试 |
 
 ---
 
@@ -82,4 +86,4 @@ T_base_tcp   = T_base_grasp  · T_grasp_tcp
 
 1. Chaumette F., Hutchinson S. *Visual servo control. I. Basic approaches*. IEEE Robotics & Automation Magazine, 2006. DOI: `10.1109/MRA.2006.250573` | [站内条目](#/papers?kind=paper&target=pub-visual-servoing-2006)
 2. Universal Robots. *Universal_Robots_ROS2_Driver*. [Universal Robots ROS 2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver)
-3. MoveIt 2 Documentation. [moveit.ros.org](https://moveit.ros.org/)
+3. MoveIt 2 `MoveGroupInterface` API Reference (`computeCartesianPath`). [moveit.picknik.ai](https://moveit.picknik.ai/main/api/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html)

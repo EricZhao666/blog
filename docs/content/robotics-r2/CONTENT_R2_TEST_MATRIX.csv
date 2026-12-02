@@ -1,7 +1,7 @@
 suite,kind,status,assertions,duration_s,scope_and_notes
 public_papers --check,python,PASS,papers_consistency,0.2,32 Zotero + 60 public-curated = 92 papers / 74 materials
-build_content --check,python,PASS,consistency_gate,0.3,42 posts / 204680 chars / manifest + search-index + feed + content-links
-build_content --dry-run,python,PASS,idempotency,0.3,0 files pending update on consecutive run
+build_content --check,python,PASS,consistency_gate,0.3,42 posts / 207980 chars / manifest + search-index + feed + content-links (R2-R)
+build_content --dry-run,python,PASS,idempotency,0.3,0 files pending update on consecutive run (R2-R)
 audit,jsdom,PASS,site_audit,16.7,Routes + 42 posts + 45 courses + 6 libs + 6 projects + 9 lab routes
 content-check,python,PASS,content_gate,0.2,Unified build_content.py --check
 split-check,python,PASS,split_gate,0.1,split_posts.py --check on 42 posts
@@ -22,8 +22,8 @@ content-links,jsdom,PASS,97/97,5.2,WikiLink contract & content-links.json determ
 knowledge-graph,jsdom,PASS,39/39,1.1,KnowledgeGraph pure computation (279 nodes / 330 explicit / 116 series; G24 updated for >300 real edges)
 related-content,jsdom,PASS,related_algo,0.1,Related content recommendation algorithm
 related-reading,browser,PASS,related_ui,5.9,Related reading UI in Chromium
-papers-deeplink,browser,PASS,63/63,45.1,Papers & 74 materials deep links in Chromium
+papers-deeplink,browser,PASS,63/63,45.2,Papers & 74 materials deep links in Chromium (R2-R)
 graph-experience,browser,PASS,kg_ui,17.1,KnowledgeGraph & backlinks in Chromium (R1.5 updated for >300 real edges)
-sw-consistency,browser,PASS,37/37,87.7,SW version 2026-12-02-1 consistency / slow network / offline / restart
-sw-upgrade,browser,PASS,25/25,24.0,SW upgrade U1-U6
-spot-check-12-posts,browser,PASS,12/12+3/3mobile,15.0,Chromium load of all 12 R2 posts + 390px mobile check on R2-01/R2-06/R2-12 (0 pageerror / 0 unresolved / 0 raw $$ / 0 overflow)
+sw-consistency,browser,PASS,37/37,85.4,SW version 2026-12-02-2 consistency / slow network / offline / restart (R2-R)
+sw-upgrade,browser,PASS,25/25,24.3,SW upgrade U1-U6 (R2-R)
+spot-check-12-posts,browser,PASS,12/12+6/6+3/3mobile,15.0,Chromium load of 12 R2 posts + 6 R2-R modified posts + 390px mobile checks (0 pageerror / 0 unresolved / 0 raw $$ / 0 overflow)

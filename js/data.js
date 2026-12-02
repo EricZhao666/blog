@@ -18,7 +18,7 @@ const POSTS = [
     excerpt: '基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。',
     series: '机器人视觉与操作系列',
     seriesOrder: 12,
-    readingMinutes: 5
+    readingMinutes: 6
   },
   {
     id: 'open-vocabulary-robotic-manipulation',
@@ -48,7 +48,7 @@ const POSTS = [
     excerpt: '深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。',
     series: '机器人视觉与操作系列',
     seriesOrder: 9,
-    readingMinutes: 5
+    readingMinutes: 7
   },
   {
     id: 'object-6d-pose-estimation-foundationpose',

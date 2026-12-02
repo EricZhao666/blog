@@ -50,32 +50,82 @@ c = cos(2θ),   s = sin(2θ)
 
 ---
 
-## 5. 固定顶部 RGB-D 相机平面抓取算法流程（伪代码）
+## 5. 像素宽度到物理宽度的换算与方向变换
+
+### 5.1 一般宽度换算公式与适用条件
+
+仅当 `fx = fy` 或抓取角 `θ = 0` 时，才可简化为 `width_m = width_px · Z / fx`。在一般内参（允许 `fx ≠ fy`）及任意平面方向 `θ` 下，若满足以下条件：
+1. 像素坐标 `(u, v)` 与抓取宽度均处于**已去畸变**的成像平面；
+2. 抓取局部区域满足**近似等深度 `Z`**（平面或平缓顶面）；
+3. `width_px` 定义为**沿夹爪闭合方向（角度 `θ`）的真实原图像素长度**；
+
+则物理抓取宽度为：
+
+```text
+width_m = Z · width_px · sqrt(cos(θ)² / fx² + sin(θ)² / fy²)
+```
+
+**工程关键注意点**：
+- **裁剪与缩放还原**：若网络输入是经过 `ROI` 裁剪（偏移 `(u_roi, v_roi)`）并缩放到固定尺寸（如 `224×224` 或 `300×300`，缩放比例 `s_x, s_y`）的特征图，必须先把峰值恢复到原图去畸变像素坐标 `(u_full, v_full)`，并在 `s_x ≠ s_y` 时把 `(cos θ, sin θ)` 与 `width_px` 映射回原图尺度后再代入公式。
+- **端点深度不一致**：若抓取两指尖落点处的局部深度 `Z_1, Z_2` 存在明显差异（例如斜坡或阶梯边缘），上述局部等深度公式不再准确，应分别对两端点像素 `(u_1, v_1, Z_1)` 与 `(u_2, v_2, Z_2)` 反投影为三维点 `P_1, P_2`，取欧氏距离 `‖P_2 - P_1‖` 并核查指尖倾斜角是否仍在夹爪可包容范围内。
+
+### 5.2 图像角 `θ` 到相机与基座坐标的转换
+
+**不能直接把图像抓取角 `θ` 当作机器人基座 `yaw`！** 图像角度 `θ` 定义在相机像素平面的 `(u, v)` 轴上；必须先在相机坐标系 `{C}` 中构造夹爪闭合方向单位向量 `d_cam = [cos θ, sin θ, 0]^T`（及预设垂直接近轴 `a_cam = [0, 0, 1]^T`），组成相机系抓取旋转矩阵 `R_camera_grasp`，再左乘标定好的固定外参旋转矩阵 `R_base_camera` 得到基座系姿态 `R_base_grasp = R_base_camera · R_camera_grasp`，最后才提取对应的末端欧拉角或四元数。
+
+### 5.3 已实际执行的合成数值验证（Python 校验通过）
+
+在 `Z = 0.60 m`、`width_px = 50 px` 及不同内参与角度下的验证结果如下（与端点反投影 `3D` 欧氏距离对比）：
+
+| 测试条件 | 角度 `θ` | 计算结果 / 状态 | 说明 |
+| --- | :---: | --- | --- |
+| `fx = fy = 600` | `0° / 45° / 90°` | `0.050000 m`（各向同性） | 各向同性时与简化公式一致 |
+| `fx = 600, fy = 450` | `0° / 45° / 90°` | `0.050000 m / 0.058926 m / 0.066667 m` | 必须使用含 `fx, fy` 的一般公式 |
+| 端点深度差（`Z1=0.60, Z2=0.64 m`） | `0°` | 三维端点距 `0.066667 m`（对比平面公式 `0.050000 m`） | 深度差显著时需改用两端点 3D 反投影距离 |
+| 无效深度 `Z = 0` / 退化向量 `(1e-5, 1e-5)` | `—` | `invalid-depth` / `degenerate-angle-vector` | 必须在解算前显式拒绝 |
+
+---
+
+## 6. 固定顶部 RGB-D 相机平面抓取算法流程（伪代码）
 
 ```python
 # 伪代码（未运行）：固定顶部 Eye-to-Hand 平面抓取执行流程
-# 1. 对齐 RGB-D 与深度修复（裁剪 ROI 到工作台区域，填充小空洞）
-rgb_crop, depth_crop = crop_and_preprocess(rgb, depth_aligned, roi_box)
-# 2. 网络前向预测四个稠密特征图
-q_map, cos_map, sin_map, w_map = model(rgb_crop, depth_crop)
+# 1. 对齐 RGB-D，按相同 ROI 与缩放映射同步处理 target_mask
+rgb_in, depth_in, mask_in, tf_roi = preprocess_roi_and_resize(
+    rgb, depth_aligned, target_mask, roi_box, net_size=(300, 300)
+)
+# 2. 网络前向预测四张稠密特征图
+q_map, cos_map, sin_map, w_map = model(rgb_in, depth_in)
 q_smooth = gaussian_blur(q_map, sigma=2.0)
-# 3. 若结合分割掩膜，仅在目标掩膜内部寻找峰值
-if target_mask is not None:
-    q_smooth = q_smooth * target_mask
-v_best, u_best = argmax_2d(q_smooth)
-theta = 0.5 * atan2(sin_map[v_best, u_best], cos_map[v_best, u_best])
-width_px = w_map[v_best, u_best]
-# 4. 像素反投影与宽度物理换算（使用去畸变坐标与 Z）
-Z = median_depth_patch(depth_crop, u_best, v_best, radius=2)
+if mask_in is not None:
+    q_smooth = where(mask_in > 0, q_smooth, -inf)
+# 3. 拒绝无有效候选的情况
+if max(q_smooth) <= q_min_threshold:
+    return reject("no-valid-grasp-candidate")
+v_net, u_net = argmax_2d(q_smooth)
+c_val, s_val = cos_map[v_net, u_net], sin_map[v_net, u_net]
+if hypot(s_val, c_val) < 1e-3:
+    return reject("degenerate-angle-vector")
+theta = 0.5 * atan2(s_val, c_val)
+# 4. 恢复原图去畸变坐标 (u_full, v_full) 与真实像素宽度 width_px
+u_full, v_full, width_px = restore_to_full_undistorted_pixels(
+    u_net, v_net, w_map[v_net, u_net], theta, tf_roi
+)
+# 5. 检查有效度量深度，计算 3D 位置与物理宽度
+Z = median_valid_depth_patch(depth_aligned, u_full, v_full, radius=2)
+if Z is None or Z < z_min or Z > z_max:
+    return reject("invalid-metric-depth")
 X = (u_full - cx) * Z / fx
 Y = (v_full - cy) * Z / fy
-width_m = width_px * (Z / fx)
-# 5. 经 T_base_camera 变换到机械臂基座，并检查 IK 与夹爪开合范围 [w_min, w_max]
+width_m = Z * width_px * sqrt(cos(theta)**2 / fx**2 + sin(theta)**2 / fy**2)
+if width_m < w_min or width_m > w_max:
+    return reject("width-out-of-gripper-range")
+# 6. 由 (cos theta, sin theta) 构建 R_camera_grasp，经 T_base_camera 变换至基座后做 IK 与碰撞校验
 ```
 
 ---
 
-## 6. 检测精度 ≠ 物理执行成功率
+## 7. 检测精度 ≠ 物理执行成功率
 
 在 Cornell/Jacquard 离线评测中，预测矩形与任一真值矩形满足“角度差 `< 30°` 且 Jaccard 指数 `> 0.25`”即计为正确。但真实机械臂抓取失败往往来自**离线指标未衡量的物理因素**：
 1. **深度缺失或偏高/偏低**：黑色吸光或反光物体导致深度 `Z` 失真，夹爪抓空或撞击桌面；

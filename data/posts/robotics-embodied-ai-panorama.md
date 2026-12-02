@@ -126,7 +126,7 @@ def embodied_control_tick(sensors, instruction, slam_est, vla_policy, safety_ctr
 | **Octo** | 通用机器人策略 | Octo Team (Berkeley 等) | 27M/93M 块注意力跨本体扩散策略基准 | [octo](https://github.com/octo-models/octo) · [论文](#/papers?kind=paper&target=pub-octo-2024) | 开源代码 + 开放权重（MIT） |
 | **Diffusion Policy** | 动作扩散策略 | Columbia / Stanford / TRI | 经典视觉-动作 DDPM/DDIM 滚动时域策略实现 | [diffusion_policy](https://github.com/real-stanford/diffusion_policy) · [论文](#/papers?kind=paper&target=pub-diffusion-policy-2023) | 开源代码（MIT） |
 | **ACT / ALOHA** | 动作分块模仿学习 | Stanford / UC Berkeley | CVAE + Transformer 双臂精细操作与低成本遥操作硬件 | [act](https://github.com/tonyzhaozh/act) · [论文](#/papers?kind=paper&target=pub-act-aloha-2023) | 开源代码与硬件设计（MIT） |
-| **GraspNet & AnyGrasp** | 6-DoF/7-DoF 视觉抓取 | 上海交通大学 MVIG | 10 亿标注点云抓取基准与时空连续抓取检测 SDK | [graspnetAPI](https://github.com/graspnet/graspnetAPI) · [anygrasp_sdk](https://github.com/graspnet/anygrasp_sdk) · [GraspNet](#/papers?kind=paper&target=pub-graspnet-1b-2020) · [AnyGrasp](#/papers?kind=paper&target=pub-anygrasp-2023) | GraspNetAPI 代码/数据为 CC BY-NC 4.0（非商用）；AnyGrasp 为绑定机器指纹的非商用受控 SDK |
+| **GraspNet & AnyGrasp** | 6-DoF/7-DoF 视觉抓取 | 上海交通大学 MVIG | 10 亿标注点云抓取基准与时空连续抓取检测 SDK | [graspnetAPI](https://github.com/graspnet/graspnetAPI) · [anygrasp_sdk](https://github.com/graspnet/anygrasp_sdk) · [GraspNet](#/papers?kind=paper&target=pub-graspnet-1b-2020) · [AnyGrasp](#/papers?kind=paper&target=pub-anygrasp-2023) | graspnetAPI 为 MIT；graspnet-baseline 与数据集限非商用研究；AnyGrasp 为绑定机器指纹的非商用受控 SDK |
 
 ### 4.2 数据集与评测基准（5 项）
 

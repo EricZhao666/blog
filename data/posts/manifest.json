@@ -2,13 +2,13 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 6430,
-      "contentChars": 3953,
-      "contentSha256": "293527b851d4ed9285f62cff3bcbf17e3d61f67391b61edefb127b0110110e80",
+      "contentBytes": 8109,
+      "contentChars": 4788,
+      "contentSha256": "d7b8c53bfe9e81db9e7dad759bc186a93c97e6da078d65b1de1d9ed2b683734d",
       "file": "data/posts/robot-visual-grasping-ur5-system-design.md",
       "id": "robot-visual-grasping-ur5-system-design",
-      "metaSha256": "8f32de6382d13c591ee6c516e57ccc91fb1b2627ac1f898d47a2cb3701bbdf64",
-      "readingMinutes": 5
+      "metaSha256": "1bb734a1b5fde9f12c6f0da1264d100cc5ebd6cb053eee5c826d0846ac4c2e79",
+      "readingMinutes": 6
     },
     {
       "contentBytes": 4476,
@@ -20,22 +20,22 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 4440,
-      "contentChars": 2794,
-      "contentSha256": "b0c346d6c8cd5b8f39b66322173ff83f7597e451f4b18038d05c87c7a0c1206e",
+      "contentBytes": 4550,
+      "contentChars": 2848,
+      "contentSha256": "6608d50d4b6b6cb0ff828d97bcd6448fdb476738c9e319afd9285ed8d262b400",
       "file": "data/posts/6d-grasp-detection-contact-graspnet-anygrasp.md",
       "id": "6d-grasp-detection-contact-graspnet-anygrasp",
       "metaSha256": "ed6cc0ccba6d18b10bf66ae69421bd9d84797da58578d5382e3cefba5052ac73",
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5614,
-      "contentChars": 3523,
-      "contentSha256": "318f78778b13f8f0de3564a7119fb85408acb4e0872d9c8fb0ae708ac28276e3",
+      "contentBytes": 9146,
+      "contentChars": 5795,
+      "contentSha256": "2d2f147a5126b38cd91d976ada30d00875ac95d45a6ac78d0ba073f22e405930",
       "file": "data/posts/planar-grasp-detection-ggcnn-grconvnet.md",
       "id": "planar-grasp-detection-ggcnn-grconvnet",
-      "metaSha256": "a26b9cc5f56b1ed16b550415dcd783b7fbe4ba910fb3369ab89062feec5f685d",
-      "readingMinutes": 5
+      "metaSha256": "b11287953d392223f5580c2852b8535437cf7dbda15e754418d227ed181fe975",
+      "readingMinutes": 7
     },
     {
       "contentBytes": 4357,
@@ -103,16 +103,16 @@
     {
       "contentBytes": 17453,
       "contentChars": 12061,
-      "contentSha256": "6d48696494dcbf6e2bd841a7677b9bfc04a4ef65387d054cff5203357d2621f3",
+      "contentSha256": "888cd28f677dfbf89884924afc669aa2fad943aba9ceb8a990cd667d320739e4",
       "file": "data/posts/robot-perception-manipulation-panorama.md",
       "id": "robot-perception-manipulation-panorama",
       "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
       "readingMinutes": 13
     },
     {
-      "contentBytes": 20329,
-      "contentChars": 13401,
-      "contentSha256": "2b0a2ebf9c3decb81f7f8b71e8c15a31cec61c7a7456f27e85fdfe7d1a64b6c2",
+      "contentBytes": 20343,
+      "contentChars": 13411,
+      "contentSha256": "805d020f4bec65d28454909efc98fde937a862ebb98d1136fea4f2b7250bf6e5",
       "file": "data/posts/robotics-embodied-ai-panorama.md",
       "id": "robotics-embodied-ai-panorama",
       "metaSha256": "e15b0e7f51dbe5c540d62cc7410c5b7774f30d671b6294eee24eaf79bce18334",
@@ -209,9 +209,9 @@
       "readingMinutes": 9
     },
     {
-      "contentBytes": 12120,
-      "contentChars": 7379,
-      "contentSha256": "534336c63cee38b2ffb5ae5e12bb34e9d81bc4096dfe861fa9cf0ef92b75fc72",
+      "contentBytes": 12287,
+      "contentChars": 7508,
+      "contentSha256": "4d91630e67294a3df23e0b35f894ad52f83b2137506f5bf73ea00ba32ea4ca53",
       "file": "data/posts/visual-grasping-graspnet-anygrasp-hand-eye.md",
       "id": "visual-grasping-graspnet-anygrasp-hand-eye",
       "metaSha256": "18fa9ef5229c5f411e60351a20d315a77255af410bde79b55f017c4fdcbc9e97",
@@ -382,17 +382,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 331839,
+    "bytes": 337403,
     "path": "data/search-index.json",
-    "sha256": "0962aba56691720101868c297e2d75832b13a7a584f34416b07b9749bdcda3f1"
+    "sha256": "231c3997dcb3072d38e12bd1bd3617718763d8f5d3602f4beed301b6327d6378"
   },
   "source": {
     "bytes": 20723,
-    "contentChars": 204680,
+    "contentChars": 207980,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 42,
-    "sha256": "0f2a0a163ce268729f86f5c3cdb00c1c2faf7ee5711c16344e8f90828bf932f6"
+    "sha256": "f49c149ac09215520153e338e0b8c988233060d04a977e559009e0807bc96d4e"
   },
   "tagOrder": [
     "具身智能",

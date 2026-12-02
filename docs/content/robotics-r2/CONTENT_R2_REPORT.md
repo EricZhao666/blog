@@ -6,7 +6,7 @@
 - **工作分支**：`content/r2-robotics-perception-and-grasping`
 - **实际耗时**：约 25 分钟（60 分钟预算内完成）
 - **Token / 平台积分**：`UNKNOWN`
-- **交付状态**：`CONTENT_R2_PR_READY`
+- **交付状态**：`CONTENT_R2R_PR_READY`（含 Content-R2-R 数学、MoveIt 2/IBVS、许可与文献日期修订）
 
 ---
 
@@ -14,13 +14,13 @@
 
 | 内容类型 | R1 基线（`50864b7`） | 本轮增量 | R2 交付规模 | 核实来源 |
 | --- | ---: | ---: | ---: | --- |
-| 技术文章 | 30 | +12（另双向互链更新 9 篇） | **42**（204,680 字符） | `build_content.py --check` / `js/data.js` |
+| 技术文章 | 30 | +12（另双向互链更新 9 篇；R2-R 修订 6 篇） | **42**（207,980 字符） | `build_content.py --check` / `js/data.js` |
 | 论文条目 | 62（32 Zotero + 30 `pub-*`） | +30（`pub-*` 公开源） | **92**（32 Zotero + 60 `pub-*`） | `public_papers.py --check` / `js/papers.js` |
 | 学习资料 | 74 | 0（完整保留） | **74**（`lm-000001`–`lm-000074`） | `test22_registry_consistency.py` |
 | 课程 / 静态笔记页 | 45 / 15 | 0 | **45 / 15** | `js/courses.js` / `notes/` |
 | 代码库 / 示例工程 / 实验室 | 6 / 6 / 9 | 0 | **6 / 6 / 9** | `js/codefiles.js` / `js/projects.js` / `js/app.js` |
 | 知识图谱节点 / 显式边 / 系列边 | 237 / 219 / 50 | +42 / +111 / +66 | **279 / 330 / 116** | `data/content-links.json` (`unresolved=0`, `invalidWikilinks=0`) |
-| Service Worker 版本 | `2026-12-01-2` | 递增 1 版 | **`2026-12-02-1`** | `sw.js` (`sw-consistency` 37/37, `sw-upgrade` 25/25) |
+| Service Worker 版本 | `2026-12-01-2` | 递增至 `2026-12-02-2` | **`2026-12-02-2`** | `sw.js` (`sw-consistency` 37/37, `sw-upgrade` 25/25) |
 
 ---
 
@@ -30,7 +30,7 @@
 
 | 编号 | 文章 ID | 标题 | 系列序号 | 核心主题 |
 | :---: | --- | --- | :---: | --- |
-| R2-01 | `robot-perception-manipulation-panorama` | 机器人视觉感知系统全景：从图像到物理动作 | #1 | 五层感知-抓取-控制链路、模块化 vs VLA、26 项开源资源 |
+| R2-01 | `robot-perception-manipulation-panorama` | 机器人视觉感知系统全景：从图像到物理动作 | #1 | 五层感知-抓取-控制链路、模块化 vs VLA、28 项开源资源 |
 | R2-02 | `camera-model-calibration-geometry` | 相机模型、畸变与标定的数学原理 | #2 | 针孔投影、`K`、径向/切向畸变、张正友标定、PnP、RGB-D 对齐、相机 vs 手眼 |
 | R2-03 | `object-detection-yolo-to-grounding-dino` | 从YOLO到Grounding DINO：目标检测与开放词汇识别 | #3 | Anchor-free YOLO、DETR 二分匹配、Grounding DINO、mAP 口径 |
 | R2-04 | `segment-anything-sam-to-sam3` | 从SAM到SAM 3：提示分割、视频跟踪与概念感知 | #4 | SAM/SAM 2/SAM 3 架构对比、Grounded SAM、掩膜点云裁剪与透明误差 |
@@ -56,7 +56,11 @@
 ## 4. 数学准确性与代码区分核查
 
 - **A–H 专项核查全部完成**：像素反投影去畸变前提、双目 `Z = fB/d` 单位与 `d → 0` 保护、Eye-to-Hand `T_base_grasp = T_base_camera · T_camera_grasp` 与 `T_base_tcp = T_base_grasp · T_grasp_tcp` 矩阵顺序、PCA 180° 符号与 `λ1 ≈ λ2` 退化歧义、2D/6D 抓取评分与物理成功率区分、`Sim(3)/SE(3)/SL(4)` 尺度区分、物体对称多解与 ADD-S/BOP 口径、IBVS vs PBVS 局部收敛限制。
-- **已实际执行的最小示例**：R2-06 的像素反投影（`X=0.0433 m`, `dX_u=1.62 mm`, `dX_Z=0.33 mm`）与合成 2D PCA（`major_angle=30.00°`, `λ1=0.005000`, `λ2=0.000600`）以及 R2-12 的 Eye-to-Hand 齐次变换算例（`p_base_grasp=(0.54, 0.05, 0.38)`, `p_base_tcp=(0.54, 0.05, 0.54)`）均经本地 Python 脚本实际计算验证；未运行模板均已显式标注为伪代码或概念示例。
+- **已实际执行的最小示例**：R2-06 的像素反投影（`X=0.0433 m`, `dX_u=1.62 mm`, `dX_Z=0.33 mm`）与合成 2D PCA（`major_angle=30.00°`, `λ1=0.005000`, `λ2=0.000600`）、R2-09 的一般宽度公式合成验证（`fx=fy=600` 与 `fx=600, fy=450` 各角度、`0.066667 m` 端点深度差三维距离、无效深度与退化向量拒绝）以及 R2-12 的 Eye-to-Hand 齐次变换算例（`p_base_grasp=(0.54, 0.05, 0.38)`, `p_base_tcp=(0.54, 0.05, 0.54)`）均经本地 Python 脚本实际计算验证；未运行模板均已显式标注为伪代码或概念示例。
+- **Content-R2-R 补充核查修订**：
+  - **R2-09**：补充一般宽度公式 `width_m = Z · width_px · sqrt(cos(θ)²/fx² + sin(θ)²/fy²)` 及适用前提（去畸变、局部等深度、闭合方向像素长度）、裁剪缩放还原、端点深度差异时的 3D 距离、图像角 `θ` 到相机/基座姿态转换及完整校验伪代码；
+  - **R2-12**：明确经典 IBVS `v_c` 为相机运动控制律，Eye-to-Hand 固定相机下需追踪末端/夹爪特征并通过机器人运动学雅可比与手眼变换映射关节速度；核对 MoveIt 2 `MoveGroupInterface::computeCartesianPath`（不自动保证恒速，需检查 `fraction`、时间参数化、碰撞与关节限位）；明确 `0.5 px / 2 mm / 0.5° / 3–5 mm` 为教学设计示例，抓取成功判定需结合几何、尺寸、力/电流与视觉确认；
+  - **许可与文献元数据**：核对 `graspnet/graspnet-baseline/LICENSE` 与 `graspnetAPI/LICENSE`，分别标注 `graspnetAPI`（MIT）、`graspnet-baseline`（上海交大学术/非营利非商用软件许可）与数据集/权重非商用条款；统一 `pub-fp3-2025` 提交日期为 `2025-03-11`（UTC），统一 R2 资源清单为 **28** 项。
 
 ---
 
@@ -70,7 +74,7 @@
 
 ## 6. 已知限制与未完成项
 
-- **未完成项**：无（12 篇技术文章、30 篇公开论文、29 项开源资源/数据集核实、9 篇互链更新、构建门禁、定向回归与交付归档均已完成）。
+- **未完成项**：无（12 篇技术文章、30 篇公开论文、28 项开源资源/数据集核实、9 篇互链更新、R2-R 修订、构建门禁、定向回归与交付归档均已完成）。
 - **已知限制**：
   1. 本机未运行真实 UR5 或安装 Open3D 运行环境，Open3D 示例与 UR5 系统算例分别为概念模板与合成算例；
   2. 部分 2025–2026 前沿或商业受控资源（如 FoundationPose、Contact-GraspNet、DUSt3R/MASt3R、UniDepth、Jacquard）受非商用条款限制，Cornell 数据集无正式开源许可证文本（标注为 `UNKNOWN`）。

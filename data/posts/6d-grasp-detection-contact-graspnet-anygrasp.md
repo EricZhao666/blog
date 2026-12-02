@@ -11,7 +11,7 @@
 | 方法 | 核心几何表示 | 关键技术特点 | 许可与开放边界（2026-12-02） |
 | --- | --- | --- | --- |
 | **[Contact-GraspNet](#/papers?kind=paper&target=pub-contact-graspnet-2021)** (`2103.14127`, ICRA 2021) | 将可见点云上的每个 3D 点作为**夹爪潜在接触点** | 把 6-DoF 抓取降维锚定为“接触点 + 基线方向 + 接近方向 + 宽度”（每点 4-DoF），PointNet++ 主干无需体素化 | NVIDIA Source Code License（非商用研究） |
-| **[GraspNet-1Billion](#/papers?kind=paper&target=pub-graspnet-1b-2020)** (`10.1109/CVPR42600.2020.01146`, CVPR 2020；预印本 `arXiv:1912.13470`) | 97,280 张真实 RGB-D 与 10 亿+ 6-DoF 抓取标注 | 提出基于物体精准位姿与摩擦系数 `μ` 的解析力闭合评价协议（`AP_μ`），端到端接近向量+旋转评分网络 | 代码与数据集遵循 **CC BY-NC 4.0**（非商用） |
+| **[GraspNet-1Billion](#/papers?kind=paper&target=pub-graspnet-1b-2020)** (`10.1109/CVPR42600.2020.01146`, CVPR 2020；预印本 `arXiv:1912.13470`) | 97,280 张真实 RGB-D 与 10 亿+ 6-DoF 抓取标注 | 提出基于物体精准位姿与摩擦系数 `μ` 的解析力闭合评价协议（`AP_μ`），端到端接近向量+旋转评分网络 | `graspnetAPI` 为 MIT；`graspnet-baseline` 代码/权重为上海交通大学学术与非营利机构**非商用研究许可**；数据集遵循官方非商用条款 |
 | **[AnyGrasp](#/papers?kind=paper&target=pub-anygrasp-2023)** (`2212.08333`, IEEE T-RO 2023) | 时空连续 7-DoF（`(R, t, w)` + 时序一致性） | 在 GraspNet 基础上引入**柱面分组（Cylinder Grouping）**、重心感知评分与跨帧抓取轨迹跟踪 | 受控机器指纹绑定 SDK（非商用/需授权） |
 
 ---

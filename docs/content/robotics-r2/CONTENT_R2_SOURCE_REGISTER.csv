@@ -28,7 +28,7 @@ paper,pub-contact-graspnet-2021,Contact-GraspNet: Efficient 6-DoF Grasp Generati
 paper,pub-cliport-2021,CLIPort: What and Where Pathways for Robotic Manipulation,Shridhar Mohit et al.,https://arxiv.org/abs/2109.12098,arXiv:2109.12098,CoRL 2021,2026-12-02,CLIP semantic + Transporter spatial manipulation
 paper,pub-voxposer-2023,VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models,Huang Wenlong et al.,https://arxiv.org/abs/2307.05973,arXiv:2307.05973,CoRL 2023,2026-12-02,LLM+VLM composable 3D affordance/constraint maps
 paper,pub-ok-robot-2024,OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics,Liu Peiqi et al.,https://arxiv.org/abs/2401.12202,arXiv:2401.12202,RSS 2024,2026-12-02,Zero-shot open-vocabulary mobile pick-and-drop
-paper,pub-fp3-2025,FP3: A 3D Foundation Policy for Robotic Manipulation,Yang Rujia et al.,https://arxiv.org/abs/2503.08950,arXiv:2503.08950,arXiv,2026-12-02,1.3B 3D point-cloud diffusion transformer policy
+paper,pub-fp3-2025,FP3: A 3D Foundation Policy for Robotic Manipulation,Yang Rujia et al.,https://arxiv.org/abs/2503.08950,arXiv:2503.08950,arXiv (2025-03-11 UTC),2026-12-02,1.3B 3D point-cloud diffusion transformer policy
 resource,res-opencv,OpenCV,OpenCV.org,https://opencv.org/,10.1109/34.888718,Apache 2.0 (4.5+),2026-12-02,Camera calibration / PnP / hand-eye calibration
 resource,res-open3d,Open3D,Intel / ISL,https://www.open3d.org/,arXiv:1801.09847,MIT,2026-12-02,3D point cloud / mesh / ICP library
 resource,res-realsense,librealsense (RealSense SDK),Intel,https://github.com/IntelRealSense/librealsense,,Apache 2.0,2026-12-02,RGB-D stream alignment & intrinsics

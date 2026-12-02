@@ -128,7 +128,7 @@ def select_and_plan_grasp(
 
 ### 4.1 许可证与商用边界
 
-- **GraspNet / GraspNetAPI**：数据集与 API 代码主要采用 **CC BY-NC 4.0** 协议，明确限定为非商业研究用途（检索确认于 2026-12-01）。
+- **GraspNet / GraspNetAPI / graspnet-baseline**：`graspnetAPI` 仓库为 **MIT**；`graspnet-baseline` 代码与权重遵循上海交通大学**学术/非营利非商用研究许可**（`GRASPNET-BASELINE SOFTWARE LICENSE AGREEMENT`）；`GraspNet-1Billion` 数据集遵循官方非商用研究条款（核实于 2026-12-02）。
 - **AnyGrasp SDK**：官方以绑定硬件指纹的闭源授权文件形式分发（Machine-Locked Research License），仅限非商业学术研究，**不可直接用于商业产线量产交付**。
 
 ### 4.2 传感器与物理局限
