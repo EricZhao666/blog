@@ -94,8 +94,10 @@ const clickNode = (page, key) => page.evaluate(k => {
     check('R1.2 显式边=6 且全部带方向箭头', r1.explicit === st.explicitEdges && r1.arrows === r1.explicit, r1.explicit + '/' + r1.arrows);
     check('R1.3 同系列边=4', r1.series === st.seriesEdges, r1.series);
     check('R1.4 统计行如实报告（含孤立 183）', r1.stats.indexOf('节点 ' + st.nodes) !== -1 && r1.stats.indexOf('孤立节点 ' + st.isolated) !== -1, r1.stats);
-    check('R1.5 推断边展示层裁剪如实标注（可见≤300，提示含裁剪数与总数）',
-      r1.explicit + r1.series + r1.inferred <= 300 && !r1.noticeHidden && /已裁剪/.test(r1.notice) && /依然存在/.test(r1.notice), r1.notice.slice(0, 80));
+    check('R1.5 推断边展示层裁剪如实标注（真实关系全保留，总边数 ≤ max(300, 真实关系数)，提示含裁剪数与总数）',
+      r1.explicit + r1.series + r1.inferred <= Math.max(300, r1.explicit + r1.series) &&
+      (r1.explicit + r1.series >= 300 ? r1.inferred === 0 : true) &&
+      !r1.noticeHidden && /已裁剪/.test(r1.notice) && /依然存在/.test(r1.notice), r1.notice.slice(0, 80));
     check('R1.6 图谱性能埋点存在且布局有限', r1.perf && r1.perf.nodes === st.nodes && r1.perf.layoutMs < 2000, JSON.stringify(r1.perf));
     check('R1.7 加载无运行时异常', s1.errors.length === 0, s1.errors.slice(0, 2).join(' | ') || 'none');
 

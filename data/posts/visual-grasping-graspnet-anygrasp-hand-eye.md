@@ -151,3 +151,4 @@ def select_and_plan_grasp(
 3. Park F. C., Martin B. J. *Robot sensor calibration: solving AX = XB on the Euclidean group*. IEEE Transactions on Robotics and Automation, 1994.
 4. Daniilidis K. *Hand-eye calibration using dual quaternions*. IJRR, 1999.
 5. 官方项目与仓库：[GraspNet 官方页](https://graspnet.net/) | [graspnetAPI](https://github.com/graspnet/graspnetAPI) | [anygrasp_sdk](https://github.com/graspnet/anygrasp_sdk)
+- R2 视觉与抓取延伸：[[post:camera-model-calibration-geometry|相机模型、畸变与标定的数学原理]]、[[post:6d-grasp-detection-contact-graspnet-anygrasp|六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp]]、[[post:robot-visual-grasping-ur5-system-design|视觉抓取系统工程实践：UR5、固定相机与闭环执行]]

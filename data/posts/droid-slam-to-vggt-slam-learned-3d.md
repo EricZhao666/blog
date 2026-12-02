@@ -102,3 +102,4 @@ min_{Δξ, Δd}  Σ_{(i,j)∈E} || p*_ij - Π( T_j · T_i^(-1) · Π^(-1)(p_i, d
 2. Murai R., Dexheimer E., Davison A. J. *MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors*. CVPR 2025 Highlight. [arXiv:2412.12392](https://arxiv.org/abs/2412.12392) | [站内论文条目](#/papers?kind=paper&target=pub-mast3r-slam-2024) | [GitHub](https://github.com/rmurai0610/MASt3R-SLAM)
 3. Maggio D., Lim H., Carlone L. *VGGT-SLAM: Dense RGB SLAM Optimized on the SL(4) Manifold*. 2025. [arXiv:2505.12549](https://arxiv.org/abs/2505.12549) | [站内论文条目](#/papers?kind=paper&target=pub-vggt-slam-2025) | [GitHub](https://github.com/MIT-SPARK/VGGT-SLAM)
 4. Maggio D., Carlone L. *VGGT-SLAM 2.0: Real-time Dense Feed-forward Scene Reconstruction*. 2026. [arXiv:2601.19887](https://arxiv.org/abs/2601.19887) | [站内论文条目](#/papers?kind=paper&target=pub-vggt-slam2-2026)
+- 静态/多视图几何基础模型对照：[[post:3d-reconstruction-dust3r-mast3r-vggt|从传统三维重建到VGGT：视觉几何基础模型]]

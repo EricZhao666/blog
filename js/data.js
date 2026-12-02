@@ -11,6 +11,126 @@
 
 const POSTS = [
   {
+    id: 'robot-visual-grasping-ur5-system-design',
+    title: '视觉抓取系统工程实践：UR5、固定相机与闭环执行',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '运动控制', '智能制造'],
+    excerpt: '基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 12,
+    readingMinutes: 5
+  },
+  {
+    id: 'open-vocabulary-robotic-manipulation',
+    title: '开放词汇机器人操作：从视觉语言感知到任务级抓取',
+    date: '2026-12-02',
+    tags: ['机器人', '具身智能', 'VLA', '技术笔记'],
+    excerpt: '对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: '6d-grasp-detection-contact-graspnet-anygrasp',
+    title: '六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '深度学习', '技术笔记'],
+    excerpt: '深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 10,
+    readingMinutes: 4
+  },
+  {
+    id: 'planar-grasp-detection-ggcnn-grconvnet',
+    title: '平面机器人抓取检测：GG-CNN与GR-ConvNet',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '深度学习', '技术笔记'],
+    excerpt: '深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 9,
+    readingMinutes: 5
+  },
+  {
+    id: 'object-6d-pose-estimation-foundationpose',
+    title: '六自由度物体位姿估计：从PnP到FoundationPose',
+    date: '2026-12-02',
+    tags: ['机器人', '三维视觉', '深度学习', '技术笔记'],
+    excerpt: '解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: '3d-reconstruction-dust3r-mast3r-vggt',
+    title: '从传统三维重建到VGGT：视觉几何基础模型',
+    date: '2026-12-02',
+    tags: ['机器人', 'SLAM', '深度学习', '技术笔记'],
+    excerpt: '系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 7,
+    readingMinutes: 4
+  },
+  {
+    id: 'rgbd-pointcloud-open3d-processing',
+    title: 'RGB-D点云处理与Open3D：从深度图到三维几何分析',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '技术笔记'],
+    excerpt: '详细推导RGB-D反投影、误差传播、Open3D体素滤波/离群点去除/RANSAC平面分割、PCA主方向估计与180°/特征值退化歧义，以及点到点/点到面ICP配准，附已验证最小数值示例。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 6,
+    readingMinutes: 5
+  },
+  {
+    id: 'depth-anything-metric-depth-estimation',
+    title: 'Depth Anything与度量深度估计：从二维图像恢复空间距离',
+    date: '2026-12-02',
+    tags: ['机器人', '三维视觉', '深度学习', '技术笔记'],
+    excerpt: '对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 5,
+    readingMinutes: 5
+  },
+  {
+    id: 'segment-anything-sam-to-sam3',
+    title: '从SAM到SAM 3：提示分割、视频跟踪与概念感知',
+    date: '2026-12-02',
+    tags: ['机器人', '深度学习', '具身智能', '技术笔记'],
+    excerpt: '解析SAM、SAM 2与SAM 3的真实架构演进（图像提示分割、流式视频记忆与可提示概念分割），说明Grounded SAM集成与掩膜裁剪三维点云的工程边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'object-detection-yolo-to-grounding-dino',
+    title: '从YOLO到Grounding DINO：目标检测与开放词汇识别',
+    date: '2026-12-02',
+    tags: ['机器人', '深度学习', '具身智能', '技术笔记'],
+    excerpt: '系统对比单阶段YOLO、集合预测DETR与开放集Grounding DINO的架构与损失函数，厘清Precision/Recall/IoU/mAP口径，给出工业固定类别与开放环境检测的选型边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 3,
+    readingMinutes: 5
+  },
+  {
+    id: 'camera-model-calibration-geometry',
+    title: '相机模型、畸变与标定的数学原理',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '技术笔记'],
+    excerpt: '系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 2,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-perception-manipulation-panorama',
+    title: '机器人视觉感知系统全景：从图像到物理动作',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '具身智能', '技术笔记'],
+    excerpt: '系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 1,
+    readingMinutes: 13
+  },
+  {
     id: 'robotics-embodied-ai-panorama',
     title: '机器人技术全景：从传统控制到具身智能',
     date: '2026-12-01',
@@ -118,7 +238,7 @@ const POSTS = [
     excerpt: '解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。',
     series: 'SLAM 技术系列',
     seriesOrder: 7,
-    readingMinutes: 8
+    readingMinutes: 9
   },
   {
     id: 'visual-grasping-graspnet-anygrasp-hand-eye',
@@ -128,7 +248,7 @@ const POSTS = [
     excerpt: '打通机械臂抓取的完整坐标与感知链路：从六维抓取位姿参数化、GraspNet-1Billion 与 AnyGrasp 的几何感知，到 Eye-in-Hand / Eye-to-Hand 手眼标定与力控安全兜底。',
     series: '机器人与具身智能系列',
     seriesOrder: 8,
-    readingMinutes: 9
+    readingMinutes: 10
   },
   {
     id: 'embodied-ai-notes',
@@ -287,4 +407,4 @@ const POSTS = [
 ];
 
 // 标签信息（自动从文章中提取，这里用于排序）
-const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI'];
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉'];

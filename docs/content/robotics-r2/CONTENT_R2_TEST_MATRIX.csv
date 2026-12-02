@@ -1,0 +1,29 @@
+suite,kind,status,assertions,duration_s,scope_and_notes
+public_papers --check,python,PASS,papers_consistency,0.2,32 Zotero + 60 public-curated = 92 papers / 74 materials
+build_content --check,python,PASS,consistency_gate,0.3,42 posts / 204680 chars / manifest + search-index + feed + content-links
+build_content --dry-run,python,PASS,idempotency,0.3,0 files pending update on consecutive run
+audit,jsdom,PASS,site_audit,16.7,Routes + 42 posts + 45 courses + 6 libs + 6 projects + 9 lab routes
+content-check,python,PASS,content_gate,0.2,Unified build_content.py --check
+split-check,python,PASS,split_gate,0.1,split_posts.py --check on 42 posts
+feed-check,python,PASS,rss_gate,0.1,RSS feed consistency check
+image-check,python,PASS,image_gate,0.1,Image asset existence & path safety
+test13,python,PASS,40/40,1.0,RSS feed parsing & dynamic data.js + user-posts.js count consistency (42 items)
+test18,jsdom,PASS,18/18,0.1,Split post metadata/body/search-index/SHA256 & manifest.source integrity (42 posts)
+test21,python,PASS,42/42,2.3,Learning material persistent ID registry lifecycle
+test22,python,PASS,22/22,1.5,Registry & public_papers stable ID contract / deletion guards / real graph refs (1 SKIP without local private registry)
+test23,python,PASS,48/48,6.1,Unified content build lifecycle & manifest.source contract
+test33,python,PASS,95/95,18.9,Local post importer
+test34,python,PASS,80/80,21.5,Existing post update contract & rollback
+test39,jsdom,PASS,37/37,3.1,Unified search scoring & deep links
+test40,jsdom,PASS,35/35,18.6,On-demand search sources & race protection
+test41,jsdom,PASS,44/44,7.7,Search filters / sorting / keyboard nav
+test43,jsdom,PASS,40/40,11.2,TOC / reading progress / code copy / tables
+content-links,jsdom,PASS,97/97,5.2,WikiLink contract & content-links.json determinism
+knowledge-graph,jsdom,PASS,39/39,1.1,KnowledgeGraph pure computation (279 nodes / 330 explicit / 116 series; G24 updated for >300 real edges)
+related-content,jsdom,PASS,related_algo,0.1,Related content recommendation algorithm
+related-reading,browser,PASS,related_ui,5.9,Related reading UI in Chromium
+papers-deeplink,browser,PASS,63/63,45.1,Papers & 74 materials deep links in Chromium
+graph-experience,browser,PASS,kg_ui,17.1,KnowledgeGraph & backlinks in Chromium (R1.5 updated for >300 real edges)
+sw-consistency,browser,PASS,37/37,87.7,SW version 2026-12-02-1 consistency / slow network / offline / restart
+sw-upgrade,browser,PASS,25/25,24.0,SW upgrade U1-U6
+spot-check-12-posts,browser,PASS,12/12+3/3mobile,15.0,Chromium load of all 12 R2 posts + 390px mobile check on R2-01/R2-06/R2-12 (0 pageerror / 0 unresolved / 0 raw $$ / 0 overflow)

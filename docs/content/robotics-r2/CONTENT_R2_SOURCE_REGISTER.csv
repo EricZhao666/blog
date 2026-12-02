@@ -1,0 +1,59 @@
+kind,id,title,authors_or_maintainer,url,arxiv_or_doi,license_or_terms,retrieved_at,notes
+paper,pub-zhang-calib-2000,A Flexible New Technique for Camera Calibration,Zhang Zhengyou,https://doi.org/10.1109/34.888718,10.1109/34.888718,IEEE TPAMI,2026-12-02,Planar checkerboard calibration
+paper,pub-tsai-lenz-1989,A new technique for fully autonomous and efficient 3D robotics hand/eye calibration,Tsai Roger Y. & Lenz Reimar K.,https://doi.org/10.1109/70.34770,10.1109/70.34770,IEEE TRA,2026-12-02,AX=XB separable hand-eye calibration
+paper,pub-visual-servoing-2006,Visual servo control. I. Basic approaches,Chaumette Francois & Hutchinson Seth,https://doi.org/10.1109/MRA.2006.250573,10.1109/MRA.2006.250573,IEEE RAM,2026-12-02,IBVS and PBVS tutorial
+paper,pub-yolo-2015,You Only Look Once: Unified Real-Time Object Detection,Redmon Joseph et al.,https://arxiv.org/abs/1506.02640,arXiv:1506.02640,CVPR 2016,2026-12-02,Single-stage real-time object detection
+paper,pub-detr-2020,End-to-End Object Detection with Transformers,Carion Nicolas et al.,https://arxiv.org/abs/2005.12872,arXiv:2005.12872,ECCV 2020,2026-12-02,Set prediction with bipartite matching
+paper,pub-grounding-dino-2023,Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection,Liu Shilong et al.,https://arxiv.org/abs/2303.05499,arXiv:2303.05499,ECCV 2024,2026-12-02,Open-set text-conditioned detection
+paper,pub-sam-2023,Segment Anything,Kirillov Alexander et al.,https://arxiv.org/abs/2304.02643,arXiv:2304.02643,ICCV 2023,2026-12-02,Promptable image segmentation + SA-1B
+paper,pub-grounded-sam-2024,Grounded SAM: Assembling Open-World Models for Diverse Visual Tasks,Ren Tianhe et al.,https://arxiv.org/abs/2401.14159,arXiv:2401.14159,arXiv,2026-12-02,Open-world detection + segmentation assembly
+paper,pub-sam2-2024,SAM 2: Segment Anything in Images and Videos,Ravi Nikhila et al.,https://arxiv.org/abs/2408.00714,arXiv:2408.00714,ICLR 2025,2026-12-02,Streaming memory video segmentation + SA-V
+paper,pub-sam3-2025,SAM 3: Segment Anything with Concepts,Carion Nicolas et al.,https://arxiv.org/abs/2511.16719,arXiv:2511.16719,Meta AI,2026-12-02,Promptable Concept Segmentation + SA-Co
+paper,pub-depth-anything-2024,Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data,Yang Lihe et al.,https://arxiv.org/abs/2401.10891,arXiv:2401.10891,CVPR 2024,2026-12-02,62M unlabeled images relative depth
+paper,pub-unidepth-2024,UniDepth: Universal Monocular Metric Depth Estimation,Piccinelli Luigi et al.,https://arxiv.org/abs/2403.18913,arXiv:2403.18913,CVPR 2024,2026-12-02,Universal monocular metric depth
+paper,pub-depth-anything-v2-2024,Depth Anything V2,Yang Lihe et al.,https://arxiv.org/abs/2406.09414,arXiv:2406.09414,NeurIPS 2024,2026-12-02,Synthetic teacher + unlabeled student distillation
+paper,pub-depth-anything-3-2025,Depth Anything 3: Recovering the Visual Space from Any Views,Lin Haotong et al.,https://arxiv.org/abs/2511.10647,arXiv:2511.10647,ByteDance Seed,2026-12-02,Any-view depth-ray geometry recovery
+paper,pub-cleargrasp-2019,ClearGrasp: 3D Shape Estimation of Transparent Objects for Manipulation,Sajjan Shreeyak et al.,https://arxiv.org/abs/1910.02550,arXiv:1910.02550,ICRA 2020,2026-12-02,Transparent object depth completion
+paper,pub-pointnet-2016,PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation,Qi Charles R. et al.,https://arxiv.org/abs/1612.00593,arXiv:1612.00593,CVPR 2017,2026-12-02,Permutation-invariant point set MLP
+paper,pub-pointnet2-2017,PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space,Qi Charles R. et al.,https://arxiv.org/abs/1706.02413,arXiv:1706.02413,NeurIPS 2017,2026-12-02,Hierarchical local point set learning
+paper,pub-open3d-2018,Open3D: A Modern Library for 3D Data Processing,Zhou Qian-Yi et al.,https://arxiv.org/abs/1801.09847,arXiv:1801.09847,arXiv,2026-12-02,Modern 3D point cloud/mesh library
+paper,pub-dust3r-2023,DUSt3R: Geometric 3D Vision Made Easy,Wang Shuzhe et al.,https://arxiv.org/abs/2312.14132,arXiv:2312.14132,CVPR 2024,2026-12-02,Unconstrained pairwise pointmap regression
+paper,pub-mast3r-2024,Grounding Image Matching in 3D with MASt3R,Leroy Vincent et al.,https://arxiv.org/abs/2406.09756,arXiv:2406.09756,ECCV 2024,2026-12-02,3D-grounded dense image matching
+paper,pub-vggt-2025,VGGT: Visual Geometry Grounded Transformer,Wang Jianyuan et al.,https://arxiv.org/abs/2503.11651,arXiv:2503.11651,CVPR 2025,2026-12-02,Feed-forward multi-view 3D geometry transformer
+paper,pub-megapose-2022,MegaPose: 6D Pose Estimation of Novel Objects via Render & Compare,Labbe Yann et al.,https://arxiv.org/abs/2212.06870,arXiv:2212.06870,CoRL 2022,2026-12-02,Render-and-compare 6D novel object pose
+paper,pub-foundationpose-2023,FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects,Wen Bowen et al.,https://arxiv.org/abs/2312.08344,arXiv:2312.08344,CVPR 2024,2026-12-02,Unified CAD & model-free 6D pose/tracking
+paper,pub-ggcnn-2018,Closing the Loop for Robotic Grasping: A Real-time Generative Grasp Synthesis Approach,Morrison Douglas et al.,https://arxiv.org/abs/1804.05172,arXiv:1804.05172,RSS 2018,2026-12-02,Real-time closed-loop planar grasp CNN
+paper,pub-grconvnet-2019,Antipodal Robotic Grasping using Generative Residual Convolutional Neural Network,Kumra Sulabh et al.,https://arxiv.org/abs/1909.04810,arXiv:1909.04810,IROS 2020,2026-12-02,Generative residual planar grasp CNN
+paper,pub-contact-graspnet-2021,Contact-GraspNet: Efficient 6-DoF Grasp Generation in Cluttered Scenes,Sundermeyer Martin et al.,https://arxiv.org/abs/2103.14127,arXiv:2103.14127,ICRA 2021,2026-12-02,Contact-anchored 6-DoF point cloud grasping
+paper,pub-cliport-2021,CLIPort: What and Where Pathways for Robotic Manipulation,Shridhar Mohit et al.,https://arxiv.org/abs/2109.12098,arXiv:2109.12098,CoRL 2021,2026-12-02,CLIP semantic + Transporter spatial manipulation
+paper,pub-voxposer-2023,VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models,Huang Wenlong et al.,https://arxiv.org/abs/2307.05973,arXiv:2307.05973,CoRL 2023,2026-12-02,LLM+VLM composable 3D affordance/constraint maps
+paper,pub-ok-robot-2024,OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics,Liu Peiqi et al.,https://arxiv.org/abs/2401.12202,arXiv:2401.12202,RSS 2024,2026-12-02,Zero-shot open-vocabulary mobile pick-and-drop
+paper,pub-fp3-2025,FP3: A 3D Foundation Policy for Robotic Manipulation,Yang Rujia et al.,https://arxiv.org/abs/2503.08950,arXiv:2503.08950,arXiv,2026-12-02,1.3B 3D point-cloud diffusion transformer policy
+resource,res-opencv,OpenCV,OpenCV.org,https://opencv.org/,10.1109/34.888718,Apache 2.0 (4.5+),2026-12-02,Camera calibration / PnP / hand-eye calibration
+resource,res-open3d,Open3D,Intel / ISL,https://www.open3d.org/,arXiv:1801.09847,MIT,2026-12-02,3D point cloud / mesh / ICP library
+resource,res-realsense,librealsense (RealSense SDK),Intel,https://github.com/IntelRealSense/librealsense,,Apache 2.0,2026-12-02,RGB-D stream alignment & intrinsics
+resource,res-ultralytics,Ultralytics YOLO,Ultralytics,https://github.com/ultralytics/ultralytics,arXiv:1506.02640,AGPL-3.0 (commercial requires Enterprise license),2026-12-02,Real-time detection & segmentation
+resource,res-detr,DETR,Meta AI,https://github.com/facebookresearch/detr,arXiv:2005.12872,Apache 2.0,2026-12-02,Transformer set-prediction detector
+resource,res-grounding-dino,Grounding DINO,IDEA-Research,https://github.com/IDEA-Research/GroundingDINO,arXiv:2303.05499,Apache 2.0,2026-12-02,Open-set text-prompted detector
+resource,res-sam,Segment Anything (SAM),Meta AI,https://github.com/facebookresearch/segment-anything,arXiv:2304.02643,Apache 2.0,2026-12-02,Promptable zero-shot segmentation
+resource,res-sam2,SAM 2,Meta AI,https://github.com/facebookresearch/sam2,arXiv:2408.00714,Apache 2.0,2026-12-02,Image & video streaming memory segmentation
+resource,res-sam3,SAM 3,Meta AI,https://github.com/facebookresearch/sam3,arXiv:2511.16719,Verify repo license before commercial use,2026-12-02,Promptable Concept Segmentation
+resource,res-grounded-sam,Grounded-Segment-Anything,IDEA-Research,https://github.com/IDEA-Research/Grounded-Segment-Anything,arXiv:2401.14159,Apache 2.0 (submodels follow own licenses),2026-12-02,Grounding DINO + SAM pipeline
+resource,res-da-v2,Depth Anything V2,HKU / TikTok,https://github.com/DepthAnything/Depth-Anything-V2,arXiv:2406.09414,Apache 2.0 (Small) / CC BY-NC 4.0 (Base/Large/Giant),2026-12-02,Monocular depth estimation
+resource,res-da-3,Depth Anything 3,ByteDance Seed,https://github.com/ByteDance-Seed/Depth-Anything-3,arXiv:2511.10647,Apache 2.0 (verify weights),2026-12-02,Any-view depth and camera geometry
+resource,res-unidepth,UniDepth,ETH Zurich,https://github.com/lpiccinelli-eth/UniDepth,arXiv:2403.18913,CC BY-NC 4.0 (non-commercial),2026-12-02,Universal monocular metric depth
+resource,res-dust3r,DUSt3R,Naver Labs Europe,https://github.com/naver/dust3r,arXiv:2312.14132,CC BY-NC-SA 4.0 (non-commercial),2026-12-02,Pairwise pointmap 3D reconstruction
+resource,res-mast3r,MASt3R,Naver Labs Europe,https://github.com/naver/mast3r,arXiv:2406.09756,CC BY-NC-SA 4.0 (non-commercial),2026-12-02,3D-grounded dense image matching
+resource,res-vggt,VGGT,Meta AI / Oxford VGG,https://github.com/facebookresearch/vggt,arXiv:2503.11651,Code BSD/MIT-like (verify weight terms),2026-12-02,Feed-forward multi-view geometry
+resource,res-megapose,MegaPose,Inria / Willow,https://github.com/megapose6d/megapose6d,arXiv:2212.06870,BSD-3-Clause,2026-12-02,Novel object 6D pose render-and-compare
+resource,res-foundationpose,FoundationPose,NVIDIA,https://github.com/NVlabs/FoundationPose,arXiv:2312.08344,NVIDIA Source Code License (non-commercial),2026-12-02,Unified 6D object pose & tracking
+resource,res-ggcnn,GG-CNN,QUT / ACRV,https://github.com/dougsm/ggcnn,arXiv:1804.05172,BSD-3-Clause,2026-12-02,Real-time planar grasp CNN
+resource,res-grconvnet,GR-ConvNet,RIT / MVRL,https://github.com/skumra/robotic-grasping,arXiv:1909.04810,MIT (code),2026-12-02,Generative residual antipodal grasp CNN
+resource,res-contact-graspnet,Contact-GraspNet,NVIDIA / DLR,https://github.com/NVlabs/contact_graspnet,arXiv:2103.14127,NVIDIA Source Code License (non-commercial),2026-12-02,Contact-point 6-DoF grasp generation
+resource,res-cliport,CLIPort,UW / NVIDIA,https://github.com/cliport/cliport,arXiv:2109.12098,Apache 2.0,2026-12-02,Language-conditioned tabletop manipulation
+resource,res-voxposer,VoxPoser,Stanford,https://github.com/huangwl18/VoxPoser,arXiv:2307.05973,MIT,2026-12-02,LLM+VLM 3D value maps
+resource,res-ok-robot,OK-Robot,NYU / Meta,https://github.com/ok-robot/ok-robot,arXiv:2401.12202,MIT (submodels follow own licenses),2026-12-02,Zero-shot mobile pick-and-drop system
+resource,res-ur-driver,Universal_Robots_ROS2_Driver,Universal Robots,https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver,,Apache 2.0,2026-12-02,UR ROS 2 hardware driver
+resource,res-bop,BOP Benchmark Toolkit,BOP / CTU,https://github.com/thodan/bop_toolkit,,MIT (toolkit); datasets vary (CC BY 4.0 / CC BY-NC-SA 4.0),2026-12-02,6D object pose evaluation benchmark
+resource,res-cornell,Cornell Grasping Dataset,Cornell University,https://pr.cs.cornell.edu/grasping/rect_data/data.php,,UNKNOWN (no formal OSS license text),2026-12-02,1035 RGB-D planar grasp rectangles
+resource,res-jacquard,Jacquard Dataset,LIRIS CNRS,https://jacquard.liris.cnrs.fr/,,Academic non-commercial EULA (no redistribution),2026-12-02,54k+ synthetic RGB-D grasp scenes

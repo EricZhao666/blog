@@ -318,3 +318,4 @@ DROID-SLAM 在多个benchmark上超越传统方法，但：
 
 - 深度展开专题（涵盖 [DROID-SLAM](#/papers?kind=paper&target=pub-droid-slam-2021)、[MASt3R-SLAM](#/papers?kind=paper&target=pub-mast3r-slam-2024)、[VGGT-SLAM](#/papers?kind=paper&target=pub-vggt-slam-2025) 与 [VGGT-SLAM 2.0](#/papers?kind=paper&target=pub-vggt-slam2-2026) 的 `Sim(3)` / `SL(4)` 数学与评测口径）：[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]
 - 多传感器直接法对比：[[post:lvi-sam-and-fast-livo2-tightly-coupled|LVI-SAM与FAST-LIVO2：多传感器紧耦合]]
+- 视觉几何基础模型演进：[[post:3d-reconstruction-dust3r-mast3r-vggt|从传统三维重建到VGGT：视觉几何基础模型]]

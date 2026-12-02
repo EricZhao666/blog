@@ -174,3 +174,4 @@ def embodied_control_tick(sensors, instruction, slam_est, vla_policy, safety_ctr
 3. NVIDIA. *Isaac Lab & Isaac GR00T*. [github.com/isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) | [github.com/NVIDIA/Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T)
 4. Hugging Face. *LeRobot*. [github.com/huggingface/lerobot](https://github.com/huggingface/lerobot)
 5. Physical Intelligence. *openpi & π₀ / π₀.₅ / π₀.₇*. [github.com/Physical-Intelligence/openpi](https://github.com/Physical-Intelligence/openpi)
+- 视觉感知与操作全链路专题（R2 系列）：[[post:robot-perception-manipulation-panorama|机器人视觉感知系统全景：从图像到物理动作]]

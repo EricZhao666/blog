@@ -110,3 +110,4 @@ class DualSystemVLA:
 3. Black K., Brown N., Driess D., et al. *π₀: A Vision-Language-Action Flow Model for General Robot Control*. 2024. [arXiv:2410.24164](https://arxiv.org/abs/2410.24164) | [站内论文条目](#/papers?kind=paper&target=pub-pi0-2024)
 4. NVIDIA. *GR00T N1: An Open Foundation Model for Generalist Humanoid Robots*. 2025. [arXiv:2503.14734](https://arxiv.org/abs/2503.14734) | [站内论文条目](#/papers?kind=paper&target=pub-groot-n1-2025)
 5. Shukor M., Aubakirova D., Capuano F., et al. *SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics*. 2025. [arXiv:2506.01844](https://arxiv.org/abs/2506.01844) | [站内论文条目](#/papers?kind=paper&target=pub-smolvla-2025)
+- 模块化开放词汇操作对照：[[post:open-vocabulary-robotic-manipulation|开放词汇机器人操作：从视觉语言感知到任务级抓取]]
