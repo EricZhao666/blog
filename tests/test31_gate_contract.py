@@ -100,12 +100,15 @@ check('R2b 重活都有 relevant 条件',
       gate.count("if: steps.scope.outputs.relevant == 'true'") >= 4,
       gate.count("if: steps.scope.outputs.relevant == 'true'"))
 
-# R2c-R2e：diff 计算的失败语义（7C-4B.1 修复的关键点）
-check('R2c diff 命令不再带 || true',
-      'git diff --name-only "origin/$BASE...HEAD" || true' not in gate)
+# R2c-R2e：diff 计算的失败语义（7C-4B.1）+ 重命名边界（M1-R）
+DIFF_LINE = [l.strip() for l in gate.splitlines() if 'git diff' in l and 'name-only' in l]
+check('R2c diff 命令不再带 || true（不得把算错当成无关）',
+      bool(DIFF_LINE) and all('|| true' not in l for l in DIFF_LINE), DIFF_LINE)
 check('R2d diff 失败必须失败，不得当成"无关文件"跳过',
-      'if ! CHANGED=$(git diff --name-only "origin/$BASE...HEAD"); then' in gate
-      and '按失败处理' in gate)
+      re.search(r'if ! CHANGED=\$\(git diff [^)]*\);\s*then', gate) is not None
+      and '按失败处理' in gate and 'exit 1' in gate)
+check('R2k diff 关闭重命名检测（跨目录移动不被折叠成单一路径）',
+      bool(DIFF_LINE) and all('--no-renames' in l for l in DIFF_LINE), DIFF_LINE)
 check('R2e 采用白名单之外一律检查的保守策略（漏加路径不会静默跳过）',
       relevant('scripts/never-listed-helper.py') is True
       and '保守策略' in gate_scope_src and '未知路径' in gate_scope_src)
@@ -259,6 +262,79 @@ check('M1-19 重建后恢复通过', good.returncode == 0 and 'OK:' in good.stdo
 check('M1-20 真实生产正文未被改动（反例只在临时目录）',
       io.open(BODY_FILE, 'rb').read() == before)
 shutil.rmtree(tmp, ignore_errors=True)
+
+# ------------------------------------------------------- M1-R：真实 Git 路径提取
+# 跨目录移动的边界：默认重命名检测只给目标路径，正文删除会被折叠成"改文档"。
+# 这里用真实临时仓库 + 从 workflow 里提取的同一条 diff 命令行来验证。
+DIFF_CMD_RE = re.compile(r'git diff ((?:--[\w-]+ )*)"origin/\$BASE\.\.\.HEAD"')
+_diff_match = DIFF_CMD_RE.search(gate)
+DIFF_FLAGS = _diff_match.group(1).split() if _diff_match else []
+
+check('M1R-0 从 workflow 提取到真实 diff flags（含 --no-renames）',
+      '--name-only' in DIFF_FLAGS and '--no-renames' in DIFF_FLAGS, DIFF_FLAGS)
+
+
+def git(repo, *args):
+    cmd = ['git', '-c', 'user.name=M1R', '-c', 'user.email=m1r@example.invalid',
+           '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false'] + list(args)
+    return subprocess.run(cmd, cwd=repo, capture_output=True, text=True,
+                          encoding='utf-8', errors='replace')
+
+
+def git_write(repo, rel, text='# body\n'):
+    path = os.path.join(repo, rel.replace('/', os.sep))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with io.open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(text)
+
+
+repo = tempfile.mkdtemp(prefix='m1r_git_')
+try:
+    git(repo, 'init', '-q')
+    # 显式打开重命名检测：让"默认行为"本身也成为可重复断言，不受机器 git 配置影响。
+    git(repo, 'config', 'diff.renames', 'true')
+    for rel in ('data/posts/cross-out.md', 'docs/cross-in.md',
+                'data/posts/rename-internal-old.md', 'docs/rename-internal-old.md'):
+        git_write(repo, rel)
+    git(repo, 'add', '-A')
+    git(repo, 'commit', '-q', '-m', 'base')
+
+    def changed(flags):
+        r = git(repo, 'diff', '--name-only', *flags, 'HEAD~1...HEAD')
+        return r.returncode, r.stdout.splitlines()
+
+    def move(src, dst, msg):
+        r = git(repo, 'mv', src, dst)
+        check('M1R 预置：%s → %s' % (src, dst), r.returncode == 0, (r.stderr or '').strip()[:60])
+        git(repo, 'commit', '-q', '-m', msg)
+
+    move('data/posts/cross-out.md', 'docs/cross-out.md', 'move body -> docs')
+    code, paths_default = changed([])
+    check('M1R-1 前提：默认重命名检测只给出目标路径（原路径被折叠）',
+          code == 0 and paths_default == ['docs/cross-out.md'], paths_default)
+    code, paths = changed(DIFF_FLAGS)
+    check('M1R-2 data/posts → docs 跨目录移动必须触发门禁',
+          code == 0 and 'data/posts/cross-out.md' in paths
+          and gs.classify(paths)['relevant'] is True, paths)
+
+    move('docs/cross-in.md', 'data/posts/cross-in.md', 'move doc -> body dir')
+    code, paths = changed(DIFF_FLAGS)
+    check('M1R-3 docs → data/posts 跨目录移动必须触发门禁',
+          code == 0 and 'data/posts/cross-in.md' in paths
+          and gs.classify(paths)['relevant'] is True, paths)
+
+    move('data/posts/rename-internal-old.md', 'data/posts/rename-internal-new.md',
+         'rename inside body dir')
+    code, paths = changed(DIFF_FLAGS)
+    check('M1R-4 data/posts 内部重命名必须触发门禁',
+          code == 0 and gs.classify(paths)['relevant'] is True, paths)
+
+    move('docs/rename-internal-old.md', 'docs/rename-internal-new.md', 'rename inside docs')
+    code, paths = changed(DIFF_FLAGS)
+    check('M1R-5 docs 内部重命名允许跳过重型检查',
+          code == 0 and gs.classify(paths)['relevant'] is False, paths)
+finally:
+    shutil.rmtree(repo, ignore_errors=True)
 
 print('\n共 %d 项，PASS %d，FAIL %d' % (passed[0] + failed[0], passed[0], failed[0]))
 sys.exit(1 if failed[0] else 0)

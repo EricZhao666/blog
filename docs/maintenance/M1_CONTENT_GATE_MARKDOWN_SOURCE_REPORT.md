@@ -4,7 +4,9 @@
 基线：`6ac517e`（PR #51 合并后的正式 main）
 范围：只修 content-gate 的路径判定，不动内容、不做 SEO、不新增文章/论文、不改 SW 版本、不改 Pages 配置。
 
-结果：**PASS 97 / FAIL 0 / SKIP 0 / BLOCKED 0**（97 套正式回归），`test31` **45/45**。
+结果：**PASS 97 / FAIL 0 / SKIP 0 / BLOCKED 0**（97 套正式回归），`test31` **56/56**。
+
+补充：§6 记录 M1-R 追加的跨目录重命名边界修复（`--no-renames`），同一 PR 内交付。
 
 ---
 
@@ -81,7 +83,7 @@ workflow 只负责算 diff 与喂清单：
 
 ## 3. 测试
 
-### 3.1 `tests/test31_gate_contract.py`（45 项，全部通过）
+### 3.1 `tests/test31_gate_contract.py`（56 项，全部通过；M1 20 项 + M1-R 11 项）
 
 测试直接 `import gate_scope`，与工作流共用同一份判定，不再复制规则（R2j 会检查
 workflow 里没有内联 `IGNORABLE=` / `grep -Ev`）。
@@ -152,9 +154,10 @@ exit: 1
 
 ## 5. 风险与边界
 
-1. **重命名/删除的判定依赖路径本身**：`git diff --name-only` 对重命名只给出
-   （可能只给出）新路径，删除给出原路径。两者都以 `data/posts/` 开头，因此都命中
-   内容分支；不需要也不应该依赖 `--name-status`。
+1. **重命名必须靠 `--no-renames` 展平**（M1-R）：默认重命名检测只输出目标路径，
+   `data/posts/x.md` → `docs/x.md` 会被折叠成"改一份文档"，删除侧被静默忽略。
+   门禁因此在 diff 命令上关闭重命名检测，移动表示为「原路径删除 + 新路径新增」，
+   删除侧命中内容路径即触发重活；仍然不需要 `--name-status`。
 2. **`.*\.md$` 仍然保留**：它继续服务 `docs/`、`notes/` 等文档；安全性来自"内容优先"
    的顺序，而不是删掉这条规则，避免扩大跳过面。
 3. **新增内容目录需登记**：若将来出现 `data/posts/` 之外的正文源，必须加入
@@ -165,3 +168,66 @@ exit: 1
 5. **`release_candidate` 仍是四步重活之一**：它验证"这棵树自洽"，不声称多文件事务；
    本轮未改动其语义。
 6. **不改 Pages/不自动合并**：本分支只提交代码与文档，PR 由人工合并。
+
+---
+
+## 6. M1-R 补充修复：跨目录重命名的门禁边界
+
+### 6.1 缺陷
+
+`git diff --name-only` 默认开启重命名检测。把 `data/posts/test.md` 移到 `docs/test.md`
+时只输出目标路径，判定模块只看到 `docs/test.md`，于是 `relevant=false`，正文删除被静默忽略。
+
+用真实临时仓库复现（`diff.renames=true`，与默认一致）：
+
+```text
+flags=(default)        paths=['docs/moved-body.md']                              relevant=False
+flags=--no-renames     paths=['data/posts/test.md', 'docs/moved-body.md']        relevant=True
+```
+
+### 6.2 修复
+
+`.github/workflows/content-gate.yml` 的 diff 命令加 `--no-renames`：
+
+```diff
+-          if ! CHANGED=$(git diff --name-only "origin/$BASE...HEAD"); then
++          if ! CHANGED=$(git diff --name-only --no-renames "origin/$BASE...HEAD"); then
+```
+
+- `git mv` 的移动被表示为「原路径删除 + 新路径新增」，删除侧命中 `^data/posts/`；
+- 失败语义不变：仍然 `if ! CHANGED=...; then exit 1`，仍无 `|| true`；
+- `gate_scope.py` 规则与所有失败安全契约未改动。
+
+### 6.3 测试（`test31` 56/56）
+
+从 workflow 里提取**真实命令行**（`--name-only --no-renames`）在真实临时 Git 仓库上执行，
+把输出直接喂给 `gate_scope.classify`，不是手写路径列表：
+
+| 用例 | 场景 | 期望 |
+|---|---|---|
+| M1R-0 | 从 workflow 提取 diff flags | 含 `--name-only`、`--no-renames` |
+| M1R-1 | 前提：默认检测折叠原路径 | 只有 `docs/cross-out.md` |
+| M1R-2 | `data/posts` → `docs` 跨目录移动 | 触发（看到原路径） |
+| M1R-3 | `docs` → `data/posts` 跨目录移动 | 触发 |
+| M1R-4 | `data/posts` 内部重命名 | 触发 |
+| M1R-5 | `docs` 内部重命名 | 允许跳过（false） |
+
+契约断言同步更新（未削弱）：
+
+| 断言 | 变化 |
+|---|---|
+| R2c | 由"匹配特定字符串"改为"所有 `git diff` 行都不得含 `|| true`"（更强） |
+| R2d | 仍要求 `if ! CHANGED=$(git diff …)` + `按失败处理` + `exit 1`；正则接受新 flag |
+| R2k（新增） | diff 行必须带 `--no-renames` |
+
+定向回归：`test19 test23 test25 test29 test30 test31 content-check feed-check split-check`
+→ **PASS 9 / FAIL 0**；`test31` **56/56**。
+
+### 6.4 风险
+
+1. **路径数量略增**：移动会同时出现两条路径，判定成本可忽略，方向是"多检查"。
+2. **重命名检测被全局关闭**：只影响门禁的 diff 视图，不影响 `release_candidate` 的
+   `git archive` 与产物哈希。
+3. **纯同目录重命名**（`data/posts/a.md` → `data/posts/b.md`）展平后两条路径都在
+   内容目录内，仍然触发；`docs` 内部重命名两条都在忽略名单内，仍然跳过。
+4. 临时仓库通过仓库级 `diff.renames=true` 固定前提，不依赖开发机/CI 的全局配置。
