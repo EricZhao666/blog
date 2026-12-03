@@ -5,16 +5,73 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const { createServer, listen } = require('./helpers/server');
+const { createServer } = require('./helpers/server');
+const { listen, requestedPort } = require('../helpers/port');
+const { extractMarkdownLinks } = require('../../js/content-links.js');
 
 const root = path.resolve(__dirname, '../..');
-const graph = JSON.parse(fs.readFileSync(path.join(root, 'data/content-links.json'), 'utf8'));
-const posts = graph.nodes.filter(n => n.type === 'post' && n.series === '机器人学习与策略训练系列');
-const cited = new Set(posts.flatMap(n => graph.bySource[n.key] || []));
-const papers = graph.nodes.filter(n => n.type === 'paper' && cited.has(n.key));
+const series = '机器人学习与策略训练系列';
+const channel = process.env.PW_CHANNEL || 'chromium';
 const caseId = 'robot-learning-end-to-end-case';
 const searchPostId = 'flow-matching-robot-actions';
 const searchPaperId = 'pub-iql-2021';
+let passed = 0;
+
+function read(relative) {
+  return fs.readFileSync(path.join(root, relative), 'utf8');
+}
+
+function pass(label) {
+  passed++;
+  console.log('PASS ' + label);
+}
+
+function loadCoverage() {
+  const graph = JSON.parse(read('data/content-links.json'));
+  const postMetadata = new Function(read('js/data.js') + '\nreturn POSTS;')();
+  const matrix = read('docs/content/robotics-r3/CONTENT_R3_COVERAGE_MATRIX.md');
+  const listed = [...matrix.matchAll(/\(\.\.\/\.\.\/\.\.\/data\/posts\/([a-z0-9-]+)\.md\)/g)]
+    .map(match => match[1]).sort();
+  const inSeries = postMetadata.filter(post => post.series === series).map(post => post.id).sort();
+  const graphPosts = graph.nodes.filter(node => node.type === 'post' && node.series === series);
+  assert.ok(listed.includes(caseId), '覆盖矩阵缺少工程案例');
+  assert.deepEqual(inSeries, listed, '覆盖矩阵与文章系列元数据不一致');
+  assert.deepEqual(graphPosts.map(node => node.refId).sort(), listed, '图谱缺少 R3 系列文章');
+
+  const citedIds = new Set();
+  const posts = graphPosts.map(node => {
+    const markdown = read('data/posts/' + node.refId + '.md');
+    const paperIds = extractMarkdownLinks(markdown).filter(link => link.type === 'paper')
+      .map(link => link.refId).sort();
+    const indexed = (graph.bySource[node.key] || []).filter(key => key.startsWith('paper:'))
+      .map(key => key.slice('paper:'.length)).sort();
+    assert.deepEqual(indexed, paperIds, node.refId + ' 的正文与图谱论文引用不一致');
+    paperIds.forEach(id => citedIds.add(id));
+    return { ...node, markdown, paperIds };
+  });
+  pass('系列正文覆盖 ' + posts.length + ' 篇，论文引用与图谱一致');
+
+  const bib = read('docs/content/robotics-r3/robotics_r3_papers.bib');
+  const batchIds = [...bib.matchAll(/^\s*note = \{ID: (pub-[a-z0-9-]+);/gm)].map(match => match[1]);
+  const entries = [...bib.matchAll(/^@\w+\{/gm)].length;
+  const publicIds = new Set(JSON.parse(read('data/papers/public-papers.json')).map(paper => paper.id));
+  assert.ok(entries > 0, 'R3 BibTeX 为空');
+  assert.equal(batchIds.length, entries, 'R3 BibTeX 条目缺少稳定 ID');
+  assert.equal(new Set(batchIds).size, entries, 'R3 BibTeX 稳定 ID 重复');
+  for (const id of batchIds) {
+    assert.ok(publicIds.has(id), id + ' 缺少公开论文源');
+    assert.ok(citedIds.has(id), id + ' 未被 R3 正文引用');
+  }
+
+  const graphPapers = graph.nodes.filter(node => node.type === 'paper');
+  const papers = graphPapers.filter(node => citedIds.has(node.refId));
+  assert.deepEqual(papers.map(node => node.refId).sort(), [...citedIds].sort(), '引用论文缺少图谱节点');
+  assert.ok(papers.some(node => node.refId === searchPaperId));
+  const library = new Function(read('js/papers.js') + '\nreturn PAPERS;')().map(paper => paper.id).sort();
+  assert.deepEqual(graphPapers.map(node => node.refId).sort(), library, '论文权威数据与图谱节点不一致');
+  pass('新增论文覆盖 ' + batchIds.length + ' 篇，深链目标 ' + papers.length + ' 个');
+  return { graph, posts, papers, library };
+}
 
 async function inspectArticle(page, base, post, viewport) {
   await page.goto(base + post.href, { waitUntil: 'domcontentloaded' });
@@ -24,13 +81,18 @@ async function inspectArticle(page, base, post, viewport) {
   await body.locator('pre code').first().waitFor({ state: 'attached' });
 
   // 比较原始围栏内容与 DOM 文本，核对公式符号、下标与关系运算符。
-  const md = fs.readFileSync(path.join(root, 'data/posts', post.refId + '.md'), 'utf8');
   const normalize = text => text.replace(/\r\n/g, '\n').trimEnd();
-  const expectedCode = [...md.matchAll(/^\x60{3}[^\r\n]*\r?\n([\s\S]*?)^\x60{3}[ \t]*\r?$/gm)]
+  const expectedCode = [...post.markdown.matchAll(/^\x60{3}[^\r\n]*\r?\n([\s\S]*?)^\x60{3}[ \t]*\r?$/gm)]
     .map(match => normalize(match[1]));
   assert.ok(expectedCode.length > 0, post.refId + ' 缺少公式或代码段');
   assert.deepEqual((await body.locator('pre code').allTextContents()).map(normalize), expectedCode, post.refId);
   assert.equal(await body.locator('.wikilink-unresolved').count(), 0, post.refId);
+  const renderedIds = await body.locator('a[href^="#/papers?"]').evaluateAll(links => {
+    const queries = links.map(link => new URLSearchParams(link.getAttribute('href').split('?')[1]));
+    return [...new Set(queries.filter(query => query.get('kind') === 'paper')
+      .map(query => query.get('target')))].sort();
+  });
+  assert.deepEqual(renderedIds, post.paperIds, post.refId + ' 的论文引用未完整渲染');
   const layout = await body.evaluate(el => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -39,12 +101,12 @@ async function inspectArticle(page, base, post, viewport) {
   }));
   assert.ok(layout.headingCount > 1 && !layout.rawMath, post.refId);
   assert.ok(layout.scrollWidth <= layout.width + 1, post.refId + ' ' + JSON.stringify(layout));
-  await page.locator('.series-nav').filter({ hasText: '机器人学习与策略训练系列' }).waitFor();
+  await page.locator('.series-nav').filter({ hasText: series }).waitFor();
 
   if (post.refId === caseId && process.env.R3_SCREENSHOT_DIR) {
     await page.screenshot({ path: path.join(process.env.R3_SCREENSHOT_DIR, 'case-' + viewport.width + '.png') });
   }
-  console.log('PASS 渲染 ' + viewport.width + 'px ' + post.refId);
+  pass('渲染 ' + viewport.width + 'px ' + post.refId);
 }
 
 async function expectPaper(page, paper) {
@@ -60,15 +122,22 @@ async function expectPaper(page, paper) {
 }
 
 async function main() {
-  assert.ok(posts.some(n => n.refId === caseId));
-  assert.ok(papers.some(n => n.refId === searchPaperId));
+  const { graph, posts, papers, library } = loadCoverage();
+  const cited = new Set(posts.flatMap(post => graph.bySource[post.key] || []));
   const { server } = createServer(root, '/blog');
-  const port = await listen(server, 0);
+  const port = await listen(server, requestedPort());
   const origin = 'http://127.0.0.1:' + port;
   const base = origin + '/blog/';
   let browser;
   try {
-    browser = await chromium.launch({ headless: true });
+    try {
+      const launchOptions = channel === 'chromium' ? { headless: true } : { headless: true, channel };
+      browser = await chromium.launch(launchOptions);
+    } catch (error) {
+      console.error('无法启动浏览器（' + channel + '）：' + error.message);
+      process.exitCode = 2;
+      return;
+    }
     for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
       const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
       await context.route('**/*', route => route.request().url().startsWith(origin + '/')
@@ -86,20 +155,19 @@ async function main() {
         const destinations = await related.locator('.related-card-title').evaluateAll(links =>
           links.map(a => a.getAttribute('href')));
         assert.ok(destinations.some(href => graph.nodes.some(n => n.href === href && cited.has(n.key))));
-        console.log('PASS 实际内容推荐');
+        pass('实际内容推荐');
 
         await page.goto(base + '#/papers');
         const cards = page.locator('.paper-card[data-paper-key]');
         await cards.first().waitFor();
-        const library = graph.nodes.filter(n => n.type === 'paper').map(n => n.refId).sort();
         const rendered = await cards.evaluateAll(items => items.map(item => item.dataset.paperKey).sort());
         assert.deepEqual(rendered, library);
-        console.log('PASS 论文列表完整覆盖公开站点条目');
+        pass('论文列表完整覆盖公开站点条目');
 
         for (const paper of papers) {
           await page.goto(base + paper.href, { waitUntil: 'domcontentloaded' });
           await expectPaper(page, paper);
-          console.log('PASS 论文深链 ' + paper.refId);
+          pass('论文深链 ' + paper.refId);
         }
 
         await page.goto(base + '#/');
@@ -109,18 +177,24 @@ async function main() {
         const paper = papers.find(n => n.refId === searchPaperId);
         await page.locator('.search-paper-item[data-href="' + paper.href + '"]').click();
         await expectPaper(page, paper);
-        console.log('PASS 搜索文章与论文及点击深链');
+        pass('搜索文章与论文及点击深链');
       }
       assert.deepEqual(errors, []);
       await context.close();
     }
   } finally {
-    if (browser) await browser.close();
-    await new Promise(resolve => server.close(resolve));
+    try {
+      if (browser) await browser.close();
+    } finally {
+      await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    }
   }
 }
 
-main().catch(error => {
+main().then(() => {
+  if (!process.exitCode) console.log('共 ' + passed + ' 项，PASS ' + passed + '，FAIL 0');
+}).catch(error => {
   console.error(error);
+  console.log('共 ' + (passed + 1) + ' 项，PASS ' + passed + '，FAIL 1');
   process.exitCode = 1;
 });

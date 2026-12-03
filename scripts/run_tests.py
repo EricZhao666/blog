@@ -123,7 +123,7 @@ GROUPS = {
         'test21', 'test22', 'test23', 'test25', 'test26', 'test27',
         'test28', 'test29', 'test30', 'test31', 'test33', 'test34',
         'test45', 'split-check', 'image-check', 'content-check', 'feed-check',
-        'content-links',
+        'content-links', 'robot-learning-content',
     ],
     'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade'],
     'browser': [
@@ -132,7 +132,7 @@ GROUPS = {
         'search-interaction', 'reading-experience', 'image-lightbox',
         'ui-refresh', 'performance-accessibility', 'robot-kinematics', 'pid-control',
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
-        'hand-eye-calibration', 'graph-experience',
+        'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
     ],
     'lab': ['robot-math', 'robot-kinematics', 'pid-math', 'pid-control', 'oee-math', 'oee-analysis',
             'spc-math', 'spc-analysis', 'kalman-math', 'kalman-filter',
@@ -337,6 +337,8 @@ TESTS = [
      'desc': 'B9B2：图谱纯计算（节点去重/有向显式边/三类关系区分/孤立/筛选搜索/一跳/示例标记/确定性/合成500与1000节点扩展）'},
     {'name': 'graph-experience', 'file': 'tests/browser/graph-experience.spec.js', 'kind': 'browser',
      'desc': 'B9B2：图谱与反向链接浏览器验收（WikiLink 渲染/未解析/反向链接/筛选搜索/缩放平移/键盘列表/390px/深色/离线/降级/快速路由/三引擎）'},
+    {'name': 'robot-learning-content', 'file': 'tests/browser/robot-learning-content.spec.js', 'kind': 'browser',
+     'desc': 'Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

@@ -20,7 +20,7 @@
 | 九大工程实验室（`js/*`） | 纯计算模块 + 独立 UI 模块（按需加载） |
 | [sw.js](../../sw.js) | Service Worker 离线缓存与版本切换 |
 | [scripts/](../../scripts/) | 内容构建（`build_content.py`）、导入（`import_post.py`）、测试运行器（`run_tests.py`） |
-| [tests/](../../tests/) | 96 套正式回归测试（jsdom 数学/单元 + Python 内容门禁 + Playwright 浏览器验收） |
+| [tests/](../../tests/) | 正式回归测试（jsdom 数学/单元 + Python 内容门禁 + Playwright 浏览器验收） |
 
 ---
 
@@ -71,7 +71,7 @@
 
 ## 7. 测试运行器与 CI 门禁
 
-- **统一入口**：`python scripts/run_tests.py`（默认全量 96 套串行执行；`--workers 1`、`--only <names>`、`--group <name>`、`--list-groups`、`--report`、`--json`）。
+- **统一入口**：`python scripts/run_tests.py`默认串行执行全部已注册套件。用 `--list-groups` 查看当前套数，也可使用 `--workers 1`、`--only <names>`、`--group <name>`、`--report` 和 `--json`。
 - **退出码**：`0` 全部通过、`1` 存在失败、`2` 环境或依赖阻塞。
 - **CI 工作流**（`.github/workflows/`）：
   - `tests.yml`：固定 `ubuntu-24.04`（避免 `ubuntu-26.04` 源 403）、Node.js 22、Python 3.12、`npm ci`、Chromium、默认串行运行 `run_tests.py`。

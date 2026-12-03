@@ -101,9 +101,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5383,
-      "contentChars": 3457,
-      "contentSha256": "31e7f737f478788d8f244afefd64204f321efe7f95695a6cc0496a2b1ad0db7b",
+      "contentBytes": 5490,
+      "contentChars": 3530,
+      "contentSha256": "f01f5576ffdcbad1d56b56a5a489fbebd0716c08ec74ed11b49080a5449d33d5",
       "file": "data/posts/robot-learning-end-to-end-case.md",
       "id": "robot-learning-end-to-end-case",
       "metaSha256": "483be68514792ad19b62baac4c893fb61af8dbf50eeeaf0bc587beb421ea657d",
@@ -490,13 +490,13 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 395852,
+    "bytes": 395959,
     "path": "data/search-index.json",
-    "sha256": "e3ae9f78c869d4f5c870094e9ae3b4ccf0e09918a296b565c7de9748a9f0cce2"
+    "sha256": "05c187bd394d43012ba9efe682f65c81f901ca87cce43f952f9e8665126c5e79"
   },
   "source": {
     "bytes": 25970,
-    "contentChars": 240657,
+    "contentChars": 240730,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 54,
