@@ -94,3 +94,5 @@ def evaluate_episode(policy, env, task_spec, seed, paired_layout):
 4. Mees O., Hermann L., Rosete-Beas E., Burgard W. *CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks*. IEEE RA-L, 2022. [GitHub](https://github.com/mees/calvin)
 5. Nasiriany S., Maddukuri A., Zhang L., et al. *RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots*. RSS 2024. [GitHub](https://github.com/robocasa/robocasa)
 6. Li X., Hsu K., Gu J., et al. *Evaluating Real-World Robot Manipulation Policies in Simulation* (SIMPLER). CoRL 2024.
+
+从评测协议进入[[post:vla-pretraining-posttraining-finetuning|VLA 训练对照]]及[[post:robot-learning-end-to-end-case|工程案例]]。

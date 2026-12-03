@@ -27,6 +27,7 @@
     U21 更新前后文章 id 集合完全一致
     U22 构建锁被占用 → 退出码 3，零写入
     U23 dry-run 不产生任何字节变化
+    U24 正文更新省略系列字段时保留系列元数据与图谱系列边
 """
 import hashlib
 import io
@@ -545,6 +546,29 @@ try:
     check('U22 锁被占用时零写入', snapshot(root) == before)
     check('U22 没有删掉别人的锁文件', lock_touched)
     shutil.rmtree(root, ignore_errors=True)
+
+    # ================================================================ U24 系列元数据与图谱
+    with tempfile.TemporaryDirectory(prefix='post-series-') as temp:
+        series_root = os.path.join(temp, 'repo')
+        for rel in REPO_FILES:
+            dest = os.path.join(series_root, rel)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy2(os.path.join(ROOT, rel), dest)
+        shutil.copytree(os.path.join(ROOT, 'data', 'posts'), os.path.join(series_root, 'data', 'posts'),
+                        dirs_exist_ok=True)
+        graph_path = os.path.join(series_root, 'data', 'content-links.json')
+        with open(graph_path, encoding='utf-8') as f:
+            series_before = json.load(f)['series']
+        target = series_before[0]['a'].removeprefix('post:')
+        old_meta, old_body, _ = read_post(series_root, target)
+        payload = make_update(series_root, target, content=old_body.rstrip() + '\\n\\n补充阅读。\\n')
+        rc, out = run_cli(['--file', write_json(tmpdir, 'series-update.json', payload),
+                            '--mode', 'update', '--apply', '--root', series_root])
+        new_meta, new_body, _ = read_post(series_root, target)
+        check('U24 更新成功且保留系列名称与序号', rc == 0 and '补充阅读。' in new_body
+              and all(new_meta.get(k) == old_meta[k] for k in ('series', 'seriesOrder')), out.strip()[-80:])
+        with open(graph_path, encoding='utf-8') as f:
+            check('U24 正文更新保留全部系列边', json.load(f)['series'] == series_before)
 
     # ================================================================ U17 无网络写入
     with io.open(IMPORTER, encoding='utf-8') as f:

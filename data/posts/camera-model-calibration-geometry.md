@@ -96,3 +96,5 @@
 1. Zhang Z. *A Flexible New Technique for Camera Calibration*. IEEE TPAMI, 2000. DOI: `10.1109/34.888718` | [站内条目](#/papers?kind=paper&target=pub-zhang-calib-2000)
 2. Tsai R. Y., Lenz R. K. *A new technique for fully autonomous and efficient 3D robotics hand/eye calibration*. IEEE TRA, 1989. DOI: `10.1109/70.34770` | [站内条目](#/papers?kind=paper&target=pub-tsai-lenz-1989)
 3. OpenCV Documentation. *Camera Calibration and 3D Reconstruction*. [opencv.org](https://opencv.org/)
+
+下游示教需要追溯外参版本和帧时龄，见[[post:robot-teleoperation-demonstration-pipeline|遥操作数据协议]]。

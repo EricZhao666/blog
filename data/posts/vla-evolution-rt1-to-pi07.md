@@ -93,3 +93,5 @@ VLA 发展的核心驱动力始终围绕三个问题展开：
 9. Shukor M., et al. *SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics*. [arXiv:2506.01844](https://arxiv.org/abs/2506.01844) | [站内条目](#/papers?kind=paper&target=pub-smolvla-2025)
 10. Physical Intelligence. *π*₀.₆: a VLA That Learns From Experience*. [arXiv:2511.14759](https://arxiv.org/abs/2511.14759) | [站内条目](#/papers?kind=paper&target=pub-pi-star-06-2025)
 11. Physical Intelligence. *π₀.₇: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities*. [arXiv:2604.15483](https://arxiv.org/abs/2604.15483) | [站内条目](#/papers?kind=paper&target=pub-pi07-2026)
+
+从开源权重落地时，见[[post:vla-pretraining-posttraining-finetuning|VLA 训练阶段与可更新参数]]。

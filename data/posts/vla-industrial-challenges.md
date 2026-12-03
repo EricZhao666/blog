@@ -105,3 +105,5 @@ VLA 在工业场景的落地不会是一步到位的，而是分阶段：
 - 技术总纲：[[post:robotics-embodied-ai-panorama|机器人技术全景：从传统控制到具身智能]]
 - 评估协议与真机可靠性：[[post:evaluating-vla-benchmarks-generalization-real-robot|如何正确评价VLA：Benchmark、泛化与真实机器人验证]]
 - 底层控制与力控：[[post:force-compliance-control|机械臂力控与柔顺控制]]、[[post:vla-evolution-rt1-to-pi07|VLA模型技术演进：从RT-1到π₀.₇]]
+
+部署前可按[[post:robot-policy-inference-deployment|绝对时序、队列和失效检测]]核对运行接口。

@@ -11,6 +11,126 @@
 
 const POSTS = [
   {
+    id: 'robot-policy-learning-roadmap',
+    title: '机器人策略学习技术全景与学习路线',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习', '强化学习'],
+    excerpt: '从观测、动作接口和监督信号选择 BC、生成式策略、强化学习或 VLA，以固定闭环协议串起本系列。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 1,
+    readingMinutes: 4
+  },
+  {
+    id: 'behavior-cloning-dagger-imitation',
+    title: 'Behavior Cloning、DAgger 与机器人模仿学习',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '机器学习'],
+    excerpt: '推导行为克隆的最大似然目标，分析访问分布偏移，设计专家查询、接管记录和恢复实验。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 2,
+    readingMinutes: 4
+  },
+  {
+    id: 'act-cvae-action-chunking',
+    title: 'ACT 的 CVAE、动作分块与时序集成',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习', '机械臂'],
+    excerpt: '从变分目标、动作掩码及张量索引实现 ACT，计算不同动作块在同一执行时刻的时序集成。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 3,
+    readingMinutes: 4
+  },
+  {
+    id: 'diffusion-policy-training',
+    title: 'Diffusion Policy 的数学原理与训练实现',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习'],
+    excerpt: '从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'flow-matching-robot-actions',
+    title: 'Flow Matching 的连续向量场与机器人动作生成',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习', 'VLA'],
+    excerpt: '推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 5,
+    readingMinutes: 4
+  },
+  {
+    id: 'ppo-sac-robot-reinforcement-learning',
+    title: 'PPO、SAC 与机器人强化学习',
+    date: '2026-12-03',
+    tags: ['机器人', '强化学习', '运动控制'],
+    excerpt: '对照 PPO 与 SAC 的采样和训练更新，从终止掩码、连续动作密度与奖励日志定位机器人强化学习故障。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 6,
+    readingMinutes: 4
+  },
+  {
+    id: 'iql-cql-offline-robot-rl',
+    title: 'IQL、CQL 与离线机器人强化学习',
+    date: '2026-12-03',
+    tags: ['机器人', '强化学习', '机器学习'],
+    excerpt: '以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 7,
+    readingMinutes: 4
+  },
+  {
+    id: 'vla-pretraining-posttraining-finetuning',
+    title: 'VLA 模型预训练、后训练与微调',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', 'VLA', '深度学习'],
+    excerpt: '对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-teleoperation-demonstration-pipeline',
+    title: '机器人遥操作、示教数据采集与数据处理',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '机械臂', '技术笔记'],
+    excerpt: '从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 9,
+    readingMinutes: 4
+  },
+  {
+    id: 'sim-to-real-randomization-system-identification',
+    title: 'Sim-to-Real 的域随机化与系统辨识',
+    date: '2026-12-03',
+    tags: ['机器人', '强化学习', '运动控制'],
+    excerpt: '以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 10,
+    readingMinutes: 3
+  },
+  {
+    id: 'robot-policy-inference-deployment',
+    title: '机器人策略实时推理、部署与失效检测',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', 'VLA', '运动控制'],
+    excerpt: '为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-learning-end-to-end-case',
+    title: '从数据采集到部署验证的机器人学习工程案例',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '机械臂', '智能制造'],
+    excerpt: '可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 12,
+    readingMinutes: 5
+  },
+  {
     id: 'robot-visual-grasping-ur5-system-design',
     title: '视觉抓取系统工程实践：UR5、固定相机与闭环执行',
     date: '2026-12-02',
@@ -158,7 +278,7 @@ const POSTS = [
     excerpt: '深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。',
     series: '机器人与具身智能系列',
     seriesOrder: 3,
-    readingMinutes: 8
+    readingMinutes: 9
   },
   {
     id: 'vla-architecture-vision-llm-action-head',
@@ -362,7 +482,7 @@ const POSTS = [
     excerpt: '强化学习是让AI学会"做决策"的框架。本文从马尔可夫决策过程讲起，一步步到当前最主流的PPO算法，帮你建立完整认知。',
     series: '强化学习系列',
     seriesOrder: 1,
-    readingMinutes: 6
+    readingMinutes: 7
   },
   {
     id: 'slam-overview-filtering-to-graph',

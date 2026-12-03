@@ -493,21 +493,8 @@ def build_update_plan(root, p, state, ups, index):
 
     # 新元数据：显式字段来自更新稿；其余（series/seriesOrder 等）从现有元数据继承，
     # 避免"改个标题顺手把系列信息删掉"。
-    merged_post = {
-        'id': pid,
-        'title': post['title'],
-        'date': post['date'],
-        'tags': list(post['tags']),
-        'excerpt': post['excerpt'],
-    }
-    for key, value in current_meta.items():
-        if key in sp.STANDARD_KEYS or key == 'readingMinutes':
-            continue
-        merged_post.setdefault(key, value)
-    for key in OPTIONAL_KEYS:
-        if key in post:
-            merged_post[key] = post[key]
-
+    merged_post = {**current_meta, **post}
+    merged_post.pop('readingMinutes', None)
     meta = sp.normalize_meta(merged_post, post['content'])
     metas = list(state['metas'])
     metas[index] = meta

@@ -2,18 +2,126 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 8720,
-      "contentChars": 5132,
-      "contentSha256": "e786e31d87270fd22e19d2b203a11b751f1173b4241646af8b3625bc971851b8",
+      "contentBytes": 5329,
+      "contentChars": 2811,
+      "contentSha256": "b276a8089abe4b89f66157aecc5faed18cbccbb3f2ecdef30551dce3edc04f6a",
+      "file": "data/posts/robot-policy-learning-roadmap.md",
+      "id": "robot-policy-learning-roadmap",
+      "metaSha256": "8dc421fb313e3d7f4876f256239950508698d171cc3c2a23b4452d15a61aa490",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4569,
+      "contentChars": 2424,
+      "contentSha256": "367dd7944b595330bcef5e4337d03e7789ae9af313fbacec289220afb341e635",
+      "file": "data/posts/behavior-cloning-dagger-imitation.md",
+      "id": "behavior-cloning-dagger-imitation",
+      "metaSha256": "3774fdb88cbb523bd3cdf0de0bed7286b86270ab8fd2117e4855942c0a0e0e42",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4037,
+      "contentChars": 2223,
+      "contentSha256": "dc14fa157c2dd87b2f0c5f90270b154e0ad72fd4d48db80be3fb28e383591eb8",
+      "file": "data/posts/act-cvae-action-chunking.md",
+      "id": "act-cvae-action-chunking",
+      "metaSha256": "71cd552a8fbe30571db02f03cd2ccc9787a553eff58c0cd3917426ffc820f67d",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4549,
+      "contentChars": 2537,
+      "contentSha256": "a65cacfe2edf9a4aec6a993b24181d47580ca452579c328cedd1d0531df5d132",
+      "file": "data/posts/diffusion-policy-training.md",
+      "id": "diffusion-policy-training",
+      "metaSha256": "6a01be79dc48427c0c66a01c73861949ce401cc318f55b4f154063d13d97a96b",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4102,
+      "contentChars": 2272,
+      "contentSha256": "faf298cbbe58ba8db8913c385649119115faeee7e1e4f43c2d591430ad728e0f",
+      "file": "data/posts/flow-matching-robot-actions.md",
+      "id": "flow-matching-robot-actions",
+      "metaSha256": "2a1fd6b79a5d425ff4e7bbf9f8a02eb4dbd870a805e632bf0cba0e527027a3a3",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 3970,
+      "contentChars": 2295,
+      "contentSha256": "78ad6476cfad5104e48b18bd680212a5b8350681ed4cff3dbc55a5de2deb3ce6",
+      "file": "data/posts/ppo-sac-robot-reinforcement-learning.md",
+      "id": "ppo-sac-robot-reinforcement-learning",
+      "metaSha256": "18045891e4714d0055b9874dcf467982d84789f7f6a19f1b5126922882175e67",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4076,
+      "contentChars": 2294,
+      "contentSha256": "5207490945c06e4b459d8eaa41ddf3fb09caae200c1ef81e2c77db8d2f594796",
+      "file": "data/posts/iql-cql-offline-robot-rl.md",
+      "id": "iql-cql-offline-robot-rl",
+      "metaSha256": "ccd5bab63073b27fd97f22a62d94e7d530ff67f5f009f9e7f710152731f00c9f",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4444,
+      "contentChars": 2505,
+      "contentSha256": "1e3e847a94ef58be879a514fda12257fef94ef13288d90f949d5d19ac7a35f83",
+      "file": "data/posts/vla-pretraining-posttraining-finetuning.md",
+      "id": "vla-pretraining-posttraining-finetuning",
+      "metaSha256": "faa365c889478819aea1fabf4fe499ac440f4c39cbcd94654de4f022f48a77e1",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4274,
+      "contentChars": 2572,
+      "contentSha256": "e3d8f42ffe6c41ba34bd0ef662178cfbc98f3199db5b5d7678609f5c17998b5c",
+      "file": "data/posts/robot-teleoperation-demonstration-pipeline.md",
+      "id": "robot-teleoperation-demonstration-pipeline",
+      "metaSha256": "ce3f355e402d79553806b2357111317435e3fda5a11ad6b4fc64ead7e8e3beb4",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 3881,
+      "contentChars": 2072,
+      "contentSha256": "bbc9f9674485ba8dd1780ccd7c7a8a72c9941c822a00489ac830534d187c9e6c",
+      "file": "data/posts/sim-to-real-randomization-system-identification.md",
+      "id": "sim-to-real-randomization-system-identification",
+      "metaSha256": "5d2c20d132f5a6514852c9b059b5b9ae954ffb570084797e55d0021b3016aeab",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4618,
+      "contentChars": 2529,
+      "contentSha256": "65c865af52ec2ed16d61851c734f126b10b13fb28389b3050142dfcead003eed",
+      "file": "data/posts/robot-policy-inference-deployment.md",
+      "id": "robot-policy-inference-deployment",
+      "metaSha256": "ded7cdac47488fe091fc10a80c86fb5a525e647b7fbd3d3171f842f3db808d3a",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5490,
+      "contentChars": 3530,
+      "contentSha256": "f01f5576ffdcbad1d56b56a5a489fbebd0716c08ec74ed11b49080a5449d33d5",
+      "file": "data/posts/robot-learning-end-to-end-case.md",
+      "id": "robot-learning-end-to-end-case",
+      "metaSha256": "483be68514792ad19b62baac4c893fb61af8dbf50eeeaf0bc587beb421ea657d",
+      "readingMinutes": 5
+    },
+    {
+      "contentBytes": 8933,
+      "contentChars": 5271,
+      "contentSha256": "93cb74e7b3d9629eabeb3e9db5c2741ded24657ab08a50deca2bcf82e97e0df6",
       "file": "data/posts/robot-visual-grasping-ur5-system-design.md",
       "id": "robot-visual-grasping-ur5-system-design",
       "metaSha256": "1bb734a1b5fde9f12c6f0da1264d100cc5ebd6cb053eee5c826d0846ac4c2e79",
       "readingMinutes": 6
     },
     {
-      "contentBytes": 4476,
-      "contentChars": 2771,
-      "contentSha256": "024407ddd758c86e0c8e0ef7f92c28fd33476a52d2e0d56b9e2391e8ebf11b83",
+      "contentBytes": 4667,
+      "contentChars": 2898,
+      "contentSha256": "c9ca86d966139cc66452cf3bb9ff194eccc20278b44227097b29db702b886084",
       "file": "data/posts/open-vocabulary-robotic-manipulation.md",
       "id": "open-vocabulary-robotic-manipulation",
       "metaSha256": "73321fed80b0702a7b4110035438f63de5d7cded4606dd9d3cafd8b6af7894b6",
@@ -92,72 +200,72 @@
       "readingMinutes": 5
     },
     {
-      "contentBytes": 6824,
-      "contentChars": 4051,
-      "contentSha256": "0429efa0754164e0390088980f4ed7d2f84d419ce6c27ea4ee0b586a1908cefb",
+      "contentBytes": 6956,
+      "contentChars": 4131,
+      "contentSha256": "b3fcbb328c8a8c94ff16659163e47ed18bb509bcf7db730f5f0faf0b63d9d069",
       "file": "data/posts/camera-model-calibration-geometry.md",
       "id": "camera-model-calibration-geometry",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
       "readingMinutes": 6
     },
     {
-      "contentBytes": 17453,
-      "contentChars": 12061,
-      "contentSha256": "888cd28f677dfbf89884924afc669aa2fad943aba9ceb8a990cd667d320739e4",
+      "contentBytes": 17569,
+      "contentChars": 12129,
+      "contentSha256": "84c3a5c762ef46858e7d26fe932e64ad6497c49dedc9e29f3f852a08d9f0a816",
       "file": "data/posts/robot-perception-manipulation-panorama.md",
       "id": "robot-perception-manipulation-panorama",
       "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
       "readingMinutes": 13
     },
     {
-      "contentBytes": 20343,
-      "contentChars": 13411,
-      "contentSha256": "805d020f4bec65d28454909efc98fde937a862ebb98d1136fea4f2b7250bf6e5",
+      "contentBytes": 20444,
+      "contentChars": 13472,
+      "contentSha256": "f554255aef7ec4746be1eac1274cef622cb51bc74baeeb31fbbf4f693b05e656",
       "file": "data/posts/robotics-embodied-ai-panorama.md",
       "id": "robotics-embodied-ai-panorama",
       "metaSha256": "e15b0e7f51dbe5c540d62cc7410c5b7774f30d671b6294eee24eaf79bce18334",
       "readingMinutes": 14
     },
     {
-      "contentBytes": 13046,
-      "contentChars": 8748,
-      "contentSha256": "9afc68415badd6a40dfaa408ba12b43af6fb33bfdf4577a11514315c7a934c26",
+      "contentBytes": 13164,
+      "contentChars": 8824,
+      "contentSha256": "34a9370da0da7a7c8209288419a8d454744f724ff93a1bd32f14e1694cf4a753",
       "file": "data/posts/vla-evolution-rt1-to-pi07.md",
       "id": "vla-evolution-rt1-to-pi07",
       "metaSha256": "05a20c9808c39c095d34dac98dbad87e44244fed49f4d6440c2d7fa706f460ed",
       "readingMinutes": 10
     },
     {
-      "contentBytes": 10720,
-      "contentChars": 6725,
-      "contentSha256": "f06c94fa28f7040a690f7d9cb6811249b552b7e5f611e924dcad8e4e9c62cfe1",
+      "contentBytes": 10958,
+      "contentChars": 6889,
+      "contentSha256": "cf74537c87b850d2a5ff33aa3d3c25d8bbf229bc1359759f84c1cae48ecd43ee",
       "file": "data/posts/action-generation-act-diffusion-flow.md",
       "id": "action-generation-act-diffusion-flow",
-      "metaSha256": "143e18a7a09a03d142a12e00789005a96b0f14ff5eaa48131f429ebbdd798cb8",
-      "readingMinutes": 8
+      "metaSha256": "f587b03985151ec3647ded104214dcb23312ca162d33208ae2f3bf1f1a999173",
+      "readingMinutes": 9
     },
     {
-      "contentBytes": 10411,
-      "contentChars": 6578,
-      "contentSha256": "c0b77e7327c661af323868afc6c5cf41d46ff6331e08c56baaa72a3f7f960de1",
+      "contentBytes": 10547,
+      "contentChars": 6660,
+      "contentSha256": "a14d550f41c48dc6bedd5cfc7e95f7cc811d8270bbd9145134fd09c68a2a827a",
       "file": "data/posts/vla-architecture-vision-llm-action-head.md",
       "id": "vla-architecture-vision-llm-action-head",
       "metaSha256": "f4c15a9d1628ff25f215ff8db731aab9a1d7817c256c79365562df75fde292f1",
       "readingMinutes": 8
     },
     {
-      "contentBytes": 11126,
-      "contentChars": 6412,
-      "contentSha256": "e5ceecc98d10c3565dd78247b836fc53a986000066e984d311d0b1cc85b4c02a",
+      "contentBytes": 11270,
+      "contentChars": 6496,
+      "contentSha256": "f9a4f3814bd62622038d729fbbc2ec8d4d90a0e47c01f10052f0f56e504d7c02",
       "file": "data/posts/robot-training-data-oxe-droid-lerobot.md",
       "id": "robot-training-data-oxe-droid-lerobot",
       "metaSha256": "113a3b3177b7d0a357bae2eb07e98252f7efabe1cc04e14de5f830173d919d95",
       "readingMinutes": 9
     },
     {
-      "contentBytes": 9296,
-      "contentChars": 5637,
-      "contentSha256": "c7fd70887361854093564787c58dcdfa8a0e2c748a8d2298ff6afef90bbd7936",
+      "contentBytes": 9442,
+      "contentChars": 5749,
+      "contentSha256": "fdb43252bb4a3db81f956a08d25c424d6f6bcfc772cb2470c652cdbe5413df2b",
       "file": "data/posts/evaluating-vla-benchmarks-generalization-real-robot.md",
       "id": "evaluating-vla-benchmarks-generalization-real-robot",
       "metaSha256": "17bddd235607414e12f97bb2e5e4b68ce80d23c847a06ad9db1574bcb3ae90d4",
@@ -272,27 +380,27 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 3505,
-      "contentChars": 1991,
-      "contentSha256": "b5835833a70f231b4b4b9e7b81a966ed2b9bd6aa7b2eb6a7a0a029a64d957c18",
+      "contentBytes": 3645,
+      "contentChars": 2077,
+      "contentSha256": "df0d70d40420f5b9ba1823af8af30a52e5028c0a17e7d759c412b248c2488c07",
       "file": "data/posts/sim-to-real-gap.md",
       "id": "sim-to-real-gap",
       "metaSha256": "5dcb1fe1a5890677e83de7d9e3f120d04478d7830f52e8abfe8eb30da8600aa7",
       "readingMinutes": 3
     },
     {
-      "contentBytes": 4562,
-      "contentChars": 2542,
-      "contentSha256": "bc0c550d29fb82d43ac6e49abd021d648c05824745144e23e70708c5e1b9ec5f",
+      "contentBytes": 4679,
+      "contentChars": 2611,
+      "contentSha256": "2a22f88c87c07ffb1a7e1dbaedaf8ded18c86bb4d31d911a438e93e469bbd4d7",
       "file": "data/posts/vla-industrial-challenges.md",
       "id": "vla-industrial-challenges",
       "metaSha256": "bb482f8e0836b4d49667afdc553350353e8e3aa8e5e38675d1dfc5cfbef79087",
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5617,
-      "contentChars": 3453,
-      "contentSha256": "917a89b234b73396e505d2018025b488898217fcc279a8125b18c60a64e94959",
+      "contentBytes": 5752,
+      "contentChars": 3526,
+      "contentSha256": "99ae6229681df568186e9bece3e2c04339a85978b18d77eabd197c522038ea5c",
       "file": "data/posts/robot-grasping-survey.md",
       "id": "robot-grasping-survey",
       "metaSha256": "93aa93ae8f2995c841ec8d9883adf30e4c06697c3419a938cce6e12508b6cf35",
@@ -335,13 +443,13 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 9049,
-      "contentChars": 6464,
-      "contentSha256": "16b75c77dc0921c244e97e9816a79b82efa872ef1961308330e1ac4fb86d9f38",
+      "contentBytes": 9150,
+      "contentChars": 6541,
+      "contentSha256": "98ba3f1f9a2a147158adc85b0e9972181ea5e9f68bf54cf077d60b5c5b17c97f",
       "file": "data/posts/rl-from-mdp-to-ppo.md",
       "id": "rl-from-mdp-to-ppo",
-      "metaSha256": "d75ce403e716e5c804b01728dd371f8c6480525a5b59bc9c0364de3b88f59298",
-      "readingMinutes": 6
+      "metaSha256": "0f22964c910f563e3edfe17243a5b05b2a3537256f0c8d3d111779070e1dc577",
+      "readingMinutes": 7
     },
     {
       "contentBytes": 11301,
@@ -353,9 +461,9 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 8665,
-      "contentChars": 6433,
-      "contentSha256": "acbe970a64ad87e2fb3edf50e10c078e635381e155e83cf2931be33662b73081",
+      "contentBytes": 8785,
+      "contentChars": 6503,
+      "contentSha256": "3a5f52c6aedd0f221cc08c3e7da58a655250c29b6a801cee56a361a7239308b3",
       "file": "data/posts/rl-robot-control.md",
       "id": "rl-robot-control",
       "metaSha256": "f233761c3a9b833055662319d72f8dfc08ab4dcf9f557ba7e499e111836bdee8",
@@ -382,17 +490,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 339379,
+    "bytes": 395959,
     "path": "data/search-index.json",
-    "sha256": "96996a1f0046fcca91612baecda499c570fb3c4d68442007b62fd9debf06e610"
+    "sha256": "05c187bd394d43012ba9efe682f65c81f901ca87cce43f952f9e8665126c5e79"
   },
   "source": {
-    "bytes": 20723,
-    "contentChars": 209298,
+    "bytes": 25970,
+    "contentChars": 240730,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 42,
-    "sha256": "b914f2abb3345ff7b5ab41d9fc3260535c63a4bbb82ed078062a032083ee62a4"
+    "posts": 54,
+    "sha256": "03d02400499e8b6e3d1f15feb4e6b8c1abad6afe21a2b7b6a01267b9b307e7f0"
   },
   "tagOrder": [
     "具身智能",

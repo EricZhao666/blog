@@ -155,3 +155,5 @@ def tactile_guided_grasp(vision_grasp, tactile_sensor):
 - 交互实验室：[手眼标定与三维坐标变换实验室](#/lab/hand-eye-calibration)
 - 扩散与流匹配动作生成：[[post:action-generation-act-diffusion-flow|ACT、Diffusion Policy与Flow Matching动作生成原理]]
 - R2 平面与 6-DoF 抓取专题：[[post:planar-grasp-detection-ggcnn-grconvnet|平面机器人抓取检测：GG-CNN与GR-ConvNet]]、[[post:6d-grasp-detection-contact-graspnet-anygrasp|六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp]]
+
+学习接触阶段的策略时，可先用[[post:robot-learning-end-to-end-case|端到端工程案例]]验证数据与闭环接口。

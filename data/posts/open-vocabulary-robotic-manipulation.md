@@ -47,3 +47,5 @@
 2. Huang W., et al. *VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models*. CoRL 2023. [arXiv:2307.05973](https://arxiv.org/abs/2307.05973) | [站内条目](#/papers?kind=paper&target=pub-voxposer-2023)
 3. Liu P., et al. *OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics*. RSS 2024. [arXiv:2401.12202](https://arxiv.org/abs/2401.12202) | [站内条目](#/papers?kind=paper&target=pub-ok-robot-2024)
 4. Yang R., Chen G., Wen C., Gao Y. *FP3: A 3D Foundation Policy for Robotic Manipulation*. 2025. [arXiv:2503.08950](https://arxiv.org/abs/2503.08950) | [站内条目](#/papers?kind=paper&target=pub-fp3-2025)
+
+当任务的低层操作需要学习时，可对照[[post:vla-pretraining-posttraining-finetuning|VLA 训练协议]]并用[[post:robot-learning-end-to-end-case|工程案例]]设计验收。

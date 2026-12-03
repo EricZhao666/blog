@@ -104,3 +104,5 @@ def preprocess_episode(states, actions, q01, q99, idle_eps=1e-4):
 2. Khazatsky A., Pertsch K., Nair S., et al. *DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset*. RSS 2024. [arXiv:2403.12945](https://arxiv.org/abs/2403.12945) | [站内论文条目](#/papers?kind=paper&target=pub-droid-2024) | [GitHub](https://github.com/droid-dataset/droid)
 3. Hugging Face LeRobot. *LeRobot: Making AI for Robotics more accessible with end-to-end learning*. [GitHub](https://github.com/huggingface/lerobot)
 4. Zheng R., Xu D., Fan L., Zhu Y., et al. *EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data*. 2026. [arXiv:2602.16710](https://arxiv.org/abs/2602.16710) | [站内论文条目](#/papers?kind=paper&target=pub-egoscale-2026)
+
+在自建工位应用这些格式时，见[[post:robot-teleoperation-demonstration-pipeline|遥操作日志、时钟同步和切分协议]]。
