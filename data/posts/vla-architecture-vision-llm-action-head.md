@@ -111,3 +111,5 @@ class DualSystemVLA:
 4. NVIDIA. *GR00T N1: An Open Foundation Model for Generalist Humanoid Robots*. 2025. [arXiv:2503.14734](https://arxiv.org/abs/2503.14734) | [站内论文条目](#/papers?kind=paper&target=pub-groot-n1-2025)
 5. Shukor M., Aubakirova D., Capuano F., et al. *SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics*. 2025. [arXiv:2506.01844](https://arxiv.org/abs/2506.01844) | [站内论文条目](#/papers?kind=paper&target=pub-smolvla-2025)
 - 模块化开放词汇操作对照：[[post:open-vocabulary-robotic-manipulation|开放词汇机器人操作：从视觉语言感知到任务级抓取]]
+
+进一步检查数据分流、冻结和梯度路由，见[[post:vla-pretraining-posttraining-finetuning|VLA 预训练与后训练]]。

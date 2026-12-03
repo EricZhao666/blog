@@ -131,3 +131,5 @@
 
 - **交互实验室**：学习本系列时可对照站内数学实验进行数值验证：[手眼标定与三维坐标变换实验室](#/lab/hand-eye-calibration)、[二连杆机器人运动学实验室](#/lab/robot-2r)、[卡尔曼滤波实验室](#/lab/kalman-filter)、[A*/Dijkstra 路径规划实验室](#/lab/path-planning)、[梯形与 S 曲线运动规划实验室](#/lab/motion-profile) 与 [PID 控制系统实验室](#/lab/pid-control)。
 - **承上启下文章**：[[post:robotics-embodied-ai-panorama|机器人技术全景：从传统控制到具身智能]]、[[post:robot-grasping-survey|机械臂抓取技术：从解析法到学习方法]]、[[post:visual-grasping-graspnet-anygrasp-hand-eye|从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定]]、[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]。
+
+感知与经典规划跑通后，可按[[post:robot-policy-learning-roadmap|R3 学习路线]]比较训练策略。

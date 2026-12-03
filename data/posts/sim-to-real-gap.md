@@ -96,3 +96,5 @@ Sim-to-Real 不是一个单独的技术，而是一套组合拳。理解每种�
 - 机器人六层知识导航：[[post:robotics-embodied-ai-panorama|机器人技术全景：从传统控制到具身智能]]
 - 数据与基准对照：[[post:robot-training-data-oxe-droid-lerobot|机器人训练数据体系]]、[[post:evaluating-vla-benchmarks-generalization-real-robot|如何正确评价VLA]]
 - 工业场景落地边界：[[post:vla-industrial-challenges|VLA模型在工业场景的落地挑战与思考]]
+
+已有工位日志时，可以从[[post:sim-to-real-randomization-system-identification|辨识、随机化范围及持出检验]]着手。

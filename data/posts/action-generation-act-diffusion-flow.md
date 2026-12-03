@@ -140,3 +140,5 @@ def cfm_euler_inference(model, obs, chunk_shape, num_steps=10):
 2. Chi C., Feng S., Du Y., et al. *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion*. RSS 2023 / IJRR. [arXiv:2303.04137](https://arxiv.org/abs/2303.04137) | [站内论文条目](#/papers?kind=paper&target=pub-diffusion-policy-2023) | [GitHub](https://github.com/real-stanford/diffusion_policy)
 3. Black K., Brown N., Driess D., et al. *π₀: A Vision-Language-Action Flow Model for General Robot Control*. 2024. [arXiv:2410.24164](https://arxiv.org/abs/2410.24164) | [站内论文条目](#/papers?kind=paper&target=pub-pi0-2024)
 4. Lipman Y., Chen R. T. Q., Ben-Hamu H., Nickel M., Le M. *Flow Matching for Generative Modeling*. ICLR 2023.
+
+展开动作头实现时，可分别对照[[post:act-cvae-action-chunking|ACT 掩码与时序索引]]、[[post:diffusion-policy-training|扩散训练和 scheduler]]及[[post:flow-matching-robot-actions|向量场与 ODE 数值检查]]。

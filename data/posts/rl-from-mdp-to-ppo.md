@@ -263,3 +263,4 @@ loss = -torch.min(surr1, surr2) + 0.5 * self.MseLoss(state_values, rewards) - 0.
 
 想直接看源码？→ [代码库：强化学习](#/codelib/reinforce_learning)
 
+继续对照[[post:ppo-sac-robot-reinforcement-learning|PPO 与 SAC 的 rollout 和价值更新]]。

@@ -97,3 +97,5 @@ ṡ      = J_projection(p_C) · R_C_B · J_point(q) · q̇
 1. Chaumette F., Hutchinson S. *Visual servo control. I. Basic approaches*. IEEE Robotics & Automation Magazine, 2006. DOI: `10.1109/MRA.2006.250573` | [站内条目](#/papers?kind=paper&target=pub-visual-servoing-2006)
 2. Universal Robots. *Universal_Robots_ROS2_Driver*. [Universal Robots ROS 2 Driver](https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver)
 3. MoveIt 2 `MoveGroupInterface` API Reference (`computeCartesianPath`). [moveit.picknik.ai](https://moveit.picknik.ai/main/api/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html)
+
+验证学习策略接入同类固定相机工位时，可结合[[post:sim-to-real-randomization-system-identification|辨识与迁移]]及[[post:robot-policy-inference-deployment|动作队列与失效测试]]。

@@ -3904,7 +3904,9 @@ function renderPapers() {
 }
 
 function renderPapersTab() {
-  const categoryOrder = ['具身智能', '双足机器人', '轮足机器人', '软体机器人', '港大教授论文', '课程论文', '已读论文', '其他机器人', '未分类'];
+  const preferredCategories = ['具身智能', '双足机器人', '轮足机器人', '软体机器人', '港大教授论文', '课程论文', '已读论文', '其他机器人', '未分类'];
+  const extraCategories = Object.keys(PAPER_CATEGORIES).filter(cat => !preferredCategories.includes(cat));
+  const categoryOrder = preferredCategories.concat(extraCategories.sort());
 
   let html = `
     <div class="search-wrap" style="margin-bottom: 20px;">
@@ -3955,7 +3957,7 @@ function renderPapersTab() {
       html += `
         <div class="course-section">
           <h2 class="course-section-title">
-            ${getPaperCategoryIcon(cat)} ${cat}
+            ${getPaperCategoryIcon(cat)} ${escapeHtml(cat)}
             <span class="section-count">${grouped[cat].length} 篇</span>
           </h2>
       `;
