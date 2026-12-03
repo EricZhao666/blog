@@ -407,24 +407,20 @@ ${listHtml}    </article>`;
   writeFileAtomic(path.join(OUT_DIR, 'js/note-slugs.js'),
     '// 自动生成：node gen_notes_pages.js\nconst NOTE_PAGES = {\n' + mapLines + '\n};\n');
 
-  // sitemap
-  const urls = [
-    { loc: SITE + '/', priority: '1.0', freq: 'weekly' },
-    { loc: SITE + '/notes/', priority: '0.9', freq: 'monthly' }
-  ].concat(pages.map(p => ({ loc: SITE + '/' + p.rel, priority: '0.8', freq: 'monthly' })))
-    .concat([{ loc: SITE + '/feed.xml', priority: '0.5', freq: 'weekly' }]);
-
-  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n') +
-    '\n</urlset>\n';
-  writeFileAtomic(path.join(OUT_DIR, 'sitemap.xml'), sitemap);
+  // sitemap：统一由 scripts/sitemap.js 合成（课程静态页 + 文章静态页 + 固定条目）。
+  // 该模块是唯一实现，文章生成器调用同一份代码，因此"谁最后跑"不改变内容。
+  const sitemapMod = require('./scripts/sitemap.js');
+  const sitemapXml = sitemapMod.compose(ROOT, {
+    noteRels: pages.map(p => p.rel),
+    now: TODAY
+  });
+  writeFileAtomic(path.join(OUT_DIR, 'sitemap.xml'), sitemapXml);
 
   console.log('生成静态页: ' + pages.length + ' 个');
   pages.forEach(p => console.log('  ' + p.rel + '  ← ' + p.id));
   console.log('索引页: notes/index.html');
   console.log('映射表: js/note-slugs.js');
-  console.log('sitemap: ' + urls.length + ' 条');
+  console.log('sitemap: ' + (sitemapXml.match(/<loc>/g) || []).length + ' 条');
 }
 
 main();

@@ -106,12 +106,23 @@ if (typeof DOMPurify !== 'undefined') {
 const _renderMarkdownCache = new Map();
 const RENDER_MARKDOWN_CACHE_MAX = 40;
 
+// Batch M2-A：GFM 表格行的 `|` 会在行内解析之前切断单元格，
+// 使 `[[post:id|显示文本]]` 被拆成两半（渲染成字面量）。
+// 只对以 `|` 开头的表格行把 WikiLink 的显示分隔符转义为 `\|`；
+// 其它行保持原样（普通 WikiLink 不能被转义，否则扩展匹配不到）。
+function escapeWikiLinkPipesInTables(src) {
+  return String(src == null ? '' : src).split('\n').map(function (line) {
+    if (!/^\s*\|/.test(line)) return line;
+    return line.replace(/\[\[post:([a-z0-9][a-z0-9-]*)\|/g, '[[post:$1\\|');
+  }).join('\n');
+}
+
 function renderMarkdown(src) {
   const source = String(src == null ? '' : src);
   const cached = _renderMarkdownCache.get(source);
   if (cached !== undefined) return cached;
 
-  const raw = marked.parse(source);
+  const raw = marked.parse(escapeWikiLinkPipesInTables(source));
   let html;
   if (typeof DOMPurify === 'undefined') {
     // 净化库没加载时不冒险渲染原始 HTML（宁可显示转义文本）
@@ -298,7 +309,9 @@ function updateMetaForRoute(hash) {
     const post = getAllPosts().find(p => p.id === id);
     if (post) {
       setMeta(post.title, getExcerpt(post));
-      setCanonical(null);
+      // Batch M2-A：只有已生成静态页的文章才声明静态 canonical；
+      // 未登记的文章继续回到站点根（绝不声明不存在的地址）。
+      setCanonical(typeof POST_PAGES !== 'undefined' && POST_PAGES[id] ? POST_PAGES[id] : null);
       return;
     }
   }

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "generator": "gen_post_pages.js",
+  "note": "静态文章试点清单（M2-A）。只有列在这里的文章才会生成 posts/<id>.html；扩全量时按同样格式追加。",
+  "pilot": [
+    "robotics-embodied-ai-panorama",
+    "robot-perception-manipulation-panorama",
+    "robot-policy-learning-roadmap"
+  ]
+}
