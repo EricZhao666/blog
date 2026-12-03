@@ -61,19 +61,13 @@ jobs:
           echo "变更文件："
           echo "$CHANGED"
 
-          # 已知可以跳过重活的路径（文档 / 样式 / 与派生数据无关的前端资源）。
-          # 判定采用"白名单之外一律检查"的保守策略：新增任何未知路径都会触发重活，
-          # 避免因为忘记把 gen_feed.py、工作流自身或管道测试加进名单而漏检。
-          IGNORABLE='^(docs/|.*\.md$|css/|vendor/|js/(app|projects|courses|course-notes|note-slugs)\.js|index\.html|sw\.js|manifest\.json|sitemap\.xml|notes/|tests/browser/|README)'
-          OTHER=$(echo "$CHANGED" | grep -Ev "$IGNORABLE" || true)
-          if [ -n "$OTHER" ]; then
-            echo "涉及内容/构建相关文件（含未知路径，按保守策略检查）："
-            echo "$OTHER"
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "relevant=false" >> "$GITHUB_OUTPUT"
-            echo "本次变更仅涉及文档/样式/无关前端资源，跳过重活（job 仍成功，required check 不会被挂住）"
-          fi
+          # 判定规则只有一份：scripts/gate_scope.py（测试直接 import 同一模块）。
+          # Batch M1：生产文章正文 data/posts/**.md 属于内容路径，优先于通用
+          # Markdown 忽略规则；只改正文而不重建派生数据时，下面的重活会真实失败。
+          # 白名单之外一律检查：新增任何未知路径都会触发重活，避免因为忘记把
+          # gen_feed.py、工作流自身或管道测试加进名单而漏检。
+          printf '%s\n' "$CHANGED" | python scripts/gate_scope.py \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: 内容一致性（build_content --check）
         if: steps.scope.outputs.relevant == 'true'
