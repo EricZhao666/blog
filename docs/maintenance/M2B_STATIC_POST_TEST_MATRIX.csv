@@ -1,18 +1,19 @@
 套件,用例,场景,判定依据,覆盖需求,结果
-static-posts-seo,S1.1,注册表条目 == data.js 正式文章数（mode=all）,ENTRIES.length == 54 且策略为 all,全量策略,PASS
+static-posts-seo,S1.1,注册表 ID 集合 == 按 mode=all ∪ exclude 推导的正式文章集合,集合比较（非数量）,动态契约,PASS
 static-posts-seo,S1.2,posts/ 无多余静态入口,目录 HTML 集合 == 注册表集合,删除后清理,PASS
 static-posts-seo,S1.3,SPA 映射覆盖全部文章,js/post-slugs.js == 注册表,单一身份,PASS
 static-posts-seo,S1.4,每个 HTML 的 sha256 与注册表一致,逐文件哈希,防手改,PASS
+static-posts-seo,S1.5,exclude 生效：文章退出静态页/映射/注册表/sitemap 且 check 通过,临时目录改策略后重建,策略一致性,PASS
 static-posts-seo,S2.1,54 页均以 text/html 200 返回,HTTP 状态与 Content-Type,静态入口可用,PASS
 static-posts-seo,S2.2,每页 title = 标题 + 站点名,反转义比较,SEO 标题,PASS
 static-posts-seo,S2.3,description/OG/Twitter 完整,逐页正则,分享卡片,PASS
 static-posts-seo,S2.4,canonical/og:url 指向自身且唯一,逐页精确匹配,避免重复收录,PASS
-static-posts-seo,S2.5,sitemap = 17 + 54 且无重复无 hash,loc 集合比对,统一 sitemap,PASS
+static-posts-seo,S2.5,sitemap 集合 == 固定3条+课程静态页+全部文章,Set 相等 + 无重复无 hash,动态契约,PASS
 static-posts-seo,S2.6,站内资源（css/js/icons/feed/posts）全部存在,解析 href/src 后落盘校验,子路径资源,PASS
 static-posts-seo,S3.1,每页唯一 h1（去掉重复标题）,DOM 计数,正文结构,PASS
 static-posts-seo,S3.2,全部二级标题渲染,h2 数量逐一相等,正文完整,PASS
 static-posts-seo,S3.3,围栏代码块都渲染为 pre,pre >= 围栏对数,正文完整,PASS
-static-posts-seo,S3.4,无未处理 WikiLink（单波浪线歧义除外）,残留计数 + del 上下文,链接正确,PASS
+static-posts-seo,S3.4,代码块外零 WikiLink 残留（禁止宽泛放行）,剔除 pre/code 后计数==0,链接正确,PASS
 static-posts-seo,S3.5,正文文本量 >= 500 且 >= 35% Markdown,文本长度比,无截断,PASS
 static-posts-seo,S3.6,每个 table 都被 .table-scroll 包裹,HTML 计数相等,移动端布局,PASS
 static-posts-seo,S4.1,站内深链无裸 hash,逐页匹配 ../#/,相对路径,PASS
@@ -31,7 +32,7 @@ static-posts-seo,S7.4,静态页交互版进入 SPA 且标题一致,点击 + 等�
 static-posts-seo,S7.5,静态页保留返回首页/文章列表入口,href 存在,导航,PASS
 static-posts-seo,S8.1,RSS 仍包含 54 条,feed item 计数,兼容,PASS
 static-posts-seo,S8.2,相关推荐仍渲染,related-reading-item 计数,兼容,PASS
-static-posts-seo,S8.3,图谱节点数 321,graph-node 计数,兼容,PASS
+static-posts-seo,S8.3,图谱渲染节点数 == 权威索引 stats.nodes,数据驱动比较,动态契约,PASS
 static-posts-seo,S8.4,知识中心路由可用,document.title,兼容,PASS
 static-posts-seo,S8.5,课程静态页 200 且 canonical 正确,HTTP + 正则,兼容,PASS
 static-posts-seo,S8.6,站内搜索命中文章,data-search-result 计数,兼容,PASS
@@ -48,11 +49,16 @@ static-posts-seo,S9.10,新增文章重建后自动纳入,注册表/页面/sitema
 static-posts-seo,S9.11,删除文章重建后全部清理,页面/注册表/映射/sitemap,删除清理,PASS
 static-posts-seo,S9.12,重命名后新入口存在旧入口消失,文件与注册表,重命名清理,PASS
 static-posts-seo,S9.13,两种生成器顺序 sitemap 一致,normalize 后字节比较,统一契约,PASS
-static-posts-seo,S9.14,反例不污染仓库,产物前后 hash 相同,安全性,PASS
+static-posts-seo,S9.15,Python 门禁：只改元数据未重建 -> 失败,check_static_posts 元数据哈希,维护门禁,PASS
+static-posts-seo,S9.16,Python 门禁：新增文章未生成静态页 -> 失败,check_static_posts 缺少静态页,维护门禁,PASS
+static-posts-seo,S9.17,新增文章全量重建后 Python 门禁按动态集合通过,55 篇 / sitemap 72 条,维护门禁,PASS
+static-posts-seo,S9.18,release_candidate：正文/静态产物过期 -> 失败且无 CANDIDATE_READY,隔离树校验,维护门禁,PASS
+static-posts-seo,S9.19,release_candidate：重建后输出 CANDIDATE_READY,隔离树校验,维护门禁,PASS
+static-posts-seo,S9.20,全部反例不污染仓库,产物前后 hash 相同,安全性,PASS
 static-posts-seo,S10.1,CACHE_VERSION 递增,版本比较,SW 更新,PASS
 static-posts-seo,S10.2,不预缓存 54 篇静态页,sw.js 清单,缓存策略,PASS
 static-posts-seo,S10.3,访问过的静态页离线可读,离线 reload 文本量,离线行为,PASS
-static-posts-seo,S11.1,规模与不变项 54/71/321,计数断言,验收基线,PASS
+static-posts-seo,S11.1,交付闭环：每篇正式文章具备 页面/映射/注册表/sitemap 四件套,集合推导（无固定上限）,动态契约,PASS
 static-posts-check,PY1,正文哈希（BOM/CRLF 归一化）一致,sha256(normalized),跨平台一致,PASS
 static-posts-check,PY2,元数据哈希一致,stable_json + sha256,元数据校验,PASS
 static-posts-check,PY3,静态页哈希一致,sha256(posts/*.html),防手改,PASS
