@@ -86,6 +86,13 @@ jobs:
         if: steps.scope.outputs.relevant == 'true'
         run: python gen_feed.py --check
 
+      # Batch M2-A：静态文章页是正文的派生产物。正文改了而静态页没重建
+      # （hash 不一致）、hand-write 生成物、或留下已下线文章的过期入口，都在这里失败。
+      # 这里用 Python 做哈希级校验，不额外安装 node_modules；完整重渲染由 tests 套件覆盖。
+      - name: 静态文章页（check_static_posts --check）
+        if: steps.scope.outputs.relevant == 'true'
+        run: python scripts/check_static_posts.py --check
+
       - name: 隔离重建（release_candidate）
         if: steps.scope.outputs.relevant == 'true'
         run: python scripts/release_candidate.py --sha "${{ github.sha }}" --work-dir "$RUNNER_TEMP/rc"

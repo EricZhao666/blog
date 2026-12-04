@@ -1,0 +1,51 @@
+套件,用例,场景,判定依据,覆盖需求,结果
+static-posts-seo,S1.1,试点 3 篇且注册表与清单一致,registy.posts 与 manifest.pilot 一一对应,试点范围受控,PASS
+static-posts-seo,S1.2,posts/ 无多余静态入口,目录 HTML 集合 == 注册表集合,删除/移出后不留入口,PASS
+static-posts-seo,S1.3,SPA 映射与注册表逐项一致,js/post-slugs.js == 注册表,单一身份,PASS
+static-posts-seo,S2.1,三页以 text/html 200 直接返回,HTTP 原始响应,静态入口可被抓取,PASS
+static-posts-seo,S2.2,原始 HTML 自带 title/description/canonical/OG/Twitter,正则逐项校验,无 JS 也有元数据,PASS
+static-posts-seo,S2.3,canonical 唯一且指向自身,单标签 + 精确 URL,避免重复收录,PASS
+static-posts-seo,S3.1,所有二级标题渲染,CSS 计数 == Markdown h2 数,正文完整,PASS
+static-posts-seo,S3.2,代码块全部渲染,pre 数 == 围栏对数,正文完整,PASS
+static-posts-seo,S3.3,无 WikiLink 残留且全部解析,字面量 0 且 unresolved 0,链接正确,PASS
+static-posts-seo,S3.4,正文纯文本足够长,>= 2000 字符,无截断,PASS
+static-posts-seo,S4.1,站内深链改写为 ../#/,裸 hash 0 且改写数 > 0,正确相对路径,PASS
+static-posts-seo,S4.2,相对资源跳出 posts/,无裸 images/notes 等前缀,正确相对路径,PASS
+static-posts-seo,S4.3,站外链接带 target/rel,逐标签校验,安全,PASS
+static-posts-seo,S5.1,禁用 JS 正文与代码块可见,h1/h2/pre/文本量,无 JS 可读,PASS
+static-posts-seo,S5.2,禁用 JS 桌面无横向溢出,scrollWidth-clientWidth <= 1,响应式,PASS
+static-posts-seo,S5.3,390px 禁用 JS 可读且无溢出,含菜单可见性,移动端渲染,PASS
+static-posts-seo,S5.4,标签标题与静态 title 一致,前缀比较,一致性,PASS
+static-posts-seo,S6.1,Article JSON-LD 语义正确,解析 + 字段断言,结构化数据,PASS
+static-posts-seo,S6.2,JSON-LD 无原始尖括号,字符串校验,脚本注入防护,PASS
+static-posts-seo,S7.1,sitemap 20 条无重复,loc 计数 + 去重,统一 sitemap,PASS
+static-posts-seo,S7.2,原有 17 条全部保留,首页/笔记索引/14 笔记/feed,不丢失旧条目,PASS
+static-posts-seo,S7.3,新增 3 条文章 URL,每篇恰好一次,不重复新增,PASS
+static-posts-seo,S7.4,sitemap 不含 hash 路由,逐条校验,不提交伪静态页,PASS
+static-posts-seo,S8.1,SPA 试点 canonical/og:url 指向静态页,运行时 DOM,互通,PASS
+static-posts-seo,S8.2,SPA 标题与静态页一致,文本比较,单一身份,PASS
+static-posts-seo,S8.3,未登记文章回退站点根,canonical == SITE/,不声明不存在地址,PASS
+static-posts-seo,S8.4,静态页交互版进入 SPA,href + 渲染标题,回链入口,PASS
+static-posts-seo,S8.5,静态↔SPA 无页面异常,标题存在,稳定,PASS
+static-posts-seo,S9.1,仓库产物与生成器一致,--check exit 0 + OK,可重建,PASS
+static-posts-seo,S9.2,两次重建逐字节一致,两临时树 hash 相同,幂等,PASS
+static-posts-seo,S9.3,临时重建与仓库一致,逐文件比对,确定性,PASS
+static-posts-seo,S10.1,只改正文不重建 -> 失败,--check exit 1 + FAIL 指向产物,门禁拒绝,PASS
+static-posts-seo,S10.2,重建后恢复一致,--sync 后 --check exit 0,可修复,PASS
+static-posts-seo,S10.3,仓库产物零改动,前后 hash 相同,不污染生产,PASS
+static-posts-seo,S10.4,正文删除时失败,--check exit 1,不留无效入口,PASS
+static-posts-seo,S11.1,CACHE_VERSION 已递增,版本大于 2026-12-03-2,SW 更新,PASS
+static-posts-seo,S11.2,post-slugs.js 在预缓存清单,sw.js 正则,离线一致,PASS
+static-posts-seo,S11.3,静态页离线可读,离线 reload 文本量,离线行为,PASS
+static-posts-check,PY1,正文哈希与注册表一致,sha256(data/posts/*.md),门禁拒绝未重建,PASS
+static-posts-check,PY2,静态页哈希与注册表一致,sha256(posts/*.html),防手改生成物,PASS
+static-posts-check,PY3,过期入口检测,posts/*.html 集合比对,删除/重命名清理,PASS
+static-posts-check,PY4,sitemap 结构(20 条/无重复/无 hash),loc 集合比对,统一生成契约,PASS
+test17,N1-N7,课程静态页生成器与 sitemap 一致性,临时生成 vs 仓库字节,课程回归,PASS
+course-seo,T1-T9,课程 canonical/静态 HTML/映射,浏览器 + 原始响应,课程回归,PASS
+test15,N1-N6,生成器固定时间可重复,两次生成 hash 相同,确定性,PASS
+test14,S1-S2,SW 版本随资产递增,版本比较,SW 契约,PASS
+audit,ALL,全站巡检(路由/死链/静态页),jsdom,整体回归,PASS
+split-check,CHECK,文章数据产物校验,--check OK,内容一致性,PASS
+content-check,CHECK,元数据/正文/搜索语料/清单/RSS,--check OK,内容一致性,PASS
+feed-check,CHECK,RSS 与数据一致,--check OK,内容一致性,PASS

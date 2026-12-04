@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。">
+  <title>机器人视觉感知系统全景：从图像到物理动作 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-perception-manipulation-panorama.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人视觉感知系统全景：从图像到物理动作 · Eric's Notebook">
+  <meta property="og:description" content="系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-perception-manipulation-panorama.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人视觉感知系统全景：从图像到物理动作 · Eric's Notebook">
+  <meta name="twitter:description" content="系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人视觉感知系统全景：从图像到物理动作","description":"系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 机械臂, 具身智能, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-perception-manipulation-panorama.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人视觉感知系统全景：从图像到物理动作</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 13 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<blockquote>
+<p><strong>系列导读</strong>：本篇是 <strong>「机器人视觉与操作系列」</strong>（R2-01–R2-12）的总导航入口，并与 <a href="../#/post/robotics-embodied-ai-panorama" class="wikilink" data-wikilink="post:robotics-embodied-ai-panorama">机器人技术全景：从传统控制到具身智能</a> 共同构成机器人在<strong>感知—空间—抓取—控制</strong>链路上的完整知识地图。</p>
+</blockquote>
+<hr>
+<h2>1. 研究背景与系统链路</h2>
+<p>在真实工业产线、实验室桌面与半结构化服务环境中，机械臂要把“相机里看到的目标”变成“物理空间中安全、稳定、可重复的抓取与操作”，必须跨越五道连续工程关卡：</p>
+<pre><code class="language-text">[1. 成像与标定] RGB / Depth / ToF / 双目 ──► 内参 K、畸变 D、手眼变换 T_base_camera
+       │
+       ▼
+[2. 二维/开放词汇感知] 检测 (YOLO/DETR/Grounding DINO) + 分割 (SAM/SAM2/SAM3)
+       │
+       ▼
+[3. 深度与三维几何] 度量深度 (Depth Anything/UniDepth) + 点云 (Open3D) + 多视图 (VGGT)
+       │
+       ▼
+[4. 位姿与抓取生成] 6-DoF 物体位姿 (MegaPose/FoundationPose) / 平面抓取 (GG-CNN/GR-ConvNet) / 6-DoF 抓取 (Contact-GraspNet/GraspNet/AnyGrasp)
+       │
+       ▼
+[5. 规划、伺服与执行] 坐标变换 T_base_grasp ──► IK/避障 (MoveIt 2) + IBVS/PBVS 视觉伺服 + 力控与夹爪反馈
+</code></pre>
+<p>本系列 12 篇文章按这一信息流逐层拆解数学原理、算法边界与工程误差传播：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th align="center">序号</th>
+<th>专题文章</th>
+<th>核心解决的问题</th>
+<th>关键论文 / 工具</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>R2-01</strong></td>
+<td><strong>机器人视觉感知系统全景</strong>（本篇）</td>
+<td>全链路架构、模块化 vs VLA、开源资源目录</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center"><strong>R2-02</strong></td>
+<td><a href="../#/post/camera-model-calibration-geometry" class="wikilink" data-wikilink="post:camera-model-calibration-geometry">相机模型、畸变与标定的数学原理</a></td>
+<td>像素如何映射到射线、张正友标定、PnP 与手眼区分</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-zhang-calib-2000">Zhang 2000</a>、<a href="../#/papers?kind=paper&amp;target=pub-tsai-lenz-1989">Tsai-Lenz</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-03</strong></td>
+<td><a href="../#/post/object-detection-yolo-to-grounding-dino" class="wikilink" data-wikilink="post:object-detection-yolo-to-grounding-dino">从YOLO到Grounding DINO：目标检测与开放词汇识别</a></td>
+<td>固定类别高速检测 vs 文本提示开放集检测</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-yolo-2015">YOLO</a>、<a href="../#/papers?kind=paper&amp;target=pub-detr-2020">DETR</a>、<a href="../#/papers?kind=paper&amp;target=pub-grounding-dino-2023">Grounding DINO</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-04</strong></td>
+<td><a href="../#/post/segment-anything-sam-to-sam3" class="wikilink" data-wikilink="post:segment-anything-sam-to-sam3">从SAM到SAM 3：提示分割、视频跟踪与概念感知</a></td>
+<td>像素掩膜提取、视频记忆跟踪与目标点云裁剪</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-sam-2023">SAM</a>、<a href="../#/papers?kind=paper&amp;target=pub-sam2-2024">SAM 2</a>、<a href="../#/papers?kind=paper&amp;target=pub-sam3-2025">SAM 3</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-05</strong></td>
+<td><a href="../#/post/depth-anything-metric-depth-estimation" class="wikilink" data-wikilink="post:depth-anything-metric-depth-estimation">Depth Anything与度量深度估计：从二维图像恢复空间距离</a></td>
+<td>相对深度 vs 度量深度、双目/ToF 交叉验证</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-depth-anything-2024">Depth Anything</a>、<a href="../#/papers?kind=paper&amp;target=pub-depth-anything-v2-2024">V2</a>、<a href="../#/papers?kind=paper&amp;target=pub-unidepth-2024">UniDepth</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-06</strong></td>
+<td><a href="../#/post/rgbd-pointcloud-open3d-processing" class="wikilink" data-wikilink="post:rgbd-pointcloud-open3d-processing">RGB-D点云处理与Open3D：从深度图到三维几何分析</a></td>
+<td>反投影、体素滤波、RANSAC、PCA 歧义与 ICP</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-open3d-2018">Open3D</a>、<a href="../#/papers?kind=paper&amp;target=pub-pointnet-2016">PointNet</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-07</strong></td>
+<td><a href="../#/post/3d-reconstruction-dust3r-mast3r-vggt" class="wikilink" data-wikilink="post:3d-reconstruction-dust3r-mast3r-vggt">从传统三维重建到VGGT：视觉几何基础模型</a></td>
+<td>SfM/MVS 到 DUSt3R/MASt3R/VGGT/DA3 与 SLAM 边界</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-dust3r-2023">DUSt3R</a>、<a href="../#/papers?kind=paper&amp;target=pub-vggt-2025">VGGT</a>、<a href="../#/papers?kind=paper&amp;target=pub-depth-anything-3-2025">DA3</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-08</strong></td>
+<td><a href="../#/post/object-6d-pose-estimation-foundationpose" class="wikilink" data-wikilink="post:object-6d-pose-estimation-foundationpose">六自由度物体位姿估计：从PnP到FoundationPose</a></td>
+<td>SE(3) 物体位姿、对称多解、ADD/ADD-S 与 BOP 口径</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-megapose-2022">MegaPose</a>、<a href="../#/papers?kind=paper&amp;target=pub-foundationpose-2023">FoundationPose</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-09</strong></td>
+<td><a href="../#/post/planar-grasp-detection-ggcnn-grconvnet" class="wikilink" data-wikilink="post:planar-grasp-detection-ggcnn-grconvnet">平面机器人抓取检测：GG-CNN与GR-ConvNet</a></td>
+<td>4-DoF 抓取矩形、(sin 2θ, cos 2θ) 与顶部相机流程</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-ggcnn-2018">GG-CNN</a>、<a href="../#/papers?kind=paper&amp;target=pub-grconvnet-2019">GR-ConvNet</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-10</strong></td>
+<td><a href="../#/post/6d-grasp-detection-contact-graspnet-anygrasp" class="wikilink" data-wikilink="post:6d-grasp-detection-contact-graspnet-anygrasp">六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp</a></td>
+<td>SE(3) 抓取候选、碰撞与可达性、平面 vs 空间选型</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-contact-graspnet-2021">Contact-GraspNet</a>、<a href="../#/papers?kind=paper&amp;target=pub-graspnet-1b-2020">GraspNet</a>、<a href="../#/papers?kind=paper&amp;target=pub-anygrasp-2023">AnyGrasp</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-11</strong></td>
+<td><a href="../#/post/open-vocabulary-robotic-manipulation" class="wikilink" data-wikilink="post:open-vocabulary-robotic-manipulation">开放词汇机器人操作：从视觉语言感知到任务级抓取</a></td>
+<td>Grounded SAM + 空间约束、CLIPort、VoxPoser、OK-Robot</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-cliport-2021">CLIPort</a>、<a href="../#/papers?kind=paper&amp;target=pub-voxposer-2023">VoxPoser</a>、<a href="../#/papers?kind=paper&amp;target=pub-ok-robot-2024">OK-Robot</a></td>
+</tr>
+<tr>
+<td align="center"><strong>R2-12</strong></td>
+<td><a href="../#/post/robot-visual-grasping-ur5-system-design" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">视觉抓取系统工程实践：UR5、固定相机与闭环执行</a></td>
+<td>Eye-to-Hand 变换链、MoveIt 2、IBVS/PBVS 与安全边界</td>
+<td><a href="../#/papers?kind=paper&amp;target=pub-visual-servoing-2006">Visual Servoing</a></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>2. 模块化视觉抓取 vs 端到端 VLA</h2>
+<p>在 R1 系列的 <a href="../#/post/vla-evolution-rt1-to-pi07" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA模型技术演进</a> 与 <a href="../#/post/vla-architecture-vision-llm-action-head" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">VLA架构解析</a> 中，端到端 VLA 直接把图像和文本映射为机器人关节或末端增量动作；而本系列讨论的<strong>模块化视觉操作管线</strong>则将问题显式拆解为标定、分割、深度/点云、抓取检测与运动规划。二者并非互相取代，而是工程权衡不同：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>模块化视觉抓取管线</th>
+<th>端到端 VLA（如 OpenVLA / π₀ / FP3）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>几何精度与可追溯性</strong></td>
+<td>高；内参、手眼矩阵、碰撞体积与 IK 均可独立标定和单步排查</td>
+<td>依赖隐式表征对齐；相机位姿变化往往需要微调或重采演示</td>
+</tr>
+<tr>
+<td><strong>泛化方式</strong></td>
+<td>复用开放词汇视觉基础模型（Grounding DINO / SAM 3 / AnyGrasp）实现零样本目标定位</td>
+<td>依赖跨本体大规模轨迹预训练（OXE / DROID）与动作分块流匹配</td>
+</tr>
+<tr>
+<td><strong>安全与工业可验证性</strong></td>
+<td>MoveIt 2 碰撞检测、关节限位与力控保护边界清晰，易过产线验收</td>
+<td>输出为连续动作序列，仍需外置底层安全控制器与力矩限幅</td>
+</tr>
+<tr>
+<td><strong>非刚体/灵巧操作</strong></td>
+<td>弱于端到端策略（缺少连续接触状态闭环表征）</td>
+<td>更适合折布、倒水、插拔等难以用刚体位姿描述的灵巧任务</td>
+</tr>
+<tr>
+<td><strong>典型融合方向</strong></td>
+<td>用 VLA/3D 策略（如 <a href="../#/papers?kind=paper&amp;target=pub-fp3-2025">FP3</a>）处理接触阶段，用模块化几何做全局可达性与碰撞约束</td>
+<td>将模块化感知输出（掩膜、关键点、子目标）作为 VLA 条件上下文</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>3. 核心数学主线与误差传递视角</h2>
+<p>无论采用哪种上层算法，物理执行误差始终受最薄弱环节约束。在固定顶部相机（Eye-to-Hand）抓取场景中，单帧感知到末端位姿的传播链路可写为：</p>
+<pre><code class="language-text">像素误差 (δu, δv) + 深度误差 δZ
+    ──[K⁻¹ 反投影]──► 相机系位置误差 δp_cam
+    ──[手眼外参 δT_base_camera]──► 基座系抓取位姿误差 δT_base_grasp
+    ──[夹爪偏置 T_grasp_tcp + 运动学/控制误差]──► 实际接触偏差 δp_contact
+</code></pre>
+<p>因此，<strong>不能把“网络 mAP 高”或“抓取分数 s = 0.95”直接等同于物理成功率</strong>；必须把相机去畸变、度量深度有效性、点云离群点过滤、运动学可达性与视觉伺服闭环放在同一误差预算里评估。</p>
+<hr>
+<h2>4. 开源技术资源全景（R2 新增 28 项，核实日期 2026-12-02）</h2>
+<p>下表仅收录<strong>外部开源工具、基础模型与公开数据集</strong>（与 R1 的 27 项资源去重，不把外部项目伪装为本站作者自研成果；未确认到明确许可证文本的条目统一标注 <code>UNKNOWN</code>）：</p>
+<h3>4.1 相机、点云与三维视觉基础设施</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>资源名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方地址与对应论文</th>
+<th>许可证与开放范围（2026-12-02）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OpenCV</strong></td>
+<td>视觉与标定库</td>
+<td>OpenCV.org</td>
+<td>棋盘格内参标定、PnP、<code>calibrateHandEye</code>、图像处理</td>
+<td><a href="https://opencv.org/" target="_blank" rel="noopener noreferrer">opencv.org</a> · <a href="../#/papers?kind=paper&amp;target=pub-zhang-calib-2000">Zhang 2000</a></td>
+<td>Apache 2.0（4.5+ 版本）</td>
+</tr>
+<tr>
+<td><strong>Open3D</strong></td>
+<td>三维几何库</td>
+<td>Intel / ISL</td>
+<td>点云滤波、法向估计、RANSAC、ICP 配准与网格处理</td>
+<td><a href="https://www.open3d.org/" target="_blank" rel="noopener noreferrer">open3d.org</a> · <a href="../#/papers?kind=paper&amp;target=pub-open3d-2018">论文</a></td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><strong>librealsense (RealSense SDK)</strong></td>
+<td>RGB-D 驱动 SDK</td>
+<td>Intel</td>
+<td>D400 系列深度流、对齐深度图与相机内参读取</td>
+<td><a href="https://github.com/IntelRealSense/librealsense" target="_blank" rel="noopener noreferrer">librealsense</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>PointNet / PointNet++</strong></td>
+<td>点云网络参考实现</td>
+<td>Stanford</td>
+<td>点云分类、部件分割与三维特征编码基础骨干</td>
+<td><a href="https://github.com/charlesq34/pointnet2" target="_blank" rel="noopener noreferrer">pointnet2</a> · <a href="../#/papers?kind=paper&amp;target=pub-pointnet2-2017">PointNet++</a></td>
+<td>MIT</td>
+</tr>
+</tbody></table></div>
+<h3>4.2 目标检测、开放词汇与分割模型</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>资源名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方地址与对应论文</th>
+<th>许可证与开放范围（2026-12-02）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ultralytics YOLO</strong></td>
+<td>实时检测框架</td>
+<td>Ultralytics</td>
+<td>工业固定类别高速目标检测与实例分割</td>
+<td><a href="https://github.com/ultralytics/ultralytics" target="_blank" rel="noopener noreferrer">ultralytics</a> · <a href="../#/papers?kind=paper&amp;target=pub-yolo-2015">YOLO</a></td>
+<td>AGPL-3.0（闭源商业需购企业授权）</td>
+</tr>
+<tr>
+<td><strong>DETR</strong></td>
+<td>Transformer 检测</td>
+<td>Meta AI</td>
+<td>无锚框集合预测目标检测基线</td>
+<td><a href="https://github.com/facebookresearch/detr" target="_blank" rel="noopener noreferrer">detr</a> · <a href="../#/papers?kind=paper&amp;target=pub-detr-2020">论文</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>Grounding DINO</strong></td>
+<td>开放集检测</td>
+<td>IDEA-Research</td>
+<td>基于自然语言短语的零样本边界框检测</td>
+<td><a href="https://github.com/IDEA-Research/GroundingDINO" target="_blank" rel="noopener noreferrer">GroundingDINO</a> · <a href="../#/papers?kind=paper&amp;target=pub-grounding-dino-2023">论文</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>Segment Anything (SAM)</strong></td>
+<td>提示分割</td>
+<td>Meta AI</td>
+<td>点/框提示零样本图像掩膜生成</td>
+<td><a href="https://github.com/facebookresearch/segment-anything" target="_blank" rel="noopener noreferrer">segment-anything</a> · <a href="../#/papers?kind=paper&amp;target=pub-sam-2023">论文</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>SAM 2</strong></td>
+<td>图像/视频分割</td>
+<td>Meta AI</td>
+<td>流式记忆视频目标分割与交互掩膜传播</td>
+<td><a href="https://github.com/facebookresearch/sam2" target="_blank" rel="noopener noreferrer">sam2</a> · <a href="../#/papers?kind=paper&amp;target=pub-sam2-2024">论文</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>SAM 3</strong></td>
+<td>概念分割</td>
+<td>Meta AI</td>
+<td>名词短语与样例提示的可提示概念分割（PCS）</td>
+<td><a href="https://github.com/facebookresearch/sam3" target="_blank" rel="noopener noreferrer">sam3</a> · <a href="../#/papers?kind=paper&amp;target=pub-sam3-2025">论文</a></td>
+<td>代码/权重条款以仓库发布为准（商业前核查）</td>
+</tr>
+<tr>
+<td><strong>Grounded-Segment-Anything</strong></td>
+<td>组合开放感知</td>
+<td>IDEA-Research</td>
+<td>Grounding DINO + SAM 端到端文本到掩膜流水线</td>
+<td><a href="https://github.com/IDEA-Research/Grounded-Segment-Anything" target="_blank" rel="noopener noreferrer">Grounded-SAM</a> · <a href="../#/papers?kind=paper&amp;target=pub-grounded-sam-2024">论文</a></td>
+<td>Apache 2.0（底层各子模型各自遵循其协议）</td>
+</tr>
+</tbody></table></div>
+<h3>4.3 深度估计、多视图几何与 6-DoF 位姿</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>资源名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方地址与对应论文</th>
+<th>许可证与开放范围（2026-12-02）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Depth Anything V2</strong></td>
+<td>单目深度估计</td>
+<td>HKU / TikTok</td>
+<td>相对深度与微调度量深度（25M–1.3B）</td>
+<td><a href="https://github.com/DepthAnything/Depth-Anything-V2" target="_blank" rel="noopener noreferrer">Depth-Anything-V2</a> · <a href="../#/papers?kind=paper&amp;target=pub-depth-anything-v2-2024">论文</a></td>
+<td>代码与 Small 权重 Apache 2.0；Base/Large/Giant 为 CC BY-NC 4.0</td>
+</tr>
+<tr>
+<td><strong>Depth Anything 3</strong></td>
+<td>任意视图几何</td>
+<td>ByteDance Seed</td>
+<td>任意视角深度与相机位姿联合恢复</td>
+<td><a href="https://github.com/ByteDance-Seed/Depth-Anything-3" target="_blank" rel="noopener noreferrer">Depth-Anything-3</a> · <a href="../#/papers?kind=paper&amp;target=pub-depth-anything-3-2025">论文</a></td>
+<td>Apache 2.0（部分权重另随模型条款）</td>
+</tr>
+<tr>
+<td><strong>UniDepth</strong></td>
+<td>通用度量深度</td>
+<td>ETH Zürich</td>
+<td>无已知内参的单目度量深度与相机射线估计</td>
+<td><a href="https://github.com/lpiccinelli-eth/UniDepth" target="_blank" rel="noopener noreferrer">UniDepth</a> · <a href="../#/papers?kind=paper&amp;target=pub-unidepth-2024">论文</a></td>
+<td>CC BY-NC 4.0（非商用）</td>
+</tr>
+<tr>
+<td><strong>DUSt3R</strong></td>
+<td>双视图点图重建</td>
+<td>Naver Labs Europe</td>
+<td>无标定图像对的稠密三维点图与位姿回归</td>
+<td><a href="https://github.com/naver/dust3r" target="_blank" rel="noopener noreferrer">dust3r</a> · <a href="../#/papers?kind=paper&amp;target=pub-dust3r-2023">论文</a></td>
+<td>CC BY-NC-SA 4.0（非商用）</td>
+</tr>
+<tr>
+<td><strong>MASt3R</strong></td>
+<td>三维匹配基础模型</td>
+<td>Naver Labs Europe</td>
+<td>结合三维几何先验的稠密局部特征匹配</td>
+<td><a href="https://github.com/naver/mast3r" target="_blank" rel="noopener noreferrer">mast3r</a> · <a href="../#/papers?kind=paper&amp;target=pub-mast3r-2024">论文</a></td>
+<td>CC BY-NC-SA 4.0（非商用）</td>
+</tr>
+<tr>
+<td><strong>VGGT</strong></td>
+<td>多视图前馈几何</td>
+<td>Meta AI / Oxford VGG</td>
+<td>单次前馈联合输出多视角相机、深度与点图</td>
+<td><a href="https://github.com/facebookresearch/vggt" target="_blank" rel="noopener noreferrer">vggt</a> · <a href="../#/papers?kind=paper&amp;target=pub-vggt-2025">论文</a></td>
+<td>代码 BSD/MIT 类；权重另遵循模型许可（商用前核查）</td>
+</tr>
+<tr>
+<td><strong>MegaPose</strong></td>
+<td>6D 位姿估计</td>
+<td>Inria / Willow</td>
+<td>基于渲染-对比的未知物体 6-DoF 位姿估计</td>
+<td><a href="https://github.com/megapose6d/megapose6d" target="_blank" rel="noopener noreferrer">megapose6d</a> · <a href="../#/papers?kind=paper&amp;target=pub-megapose-2022">论文</a></td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td><strong>FoundationPose</strong></td>
+<td>统一 6D 位姿/跟踪</td>
+<td>NVIDIA</td>
+<td>支持 CAD 有模型与少视图无模型的 6D 位姿与跟踪</td>
+<td><a href="https://github.com/NVlabs/FoundationPose" target="_blank" rel="noopener noreferrer">FoundationPose</a> · <a href="../#/papers?kind=paper&amp;target=pub-foundationpose-2023">论文</a></td>
+<td>NVIDIA Source Code License（非商用研究）</td>
+</tr>
+</tbody></table></div>
+<h3>4.4 抓取检测、开放词汇操作、基准数据集与机械臂驱动</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>资源名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方地址与对应论文</th>
+<th>许可证与开放范围（2026-12-02）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GG-CNN</strong></td>
+<td>平面抓取网络</td>
+<td>QUT / ACRV</td>
+<td>轻量全卷积深度图闭环抓取预测（~50 Hz）</td>
+<td><a href="https://github.com/dougsm/ggcnn" target="_blank" rel="noopener noreferrer">ggcnn</a> · <a href="../#/papers?kind=paper&amp;target=pub-ggcnn-2018">论文</a></td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td><strong>GR-ConvNet</strong></td>
+<td>平面抓取网络</td>
+<td>RIT / MVRL</td>
+<td>残差生成式 RGB-D 对称抓取检测</td>
+<td><a href="https://github.com/skumra/robotic-grasping" target="_blank" rel="noopener noreferrer">robotic-grasping</a> · <a href="../#/papers?kind=paper&amp;target=pub-grconvnet-2019">论文</a></td>
+<td>MIT（代码）；依赖训练数据集条款</td>
+</tr>
+<tr>
+<td><strong>Contact-GraspNet</strong></td>
+<td>6-DoF 点云抓取</td>
+<td>NVIDIA / DLR</td>
+<td>基于观察接触点的杂乱场景 6-DoF 抓取生成</td>
+<td><a href="https://github.com/NVlabs/contact_graspnet" target="_blank" rel="noopener noreferrer">contact_graspnet</a> · <a href="../#/papers?kind=paper&amp;target=pub-contact-graspnet-2021">论文</a></td>
+<td>NVIDIA Source Code License（非商用研究）</td>
+</tr>
+<tr>
+<td><strong>CLIPort</strong></td>
+<td>语言条件操作</td>
+<td>UW / NVIDIA</td>
+<td>CLIP 语义 + Transporter 空间等变桌面操作</td>
+<td><a href="https://github.com/cliport/cliport" target="_blank" rel="noopener noreferrer">cliport</a> · <a href="../#/papers?kind=paper&amp;target=pub-cliport-2021">论文</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>VoxPoser</strong></td>
+<td>三维价值图操作</td>
+<td>Stanford</td>
+<td>LLM + VLM 合成三维可组合价值图轨迹规划</td>
+<td><a href="https://github.com/huangwl18/VoxPoser" target="_blank" rel="noopener noreferrer">VoxPoser</a> · <a href="../#/papers?kind=paper&amp;target=pub-voxposer-2023">论文</a></td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><strong>OK-Robot</strong></td>
+<td>开放词汇移动抓取</td>
+<td>NYU / Meta</td>
+<td>模块化组合 VLM 与 AnyGrasp 的家庭零样本抓取</td>
+<td><a href="https://github.com/ok-robot/ok-robot" target="_blank" rel="noopener noreferrer">ok-robot</a> · <a href="../#/papers?kind=paper&amp;target=pub-ok-robot-2024">论文</a></td>
+<td>MIT（依赖模型各自协议）</td>
+</tr>
+<tr>
+<td><strong>Universal_Robots_ROS2_Driver</strong></td>
+<td>UR 机械臂 ROS 2 驱动</td>
+<td>Universal Robots</td>
+<td>UR3/UR5/UR10 等机械臂 ROS 2 <code>ros2_control</code> 硬件接口</td>
+<td><a href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver" target="_blank" rel="noopener noreferrer">Universal_Robots_ROS2_Driver</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>BOP Benchmark</strong></td>
+<td>6D 位姿评测基准</td>
+<td>BOP / CTU</td>
+<td>6D 物体位姿统一评测协议（VSD/MSSD/MSPD）与多数据集集合</td>
+<td><a href="https://github.com/thodan/bop_toolkit" target="_blank" rel="noopener noreferrer">bop_toolkit</a></td>
+<td>工具链 MIT；各子数据集协议不一（含 CC BY 4.0 / CC BY-NC-SA 4.0）</td>
+</tr>
+<tr>
+<td><strong>Cornell Grasping Dataset</strong></td>
+<td>平面抓取数据集</td>
+<td>Cornell University</td>
+<td>1035 张 RGB-D 图像的 2D 抓取矩形基准</td>
+<td><a href="https://pr.cs.cornell.edu/grasping/rect_data/data.php" target="_blank" rel="noopener noreferrer">Cornell Dataset</a></td>
+<td><code>UNKNOWN</code>（历史学术页发布，无正式标准开源许可证文本）</td>
+</tr>
+<tr>
+<td><strong>Jacquard Dataset</strong></td>
+<td>平面抓取数据集</td>
+<td>LIRIS, CNRS</td>
+<td>54k+ 仿真合成 RGB-D 场景与自动抓取标注</td>
+<td><a href="https://jacquard.liris.cnrs.fr/" target="_blank" rel="noopener noreferrer">jacquard.liris.cnrs.fr</a></td>
+<td>学术与非商用 EULA（需机构邮箱签署协议且禁止再分发）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>5. 与站内交互式实验室及 R1 知识的关联</h2>
+<ul>
+<li><strong>交互实验室</strong>：学习本系列时可对照站内数学实验进行数值验证：<a href="../#/lab/hand-eye-calibration">手眼标定与三维坐标变换实验室</a>、<a href="../#/lab/robot-2r">二连杆机器人运动学实验室</a>、<a href="../#/lab/kalman-filter">卡尔曼滤波实验室</a>、<a href="../#/lab/path-planning">A*/Dijkstra 路径规划实验室</a>、<a href="../#/lab/motion-profile">梯形与 S 曲线运动规划实验室</a> 与 <a href="../#/lab/pid-control">PID 控制系统实验室</a>。</li>
+<li><strong>承上启下文章</strong>：<a href="../#/post/robotics-embodied-ai-panorama" class="wikilink" data-wikilink="post:robotics-embodied-ai-panorama">机器人技术全景：从传统控制到具身智能</a>、<a href="../#/post/robot-grasping-survey" class="wikilink" data-wikilink="post:robot-grasping-survey">机械臂抓取技术：从解析法到学习方法</a>、<a href="../#/post/visual-grasping-graspnet-anygrasp-hand-eye" class="wikilink" data-wikilink="post:visual-grasping-graspnet-anygrasp-hand-eye">从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</a>、<a href="../#/post/droid-slam-to-vggt-slam-learned-3d" class="wikilink" data-wikilink="post:droid-slam-to-vggt-slam-learned-3d">从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</a>。</li>
+</ul>
+<p>感知与经典规划跑通后，可按<a href="../#/post/robot-policy-learning-roadmap" class="wikilink" data-wikilink="post:robot-policy-learning-roadmap">R3 学习路线</a>比较训练策略。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-policy-learning-roadmap.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人策略学习技术全景与学习路线</span></a>
+      <a class="post-nav-item post-nav-next" href="robotics-embodied-ai-panorama.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人技术全景：从传统控制到具身智能</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-perception-manipulation-panorama">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

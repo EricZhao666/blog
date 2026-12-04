@@ -123,7 +123,7 @@ GROUPS = {
         'test21', 'test22', 'test23', 'test25', 'test26', 'test27',
         'test28', 'test29', 'test30', 'test31', 'test33', 'test34',
         'test45', 'split-check', 'image-check', 'content-check', 'feed-check',
-        'content-links', 'robot-learning-content',
+        'content-links', 'robot-learning-content', 'static-posts-check',
     ],
     'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade'],
     'browser': [
@@ -133,6 +133,7 @@ GROUPS = {
         'ui-refresh', 'performance-accessibility', 'robot-kinematics', 'pid-control',
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
         'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
+        'static-posts-seo',
     ],
     'lab': ['robot-math', 'robot-kinematics', 'pid-math', 'pid-control', 'oee-math', 'oee-analysis',
             'spc-math', 'spc-analysis', 'kalman-math', 'kalman-filter',
@@ -247,6 +248,10 @@ TESTS = [
      'pass_marker': 'OK:'},
     {'name': 'feed-check', 'file': 'gen_feed.py', 'kind': 'python', 'args': ['--check'],
      'desc': 'B6C：RSS 产物与数据一致（--check）', 'pass_marker': 'OK:'},
+    {'name': 'static-posts-check', 'file': 'scripts/check_static_posts.py', 'kind': 'python',
+     'args': ['--check'],
+     'desc': 'M2A：静态文章页一致性（正文哈希/产物哈希/SPA 映射/sitemap 无重复）',
+     'pass_marker': 'OK:'},
     {'name': 'browser', 'file': 'tests/browser/sw.spec.js', 'kind': 'browser',
      'desc': 'B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量'},
     {'name': 'sw-consistency', 'file': 'tests/browser/sw-consistency.spec.js', 'kind': 'browser',
@@ -339,6 +344,8 @@ TESTS = [
      'desc': 'B9B2：图谱与反向链接浏览器验收（WikiLink 渲染/未解析/反向链接/筛选搜索/缩放平移/键盘列表/390px/深色/离线/降级/快速路由/三引擎）'},
     {'name': 'robot-learning-content', 'file': 'tests/browser/robot-learning-content.spec.js', 'kind': 'browser',
      'desc': 'Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索'},
+    {'name': 'static-posts-seo', 'file': 'tests/browser/static-posts-seo.spec.js', 'kind': 'browser',
+     'desc': 'M2A：静态文章 SEO（原始 HTML/无 JS 阅读/canonical/OG/JSON-LD/sitemap/SPA 互通/幂等/未重建失败/SW 离线）'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。">
+  <title>机器人技术全景：从传统控制到具身智能 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人技术全景：从传统控制到具身智能 · Eric's Notebook">
+  <meta property="og:description" content="机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人技术全景：从传统控制到具身智能 · Eric's Notebook">
+  <meta name="twitter:description" content="机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人技术全景：从传统控制到具身智能","description":"机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"zh-CN","keywords":"机器人, 具身智能, VLA, SLAM, 技术笔记","articleSection":"机器人与具身智能系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人技术全景：从传统控制到具身智能</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月1日</span>
+          <span class="meta-item">⏱ 14 分钟阅读</span>
+          <span class="meta-item">📚 机器人与具身智能系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>过去半个世纪，工业机器人靠“高精度结构化环境 + 离线示教轨迹 + 经典伺服控制”建立了现代制造业底座；而近五年兴起的**具身智能（Embodied AI）**与 <strong>Vision-Language-Action（VLA）</strong>，则试图把大模型的语义泛化、多传感器 SLAM 的三维空间理解、学习型动作生成与传统实时控制连接成一条可工程落地的完整闭环。</p>
+<p>本文作为站内机器人与具身智能方向的<strong>知识导航入口</strong>，建立从底层感知到系统集成的<strong>六层技术体系（A–F）</strong>，并在文末收录经核实的 <strong>27 项核心开源技术资源目录</strong>（检索核实日期：2026-12-01）。</p>
+<h2>1. 研究背景与问题定义</h2>
+<h3>1.1 传统自动化 vs 具身智能的数学本质差异</h3>
+<p>在经典机器人控制体系中，环境状态 <code>s_env</code> 与目标位姿 <code>T_target</code> 被假定为事先已知且高度可重复，控制律围绕标称动力学与几何模型设计：</p>
+<pre><code class="language-text">传统分层控制闭环：
+  已知CAD/标定坐标 ──► 运动规划 q*(t) ──► PID / 计算力矩 / 阻抗控制 τ(t) ──► 机器人本体
+</code></pre>
+<p>而在开放半结构化环境中，机器人无法预先知道物体形状、摆放位姿、光照干扰或任务语义，必须在<strong>部分可观测马尔可夫决策过程（POMDP）<strong>与</strong>几何不确定性</strong>下完成“感知—认知—行动—控制”一体化闭环：</p>
+<pre><code class="language-text">给定多模态观测序列 o_{&lt;=t} (RGB-D / LiDAR / IMU / 力矩 / 关节角 q_t) 与自然语言指令 l：
+1. 空间状态估计：p(T_{W,B}^t, Map | o_{&lt;=t})                （SLAM / 3D 重建 / 手眼标定）
+2. 技能与策略生成：p(A_{t:t+H} | o_{&lt;=t}, T_{W,B}^t, l)       （VLA / World-Action Model / 抓取）
+3. 底层安全与伺服跟踪：u_t = SafetyFilter( Ctrl(A_t, q_t, F_ext) ) （运动规划 / 力控 / 硬实时保护）
+</code></pre>
+<h2>2. 六层机器人技术知识体系（A–F）与站内导航</h2>
+<pre><code class="language-text">┌─────────────────────────────────────────────────────────────────────────┐
+│ F. 系统集成与工程验证（ROS2 / MoveIt2 / Nav2 / Sim-to-Real / 工业产线）     │
+├─────────────────────────────────────────────────────────────────────────┤
+│ E. 数据、训练及评测（OXE / DROID / LeRobot / LIBERO / EgoScale / 评测协议） │
+├─────────────────────────────────────────────────────────────────────────┤
+│ D. 运动规划与控制（正逆运动学 / PID / 轨迹规划 / S曲线 / 阻抗导纳力控）       │
+├─────────────────────────────────────────────────────────────────────────┤
+│ C. 技能及动作生成（ACT / Diffusion / Flow Matching / GraspNet / AnyGrasp）│
+├─────────────────────────────────────────────────────────────────────────┤
+│ B. 认知与任务决策（VLA 演进 / 双系统架构 / 记忆 MemoryVLA / World-Action）  │
+├─────────────────────────────────────────────────────────────────────────┤
+│ A. 感知与空间理解（ORB-SLAM3 / VINS / LIO-SAM / FAST-LIO2 / VGGT-SLAM）  │
+└─────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>A. 感知与空间理解</h3>
+<p>解决“机器人在哪、周围三维几何与语义是什么”：</p>
+<ul>
+<li>全景与前端基石：<a href="../#/post/slam-overview-filtering-to-graph" class="wikilink" data-wikilink="post:slam-overview-filtering-to-graph">SLAM技术全景：从滤波到图优化</a>、<a href="../#/post/visual-slam-frontend" class="wikilink" data-wikilink="post:visual-slam-frontend">视觉SLAM前端：特征提取与匹配</a>、<a href="../#/post/deep-learning-in-slam" class="wikilink" data-wikilink="post:deep-learning-in-slam">深度学习在SLAM中的应用</a></li>
+<li>视觉惯性定位：<a href="../#/post/orb-slam3-vins-mono-visual-inertial" class="wikilink" data-wikilink="post:orb-slam3-vins-mono-visual-inertial">ORB-SLAM3、VINS-Mono与视觉惯性定位</a></li>
+<li>激光惯性定位：<a href="../#/post/fast-lio2-vs-lio-sam-math-architecture" class="wikilink" data-wikilink="post:fast-lio2-vs-lio-sam-math-architecture">FAST-LIO2与LIO-SAM的数学及系统架构对比</a></li>
+<li>多传感器紧耦合：<a href="../#/post/lvi-sam-and-fast-livo2-tightly-coupled" class="wikilink" data-wikilink="post:lvi-sam-and-fast-livo2-tightly-coupled">LVI-SAM与FAST-LIVO2：多传感器紧耦合</a></li>
+<li>学习型三维空间感知：<a href="../#/post/droid-slam-to-vggt-slam-learned-3d" class="wikilink" data-wikilink="post:droid-slam-to-vggt-slam-learned-3d">从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</a></li>
+<li>交互实验：<a href="../#/lab/kalman-filter">卡尔曼滤波与传感器融合实验室</a></li>
+</ul>
+<h3>B. 认知与任务决策</h3>
+<p>解决“如何把自然语言意图、历史记忆与物理因果推演转化为技能策略”：</p>
+<ul>
+<li>领域概览与演进：<a href="../#/post/embodied-ai-notes" class="wikilink" data-wikilink="post:embodied-ai-notes">具身智能：让AI真正"住进"物理世界</a>、<a href="../#/post/vla-model-intro" class="wikilink" data-wikilink="post:vla-model-intro">VLA模型入门：从RT-1到OpenVLA</a>、<a href="../#/post/vla-evolution-rt1-to-pi07" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA模型技术演进：从RT-1到π₀.₇</a></li>
+<li>模型内部解构：<a href="../#/post/vla-architecture-vision-llm-action-head" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">VLA架构解析：视觉编码器、语言骨干与Action Head</a></li>
+<li>世界模型与长短期记忆：<a href="../#/post/world-models-and-world-action-models" class="wikilink" data-wikilink="post:world-models-and-world-action-models">World Model、World-Action Model与具身智能</a></li>
+<li>强化学习基础：<a href="../#/post/rl-from-mdp-to-ppo" class="wikilink" data-wikilink="post:rl-from-mdp-to-ppo">强化学习入门：从MDP到PPO</a>、<a href="../#/post/rl-robot-control" class="wikilink" data-wikilink="post:rl-robot-control">强化学习在机器人控制中的应用</a></li>
+</ul>
+<h3>C. 技能及动作生成</h3>
+<p>解决“如何在高维连续空间高效生成多模态、可接触的操作动作”：</p>
+<ul>
+<li>动作生成数学原理：<a href="../#/post/action-generation-act-diffusion-flow" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy与Flow Matching动作生成原理</a></li>
+<li>视觉抓取与坐标打通：<a href="../#/post/robot-grasping-survey" class="wikilink" data-wikilink="post:robot-grasping-survey">机械臂抓取技术：从解析法到学习方法</a>、<a href="../#/post/visual-grasping-graspnet-anygrasp-hand-eye" class="wikilink" data-wikilink="post:visual-grasping-graspnet-anygrasp-hand-eye">从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</a></li>
+<li>关联课程与实验：<a href="../#/course/%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%A6%7CGRCNN-%E6%8A%93%E5%8F%96%E6%A3%80%E6%B5%8B">GRCNN 抓取检测</a>、<a href="../#/lab/hand-eye-calibration">手眼标定与三维坐标变换实验室</a></li>
+</ul>
+<h3>D. 运动规划与控制</h3>
+<p>解决“如何以硬实时节拍安全、平滑、柔顺地驱动关节与执行器”：</p>
+<ul>
+<li>站内基础笔记：<a href="../#/post/robotics-textbook-notes" class="wikilink" data-wikilink="post:robotics-textbook-notes">《机器人学导论》重点梳理</a>、<a href="../#/post/arm-trajectory-planning" class="wikilink" data-wikilink="post:arm-trajectory-planning">机械臂轨迹规划简述</a>、<a href="../#/post/force-compliance-control" class="wikilink" data-wikilink="post:force-compliance-control">机械臂力控与柔顺控制</a></li>
+<li>关联课程：<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96-(CS422)">机器人与自动化 (CS422)</a>、<a href="../#/course/%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%A6%7CMECH7010-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6">MECH7010 机器人学</a></li>
+<li>交互实验：<a href="../#/lab/robot-2r">二连杆机器人运动学</a>、<a href="../#/lab/pid-control">PID 控制系统</a>、<a href="../#/lab/path-planning">A* / Dijkstra 路径规划</a>、<a href="../#/lab/motion-profile">梯形与七段 S 曲线</a></li>
+</ul>
+<h3>E. 数据、训练及评测</h3>
+<p>解决“数据从哪来、怎么混合归一化、如何在公平协议下验证真机泛化”：</p>
+<ul>
+<li>数据底座：<a href="../#/post/robot-training-data-oxe-droid-lerobot" class="wikilink" data-wikilink="post:robot-training-data-oxe-droid-lerobot">机器人训练数据体系：Open X-Embodiment、DROID与LeRobot</a></li>
+<li>评测体系：<a href="../#/post/evaluating-vla-benchmarks-generalization-real-robot" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">如何正确评价VLA：Benchmark、泛化与真实机器人验证</a></li>
+<li>过程监控实验：<a href="../#/lab/oee-analysis">OEE 生产效率分析</a>、<a href="../#/lab/spc-analysis">SPC 统计过程控制</a></li>
+</ul>
+<h3>F. 系统集成与工程验证</h3>
+<p>解决“实验室策略如何跨过 Sim-to-Real、工业通信、多车调度与产线安全门禁”：</p>
+<ul>
+<li>站内工程文章：<a href="../#/post/sim-to-real-gap" class="wikilink" data-wikilink="post:sim-to-real-gap">Sim-to-Real Gap：具身智能落地的最后一公里</a>、<a href="../#/post/vla-industrial-challenges" class="wikilink" data-wikilink="post:vla-industrial-challenges">VLA模型在工业场景的落地挑战与思考</a>、<a href="../#/post/industrial-protocols-notes" class="wikilink" data-wikilink="post:industrial-protocols-notes">工业通信协议实战笔记</a>、<a href="../#/post/smart-production-line" class="wikilink" data-wikilink="post:smart-production-line">从传统产线到智能产线</a>、<a href="../#/post/digital-twin-manufacturing" class="wikilink" data-wikilink="post:digital-twin-manufacturing">数字孪生在产线中的应用</a></li>
+<li>调度与系统实验：<a href="../#/lab/agv-scheduling">AGV/RGV 动态调度实验室</a></li>
+</ul>
+<h2>3. 核心算法与数据流闭环示意（概念示例，未运行）</h2>
+<pre><code class="language-python"># 概念示例伪代码（未运行）：六层闭环的最小系统主循环
+def embodied_control_tick(sensors, instruction, slam_est, vla_policy, safety_ctrl):
+    # A 感知层：高频里程计/点云地图位姿估计
+    T_world_base = slam_est.update(sensors.imu, sensors.camera_or_lidar)
+    # B+C 认知与动作生成层（低频或异步：5-50 Hz）
+    action_chunk = vla_policy.predict_chunk(
+        images=sensors.rgb_views,
+        proprio=sensors.joint_pos,
+        instruction=instruction,
+        pose_context=T_world_base
+    )
+    # D+F 运动规划、力控与工业安全硬限幅层（高频：200-1000 Hz）
+    safe_cmd = safety_ctrl.filter_and_track(
+        target_chunk=action_chunk,
+        joint_state=sensors.joint_state,
+        wrench=sensors.ft_sensor
+    )
+    return safe_cmd
+</code></pre>
+<h2>4. 开源技术资源全景清单（27 项，检索核实日期：2026-12-01）</h2>
+<blockquote>
+<p><strong>口径说明</strong>：下表全部为第三方开源项目、数据集、仿真基准或公开研究框架（非博客作者个人工程作品）。列表严格区分<strong>开源代码（Open Code）</strong>、<strong>开放权重（Open Weights）</strong>、<strong>公开技术报告（Public Tech Report）<strong>与</strong>非商用/受控授权（Non-Commercial / Gated SDK）</strong>，不将演示报告写成已完全开放商用权重。</p>
+</blockquote>
+<h3>4.1 机器人策略与 VLA 框架（9 项）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方链接与对应论文</th>
+<th>许可证与开放范围（2026-12-01）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OpenVLA &amp; OpenVLA-OFT</strong></td>
+<td>VLA 模型/微调</td>
+<td>Stanford / UC Berkeley 等</td>
+<td>7B 开源 VLA 及并行连续高效微调</td>
+<td><a href="https://github.com/openvla/openvla" target="_blank" rel="noopener noreferrer">openvla</a> · <a href="https://github.com/moojink/openvla-oft" target="_blank" rel="noopener noreferrer">openvla-oft</a> · <a href="../#/papers?kind=paper&amp;target=paper-74">OpenVLA</a> · <a href="../#/papers?kind=paper&amp;target=pub-openvla-oft-2025">OFT</a></td>
+<td>代码 MIT；权重公开（继承 Llama-2 社区协议）</td>
+</tr>
+<tr>
+<td><strong>openpi</strong></td>
+<td>VLA 框架/权重</td>
+<td>Physical Intelligence</td>
+<td>π₀、π₀-FAST、π₀.₅ 推理与微调（含服务端）</td>
+<td><a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener noreferrer">openpi</a> · <a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">π₀</a> · <a href="../#/papers?kind=paper&amp;target=pub-pi05-2025">π₀.₅</a></td>
+<td>代码 Apache 2.0；π₀/π₀.₅ 权重公开（随 Gemma 条款）；π₀.₇ 仅公开报告/API</td>
+</tr>
+<tr>
+<td><strong>LeRobot</strong></td>
+<td>机器人学习框架</td>
+<td>Hugging Face</td>
+<td>PyTorch 数据标准、ACT/Diffusion/SmolVLA 统一训练与真机接入</td>
+<td><a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener noreferrer">lerobot</a> · <a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a></td>
+<td>代码 Apache 2.0；SmolVLA 权重 Apache 2.0（部分社区权重随卡面条款）</td>
+</tr>
+<tr>
+<td><strong>Isaac GR00T</strong></td>
+<td>通用人形 VLA</td>
+<td>NVIDIA</td>
+<td>GR00T N1–N1.7 双系统人形/跨本体 VLA 与微调工具链</td>
+<td><a href="https://github.com/NVIDIA/Isaac-GR00T" target="_blank" rel="noopener noreferrer">Isaac-GR00T</a> · <a href="../#/papers?kind=paper&amp;target=pub-groot-n1-2025">GR00T N1</a></td>
+<td>代码 Apache 2.0；N1.7 权重采用 NVIDIA Open Model License（允许商用微调）</td>
+</tr>
+<tr>
+<td><strong>RDT-1B</strong></td>
+<td>双臂扩散 VLA</td>
+<td>清华大学 TSAIL</td>
+<td>1.2B 双臂统一动作空间 Diffusion Transformer</td>
+<td><a href="https://github.com/thu-ml/RoboticsDiffusionTransformer" target="_blank" rel="noopener noreferrer">RoboticsDiffusionTransformer</a> · <a href="../#/papers?kind=paper&amp;target=pub-rdt1b-2024">论文</a></td>
+<td>开源代码 + 开放权重（MIT）</td>
+</tr>
+<tr>
+<td><strong>Octo</strong></td>
+<td>通用机器人策略</td>
+<td>Octo Team (Berkeley 等)</td>
+<td>27M/93M 块注意力跨本体扩散策略基准</td>
+<td><a href="https://github.com/octo-models/octo" target="_blank" rel="noopener noreferrer">octo</a> · <a href="../#/papers?kind=paper&amp;target=pub-octo-2024">论文</a></td>
+<td>开源代码 + 开放权重（MIT）</td>
+</tr>
+<tr>
+<td><strong>Diffusion Policy</strong></td>
+<td>动作扩散策略</td>
+<td>Columbia / Stanford / TRI</td>
+<td>经典视觉-动作 DDPM/DDIM 滚动时域策略实现</td>
+<td><a href="https://github.com/real-stanford/diffusion_policy" target="_blank" rel="noopener noreferrer">diffusion_policy</a> · <a href="../#/papers?kind=paper&amp;target=pub-diffusion-policy-2023">论文</a></td>
+<td>开源代码（MIT）</td>
+</tr>
+<tr>
+<td><strong>ACT / ALOHA</strong></td>
+<td>动作分块模仿学习</td>
+<td>Stanford / UC Berkeley</td>
+<td>CVAE + Transformer 双臂精细操作与低成本遥操作硬件</td>
+<td><a href="https://github.com/tonyzhaozh/act" target="_blank" rel="noopener noreferrer">act</a> · <a href="../#/papers?kind=paper&amp;target=pub-act-aloha-2023">论文</a></td>
+<td>开源代码与硬件设计（MIT）</td>
+</tr>
+<tr>
+<td><strong>GraspNet &amp; AnyGrasp</strong></td>
+<td>6-DoF/7-DoF 视觉抓取</td>
+<td>上海交通大学 MVIG</td>
+<td>10 亿标注点云抓取基准与时空连续抓取检测 SDK</td>
+<td><a href="https://github.com/graspnet/graspnetAPI" target="_blank" rel="noopener noreferrer">graspnetAPI</a> · <a href="https://github.com/graspnet/anygrasp_sdk" target="_blank" rel="noopener noreferrer">anygrasp_sdk</a> · <a href="../#/papers?kind=paper&amp;target=pub-graspnet-1b-2020">GraspNet</a> · <a href="../#/papers?kind=paper&amp;target=pub-anygrasp-2023">AnyGrasp</a></td>
+<td>graspnetAPI 为 MIT；graspnet-baseline 与数据集限非商用研究；AnyGrasp 为绑定机器指纹的非商用受控 SDK</td>
+</tr>
+</tbody></table></div>
+<h3>4.2 数据集与评测基准（5 项）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方链接与对应论文</th>
+<th>许可证与开放范围（2026-12-01）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Open X-Embodiment</strong></td>
+<td>跨本体数据集</td>
+<td>OXE Collaboration</td>
+<td>1M+ 轨迹、22 本体 RLDS 大规模预训练语料</td>
+<td><a href="https://github.com/google-deepmind/open_x_embodiment" target="_blank" rel="noopener noreferrer">open_x_embodiment</a> · <a href="../#/papers?kind=paper&amp;target=pub-open-x-embodiment-2023">论文</a></td>
+<td>代码 Apache 2.0；子集多为 CC BY 4.0（需逐集核查）</td>
+</tr>
+<tr>
+<td><strong>DROID</strong></td>
+<td>野外操作数据集</td>
+<td>Stanford / Berkeley 等</td>
+<td>76k 轨迹、564 真实场景统一 Franka 工作站数据</td>
+<td><a href="https://github.com/droid-dataset/droid" target="_blank" rel="noopener noreferrer">droid</a> · <a href="../#/papers?kind=paper&amp;target=pub-droid-2024">论文</a></td>
+<td>数据集 CC BY-NC-SA 4.0（非商业）</td>
+</tr>
+<tr>
+<td><strong>LIBERO</strong></td>
+<td>终身学习仿真基准</td>
+<td>UT Austin</td>
+<td>130 个 MuJoCo 操纵任务（Spatial/Object/Goal/100）</td>
+<td><a href="https://github.com/Lifelong-Robot-Learning/LIBERO" target="_blank" rel="noopener noreferrer">LIBERO</a> · <a href="../#/papers?kind=paper&amp;target=pub-libero-2023">论文</a></td>
+<td>代码 MIT；数据集 CC BY 4.0</td>
+</tr>
+<tr>
+<td><strong>RoboCasa</strong></td>
+<td>家庭厨房仿真平台</td>
+<td>UT Austin / NVIDIA</td>
+<td>大规模厨房移动操作场景与合成演示基准</td>
+<td><a href="https://github.com/robocasa/robocasa" target="_blank" rel="noopener noreferrer">robocasa</a></td>
+<td>代码 MIT；资产/数据按对应条款（CC BY 4.0 等）</td>
+</tr>
+<tr>
+<td><strong>CALVIN</strong></td>
+<td>长序列语言指令基准</td>
+<td>Freiburg / Bosch</td>
+<td>PyBullet 下连续 5 任务自然语言操纵评测</td>
+<td><a href="https://github.com/mees/calvin" target="_blank" rel="noopener noreferrer">calvin</a></td>
+<td>开源代码与基准（MIT）</td>
+</tr>
+</tbody></table></div>
+<h3>4.3 SLAM 与三维空间感知系统（8 项）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方链接与对应论文</th>
+<th>许可证与开放范围（2026-12-01）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ORB-SLAM3</strong></td>
+<td>视觉/VI-SLAM</td>
+<td>Univ. of Zaragoza</td>
+<td>单/双目/RGB-D + IMU 多地图 Atlas 完整 SLAM</td>
+<td><a href="https://github.com/UZ-SLAMLab/ORB_SLAM3" target="_blank" rel="noopener noreferrer">ORB_SLAM3</a> · <a href="../#/papers?kind=paper&amp;target=pub-orb-slam3-2020">论文</a></td>
+<td>GPLv3（商业闭源需授权）</td>
+</tr>
+<tr>
+<td><strong>FAST-LIO2</strong></td>
+<td>激光惯性里程计</td>
+<td>HKU MaRS Lab</td>
+<td>直接法 ESIKF + <code>ikd-Tree</code> 高频低漂移 LIO</td>
+<td><a href="https://github.com/hku-mars/FAST_LIO" target="_blank" rel="noopener noreferrer">FAST_LIO</a> · <a href="../#/papers?kind=paper&amp;target=paper-38">论文</a></td>
+<td>GPLv2</td>
+</tr>
+<tr>
+<td><strong>LIO-SAM</strong></td>
+<td>激光惯性 SLAM</td>
+<td>Tixiao Shan 等</td>
+<td>GTSAM 因子图紧耦合 LIO + GPS + 闭环</td>
+<td><a href="https://github.com/TixiaoShan/LIO-SAM" target="_blank" rel="noopener noreferrer">LIO-SAM</a> · <a href="../#/papers?kind=paper&amp;target=pub-lio-sam-2020">论文</a></td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td><strong>LVI-SAM</strong></td>
+<td>多传感器 SLAM</td>
+<td>Tixiao Shan 等</td>
+<td>VIS+LIS 双向协作因子图紧耦合 LVI-SLAM</td>
+<td><a href="https://github.com/TixiaoShan/LVI-SAM" target="_blank" rel="noopener noreferrer">LVI-SAM</a> · <a href="../#/papers?kind=paper&amp;target=pub-lvi-sam-2021">论文</a></td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr>
+<td><strong>FAST-LIVO2</strong></td>
+<td>直接法 LIVO</td>
+<td>HKU MaRS Lab</td>
+<td>顺序 ESIKF 直接法 LiDAR-Inertial-Visual 彩色建图</td>
+<td><a href="https://github.com/hku-mars/FAST-LIVO2" target="_blank" rel="noopener noreferrer">FAST-LIVO2</a> · <a href="../#/papers?kind=paper&amp;target=pub-fast-livo2-2024">论文</a></td>
+<td>GPLv2（商业授权需联系作者）</td>
+</tr>
+<tr>
+<td><strong>DROID-SLAM</strong></td>
+<td>学习型视觉 SLAM</td>
+<td>Princeton VL</td>
+<td>光流相关体 + 可微 Dense BA 端到端 SLAM</td>
+<td><a href="https://github.com/princeton-vl/DROID-SLAM" target="_blank" rel="noopener noreferrer">DROID-SLAM</a> · <a href="../#/papers?kind=paper&amp;target=pub-droid-slam-2021">论文</a></td>
+<td>开源代码与权重（BSD-3-Clause）</td>
+</tr>
+<tr>
+<td><strong>MASt3R-SLAM</strong></td>
+<td>3D 先验稠密 SLAM</td>
+<td>Imperial College (Dyson Lab)</td>
+<td>基于 MASt3R 先验的无内参单目实时 Sim(3) 稠密 SLAM</td>
+<td><a href="https://github.com/rmurai0610/MASt3R-SLAM" target="_blank" rel="noopener noreferrer">MASt3R-SLAM</a> · <a href="../#/papers?kind=paper&amp;target=pub-mast3r-slam-2024">论文</a></td>
+<td>CC BY-NC-SA 4.0（非商业）</td>
+</tr>
+<tr>
+<td><strong>VGGT-SLAM</strong></td>
+<td>前馈 SL(4) SLAM</td>
+<td>MIT SPARK Lab</td>
+<td>基于 VGGT 的 <code>SL(4)</code> 流形前馈子图对齐稠密 SLAM</td>
+<td><a href="https://github.com/MIT-SPARK/VGGT-SLAM" target="_blank" rel="noopener noreferrer">VGGT-SLAM</a> · <a href="../#/papers?kind=paper&amp;target=pub-vggt-slam-2025">论文</a> · <a href="../#/papers?kind=paper&amp;target=pub-vggt-slam2-2026">2.0</a></td>
+<td>代码 BSD-2-Clause（底座 VGGT 模型权重另遵循对应许可）</td>
+</tr>
+</tbody></table></div>
+<h3>4.4 机器人中间件、规划与物理仿真底座（5 项）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>类型</th>
+<th>维护方</th>
+<th>主要用途</th>
+<th>官方链接与对应论文</th>
+<th>许可证与开放范围（2026-12-01）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ROS 2</strong></td>
+<td>机器人中间件</td>
+<td>Open Robotics / OSRF</td>
+<td>基于 DDS 的分布式通信、生命周期节点与硬件抽象</td>
+<td><a href="https://docs.ros.org/" target="_blank" rel="noopener noreferrer">docs.ros.org</a> · <a href="https://github.com/ros2" target="_blank" rel="noopener noreferrer">GitHub</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>MoveIt 2</strong></td>
+<td>机械臂运动规划</td>
+<td>PickNik / ROS 生态</td>
+<td>运动学求解、OMPL/CHOMP 避障轨迹规划与控制接口</td>
+<td><a href="https://moveit.ros.org/" target="_blank" rel="noopener noreferrer">moveit.ros.org</a> · <a href="https://github.com/ros-planning/moveit2" target="_blank" rel="noopener noreferrer">GitHub</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>Nav2</strong></td>
+<td>移动机器人导航栈</td>
+<td>Open Navigation / ROS 生态</td>
+<td>代价地图、行为树、全局/局部规划与恢复行为</td>
+<td><a href="https://docs.nav2.org/" target="_blank" rel="noopener noreferrer">docs.nav2.org</a> · <a href="https://github.com/ros-navigation/navigation2" target="_blank" rel="noopener noreferrer">GitHub</a></td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td><strong>Isaac Lab</strong></td>
+<td>GPU 并行仿真与 RL</td>
+<td>NVIDIA</td>
+<td>基于 Isaac Sim 的大规模 GPU 并行强化学习与模仿学习框架</td>
+<td><a href="https://github.com/isaac-sim/IsaacLab" target="_blank" rel="noopener noreferrer">IsaacLab</a></td>
+<td>框架主体 BSD-3-Clause（部分扩展 Apache 2.0；依赖 Isaac Sim NVIDIA 软件许可）</td>
+</tr>
+<tr>
+<td><strong>MuJoCo</strong></td>
+<td>物理仿真引擎</td>
+<td>Google DeepMind</td>
+<td>高精度多体接触动力学仿真（LIBERO/RoboCasa/ALOHA 底座）</td>
+<td><a href="https://github.com/deepmind/mujoco" target="_blank" rel="noopener noreferrer">mujoco</a></td>
+<td>Apache 2.0</td>
+</tr>
+</tbody></table></div>
+<h2>5. 工程适用条件、真实局限与安全红线</h2>
+<ol>
+<li><strong>合规先于部署</strong>：部分主流科研资产（如 ORB-SLAM3/FAST-LIVO2 的 GPLv2/v3、DROID/GraspNet/MASt3R-SLAM 的非商用条款、AnyGrasp 的机器绑定 SDK）存在明确的商业使用限制，工程选型必须在 PoC 阶段先行完成法务核查。</li>
+<li><strong>能力边界与安全控制器</strong>：无论是 VLA 策略、SLAM 状态估计还是世界模型预测，都属于存在长尾不确定性的感知与决策模块，<strong>绝对不可替代符合工业安全标准（如 ISO 10218 / ISO/TS 15066 / SIL/PL 安全 PLC）的硬实时安全控制器与物理急停回路</strong>。</li>
+<li><strong>推荐阅读路线</strong>：建议初学者按 <strong>D 层（运动学/控制/实验室）→ A 层（SLAM 演进）→ C 层（抓取与动作生成）→ B 层（VLA 与世界模型）→ E 层（数据与评测）→ F 层（产线与 Sim-to-Real）</strong> 循序构建完整知识图谱。</li>
+</ol>
+<h2>6. 参考文献与原始链接</h2>
+<ol>
+<li>Open Robotics. <em>ROS 2 / MoveIt 2 / Nav2 Documentation</em>. <a href="https://docs.ros.org/" target="_blank" rel="noopener noreferrer">docs.ros.org</a> | <a href="https://moveit.ros.org/" target="_blank" rel="noopener noreferrer">moveit.ros.org</a> | <a href="https://docs.nav2.org/" target="_blank" rel="noopener noreferrer">docs.nav2.org</a></li>
+<li>Google DeepMind. <em>MuJoCo Physics Engine</em>. <a href="https://github.com/deepmind/mujoco" target="_blank" rel="noopener noreferrer">github.com/deepmind/mujoco</a></li>
+<li>NVIDIA. <em>Isaac Lab &amp; Isaac GR00T</em>. <a href="https://github.com/isaac-sim/IsaacLab" target="_blank" rel="noopener noreferrer">github.com/isaac-sim/IsaacLab</a> | <a href="https://github.com/NVIDIA/Isaac-GR00T" target="_blank" rel="noopener noreferrer">github.com/NVIDIA/Isaac-GR00T</a></li>
+<li>Hugging Face. <em>LeRobot</em>. <a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener noreferrer">github.com/huggingface/lerobot</a></li>
+<li>Physical Intelligence. <em>openpi &amp; π₀ / π₀.₅ / π₀.₇</em>. <a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener noreferrer">github.com/Physical-Intelligence/openpi</a></li>
+</ol>
+<ul>
+<li>视觉感知与操作全链路专题（R2 系列）：<a href="../#/post/robot-perception-manipulation-panorama" class="wikilink" data-wikilink="post:robot-perception-manipulation-panorama">机器人视觉感知系统全景：从图像到物理动作</a></li>
+</ul>
+<p>从<a href="../#/post/robot-policy-learning-roadmap" class="wikilink" data-wikilink="post:robot-policy-learning-roadmap">机器人策略学习路线</a>选择训练与验证路径。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-perception-manipulation-panorama.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人视觉感知系统全景：从图像到物理动作</span></a>
+      <span class="post-nav-item post-nav-empty"></span>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robotics-embodied-ai-panorama">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
