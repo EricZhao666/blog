@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="机器学习的概念满天飞，但底层逻辑其实很朴素。本文从一个线性回归讲起，一步步到深度学习，帮你建立完整的认知框架。">
+  <title>机器学习入门：从线性回归到深度学习 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/ml-fundamentals-overview.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器学习入门：从线性回归到深度学习 · Eric's Notebook">
+  <meta property="og:description" content="机器学习的概念满天飞，但底层逻辑其实很朴素。本文从一个线性回归讲起，一步步到深度学习，帮你建立完整的认知框架。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/ml-fundamentals-overview.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器学习入门：从线性回归到深度学习 · Eric's Notebook">
+  <meta name="twitter:description" content="机器学习的概念满天飞，但底层逻辑其实很朴素。本文从一个线性回归讲起，一步步到深度学习，帮你建立完整的认知框架。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器学习入门：从线性回归到深度学习","description":"机器学习的概念满天飞，但底层逻辑其实很朴素。本文从一个线性回归讲起，一步步到深度学习，帮你建立完整的认知框架。","datePublished":"2026-08-10","dateModified":"2026-08-10","inLanguage":"zh-CN","keywords":"机器学习, 深度学习, 技术笔记","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/ml-fundamentals-overview.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器学习入门：从线性回归到深度学习</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年八月10日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">机器学习的概念满天飞，但底层逻辑其实很朴素。本文从一个线性回归讲起，一步步到深度学习，帮你建立完整的认知框架。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>机器学习的概念满天飞，但底层逻辑其实很朴素——从数据中学习规律，然后用规律做预测。</p>
+<h2>核心思想</h2>
+<p>传统编程：你写规则，计算机执行。
+机器学习：你给数据，计算机自己找规则。</p>
+<pre><code>传统编程:  数据 + 规则 → 答案
+机器学习:  数据 + 答案 → 规则
+</code></pre>
+<h2>学习范式分类</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>范式</th>
+<th>训练数据</th>
+<th>目标</th>
+<th>典型算法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>监督学习</td>
+<td>(x, y) 标签对</td>
+<td>学习 x→y 映射</td>
+<td>线性回归、SVM、CNN</td>
+</tr>
+<tr>
+<td>无监督学习</td>
+<td>只有 x</td>
+<td>发现数据结构</td>
+<td>K-Means、PCA、自编码器</td>
+</tr>
+<tr>
+<td>自监督学习</td>
+<td>x 自造标签</td>
+<td>学习表征</td>
+<td>MAE、SimCLR、GPT</td>
+</tr>
+<tr>
+<td>强化学习</td>
+<td>状态+奖励序列</td>
+<td>学习最优策略</td>
+<td>Q-Learning、PPO</td>
+</tr>
+</tbody></table></div>
+<h2>从线性回归说起</h2>
+<p>最小二乘法——最古老的机器学习算法。</p>
+<pre><code class="language-python">import numpy as np
+
+# 生成数据: y = 2x + 1 + noise
+X = np.random.randn(100, 1)
+y = 2 * X + 1 + 0.1 * np.random.randn(100, 1)
+
+# 闭式解: w = (X^T X)^{-1} X^T y
+X_b = np.c_[np.ones((100, 1)), X]  # 加偏置项
+w = np.linalg.inv(X_b.T @ X_b) @ X_b.T @ y
+print(f"w = {w}")  # ≈ [1, 2]
+</code></pre>
+<p>线性回归的三个核心要素，也是所有机器学习的三要素：</p>
+<ol>
+<li><strong>模型</strong>（假设空间）：y = wx + b</li>
+<li><strong>损失函数</strong>：均方误差 MSE</li>
+<li><strong>优化方法</strong>：梯度下降（或闭式解）</li>
+</ol>
+<h2>梯度下降：优化的引擎</h2>
+<pre><code class="language-python">def gradient_descent(X, y, lr=0.01, epochs=1000):
+    """梯度下降法训练线性回归"""
+    w = np.zeros(X.shape[1])
+    b = 0
+    
+    for epoch in range(epochs):
+        # 前向传播
+        y_pred = X @ w + b
+        
+        # 计算梯度
+        dw = 2 * X.T @ (y_pred - y) / len(y)
+        db = 2 * np.mean(y_pred - y)
+        
+        # 参数更新
+        w -= lr * dw
+        b -= lr * db
+    
+    return w, b
+</code></pre>
+<p>梯度下降的变体：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>每次用多少数据</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BGD</td>
+<td>全部</td>
+<td>稳定但慢</td>
+</tr>
+<tr>
+<td>SGD</td>
+<td>1个</td>
+<td>快但不稳定</td>
+</tr>
+<tr>
+<td>Mini-batch</td>
+<td>32~256</td>
+<td>实际最常用</td>
+</tr>
+</tbody></table></div>
+<h2>从线性模型到神经网络</h2>
+<p>线性模型的局限：无法拟合非线性关系。加一个非线性激活函数就行。</p>
+<pre><code>线性:  y = Wx + b
+MLP:   y = W2 * sigmoid(W1 * x + b1) + b2
+</code></pre>
+<pre><code class="language-python">import torch
+import torch.nn as nn
+
+class MLP(nn.Module):
+    def __init__(self, in_dim, hidden_dim, out_dim):
+        super().__init__()
+        self.fc1 = nn.Linear(in_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, out_dim)
+        self.relu = nn.ReLU()
+    
+    def forward(self, x):
+        x = self.relu(self.fc1(x))
+        return self.fc2(x)
+
+# 训练循环
+model = MLP(10, 64, 1)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+criterion = nn.MSELoss()
+
+for epoch in range(100):
+    pred = model(X_train)
+    loss = criterion(pred, y_train)
+    optimizer.zero_grad()
+    loss.backward()  # 自动求导
+    optimizer.step()
+</code></pre>
+<p><strong>反向传播</strong>本质就是链式法则——从输出层往回逐层计算梯度。PyTorch 的 <code>autograd</code> 把这件事自动化了。</p>
+<h2>深度学习的三板斧</h2>
+<h3>1. CNN（卷积神经网络）</h3>
+<p>处理图像的标准武器。核心是卷积核——一个在图像上滑动的小窗口，提取局部特征。</p>
+<pre><code class="language-python">class SimpleCNN(nn.Module):
+    def __init__(self, num_classes=10):
+        super().__init__()
+        self.conv1 = nn.Conv2d(3, 32, 3, padding=1)  # 3通道→32通道
+        self.conv2 = nn.Conv2d(32, 64, 3, padding=1)
+        self.pool = nn.MaxPool2d(2)
+        self.fc = nn.Linear(64 * 8 * 8, num_classes)
+    
+    def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))  # 32x32→16x16
+        x = self.pool(torch.relu(self.conv2(x)))  # 16x16→8x8
+        x = x.view(x.size(0), -1)
+        return self.fc(x)
+</code></pre>
+<h3>2. RNN / Transformer</h3>
+<p>处理序列数据。RNN 有记忆，但梯度消失严重。Transformer 用注意力机制替代了循环结构，成为了当今大模型的基石。</p>
+<pre><code class="language-python"># 自注意力机制（简化版）
+def self_attention(Q, K, V):
+    """Q, K, V: [batch, seq_len, dim]"""
+    d_k = K.size(-1)
+    scores = Q @ K.transpose(-2, -1) / np.sqrt(d_k)  # [batch, seq, seq]
+    attn = torch.softmax(scores, dim=-1)
+    return attn @ V  # [batch, seq, dim]
+</code></pre>
+<h3>3. 生成模型</h3>
+<p>GAN（对抗生成）、VAE（变分自编码器）、Diffusion（扩散模型）——从判别到生成的跨越。</p>
+<h2>过拟合与正则化</h2>
+<p>机器学习最核心的矛盾：<strong>拟合训练数据 vs 泛化到新数据</strong>。</p>
+<pre><code>欠拟合: 训练误差高，测试误差高 → 模型太简单
+刚好:   训练误差低，测试误差低
+过拟合: 训练误差低，测试误差高 → 模型太复杂
+</code></pre>
+<p>常用正则化手段：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L2 正则</td>
+<td>惩罚大权重</td>
+<td>通用</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>随机丢弃神经元</td>
+<td>深层网络</td>
+</tr>
+<tr>
+<td>数据增强</td>
+<td>扩充训练数据</td>
+<td>图像、语音</td>
+</tr>
+<tr>
+<td>早停</td>
+<td>验证集变差就停</td>
+<td>所有场景</td>
+</tr>
+<tr>
+<td>BatchNorm</td>
+<td>归一化中间层</td>
+<td>深层网络</td>
+</tr>
+</tbody></table></div>
+<h2>工业场景的 ML 实践建议</h2>
+<ol>
+<li><strong>从简单模型开始</strong>：线性回归/随机森林能解决 80% 的问题，别一上来就深度学习</li>
+<li><strong>数据 &gt; 模型</strong>：花 70% 时间在数据清洗和特征工程上</li>
+<li><strong>可解释性</strong>：产线上模型必须可解释——出了问题要知道为什么</li>
+<li><strong>在线学习</strong>：产线数据分布会漂移，模型需要持续更新</li>
+<li><strong>部署成本</strong>：大模型推理慢，边缘端用蒸馏/量化后的轻量模型</li>
+</ol>
+<h2>学习路径建议</h2>
+<pre><code>入门: 吴恩达 Machine Learning → 手写线性回归/逻辑回归
+进阶: 《动手学深度学习》(d2l.ai) → PyTorch 实战
+深入: 读论文 (ResNet, Transformer, BERT) → 复现
+应用: Kaggle 比赛 → 自己的项目
+</code></pre>
+<p>机器学习的核心不是调包，而是理解"数据→特征→模型→评估"这条链路。工具会变，但这条链路不会变。</p>
+<h2>我的相关实战代码</h2>
+<blockquote>
+<p>这些是我在课程 / 项目中真实写过的机器学习代码：一个轻量图像分类模型，和一个用聚类做魔方颜色识别的 CV 小项目。</p>
+</blockquote>
+<h3>1. MobileNetV2（轻量图像分类）</h3>
+<p><code>predict/predict/model_v2.py</code> 实现了 MobileNetV2 的核心——<strong>倒置残差块（Inverted Residual）</strong>，用“逐通道卷积 + 1×1 升维 / 降维”把计算量压到极低，适合边缘部署：</p>
+<pre><code class="language-python">class InvertedResidual(nn.Module):
+    def __init__(self, in_channel, out_channel, stride, expand_ratio):
+        hidden = in_channel * expand_ratio
+        layers = []
+        if expand_ratio != 1:
+            layers.append(ConvBNReLU(in_channel, hidden, 1))              # 1x1 升维
+        layers.append(ConvBNReLU(hidden, hidden, stride, groups=hidden))  # 3x3 逐通道
+        layers.append(nn.Conv2d(hidden, out_channel, 1, bias=False))      # 1x1 降维
+        self.conv = nn.Sequential(*layers)
+    def forward(self, x):
+        return x + self.conv(x) if self.use_shortcut else self.conv(x)
+</code></pre>
+<p><strong>含义</strong>：和普通残差块相反，它先“膨胀”通道再做深度可分离卷积，最后“压缩”回去——这正是 MobileNet 能在手机上实时推理的关键，也呼应文章里“边缘端用蒸馏 / 量化后的轻量模型”。</p>
+<h3>2. K-Means 做魔方颜色识别（无监督）</h3>
+<p><code>学习/机器学习/代码/cube_robot/kmeans.py</code> 用 K-Means 把魔方某个小面的像素聚成 3 类，输出颜色占比直方图，从而判断每个块是什么颜色：</p>
+<pre><code class="language-python">image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB).reshape(-1, 3)
+clt = KMeans(n_clusters=3); clt.fit(image)
+hist, _ = np.histogram(clt.labels_, bins=len(np.unique(clt.labels_)) + 1)
+hist = hist.astype("float") / hist.sum()   # 每类颜色占比
+</code></pre>
+<p><strong>含义</strong>：完全没用标签，仅靠“颜色相近的像素聚在一起”就把魔方色块分出来了——这就是文章里“无监督学习：发现数据结构”的活例子。</p>
+<p>完整源码 → <a href="../#/codelib/pythoncodeplace">代码库：pythoncodeplace</a> · <a href="../#/codelib/study">代码库：学习</a></p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="visual-grasping-graspnet-anygrasp-hand-eye.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</span></a>
+      <a class="post-nav-item post-nav-next" href="embodied-ai-notes.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">具身智能：让AI真正&quot;住进&quot;物理世界</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/ml-fundamentals-overview">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

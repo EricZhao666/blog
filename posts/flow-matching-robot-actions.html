@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。">
+  <title>Flow Matching 的连续向量场与机器人动作生成 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/flow-matching-robot-actions.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="Flow Matching 的连续向量场与机器人动作生成 · Eric's Notebook">
+  <meta property="og:description" content="推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/flow-matching-robot-actions.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Flow Matching 的连续向量场与机器人动作生成 · Eric's Notebook">
+  <meta name="twitter:description" content="推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Flow Matching 的连续向量场与机器人动作生成","description":"推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 具身智能, 深度学习, VLA","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/flow-matching-robot-actions.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">Flow Matching 的连续向量场与机器人动作生成</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/VLA">VLA</a></div>
+        </div>
+        <p class="course-notes-summary">推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p><a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">R1 动作生成总览</a>从生成方法选型介绍了 Flow Matching。本篇固定时间为 τ=0 噪声、τ=1 动作，并从这个约定推导训练、求解与检查。具体模型库可能使用反向的时间标号，移植时需同时对齐输入时间和速度方向。</p>
+<h2>从条件路径到边缘向量场</h2>
+<p>给定观测 c，采样真实动作块 A∼p_data(·|c) 和独立噪声 Z∼N(0,I)。选择最简单的直线路径 x_τ=(1−τ)Z+τA，导数 u=A−Z。虽然每对端点走直线，同一 x_τ 上可能有许多相交的条件路径。对平方损失在给定 x_τ、τ、c 下求极小，得到边缘最优场 v*=E[u | x_τ,τ,c]。</p>
+<pre><code class="language-text">x′_τ = v_θ(x_τ, τ, c)
+L_CFM = E_{c,A,Z,τ} [ Σ_valid (v_θ(x_τ,τ,c) − (A−Z))² ]
+∂_τ p_τ(x|c) + div_x(p_τ(x|c) · v_τ(x,c)) = 0
+</code></pre>
+<p>连续性方程来自对每条路径做流量守恒再取期望，允许用条件速度目标拟合边缘场。对于一般路径 a(τ)Z+b(τ)A，目标改为 a′(τ)Z+b′(τ)A。训练 endpoint coupling、噪声日程和 rollout 的求解器各自会改变结果。独立耦合与通过 mini-batch OT 匹配噪声和动作端点的构造需要分别描述，直线插值不自动保证整个边缘 ODE 的轨迹笔直或一步精确。</p>
+<h2>实现约定和最小数值检查</h2>
+<p>Z、A、v 均是 [B,H,D]，τ 为 [B,1,1] 用于广播，传入时间嵌入时可为 [B]。同一块共用一个 τ。观测 c 在采样的全部 ODE 步保持固定。对不同机器人机构，应使用明确的动作维掩码，同时控制归一化后速度尺度。下列标准库片段模拟已知常向量场，用来检查积分方向与步长，未拟合模型。</p>
+<pre><code class="language-python">from math import isclose
+
+def solve(x, steps, velocity):
+    dt = 1 / steps
+    for k in range(steps):
+        x += dt * velocity(x, k * dt)
+    return x
+
+z, action = -1.0, 0.5
+for count in (1, 4, 20):
+    assert isclose(solve(z, count, lambda x, t: action - z), action)
+</code></pre>
+<p>真实策略推理从噪声采样，通过 Euler 或 Heun 积分到 1，然后解归一化并执行有效子段。Euler 用开头斜率，Heun 再估计终点斜率后平均，后者每步通常要两次网络求值。比较预算用网络求值次数 NFE 和端到端耗时；更高阶求解器可能放大分布外速度误差。数值步 τ 与机械臂控制时间没有直接对应关系。</p>
+<h2>面向机器人动作的诊断</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>条件或方法</th>
+<th>分析重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直线 CFM</td>
+<td>先对齐时间方向、归一化与掩码，再测长块和短块</td>
+</tr>
+<tr>
+<td>Rectified Flow</td>
+<td>用当前生成映射重新形成耦合，再拟合更直的传输；比较 reflow 数据生成成本</td>
+</tr>
+<tr>
+<td>扩散策略</td>
+<td>在相同 H、K 和观测编码下对比采样质量、随机性与延迟</td>
+</tr>
+<tr>
+<td>VLA 流头</td>
+<td>测语言条件切换、不同动作空间下的标定和 cross-attention 成本</td>
+</tr>
+<tr>
+<td>有动作前缀的流</td>
+<td>对齐绝对执行步、将已承诺动作与可编辑窗口区分</td>
+</tr>
+</tbody></table></div>
+<p>检查预测速度在 τ 分桶上的均值、方差与范数。若 τ 从 1 积到 0 却仍用 A−Z，会朝噪声侧继续移动。从同一噪声起点比较 NFE 并记录机械动作序列，可区分数值收敛和动作模式切换。无条件模型的积分检查通过，也应验证策略随任务语言改变动作。接触阶段的少步生成可能影响连续性，需要用手眼偏差和相机延迟做独立实验。</p>
+<p>原始 <a href="../#/papers?kind=paper&amp;target=pub-flow-matching-2022">Flow Matching</a>、<a href="../#/papers?kind=paper&amp;target=pub-rectified-flow-2022">Rectified Flow</a>、<a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">π₀</a>及 <a href="https://github.com/facebookresearch/flow_matching" target="_blank" rel="noopener noreferrer">Flow Matching 作者库</a>提供模型和求解接口。可从<a href="../posts/vla-pretraining-posttraining-finetuning.html" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 训练</a>和<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">RT Chunking</a>继续阅读，<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E5%8F%8A%E5%85%B6%E5%8F%98%E6%8D%A2-%28EE206%29">微分方程及其变换</a>对应连续性方程的基础。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="diffusion-policy-training.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">Diffusion Policy 的数学原理与训练实现</span></a>
+      <a class="post-nav-item post-nav-next" href="iql-cql-offline-robot-rl.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">IQL、CQL 与离线机器人强化学习</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/flow-matching-robot-actions">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

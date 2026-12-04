@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。">
+  <title>ACT、Diffusion Policy与Flow Matching动作生成原理 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/action-generation-act-diffusion-flow.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="ACT、Diffusion Policy与Flow Matching动作生成原理 · Eric's Notebook">
+  <meta property="og:description" content="深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/action-generation-act-diffusion-flow.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ACT、Diffusion Policy与Flow Matching动作生成原理 · Eric's Notebook">
+  <meta name="twitter:description" content="深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ACT、Diffusion Policy与Flow Matching动作生成原理","description":"深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。","datePublished":"2026-11-29","dateModified":"2026-11-29","inLanguage":"zh-CN","keywords":"VLA, 具身智能, 机械臂, 深度学习","articleSection":"机器人与具身智能系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/action-generation-act-diffusion-flow.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">ACT、Diffusion Policy与Flow Matching动作生成原理</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月29日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 机器人与具身智能系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></div>
+        </div>
+        <p class="course-notes-summary">深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>为什么机器人模仿学习不能直接用一个普通 MLP 或 ResNet 回归下一帧的关节角？因为真实机器人操作同时存在两个顽疾：<strong>复合误差（Compounding Errors）<strong>与</strong>多模态动作分布（Multimodal Action Distributions）</strong>。围绕这两个核心问题，现代机器人策略与 VLA 的动作生成演进出了三种基石方法：<strong>ACT</strong>、<strong>Diffusion Policy</strong> 与 <strong>Flow Matching</strong>。</p>
+<h2>1. 研究背景与问题定义</h2>
+<h3>1.1 为什么确定性单步行为克隆（BC）会失败</h3>
+<ol>
+<li><strong>复合误差（Covariate Shift）</strong>：单步预测 <code>π(a_t | o_t)</code> 每步微小的预测偏差会不断把机器人推向示教分布之外，误差随时间步超线性放大。</li>
+<li><strong>多模态平均灾难（Mode Averaging）</strong>：假设人类示教面对障碍物时，一半样本从左侧绕行、一半样本从右侧绕行。如果使用确定性 L2 均方误差直接回归单峰输出 <code>μ(o_t)</code>，网络的最优解会指向左右均值——<strong>直接撞上正前方的障碍物</strong>！</li>
+</ol>
+<h3>1.2 核心破局思路：Action Chunking + 生成式分布建模</h3>
+<p>记当前视觉与本体观测为 <code>o_t</code>，未来长度 <code>H</code> 的连续动作块为 <code>A_t = (a_t, a_{t+1}, ..., a_{t+H-1}) ∈ R^(H × d)</code>。</p>
+<ul>
+<li><strong>Action Chunking（动作分块）</strong>：每次预测整段长度为 <code>H</code> 的动作序列而非单步，等效把长序列决策的有效视界缩短为 <code>T / H</code>，并天然提升时序一致性；</li>
+<li><strong>条件生成模型</strong>：学习条件概率分布 <code>p(A_t | o_t)</code> 而非单点均值，从而无损表征多条合法操作轨迹。</li>
+</ul>
+<h2>2. ACT（Action Chunking with Transformers）</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-act-aloha-2023">ACT / ALOHA</a>（Zhao et al., RSS 2023, <code>arXiv:2304.13705</code>）专为双臂精细操作（如插线、装电池、撕胶带）设计，采用 <strong>条件变分自编码器（CVAE）+ Transformer</strong> 结构：</p>
+<h3>2.1 训练与推理结构</h3>
+<ul>
+<li><strong>训练期（CVAE 编码器 + 解码器）</strong>：引入风格隐变量 <code>z ~ q_φ(z | A_t, q_t)</code>，由一个仅在训练期使用的 Transformer Encoder 从当前本体状态与真实未来动作块中提取人类操作“风格编码 <code>z</code>”；Transformer Decoder 再以图像特征、本体状态 <code>q_t</code> 与 <code>z</code> 为条件重构动作块 <code>Â_t</code>。损失函数为重构 L1 损失 + KL 散度正则：</li>
+</ul>
+<pre><code class="language-text">L_ACT = || A_t - Â_t ||_1 + β · D_KL( q_φ(z | A_t, q_t) || N(0, I) )
+</code></pre>
+<p>采用 <strong>L1 损失</strong> 而非 L2 损失可提高精细接触边界的定位锐度。推理时直接令先验均值 <code>z = 0</code>，实现单次前向快速确定性解码。</p>
+<ul>
+<li><strong>时间集成（Temporal Ensembling）</strong>：每一步都重新预测未来 <code>H</code> 步动作块；于是时刻 <code>t</code> 的最终执行命令可以由历史最近 <code>H</code> 次预测对时刻 <code>t</code> 的输出做指数加权平均：</li>
+</ul>
+<pre><code class="language-text">a_t^{exec} = Σ_i w_i · Â_{t-i}[i],   其中 w_i = exp(-m · i) / Σ_j exp(-m · j)
+</code></pre>
+<p>这种重叠平滑机制显著消除了动作块切换边界的抖动，但在多模态剧烈切换时需谨慎调节衰减系数 <code>m</code>（<code>m</code> 过小会再度引发跨模态平均）。</p>
+<h2>3. Diffusion Policy：动作空间条件去噪扩散</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-diffusion-policy-2023">Diffusion Policy</a>（Chi et al., RSS 2023, <code>arXiv:2303.04137</code>）将图像生成领域的 DDPM 引入机器人连续动作序列生成，通过**滚动时域控制（Receding Horizon Control）**执行：<code>H_o</code> 步观测历史 → 预测 <code>H_p</code> 步动作块 → 执行其中 <code>H_a</code> 步（<code>H_a &lt;= H_p</code>）后重新观测重规划。</p>
+<h3>3.1 数学表达：DDPM 逆向 Langevin 梯度去噪</h3>
+<p>前向加噪过程将真实动作块 <code>A_t^0</code> 逐步注入高斯噪声至 <code>A_t^K ~ N(0, I)</code>；神经网络 <code>ε_θ(A_t^k, o_t, k)</code> 预测第 <code>k</code> 步注入的噪声（等价于估计条件对数密度得分函数 <code>∇_A log p(A | o_t)</code>）：</p>
+<pre><code class="language-text">训练损失：L_Diff = E_{k, A^0, ε} [ || ε - ε_θ( √(ᾱ_k) A^0 + √(1 - ᾱ_k) ε, o_t, k ) ||² ]
+
+推理采样（DDPM 迭代更新）：
+A_t^{k-1} = α_k · ( A_t^k - γ_k · ε_θ(A_t^k, o_t, k) ) + σ_k · z,   z ~ N(0, I)
+</code></pre>
+<p>相比基于隐变量离散化或混合高斯密度网络（GMM），能量场/得分匹配能够自然表达任意复杂的非凸多模态流形（如左手拿或右手拿、顺时针或逆时针拧盖），且训练极其稳定。</p>
+<h2>4. Flow Matching：从弯曲扩散路径到直线常微分流</h2>
+<p>DDPM/DDIM 通常需要 10–100 步迭代采样，对于需要 20–50 Hz 控制频率的灵巧机器人仍是负担。物理智能体（Physical Intelligence）的 <strong><a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">π₀</a></strong>、<strong><a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a></strong> 与 NVIDIA <strong><a href="../#/papers?kind=paper&amp;target=pub-groot-n1-2025">GR00T N1/N1.7</a></strong> 等新一代 VLA 普遍从 DDPM 转向 <strong>条件流匹配（Conditional Flow Matching, CFM）</strong>。</p>
+<h3>4.1 核心数学推导：最优传输直线速度场</h3>
+<p>Flow Matching 不再模拟随机扩散 SDE，而是直接构造从标准高斯噪声 <code>A^0 ~ N(0, I)</code> 到真实动作块 <code>A^1</code>（注：文献中时间 <code>τ ∈ [0, 1]</code> 方向记号略有差异，这里取 <code>τ=0</code> 为噪声、<code>τ=1</code> 为真实动作，也可反向定义）之间的<strong>线性插值路径</strong>：</p>
+<pre><code class="language-text">线性插值状态：A^τ = τ · A^1 + (1 - τ) · A^0,   τ ∈ [0, 1]
+目标条件速度场：u(A^τ | A^1, A^0) = dA^τ / dτ = A^1 - A^0
+
+条件流匹配训练损失：
+L_CFM(θ) = E_{τ, A^0, A^1} [ || v_θ(A^τ, o_t, τ) - (A^1 - A^0) ||² ]
+</code></pre>
+<h3>4.2 为什么 Flow Matching 在推理期更快</h3>
+<p>由于条件插值轨迹是直线，学习到的边际向量场 <code>v_θ</code> 曲率远小于传统方差保留扩散（VP-SDE），推理时只需用简单欧拉积分（Euler Integration）或中点法跑 <strong><code>5–10</code> 步 ODE</strong> 即可生成高精度连续动作块：</p>
+<pre><code class="language-text">初始化 A^{τ=0} ~ N(0, I)
+for step in range(N):    # 例如 N = 10, Δτ = 0.1
+    A &lt;- A + Δτ · v_θ(A, o_t, τ)
+    τ &lt;- τ + Δτ
+</code></pre>
+<h2>5. 三大动作生成范式对比与架构示意</h2>
+<pre><code class="language-text">ACT (CVAE):        (o_t, z=0) ──────────────────────────► [1步 Transformer 解码] ──► Â_{t:t+H}
+
+Diffusion Policy:  A^K ~ N(0,I) ─► [去噪步 K..1: ε_θ] ───► (随机/确定DDIM采样) ──► Â_{t:t+H}
+
+Flow Matching:     A^0 ~ N(0,I) ─► [ODE直线积分 5~10步: v_θ] ───────────────────► Â_{t:t+H}
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>ACT (<code>2304.13705</code>)</th>
+<th>Diffusion Policy (<code>2303.04137</code>)</th>
+<th>Flow Matching (<code>2410.24164</code> 等)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>概率建模机制</strong></td>
+<td>CVAE（高斯隐变量 <code>z</code>）</td>
+<td>DDPM / DDIM 分数去噪</td>
+<td>连续正规化流 / 直线速度场回归</td>
+</tr>
+<tr>
+<td><strong>多模态表征能力</strong></td>
+<td>推理置 <code>z=0</code> 偏单峰中心模态</td>
+<td>强（任意多模态几何分布）</td>
+<td>强（任意多模态连续分布）</td>
+</tr>
+<tr>
+<td><strong>典型采样步数</strong></td>
+<td>1 步（极快）</td>
+<td>10–100 步（DDIM 可降至 ~10–15 步）</td>
+<td>5–10 步欧拉积分</td>
+</tr>
+<tr>
+<td><strong>训练数据规模适应性</strong></td>
+<td>擅长数十至数百条精细单任务示教</td>
+<td>中等至大规模多任务</td>
+<td>极易扩展至十亿级 VLA 跨本体预训练</td>
+</tr>
+<tr>
+<td><strong>代表模型</strong></td>
+<td>ALOHA, Mobile ALOHA</td>
+<td>Diffusion Policy (CNN/Transformer)</td>
+<td>π₀, π₀.₅, π₀.₇, GR00T N1/N1.7, SmolVLA</td>
+</tr>
+</tbody></table></div>
+<h2>6. 概念算法流程伪代码（未运行）</h2>
+<pre><code class="language-python"># 概念示例伪代码（未运行）：条件流匹配（CFM）训练与欧拉推理
+def cfm_training_loss(model, obs, real_action_chunk):
+    # tau=0 噪声, tau=1 真实动作块（也可以反向定义 tau=1 噪声 -&gt; 0 动作）
+    tau = sample_uniform_or_beta(batch_size, low=0.0, high=1.0)
+    noise = randn_like(real_action_chunk)
+    interpolated = tau * real_action_chunk + (1.0 - tau) * noise
+    target_velocity = real_action_chunk - noise
+    pred_velocity = model.predict_velocity(interpolated, obs, tau)
+    return mean_squared_error(pred_velocity, target_velocity)
+
+def cfm_euler_inference(model, obs, chunk_shape, num_steps=10):
+    x = randn(chunk_shape)
+    dt = 1.0 / num_steps
+    for k in range(num_steps):
+        tau = k * dt
+        x = x + dt * model.predict_velocity(x, obs, tau)
+    return x
+</code></pre>
+<h2>7. 工程适用条件、真实局限与风险</h2>
+<ol>
+<li><strong>Action Horizon 过长的盲目开环风险</strong>：一次预测并连续执行过长的动作块（如 <code>H_a = 30</code> 步不更新视觉观测）会在动态物体移动、人为干扰或抓取打滑时表现迟钝；需结合<strong>异步重规划</strong>或缩短执行窗 <code>H_a</code>。</li>
+<li><strong>高频动作抖动与平滑滤波</strong>：未加平滑的独立 chunk 拼接会在块边界产生加速度跳变，损坏减速器或引起末端震颤，实际下发伺服前需经过 S 曲线/低通平滑或动作块重叠融合（参考 <a href="../#/lab/motion-profile">梯形与七段 S 曲线运动规划实验室</a> 与 <a href="../posts/arm-trajectory-planning.html" class="wikilink" data-wikilink="post:arm-trajectory-planning">机械臂轨迹规划简述</a>）。</li>
+<li><strong>采样随机性带来复现测试波动</strong>：随机初始噪声 <code>A^0</code> 会导致相同画面下采样出不同合法路径，给工业产线节拍一致性与异常审计带来挑战。</li>
+<li><strong>安全控制边界</strong>：生成式动作序列必须由独立的底层关节限位、速度/加速度限制及安全急停控制器兜底，不得直接驱动无保护工业机械臂。</li>
+</ol>
+<h2>8. 与已有知识内容的关系</h2>
+<ul>
+<li>上游演化：<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA 模型技术演进</a> 与 <a href="../posts/vla-architecture-vision-llm-action-head.html" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">VLA 架构解析</a>。</li>
+<li>运动控制下游衔接：<a href="../posts/arm-trajectory-planning.html" class="wikilink" data-wikilink="post:arm-trajectory-planning">机械臂轨迹规划简述</a>、<a href="../posts/force-compliance-control.html" class="wikilink" data-wikilink="post:force-compliance-control">机械臂力控与柔顺控制</a> 与 <a href="../#/lab/motion-profile">运动轨迹规划实验室</a>。</li>
+<li>课程与抓取衔接：<a href="../posts/robot-grasping-survey.html" class="wikilink" data-wikilink="post:robot-grasping-survey">机械臂抓取技术综述</a>。</li>
+</ul>
+<h2>9. 参考文献与原始链接</h2>
+<ol>
+<li>Zhao T. Z., Kumar V., Levine S., Finn C. <em>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</em> (ACT/ALOHA). RSS 2023. <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">arXiv:2304.13705</a> | <a href="../#/papers?kind=paper&amp;target=pub-act-aloha-2023">站内论文条目</a> | <a href="https://github.com/tonyzhaozh/act" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Chi C., Feng S., Du Y., et al. <em>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</em>. RSS 2023 / IJRR. <a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener noreferrer">arXiv:2303.04137</a> | <a href="../#/papers?kind=paper&amp;target=pub-diffusion-policy-2023">站内论文条目</a> | <a href="https://github.com/real-stanford/diffusion_policy" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Black K., Brown N., Driess D., et al. <em>π₀: A Vision-Language-Action Flow Model for General Robot Control</em>. 2024. <a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">arXiv:2410.24164</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">站内论文条目</a></li>
+<li>Lipman Y., Chen R. T. Q., Ben-Hamu H., Nickel M., Le M. <em>Flow Matching for Generative Modeling</em>. ICLR 2023.</li>
+</ol>
+<p>展开动作头实现时，可分别对照<a href="../posts/act-cvae-action-chunking.html" class="wikilink" data-wikilink="post:act-cvae-action-chunking">ACT 掩码与时序索引</a>、<a href="../posts/diffusion-policy-training.html" class="wikilink" data-wikilink="post:diffusion-policy-training">扩散训练和 scheduler</a>及<a href="../posts/flow-matching-robot-actions.html" class="wikilink" data-wikilink="post:flow-matching-robot-actions">向量场与 ODE 数值检查</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="vla-evolution-rt1-to-pi07.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">VLA模型技术演进：从RT-1到π₀.₇</span></a>
+      <a class="post-nav-item post-nav-next" href="vla-architecture-vision-llm-action-head.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">VLA架构解析：视觉编码器、语言骨干与Action Head</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/action-generation-act-diffusion-flow">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。">
+  <title>IQL、CQL 与离线机器人强化学习 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/iql-cql-offline-robot-rl.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="IQL、CQL 与离线机器人强化学习 · Eric's Notebook">
+  <meta property="og:description" content="以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/iql-cql-offline-robot-rl.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="IQL、CQL 与离线机器人强化学习 · Eric's Notebook">
+  <meta name="twitter:description" content="以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IQL、CQL 与离线机器人强化学习","description":"以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 强化学习, 机器学习","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/iql-cql-offline-robot-rl.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">IQL、CQL 与离线机器人强化学习</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a></div>
+        </div>
+        <p class="course-notes-summary">以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>离线 RL 从固定数据集 D={(s,a,r,s′,terminal)} 学策略。示教、接管、失败和重置必须分开标注。只给成功轨迹且缺少可区分的奖励时，BC 是重要基线。将某个未访问动作赋较高 Q，再让 actor 偏向它，是典型的外推反馈回路。</p>
+<h2>IQL：用已见动作塑造价值</h2>
+<p>在每个状态，用目标 Q 在数据动作上的值拟合 expectile。设 u=Q_target(s,a)−V(s)。τ 越高，对 u&gt;0 的残差惩罚越重，V 倾向较高的已见 Q 值。expectile 是不对称平方损失的最优解，和分位数的分段线性损失不同。</p>
+<pre><code class="language-text">L_V = E_D[ |τ − 1(u&lt;0)| · u² ]
+y   = r + γ·(1−terminal)·V(s′)
+L_Q = E_D[(Q(s,a)−stopgrad(y))²]
+w   = min(w_max, exp(β·stopgrad(Q_target(s,a)−V(s))))
+L_π = −E_D[w · log π(a|s)]
+</code></pre>
+<p>部分实现把 β 写成温度的倒数。检查代码中指数实际乘的是哪个量。critic bootstrap 无需查询当前 policy 提出的新动作，actor 仍可能通过函数逼近外推出数据支持。s′ 跨真实 terminal 时遮掉价值，time-limit 截断需有最后状态。价值、奖励、权重 [B,1]，连续动作 [B,D_a]。双 Q 的 min 和目标参数更新按实现设定。</p>
+<h2>CQL：把高价值但少见的动作向下拉</h2>
+<p>离散动作可直接计算如下正则，配合标准 TD 目标。提高所有候选动作的 Q 会增加 logsumexp，数据动作的平均 Q 被减掉，因此梯度倾向压低相对高估的其他动作。所谓保守下界有论文明确的条件，独立验证不能省略。</p>
+<pre><code class="language-text">R_CQL = E_s[log Σ_a exp(Q(s,a)) − E_{a~D|s} Q(s,a)]
+L_critic = L_TD + α_CQL · R_CQL
+</code></pre>
+<p>连续动作将求和换成相对于参考测度的积分，按适当提议分布采样做重要性近似。例如来自固定分布 q(a|s) 的 K 个候选，使用 logsumexp(Q_j−log q_j)−log K 近似对数积分。多提议分布应按各自估计式或混合密度处理，且分布需覆盖目标区域。候选张量 [B,K,D_a]，Q 候选 [B,K]，logsumexp 沿 K 且用稳定实现。部署时高维动作或狭窄接触窗口容易令采样估计欠稳，观察数据动作 Q 和候选动作 Q 的差值，而不要只看 TD loss。</p>
+<h2>数据审计与工程对照</h2>
+<pre><code class="language-text">split by operator / scene / collection batch
+fit normalizer on train, export its checksum
+train BC, IQL, CQL on the same transitions and reward version
+plot actor advantage weights or conservative gap by source
+evaluate closed-loop on identical starts if the environment is available
+</code></pre>
+<ul>
+<li>当失败日志在人工按停后直接拼接到新回合时，先修正终止与来源标记，防止价值跨复位泄漏。</li>
+<li>IQL 的优势权重集中在极少样本时，记录有效样本量 (Σw)²/Σw² 与对应片段，查奖励标错或 β 过大。按示教、接管、普通执行分别统计。</li>
+<li>CQL 过强时，策略可能在任务关键动作上也保守。对照数据 Q、保留集模拟回报及覆盖，不以 Q 的绝对大小选模型。</li>
+<li>如果用 OPE 评估，按回合切分并声明行为概率或动力学假设。低覆盖任务上的估计不确定性要随结果报告。</li>
+</ul>
+<p><a href="../#/papers?kind=paper&amp;target=pub-awac-2020">AWAC</a>同样用优势加权更新 actor，目标包含由离线数据加速后续在线学习。将离线策略转入在线阶段时，先冻结离线对照，记录线上新增数据与混合比例，再与<a href="../posts/ppo-sac-robot-reinforcement-learning.html" class="wikilink" data-wikilink="post:ppo-sac-robot-reinforcement-learning">在线 SAC</a>比较。原始 <a href="../#/papers?kind=paper&amp;target=pub-iql-2021">IQL</a>、<a href="../#/papers?kind=paper&amp;target=pub-cql-2020">CQL</a>与 <a href="https://github.com/ikostrikov/implicit_q_learning" target="_blank" rel="noopener noreferrer">IQL 作者代码</a>、<a href="https://github.com/aviralkumar2907/CQL" target="_blank" rel="noopener noreferrer">CQL 作者代码</a>可复查损失。数据语义对照<a href="../posts/robot-teleoperation-demonstration-pipeline.html" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">示教采集</a>，<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%A6%82%E7%8E%87%E8%AE%BA-%28EE304%29">概率论</a>提供期望和重要性抽样基础。</p>
+<p>机器人控制奖励与任务终止建模可回看<a href="../posts/rl-robot-control.html" class="wikilink" data-wikilink="post:rl-robot-control">强化学习机器人控制</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="flow-matching-robot-actions.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">Flow Matching 的连续向量场与机器人动作生成</span></a>
+      <a class="post-nav-item post-nav-next" href="ppo-sac-robot-reinforcement-learning.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">PPO、SAC 与机器人强化学习</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/iql-cql-offline-robot-rl">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。">
+  <title>World Model、World-Action Model与具身智能 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/world-models-and-world-action-models.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="World Model、World-Action Model与具身智能 · Eric's Notebook">
+  <meta property="og:description" content="解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/world-models-and-world-action-models.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="World Model、World-Action Model与具身智能 · Eric's Notebook">
+  <meta name="twitter:description" content="解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"World Model、World-Action Model与具身智能","description":"解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"zh-CN","keywords":"具身智能, VLA, 强化学习, 深度学习","articleSection":"机器人与具身智能系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/world-models-and-world-action-models.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">World Model、World-Action Model与具身智能</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月25日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 机器人与具身智能系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></div>
+        </div>
+        <p class="course-notes-summary">解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>反应式 VLA 模型（如早期 RT-2、OpenVLA）的核心范式是“当前观测 + 语言指令 → 直接输出动作”，缺乏对物理世界演化规律的显式推演：机械臂推倒水杯后液体会洒、布料折叠后局部会自遮挡、未接触前无法直接“脑补”物体背面几何与力学响应。</p>
+<p>为了补足这一缺失，具身智能在 2024–2026 年形成了两条汇流主线：一条是以潜在动力学预测为核心的 <strong>World Model（世界模型）</strong>，另一条则是将大规模视频扩散先验与策略生成统一于同一模型的 <strong>World-Action Model（WAM）</strong>。</p>
+<h2>1. 研究背景与问题定义</h2>
+<h3>1.1 从反应式策略到“预测未来再行动”</h3>
+<p>设环境状态（或潜在表征）为 <code>s_t</code>、高维观测为 <code>o_t</code>、动作块为 <code>a_{t:t+H}</code>、任务指令为 <code>l</code>。传统行为克隆（BC）直接拟合条件映射 <code>π(a_{t:t+H} | o_t, l)</code>，只受动作标签稀疏梯度监督；而真实机器人示教数据远少于互联网视频中蕴含的物理交互规律。</p>
+<p><strong>世界模型（World Model）<strong>将核心学习目标转化为</strong>转移建模</strong>：</p>
+<pre><code class="language-text">潜在/像素状态预测：p(o_{t+1:t+K} | o_{&lt;=t}, a_{t:t+K})   或   p(z_{t+1} | z_t, a_t)
+</code></pre>
+<p>当模型既能预测“如果我做这个动作，世界会变成什么样”，又能据此生成或筛选控制动作时，就构成了 <strong>World-Action Model（WAM）</strong>。</p>
+<h2>2. 技术路线演化：三类具身世界模型架构</h2>
+<h3>2.1 潜在动力学世界模型（Latent World Models + MPC / RL）</h3>
+<p>以 Dreamer 系列、TD-MPC2 以及足式地形去噪世界模型（如站内论文 <a href="../#/papers?kind=paper&amp;target=paper-7">Advancing Humanoid Locomotion with Denoising World Model Learning</a>）为代表：</p>
+<ul>
+<li>在紧凑潜在空间 <code>z_t = E(o_t)</code> 内预测下一状态 <code>z_{t+1}</code> 与奖励 <code>r_t</code>，避免像素重建冗余；</li>
+<li>在推理或训练期通过模型预测控制（MPC）或策略蒸馏在“想象轨迹（Imagination Rollouts）”中优化动作，显著降低真机试错成本。</li>
+</ul>
+<h3>2.2 分离式视频生成引导（Video Subgoal + 逆动力学/VLA）</h3>
+<p>先利用图像/视频扩散模型生成未来关键子目标帧（Subgoal Image）或参考视频，再由低层策略或逆动力学模型（IDM）追踪到达该目标。这一思路在物理智能体（Physical Intelligence）的 <a href="../#/papers?kind=paper&amp;target=pub-pi07-2026">π₀.₇</a> 中也有体现：模型将<strong>世界模型生成的子目标图像</strong>作为运行时多模态条件上下文输入给主 VLA 策略，提升长程任务的可引导性。</p>
+<h3>2.3 统一 World-Action Model（联合视频-动作扩散，WAM）</h3>
+<p>以 NVIDIA GEAR 团队于 2026 年 2 月发表的 <strong><a href="../#/papers?kind=paper&amp;target=pub-dreamzero-2026">DreamZero</a></strong>（<em>World Action Models are Zero-shot Policies</em>, <code>arXiv:2602.15922</code>）为代表，代表了 2026 年最受关注的新范式：</p>
+<ul>
+<li><strong>核心思想</strong>：直接建立在预训练视频扩散模型骨干（14B 自回归视频扩散架构）之上，将<strong>未来视频帧 <code>O^+</code></strong> 与 <strong>连续机器人动作序列 <code>A</code></strong> 放入同一个联合去噪扩散/流匹配序列中协同生成。</li>
+<li><strong>为什么联合建模比纯 VLA 更强</strong>：<ol>
+<li>预训练视频模型已经从海量真实视频中习得物体刚体运动、重力、遮挡与物理因果；</li>
+<li>联合预测迫使表征必须编码场景的物理动态一致性，而不是过拟合训练数据里的静态背景捷径；</li>
+<li>支持从**纯视频（无动作标签的人类或跨本体视频）**中进行迁移与少样本微调。</li>
+</ol>
+</li>
+<li><strong>工程加速</strong>：通过自回归 KV-cache 与扩散采样步数压缩（少步去噪/一致性加速），DreamZero 论文报告可在真实硬件闭环控制中达到约 <strong>7 Hz</strong> 的实时推理频率（特定 GPU 集群配置下）。</li>
+</ul>
+<pre><code class="language-text">传统反应式 VLA:
+  (o_t, 指令) ──► [VLM 骨干 + Action Head] ──► 动作块 a_{t:t+H}
+
+分离式 Subgoal 引导:
+  (o_t, 指令) ──► [视频/世界模型] ──► 子目标图 o_{t+Δ} ──► [VLA/IDM] ──► a_{t:t+H}
+
+统一 World-Action Model (如 DreamZero):
+  (历史帧 o_{&lt;=t}, 指令) ──► [自回归视频-动作联合扩散骨干]
+                              ├──► 预测未来视频帧 o_{t+1:t+K} (物理动态监督)
+                              └──► 同步去噪生成连续动作 a_{t:t+K} (闭环控制)
+</code></pre>
+<h2>3. 前沿延伸：长短期记忆与人类视频数据缩放</h2>
+<h3>3.1 从马尔可夫到非马尔可夫：VLA 的长短期记忆</h3>
+<p>在长程多步骤操作（如“打开抽屉→放入物体→关闭抽屉→擦桌面”）中，单帧局部画面往往无法判断“抽屉里刚才是否已经放过东西”，即任务具有**非马尔可夫（Non-Markovian）**特性。若简单拼接几十帧历史图像，视觉 token 数量会线性暴涨，破坏实时频率。</p>
+<p>2025–2026 年的记忆增强工作（如 ICLR 2026 收录的 <strong><a href="../#/papers?kind=paper&amp;target=pub-memoryvla-2025">MemoryVLA</a></strong>，<code>arXiv:2508.19236</code>）提出了**“认知-记忆-动作（Cognition-Memory-Action）”**双层记忆架构：</p>
+<ul>
+<li><strong>短期工作记忆（Working Memory）</strong>：缓存近期高分辨率感知与本体状态，保证毫秒级精细控制；</li>
+<li><strong>长期感知-认知记忆库（Perceptual-Cognitive Memory Bank）</strong>：对历史关键事件与认知特征做压缩、检索与合并去重，在长程操作中无需爆显存即可回忆关键前置状态。</li>
+</ul>
+<h3>3.2 人类第一视角视频与物理先验</h3>
+<p>WAM 与世界模型天然适合消化非机器人本体的人类视频数据。2026 年 2 月发布的 <strong><a href="../#/papers?kind=paper&amp;target=pub-egoscale-2026">EgoScale</a></strong>（<code>arXiv:2602.16710</code>）将带动作标注的人类第一视角（Egocentric）视频规模推至 <strong>20,854 小时</strong>（超此前同类数据集 20 倍以上），在 22-DoF 灵巧手等高维操作任务上揭示了人类视频规模与动作预测损失之间的<strong>对数线性缩放规律（Log-linear Scaling Law）</strong>。</p>
+<h2>4. 概念算法流程示意（未运行）</h2>
+<pre><code class="language-python"># 概念示例伪代码（未运行）：联合视频-动作世界模型（WAM）闭环推理
+def wam_closed_loop_step(wam_model, obs_history, instruction, horizon=16):
+    # 1. 编码历史视觉帧与文本指令，维护自回归 KV-cache
+    context_kv = wam_model.encode_context(obs_history, instruction)
+    # 2. 初始化未来潜在视频状态与动作块的随机噪声
+    z_future = randn_like_latent_frames(horizon)
+    a_chunk = randn_like_actions(horizon)
+    # 3. 联合多步去噪 / Flow Matching 积分
+    for step in range(num_denoise_steps):
+        v_video, v_action = wam_model.predict_velocity(
+            z_future, a_chunk, context_kv, t=step / num_denoise_steps
+        )
+        z_future = z_future + dt * v_video
+        a_chunk = a_chunk + dt * v_action
+    # 4. 仅下发前 k 步动作，同时可保留 z_future 用于异常比对/子目标校验
+    return a_chunk[:execute_steps], wam_model.decode_preview(z_future)
+</code></pre>
+<h2>5. 工程适用条件、真实局限与风险</h2>
+<ol>
+<li><strong>物理幻觉（Physical Hallucination）</strong>：视频扩散世界模型虽然能生成视觉上极度逼真的未来帧，但并不保证严格遵守质量守恒、刚体不可穿透或接触摩擦定律。在精密装配、过盈配合等毫米/亚毫米任务中，不能依赖想象帧代替力传感器与触觉反馈。</li>
+<li><strong>推理算力与时延壁垒</strong>：以 14B 参数量级的视频扩散 WAM 为例，即使做到 <del>7 Hz 闭环，也高度依赖数据中心级多卡/高端 GPU 加速与深度算子裁剪，短期内难以直接部署在功耗受限的移动机器人端侧（对比 [[post:vla-evolution-rt1-to-pi07|SmolVLA (</del>450M)]] 的轻量化路线）。</li>
+<li><strong>时间一致性与安全边界</strong>：世界模型的反事实推演可用于高层路径筛查与异常告警，但<strong>绝对不能</strong>替代工业控制器底层的安全限幅、力矩监测、碰撞急停与安全 PLC。</li>
+</ol>
+<h2>6. 与已有知识内容的关系</h2>
+<ul>
+<li>上游演进：<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA模型技术演进：从RT-1到π₀.₇</a> 与 <a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy与Flow Matching</a> 分别梳理了 VLA 与连续动作扩散的理论基础。</li>
+<li>强化学习视角：可结合 <a href="../posts/rl-from-mdp-to-ppo.html" class="wikilink" data-wikilink="post:rl-from-mdp-to-ppo">强化学习入门</a>、<a href="../posts/rl-robot-control.html" class="wikilink" data-wikilink="post:rl-robot-control">强化学习在机器人控制中的应用</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-pi-star-06-2025">π*₀.₆ (RECAP)</a> 理解“在线经验 + 世界模型”的结合点。</li>
+<li>空间感知关联：三维物理一致的几何先验同样连接了 <a href="../posts/droid-slam-to-vggt-slam-learned-3d.html" class="wikilink" data-wikilink="post:droid-slam-to-vggt-slam-learned-3d">学习型三维空间感知</a> 与 <a href="../posts/sim-to-real-gap.html" class="wikilink" data-wikilink="post:sim-to-real-gap">Sim-to-Real Gap</a>。</li>
+</ul>
+<h2>7. 参考文献与原始链接</h2>
+<ol>
+<li>Ye S., Ge Y., Zheng K., et al. <em>World Action Models are Zero-shot Policies</em> (DreamZero). 2026. <a href="https://arxiv.org/abs/2602.15922" target="_blank" rel="noopener noreferrer">arXiv:2602.15922</a> | <a href="../#/papers?kind=paper&amp;target=pub-dreamzero-2026">站内论文条目</a> | <a href="https://github.com/dreamzero0/dreamzero" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Shi H., Xie B., Liu Y., et al. <em>MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation</em>. ICLR 2026. <a href="https://arxiv.org/abs/2508.19236" target="_blank" rel="noopener noreferrer">arXiv:2508.19236</a> | <a href="../#/papers?kind=paper&amp;target=pub-memoryvla-2025">站内论文条目</a></li>
+<li>Zheng R., Xu D., Fan L., Zhu Y., et al. <em>EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data</em>. 2026. <a href="https://arxiv.org/abs/2602.16710" target="_blank" rel="noopener noreferrer">arXiv:2602.16710</a> | <a href="../#/papers?kind=paper&amp;target=pub-egoscale-2026">站内论文条目</a></li>
+<li>Physical Intelligence. <em>π₀.₇: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</em>. 2026. <a href="https://arxiv.org/abs/2604.15483" target="_blank" rel="noopener noreferrer">arXiv:2604.15483</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi07-2026">站内论文条目</a></li>
+<li>Gu X., Wang Y.-J., Zhu X., et al. <em>Advancing Humanoid Locomotion: Mastering Challenging Terrains with Denoising World Model Learning</em>. RSS 2024. <a href="../#/papers?kind=paper&amp;target=paper-7">站内论文条目</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="evaluating-vla-benchmarks-generalization-real-robot.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">如何正确评价VLA：Benchmark、泛化与真实机器人验证</span></a>
+      <a class="post-nav-item post-nav-next" href="orb-slam3-vins-mono-visual-inertial.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">ORB-SLAM3、VINS-Mono与视觉惯性定位</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/world-models-and-world-action-models">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

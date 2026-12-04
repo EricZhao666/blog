@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。">
+  <title>ORB-SLAM3、VINS-Mono与视觉惯性定位 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/orb-slam3-vins-mono-visual-inertial.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="ORB-SLAM3、VINS-Mono与视觉惯性定位 · Eric's Notebook">
+  <meta property="og:description" content="解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/orb-slam3-vins-mono-visual-inertial.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ORB-SLAM3、VINS-Mono与视觉惯性定位 · Eric's Notebook">
+  <meta name="twitter:description" content="解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ORB-SLAM3、VINS-Mono与视觉惯性定位","description":"解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。","datePublished":"2026-11-24","dateModified":"2026-11-24","inLanguage":"zh-CN","keywords":"SLAM, 机器人, 技术笔记","articleSection":"SLAM 技术系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/orb-slam3-vins-mono-visual-inertial.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">ORB-SLAM3、VINS-Mono与视觉惯性定位</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月24日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 SLAM 技术系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在移动机器人、无人机与头戴式计算设备上，仅使用单目相机存在绝对尺度不可观（Scale Ambiguity）以及快速旋转/弱纹理跟踪易丢失的缺陷；仅使用低成本 MEMS IMU 又会因积分二次漂移在几秒内发散。将相机与 IMU 融合构成<strong>视觉惯性系统（Visual-Inertial Odometry / SLAM）</strong>，可以在最小传感器体积与功耗下实现精确的 6-DoF 度量尺度状态估计。</p>
+<p>本文聚焦两套最具代表性的开源优化式系统——<a href="../#/papers?kind=paper&amp;target=paper-42">VINS-Mono</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-orb-slam3-2020">ORB-SLAM3</a>，并与经典滤波路线 <a href="../#/papers?kind=paper&amp;target=paper-43">MSCKF</a> 进行对照。</p>
+<h2>1. 研究背景与问题定义</h2>
+<h3>1.1 为什么“单目 + IMU”可观测物理尺度</h3>
+<p>单目相机对同一路标点观测到的仅是方向射线，无法区分“物体在 1 m 外移动 0.1 m/s”和“物体在 10 m 外移动 1 m/s”。而 IMU 加速度计直接测量包含真实物理单位（m/s²）的比力：</p>
+<pre><code class="language-text">a_world = R_{WB} · (a_m - b_a - n_a) + g_world
+</code></pre>
+<p>当载体经历充分的<strong>三轴非零加速度激励</strong>（例如水平加速或转向）时，IMU 积分产生的真实物理位移变化与视觉重投影视差形成交叉约束，从而唯一恢复出单目尺度 <code>s</code>、重力方向 <code>g</code> 与 IMU 零偏 <code>(b_g, b_a)</code>。相反，若载体一直以恒定速度直线运动或静止，尺度将退化为不可观。</p>
+<h3>1.2 VIO（里程计）与 VI-SLAM（完整建图）的边界</h3>
+<ul>
+<li><strong>VIO（如无回环模式 VINS-Mono / MSCKF）</strong>：只维护滑动窗口内的近期状态与局部路标，计算复杂度有界，但长期运行会产生累积漂移（通常用 RPE 或无回环轨迹误差评价）。</li>
+<li><strong>完整 VI-SLAM（如 ORB-SLAM3、启用回环的 VINS-Mono）</strong>：维护长期共视地图与词袋（DBoW2）位置识别，在重访历史区域时触发闭环校正与全局束调整（BA），消除累积漂移。</li>
+</ul>
+<h2>2. 数学表达：IMU 预积分与滑窗 MAP 优化</h2>
+<h3>2.1 Forster / Lupton IMU 预积分模型</h3>
+<p>IMU 采样率通常为 <code>200–500 Hz</code>，相机帧率为 <code>20–30 Hz</code>。如果在非线性优化每次迭代改变关键帧姿态 <code>R_i</code> 时都重新对两帧间数百条 IMU 测量积分，计算开销将难以承受。<strong>流形上的 IMU 预积分</strong>将相邻两图像帧 <code>b_k</code> 与 <code>b_{k+1}</code> 之间的惯性增量构造为<strong>与全局起始位姿无关的局部相对测量</strong>：</p>
+<pre><code class="language-text">ΔR_{k,k+1} = Π_{t∈[k,k+1)} Exp( (ω_m(t) - b_g) · Δt )
+Δv_{k,k+1} = Σ R_k^t · (a_m(t) - b_a) · Δt
+Δp_{k,k+1} = Σ ( Δv_k^t · Δt + 0.5 · R_k^t · (a_m(t) - b_a) · Δt² )
+</code></pre>
+<p>当优化器微调零偏 <code>b_g, b_a</code> 时，只需使用一阶泰勒展开雅可比修正预积分增量，而无需重新逐点积分原始采样。</p>
+<h3>2.2 紧耦合滑窗非线性优化目标</h3>
+<p>在滑动窗口 <code>X = {x_0, ..., x_n, λ_0, ..., λ_m}</code>（含位姿、速度、零偏与路标逆深度 <code>λ_l</code>）上，最小化如下加权残差之和：</p>
+<pre><code class="language-text">min_{X}  || r_p - H_p X ||²                      (边缘化先验残差，Marginalization Prior)
+       + Σ_{k} || r_B(z^k_{k+1}, X) ||²_{Σ_B}     (IMU 预积分残差)
+       + Σ_{(l,j)} ρ( || r_C(z^l_j, X) ||²_{Σ_C} ) (视觉重投影残差 + Huber 核函数)
+</code></pre>
+<h3>2.3 边缘化（Marginalization）与 Schur 补</h3>
+<p>滑窗踢出最旧的关键帧 <code>x_0</code> 时，如果直接丢弃它相关的约束，会丧失历史上积累的尺度与方向信息；若全部保留，状态维度将无限膨胀。通过 <strong>Schur 补（边缘化）</strong>，将旧状态及仅被其观测的路标消元，把信息压缩为保留在剩余窗口变量上的先验矩阵 <code>H_p</code> 与向量 <code>b_p</code>（注意需固定线性化点或采用 FEJ 一致性处理，防止产生虚假信息）。</p>
+<h2>3. ORB-SLAM3 vs VINS-Mono vs MSCKF 系统架构</h2>
+<pre><code class="language-text">[VINS-Mono (滑窗优化式 VIO + 独立 4-DoF 闭环)]
+  RGB → Shi-Tomasi角点 + KLT稀疏光流跟踪 ──┐
+  IMU → 预积分 + 松耦合SfM对齐初始化 ──────┼─► 滑窗紧耦合 BA + Schur边缘化 → VIO位姿
+                                            └─► DBoW2回环 + 4-DoF (x,y,z,yaw) 位姿图
+
+[ORB-SLAM3 (多地图 Atlas + MAP-IMU 紧耦合 SLAM)]
+  RGB(单/双目/RGB-D) → ORB描述子共视跟踪 ───┐
+  IMU → 预积分 + 最大后验(MAP)多步尺度初始化 ─┼─► Atlas 多地图管理 (Active + Non-active Maps)
+                                            └─► DBoW2重定位/跨图合并 + 惯性全局BA
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>VINS-Mono (<code>paper-42</code>)</th>
+<th>ORB-SLAM3 (<code>pub-orb-slam3-2020</code>)</th>
+<th>MSCKF (<code>paper-43</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心估计架构</strong></td>
+<td>滑窗非线性优化 + 边缘化</td>
+<td>图优化 + 局部/全局惯性 BA</td>
+<td>滑动窗口 EKF（零空间投影消去路标）</td>
+</tr>
+<tr>
+<td><strong>视觉前端方式</strong></td>
+<td>Shi-Tomasi 角点 + KLT 光流</td>
+<td>ORB 特征提取与描述子匹配</td>
+<td>Shi-Tomasi + KLT 光流</td>
+</tr>
+<tr>
+<td><strong>相机支持</strong></td>
+<td>单目 + IMU（后续扩展见 VINS-Fusion）</td>
+<td>单/双目/RGB-D + 针孔/鱼眼 + IMU</td>
+<td>单/双目 + IMU</td>
+</tr>
+<tr>
+<td><strong>地图与多会话能力</strong></td>
+<td>滑窗局部路标 + 外部 4-DoF 位姿图闭环</td>
+<td><strong>Atlas 多地图系统</strong>，支持丢失后新建子图与重访合并</td>
+<td>无持久特征地图（纯里程计）</td>
+</tr>
+<tr>
+<td><strong>IMU 初始化方式</strong></td>
+<td>纯视觉 SfM + 惯性陀螺/尺度/重力松耦合对齐</td>
+<td><strong>最大后验（MAP）紧耦合</strong>惯性初始化</td>
+<td>外部静止或已知初值初始化</td>
+</tr>
+<tr>
+<td><strong>开源协议</strong></td>
+<td>GPLv3</td>
+<td>GPLv3（商业闭源需单独授权）</td>
+<td>学术论文原算法（多种开源实现）</td>
+</tr>
+</tbody></table></div>
+<h3>3.1 为什么 ORB-SLAM3 能更稳健地应对短时遮挡与丢失</h3>
+<p>在真实机器人穿过无纹理区域或被遮挡几秒后，VINS-Mono 若未开启重定位，里程计会直接积累误差；而 ORB-SLAM3 的 <strong>Atlas 多地图机制</strong>允许系统在跟踪失败时立即冻结当前子图并开启一张新的活跃子图继续工作；一旦机器人回到旧地图曾覆盖的区域，DBoW2 触发**跨子图合并（Map Merging）**并通过 Welch / Sim(3) 或 SE(3)（IMU 已初始化后）对齐融合成完整一致地图。</p>
+<h3>3.2 为什么 VINS-Mono 的光流前端在纹理较弱或低算力上仍受青睐</h3>
+<p>ORB 描述子在纯白墙或重复弱纹理环境提取数量骤减且汉明距离匹配算力不低；KLT 光流追踪 Shi-Tomasi 角点在计算耗时上往往更低，并且 VINS-Mono 支持相机-IMU 外参旋转在线标定与时间偏移估计（<code>td</code>），对未经过精密硬件触发的低成本模组更加友好。</p>
+<h2>4. 评测口径与真实工程局限</h2>
+<ol>
+<li><strong>SE(3) vs Sim(3) 对齐</strong>：由于 VIO / VI-SLAM 通过 IMU 恢复了真实度量尺度，在 EuRoC MAV、TUM-VI 等基准上评测 <strong>ATE RMSE</strong> 时应使用 <strong><code>SE(3)</code> 刚体对齐（仅旋转+平移，不允许缩放尺度）</strong>，而不是单目视觉使用的 <code>Sim(3)</code>；同时可汇报尺度误差（Scale Error %）来单独检验 IMU 初始化质量。</li>
+<li><strong>零激励退化</strong>：地面差速 AGV 在平坦厂房长期匀速直线行驶或静止停靠时，加速度激励接近零，单目 VIO 极易出现尺度漂移或零偏发散——因此轮式/AGV 场景常需融合轮速里程计（Wheel Odometry）或改用激光惯性方案（参见 <a href="../posts/fast-lio2-vs-lio-sam-math-architecture.html" class="wikilink" data-wikilink="post:fast-lio2-vs-lio-sam-math-architecture">FAST-LIO2 与 LIO-SAM 对比</a>）。</li>
+<li><strong>时间同步与外参漂移</strong>：VINS-Mono 虽然支持软件在线估计时间偏移 <code>td</code>，但剧烈机动下仍远不如硬件触发同步稳定；另外两套开源官方仓库均采用 <strong>GPLv3</strong> 许可证，闭源商业产品集成需严格评估开源合规义务。</li>
+<li><strong>安全控制边界</strong>：VIO/VI-SLAM 输出仅用于导航定位与规划参考，不可直接作为工业设备或协作机器人安全认证控制器。</li>
+</ol>
+<h2>5. 与已有知识内容的关系</h2>
+<ul>
+<li>上游视觉前端：<a href="../posts/visual-slam-frontend.html" class="wikilink" data-wikilink="post:visual-slam-frontend">视觉SLAM前端：特征提取与匹配</a> 详细拆解了 ORB、PnP 与三角化，<a href="../posts/slam-overview-filtering-to-graph.html" class="wikilink" data-wikilink="post:slam-overview-filtering-to-graph">SLAM技术全景：从滤波到图优化</a> 给出了滤波到因子图的脉络。</li>
+<li>课程与实验室：可结合 <a href="../#/course/%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%A6%7CMECH7010-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6">MECH7010 机器人学</a> 与 <a href="../#/lab/kalman-filter">卡尔曼滤波实验室</a>（以及 <a href="../#/codelib/matlab_backup">MATLAB EKF 备份代码</a>）巩固 IMU 惯性误差状态传播。</li>
+<li>后续演进：与激光雷达融合见 <a href="../posts/lvi-sam-and-fast-livo2-tightly-coupled.html" class="wikilink" data-wikilink="post:lvi-sam-and-fast-livo2-tightly-coupled">LVI-SAM 与 FAST-LIVO2</a>，学习型稠密视觉 SLAM 见 <a href="../posts/droid-slam-to-vggt-slam-learned-3d.html" class="wikilink" data-wikilink="post:droid-slam-to-vggt-slam-learned-3d">从 DROID-SLAM 到 VGGT-SLAM</a>。</li>
+</ul>
+<h2>6. 参考文献与原始链接</h2>
+<ol>
+<li>Campos C., Elvira R., Gomez Rodriguez J. J., Montiel J. M. M., Tardos J. D. <em>ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM</em>. IEEE Transactions on Robotics, 2021. <a href="https://arxiv.org/abs/2007.11898" target="_blank" rel="noopener noreferrer">arXiv:2007.11898</a> | DOI: <code>10.1109/TRO.2021.3075644</code> | <a href="../#/papers?kind=paper&amp;target=pub-orb-slam3-2020">站内论文条目</a> | <a href="https://github.com/UZ-SLAMLab/ORB_SLAM3" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Qin T., Li P., Shen S. <em>VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator</em>. IEEE Transactions on Robotics, 2018. <a href="https://ieeexplore.ieee.org/document/8421746/" target="_blank" rel="noopener noreferrer">IEEE 8421746</a> | <a href="../#/papers?kind=paper&amp;target=paper-42">站内论文条目</a></li>
+<li>Mourikis A. I., Roumeliotis S. I. <em>A Multi-State Constraint Kalman Filter for Vision-aided Inertial Navigation</em>. ICRA 2007. <a href="http://ieeexplore.ieee.org/document/4209642/" target="_blank" rel="noopener noreferrer">IEEE 4209642</a> | <a href="../#/papers?kind=paper&amp;target=paper-43">站内论文条目</a></li>
+<li>Mur-Artal R., Montiel J. M. M., Tardos J. D. <em>ORB-SLAM: A Versatile and Accurate Monocular SLAM System</em>. IEEE T-RO, 2015. <a href="../#/papers?kind=paper&amp;target=paper-41">站内论文条目</a></li>
+<li>Forster C., Carlone L., Dellaert F., Scaramuzza D. <em>On-Manifold Preintegration for Real-Time Visual--Inertial Odometry</em>. IEEE T-RO, 2017.</li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="world-models-and-world-action-models.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">World Model、World-Action Model与具身智能</span></a>
+      <a class="post-nav-item post-nav-next" href="fast-lio2-vs-lio-sam-math-architecture.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">FAST-LIO2与LIO-SAM的数学及系统架构对比</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/orb-slam3-vins-mono-visual-inertial">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

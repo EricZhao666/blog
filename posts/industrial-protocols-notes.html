@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="做产线智能化，绕不开设备通信。这篇整理我在实际项目中用过的三种主流工业协议——OPC UA、Modbus、Profinet的实战经验。">
+  <title>工业通信协议实战笔记：OPC UA、Modbus与Profinet · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-protocols-notes.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业通信协议实战笔记：OPC UA、Modbus与Profinet · Eric's Notebook">
+  <meta property="og:description" content="做产线智能化，绕不开设备通信。这篇整理我在实际项目中用过的三种主流工业协议——OPC UA、Modbus、Profinet的实战经验。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-protocols-notes.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业通信协议实战笔记：OPC UA、Modbus与Profinet · Eric's Notebook">
+  <meta name="twitter:description" content="做产线智能化，绕不开设备通信。这篇整理我在实际项目中用过的三种主流工业协议——OPC UA、Modbus、Profinet的实战经验。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业通信协议实战笔记：OPC UA、Modbus与Profinet","description":"做产线智能化，绕不开设备通信。这篇整理我在实际项目中用过的三种主流工业协议——OPC UA、Modbus、Profinet的实战经验。","datePublished":"2026-06-15","dateModified":"2026-06-15","inLanguage":"zh-CN","keywords":"智能制造, 产线, 技术笔记","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-protocols-notes.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业通信协议实战笔记：OPC UA、Modbus与Profinet</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年六月15日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a><a class="tag" href="../#/tags/%E4%BA%A7%E7%BA%BF">产线</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">做产线智能化，绕不开设备通信。这篇整理我在实际项目中用过的三种主流工业协议——OPC UA、Modbus、Profinet的实战经验。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>做产线智能化，绕不开设备通信。设备不联网，数据采不上来，一切都是空谈。</p>
+<h2>三大协议对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Modbus</th>
+<th>Profinet</th>
+<th>OPC UA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>层级</td>
+<td>应用层</td>
+<td>实时以太网</td>
+<td>应用层</td>
+</tr>
+<tr>
+<td>实时性</td>
+<td>毫秒级</td>
+<td>微秒级</td>
+<td>百毫秒级</td>
+</tr>
+<tr>
+<td>配置复杂度</td>
+<td>低</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>生态</td>
+<td>极广泛</td>
+<td>欧系设备为主</td>
+<td>快速增长</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>简单设备</td>
+<td>运动控制</td>
+<td>数据采集/MES</td>
+</tr>
+</tbody></table></div>
+<h2>Modbus：简单粗暴，但好用</h2>
+<p>Modbus 是最老牌的工业协议，简单到不能再简单——就是读写寄存器。</p>
+<h3>Modbus TCP 通信</h3>
+<pre><code class="language-python">from pymodbus.client import ModbusTcpClient
+
+client = ModbusTcpClient('192.168.1.100', port=502)
+client.connect()
+
+# 读保持寄存器（比如温度传感器）
+result = client.read_holding_registers(address=0, count=2, slave_id=1)
+temperature = (result.registers[0] &lt;&lt; 16 | result.registers[1]) / 10.0
+print(f"温度: {temperature}°C")
+
+# 写线圈（比如控制继电器）
+client.write_coil(address=10, value=True, slave_id=1)
+
+client.close()
+</code></pre>
+<h3>实战踩坑</h3>
+<ol>
+<li><strong>字节序问题</strong>：不同设备的高低字顺序可能不同，有的先高后低，有的先低后高。读出来的值不对，第一时间查字节序。</li>
+</ol>
+<pre><code class="language-python">def decode_int32(registers, byte_order='big'):
+    """处理不同字节序的32位整数解码"""
+    if byte_order == 'big':
+        return (registers[0] &lt;&lt; 16) | registers[1]
+    else:
+        return (registers[1] &lt;&lt; 16) | registers[0]
+</code></pre>
+<ol start="2">
+<li><p><strong>超时设置</strong>：产线上设备多，轮询周期要合理。太快会冲爆设备，太慢数据不实时。一般 200ms~1s。</p>
+</li>
+<li><p><strong>浮点数</strong>：Modbus只支持16位寄存器，32位浮点数要占两个寄存器，而且字节序同样是个坑。</p>
+</li>
+</ol>
+<h2>Profinet：实时性之王</h2>
+<p>Profinet 是西门子主推的实时以太网协议，在运动控制场景几乎不可替代。</p>
+<h3>为什么需要 Profinet</h3>
+<pre><code>普通以太网: ~10ms 延迟，抖动大 → 不能做运动控制
+Profinet IRT: &lt;1ms 周期，抖动 &lt;1μs → 可以做伺服控制
+</code></pre>
+<h3>实战使用</h3>
+<p>Profinet 的配置主要在 PLC 侧（TIA Portal），Python 端一般通过 snap7 之类库间接交互：</p>
+<pre><code class="language-python">import snap7
+
+plc = snap7.client.Client()
+plc.connect('192.168.0.1', rack=0, slot=1)
+
+# 读取 DB 块数据
+data = plc.db_get(db_number=1)
+# 解析具体变量需要知道偏移量和数据类型
+
+plc.disconnect()
+</code></pre>
+<h3>实战踩坑</h3>
+<ol>
+<li><strong>GSDML 文件</strong>：每个 Profinet 设备都有对应的 GSDML 描述文件，版本不匹配会导致设备无法识别</li>
+<li><strong>设备名称分配</strong>：Profinet 用名称而不是 IP 寻址，名称分配错误是最常见的问题</li>
+<li><strong>RT vs IRT</strong>：如果不需要微秒级实时性，用 RT 就行，IRT 配置复杂得多</li>
+</ol>
+<h2>OPC UA：面向未来的选择</h2>
+<p>OPC UA 是我目前在产线数据采集中<strong>首选的协议</strong>。</p>
+<h3>为什么选 OPC UA</h3>
+<ol>
+<li><strong>信息模型</strong>：不只是传数据，还带语义（变量名、单位、数据类型、报警阈值）</li>
+<li><strong>平台无关</strong>：Windows/Linux/嵌入式都能跑</li>
+<li><strong>安全机制</strong>：内置认证、加密、审计</li>
+<li><strong>订阅模式</strong>：不用轮询，数据变化自动推送</li>
+</ol>
+<h3>Python 实战</h3>
+<pre><code class="language-python">from opcua import Client
+
+client = Client("opc.tcp://192.168.1.50:4840")
+client.connect()
+
+# 方法一：直接按 NodeId 读取
+temp = client.get_node("ns=2;s=Temperature")
+value = temp.get_value()
+print(f"温度: {value}")
+
+# 方法二：浏览地址空间
+root = client.get_root_node()
+objects = root.get_children()[0]
+for obj in objects.get_children():
+    print(obj.get_browse_name())
+
+# 方法三：订阅（推荐！数据变化时回调）
+from opcua import Subscription
+sub = client.create_subscription(500)  # 500ms 采样
+handle = sub.subscribe_data_change(temp)
+# 数据变化时自动触发回调
+
+client.disconnect()
+</code></pre>
+<h3>实战踩坑</h3>
+<ol>
+<li><strong>证书信任</strong>：OPC UA 安全模式需要交换证书，开发阶段可以先用 None 安全模式，上线务必切回 Sign&amp;Encrypt</li>
+<li><strong>命名空间</strong>：NodeId 的 ns 值每个服务器不同，不能硬编码，要动态查找</li>
+<li><strong>大量数据订阅</strong>：订阅太多节点会拖慢服务器，合理分组和设置采样间隔</li>
+</ol>
+<h2>我的选型建议</h2>
+<pre><code>需要微秒级实时控制？ → Profinet IRT
+设备老旧只支持串口/Modbus？ → Modbus TCP
+做数据采集/MES对接/数字化转型？ → OPC UA
+混合场景？ → OPC UA 做统一网关，底层按设备支持选择
+</code></pre>
+<p>实际项目中，我的做法是用一个<strong>边缘网关</strong>，把底层各种协议（Modbus、Profinet、OPC UA）统一转成 OPC UA 对上，这样 MES 和数据平台只需要对接一个协议。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="smart-production-line.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">从传统产线到智能产线：我做产线智能化三年的总结</span></a>
+      <a class="post-nav-item post-nav-next" href="shenzhen-weekend.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">深圳周末好去处：我的私藏清单</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-protocols-notes">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

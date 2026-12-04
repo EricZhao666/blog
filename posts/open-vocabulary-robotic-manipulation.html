@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。">
+  <title>开放词汇机器人操作：从视觉语言感知到任务级抓取 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/open-vocabulary-robotic-manipulation.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="开放词汇机器人操作：从视觉语言感知到任务级抓取 · Eric's Notebook">
+  <meta property="og:description" content="对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/open-vocabulary-robotic-manipulation.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="开放词汇机器人操作：从视觉语言感知到任务级抓取 · Eric's Notebook">
+  <meta name="twitter:description" content="对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"开放词汇机器人操作：从视觉语言感知到任务级抓取","description":"对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 具身智能, VLA, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/open-vocabulary-robotic-manipulation.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">开放词汇机器人操作：从视觉语言感知到任务级抓取</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 研究背景与核心挑战</h2>
+<p>当用户发出自然语言指令 <code>“把靠近桌边的白色陶瓷杯拿到托盘里，抓杯身不要碰杯口”</code> 时，机器人不仅要完成开放词汇目标定位，还要把<strong>语言中的部件约束、空间介词（靠近、内部、上方）与物理避障动作</strong>连成完整任务。</p>
+<hr>
+<h2>2. 三大代表性模块化操作范式（2021–2024）</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心架构</th>
+<th>空间与语言耦合方式</th>
+<th>主要适用边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-cliport-2021">CLIPort</a></strong> (<code>2109.12098</code>, CoRL 2021)</td>
+<td>双流 <strong>What (CLIP) + Where (Transporter)</strong></td>
+<td>在正交俯视图上做端到端像素级 Pick-and-Place 等变热图预测</td>
+<td>适合固定俯视桌面二维平面拾取放置，不直接处理三维自由视角障碍</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-voxposer-2023">VoxPoser</a></strong> (<code>2307.05973</code>, CoRL 2023)</td>
+<td><strong>LLM 生成代码 + VLM 接地 → 3D 价值图</strong></td>
+<td>在三维体素栅格中组合生成 Affordance（吸引）与 Constraint（排斥）势场，交由轨迹规划器求解</td>
+<td>零样本可组合空间约束，依赖准确的体素语义分割与路径优化</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-ok-robot-2024">OK-Robot</a></strong> (<code>2401.12202</code>, RSS 2024)</td>
+<td>开源视觉语言地图 + <strong>Lang-SAM + AnyGrasp</strong></td>
+<td>先用开放词汇体素地图导航到目标附近，再用 Lang-SAM 掩膜筛选 AnyGrasp 候选并执行拾放</td>
+<td>在零任务微调下验证了开放知识模块化系统的真实家庭泛化能力</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>3. 2025–2026 前沿演进：部件级抓取与 3D 基础策略</h2>
+<p>2025–2026 年的研究进一步弥补“只抓物体整体”和“纯二维感知缺失深度”的短板：</p>
+<ol>
+<li><strong>概念/部件级开放词汇抓取</strong>：如 <a href="../#/papers?kind=paper&amp;target=pub-sam3-2025">SAM 3</a>（<code>arXiv:2511.16719</code>）支持短语级概念分割与实例存在性校验；而 2025 年的 <strong>AnyPart</strong>（<code>arXiv:2509.13038</code>）将开放词汇部件分割与 6-DoF 抓取预测结合，支持“抓马克杯把手”或“抓刀具柄部”等细粒度指令。</li>
+<li><strong>三维基础操作策略（3D Foundation Policy）</strong>：如 <a href="../#/papers?kind=paper&amp;target=pub-fp3-2025">FP3</a>（<code>arXiv:2503.08950</code>, 2025-03）直接在 ~1.3B 参数规模的 Diffusion Transformer 中以三维点云作为核心观测模态，在大规模三维轨迹上预训练后实现跨视角与少样本快速微调。</li>
+</ol>
+<hr>
+<h2>4. 模块化开放词汇操作 vs 端到端 VLA</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>模块化管线（Grounded SAM + 6-DoF Grasp + 规划）</th>
+<th>端到端 VLA（<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">RT-2 / OpenVLA / π₀.₅</a>）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>可调试性</strong></td>
+<td>高：可独立检查语言框选、掩膜、点云、抓取分数与规划轨迹</td>
+<td>低：动作耦合在隐空间中</td>
+</tr>
+<tr>
+<td><strong>长程与柔顺接触</strong></td>
+<td>弱于端到端策略（如折衣、插拔线束难以只靠几何原语表达）</td>
+<td>强：动作块流匹配可直接学习连续力/位耦合轨迹</td>
+</tr>
+<tr>
+<td><strong>安全约束</strong></td>
+<td>显式碰撞体、可达域与速度/力矩上限硬约束</td>
+<td>必须依赖外部安全监控或分层底层控制器</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>5. 语言理解正确 ≠ 动作执行安全</h2>
+<p>工程落地必须坚守这条原则：<strong>哪怕 Grounding DINO + SAM 3 100% 精准框出了 <code>"glass beaker"</code>，后续抓取仍可能因为透明深度空洞、周边碰撞、抓取重量超载或物体倾倒风险而造成损坏</strong>。任何语言驱动的开放词汇任务，都必须经过物理几何、可达性与力矩安全门禁的独立校验。</p>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Shridhar M., Manuelli L., Fox D. <em>CLIPort: What and Where Pathways for Robotic Manipulation</em>. CoRL 2021. <a href="https://arxiv.org/abs/2109.12098" target="_blank" rel="noopener noreferrer">arXiv:2109.12098</a> | <a href="../#/papers?kind=paper&amp;target=pub-cliport-2021">站内条目</a></li>
+<li>Huang W., et al. <em>VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models</em>. CoRL 2023. <a href="https://arxiv.org/abs/2307.05973" target="_blank" rel="noopener noreferrer">arXiv:2307.05973</a> | <a href="../#/papers?kind=paper&amp;target=pub-voxposer-2023">站内条目</a></li>
+<li>Liu P., et al. <em>OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics</em>. RSS 2024. <a href="https://arxiv.org/abs/2401.12202" target="_blank" rel="noopener noreferrer">arXiv:2401.12202</a> | <a href="../#/papers?kind=paper&amp;target=pub-ok-robot-2024">站内条目</a></li>
+<li>Yang R., Chen G., Wen C., Gao Y. <em>FP3: A 3D Foundation Policy for Robotic Manipulation</em>. 2025. <a href="https://arxiv.org/abs/2503.08950" target="_blank" rel="noopener noreferrer">arXiv:2503.08950</a> | <a href="../#/papers?kind=paper&amp;target=pub-fp3-2025">站内条目</a></li>
+</ol>
+<p>当任务的低层操作需要学习时，可对照<a href="../posts/vla-pretraining-posttraining-finetuning.html" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 训练协议</a>并用<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">工程案例</a>设计验收。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="object-detection-yolo-to-grounding-dino.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">从YOLO到Grounding DINO：目标检测与开放词汇识别</span></a>
+      <a class="post-nav-item post-nav-next" href="planar-grasp-detection-ggcnn-grconvnet.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">平面机器人抓取检测：GG-CNN与GR-ConvNet</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/open-vocabulary-robotic-manipulation">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

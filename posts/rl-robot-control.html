@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="强化学习让机器人不需要精确的动力学模型就能学会复杂技能。本文梳理RL在机器人控制中的应用实践，从仿真训练到真实部署。">
+  <title>强化学习在机器人控制中的应用 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/rl-robot-control.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="强化学习在机器人控制中的应用 · Eric's Notebook">
+  <meta property="og:description" content="强化学习让机器人不需要精确的动力学模型就能学会复杂技能。本文梳理RL在机器人控制中的应用实践，从仿真训练到真实部署。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/rl-robot-control.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="强化学习在机器人控制中的应用 · Eric's Notebook">
+  <meta name="twitter:description" content="强化学习让机器人不需要精确的动力学模型就能学会复杂技能。本文梳理RL在机器人控制中的应用实践，从仿真训练到真实部署。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"强化学习在机器人控制中的应用","description":"强化学习让机器人不需要精确的动力学模型就能学会复杂技能。本文梳理RL在机器人控制中的应用实践，从仿真训练到真实部署。","datePublished":"2026-07-20","dateModified":"2026-07-20","inLanguage":"zh-CN","keywords":"强化学习, 机器人, 技术笔记","articleSection":"强化学习系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/rl-robot-control.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">强化学习在机器人控制中的应用</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年七月20日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 强化学习系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">强化学习让机器人不需要精确的动力学模型就能学会复杂技能。本文梳理RL在机器人控制中的应用实践，从仿真训练到真实部署。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>传统机器人控制依赖精确的动力学模型——但现实中的模型总有误差。强化学习提供了一条不同的路：让机器人自己学。</p>
+<h2>为什么用RL做机器人控制</h2>
+<p>传统控制的困境：</p>
+<pre><code>模型基控制 (MPC/LQR):
+  优点: 有理论保证、可解释
+  缺点: 需要精确动力学模型 → 建模误差 → 性能下降
+
+RL控制:
+  优点: 不需要模型、能处理高度非线性
+  缺点: 训练成本高、安全无保证、黑盒
+</code></pre>
+<p>实际中最好的策略是<strong>两者结合</strong>：RL做高层决策，传统控制做底层执行。</p>
+<h2>RL 机器人控制的问题建模</h2>
+<pre><code class="language-python"># 标准的机器人RL环境定义
+class RobotEnv:
+    def __init__(self):
+        self.robot = RobotArm()  # 7-DOF
+        self.target = random_pose()
+    
+    def reset(self):
+        self.robot.reset()
+        self.target = random_pose()
+        return self._get_obs()
+    
+    def _get_obs(self):
+        """状态设计——最关键的部分"""
+        return np.concatenate([
+            self.robot.joint_pos,       # 关节角度 (7)
+            self.robot.joint_vel,       # 关节速度 (7)
+            self.robot.ee_pose,         # 末端位姿 (7: 3位置+4姿态)
+            self.target,                # 目标位姿 (7)
+            self.target - self.robot.ee_pose  # 相对位姿 (7)
+        ])
+    
+    def step(self, action):
+        """动作执行"""
+        self.robot.apply_torque(action)
+        obs = self._get_obs()
+        reward = self._compute_reward(obs)
+        done = self._check_done(obs)
+        return obs, reward, done, {}
+    
+    def _compute_reward(self, obs):
+        """奖励设计——RL的灵魂"""
+        ee_pos = obs[14:17]
+        target_pos = obs[21:24]
+        
+        # 1. 距离奖励（稠密奖励）
+        dist = np.linalg.norm(ee_pos - target_pos)
+        r = -dist  # 越近越好
+        
+        # 2. 到达奖励（稀疏奖励）
+        if dist &lt; 0.05:
+            r += 10.0
+        
+        # 3. 能耗惩罚
+        r -= 0.001 * np.sum(self.robot.joint_torque ** 2)
+        
+        # 4. 平滑性惩罚
+        r -= 0.01 * np.sum(np.diff(self.robot.joint_pos) ** 2)
+        
+        return r
+</code></pre>
+<h2>奖励设计的艺术</h2>
+<p>RL 中<strong>奖励设计比算法选择更重要</strong>。一个好的奖励函数应该：</p>
+<ol>
+<li><strong>稠密</strong>：每一步都有反馈，不是只有终点才有</li>
+<li><strong>引导性</strong>：梯度方向指向目标</li>
+<li><strong>不过度约束</strong>：给智能体留探索空间</li>
+</ol>
+<pre><code>不好的奖励:  只有抓到物体才+1 → 稀疏奖励，训练极慢
+好的奖励:    距离越近+越多 + 抓到+10 + 稳定握住+持续奖励
+</code></pre>
+<h3>常见的奖励 shaping 技巧</h3>
+<pre><code class="language-python">def shaped_reward(env, action):
+    r = 0
+    
+    # 1. 势能函数（potential-based shaping）
+    # 保证最优策略不变的前提下加速学习
+    phi_old = potential(env.prev_state)
+    phi_new = potential(env.current_state)
+    r += gamma * phi_new - phi_old
+    
+    # 2. 课程学习——逐步提高难度
+    if env.difficulty == 'easy':
+        r += reach_bonus(large_threshold)
+    elif env.difficulty == 'hard':
+        r += reach_bonus(small_threshold)
+    
+    return r
+</code></pre>
+<h2>仿真训练：大规模并行</h2>
+<p>真实机器人训练太慢太危险。在仿真中训练，再迁移到真实。</p>
+<pre><code class="language-python"># Isaac Gym 大规模并行训练
+# 一个GPU上同时跑4096个机器人
+import isaacgym
+
+env = IsaacVecEnv(
+    task='FrankaReach',
+    num_envs=4096,        # 4096个并行环境
+    gpu_id=0,
+    sim_dt=1/120,
+    control_dt=1/30       # 30Hz控制
+)
+
+# PPO 训练
+model = PPO(
+    policy=MlpPolicy,
+    env=env,
+    learning_rate=3e-4,
+    n_steps=256,
+    batch_size=4096,
+    gamma=0.8,            # 机器人任务通常用较小gamma
+    gae_lambda=0.9
+)
+
+model.learn(total_timesteps=10_000_000)
+# 4096个并行环境 × 30Hz × 几小时 = 上亿步经验
+</code></pre>
+<h3>Isaac Gym vs MuJoCo</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Isaac Gym</th>
+<th>MuJoCo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>并行性</td>
+<td>GPU大规模并行</td>
+<td>CPU并行</td>
+</tr>
+<tr>
+<td>物理精度</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>接触模型</td>
+<td>GPU仿真</td>
+<td>精确</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>极快(4096并行)</td>
+<td>中等</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>大规模RL训练</td>
+<td>精细接触任务</td>
+</tr>
+</tbody></table></div>
+<h2>Sim-to-Real 迁移</h2>
+<h3>Domain Randomization</h3>
+<pre><code class="language-python">def randomize_env(env):
+    """每次reset随机化物理参数"""
+    env.friction = np.random.uniform(0.3, 1.5)
+    env.density = np.random.uniform(0.8, 1.2)
+    env.gravity = np.random.uniform(9.6, 10.0, 3)
+    
+    # 视觉随机化
+    env.light_color = random_color()
+    env.texture = random_from_texture_pool()
+    
+    # 动作延迟随机化
+    env.action_delay = np.random.uniform(0, 0.05)
+    
+    return env
+</code></pre>
+<h3>Teacher-Student 蒸馏</h3>
+<pre><code>Teacher (特权信息):  真实物理参数 → 训练出强策略
+Student (只有传感器): 模仿Teacher → 部署到真实机器人
+</code></pre>
+<pre><code class="language-python"># Teacher: 用真实参数训练（仿真中知道真值）
+teacher_policy = train_rl(
+    obs=full_state,  # 包含真实摩擦、质量等
+    env=sim_with_true_params
+)
+
+# Student: 只有传感器数据
+# 通过模仿学习从Teacher蒸馏
+for batch in dataloader:
+    sensor_obs = batch['sensor']        # 只有传感器
+    teacher_action = teacher_policy(batch['privileged'])
+    
+    student_action = student_policy(sensor_obs)
+    loss = F.mse_loss(student_action, teacher_action)
+    loss.backward()
+</code></pre>
+<h2>实际案例：机械臂抓取的RL</h2>
+<pre><code class="language-python">class GraspEnv:
+    """RL训练机械臂抓取"""
+    def __init__(self):
+        self.robot = FrankaPanda()
+        self.object = random_object()
+        self.camera = SimCamera()
+    
+    def _get_obs(self):
+        # 视觉 + 本体感觉
+        return {
+            'image': self.camera.render(),      # [H, W, 3]
+            'state': np.concatenate([
+                self.robot.joint_pos,            # 7
+                self.robot.joint_vel,            # 7
+                self.robot.gripper_pos,          # 1
+            ])
+        }
+    
+    def _compute_reward(self):
+        r = 0
+        # 1. 接近物体
+        r -= np.linalg.norm(self.robot.ee_pos - self.object.pos)
+        
+        # 2. 抓取成功
+        if self.object.is_grasped(self.robot):
+            r += 5.0
+            
+            # 3. 抬起
+            if self.object.pos[2] &gt; 0.3:
+                r += 10.0
+                
+                # 4. 放到目标位置
+                r -= np.linalg.norm(self.object.pos - self.target_pos)
+                if np.linalg.norm(self.object.pos - self.target_pos) &lt; 0.1:
+                    r += 20.0
+                    return r, True  # 任务完成
+        
+        # 5. 物体掉落
+        if self.object.pos[2] &lt; 0:
+            return -10.0, True
+        
+        return r, False
+</code></pre>
+<p>训练技巧：</p>
+<ol>
+<li><strong>课程学习</strong>：先学抓固定位置的球，再学抓随机位置的物体</li>
+<li><strong>多物体预训练</strong>：在大量物体上预训练，提升泛化能力</li>
+<li><strong>物体集合随机化</strong>：每次reset换不同的物体形状和大小</li>
+</ol>
+<h2>RL vs 传统控制：什么时候用什么</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐方法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>轨迹跟踪</td>
+<td>PID/MPC</td>
+<td>精确、可靠、可解释</td>
+</tr>
+<tr>
+<td>抓取未知物体</td>
+<td>RL + 传统控制兜底</td>
+<td>RL负责策略，传统控制保安全</td>
+</tr>
+<tr>
+<td>灵巧手操作</td>
+<td>RL</td>
+<td>自由度太高，传统方法建模困难</td>
+</tr>
+<tr>
+<td>步态控制（足式）</td>
+<td>RL + 模型预测</td>
+<td>RL出步态，MPC做平衡</td>
+</tr>
+<tr>
+<td>产线固定任务</td>
+<td>传统控制</td>
+<td>不需要泛化，稳定性第一</td>
+</tr>
+</tbody></table></div>
+<h2>部署到真实机器人</h2>
+<pre><code class="language-python"># 部署流程
+class RLController:
+    def __init__(self, policy_path):
+        self.policy = torch.jit.load(policy_path)  # TorchScript加速
+        self.safety = SafetyMonitor()
+    
+    def compute_action(self, obs):
+        # 1. 安全检查
+        if self.safety.is_unsafe(obs):
+            return self.safety.safe_action(obs)
+        
+        # 2. RL策略推理
+        with torch.no_grad():
+            action = self.policy(obs)
+        
+        # 3. 动作限幅
+        action = np.clip(action, self.safe_min, self.safe_max)
+        
+        return action
+</code></pre>
+<p>部署时的关键注意事项：</p>
+<ol>
+<li><strong>推理延迟</strong>：策略网络要轻量（&lt;10ms推理）</li>
+<li><strong>安全监控</strong>：独立的安全模块，不依赖RL策略</li>
+<li><strong>异常恢复</strong>：策略输出异常时切回安全模式</li>
+<li><strong>在线适应</strong>：部署后持续微调（fine-tune）</li>
+</ol>
+<h2>总结</h2>
+<p>RL 在机器人控制中的价值不在于替代传统控制，而在于<strong>解决传统控制搞不定的问题</strong>——未知环境、复杂接触、灵巧操作。理解 RL 的优势和边界，在合适的场景用合适的方法，才是工程上的正确做法。</p>
+<p>当部署数据已有奖励但无法继续在线采样时，可对照<a href="../posts/iql-cql-offline-robot-rl.html" class="wikilink" data-wikilink="post:iql-cql-offline-robot-rl">IQL 与 CQL</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="vla-industrial-challenges.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">VLA模型在工业场景的落地挑战与思考</span></a>
+      <a class="post-nav-item post-nav-next" href="arm-trajectory-planning.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机械臂轨迹规划简述：从多项式到优化方法</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/rl-robot-control">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

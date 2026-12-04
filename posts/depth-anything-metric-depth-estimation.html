@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。">
+  <title>Depth Anything与度量深度估计：从二维图像恢复空间距离 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/depth-anything-metric-depth-estimation.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="Depth Anything与度量深度估计：从二维图像恢复空间距离 · Eric's Notebook">
+  <meta property="og:description" content="对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/depth-anything-metric-depth-estimation.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Depth Anything与度量深度估计：从二维图像恢复空间距离 · Eric's Notebook">
+  <meta name="twitter:description" content="对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Depth Anything与度量深度估计：从二维图像恢复空间距离","description":"对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 三维视觉, 深度学习, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/depth-anything-metric-depth-estimation.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">Depth Anything与度量深度估计：从二维图像恢复空间距离</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 5 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E4%B8%89%E7%BB%B4%E8%A7%86%E8%A7%89">三维视觉</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 研究背景与四类物理测距机制</h2>
+<p>机械臂要在三维空间抓取，必须获知目标表面到相机的真实物理距离 <code>Z</code>（单位：米）。工程上常见四类深度获取路径：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>物理原理</th>
+<th>典型优势</th>
+<th>典型失效场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>主动双目（Stereo + IR Pattern）</strong></td>
+<td>投射散斑辅助左右目匹配视差 <code>d</code></td>
+<td>室内外通用、近距分辨率较好</td>
+<td>强逆光、纯白无纹理（投射器失效时）、镜面/透明</td>
+</tr>
+<tr>
+<td><strong>结构光（Structured Light）</strong></td>
+<td>投射编码光栅解算三角测量</td>
+<td>近距离静物表面精度高</td>
+<td>强环境红外光（室外阳光）、多相机互相干扰</td>
+</tr>
+<tr>
+<td><strong>ToF（飞行时间）</strong></td>
+<td>调制光往返相位差 / 脉冲时间</td>
+<td>无纹理平面稳定、无基线遮挡</td>
+<td>多路径反射（墙角/反光桌面）、远距离信噪比下降</td>
+</tr>
+<tr>
+<td><strong>单目深度估计（MDE）</strong></td>
+<td>仅凭单帧 RGB 学习先验推断深度</td>
+<td>仅需普通 RGB、可补全透明/反光缺洞</td>
+<td>存在本质尺度歧义（小模型放大 vs 真实物体）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>2. 双目几何核心关系与数值边界</h2>
+<p>对于经极线校正（Stereo Rectification）的标准平行双目系统，基线长度 <code>B</code>（单位：m）、焦距 <code>f</code>（单位：px）、左右像素视差 <code>d = u_L - u_R</code>（单位：px），空间深度 <code>Z</code> 满足：</p>
+<pre><code class="language-text">Z = (f · B) / d
+</code></pre>
+<p><strong>工程边界条件</strong>：</p>
+<ul>
+<li><strong>单位严格一致</strong>：<code>f</code> 若以像素计，<code>d</code> 也必须以像素计，此时 <code>Z</code> 的单位与基线 <code>B</code> 完全一致（同为米或毫米）。</li>
+<li><strong>视差趋近于零的奇异性</strong>：深度灵敏度满足 <code>|∂Z / ∂d| = Z² / (f · B)</code>。当 <code>d → 0</code>（远距离目标或弱纹理误匹配导致 <code>d ≤ 0</code>）时，深度估计呈平方级发散甚至除以零；工程实现必须设置最小有效视差阈值 <code>d_min</code> 与有效量程 <code>[Z_min, Z_max]</code> 掩码过滤。</li>
+</ul>
+<hr>
+<h2>3. 相对深度 vs 度量深度：不可混用的两条边界</h2>
+<ol>
+<li><strong>相对深度（Affine-Invariant / Relative Depth）</strong>：网络仅输出尺度与平移未知的视差或逆深度 <code>d_rel</code>，与真实深度之间差一个未知仿射变换 <code>Z_true ≈ a · (1 / d_rel) + b</code>（或线性尺度 <code>s · Z_rel</code>）。<strong>严禁将未经尺度校准的相对深度直接代入反投影公式 <code>(u - cx)Z / fx</code> 送给机械臂运动学求解！</strong></li>
+<li><strong>度量深度（Metric Depth）</strong>：输出直接以米为单位的绝对物理深度。单目图像本身缺少绝对尺度约束，学习型度量深度模型要么依赖固定训练域的先验物体尺寸与相机参数（内参微调），要么在模型内部显式建模相机射线几何。</li>
+</ol>
+<hr>
+<h2>4. Depth Anything V1 / V2 / 3 与 UniDepth 技术脉络</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>核心定位</th>
+<th>关键技术创新</th>
+<th>度量尺度能力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-depth-anything-2024">Depth Anything</a></strong> (<code>2401.10891</code>, CVPR 2024)</td>
+<td>通用相对深度基础模型</td>
+<td>数据引擎自动标注 ~62M 无标注图像 + DINOv2 语义对齐损失</td>
+<td>基础版为相对深度；需在 NYUv2/KITTI 等数据集微调成度量版</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-depth-anything-v2-2024">Depth Anything V2</a></strong> (<code>2406.09414</code>, NeurIPS 2024)</td>
+<td>高细节、高效率深度估计</td>
+<td>主训练完全改用<strong>高精度合成数据</strong>训练 DINOv2-Giant 教师模型，再蒸馏至 25M–1.3B 学生模型</td>
+<td>提供相对深度及微调后的度量深度 checkpoint（注意 Base/Large/Giant 为 CC BY-NC 4.0）</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-unidepth-2024">UniDepth</a></strong> (<code>2403.18913</code>, CVPR 2024)</td>
+<td><strong>通用单目度量深度</strong></td>
+<td><strong>Self-Promptable Camera Module</strong> + 伪球面表示（Pseudo-Spherical Representation）解耦相机内参与深度</td>
+<td>无需已知内参即可直接输出度量级 3D 点云</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-depth-anything-3-2025">Depth Anything 3</a></strong> (<code>2511.10647</code>, 2025-11)</td>
+<td><strong>任意视图几何恢复</strong></td>
+<td>统一 <code>depth-ray</code> 预测目标 + 单一普通 ViT 骨干，支持单图、多图与视频联合估计深度及相机位姿</td>
+<td>支持已知/未知相机下的多视图一致几何恢复</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>5. 深度不确定性与传感器交叉验证</h2>
+<p>在机械臂物理抓取中，若使用单目度量深度或利用学习模型修补 RGB-D 传感器在反光/透明物体上的深度空洞（如 <a href="../#/papers?kind=paper&amp;target=pub-cleargrasp-2019">ClearGrasp</a>），建议执行以下工程交叉验证：</p>
+<ol>
+<li><strong>桌面背景锚定对齐（Scale-Shift Alignment）</strong>：利用视觉分割掩膜选取可靠桌面背景像素，通过物理 RGB-D 传感器的有效深度值，对单目预测图做最小二乘/RANSAC 尺度与偏移拟合，再替换透明/反光物体区域缺失深度。</li>
+<li><strong>多模态一致性检查</strong>：若学习深度与物理传感器在有效非空洞区域的中位残差超过预设阈值（如 <code>&gt; 2 cm</code>），触发告警并拒绝自动抓取，防止尺度漂移引发桌面撞击。</li>
+</ol>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Yang L., et al. <em>Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data</em>. CVPR 2024. <a href="https://arxiv.org/abs/2401.10891" target="_blank" rel="noopener noreferrer">arXiv:2401.10891</a> | <a href="../#/papers?kind=paper&amp;target=pub-depth-anything-2024">站内条目</a></li>
+<li>Yang L., et al. <em>Depth Anything V2</em>. NeurIPS 2024. <a href="https://arxiv.org/abs/2406.09414" target="_blank" rel="noopener noreferrer">arXiv:2406.09414</a> | <a href="../#/papers?kind=paper&amp;target=pub-depth-anything-v2-2024">站内条目</a></li>
+<li>Lin H., et al. <em>Depth Anything 3: Recovering the Visual Space from Any Views</em>. 2025. <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener noreferrer">arXiv:2511.10647</a> | <a href="../#/papers?kind=paper&amp;target=pub-depth-anything-3-2025">站内条目</a></li>
+<li>Piccinelli L., et al. <em>UniDepth: Universal Monocular Metric Depth Estimation</em>. CVPR 2024. <a href="https://arxiv.org/abs/2403.18913" target="_blank" rel="noopener noreferrer">arXiv:2403.18913</a> | <a href="../#/papers?kind=paper&amp;target=pub-unidepth-2024">站内条目</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="camera-model-calibration-geometry.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">相机模型、畸变与标定的数学原理</span></a>
+      <a class="post-nav-item post-nav-next" href="object-6d-pose-estimation-foundationpose.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">六自由度物体位姿估计：从PnP到FoundationPose</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/depth-anything-metric-depth-estimation">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

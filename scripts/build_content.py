@@ -467,6 +467,11 @@ def main(argv=None):
         print('  产物已是最新，无写入')
     print('OK: 已写入 %d 个文件（id 集合 %d 篇，feed %d 条）'
           % (len(changes), len(manifest['posts']), len(ids)))
+    # Batch M2-B 维护契约：静态文章页也是正文/元数据的派生产物。
+    # 这里只提示、不自动执行（构建器保持只读职责边界；执行由维护者/CI 决定）。
+    if os.path.exists(os.path.join(root, 'data', 'static-posts.json')):
+        print('提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 '
+              'node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml')
     return 0
 
 

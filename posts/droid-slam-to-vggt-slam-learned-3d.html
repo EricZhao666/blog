@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。">
+  <title>从DROID-SLAM到VGGT-SLAM：学习型三维空间感知 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/droid-slam-to-vggt-slam-learned-3d.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="从DROID-SLAM到VGGT-SLAM：学习型三维空间感知 · Eric's Notebook">
+  <meta property="og:description" content="解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/droid-slam-to-vggt-slam-learned-3d.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="从DROID-SLAM到VGGT-SLAM：学习型三维空间感知 · Eric's Notebook">
+  <meta name="twitter:description" content="解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从DROID-SLAM到VGGT-SLAM：学习型三维空间感知","description":"解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。","datePublished":"2026-11-21","dateModified":"2026-11-21","inLanguage":"zh-CN","keywords":"SLAM, 深度学习, 机器学习, 机器人","articleSection":"SLAM 技术系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/droid-slam-to-vggt-slam-learned-3d.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月21日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 SLAM 技术系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a></div>
+        </div>
+        <p class="course-notes-summary">解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在 <a href="../posts/deep-learning-in-slam.html" class="wikilink" data-wikilink="post:deep-learning-in-slam">深度学习在SLAM中的应用</a> 中，我们曾总结过一个阶段性共识：“端到端回归位姿泛化差，学习前端+几何后端更务实”。但 2021–2026 年间，两条重要技术路线改写了学习型视觉 SLAM 的边界：</p>
+<ol>
+<li><strong>可微几何优化嵌入式网络</strong>：以 <a href="../#/papers?kind=paper&amp;target=pub-droid-slam-2021">DROID-SLAM</a> 为代表，将稠密光流相关性体与**可微密集束调整（Dense Bundle Adjustment, DBA）**绑定到循环迭代框架中；</li>
+<li><strong>3D 基础模型先验驱动的前馈重建 SLAM</strong>：以 <a href="../#/papers?kind=paper&amp;target=pub-mast3r-slam-2024">MASt3R-SLAM</a>、<a href="../#/papers?kind=paper&amp;target=pub-vggt-slam-2025">VGGT-SLAM</a> 和 <a href="../#/papers?kind=paper&amp;target=pub-vggt-slam2-2026">VGGT-SLAM 2.0</a> 为代表，用大规模预训练的双视图/多视图几何 Transformer 直接预测点图（pointmap）与相机射线，再通过李群流形上的因子图对齐构建全局一致稠密地图。</li>
+</ol>
+<h2>1. 研究背景与问题定义</h2>
+<p>传统特征点法（如 <a href="../posts/orb-slam3-vins-mono-visual-inertial.html" class="wikilink" data-wikilink="post:orb-slam3-vins-mono-visual-inertial">ORB-SLAM3</a>）在几何精密性上表现优异，但存在三个固有短板：</p>
+<ul>
+<li>地图是稀疏路标点，无法直接服务于具身操作与避障所需的稠密几何表面；</li>
+<li>依赖相机精确内参标定与充足纹理角点，弱纹理、运动模糊及未标定视频（in-the-wild video）下易跟踪丢失；</li>
+<li>前端与后端割裂，光束法平差无法反传梯度改进像素对应质量。</li>
+</ul>
+<p>学习型 SLAM 试图在保留几何优化数学严谨性的前提下，把“特征匹配、深度先验与多视图几何约束”交给可泛化的神经网络。</p>
+<h2>2. 技术演进与数学原理</h2>
+<h3>2.1 DROID-SLAM：循环光流更新 + 可微 DBA 层</h3>
+<p><a href="../#/papers?kind=paper&amp;target=pub-droid-slam-2021">DROID-SLAM</a>（Teed &amp; Deng, NeurIPS 2021）在帧图（Frame Graph）上联合维护每帧位姿 <code>T_i ∈ SE(3)</code> 与每像素逆深度 <code>d_i ∈ R^(H×W)</code>：</p>
+<ol>
+<li><strong>多尺度相关性金字塔</strong>：对边 <code>(i, j)</code> 计算图像特征间的 4D 相关体（correlation volume）。</li>
+<li><strong>ConvGRU 迭代残差预测</strong>：根据当前位姿与逆深度重投影得到的诱导光流，在相关体中采样特征，由 GRU 预测光流修正量 <code>r_ij</code> 与像素级置信权重 <code>w_ij</code>。</li>
+<li><strong>可微 Dense Bundle Adjustment（DBA）</strong>：求解 Gauss-Newton 线性系统，更新全图关键帧位姿修正 <code>Δξ</code> 与逆深度修正 <code>Δd</code>：</li>
+</ol>
+<pre><code class="language-text">min_{Δξ, Δd}  Σ_{(i,j)∈E} || p*_ij - Π( T_j · T_i^(-1) · Π^(-1)(p_i, d_i) ) ||²_{diag(w_ij)}
+</code></pre>
+<p>借助 Schur 补（Schur complement）消去高维稠密深度变量 <code>Δd</code>，仅需对规模远小于像素数的相机位姿块做一次 Cholesky 分解即可实现端到端反向传播。但 DROID-SLAM 仍要求已知相机内参 <code>K</code>，且单目尺度未知（评估需做 <strong>Sim(3)</strong> 对齐）。</p>
+<h3>2.2 MASt3R-SLAM：双视图 3D 先验 + Sim(3) 全局优化</h3>
+<p><a href="../#/papers?kind=paper&amp;target=pub-mast3r-slam-2024">MASt3R-SLAM</a>（Murai, Dexheimer &amp; Davison, CVPR 2025 Highlight）直接建立在双视图 3D 基础模型 MASt3R 之上，彻底摆脱了对已知固定内参或针孔相机假设的强依赖：</p>
+<ul>
+<li><strong>点图（Pointmap）与射线匹配</strong>：MASt3R 对两帧图像直接回归同一坐标系下的稠密三维点图 <code>X ∈ R^(H×W×3)</code> 及像素特征；系统通过特征点匹配 + 光线（ray）角度残差进行帧间跟踪，而非严格依赖提前标定的 <code>K</code>。</li>
+<li><strong>Sim(3) 局部/全局对齐</strong>：由于单目双视图点图存在尺度不确定性，子图与回环约束定义在相似变换群 <strong><code>Sim(3)</code></strong>（7 自由度：3 旋转 + 3 平移 + 1 尺度）上，通过二阶 Gauss-Newton 因子图同时完成全局轨迹对齐与闭环一致性优化。</li>
+</ul>
+<h3>2.3 VGGT-SLAM 与 VGGT-SLAM 2.0：SL(4) 流形上的前馈子图对齐</h3>
+<p>当基础模型从双视图演化为多视图前馈 Transformer（如 VGGT）时，一次前向推理即可对一组 <code>N</code> 帧窗口直接输出一致的稠密 3D 点图与相机位姿，但在长序列扩展时出现了新的数学障碍：</p>
+<ul>
+<li><strong>射影歧义（Projective Ambiguity）</strong>：当相机完全未标定时，前馈网络重建的局部子图在几何上仅在<strong>射影变换群 <code>PGL(4)</code> / 特殊线性群 <code>SL(4)</code></strong>（15 自由度，即 <code>4×4</code> 齐次矩阵满足 <code>det(H) = 1</code>）意义下唯一，而不是仅差一个全局缩放的 <code>Sim(3)</code>（7 自由度）。若强行用 <code>Sim(3)</code> 拼接未标定子图，焦距预测波动引起的射影畸变会直接表现为轨迹弯曲与墙面翘曲。</li>
+</ul>
+<p><a href="../#/papers?kind=paper&amp;target=pub-vggt-slam-2025">VGGT-SLAM</a>（Maggio, Lim &amp; Carlone, 2025）提出在 <strong><code>SL(4)</code> 李群流形</strong>上对齐重叠子图：</p>
+<pre><code class="language-text">子图 s_k 与 s_{k+1} 共享重叠帧及对应 3D 点 X_k, X_{k+1}
+求每个子图的全局射影变换 H_k ∈ SL(4)（15-DoF）
+使得齐次坐标下：X_global ≈ H_k · X_k
+因子图残差：Σ || π_hom(H_k · X_k) - π_hom(H_j · X_j) ||²_{Σ}
+</code></pre>
+<p>然而原始 VGGT-SLAM 的 15-DoF <code>SL(4)</code> 优化引入了新的自由度风险：在**平面场景（planar degeneracy）**或视差不足的序列中，射影矩阵额外的 8 个非相似自由度缺乏观测约束，导致 15-DoF 漂移。</p>
+<p>为此，<a href="../#/papers?kind=paper&amp;target=pub-vggt-slam2-2026">VGGT-SLAM 2.0</a>（Maggio &amp; Carlone, 2026-01）做了三项关键改进：</p>
+<ol>
+<li><strong>重构因子图约束布局</strong>：压缩未受约束的射影漂移模式，显著抑制平面退化；</li>
+<li><strong>零训练注意力检索闭环</strong>：直接复用 VGGT 内部 Transformer 注意力层特征进行图像检索与闭环几何验证，无需额外训练 DBoW 或 NetVLAD；</li>
+<li><strong>边缘端实时部署</strong>：经过工程优化后可在嵌入式边缘平台（如 Jetson Thor 类设备）上实时输出稠密重建。</li>
+</ol>
+<h3>2.4 架构对比示意</h3>
+<pre><code class="language-text">传统/早期混合式 (ORB-SLAM3):
+  RGB → 手工角点/词袋 → 对极/PnP (SE(3)) → 稀疏 BA + Sim(3)闭环 → 稀疏地图
+
+可微几何网络 (DROID-SLAM):
+  RGB → 特征+4D相关体 → ConvGRU 光流残差 → 可微 DBA (Schur补) → 稠密逆深度+SE(3)/Sim(3)
+
+基础模型前馈对齐 (MASt3R-SLAM / VGGT-SLAM 2.0):
+  RGB窗口 → 3D基础模型前馈点图/特征 → 帧间/子图对齐 (Sim(3) 或 SL(4) 因子图) → 稠密点云+全局轨迹
+</code></pre>
+<h2>3. 四代系统关键特性对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>开源与协议</th>
+<th>先验形态</th>
+<th>相机内参要求</th>
+<th>全球对齐流形</th>
+<th>闭环与地图形态</th>
+<th>典型硬件需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DROID-SLAM</strong> (<code>2108.10869</code>)</td>
+<td>BSD-3-Clause</td>
+<td>自监督/监督光流相关性+GRU</td>
+<td>需已知内参 <code>K</code></td>
+<td><code>SE(3)</code>（单目评估对齐 <code>Sim(3)</code>）</td>
+<td>全局 DBA 因子图；稠密关键帧深度</td>
+<td>桌面/工作站 GPU</td>
+</tr>
+<tr>
+<td><strong>MASt3R-SLAM</strong> (<code>2412.12392</code>)</td>
+<td>CC BY-NC-SA 4.0</td>
+<td>MASt3R 双视图 3D 点图</td>
+<td>可无内参运行（射线匹配）</td>
+<td><code>Sim(3)</code> 二阶优化</td>
+<td>视觉检索+二阶全局闭环；实时稠密</td>
+<td>桌面 GPU（如 RTX 4090 级）</td>
+</tr>
+<tr>
+<td><strong>VGGT-SLAM</strong> (<code>2505.12549</code>)</td>
+<td>BSD-2-Clause</td>
+<td>VGGT 多视图前馈点图</td>
+<td>无需已知内参</td>
+<td><code>SL(4)</code> (15-DoF)</td>
+<td>子图重叠+外挂图像检索闭环；稠密</td>
+<td>高显存 GPU</td>
+</tr>
+<tr>
+<td><strong>VGGT-SLAM 2.0</strong> (<code>2601.19887</code>)</td>
+<td>BSD-2-Clause（演进）</td>
+<td>VGGT 多视图前馈点图</td>
+<td>无需已知内参</td>
+<td>改进因子图约束下的 <code>SL(4)</code></td>
+<td>零训练注意力检索闭环；实时稠密</td>
+<td>GPU / 边缘算力（论文测试含 Jetson Thor）</td>
+</tr>
+</tbody></table></div>
+<h2>4. 评测口径与真实工程局限</h2>
+<p>在对比上述系统与传统几何 SLAM 时，必须守住评测对齐口径：</p>
+<ol>
+<li><strong>VO vs 完整 SLAM</strong>：开启闭环与全局因子图优化后的 ATE RMSE（如 TUM RGB-D / EuRoC / 7-Scenes）不能直接与无闭环里程计横向混排。</li>
+<li><strong>SE(3) vs Sim(3) vs SL(4) 对齐</strong>：纯单目视觉没有真实物理尺度。测试集上用真值轨迹做 <code>Sim(3)</code> 对齐（允许全局缩放）得到的 ATE，必然显著小于固定度量尺度 <code>SE(3)</code> 对齐误差。如果下游任务需要厘米级度量建图与避障，仍需结合 IMU（VIO）、双目基线或 LiDAR（参见 <a href="../posts/lvi-sam-and-fast-livo2-tightly-coupled.html" class="wikilink" data-wikilink="post:lvi-sam-and-fast-livo2-tightly-coupled">LVI-SAM 与 FAST-LIVO2</a>）。</li>
+<li><strong>ATE vs RPE</strong>：ATE 衡量全局轨迹一致性和闭环效果，RPE 衡量局部漂移速率；有些前馈方法局部几何连贯但长走廊存在全局尺度/射影漂移。</li>
+<li><strong>算力与协议风险</strong>：基础模型 SLAM 依赖大显存 GPU 推理，在无 GPU 的轻量移动平台无法运行；此外 MASt3R-SLAM 受 <strong>CC BY-NC-SA 4.0</strong> 非商业许可约束，商业产品集成前必须核查底座权重许可证。</li>
+</ol>
+<h2>5. 与已有知识内容的关系</h2>
+<ul>
+<li>承接先修阅读：<a href="../posts/visual-slam-frontend.html" class="wikilink" data-wikilink="post:visual-slam-frontend">视觉SLAM前端</a> 与 <a href="../posts/deep-learning-in-slam.html" class="wikilink" data-wikilink="post:deep-learning-in-slam">深度学习在SLAM中的应用</a> 介绍了手工前端到 DROID-SLAM 之前的过渡。</li>
+<li>与几何 SLAM 对照：<a href="../posts/orb-slam3-vins-mono-visual-inertial.html" class="wikilink" data-wikilink="post:orb-slam3-vins-mono-visual-inertial">ORB-SLAM3 与 VINS-Mono</a> 代表成熟的可部署度量 VIO/VSLAM 工程基线。</li>
+<li>向下游空间智能延伸：前馈三维重建的稠密点图与时空表征也是 <a href="../posts/world-models-and-world-action-models.html" class="wikilink" data-wikilink="post:world-models-and-world-action-models">World Model 与具身空间智能</a> 的重要感知前置。</li>
+</ul>
+<h2>6. 参考文献与原始链接</h2>
+<ol>
+<li>Teed Z., Deng J. <em>DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras</em>. NeurIPS 2021. <a href="https://arxiv.org/abs/2108.10869" target="_blank" rel="noopener noreferrer">arXiv:2108.10869</a> | <a href="../#/papers?kind=paper&amp;target=pub-droid-slam-2021">站内论文条目</a> | <a href="https://github.com/princeton-vl/DROID-SLAM" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Murai R., Dexheimer E., Davison A. J. <em>MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors</em>. CVPR 2025 Highlight. <a href="https://arxiv.org/abs/2412.12392" target="_blank" rel="noopener noreferrer">arXiv:2412.12392</a> | <a href="../#/papers?kind=paper&amp;target=pub-mast3r-slam-2024">站内论文条目</a> | <a href="https://github.com/rmurai0610/MASt3R-SLAM" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Maggio D., Lim H., Carlone L. <em>VGGT-SLAM: Dense RGB SLAM Optimized on the SL(4) Manifold</em>. 2025. <a href="https://arxiv.org/abs/2505.12549" target="_blank" rel="noopener noreferrer">arXiv:2505.12549</a> | <a href="../#/papers?kind=paper&amp;target=pub-vggt-slam-2025">站内论文条目</a> | <a href="https://github.com/MIT-SPARK/VGGT-SLAM" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Maggio D., Carlone L. <em>VGGT-SLAM 2.0: Real-time Dense Feed-forward Scene Reconstruction</em>. 2026. <a href="https://arxiv.org/abs/2601.19887" target="_blank" rel="noopener noreferrer">arXiv:2601.19887</a> | <a href="../#/papers?kind=paper&amp;target=pub-vggt-slam2-2026">站内论文条目</a></li>
+</ol>
+<ul>
+<li>静态/多视图几何基础模型对照：<a href="../posts/3d-reconstruction-dust3r-mast3r-vggt.html" class="wikilink" data-wikilink="post:3d-reconstruction-dust3r-mast3r-vggt">从传统三维重建到VGGT：视觉几何基础模型</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="lvi-sam-and-fast-livo2-tightly-coupled.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">LVI-SAM与FAST-LIVO2：多传感器紧耦合</span></a>
+      <a class="post-nav-item post-nav-next" href="visual-grasping-graspnet-anygrasp-hand-eye.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/droid-slam-to-vggt-slam-learned-3d">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

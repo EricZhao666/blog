@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "note": "静态文章试点清单（M2-A）。只有列在这里的文章才会生成 posts/<id>.html；扩全量时按同样格式追加。",
-  "pilot": [
+  "mode": "all",
+  "exclude": [],
+  "note": "mode=all：js/data.js 中的每篇正式文章都生成 posts/<id>.html（新增文章自动纳入，不会遗漏）。草稿只存在于编辑器 IndexedDB，不在 data.js，因此不会被生成；需要临时下线时把 id 加入 exclude。",
+  "legacyPilot": [
     "robotics-embodied-ai-panorama",
     "robot-perception-manipulation-panorama",
     "robot-policy-learning-roadmap"

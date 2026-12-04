@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="仿真环境里百战百胜的机器人策略，一到真实世界就拉胯。Sim-to-Real Gap是具身智能最硬的工程骨头之一，本文梳理主流的跨越方法。">
+  <title>Sim-to-Real Gap：具身智能落地的最后一公里 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/sim-to-real-gap.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="Sim-to-Real Gap：具身智能落地的最后一公里 · Eric's Notebook">
+  <meta property="og:description" content="仿真环境里百战百胜的机器人策略，一到真实世界就拉胯。Sim-to-Real Gap是具身智能最硬的工程骨头之一，本文梳理主流的跨越方法。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/sim-to-real-gap.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sim-to-Real Gap：具身智能落地的最后一公里 · Eric's Notebook">
+  <meta name="twitter:description" content="仿真环境里百战百胜的机器人策略，一到真实世界就拉胯。Sim-to-Real Gap是具身智能最硬的工程骨头之一，本文梳理主流的跨越方法。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sim-to-Real Gap：具身智能落地的最后一公里","description":"仿真环境里百战百胜的机器人策略，一到真实世界就拉胯。Sim-to-Real Gap是具身智能最硬的工程骨头之一，本文梳理主流的跨越方法。","datePublished":"2026-08-05","dateModified":"2026-08-05","inLanguage":"zh-CN","keywords":"具身智能, 深度学习, 技术笔记","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/sim-to-real-gap.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">Sim-to-Real Gap：具身智能落地的最后一公里</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年八月5日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">仿真环境里百战百胜的机器人策略，一到真实世界就拉胯。Sim-to-Real Gap是具身智能最硬的工程骨头之一，本文梳理主流的跨越方法。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>仿真环境里百战百胜的机器人策略，一到真实世界就拉胯——这就是 Sim-to-Real Gap。</p>
+<h2>问题根源</h2>
+<p>仿真和现实的差异来自多个层面：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>差异来源</th>
+<th>仿真</th>
+<th>现实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>物理参数</td>
+<td>精确已知</td>
+<td>摩擦/质量/惯量有偏差</td>
+</tr>
+<tr>
+<td>传感器</td>
+<td>理想化</td>
+<td>噪声、遮挡、光照变化</td>
+</tr>
+<tr>
+<td>接触动力学</td>
+<td>近似模型</td>
+<td>复杂的形变和摩擦</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>零延迟</td>
+<td>通讯+计算延迟</td>
+</tr>
+</tbody></table></div>
+<h2>主流方法</h2>
+<h3>1. Domain Randomization</h3>
+<p>在仿真中大量随机化物理参数和视觉外观，让策略对各种条件都具有鲁棒性。</p>
+<pre><code class="language-python"># 每次reset时随机化物理参数
+def randomize_env(env):
+    env.friction = np.random.uniform(0.3, 1.2)
+    env.mass = np.random.uniform(0.5, 2.0)
+    env.restitution = np.random.uniform(0.0, 0.5)
+    # 随机化视觉纹理
+    env.texture = random_texture_from_pool()
+    return env
+</code></pre>
+<p><strong>核心思想</strong>：如果策略在 N 种随机参数下都能成功，那真实世界大概率落在分布内。</p>
+<h3>2. System Identification</h3>
+<p>反方向——先测量真实世界的参数，再在仿真中拟合。</p>
+<pre><code class="language-python"># 收集真实数据，拟合物理参数
+from scipy.optimize import minimize
+
+def loss(params):
+    sim_data = simulate(params)
+    return np.sum((sim_data - real_data) ** 2)
+
+real_params = minimize(loss, initial_guess)
+</code></pre>
+<p>精度高，但只适用于参数可观测的场景。</p>
+<h3>3. Domain Adaptation</h3>
+<p>用对抗训练减小仿真和现实的特征分布差异。</p>
+<pre><code>仿真图像 → [编码器] → 特征 → [判别器] 判断来源
+                      → [策略网络] → 动作
+</code></pre>
+<p>判别器试图区分"仿真特征"和"真实特征"，编码器试图骗过判别器——最终学到的特征对两个域都适用。</p>
+<h3>4. 渐进式迁移（Curriculum）</h3>
+<p>从仿真起步，逐步混入真实数据：</p>
+<ol>
+<li>阶段一：100% 仿真数据训练</li>
+<li>阶段二：70% 仿真 + 30% 真实数据微调</li>
+<li>阶段三：在真实环境中继续微调</li>
+</ol>
+<h2>工业场景的特殊挑战</h2>
+<p>在产线上，Sim-to-Real 的难度更高：</p>
+<ul>
+<li><strong>精度要求极高</strong>：装配公差 0.05mm，仿真里的微小偏差都会导致失败</li>
+<li><strong>接触丰富</strong>：插装、拧螺丝等任务涉及复杂接触动力学</li>
+<li><strong>安全约束</strong>：不能像实验室那样随意试错</li>
+</ul>
+<p>我的实践经验：<strong>在工业场景，System Identification + 少量真实数据微调</strong>是最靠谱的组合。Domain Randomization 适合通用机器人，但在高精度场景反而引入过多方差。</p>
+<h2>工具推荐</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Isaac Sim</td>
+<td>GPU并行，物理精度高</td>
+<td>大规模训练</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>接触模型优秀</td>
+<td>灵巧手、抓取</td>
+</tr>
+<tr>
+<td>PyBullet</td>
+<td>轻量，易上手</td>
+<td>原型验证</td>
+</tr>
+<tr>
+<td>Genesis</td>
+<td>新生代，多后端</td>
+<td>快速迭代</td>
+</tr>
+</tbody></table></div>
+<h2>总结</h2>
+<p>Sim-to-Real 不是一个单独的技术，而是一套组合拳。理解每种方法的适用场景，根据任务特点组合使用，才能跨越这"最后一公里"。</p>
+<h2>延伸阅读</h2>
+<ul>
+<li>机器人六层知识导航：<a href="../posts/robotics-embodied-ai-panorama.html" class="wikilink" data-wikilink="post:robotics-embodied-ai-panorama">机器人技术全景：从传统控制到具身智能</a></li>
+<li>数据与基准对照：<a href="../posts/robot-training-data-oxe-droid-lerobot.html" class="wikilink" data-wikilink="post:robot-training-data-oxe-droid-lerobot">机器人训练数据体系</a>、<a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">如何正确评价VLA</a></li>
+<li>工业场景落地边界：<a href="../posts/vla-industrial-challenges.html" class="wikilink" data-wikilink="post:vla-industrial-challenges">VLA模型在工业场景的落地挑战与思考</a></li>
+</ul>
+<p>已有工位日志时，可以从<a href="../posts/sim-to-real-randomization-system-identification.html" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">辨识、随机化范围及持出检验</a>着手。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="embodied-ai-notes.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">具身智能：让AI真正&quot;住进&quot;物理世界</span></a>
+      <a class="post-nav-item post-nav-next" href="rl-from-mdp-to-ppo.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">强化学习入门：从MDP到PPO</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/sim-to-real-gap">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

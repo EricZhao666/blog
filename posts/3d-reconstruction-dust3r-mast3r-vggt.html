@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。">
+  <title>从传统三维重建到VGGT：视觉几何基础模型 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/3d-reconstruction-dust3r-mast3r-vggt.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="从传统三维重建到VGGT：视觉几何基础模型 · Eric's Notebook">
+  <meta property="og:description" content="系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/3d-reconstruction-dust3r-mast3r-vggt.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="从传统三维重建到VGGT：视觉几何基础模型 · Eric's Notebook">
+  <meta name="twitter:description" content="系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从传统三维重建到VGGT：视觉几何基础模型","description":"系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, SLAM, 深度学习, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/3d-reconstruction-dust3r-mast3r-vggt.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">从传统三维重建到VGGT：视觉几何基础模型</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 研究背景：SfM / MVS 的工程痛点</h2>
+<p>传统多视图三维重建遵循 <strong>SfM（Structure-from-Motion）→ MVS（Multi-View Stereo）</strong> 串联管线：先提取 SIFT/SuperPoint 特征点并做极线几何 RANSAC 匹配、三角化与稀疏 Bundle Adjustment（BA），再以已知相机位姿逐像素稠密深度匹配与融合。这套管线在无纹理墙面、少视角大基线或未标定相机条件下极易匹配断裂。</p>
+<hr>
+<h2>2. 视觉几何基础模型的四次范式跃迁</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>代表工作</th>
+<th>核心表示与输入范围</th>
+<th>解决的关键瓶颈</th>
+<th>典型工程边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-dust3r-2023">DUSt3R</a></strong> (<code>2312.14132</code>, CVPR 2024)</td>
+<td>成对视图 → 同一参考系下的<strong>稠密三维点图（Pointmap）</strong></td>
+<td>不依赖已知内参/外参即可联合恢复深度、内参与相对位姿</td>
+<td>仅原生处理图像对；多视图需额外全局对齐优化；CC BY-NC-SA 4.0</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-mast3r-2024">MASt3R</a></strong> (<code>2406.09756</code>, ECCV 2024)</td>
+<td>Pointmap + 稠密局部匹配特征头</td>
+<td>将三维几何先验注入二维匹配，提升大视角变化下的像素对应精度</td>
+<td>仍以双视图匹配为核心，常作为 <a href="../#/papers?kind=paper&amp;target=pub-mast3r-slam-2024">MASt3R-SLAM</a> 前端</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-vggt-2025">VGGT</a></strong> (<code>2503.11651</code>, CVPR 2025)</td>
+<td><strong>1 到数百视图</strong>交替注意力 Transformer（~1B）</td>
+<td>单次前馈联合输出相机内外参、深度图、点图与三维轨迹</td>
+<td>显存随视图数增长；长序列仍需分块子图对齐（如 <a href="../#/papers?kind=paper&amp;target=pub-vggt-slam-2025">VGGT-SLAM</a>）</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-depth-anything-3-2025">Depth Anything 3</a></strong> (<code>2511.10647</code>, 2025-11)</td>
+<td>任意视图统一 <code>depth-ray</code> 预测目标</td>
+<td>单一普通 ViT 骨干同时覆盖单目深度、多视图几何与位姿恢复</td>
+<td>需结合相机标定或真实深度确定绝对度量尺度</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>3. 必须区分的四类三维表达与三类系统概念</h2>
+<h3>3.1 稀疏地图 vs 稠密点云 vs NeRF vs 3D Gaussian Splatting</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>表达形式</th>
+<th>几何/外观特点</th>
+<th>机器人操作适用性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>稀疏特征地图</strong></td>
+<td>仅保留关键角点三维坐标（如 ORB-SLAM3）</td>
+<td>适合定位，无法直接提供表面抓取几何</td>
+</tr>
+<tr>
+<td><strong>稠密点云 / TSDF 网格</strong></td>
+<td>显式表面采样与占用体积</td>
+<td>最适合直接做碰撞检查、法向估计与 6-DoF 抓取候选生成</td>
+</tr>
+<tr>
+<td><strong>NeRF</strong></td>
+<td>连续神经辐射场，视角合成质量高但渲染/更新较慢</td>
+<td>适合物体级少视图重建（如 FoundationPose 无模型分支）</td>
+</tr>
+<tr>
+<td><strong>3D Gaussian Splatting (3DGS)</strong></td>
+<td>显式各向异性高斯椭球，实时光栅化渲染</td>
+<td>兼具新视角合成与显式空间中心/协方差，正用于语义 3D 操作地图</td>
+</tr>
+</tbody></table></div>
+<h3>3.2 三维重建 vs 视觉里程计（VO） vs 完整 SLAM</h3>
+<ul>
+<li><strong>三维重建（SfM/VGGT/DA3）</strong>：通常面向离线或准离线多帧几何恢复，核心指标是场景完整度与几何精度。</li>
+<li><strong>视觉里程计（VO）</strong>：增量式估计相邻帧相机运动，关注局部轨迹光滑，无全局回环消漂移。</li>
+<li><strong>完整 SLAM</strong>：在实时前端之上包含局部 BA、回环检测（Loop Closure）与全局图优化，保证大范围长时间运行不漂移。</li>
+</ul>
+<hr>
+<h2>4. 尺度、坐标对齐与几何退化</h2>
+<ol>
+<li><strong>相对尺度 vs 度量尺度</strong>：纯单目或未标定多视图前馈模型天然存在全局尺度自由度（<code>Sim(3)</code> 7 自由度，含 3 旋转 + 3 平移 + 1 尺度因子 <code>s</code>），而真实机械臂抓取要求 <code>SE(3)</code>（<code>s ≡ 1</code> 的米制尺度）。</li>
+<li><strong>射影对齐（Projective Alignment, <code>SL(4)</code>）</strong>：当相机内参未知或焦距漂移时，不同子图间的几何偏差可能是射影畸变而非纯粹刚体/相似变换（详见 R1 专题 <a href="../posts/droid-slam-to-vggt-slam-learned-3d.html" class="wikilink" data-wikilink="post:droid-slam-to-vggt-slam-learned-3d">从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</a>）。</li>
+<li><strong>几何退化</strong>：纯旋转无平移视差、所有场景点共面或动态物体占据画面主导时，前馈模型与 BA 都可能出现尺度塌缩或深度翻转；工程上建议接入轮式里程计/IMU 或机械臂正运动学已知末端位移作为尺度约束。</li>
+</ol>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Wang S., et al. <em>DUSt3R: Geometric 3D Vision Made Easy</em>. CVPR 2024. <a href="https://arxiv.org/abs/2312.14132" target="_blank" rel="noopener noreferrer">arXiv:2312.14132</a> | <a href="../#/papers?kind=paper&amp;target=pub-dust3r-2023">站内条目</a></li>
+<li>Leroy V., Cabon Y., Revaud J. <em>Grounding Image Matching in 3D with MASt3R</em>. ECCV 2024. <a href="https://arxiv.org/abs/2406.09756" target="_blank" rel="noopener noreferrer">arXiv:2406.09756</a> | <a href="../#/papers?kind=paper&amp;target=pub-mast3r-2024">站内条目</a></li>
+<li>Wang J., et al. <em>VGGT: Visual Geometry Grounded Transformer</em>. CVPR 2025. <a href="https://arxiv.org/abs/2503.11651" target="_blank" rel="noopener noreferrer">arXiv:2503.11651</a> | <a href="../#/papers?kind=paper&amp;target=pub-vggt-2025">站内条目</a></li>
+<li>Lin H., et al. <em>Depth Anything 3: Recovering the Visual Space from Any Views</em>. 2025. <a href="https://arxiv.org/abs/2511.10647" target="_blank" rel="noopener noreferrer">arXiv:2511.10647</a> | <a href="../#/papers?kind=paper&amp;target=pub-depth-anything-3-2025">站内条目</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="vla-pretraining-posttraining-finetuning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">VLA 模型预训练、后训练与微调</span></a>
+      <a class="post-nav-item post-nav-next" href="6d-grasp-detection-contact-graspnet-anygrasp.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/3d-reconstruction-dust3r-mast3r-vggt">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

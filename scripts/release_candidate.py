@@ -167,6 +167,21 @@ def main(argv=None):
         print('[FAIL] split_posts 校验失败：' + (r.stdout.strip() or r.stderr.strip()), file=sys.stderr)
         return 1
 
+    # Batch M2-B：静态文章页同样是派生数据。这里用 Python 哈希级校验
+    # （正文/元数据/HTML 三重哈希 + 过期入口 + sitemap），隔离树里不装 node_modules 也能跑。
+    # 静态页过期、手改产物、文章删除后遗留入口，都会让候选无法就绪。
+    static_manifest = os.path.join(tmp, 'data', 'static-posts.json')
+    if os.path.isfile(static_manifest):
+        checker = os.path.join(tmp, 'scripts', 'check_static_posts.py')
+        r = run([sys.executable, checker, '--check', '--root', tmp], tmp)
+        print('check_static_posts --check rc=%d' % r.returncode)
+        if r.returncode != 0:
+            print('[FAIL] 静态文章页与权威源不一致：'
+                  + (r.stdout.strip() or r.stderr.strip()), file=sys.stderr)
+            return 1
+    else:
+        print('[SKIP] 该树未启用静态文章页（无 data/static-posts.json），跳过静态产物校验')
+
     after = snapshot(tmp)
     drift = [k for k in ARTIFACTS if before.get(k) != after.get(k)]
     if drift:

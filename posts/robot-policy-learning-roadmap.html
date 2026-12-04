@@ -67,7 +67,7 @@
       </div>
       <div class="article-detail-body markdown-body">
 
-<p>一个抓取工位可以用几何规划完成大范围运动，用学习策略处理最后一段接触与恢复。决定要学哪一段，先看哪里缺少可靠的模型或手写规则，再看可获得的监督。从 R1 的<a href="../#/post/robotics-embodied-ai-panorama" class="wikilink" data-wikilink="post:robotics-embodied-ai-panorama">机器人与具身智能全景</a>进入本系列后，建议始终用同一任务和动作接口比较训练方法。</p>
+<p>一个抓取工位可以用几何规划完成大范围运动，用学习策略处理最后一段接触与恢复。决定要学哪一段，先看哪里缺少可靠的模型或手写规则，再看可获得的监督。从 R1 的<a href="../posts/robotics-embodied-ai-panorama.html" class="wikilink" data-wikilink="post:robotics-embodied-ai-panorama">机器人与具身智能全景</a>进入本系列后，建议始终用同一任务和动作接口比较训练方法。</p>
 <h2>先把任务写成接口</h2>
 <p>真实机器人的环境状态 s 通常不可全见。策略输入是观测历史 h_t，包含相机、关节、末端状态及任务文本。动作 a_t 可以是关节目标、基座系末端增量或速度。接口至少声明坐标系、单位、控制周期、有效期、夹爪语义和执行反馈。</p>
 <pre><code class="language-text">I         [B, T_obs, N_cam, C, H_img, W_img]  已对齐相机帧
@@ -131,19 +131,19 @@ elapsed   n × Δt                              从观测锚点到执行经过�
 <p>调参顺序先查动作标签与对齐，再调整模型。若所有方法在相同位置终止，优先复查工作空间与接触状态。若只有更长的动作块在目标移动后出错，保持训练长度不变，单独缩短执行窗口。每轮实验保留数据版本、切分键、代码提交、随机种子、归一化文件和控制器版本。</p>
 <h2>阅读和实践顺序</h2>
 <ol>
-<li>先读<a href="../#/post/behavior-cloning-dagger-imitation" class="wikilink" data-wikilink="post:behavior-cloning-dagger-imitation">BC 与 DAgger</a>，建立<a href="../#/post/robot-teleoperation-demonstration-pipeline" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">采集与时间对齐</a>基线。</li>
-<li>固定数据，比较<a href="../#/post/act-cvae-action-chunking" class="wikilink" data-wikilink="post:act-cvae-action-chunking">ACT</a>、<a href="../#/post/diffusion-policy-training" class="wikilink" data-wikilink="post:diffusion-policy-training">扩散策略</a>与<a href="../#/post/flow-matching-robot-actions" class="wikilink" data-wikilink="post:flow-matching-robot-actions">Flow Matching</a>。补上 <a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">机器学习与神经网络</a> 的监督学习基础。</li>
-<li>再做<a href="../#/post/ppo-sac-robot-reinforcement-learning" class="wikilink" data-wikilink="post:ppo-sac-robot-reinforcement-learning">在线 RL</a>、<a href="../#/post/iql-cql-offline-robot-rl" class="wikilink" data-wikilink="post:iql-cql-offline-robot-rl">离线 RL</a>或<a href="../#/post/vla-pretraining-posttraining-finetuning" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 后训练</a>，每条路线保留同动作接口的 BC 对照。</li>
-<li>用<a href="../#/post/sim-to-real-randomization-system-identification" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">系统辨识</a>校准仿真，按<a href="../#/post/robot-policy-inference-deployment" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">实时部署</a>的时序协议验收，并跑通<a href="../#/post/robot-learning-end-to-end-case" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">端到端案例</a>。</li>
+<li>先读<a href="../posts/behavior-cloning-dagger-imitation.html" class="wikilink" data-wikilink="post:behavior-cloning-dagger-imitation">BC 与 DAgger</a>，建立<a href="../posts/robot-teleoperation-demonstration-pipeline.html" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">采集与时间对齐</a>基线。</li>
+<li>固定数据，比较<a href="../posts/act-cvae-action-chunking.html" class="wikilink" data-wikilink="post:act-cvae-action-chunking">ACT</a>、<a href="../posts/diffusion-policy-training.html" class="wikilink" data-wikilink="post:diffusion-policy-training">扩散策略</a>与<a href="../posts/flow-matching-robot-actions.html" class="wikilink" data-wikilink="post:flow-matching-robot-actions">Flow Matching</a>。补上 <a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">机器学习与神经网络</a> 的监督学习基础。</li>
+<li>再做<a href="../posts/ppo-sac-robot-reinforcement-learning.html" class="wikilink" data-wikilink="post:ppo-sac-robot-reinforcement-learning">在线 RL</a>、<a href="../posts/iql-cql-offline-robot-rl.html" class="wikilink" data-wikilink="post:iql-cql-offline-robot-rl">离线 RL</a>或<a href="../posts/vla-pretraining-posttraining-finetuning.html" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 后训练</a>，每条路线保留同动作接口的 BC 对照。</li>
+<li>用<a href="../posts/sim-to-real-randomization-system-identification.html" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">系统辨识</a>校准仿真，按<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">实时部署</a>的时序协议验收，并跑通<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">端到端案例</a>。</li>
 </ol>
-<p><a href="../#/papers?kind=paper&amp;target=pub-robomimic-study-2021">Robomimic 离线示教研究</a>提供可隔离数据来源与策略架构的实验起点，<a href="../#/papers?kind=paper&amp;target=pub-lerobot-2026">LeRobot 论文</a>和<a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener noreferrer">官方实现</a>覆盖采集到部署。要对照传统抓取链路，可先读<a href="../#/post/robot-perception-manipulation-panorama" class="wikilink" data-wikilink="post:robot-perception-manipulation-panorama">R2 感知与操作全景</a>并在<a href="../#/lab/robot-2r">二连杆运动学实验室</a>复查工作空间。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-robomimic-study-2021">Robomimic 离线示教研究</a>提供可隔离数据来源与策略架构的实验起点，<a href="../#/papers?kind=paper&amp;target=pub-lerobot-2026">LeRobot 论文</a>和<a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener noreferrer">官方实现</a>覆盖采集到部署。要对照传统抓取链路，可先读<a href="../posts/robot-perception-manipulation-panorama.html" class="wikilink" data-wikilink="post:robot-perception-manipulation-panorama">R2 感知与操作全景</a>并在<a href="../#/lab/robot-2r">二连杆运动学实验室</a>复查工作空间。</p>
 
       </div>
     </article>
 
     <nav class="post-nav" aria-label="文章导航">
-      <span class="post-nav-item post-nav-empty"></span>
-      <a class="post-nav-item post-nav-next" href="robot-perception-manipulation-panorama.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人视觉感知系统全景：从图像到物理动作</span></a>
+      <a class="post-nav-item" href="robot-policy-inference-deployment.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人策略实时推理、部署与失效检测</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-teleoperation-demonstration-pipeline.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人遥操作、示教数据采集与数据处理</span></a>
     </nav>
     <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
       <a href="../#/post/robot-policy-learning-roadmap">交互版（评论、收藏、知识库与相关推荐）→</a> ·

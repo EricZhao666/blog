@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份&quot;经验沉淀&quot;。">
+  <title>从传统产线到智能产线：我做产线智能化三年的总结 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/smart-production-line.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="从传统产线到智能产线：我做产线智能化三年的总结 · Eric's Notebook">
+  <meta property="og:description" content="在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份&quot;经验沉淀&quot;。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/smart-production-line.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="从传统产线到智能产线：我做产线智能化三年的总结 · Eric's Notebook">
+  <meta name="twitter:description" content="在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份&quot;经验沉淀&quot;。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从传统产线到智能产线：我做产线智能化三年的总结","description":"在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份\"经验沉淀\"。","datePublished":"2026-06-20","dateModified":"2026-06-20","inLanguage":"zh-CN","keywords":"智能制造, 产线, 随笔","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/smart-production-line.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">从传统产线到智能产线：我做产线智能化三年的总结</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年六月20日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a><a class="tag" href="../#/tags/%E4%BA%A7%E7%BA%BF">产线</a><a class="tag" href="../#/tags/%E9%9A%8F%E7%AC%94">随笔</a></div>
+        </div>
+        <p class="course-notes-summary">在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份&quot;经验沉淀&quot;。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份"经验沉淀"。</p>
+<h2>先说结论</h2>
+<p><strong>产线智能化，70%是工程问题，30%才是算法问题。</strong></p>
+<p>很多人一上来就想着用什么高级算法、什么深度学习模型，但实际产线上的问题往往是：</p>
+<ul>
+<li>传感器数据不准</li>
+<li>通讯协议不通</li>
+<li>设备厂商不配合开放接口</li>
+<li>产线换型频繁，算法还没调好就要换了</li>
+</ul>
+<h2>智能化的三个层次</h2>
+<h3>第一层：数字化（看得见）</h3>
+<blockquote>
+<p>连数据都采不上来，谈什么智能？</p>
+</blockquote>
+<ul>
+<li>设备联网（OPC UA / Modbus / Profinet）</li>
+<li>数据采集与存储（时序数据库）</li>
+<li>可视化看板</li>
+</ul>
+<p>这一步看似简单，但在老产线上往往是最难的。有些设备是十年前买的，连个网口都没有，还得加装传感器。</p>
+<h3>第二层：智能化（看得懂）</h3>
+<ul>
+<li>异常检测（什么时候要出问题？）</li>
+<li>质量预测（这个产品合不合格？）</li>
+<li>工艺优化（参数怎么调最优？）</li>
+</ul>
+<p>这一层开始用到算法了，但<strong>数据质量决定上限</strong>。垃圾数据进来，再好的模型也白搭。</p>
+<h3>第三层：自主化（能决策）</h3>
+<ul>
+<li>自适应控制（参数自动调整）</li>
+<li>自主调度（产线自主排产）</li>
+<li>人机协作（人和机器人安全共事）</li>
+</ul>
+<p>这一层目前大部分产线还做不到，但方向是明确的。<strong>具身智能和VLA模型的发展，会让这一层加速到来</strong>。</p>
+<h2>踩过的坑</h2>
+<h3>坑1：过度依赖算法</h3>
+<p>有一次做视觉检测项目，团队花了两个月调模型，精度到了99%。上线后发现：<strong>光源不稳定，实际环境跟实验室差太远，准确率掉到85%</strong>。</p>
+<p>教训：<strong>先解决数据采集和环境稳定性，再谈算法</strong>。</p>
+<h3>坑2：忽视换型成本</h3>
+<p>产线上每两周换一次型号，每次换型后算法可能需要重新标定。如果算法不能快速适配新型号，运维成本会爆炸。</p>
+<p>教训：<strong>算法设计阶段就要考虑换型场景，留好快速标定和迁移学习的接口</strong>。</p>
+<h3>坑3：和设备厂商的博弈</h3>
+<p>你想从PLC读数据，设备厂商说"这个不开放"。你想加个传感器，设备厂商说"加装影响保修"。</p>
+<p>教训：<strong>在设备采购阶段就把数据接口需求写进合同</strong>，事后博弈成本极高。</p>
+<h2>一些有效的方法</h2>
+<ol>
+<li><strong>先做MVP再迭代</strong>：别一上来就搞大而全的系统，先解决一个最痛的点</li>
+<li><strong>数据先行</strong>：宁可算法简单，数据质量一定要好</li>
+<li><strong>和产线操作工做朋友</strong>：他们知道真正的问题在哪</li>
+<li><strong>关注ROI</strong>：技术再好，如果不能帮产线省钱或提效，就推不动</li>
+</ol>
+<h2>展望</h2>
+<p>接下来的几年，我看好几个方向：</p>
+<ul>
+<li><strong>VLA模型在柔性装配中的应用</strong>：自然语言下达指令，机器人自适应执行</li>
+<li><strong>数字孪生</strong>：在虚拟产线上验证工艺变更，降低试错成本</li>
+<li><strong>边缘AI</strong>：低延迟的实时质检和控制</li>
+</ul>
+<p>产线智能化是一个慢活，但它的影响是实在的——每提升1%的良率，每减少10分钟的换型时间，都是真金白银。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="deep-learning-in-slam.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">深度学习在SLAM中的应用</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-protocols-notes.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业通信协议实战笔记：OPC UA、Modbus与Profinet</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/smart-production-line">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

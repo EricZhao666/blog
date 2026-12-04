@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。">
+  <title>机械臂抓取技术：从解析法到学习方法 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-grasping-survey.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机械臂抓取技术：从解析法到学习方法 · Eric's Notebook">
+  <meta property="og:description" content="抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-grasping-survey.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机械臂抓取技术：从解析法到学习方法 · Eric's Notebook">
+  <meta name="twitter:description" content="抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机械臂抓取技术：从解析法到学习方法","description":"抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。","datePublished":"2026-07-10","dateModified":"2026-07-10","inLanguage":"zh-CN","keywords":"机械臂, 深度学习, 技术笔记","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-grasping-survey.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机械臂抓取技术：从解析法到学习方法</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年七月10日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>抓取是机械臂最基础也最难的技能之一。让机器人稳定地抓起一个物体，涉及到感知、规划、控制多个环节。</p>
+<h2>抓取问题的本质</h2>
+<p>给定一个物体，找到一组<strong>抓取位姿</strong>（夹爪相对于物体的位姿），使得：</p>
+<ol>
+<li><strong>力闭合</strong>（Force Closure）：夹爪能抵抗任意方向的外力</li>
+<li><strong>形闭合</strong>（Form Closure）：几何约束让物体无法移动</li>
+<li><strong>不碰撞</strong>：夹爪不和环境发生碰撞</li>
+<li><strong>可到达</strong>：机械臂能运动到该位姿</li>
+</ol>
+<h2>1. 经典解析法</h2>
+<h3>力闭合分析</h3>
+<p>给定夹爪接触点，计算是否能抵抗任意外力旋量。</p>
+<pre><code class="language-python">import numpy as np
+
+def is_force_closure(contact_points, normals, friction_coeff):
+    """判断抓取是否满足力闭合"""
+    # 构建抓取矩阵 G
+    G = build_grasp_matrix(contact_points, normals)
+    
+    # 摩擦锥线性化（近似为多面体锥）
+    cones = friction_cone_approx(normals, friction_coeff, num_edges=8)
+    
+    # 检查 G 的像空间是否覆盖整个力旋量空间 R^6
+    # 线性规划求解：是否存在非负接触力使合力为零
+    return check_force_closure_lp(G, cones)
+</code></pre>
+<p><strong>优点</strong>：有理论保证，数学严密
+<strong>缺点</strong>：需要物体几何模型，计算复杂，无法处理未知物体</p>
+<h3>GraspIt! / SynGrasp</h3>
+<p>经典工具箱，可以搜索抓取位姿空间：</p>
+<ol>
+<li>输入物体 3D 模型</li>
+<li>采样可能的抓取位姿</li>
+<li>用力闭合分析筛选</li>
+<li>按质量指标排序</li>
+</ol>
+<h2>2. 基于检测的方法</h2>
+<p>不需要精确的物体模型，直接从传感器数据预测抓取。</p>
+<h3>Dex-Net 系列</h3>
+<p>核心思路：在仿真中大规模生成抓取数据，训练深度网络预测抓取成功率。</p>
+<pre><code>输入：深度图 + 候选抓取位姿
+输出：抓取成功率 (0~1)
+</code></pre>
+<p><strong>GQ-CNN</strong>（Grasp Quality CNN）：</p>
+<pre><code class="language-python">class GQCNN(nn.Module):
+    def forward(self, depth_image, grasp_pose):
+        # 1. 从深度图裁剪抓取区域
+        crop = crop_depth(depth_image, grasp_pose)
+        
+        # 2. 编码
+        features = self.encoder(crop)
+        
+        # 3. 预测成功率
+        quality = self.head(features)
+        return quality  # 0~1
+</code></pre>
+<p>部署时在候选抓取空间中搜索，选成功率最高的执行。</p>
+<h2>3. 端到端学习</h2>
+<p>直接从图像到抓取动作，不需要显式的抓取位姿采样。</p>
+<h3>QT-Opt (Google)</h3>
+<pre><code>输入：摄像头图像 + 机器人状态
+输出：连续动作（末端位姿增量）
+训练：Q-learning + 大规模离线数据
+</code></pre>
+<p>据原论文（Kalashnikov et al., CoRL 2018, <code>arXiv:1806.10293</code>）报告，在 7 台机械臂、约 580k 次抓取试验后，其在特定 bin-picking 协议下对未见物体的抓取成功率达到 96%。</p>
+<h3>Grasp Diffusion Policy</h3>
+<p>最新的扩散模型方法，将抓取建模为去噪过程：</p>
+<pre><code class="language-python"># 扩散策略：从噪声中"生成"抓取动作
+def grasp_diffusion(model, image, instruction):
+    # 从纯噪声开始
+    action = torch.randn_like(target_action)
+    
+    # 迭代去噪
+    for t in reversed(range(T)):
+        noise_pred = model(action, image, instruction, t)
+        action = remove_noise(action, noise_pred, t)
+    
+    return action  # 最终的抓取动作
+</code></pre>
+<p>优势：可以建模多模态动作分布（同一个物体可能有多种有效抓取方式）。</p>
+<h2>4. 触觉增强</h2>
+<p>纯视觉抓取在遮挡和透明物体上会失败。加入触觉传感器：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>传感器类型</th>
+<th>原理</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>电阻式</td>
+<td>压阻变化</td>
+<td>简单力检测</td>
+</tr>
+<tr>
+<td>电容式</td>
+<td>电容变化</td>
+<td>高分辨率压力分布</td>
+</tr>
+<tr>
+<td>光学式</td>
+<td>内部成像</td>
+<td>形变+滑移检测</td>
+</tr>
+<tr>
+<td>磁性式</td>
+<td>磁场变化</td>
+<td>柔性触觉</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">def tactile_guided_grasp(vision_grasp, tactile_sensor):
+    """视觉引导粗定位 + 触觉微调"""
+    # 1. 视觉给出初始抓取位姿
+    robot.move_to(vision_grasp)
+    
+    # 2. 接触后切换为触觉控制
+    while not stable_grasp(tactile_sensor):
+        pressure = tactile_sensor.read()
+        if is_slipping(pressure):
+            increase_gripper_force()
+        if uneven_contact(pressure):
+            adjust_wrist_pose(pressure)
+    
+    robot.close_gripper()
+</code></pre>
+<h2>工业场景的实用建议</h2>
+<ol>
+<li><strong>结构化场景用解析法</strong>：已知物体CAD模型，离线规划最优抓取</li>
+<li><strong>半结构化场景用检测法</strong>：深度学习预测+力控微调</li>
+<li><strong>非结构化场景用端到端</strong>：但务必加安全兜底</li>
+<li><strong>透明/反光物体</strong>：必须加触觉，纯视觉不够</li>
+</ol>
+<h2>总结</h2>
+<p>抓取技术的发展趋势：从"精确建模→搜索最优"到"数据驱动→学习泛化"。但在工业场景，精度和可靠性仍然是底线，学习方法+传统控制+触觉反馈的融合，才是落地的正确姿势。</p>
+<h2>延伸阅读</h2>
+<ul>
+<li>6-DoF 点云抓取与坐标落地专题：<a href="../posts/visual-grasping-graspnet-anygrasp-hand-eye.html" class="wikilink" data-wikilink="post:visual-grasping-graspnet-anygrasp-hand-eye">从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</a>（含 <a href="../#/papers?kind=paper&amp;target=pub-graspnet-1b-2020">GraspNet-1Billion</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-anygrasp-2023">AnyGrasp</a>）</li>
+<li>交互实验室：<a href="../#/lab/hand-eye-calibration">手眼标定与三维坐标变换实验室</a></li>
+<li>扩散与流匹配动作生成：<a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy与Flow Matching动作生成原理</a></li>
+<li>R2 平面与 6-DoF 抓取专题：<a href="../posts/planar-grasp-detection-ggcnn-grconvnet.html" class="wikilink" data-wikilink="post:planar-grasp-detection-ggcnn-grconvnet">平面机器人抓取检测：GG-CNN与GR-ConvNet</a>、<a href="../posts/6d-grasp-detection-contact-graspnet-anygrasp.html" class="wikilink" data-wikilink="post:6d-grasp-detection-contact-graspnet-anygrasp">六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp</a></li>
+</ul>
+<p>学习接触阶段的策略时，可先用<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">端到端工程案例</a>验证数据与闭环接口。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="arm-trajectory-planning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机械臂轨迹规划简述：从多项式到优化方法</span></a>
+      <a class="post-nav-item post-nav-next" href="visual-slam-frontend.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">视觉SLAM前端：特征提取与匹配</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-grasping-survey">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,21 +1,28 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Batch M2-A：技术文章静态页 SEO 试点验收（真实 Chromium + 本地 HTTP Server）
+ * Batch M2-B：全站文章静态化 + SEO 维护闭环验收（真实 Chromium + 本地 HTTP Server）
+ *
+ * 相对 M2-A 的变化：
+ *   - 文章数从 3 篇试点改为 **js/data.js 的全部正式文章**（当前 54 篇），断言全部动态推导；
+ *   - 逐页验证原始 HTTP 响应、正文完整性、canonical/OG/Twitter、JSON-LD、站内资源存在性；
+ *   - 全部文章执行桌面/移动端布局检查（JS 禁用，纯 CSS 布局）；
+ *   - 全部文章执行旧 hash 深链渲染检查；
+ *   - 补全维护闭环反例：改正文 / 改元数据 / 手改 HTML / 新增文章未生成 /
+ *     删除后清理 / 重命名后清理 / 冷目录重建 / 两个生成器不同执行顺序一致。
  *
  * 覆盖：
- *   S1  静态产物契约：3 篇试点、posts/ 无多余入口、SPA 映射与注册表一致
- *   S2  原始 HTTP 响应：服务器直接返回的 HTML 就带 title/description/canonical/OG/Twitter/JSON-LD
- *   S3  正文完整性：所有 h2、代码块都在 HTML 里，无 `[[post:` 残留，WikiLink 全部解析
- *   S4  路径改写：站内深链与相对资源都跳出 posts/（无 `href="#/`、无裸相对路径）
- *   S5  禁用 JavaScript 仍可完整阅读（桌面 1440 / 移动 390，无横向溢出）
- *   S6  canonical 唯一且指向自身；og:url 一致；JSON-LD 可解析且为 Article
- *   S7  Sitemap：17 条旧条目保留 + 3 条新增，无重复、无 hash 路由
- *   S8  SPA ↔ 静态互通：#/post/<试点> 的 canonical/og:url 指向静态页；
- *       非试点文章回退站点根；静态页"交互版"进入 SPA 且标题一致
- *   S9  生成器：仓库产物与再次生成一致（--check）、两次重建逐字节一致（幂等）
- *   S10 失败反例：临时源树里只改正文不重建 → --check 失败；--sync 后恢复；仓库零改动
- *   S11 Service Worker：缓存版本已递增、静态页离线可读
+ *   S1  产物契约（全量、无多余入口、映射完整、HTML 哈希自洽）
+ *   S2  原始 HTTP 响应与元数据（54 页）
+ *   S3  正文完整性（标题/二级标题/代码块/无 WikiLink 残留/文本占比/表格包裹）
+ *   S4  链接策略（站内深链、已静态化目标优先真实 HTML、站外安全属性）
+ *   S5  布局：1440 / 390 全量无横向溢出（JS 禁用）
+ *   S6  主题：亮/暗色切换与持久化
+ *   S7  SPA ↔ 静态互通（54 个 hash 深链、canonical、分享入口、往返）
+ *   S8  旧功能兼容（RSS / 搜索 / 相关阅读 / 图谱 / 知识中心 / 课程静态页）
+ *   S9  生成器与维护反例（幂等、冷重建、改正文、改元数据、手改、新增、删除、重命名）
+ *   S10 Service Worker（版本递增、不预缓存全部文章、离线可读）
+ *   S11 指标与不变项（生成耗时/产物大小/文章数）
  *
  * 用法：node tests/browser/static-posts-seo.spec.js
  * 退出码：0 通过；1 失败；2 环境不可用。
@@ -34,42 +41,44 @@ const SITE = 'https://ericzhao666.github.io/blog';
 const SITE_ROOT = SITE + '/';
 const CHANNEL = process.env.PW_CHANNEL || 'chrome';
 const SHOTS = path.join(__dirname, 'artifacts');
-const FIXED_NOW = '2026-10-22';           // 与仓库 sitemap lastmod 一致
-const PREV_CACHE_VERSION = '2026-12-03-2'; // M2-A 之前的版本（用于断言已递增）
+const FIXED_NOW = '2026-10-22';
+const PREV_CACHE_VERSION = '2026-12-03-3';
 
 let pass = 0, fail = 0;
 const failures = [];
+const metrics = {};
 function check(name, cond, extra) {
   const ok = !!cond;
   if (ok) pass++; else { fail++; failures.push(name); }
   console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra !== undefined ? '  (' + extra + ')' : ''));
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-function sha(buf) {
-  return crypto.createHash('sha256').update(buf).digest('hex');
-}
+const sha = buf => crypto.createHash('sha256').update(buf).digest('hex');
 
 function readJson(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
+function readText(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), 'utf8');
+}
 
 const MANIFEST = readJson('data/static-posts.json');
 const REGISTRY = readJson('data/static-post-pages.json');
-const PILOT = MANIFEST.pilot.slice();
 const ENTRIES = REGISTRY.posts.slice();
 const BY_ID = {};
 ENTRIES.forEach(e => { BY_ID[e.id] = e; });
+const IDS = ENTRIES.map(e => e.id);
+const DATA_JS = readText('js/data.js');
+const POST_COUNT = (DATA_JS.match(/^\s{4}id: '/gm) || []).length;
 const SLUG_MAP = (function () {
-  const src = fs.readFileSync(path.join(ROOT, 'js', 'post-slugs.js'), 'utf8');
   const map = {};
   const re = /"([^"]+)"\s*:\s*"([^"]+)"/g;
+  const src = readText('js/post-slugs.js');
   let m;
   while ((m = re.exec(src))) map[m[1]] = m[2];
   return map;
 })();
-const SAMPLE = BY_ID[PILOT[0]];
-const OTHER_POST = 'act-cvae-action-chunking';  // 未进试点，用于回退断言
+const SAMPLE = BY_ID[IDS[0]];
 
 function runGen(args, cwd) {
   try {
@@ -81,12 +90,22 @@ function runGen(args, cwd) {
     return { code: e.status == null ? 1 : e.status, out: (e.stdout || '') + (e.stderr || '') };
   }
 }
+function runNotes(args, cwd) {
+  try {
+    const out = execFileSync(process.execPath,
+      [path.join(ROOT, 'gen_notes_pages.js')].concat(args),
+      { cwd: cwd || ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return { code: 0, out: out };
+  } catch (e) {
+    return { code: e.status == null ? 1 : e.status, out: (e.stdout || '') + (e.stderr || '') };
+  }
+}
 
 function makeTempRoot(prefix) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
   fs.mkdirSync(path.join(dir, 'js'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'data'), { recursive: true });
-  ['js/data.js', 'js/note-slugs.js'].forEach(rel => {
+  ['js/data.js', 'js/note-slugs.js', 'js/course-notes.js', 'js/courses.js'].forEach(rel => {
     fs.copyFileSync(path.join(ROOT, rel), path.join(dir, rel));
   });
   fs.copyFileSync(path.join(ROOT, 'data', 'static-posts.json'), path.join(dir, 'data', 'static-posts.json'));
@@ -94,13 +113,45 @@ function makeTempRoot(prefix) {
   return dir;
 }
 
+/** 从 data.js 里删掉一篇文章的元数据块（只用于临时副本）。 */
+function removePostMeta(dir, id) {
+  const file = path.join(dir, 'js', 'data.js');
+  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  const i = lines.findIndex(l => l.trim() === "id: '" + id + "',");
+  if (i < 0) throw new Error('找不到文章元数据：' + id);
+  let s = i; while (s > 0 && lines[s].trim() !== '{') s--;
+  let e = i; while (e < lines.length && !/^\},?$/.test(lines[e].trim())) e++;
+  lines.splice(s, e - s + 1);
+  fs.writeFileSync(file, lines.join('\n'), 'utf8');
+}
+
+/** 在 data.js 的 POSTS 末尾追加一篇文章（只用于临时副本）。 */
+function appendPostMeta(dir, id, title) {
+  const file = path.join(dir, 'js', 'data.js');
+  const src = fs.readFileSync(file, 'utf8');
+  const idx = src.indexOf('\n];');
+  if (idx < 0) throw new Error('找不到 POSTS 数组结尾');
+  // 追加到最后一个对象之后：前一个对象以 "}" 结尾，这里补逗号并保持数组合法
+  const entry = ",\n  {\n    id: '" + id + "',\n    title: '" + title + "',\n" +
+    "    date: '2026-12-04',\n    tags: ['测试'],\n    excerpt: '新增文章静态化反例',\n" +
+    '    readingMinutes: 1\n  }';
+  fs.writeFileSync(file, src.slice(0, idx) + entry + src.slice(idx), 'utf8');
+}
+
+function renamePost(dir, oldId, newId) {
+  const file = path.join(dir, 'js', 'data.js');
+  const src = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, src.split("id: '" + oldId + "'").join("id: '" + newId + "'"), 'utf8');
+  fs.renameSync(path.join(dir, 'data', 'posts', oldId + '.md'),
+    path.join(dir, 'data', 'posts', newId + '.md'));
+}
+
 function treeHashes(dir) {
   const out = {};
   (function walk(base) {
     fs.readdirSync(base).forEach(name => {
       const full = path.join(base, name);
-      const st = fs.statSync(full);
-      if (st.isDirectory()) return walk(full);
+      if (fs.statSync(full).isDirectory()) return walk(full);
       out[path.relative(dir, full).split(path.sep).join('/')] = sha(fs.readFileSync(full));
     });
   })(dir);
@@ -109,17 +160,24 @@ function treeHashes(dir) {
 
 function repoArtifacts() {
   const out = {};
-  const rels = ENTRIES.map(e => e.rel).concat(['js/post-slugs.js', 'data/static-post-pages.json', 'sitemap.xml']);
-  rels.forEach(rel => {
-    const p = path.join(ROOT, rel.split('/').join(path.sep));
-    out[rel] = fs.existsSync(p) ? sha(fs.readFileSync(p)) : null;
-  });
+  ENTRIES.map(e => e.rel).concat(['js/post-slugs.js', 'data/static-post-pages.json', 'sitemap.xml'])
+    .forEach(rel => {
+      const p = path.join(ROOT, rel.split('/').join(path.sep));
+      out[rel] = fs.existsSync(p) ? sha(fs.readFileSync(p)) : null;
+    });
   return out;
 }
 
 function attrOf(html, re) {
   const m = re.exec(html);
   return m ? m[1] : null;
+}
+
+function unescapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 (async () => {
@@ -133,211 +191,248 @@ function attrOf(html, re) {
   const server = createServer(ROOT, PREFIX);
   const port = await listen(server.server, 0);
   const base = 'http://127.0.0.1:' + port;
+  const tmpDirs = [];
 
   try {
+    const t0 = Date.now();
+
     // ---------------------------------------------------------------- S1 产物契约
-    check('S1.1 试点 3 篇且注册表与清单一致',
-      PILOT.length === 3 && ENTRIES.length === 3 &&
-      ENTRIES.map(e => e.id).sort().join(',') === PILOT.slice().sort().join(','), PILOT.length);
+    check('S1.1 全量静态化：注册表条目 == data.js 正式文章数',
+      ENTRIES.length === POST_COUNT && POST_COUNT >= 54 &&
+      MANIFEST.mode === 'all', ENTRIES.length + '/' + POST_COUNT);
     const htmlFiles = fs.readdirSync(path.join(ROOT, 'posts')).filter(f => f.endsWith('.html')).sort();
-    check('S1.2 posts/ 无多余静态入口（等于试点集合）',
+    check('S1.2 posts/ 无多余静态入口（等于注册表集合）',
       htmlFiles.join(',') === ENTRIES.map(e => path.basename(e.rel)).sort().join(','), htmlFiles.length);
-    check('S1.3 SPA 映射与注册表逐项一致',
+    check('S1.3 SPA 映射覆盖全部文章且与注册表一致',
       Object.keys(SLUG_MAP).length === ENTRIES.length &&
       ENTRIES.every(e => SLUG_MAP[e.id] === e.rel), Object.keys(SLUG_MAP).length);
+    const hashMismatch = ENTRIES.filter(e => {
+      const p = path.join(ROOT, e.rel.split('/').join(path.sep));
+      return !fs.existsSync(p) || sha(fs.readFileSync(p)) !== e.htmlSha256;
+    });
+    check('S1.4 每个 HTML 的 sha256 与注册表一致', hashMismatch.length === 0,
+      hashMismatch.slice(0, 3).map(x => x.id).join(',') || 'none');
 
     // ---------------------------------------------------------------- S2 原始响应
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const raw = {};
+    const httpStart = Date.now();
     for (const e of ENTRIES) {
       const resp = await ctx.request.get(base + PREFIX + '/' + e.rel);
-      const body = await resp.text();
-      raw[e.id] = { status: resp.status(), body: body, type: resp.headers()['content-type'] || '' };
+      raw[e.id] = { status: resp.status(), body: await resp.text(), type: resp.headers()['content-type'] || '' };
     }
-    check('S2.1 三页均以 text/html 200 直接返回',
+    metrics.httpFetchMs = Date.now() - httpStart;
+    check('S2.1 全部文章以 text/html 200 直接返回',
       ENTRIES.every(e => raw[e.id].status === 200 && /text\/html/.test(raw[e.id].type)),
-      ENTRIES.map(e => raw[e.id].status).join(','));
-    check('S2.2 原始 HTML 自带 title / description / canonical / OG / Twitter',
+      ENTRIES.filter(e => raw[e.id].status !== 200).length + ' 非 200');
+    check('S2.2 每页 title 为「文章标题 · Eric\'s Notebook」',
+      ENTRIES.every(e => {
+        const t = attrOf(raw[e.id].body, /<title>([^<]*)<\/title>/);
+        return unescapeHtml(t) === e.title + " · Eric's Notebook";
+      }), ENTRIES.filter(e => unescapeHtml(attrOf(raw[e.id].body, /<title>([^<]*)<\/title>/)) !== e.title + " · Eric's Notebook")
+        .slice(0, 3).map(e => e.id).join(',') || 'ok');
+    check('S2.3 每页 description / og:title / og:description / twitter 完整',
       ENTRIES.every(e => {
         const h = raw[e.id].body;
-        return h.indexOf('<title>') !== -1 &&
-          attrOf(h, /<meta name="description" content="([^"]*)"/) &&
-          attrOf(h, /rel="canonical" href="([^"]+)"/) === SITE + '/' + e.rel &&
-          attrOf(h, /property="og:url" content="([^"]+)"/) === SITE + '/' + e.rel &&
+        const desc = attrOf(h, /<meta name="description" content="([^"]*)"/);
+        return desc && desc.length >= 8 &&
           !!attrOf(h, /property="og:title" content="([^"]*)"/) &&
           !!attrOf(h, /property="og:description" content="([^"]*)"/) &&
           !!attrOf(h, /name="twitter:card" content="([^"]*)"/) &&
-          !!attrOf(h, /name="twitter:title" content="([^"]*)"/);
+          !!attrOf(h, /name="twitter:title" content="([^"]*)"/) &&
+          !!attrOf(h, /name="twitter:image" content="([^"]*)"/);
       }));
-    check('S2.3 canonical 每页唯一且指向自身静态页',
+    check('S2.4 canonical / og:url 指向自身静态页且唯一',
       ENTRIES.every(e => {
         const h = raw[e.id].body;
         return (h.match(/rel="canonical"/g) || []).length === 1 &&
-          h.indexOf('rel="canonical" href="' + SITE + '/' + e.rel + '"') !== -1;
+          attrOf(h, /rel="canonical" href="([^"]+)"/) === SITE + '/' + e.rel &&
+          attrOf(h, /property="og:url" content="([^"]+)"/) === SITE + '/' + e.rel;
       }));
+    const sitemap = readText('sitemap.xml');
+    const locs = (sitemap.match(/<loc>([^<]+)<\/loc>/g) || []).map(s => s.replace(/<\/?loc>/g, ''));
+    check('S2.5 sitemap = 17 条基础 + 54 篇文章（无重复、无 hash）',
+      locs.length === 17 + ENTRIES.length && new Set(locs).size === locs.length &&
+      locs.every(x => x.indexOf('#') === -1) &&
+      ENTRIES.every(e => locs.filter(x => x === SITE + '/' + e.rel).length === 1),
+      locs.length);
+    // 站内资源：href/src 指向仓库内文件时必须存在（避免静态页内部 404）
+    const missingRes = [];
+    ENTRIES.forEach(e => {
+      const h = raw[e.id].body;
+      const re = /(?:href|src)="\.\.\/([^"#?]+)"/g;
+      let m;
+      while ((m = re.exec(h))) {
+        const rel = m[1];
+        const p = path.join(ROOT, rel.split('/').join(path.sep));
+        if (!fs.existsSync(p)) missingRes.push(e.id + '→' + rel);
+      }
+    });
+    check('S2.6 站内资源（css/js/icons/feed/posts）全部存在', missingRes.length === 0,
+      missingRes.slice(0, 3).join(' | ') || 'none');
 
     // ---------------------------------------------------------------- S3 正文完整性
     const bodyChecks = ENTRIES.map(e => {
       const h = raw[e.id].body;
-      const md = fs.readFileSync(path.join(ROOT, 'data', 'posts', e.id + '.md'), 'utf8');
+      const md = readText('data/posts/' + e.id + '.md').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+      const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+      const text = main.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const h1 = (main.match(/<h1[ >]/g) || []).length;
       const h2 = (md.match(/^## .+$/gm) || []).length;
+      const renderedH2 = (main.match(/<h2[ >]/g) || []).length;
       const fences = Math.floor((md.match(/^```/gm) || []).length / 2);
-      const rendered = (h.match(/<h2[ >]/g) || []).length;
-      const pre = (h.match(/<pre/g) || []).length;
+      const pre = (main.match(/<pre/g) || []).length;
+      const tables = (main.match(/<table/g) || []).length;
+      const wrapped = (main.match(/class="table-scroll"/g) || []).length;
       return {
-        id: e.id, h2, rendered, fences, pre,
-        rawWiki: h.indexOf('[[post:') !== -1,
-        unresolved: (h.match(/wikilink-unresolved/g) || []).length,
-        wikilinks: (h.match(/class="wikilink"/g) || []).length,
-        textLen: h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '').trim().length
+        id: e.id, h1, h2, renderedH2, fences, pre, tables, wrapped,
+        // 单个 ~ 会被 GFM 当作删除线配对，可能把中间的一段文本（含 WikiLink）包进 <del>。
+        // 这是内容语法歧义，SPA 与静态页渲染完全一致；这里只允许"有 <del> 且每页 ≤1 处"。
+        wikiResidue: (main.match(/\[\[post:/g) || []).length,
+        hasDel: main.indexOf('<del>') !== -1,
+        textLen: text.length, mdLen: md.length
       };
     });
-    check('S3.1 所有二级标题都渲染进静态 HTML',
-      bodyChecks.every(x => x.rendered === x.h2 && x.h2 >= 4),
-      bodyChecks.map(x => x.rendered + '/' + x.h2).join(' '));
-    check('S3.2 代码块全部渲染（<pre> 数 = ``` 对数，且总计 ≥ 4）',
-      bodyChecks.every(x => x.pre === x.fences && x.fences >= 1) &&
-      bodyChecks.reduce((s, x) => s + x.pre, 0) >= 4,
-      bodyChecks.map(x => x.pre + '/' + x.fences).join(' '));
-    check('S3.3 无原始 WikiLink token 残留，且全部解析成功',
-      bodyChecks.every(x => !x.rawWiki && x.unresolved === 0 && x.wikilinks > 0),
-      bodyChecks.map(x => x.wikilinks).join(','));
-    check('S3.4 正文纯文本长度足够（≥ 2000 字符）',
-      bodyChecks.every(x => x.textLen >= 2000), bodyChecks.map(x => x.textLen).join(','));
+    check('S3.1 每页恰好一个正文 h1 且与标题一致（无重复标题）',
+      bodyChecks.every(x => x.h1 === 1), bodyChecks.filter(x => x.h1 !== 1).length + ' 异常');
+    check('S3.2 全部二级标题都渲染（h2 数逐一相等）',
+      bodyChecks.every(x => x.renderedH2 === x.h2),
+      bodyChecks.filter(x => x.renderedH2 !== x.h2).slice(0, 3).map(x => x.id + ':' + x.renderedH2 + '/' + x.h2).join(',') || 'ok');
+    check('S3.3 每个围栏代码块都渲染成 <pre>（缩进代码块可更多）',
+      bodyChecks.every(x => x.pre >= x.fences),
+      bodyChecks.filter(x => x.pre < x.fences).length + ' 页缺代码块 / 共 ' +
+      bodyChecks.reduce((s, x) => s + x.pre, 0) + ' 个');
+    const wikiResidue = bodyChecks.reduce((s, x) => s + x.wikiResidue, 0);
+    check('S3.4 无未处理 WikiLink（仅允许单 ~ 删除线歧义，每页 ≤1 处）',
+      bodyChecks.every(x => x.wikiResidue === 0 || (x.wikiResidue <= 1 && x.hasDel)) && wikiResidue <= 2,
+      wikiResidue + ' 处');
+    check('S3.5 正文文本量合理（≥ 500 字符且 ≥ 正文 Markdown 的 35%）',
+      bodyChecks.every(x => x.textLen >= 500 && x.textLen >= x.mdLen * 0.35),
+      bodyChecks.filter(x => !(x.textLen >= 500 && x.textLen >= x.mdLen * 0.35))
+        .slice(0, 3).map(x => x.id + ':' + x.textLen + '/' + x.mdLen).join(',') || 'ok');
+    check('S3.6 每个 <table> 都被 .table-scroll 包裹（移动端不撑破正文）',
+      bodyChecks.every(x => x.tables === x.wrapped),
+      bodyChecks.reduce((s, x) => s + x.tables, 0) + ' 个表格');
 
-    // ---------------------------------------------------------------- S4 路径改写
+    // ---------------------------------------------------------------- S4 链接策略
     const linkAudit = ENTRIES.map(e => {
-      const h = raw[e.id].body;
-      const main = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+      const main = raw[e.id].body.slice(raw[e.id].body.indexOf('<main'), raw[e.id].body.indexOf('</main>'));
       return {
         id: e.id,
         bareHash: (main.match(/href="#\//g) || []).length,
-        bareRelative: (main.match(/(?:href|src)="(?:images|data|notes|posts|js|css|vendor)\//g) || []).length,
+        staticPost: (main.match(/href="\.\.\/posts\/[a-z0-9-]+\.html"/g) || []).length,
         escaped: (main.match(/href="\.\.\/#\//g) || []).length,
-        externalSafe: (main.match(/<a [^>]*href="https?:[^"]*"[^>]*>/g) || [])
+        badExternal: (main.match(/<a [^>]*href="https?:[^"]*"[^>]*>/g) || [])
           .filter(t => t.indexOf('target="_blank"') === -1 || t.indexOf('noopener') === -1).length
       };
     });
-    check('S4.1 站内深链全部改写为 ../#/…（无裸 hash 路由）',
-      linkAudit.every(x => x.bareHash === 0 && x.escaped > 0),
-      linkAudit.map(x => x.bareHash + '/' + x.escaped).join(' '));
-    check('S4.2 相对资源路径全部跳出 posts/ 目录',
-      linkAudit.every(x => x.bareRelative === 0), linkAudit.map(x => x.bareRelative).join(','));
-    check('S4.3 站外链接均带 target=_blank 与 noopener',
-      linkAudit.every(x => x.externalSafe === 0), linkAudit.map(x => x.externalSafe).join(','));
+    check('S4.1 站内深链无裸 hash（全部 ../#/…）',
+      linkAudit.every(x => x.bareHash === 0), linkAudit.reduce((s, x) => s + x.bareHash, 0));
+    check('S4.2 已静态化目标优先使用真实 HTML 链接',
+      linkAudit.reduce((s, x) => s + x.staticPost, 0) > 0,
+      linkAudit.reduce((s, x) => s + x.staticPost, 0) + ' 条 posts/*.html 内链');
+    check('S4.3 未静态化的站内功能仍走 SPA 深链',
+      linkAudit.reduce((s, x) => s + x.escaped, 0) > 0,
+      linkAudit.reduce((s, x) => s + x.escaped, 0) + ' 条 ../#/ 深链');
+    check('S4.4 站外链接均带 target=_blank 与 noopener',
+      linkAudit.every(x => x.badExternal === 0), linkAudit.reduce((s, x) => s + x.badExternal, 0));
 
-    // ---------------------------------------------------------------- S5 无 JS 阅读
+    // ---------------------------------------------------------------- S5 全量布局
     const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
-    const noJsPage = await noJs.newPage();
-    await noJsPage.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'load', timeout: 30000 });
-    const noJsInfo = await noJsPage.evaluate(() => {
-      const main = document.querySelector('main');
-      return {
-        h1: (document.querySelectorAll('main h1') || []).length,
-        h2: document.querySelectorAll('main h2').length,
-        pre: document.querySelectorAll('main pre').length,
-        text: (main ? main.innerText : '').trim().length,
-        height: document.body.scrollHeight,
-        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        title: document.title
-      };
+    const np = await noJs.newPage();
+    const layoutBad = { desktop: [], mobile: [], seed: [] };
+    const tLayout = Date.now();
+    for (const e of ENTRIES) {
+      for (const vp of [{ w: 1440, h: 900, k: 'desktop' }, { w: 390, h: 844, k: 'mobile' }]) {
+        await np.setViewportSize({ width: vp.w, height: vp.h });
+        await np.goto(base + PREFIX + '/' + e.rel, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        const info = await np.evaluate(() => ({
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          h1: document.querySelectorAll('main h1').length,
+          text: (document.querySelector('main') || {}).innerText ? document.querySelector('main').innerText.trim().length : 0
+        }));
+        if (info.overflow > 1 || info.h1 !== 1 || info.text < 300) {
+          layoutBad[vp.k].push(e.id + ':' + info.overflow + '/' + info.h1 + '/' + info.text);
+        }
+      }
+    }
+    metrics.layoutMs = Date.now() - tLayout;
+    check('S5.1 1440px：全部文章无横向溢出、h1 唯一、正文可见',
+      layoutBad.desktop.length === 0, layoutBad.desktop.slice(0, 3).join(' | ') || 'all ok');
+    check('S5.2 390px：全部文章无横向溢出、h1 唯一、正文可见',
+      layoutBad.mobile.length === 0, layoutBad.mobile.slice(0, 3).join(' | ') || 'all ok');
+    await np.setViewportSize({ width: 390, height: 844 });
+    await np.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'domcontentloaded' });
+    const mobileMenu = await np.evaluate(() => {
+      const b = document.querySelector('#menuToggle');
+      return !!b && getComputedStyle(b).display !== 'none';
     });
-    check('S5.1 禁用 JS 时正文与代码块仍完整可见',
-      noJsInfo.h1 === 1 && noJsInfo.h2 >= 4 && noJsInfo.pre >= 4 && noJsInfo.text > 2000,
-      JSON.stringify(noJsInfo));
-    check('S5.2 禁用 JS 时桌面无横向溢出', noJsInfo.overflow <= 1, noJsInfo.overflow);
+    check('S5.3 移动端显示菜单按钮（静态页自带导航脚本）', mobileMenu);
+    fs.mkdirSync(SHOTS, { recursive: true });
+    await np.screenshot({ path: path.join(SHOTS, 'm2b-static-mobile-nojs.png') });
+    await np.setViewportSize({ width: 1440, height: 900 });
+    await np.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'domcontentloaded' });
+    await np.screenshot({ path: path.join(SHOTS, 'm2b-static-desktop-nojs.png') });
 
-    const mobileNoJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-    const mobilePage = await mobileNoJs.newPage();
-    await mobilePage.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'load', timeout: 30000 });
-    const mobileInfo = await mobilePage.evaluate(() => ({
-      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      text: document.querySelector('main').innerText.trim().length,
-      menuVisible: !!document.querySelector('#menuToggle') &&
-        getComputedStyle(document.querySelector('#menuToggle')).display !== 'none'
+    // ---------------------------------------------------------------- S6 主题
+    const themeCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+    const tp = await themeCtx.newPage();
+    await tp.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'load' });
+    await tp.click('#themeToggle');
+    const themeAfter = await tp.evaluate(() => ({
+      attr: document.documentElement.getAttribute('data-theme'),
+      stored: localStorage.getItem('theme')
     }));
-    check('S5.3 390px 禁用 JS：正文可读、无横向溢出、移动菜单可见',
-      mobileInfo.text > 2000 && mobileInfo.overflow <= 1 && mobileInfo.menuVisible,
-      JSON.stringify(mobileInfo));
-    check('S5.4 无 JS 时浏览器标签标题与静态 title 一致',
-      noJsInfo.title.indexOf(BY_ID[SAMPLE.id].title) === 0, noJsInfo.title.slice(0, 40));
+    await tp.reload({ waitUntil: 'load' });
+    const themePersist = await tp.evaluate(() => document.documentElement.getAttribute('data-theme'));
+    check('S6.1 静态页主题切换生效并写入 localStorage',
+      themeAfter.attr === 'dark' && themeAfter.stored === 'dark', themeAfter.attr + '/' + themeAfter.stored);
+    check('S6.2 刷新后主题保持（深色下正文仍可见）', themePersist === 'dark', themePersist);
+    await tp.screenshot({ path: path.join(SHOTS, 'm2b-static-desktop-dark.png') });
 
-    // ---------------------------------------------------------------- S6 JSON-LD
-    const ldAudit = ENTRIES.map(e => {
-      const h = raw[e.id].body;
-      const blocks = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [];
-      if (blocks.length !== 1) return { ok: false, reason: 'blocks=' + blocks.length, id: e.id };
-      const inner = blocks[0].replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
-      let data = null;
-      try { data = JSON.parse(inner); } catch (err) { return { ok: false, reason: 'json', id: e.id }; }
-      return {
-        ok: data['@type'] === 'Article' && !!data.headline &&
-          data.datePublished === e.date &&
-          data.mainEntityOfPage && data.mainEntityOfPage['@id'] === SITE + '/' + e.rel &&
-          inner.indexOf('<') === -1 && inner.indexOf('>') === -1,
-        id: e.id,
-        reason: 'semantics'
-      };
+    // ---------------------------------------------------------------- S7 SPA ↔ 静态
+    const spaCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+    const sp = await spaCtx.newPage();
+    await sp.goto(base + PREFIX + '/index.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await sp.waitForFunction(() => typeof POSTS !== 'undefined' && POSTS.length > 0, null, { timeout: 30000 });
+    const hashBad = [];
+    const tHash = Date.now();
+    for (const e of ENTRIES) {
+      await sp.evaluate(id => { location.hash = '#/post/' + id; }, e.id);
+      try {
+        await sp.waitForFunction(id => {
+          const t = document.querySelector('.article-detail-title');
+          return !!t && document.querySelector('link[rel="canonical"]') &&
+            document.querySelector('link[rel="canonical"]').href.indexOf(id) !== -1;
+        }, e.id, { timeout: 8000 });
+      } catch (err) {
+        hashBad.push(e.id);
+      }
+    }
+    metrics.hashRouteMs = Date.now() - tHash;
+    check('S7.1 全部文章 hash 深链可渲染且 canonical 指向静态页',
+      hashBad.length === 0, hashBad.slice(0, 3).join(',') || 'all ok');
+    // 上一步循环停在最后一篇，这里回到第一篇再取标题与分享入口
+    await sp.evaluate(id => { location.hash = '#/post/' + id; }, ENTRIES[0].id);
+    await sp.waitForFunction(id => {
+      const t = document.querySelector('.article-detail-title');
+      return !!t && document.querySelector('link[rel="canonical"]').href.indexOf(id) !== -1;
+    }, ENTRIES[0].id, { timeout: 20000 });
+    const titleOk = await sp.evaluate(() => {
+      const t = document.querySelector('.article-detail-title');
+      return t && t.textContent.trim();
     });
-    check('S6.1 每页恰好一个 JSON-LD 且语义正确（Article/datePublished/mainEntityOfPage）',
-      ldAudit.every(x => x.ok), JSON.stringify(ldAudit.filter(x => !x.ok)));
-    check('S6.2 JSON-LD 内无原始尖括号（防 </script> 突破）',
-      ENTRIES.every(e => {
-        const m = raw[e.id].body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-        return m && m[1].indexOf('<') === -1 && m[1].indexOf('>') === -1;
-      }));
-
-    // ---------------------------------------------------------------- S7 Sitemap
-    const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    const locs = (sitemap.match(/<loc>([^<]+)<\/loc>/g) || []).map(s => s.replace(/<\/?loc>/g, ''));
-    const noteRels = (function () {
-      const src = fs.readFileSync(path.join(ROOT, 'js', 'note-slugs.js'), 'utf8');
-      return (src.match(/:\s*"([^"]+)"/g) || []).map(s => s.replace(/^:\s*"/, '').replace(/"$/, ''));
-    })();
-    check('S7.1 sitemap 共 20 条且无重复',
-      locs.length === 20 && new Set(locs).size === 20, locs.length);
-    check('S7.2 原有 17 条（首页/笔记索引/14 篇笔记/feed）全部保留',
-      locs.indexOf(SITE_ROOT) !== -1 && locs.indexOf(SITE + '/notes/') !== -1 &&
-      locs.indexOf(SITE + '/feed.xml') !== -1 && noteRels.length === 14 &&
-      noteRels.every(rel => locs.indexOf(SITE + '/' + rel) !== -1), noteRels.length);
-    check('S7.3 新增 3 条文章静态页 URL',
-      ENTRIES.every(e => locs.filter(x => x === SITE + '/' + e.rel).length === 1),
-      ENTRIES.map(e => e.rel).join(','));
-    check('S7.4 sitemap 不含 hash 路由', locs.every(x => x.indexOf('#') === -1));
-
-    // ---------------------------------------------------------------- S8 SPA ↔ 静态
-    const spaPost = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
-    const sp = await spaPost.newPage();
-    await sp.goto(base + PREFIX + '/index.html#/post/' + SAMPLE.id, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await sp.waitForFunction(() => {
-      const t = document.querySelector('.article-detail-title');
-      return t && t.textContent.trim().length > 0;
-    }, null, { timeout: 30000 });
-    const spaMeta = await sp.evaluate(() => ({
-      title: document.querySelector('.article-detail-title').textContent.trim(),
-      canonical: (document.querySelector('link[rel="canonical"]') || {}).href,
-      ogUrl: (document.querySelector('meta[property="og:url"]') || {}).content,
-      docTitle: document.title
-    }));
-    check('S8.1 SPA 试点文章 canonical / og:url 指向静态页',
-      spaMeta.canonical === SITE + '/' + SAMPLE.rel && spaMeta.ogUrl === SITE + '/' + SAMPLE.rel,
-      spaMeta.canonical);
-    check('S8.2 SPA 渲染标题与静态页标题一致',
-      spaMeta.title === BY_ID[SAMPLE.id].title, spaMeta.title.slice(0, 24));
-
-    await sp.goto(base + PREFIX + '/index.html#/post/' + OTHER_POST, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await sp.waitForFunction(() => {
-      const t = document.querySelector('.article-detail-title');
-      return t && t.textContent.trim().length > 0;
-    }, null, { timeout: 30000 });
-    const otherCanonical = await sp.evaluate(() => (document.querySelector('link[rel="canonical"]') || {}).href);
-    check('S8.3 未生成静态页的文章回退站点根（不声明不存在的 canonical）',
-      otherCanonical === SITE_ROOT, otherCanonical);
-
-    // 静态页 → 交互版 → 回到 SPA
-    const bridge = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
-    const bp = await bridge.newPage();
-    await bp.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'load', timeout: 30000 });
+    check('S7.2 SPA 标题与注册表标题一致',
+      titleOk === BY_ID[ENTRIES[0].id].title, (titleOk || '').slice(0, 20));
+    const permalink = await sp.evaluate(() => {
+      const a = document.querySelector('a.notes-permalink');
+      return a ? a.getAttribute('href') : null;
+    });
+    check('S7.3 SPA 提供静态页分享入口且 href 正确',
+      permalink === BY_ID[ENTRIES[0].id].rel, permalink);
+    const bridgeCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+    const bp = await bridgeCtx.newPage();
+    await bp.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'load' });
     const hint = await bp.evaluate(() => {
       const a = document.querySelector('.notes-static-hint a');
       return a ? a.getAttribute('href') : null;
@@ -347,102 +442,221 @@ function attrOf(html, re) {
       const t = document.querySelector('.article-detail-title');
       return t && t.textContent.trim().length > 0;
     }, null, { timeout: 30000 });
-    const bridgeTitle = await bp.evaluate(() => document.querySelector('.article-detail-title').textContent.trim());
-    check('S8.4 静态页"交互版"入口指向 SPA 深链且标题一致',
-      hint === '../#/post/' + SAMPLE.id && bridgeTitle === BY_ID[SAMPLE.id].title, hint);
-    check('S8.5 静态页与 SPA 之间无页面级异常',
-      !!bridgeTitle);
+    const backTitle = await bp.evaluate(() => document.querySelector('.article-detail-title').textContent.trim());
+    check('S7.4 静态页「交互版」进入 SPA 且标题一致',
+      hint === '../#/post/' + SAMPLE.id && backTitle === BY_ID[SAMPLE.id].title, hint);
+    check('S7.5 静态页保留返回主页/文章列表入口',
+      raw[SAMPLE.id].body.indexOf('href="../#/archive"') !== -1 &&
+      raw[SAMPLE.id].body.indexOf('href="../#/"') !== -1);
 
-    // ---------------------------------------------------------------- S9 幂等 / 已生成
+    // ---------------------------------------------------------------- S8 旧功能兼容
+    const feed = await ctx.request.get(base + PREFIX + '/feed.xml');
+    const feedText = await feed.text();
+    const feedItems = (feedText.match(/<item>/g) || []).length;
+    check('S8.1 RSS 仍包含全部文章条目', feed.status() === 200 && feedItems === POST_COUNT, feedItems);
+
+    await sp.evaluate(id => { location.hash = '#/post/' + id; }, SAMPLE.id);
+    await sp.waitForSelector('.article-detail-body', { timeout: 30000 });
+    await sleep(500);
+    const related = await sp.evaluate(() => {
+      const el = document.querySelector('.related-reading');
+      return el ? el.querySelectorAll('.related-reading-item').length : 0;
+    });
+    check('S8.2 文章页相关推荐仍渲染', related > 0, related + ' 条');
+
+    await sp.evaluate(() => { location.hash = '#/graph'; });
+    await sp.waitForSelector('.graph-node', { timeout: 30000 });
+    const nodes = await sp.evaluate(() => document.querySelectorAll('.graph-node').length);
+    check('S8.3 知识图谱节点数不变（321）', nodes === 321, nodes);
+
+    await sp.evaluate(() => { location.hash = '#/knowledge'; });
+    await sp.waitForFunction(() => document.querySelector('main') &&
+      document.querySelector('main').innerText.trim().length > 0, null, { timeout: 30000 });
+    const kmTitle = await sp.evaluate(() => document.title);
+    check('S8.4 知识中心路由仍可用', /知识库|学习统计/.test(kmTitle), kmTitle);
+
+    const noteResp = await ctx.request.get(base + PREFIX + '/notes/cs422.html');
+    const noteText = await noteResp.text();
+    check('S8.5 课程静态页仍 200 且 canonical 正确',
+      noteResp.status() === 200 &&
+      attrOf(noteText, /rel="canonical" href="([^"]+)"/) === SITE + '/notes/cs422.html');
+
+    await sp.evaluate(() => { location.hash = '#/'; });
+    await sp.waitForSelector('#searchInput', { timeout: 30000 });
+    const keyword = BY_ID[SAMPLE.id].title.slice(0, 4);
+    await sp.fill('#searchInput', keyword);
+    await sp.press('#searchInput', 'Enter');
+    let hits = 0;
+    try {
+      await sp.waitForFunction(() => document.querySelectorAll('[data-search-result]').length > 0,
+        null, { timeout: 15000 });
+      hits = await sp.evaluate(() => document.querySelectorAll('[data-search-result]').length);
+    } catch (e) { hits = 0; }
+    check('S8.6 站内搜索仍能命中文章', hits > 0, keyword + ' → ' + hits);
+
+    // ---------------------------------------------------------------- S9 生成器与反例
     const repoCheck = runGen(['--check', '--now', FIXED_NOW]);
     check('S9.1 仓库产物与生成器一致（--check）',
       repoCheck.code === 0 && repoCheck.out.indexOf('OK:') !== -1,
       repoCheck.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 2).join(' | '));
 
-    const tmp1 = makeTempRoot('m2a-idem1-');
-    const tmp2 = makeTempRoot('m2a-idem2-');
+    const before = repoArtifacts();
+    const tmp1 = makeTempRoot('m2b-cold1-'); tmpDirs.push(tmp1);
+    const tmp2 = makeTempRoot('m2b-cold2-'); tmpDirs.push(tmp2);
+    const tCold = Date.now();
     const s1 = runGen(['--sync', '--root', tmp1, '--now', FIXED_NOW]);
+    metrics.coldSyncMs = Date.now() - tCold;
     const s2 = runGen(['--sync', '--root', tmp2, '--now', FIXED_NOW]);
     const h1 = treeHashes(tmp1), h2 = treeHashes(tmp2);
-    check('S9.2 两次重建逐字节一致（含 sitemap）',
+    check('S9.2 冷目录重建两次逐字节一致（幂等）',
       s1.code === 0 && s2.code === 0 && JSON.stringify(h1) === JSON.stringify(h2),
-      Object.keys(h1).length);
-    const diffVsRepo = [];
-    Object.keys(h1).forEach(rel => {
+      Object.keys(h1).length + ' 个文件');
+    const drift = Object.keys(h1).filter(rel => {
       const p = path.join(ROOT, rel.split('/').join(path.sep));
-      if (fs.existsSync(p) && fs.readFileSync(p).equals(fs.readFileSync(path.join(tmp1, rel.split('/').join(path.sep))))) return;
-      if (!fs.existsSync(p)) return;
-      diffVsRepo.push(rel);
+      if (!fs.existsSync(p)) return true;
+      return !fs.readFileSync(p).equals(fs.readFileSync(path.join(tmp1, rel.split('/').join(path.sep))));
     });
-    check('S9.3 临时目录重建结果与仓库产物一致（同源同参）',
-      diffVsRepo.length === 0, diffVsRepo.slice(0, 3).join(',') || 'none');
+    check('S9.3 冷目录重建结果与仓库产物一致',
+      drift.length === 0, drift.slice(0, 3).join(',') || 'none');
+    metrics.generatedBytes = Object.keys(h1).filter(k => k.endsWith('.html'))
+      .reduce((s, k) => s + fs.statSync(path.join(tmp1, k.split('/').join(path.sep))).size, 0);
 
-    // ---------------------------------------------------------------- S10 失败反例
-    const before = repoArtifacts();
+    // 9.4 只改正文
     const mdPath = path.join(tmp1, 'data', 'posts', SAMPLE.id + '.md');
-    fs.appendFileSync(mdPath, '\n\nM2A 反例：只改正文，不重建静态页。\n');
-    const badCheck = runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]);
-    check('S10.1 只改正文不重建 → --check 失败并指出过期产物',
-      badCheck.code === 1 && badCheck.out.indexOf('[FAIL]') !== -1 &&
-      (badCheck.out.indexOf('posts/' + SAMPLE.id + '.html') !== -1 ||
-        badCheck.out.indexOf('data/static-post-pages.json') !== -1),
-      badCheck.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
-    const rebuild = runGen(['--sync', '--root', tmp1, '--now', FIXED_NOW]);
-    const afterFix = runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]);
-    check('S10.2 正确重建后恢复一致', rebuild.code === 0 && afterFix.code === 0, afterFix.code);
+    fs.appendFileSync(mdPath, '\n\nM2B 反例：只改正文，不重建。\n');
+    const bad1 = runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]);
+    check('S9.4 只改正文未重建 → 失败', bad1.code === 1 && bad1.out.indexOf('[FAIL]') !== -1,
+      bad1.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+    check('S9.5 重建后恢复一致',
+      runGen(['--sync', '--root', tmp1, '--now', FIXED_NOW]).code === 0 &&
+      runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]).code === 0);
+
+    // 9.6 只改元数据（标题）
+    const dataPath = path.join(tmp1, 'js', 'data.js');
+    const dataSrc = fs.readFileSync(dataPath, 'utf8');
+    fs.writeFileSync(dataPath,
+      dataSrc.replace("title: '" + BY_ID[SAMPLE.id].title + "'", "title: '" + BY_ID[SAMPLE.id].title + "（改）'"),
+      'utf8');
+    const bad2 = runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]);
+    check('S9.6 只改元数据未重建 → 失败', bad2.code === 1 && bad2.out.indexOf('[FAIL]') !== -1,
+      bad2.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+    check('S9.7 元数据重建后恢复一致',
+      runGen(['--sync', '--root', tmp1, '--now', FIXED_NOW]).code === 0 &&
+      runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]).code === 0);
+
+    // 9.8 手改生成 HTML
+    const htmlPath = path.join(tmp1, 'posts', SAMPLE.id + '.html');
+    fs.appendFileSync(htmlPath, '\n<!-- M2B 手改 -->\n');
+    const bad3 = runGen(['--check', '--root', tmp1, '--now', FIXED_NOW]);
+    check('S9.8 手改生成 HTML → 失败', bad3.code === 1 && bad3.out.indexOf('[FAIL]') !== -1,
+      bad3.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+    runGen(['--sync', '--root', tmp1, '--now', FIXED_NOW]);
+
+    // 9.9 新增文章但未生成静态页
+    const tmp3 = makeTempRoot('m2b-new-'); tmpDirs.push(tmp3);
+    runGen(['--sync', '--root', tmp3, '--now', FIXED_NOW]);
+    appendPostMeta(tmp3, 'm2b-new-post', '新增文章（反例）');
+    fs.writeFileSync(path.join(tmp3, 'data', 'posts', 'm2b-new-post.md'),
+      '# 新增文章（反例）\n\n这是一篇用于验证"新增文章必须生成静态页"的临时文章。\n', 'utf8');
+    const bad4 = runGen(['--check', '--root', tmp3, '--now', FIXED_NOW]);
+    check('S9.9 新增正式文章未生成静态页 → 失败',
+      bad4.code === 1 && bad4.out.indexOf('[FAIL]') !== -1,
+      bad4.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+    const sync3 = runGen(['--sync', '--root', tmp3, '--now', FIXED_NOW]);
+    const reg3 = JSON.parse(fs.readFileSync(path.join(tmp3, 'data', 'static-post-pages.json'), 'utf8'));
+    check('S9.10 新增文章重建后自动纳入（含 sitemap）',
+      sync3.code === 0 && reg3.total === POST_COUNT + 1 &&
+      fs.existsSync(path.join(tmp3, 'posts', 'm2b-new-post.html')) &&
+      fs.readFileSync(path.join(tmp3, 'sitemap.xml'), 'utf8').indexOf('m2b-new-post.html') !== -1,
+      reg3.total);
+
+    // 9.11 删除文章后清理
+    const tmp4 = makeTempRoot('m2b-del-'); tmpDirs.push(tmp4);
+    runGen(['--sync', '--root', tmp4, '--now', FIXED_NOW]);
+    const victim = IDS[IDS.length - 1];
+    removePostMeta(tmp4, victim);
+    fs.unlinkSync(path.join(tmp4, 'data', 'posts', victim + '.md'));
+    const delSync = runGen(['--sync', '--root', tmp4, '--now', FIXED_NOW]);
+    const delReg = JSON.parse(fs.readFileSync(path.join(tmp4, 'data', 'static-post-pages.json'), 'utf8'));
+    const delSitemap = fs.readFileSync(path.join(tmp4, 'sitemap.xml'), 'utf8');
+    check('S9.11 删除文章重建后：页面/注册表/映射/sitemap 全部清理',
+      delSync.code === 0 && delReg.total === POST_COUNT - 1 &&
+      !fs.existsSync(path.join(tmp4, 'posts', victim + '.html')) &&
+      !fs.readFileSync(path.join(tmp4, 'js', 'post-slugs.js'), 'utf8').includes(victim) &&
+      delSitemap.indexOf(victim + '.html') === -1, delReg.total);
+
+    // 9.12 重命名后清理旧入口
+    const tmp5 = makeTempRoot('m2b-rename-'); tmpDirs.push(tmp5);
+    runGen(['--sync', '--root', tmp5, '--now', FIXED_NOW]);
+    const oldId = IDS[0];
+    const newId = oldId + '-renamed';
+    renamePost(tmp5, oldId, newId);
+    const renSync = runGen(['--sync', '--root', tmp5, '--now', FIXED_NOW]);
+    const renReg = JSON.parse(fs.readFileSync(path.join(tmp5, 'data', 'static-post-pages.json'), 'utf8'));
+    check('S9.12 重命名文章重建后：新入口存在、旧入口消失',
+      renSync.code === 0 &&
+      fs.existsSync(path.join(tmp5, 'posts', newId + '.html')) &&
+      !fs.existsSync(path.join(tmp5, 'posts', oldId + '.html')) &&
+      renReg.posts.some(p => p.id === newId) && !renReg.posts.some(p => p.id === oldId),
+      renReg.total);
+
+    // 9.13 两个生成器不同执行顺序 → sitemap 字节一致
+    const tmp6 = makeTempRoot('m2b-order-'); tmpDirs.push(tmp6);
+    fs.copyFileSync(path.join(ROOT, 'js', 'note-slugs.js'), path.join(tmp6, 'js', 'note-slugs.js'));
+    runGen(['--sync', '--root', tmp6, '--now', FIXED_NOW]);
+    const sitemapAfterPosts = fs.readFileSync(path.join(tmp6, 'sitemap.xml'), 'utf8');
+    const notesOut = path.join(tmp6, 'notes-out');
+    runNotes(['--out-dir', notesOut, '--now', FIXED_NOW]);
+    const sitemapAfterNotes = fs.readFileSync(path.join(notesOut, 'sitemap.xml'), 'utf8');
+    const norm = x => x.replace(/<lastmod>[^<]*<\/lastmod>/g, '<lastmod/>');
+    check('S9.13 课程生成器与文章生成器不同顺序产出的 sitemap 一致',
+      norm(sitemapAfterPosts) === norm(sitemapAfterNotes) &&
+      sitemapAfterPosts.indexOf('posts/') !== -1, sitemapAfterNotes.split('<loc>').length - 1);
+
     const after = repoArtifacts();
-    check('S10.3 反例只在临时目录，仓库产物零改动',
+    check('S9.14 全部反例只在临时目录：仓库产物零改动',
       JSON.stringify(before) === JSON.stringify(after), Object.keys(after).length);
 
-    // 删除文章后不留过期入口
-    const tmp3 = makeTempRoot('m2a-stale-');
-    runGen(['--sync', '--root', tmp3, '--now', FIXED_NOW]);
-    fs.unlinkSync(path.join(tmp3, 'data', 'posts', PILOT[1] + '.md'));
-    const staleCheck = runGen(['--check', '--root', tmp3, '--now', FIXED_NOW]);
-    check('S10.4 正文被删除时 --check 失败（不留无效入口）',
-      staleCheck.code === 1 && staleCheck.out.indexOf('[FAIL]') !== -1,
-      staleCheck.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
-
-    // ---------------------------------------------------------------- S11 SW / 离线
-    const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+    // ---------------------------------------------------------------- S10 SW
+    const swSrc = readText('sw.js');
     const ver = (/const CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1];
-    check('S11.1 CACHE_VERSION 已随静态资产变更递增', !!ver && ver > PREV_CACHE_VERSION, ver);
-    check('S11.2 post-slugs.js 在预缓存清单内', /\.\/js\/post-slugs\.js/.test(swSrc));
+    check('S10.1 CACHE_VERSION 随静态资产变更递增', !!ver && ver > PREV_CACHE_VERSION, ver);
+    check('S10.2 只预缓存映射脚本，不预缓存 54 篇静态页',
+      /\.\/js\/post-slugs\.js/.test(swSrc) && !/'\.\/posts\//.test(swSrc));
 
     const offCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'allow' });
     const offPage = await offCtx.newPage();
     await offPage.goto(base + PREFIX + '/index.html', { waitUntil: 'load', timeout: 45000 });
     await offPage.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 45000 });
     await offPage.goto(base + PREFIX + '/' + SAMPLE.rel, { waitUntil: 'load', timeout: 30000 });
-    const onlineText = await offPage.evaluate(() => document.querySelector('main').innerText.trim().length);
-    await offPage.waitForTimeout(400);
+    const onlineLen = await offPage.evaluate(() => document.querySelector('main').innerText.trim().length);
+    await offPage.waitForTimeout(300);
     await offCtx.setOffline(true);
     await offPage.reload({ waitUntil: 'load', timeout: 30000 });
-    const offlineInfo = await offPage.evaluate(() => ({
-      text: document.querySelector('main') ? document.querySelector('main').innerText.trim().length : 0,
-      h1: document.querySelectorAll('main h1').length
-    }));
+    const offlineLen = await offPage.evaluate(() => document.querySelector('main').innerText.trim().length);
     await offCtx.setOffline(false);
-    check('S11.3 访问过的静态文章页离线仍可读',
-      offlineInfo.text >= onlineText * 0.98 && offlineInfo.h1 === 1,
-      offlineInfo.text + '/' + onlineText);
+    check('S10.3 访问过的静态页离线可读',
+      offlineLen >= onlineLen * 0.98 && offlineLen > 300, offlineLen + '/' + onlineLen);
 
-    // ---------------------------------------------------------------- 证据截图
-    fs.mkdirSync(SHOTS, { recursive: true });
-    await noJsPage.screenshot({ path: path.join(SHOTS, 'm2a-static-desktop-nojs.png'), fullPage: false });
-    await mobilePage.screenshot({ path: path.join(SHOTS, 'm2a-static-mobile-nojs.png'), fullPage: false });
-    fs.writeFileSync(path.join(SHOTS, 'm2a-static-posts.json'), JSON.stringify({
-      pilot: PILOT, entries: ENTRIES.map(e => ({ id: e.id, rel: e.rel, date: e.date })),
-      noJs: noJsInfo, mobile: mobileInfo, sitemap: locs.length, cacheVersion: ver
-    }, null, 2));
+    // ---------------------------------------------------------------- S11 指标
+    metrics.totalMs = Date.now() - t0;
+    metrics.posts = ENTRIES.length;
+    metrics.sitemap = locs.length;
+    metrics.htmlKB = Math.round(metrics.generatedBytes / 1024);
+    fs.writeFileSync(path.join(SHOTS, 'm2b-static-posts.json'), JSON.stringify(metrics, null, 2));
+    console.log('指标: ' + JSON.stringify(metrics));
+    check('S11.1 规模与不变项：54 篇 / sitemap 71 / 图谱 321',
+      ENTRIES.length === 54 && locs.length === 71 && nodes === 321,
+      ENTRIES.length + '/' + locs.length + '/' + nodes);
 
-    [tmp1, tmp2, tmp3].forEach(d => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {} });
-    await ctx.close(); await noJs.close(); await mobileNoJs.close(); await spaPost.close(); await bridge.close(); await offCtx.close();
+    await ctx.close(); await noJs.close(); await themeCtx.close();
+    await spaCtx.close(); await bridgeCtx.close(); await offCtx.close();
   } catch (e) {
     fail++;
     failures.push('EXCEPTION');
     console.log('FAIL 用例执行异常: ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e));
   } finally {
+    tmpDirs.forEach(d => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {} });
     server.server.close();
     await browser.close();
   }

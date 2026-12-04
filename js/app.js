@@ -3036,6 +3036,14 @@ function stripDuplicateLeadingH1(html, title) {
 }
 
 // 有正文之后的文章详情渲染（原 renderPost 的主体）
+// Batch M2-B：已静态化的文章提供正式静态 URL（便于分享与被收录）。
+// 未静态化的文章不渲染该入口，避免出现 404 链接。
+function staticPostPermalink(post) {
+  const rel = (typeof POST_PAGES !== 'undefined' && POST_PAGES[post.id]) ? POST_PAGES[post.id] : null;
+  if (!rel) return '';
+  return `<a class="notes-permalink" href="${rel}" title="可被搜索引擎收录、便于分享的静态版本">🔗 静态页（分享用）</a>`;
+}
+
 function renderPostView(post, content) {
   perfMark('art:md-start');
   const html = stripDuplicateLeadingH1(renderMarkdown(content), post.title);
@@ -3067,6 +3075,7 @@ function renderPostView(post, content) {
           <div class="article-card-tags">
             ${post.tags.map(t => `<span class="tag" onclick="location.hash='#/tags/${jsInline(t)}'">${escapeHtml(t)}</span>`).join('')}
           </div>
+          ${staticPostPermalink(post)}
         </div>
       </div>
       <div class="article-detail-body markdown-body">

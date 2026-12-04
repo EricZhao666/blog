@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。">
+  <title>VLA模型入门：从RT-1到OpenVLA · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/vla-model-intro.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="VLA模型入门：从RT-1到OpenVLA · Eric's Notebook">
+  <meta property="og:description" content="Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/vla-model-intro.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VLA模型入门：从RT-1到OpenVLA · Eric's Notebook">
+  <meta name="twitter:description" content="Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLA模型入门：从RT-1到OpenVLA","description":"Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。","datePublished":"2026-07-28","dateModified":"2026-07-28","inLanguage":"zh-CN","keywords":"VLA, 深度学习, 机器人","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/vla-model-intro.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">VLA模型入门：从RT-1到OpenVLA</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年七月28日</span>
+          <span class="meta-item">⏱ 5 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a></div>
+        </div>
+        <p class="course-notes-summary">Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>Vision-Language-Action（VLA）模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线。</p>
+<h2>VLA是什么</h2>
+<p>VLA模型接收<strong>视觉输入</strong>（摄像头画面）和<strong>语言指令</strong>（"把红色方块放到蓝色碗里"），直接输出<strong>机器人动作</strong>（关节角度或末端执行器位姿）。</p>
+<p>它本质上是把三个模态端到端地连在一起：</p>
+<pre><code>摄像头图像 + 语言指令 → [VLA模型] → 机械臂动作序列
+</code></pre>
+<h2>技术演进路线</h2>
+<h3>1. <a href="../#/papers?kind=paper&amp;target=pub-rt1-2022">RT-1</a> (Google, 2022, arXiv:2212.06817)</h3>
+<p>RT-1 是早期在大规模真实机器人数据上验证多任务泛化的代表性 Transformer 控制模型。</p>
+<ul>
+<li><strong>架构</strong>: 语言 FiLM 调制的 EfficientNet-B3 + TokenLearner 压缩 + Decoder-only Transformer（约 35M 参数）</li>
+<li><strong>输入</strong>: 6 帧图像历史 + 语言指令</li>
+<li><strong>输出</strong>: 11 维离散动作 token（7 维机械臂 + 3 维移动底座 + 1 维模式/终止，每维 256 桶）</li>
+<li><strong>数据量</strong>: 约 130k 条真机演示（13 台机器人），真机闭环频率 <strong>3 Hz</strong></li>
+<li><strong>意义</strong>: 证明了端到端大规模真实数据驱动策略的工程可行性</li>
+</ul>
+<h3>2. <a href="../#/papers?kind=paper&amp;target=pub-rt2-2023">RT-2</a> (Google DeepMind, 2023, arXiv:2307.15818)</h3>
+<p>RT-2 的核心创新是<strong>把机器人动作表示为文本 token</strong>，将互联网级 VLM 与机器人轨迹联合微调。</p>
+<pre><code class="language-python"># 概念示意（未运行）：RT-2 8 维动作文本 token 化
+action_tokens = tokenize_action(
+    terminate_flag,   # 1 维离散终止标志
+    delta_pose_6dof,  # 6-DoF 末端位移与旋转增量（各 256 桶）
+    gripper_action    # 1 维夹爪开合（256 桶）
+)
+# 复用 VLM 词表，模型像生成文本一样自回归输出动作串
+</code></pre>
+<ul>
+<li><strong>优势</strong>: 继承了 VLM（PaLI-X 5B/55B、PaLM-E 12B）的常识推理能力</li>
+<li><strong>突破</strong>: 可以理解复杂指令（"拿那个不太像其他东西的物体"）</li>
+<li><strong>代价与口径</strong>: 在论文多 TPU 云端部署条件下，RT-2-PaLI-X (55B) 推理仅 <strong>1–3 Hz</strong>（5B 变体约 <strong>5 Hz</strong>），且模型权重与训练集未开源</li>
+</ul>
+<h3>3. <a href="../#/papers?kind=paper&amp;target=paper-74">OpenVLA</a> (Stanford / UC Berkeley 等, 2024, arXiv:2406.09246)</h3>
+<p>OpenVLA 是早期开源 VLA 的代表工作：</p>
+<ul>
+<li><strong>架构</strong>: 基于 Prismatic VLM（DINOv2 + SigLIP 双视觉编码器 + Llama 2 7B 语言骨干）</li>
+<li><strong>数据</strong>: Open X-Embodiment 清洗子集（约 970k 机器人演示轨迹）</li>
+<li><strong>开源口径</strong>: 训练与推理代码采用 <strong>MIT 协议</strong>，权重公开并继承 <strong>Llama-2 社区许可条款</strong>，支持 LoRA/QLoRA 微调</li>
+<li><strong>性能口径</strong>: 论文报告在 BridgeData V2（WidowX, 17 任务 170 次 rollout）零样本测试取得 <strong>70.6%</strong> 平均成功率（对比同期闭源 RT-2-X 的 50.6%），并在 SIMPLER Google Robot 评测中表现具竞争力；具体得分受本体与测试协议约束，不能直接跨基准横向排名</li>
+</ul>
+<h2>关键技术对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>参数量</th>
+<th>推理速度（含硬件/口径）</th>
+<th>开放范围</th>
+<th>核心创新</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RT-1 (<code>2212.06817</code>)</td>
+<td>~35M</td>
+<td>3 Hz（真机闭环）</td>
+<td>仅部分推理代码/框架</td>
+<td>EfficientNet-FiLM + TokenLearner</td>
+</tr>
+<tr>
+<td>RT-2 (<code>2307.15818</code>)</td>
+<td>PaLI-X 5B/55B、PaLM-E 12B</td>
+<td>1–3 Hz (55B) / ~5 Hz (5B，论文部署条件)</td>
+<td>闭源（仅论文）</td>
+<td>动作即文本 token + VLM 共微调</td>
+</tr>
+<tr>
+<td>OpenVLA (<code>2406.09246</code>)</td>
+<td>7B</td>
+<td>~6 Hz（RTX 4090, <code>bfloat16</code> 无量化）</td>
+<td>代码 MIT / 权重随 Llama-2 协议</td>
+<td>双视觉编码器 + 开源可 LoRA 微调</td>
+</tr>
+</tbody></table></div>
+<h2>实践建议</h2>
+<p>如果你想入门VLA：</p>
+<ol>
+<li><strong>先读Open X-Embodiment论文</strong>，了解数据集和benchmark</li>
+<li><strong>跑通OpenVLA的推理demo</strong>，建立直觉</li>
+<li><strong>在自己的数据上做LoRA微调</strong>，感受数据质量的重要性</li>
+<li><strong>关注sim-to-real</strong>，这是最大的工程挑战</li>
+</ol>
+<h2>总结</h2>
+<p>VLA模型正在快速演进。从RT-1的可行性验证，到RT-2的推理能力突破，再到OpenVLA的开源 democratization——这个领域每隔几个月就有新进展。</p>
+<p>对于做产线智能化的同学来说，值得关注的是：<strong>如何把VLA的通用能力适配到工业场景的精度和可靠性要求</strong>。这中间的gap，就是我们的机会。</p>
+<h2>我的相关实战代码</h2>
+<blockquote>
+<p>我根据 OpenVLA 的思路手写过一份“迷你 VLA”，把“图像 + 指令 → 动作”端到端跑通。完整代码见 <a href="../#/codelib/pythoncodeplace">代码库：pythoncodeplace</a>。</p>
+</blockquote>
+<h3>1. 视觉 - 语言 - 动作 token 拼接（核心）</h3>
+<p><code>openvla/models/openvla.py</code> 里的 <code>OpenVLAMiniLite</code>，把视觉特征投影成 token，和语言 token、动作 token 拼到一起喂给 Transformer：</p>
+<pre><code class="language-python"># 1. 视觉编码 -&gt; 投影到 token 空间
+v = self.vision_proj(self.vision(image))        # (B, 1, 768)
+# 2. 三类 token 拼接（OpenVLA 的核心思想）
+tokens = torch.cat([v, lang_embeds, action_embeds], dim=1)
+# 3. Transformer 融合
+h = self.transformer(tokens, attn_mask)
+# 4. 取最后一个 token 预测动作
+action = self.action_head(h[:, -1, :])
+</code></pre>
+<p><strong>含义</strong>：这正是 RT-2 / OpenVLA“动作即 token”的思路——图像、语言、动作都被当作同一序列里的 token，让一个 Transformer 统一处理。和文章里“把三个模态端到端连起来”完全对应。</p>
+<h3>2. 动作头（Action Head）</h3>
+<p><code>openvla/models/action_head.py</code> 是一个极简 MLP，把融合后的 768 维特征映射到 7 维机械臂动作：</p>
+<pre><code class="language-python">class ActionHead(nn.Module):
+    def __init__(self, d_model=768, d_action=7):
+        self.mlp = nn.Sequential(
+            nn.Linear(d_model, 256), nn.GELU(),
+            nn.Linear(256, d_action))
+    def forward(self, h):
+        return self.mlp(h)
+</code></pre>
+<h3>3. 从零训练一个迷你 VLA</h3>
+<p><code>openvla/full_openvla.py</code> 在 CartPole 环境上完整演示了：用 Gym 自动采集（图像, 指令, 动作）数据 → 字符级文本编码 → CNN + GRU 融合 → CrossEntropy 训练。是理解 VLA 数据流最好的最小可运行样例。</p>
+<p>完整源码 → <a href="../#/codelib/pythoncodeplace">代码库：pythoncodeplace</a></p>
+<h2>延伸阅读</h2>
+<ul>
+<li>完整演进到 π₀.₇ 与 GR00T N1.7：<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA模型技术演进：从RT-1到π₀.₇</a></li>
+<li>架构与动作头深挖：<a href="../posts/vla-architecture-vision-llm-action-head.html" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">VLA架构解析</a>、<a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy 与 Flow Matching</a></li>
+<li>数据集与评测方法：<a href="../posts/robot-training-data-oxe-droid-lerobot.html" class="wikilink" data-wikilink="post:robot-training-data-oxe-droid-lerobot">Open X-Embodiment、DROID 与 LeRobot</a>、<a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">如何正确评价 VLA</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="slam-overview-filtering-to-graph.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">SLAM技术全景：从滤波到图优化</span></a>
+      <a class="post-nav-item post-nav-next" href="vla-industrial-challenges.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">VLA模型在工业场景的落地挑战与思考</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/vla-model-intro">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

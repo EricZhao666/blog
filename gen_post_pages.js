@@ -89,6 +89,41 @@ function sha256(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
+// 跨平台一致性（Batch M2-B）：BOM 与换行符不属于正文语义。
+// Windows 检出（CRLF）与 Linux CI（LF）必须得到同一个哈希，否则门禁会在
+// "本地通过、CI 失败"或反向情况下误报。先归一化再哈希，HTML 也用归一化文本渲染。
+function normalizeText(text) {
+  return String(text == null ? '' : text)
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n');
+}
+
+// 元数据哈希用的稳定序列化：键排序 + 紧凑分隔符，与 scripts/check_static_posts.py 一致。
+function stableJson(value) {
+  if (Array.isArray(value)) return '[' + value.map(stableJson).join(',') + ']';
+  if (value && typeof value === 'object') {
+    return '{' + Object.keys(value).sort()
+      .map(k => JSON.stringify(k) + ':' + stableJson(value[k])).join(',') + '}';
+  }
+  return JSON.stringify(value);
+}
+
+// 参与渲染的元数据：标题/摘要/日期/标签/系列/阅读时长。
+// 任何一项变化都必须触发静态页重建，否则页面标题、结构化数据或导航会过期。
+function metaPayload(meta) {
+  return {
+    id: meta.id,
+    title: meta.title,
+    date: meta.date,
+    tags: (meta.tags || []).slice(),
+    excerpt: meta.excerpt || '',
+    series: meta.series || '',
+    seriesOrder: meta.seriesOrder || 0,
+    readingMinutes: meta.readingMinutes || 0
+  };
+}
+
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -111,15 +146,40 @@ function loadPosts() {
   return posts;
 }
 
-function readManifest() {
+/**
+ * 选出要静态化的文章（Batch M2-B：从"试点白名单"改为"全量策略"）。
+ *
+ *   mode=all   → js/data.js 里的每篇正式文章都生成（新文章默认纳入，不会遗漏）
+ *   mode=pilot → 兼容 M2-A 的显式白名单（pilot 数组）
+ *   exclude    → 临时下线的 id（必须真实存在，否则直接失败）
+ *
+ * 草稿只存在于编辑器 IndexedDB，不在 js/data.js，因此天然不会被生成。
+ */
+function selectIds(posts) {
   const data = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
-  const ids = (data.pilot || []).map(String);
-  if (!ids.length) fail('data/static-posts.json 的 pilot 为空：不生成任何静态页');
+  const known = Object.create(null);
+  posts.forEach(p => { known[p.id] = true; });
+
+  const exclude = (data.exclude || []).map(String);
+  exclude.forEach(id => {
+    if (!known[id]) fail('data/static-posts.json 的 exclude 引用了不存在的文章：' + id);
+  });
+
+  let ids;
+  if (data.mode === 'all') {
+    ids = posts.map(p => p.id);
+  } else {
+    ids = (data.pilot || []).map(String);
+    if (!ids.length) fail('data/static-posts.json 既不是 mode=all，也没有 pilot 列表');
+  }
+  ids = ids.filter(id => exclude.indexOf(id) === -1).sort();
+
   ids.forEach(id => {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) fail('非法的文章 id：' + id);
+    if (!known[id]) fail('清单中的文章不存在于 js/data.js：' + id);
   });
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
-  if (dup.length) fail('试点清单重复：' + dup.join(', '));
+  if (dup.length) fail('静态化清单重复：' + dup.join(', '));
   return ids;
 }
 
@@ -175,10 +235,14 @@ function rewriteUrl(value) {
   return '../' + u.replace(/^\.\//, '');              // 相对资源（images/、notes/…）
 }
 
-function postProcessHtml(html, title, JSDOMCtor) {
-  const dom = new JSDOMCtor('<div id="m2a-root">' + html + '</div>');
+// 站内文章深链 → 已静态化时优先指向真实 HTML（Batch M2-B）。
+// 未静态化的目标仍保留 SPA 深链，避免出现 404 入口。
+const STATIC_HASH_RE = /^\.\.\/#\/post\/([a-z0-9][a-z0-9-]*)$/;
+
+function postProcessHtml(html, title, JSDOMCtor, staticIds) {
+  const dom = new JSDOMCtor('<div id="m2b-root">' + html + '</div>');
   const doc = dom.window.document;
-  const root = doc.getElementById('m2a-root');
+  const root = doc.getElementById('m2b-root');
 
   // 正文若以与标题相同的 H1 开头，去掉重复标题（与 SPA stripDuplicateLeadingH1 同语义）
   const first = root.firstElementChild;
@@ -192,7 +256,12 @@ function postProcessHtml(html, title, JSDOMCtor) {
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener noreferrer');
     }
-    a.setAttribute('href', rewriteUrl(href));
+    let next = rewriteUrl(href);
+    const hit = STATIC_HASH_RE.exec(next);
+    if (hit && staticIds && staticIds[hit[1]]) {
+      next = '../posts/' + hit[1] + '.html';
+    }
+    a.setAttribute('href', next);
   });
   Array.prototype.forEach.call(root.querySelectorAll('img[src]'), function (img) {
     img.setAttribute('src', rewriteUrl(img.getAttribute('src')));
@@ -373,10 +442,14 @@ ${body}
 }
 
 function buildPages() {
-  const ids = readManifest();
   const posts = loadPosts();
+  const ids = selectIds(posts);
   const byId = Object.create(null);
   posts.forEach(p => { byId[p.id] = p; });
+
+  // 具备静态入口的文章集合：正文里的 WikiLink / `#/post/<id>` 链接优先指向真实 HTML。
+  const staticIds = Object.create(null);
+  ids.forEach(id => { staticIds[id] = 'posts/' + id + '.html'; });
 
   const { JSDOM } = require('jsdom');
   const render = createRenderer();
@@ -388,12 +461,12 @@ function buildPages() {
 
   const pages = ids.map(function (id) {
     const meta = byId[id];
-    if (!meta) fail('试点清单中的文章不存在于 js/data.js：' + id);
     const bodyPath = path.join(POSTS_DIR, id + '.md');
     if (!fs.existsSync(bodyPath)) fail('缺少正文：data/posts/' + id + '.md');
-    const md = fs.readFileSync(bodyPath, 'utf8').replace(/^\uFEFF/, '');
+    const md = normalizeText(fs.readFileSync(bodyPath, 'utf8'));
     const description = String(meta.excerpt || '').trim() ||
       md.replace(/[#*`>\-\[\]()]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    const payload = metaPayload(meta);
     return {
       id: id,
       rel: 'posts/' + id + '.html',
@@ -405,15 +478,16 @@ function buildPages() {
       minutes: meta.readingMinutes || readingTime(md),
       description: description,
       md: md,
-      mdSha: sha256(Buffer.from(md, 'utf8'))
+      sourceSha: sha256(Buffer.from(md, 'utf8')),
+      metaSha: sha256(Buffer.from(stableJson(payload), 'utf8'))
     };
   });
 
-  // 导航顺序与站点一致：日期倒序（同日保持清单顺序）
-  pages.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  // 导航顺序与站点一致：日期倒序；同日按 id 保证确定性
+  pages.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.id.localeCompare(b.id));
 
   pages.forEach(function (p, i) {
-    const html = postProcessHtml(render(p.md, resolver), p.title, JSDOM);
+    const html = postProcessHtml(render(p.md, resolver), p.title, JSDOM, staticIds);
     const prev = i > 0 ? pages[i - 1] : null;
     const next = i < pages.length - 1 ? pages[i + 1] : null;
     const canonical = SITE + '/' + p.rel;
@@ -490,7 +564,7 @@ function expectedArtifacts(pages) {
     'const POST_PAGES = {\n' + mapLines + '\n};\n';
 
   const registry = JSON.stringify({
-    schemaVersion: 1,
+    schemaVersion: 2,
     generator: 'gen_post_pages.js',
     total: pages.length,
     posts: pages.slice().sort((a, b) => a.id.localeCompare(b.id)).map(p => ({
@@ -498,8 +572,13 @@ function expectedArtifacts(pages) {
       rel: p.rel,
       title: p.title,
       date: p.date,
+      tags: p.tags,
+      series: p.series,
       source: 'data/posts/' + p.id + '.md',
-      sourceSha256: p.mdSha,
+      // 正文哈希基于归一化文本（去 BOM、CRLF→LF），跨平台一致
+      sourceSha256: p.sourceSha,
+      // 参与渲染的元数据哈希（标题/摘要/日期/标签/系列/阅读时长）
+      metaSha256: p.metaSha,
       htmlSha256: p.htmlSha
     }))
   }, null, 2) + '\n';
@@ -554,6 +633,7 @@ function compare(expected) {
 }
 
 function main() {
+  const started = Date.now();
   let pages;
   try {
     pages = buildPages();
@@ -568,43 +648,53 @@ function main() {
 
   const expected = expectedArtifacts(pages);
   const changes = compare(expected);
-  const summary = '文章 ' + pages.length + ' 篇（试点）：' + pages.map(p => p.id).join(', ');
+  const elapsed = ((Date.now() - started) / 1000).toFixed(1);
+  const htmlBytes = pages.reduce((s, p) => s + Buffer.byteLength(p.html, 'utf8'), 0);
+  const summary = '文章 ' + pages.length + ' 篇（全量策略）';
+  const stats = '  产物: ' + pages.length + ' 个静态页 / ' +
+    (htmlBytes / 1024).toFixed(0) + ' KB HTML / sitemap ' +
+    (expected['sitemap.xml'].match(/<loc>/g) || []).length + ' 条 / 生成耗时 ' + elapsed + 's';
 
   if (MODE === 'check') {
     if (changes.length) {
       console.log('校验对象: ' + summary);
-      changes.forEach(c => console.log('  [FAIL] ' +
+      changes.slice(0, 40).forEach(c => console.log('  [FAIL] ' +
         (c.kind === 'missing' ? '缺少产物（请跑 --sync）：' :
-          c.kind === 'stale' ? '过期静态入口（文章已不在试点清单，请跑 --sync 清理）：' :
-            '产物与当前正文不一致（请跑 --sync）：') + c.rel));
+          c.kind === 'stale' ? '过期静态入口（文章已删除/重命名，请跑 --sync 清理）：' :
+            '产物与当前权威源不一致（请跑 --sync）：') + c.rel));
+      if (changes.length > 40) console.log('  ... 其余 ' + (changes.length - 40) + ' 项省略');
       return 1;
     }
     console.log('校验对象: ' + summary);
+    console.log(stats);
     console.log('OK: 静态文章页 / SPA 映射 / 注册表 / sitemap 与权威源一致');
     return 0;
   }
 
   if (MODE === 'dry-run') {
     console.log('预演：' + summary);
+    console.log(stats);
     console.log('  待更新 ' + changes.length + ' 个文件');
-    changes.forEach(c => console.log('    ' + c.kind + '  ' + c.rel));
+    changes.slice(0, 40).forEach(c => console.log('    ' + c.kind + '  ' + c.rel));
+    if (changes.length > 40) console.log('    ... 其余 ' + (changes.length - 40) + ' 项省略');
     console.log('（--dry-run，未写入）');
     return 0;
   }
 
+  // 写入前重算一次：buildPages 与写盘之间可能有外部改动（幂等，代价是一次目录扫描）
+  const changes2 = compare(expected);
   Object.keys(expected).sort().forEach(rel => {
     writeFileAtomic(path.join(OUT_ROOT, rel.split('/').join(path.sep)), expected[rel]);
   });
-  changes.filter(c => c.kind === 'stale').forEach(c => {
+  changes2.filter(c => c.kind === 'stale').forEach(c => {
     try { fs.unlinkSync(path.join(OUT_ROOT, c.rel.split('/').join(path.sep))); }
     catch (e) { /* 幂等：文件已不存在 */ }
   });
 
-  const urls = (expected['sitemap.xml'].match(/<loc>/g) || []).length;
   console.log('重建：' + summary);
-  console.log('  sitemap: ' + urls + ' 条');
+  console.log(stats);
   console.log('OK: 已写入 ' + Object.keys(expected).length + ' 个文件（清理过期入口 ' +
-    changes.filter(c => c.kind === 'stale').length + ' 个）');
+    changes2.filter(c => c.kind === 'stale').length + ' 个）');
   return 0;
 }
 

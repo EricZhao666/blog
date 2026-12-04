@@ -1,0 +1,75 @@
+套件,用例,场景,判定依据,覆盖需求,结果
+static-posts-seo,S1.1,注册表条目 == data.js 正式文章数（mode=all）,ENTRIES.length == 54 且策略为 all,全量策略,PASS
+static-posts-seo,S1.2,posts/ 无多余静态入口,目录 HTML 集合 == 注册表集合,删除后清理,PASS
+static-posts-seo,S1.3,SPA 映射覆盖全部文章,js/post-slugs.js == 注册表,单一身份,PASS
+static-posts-seo,S1.4,每个 HTML 的 sha256 与注册表一致,逐文件哈希,防手改,PASS
+static-posts-seo,S2.1,54 页均以 text/html 200 返回,HTTP 状态与 Content-Type,静态入口可用,PASS
+static-posts-seo,S2.2,每页 title = 标题 + 站点名,反转义比较,SEO 标题,PASS
+static-posts-seo,S2.3,description/OG/Twitter 完整,逐页正则,分享卡片,PASS
+static-posts-seo,S2.4,canonical/og:url 指向自身且唯一,逐页精确匹配,避免重复收录,PASS
+static-posts-seo,S2.5,sitemap = 17 + 54 且无重复无 hash,loc 集合比对,统一 sitemap,PASS
+static-posts-seo,S2.6,站内资源（css/js/icons/feed/posts）全部存在,解析 href/src 后落盘校验,子路径资源,PASS
+static-posts-seo,S3.1,每页唯一 h1（去掉重复标题）,DOM 计数,正文结构,PASS
+static-posts-seo,S3.2,全部二级标题渲染,h2 数量逐一相等,正文完整,PASS
+static-posts-seo,S3.3,围栏代码块都渲染为 pre,pre >= 围栏对数,正文完整,PASS
+static-posts-seo,S3.4,无未处理 WikiLink（单波浪线歧义除外）,残留计数 + del 上下文,链接正确,PASS
+static-posts-seo,S3.5,正文文本量 >= 500 且 >= 35% Markdown,文本长度比,无截断,PASS
+static-posts-seo,S3.6,每个 table 都被 .table-scroll 包裹,HTML 计数相等,移动端布局,PASS
+static-posts-seo,S4.1,站内深链无裸 hash,逐页匹配 ../#/,相对路径,PASS
+static-posts-seo,S4.2,已静态化目标优先真实 HTML 链接,../posts/*.html 计数,SEO 内链,PASS
+static-posts-seo,S4.3,未静态化功能仍走 SPA 深链,../#/ 计数,兼容,PASS
+static-posts-seo,S4.4,站外链接带 target/rel,逐标签校验,安全,PASS
+static-posts-seo,S5.1,1440px 全量无横向溢出且 h1/正文可见,scrollWidth 对比,桌面渲染,PASS
+static-posts-seo,S5.2,390px 全量无横向溢出且正文可见,scrollWidth 对比,移动渲染,PASS
+static-posts-seo,S5.3,移动端显示菜单按钮,computed style,移动导航,PASS
+static-posts-seo,S6.1,主题切换写入 localStorage,DOM 属性 + 存储,亮/暗色,PASS
+static-posts-seo,S6.2,刷新后主题保持,reload 后属性,持久化,PASS
+static-posts-seo,S7.1,54 个 hash 深链可渲染且 canonical 指向静态页,逐个切换路由,旧链接兼容,PASS
+static-posts-seo,S7.2,SPA 标题与注册表一致,文本比较,单一身份,PASS
+static-posts-seo,S7.3,SPA 提供静态页分享入口,href 精确匹配,分享入口,PASS
+static-posts-seo,S7.4,静态页交互版进入 SPA 且标题一致,点击 + 等待渲染,互通,PASS
+static-posts-seo,S7.5,静态页保留返回首页/文章列表入口,href 存在,导航,PASS
+static-posts-seo,S8.1,RSS 仍包含 54 条,feed item 计数,兼容,PASS
+static-posts-seo,S8.2,相关推荐仍渲染,related-reading-item 计数,兼容,PASS
+static-posts-seo,S8.3,图谱节点数 321,graph-node 计数,兼容,PASS
+static-posts-seo,S8.4,知识中心路由可用,document.title,兼容,PASS
+static-posts-seo,S8.5,课程静态页 200 且 canonical 正确,HTTP + 正则,兼容,PASS
+static-posts-seo,S8.6,站内搜索命中文章,data-search-result 计数,兼容,PASS
+static-posts-seo,S9.1,仓库产物与生成器一致,--check exit 0 + OK,可重建,PASS
+static-posts-seo,S9.2,冷目录两次重建逐字节一致,两树 hash 相同,幂等,PASS
+static-posts-seo,S9.3,冷目录重建 == 仓库,逐文件比对,确定性,PASS
+static-posts-seo,S9.4,只改正文未重建 -> 失败,--check exit 1,门禁拒绝,PASS
+static-posts-seo,S9.5,正文重建后恢复,连续 sync/check,可修复,PASS
+static-posts-seo,S9.6,只改元数据未重建 -> 失败,标题变异后 check,元数据校验,PASS
+static-posts-seo,S9.7,元数据重建后恢复,sync + check,可修复,PASS
+static-posts-seo,S9.8,手改生成 HTML -> 失败,追加注释后 check,防手改,PASS
+static-posts-seo,S9.9,新增正式文章未生成 -> 失败,data.js 追加条目后 check,新增不漏,PASS
+static-posts-seo,S9.10,新增文章重建后自动纳入,注册表/页面/sitemap,新增不漏,PASS
+static-posts-seo,S9.11,删除文章重建后全部清理,页面/注册表/映射/sitemap,删除清理,PASS
+static-posts-seo,S9.12,重命名后新入口存在旧入口消失,文件与注册表,重命名清理,PASS
+static-posts-seo,S9.13,两种生成器顺序 sitemap 一致,normalize 后字节比较,统一契约,PASS
+static-posts-seo,S9.14,反例不污染仓库,产物前后 hash 相同,安全性,PASS
+static-posts-seo,S10.1,CACHE_VERSION 递增,版本比较,SW 更新,PASS
+static-posts-seo,S10.2,不预缓存 54 篇静态页,sw.js 清单,缓存策略,PASS
+static-posts-seo,S10.3,访问过的静态页离线可读,离线 reload 文本量,离线行为,PASS
+static-posts-seo,S11.1,规模与不变项 54/71/321,计数断言,验收基线,PASS
+static-posts-check,PY1,正文哈希（BOM/CRLF 归一化）一致,sha256(normalized),跨平台一致,PASS
+static-posts-check,PY2,元数据哈希一致,stable_json + sha256,元数据校验,PASS
+static-posts-check,PY3,静态页哈希一致,sha256(posts/*.html),防手改,PASS
+static-posts-check,PY4,过期入口检测,posts/*.html 集合,删除/重命名清理,PASS
+static-posts-check,PY5,sitemap 结构与集合,loc 集合比对,统一契约,PASS
+test15,N1-N6,课程生成器固定时间可重复,两次生成 hash,确定性,PASS
+test17,N1-N7,课程静态页与 sitemap 一致,临时生成 vs 仓库,课程回归,PASS
+test19,ALL,文章数据生命周期,--check 断言,内容回归,PASS
+test23,ALL,统一内容构建生命周期,--check 断言,内容回归,PASS
+test25,ALL,发布候选闸门（含静态页隔离校验）,release_candidate,维护闭环,PASS
+test27,ALL,候选 PR 与工作流契约,静态断言,权限,PASS
+test29,ALL,发布工作流启用契约,静态断言,只读,PASS
+test30,ALL,写入门控组合,静态断言,安全,PASS
+content-check,CHECK,元数据/正文/搜索语料/清单/RSS,--check OK,内容一致,PASS
+feed-check,CHECK,RSS 与数据一致,--check OK,内容一致,PASS
+split-check,CHECK,文章数据产物校验,--check OK,内容一致,PASS
+course-seo,T1-T9,课程 canonical/静态 HTML/映射,浏览器,课程回归,PASS
+audit,ALL,全站巡检（路由/死链/静态页）,jsdom,整体回归,PASS
+test14,S1-S2,SW 版本随资产递增,版本比较,SW 契约,PASS
+sw-consistency,ALL,版本一致性/慢网/离线/重启,浏览器,SW 回归,PASS

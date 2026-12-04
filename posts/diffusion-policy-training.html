@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。">
+  <title>Diffusion Policy 的数学原理与训练实现 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/diffusion-policy-training.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="Diffusion Policy 的数学原理与训练实现 · Eric's Notebook">
+  <meta property="og:description" content="从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/diffusion-policy-training.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Diffusion Policy 的数学原理与训练实现 · Eric's Notebook">
+  <meta name="twitter:description" content="从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Diffusion Policy 的数学原理与训练实现","description":"从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 具身智能, 深度学习","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/diffusion-policy-training.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">Diffusion Policy 的数学原理与训练实现</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></div>
+        </div>
+        <p class="course-notes-summary">从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p><a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">R1 动作生成总览</a>给出三类动作头的比较。本篇的扩散策略学习给定观测的动作块分布。模型必须同时回答两个不同的时间问题：动作块里的第 k 个控制步，以及生成算法的扩散步 n。将 n 写入物理执行索引，会让训练和部署都在形状正确的情况下失效。</p>
+<h2>从加噪马尔可夫链得到训练样本</h2>
+<p>设干净动作 x₀=A，扩散噪声计划为 β₁…β_N，α_n=1−β_n，ᾱ<em>n=∏</em>{i≤n}α_i。过程每步将上一步乘 √α_n 再叠加方差 β_n 的高斯噪声。独立高斯叠加后，方差递推为 α_n(1−ᾱ_{n−1})+β_n=1−ᾱ_n。因此训练可一步采任意 n 的带噪动作。</p>
+<pre><code class="language-text">q(x_n | x_0) = Normal(√ᾱ_n · x_0, (1−ᾱ_n) · I)
+x_n = √ᾱ_n · x_0 + √(1−ᾱ_n) · ε，ε ∼ Normal(0,I)
+ε_hat = denoiser(x_n, n, c)
+L_simple = E[ ||ε_hat − ε||²_valid ]
+</code></pre>
+<p>DDPM 的变分下界包含各步反向条件分布与真实后验之间的 KL 项。在固定反向方差并用 ε 参数化均值时，这些 KL 给出依赖 n 的加权 MSE，常用 L_simple 省略这组权重。上式预测 ε，若使用预测 x₀ 或 v 的 scheduler，必须同时更换训练目标和反推公式。以预测 ε 的常见反向形式为例，均值为下式，反向方差由所选 scheduler 定义，最终一步不再加噪。</p>
+<pre><code class="language-text">mu_theta(x_n,n,c) = (x_n − β_n·ε_hat/√(1−ᾱ_n)) / √α_n
+x_(n−1) = mu_theta + sigma_n · z
+</code></pre>
+<h2>批次、条件和动作掩码</h2>
+<p>动作形状常用 [B,H,D]，时序 U-Net 的 Conv1d 接口通常交换为 [B,D,H]。扩散步索引 [B]，从日程表取系数后重塑为 [B,1,1]。观测编码 c 可由多个相机与最近 T_obs 帧的本体状态融合，训练与推理必须使用相同的视角顺序和历史窗口。归一化器只在训练回合上拟合，账号、坐标系、动作维顺序随模型版本固定。</p>
+<pre><code class="language-text"># 伪代码，alpha_bar[0] 对应无噪声，最后一个索引为 N
+n ← sample_integer(B, low=1, high_inclusive=N)
+ab ← alpha_bar[n].reshape(B,1,1)
+noise ← normal_like(action)
+x ← sqrt(ab)*action + sqrt(1-ab)*noise
+e ← model(x, n, encode(observation_history))
+loss ← sum(valid*(e-noise)^2) / (D*sum(valid))
+</code></pre>
+<p>掩码可防止 padding 被当作监督，不能自动消除 U-Net 中零填充通过卷积进入邻域的问题。可先用固定完整窗口建立基线，再比较显式有效长度条件、填充规则与尾部执行掩码。原实现的预测、观测、执行 horizon 分开，观察窗含历史帧时应核对起始步索引，不能默认截取 A 的第零项。真机只执行 K 步，随后观测更新并重采样。</p>
+<h2>定位误差与采样成本</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>改变的环节</th>
+<th>应对照的指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../#/papers?kind=paper&amp;target=pub-ddpm-2020">DDPM</a></td>
+<td>随机反向过程</td>
+<td>固定种子可复现性、多模态覆盖</td>
+</tr>
+<tr>
+<td><a href="../#/papers?kind=paper&amp;target=pub-ddim-2020">DDIM</a></td>
+<td>共享训练目标的非马尔可夫采样族，可降低步数</td>
+<td>固定初始噪声，比较不同离散步数和闭环成功率</td>
+</tr>
+<tr>
+<td><a href="../#/papers?kind=paper&amp;target=pub-consistency-policy-2024">Consistency Policy</a></td>
+<td>对已训练生成策略做一致性蒸馏</td>
+<td>实测时延与动作分布偏移</td>
+</tr>
+<tr>
+<td><a href="../#/papers?kind=paper&amp;target=pub-dppo-2024">DPPO</a></td>
+<td>用交互奖励微调扩散策略，优化过程考虑去噪链</td>
+<td>比较同初始化 BC、交互预算与部署采样配置</td>
+</tr>
+</tbody></table></div>
+<p>单位检查先在小批上用已知 ε 恢复 x₀，确认 scheduler 和网络参数一致。小 n 下的噪声目标与大 n 的难度不同，分别记录误差。图像栈顺序错误时，同一帧复制到所有时间位置常能暴露评测与训练的预处理分歧。若回放误差改善而执行抖动，记录相邻 chunk 在同一绝对时刻的动作差、执行 K 和采样耗时。对推理步数的加速评估同时包含编码、采样、传输与队列等待。</p>
+<p>可对照 <a href="../#/papers?kind=paper&amp;target=pub-diffusion-policy-2023">Diffusion Policy 原论文</a>、<a href="https://github.com/real-stanford/diffusion_policy" target="_blank" rel="noopener noreferrer">官方实现与 checkpoint 入口</a>、<a href="https://github.com/irom-princeton/dppo" target="_blank" rel="noopener noreferrer">DPPO 官方实现</a>。<a href="../posts/flow-matching-robot-actions.html" class="wikilink" data-wikilink="post:flow-matching-robot-actions">Flow Matching</a>给出连续向量场的训练目标，<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">实时部署</a>给出统一延迟口径。用 <a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%A6%82%E7%8E%87%E8%AE%BA-%28EE304%29">概率论</a>回顾高斯线性组合。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="behavior-cloning-dagger-imitation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">Behavior Cloning、DAgger 与机器人模仿学习</span></a>
+      <a class="post-nav-item post-nav-next" href="flow-matching-robot-actions.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">Flow Matching 的连续向量场与机器人动作生成</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/diffusion-policy-training">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

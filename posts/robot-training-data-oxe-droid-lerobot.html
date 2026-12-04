@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。">
+  <title>机器人训练数据体系：Open X-Embodiment、DROID与LeRobot · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-training-data-oxe-droid-lerobot.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人训练数据体系：Open X-Embodiment、DROID与LeRobot · Eric's Notebook">
+  <meta property="og:description" content="解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-training-data-oxe-droid-lerobot.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人训练数据体系：Open X-Embodiment、DROID与LeRobot · Eric's Notebook">
+  <meta name="twitter:description" content="解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人训练数据体系：Open X-Embodiment、DROID与LeRobot","description":"解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。","datePublished":"2026-11-27","dateModified":"2026-11-27","inLanguage":"zh-CN","keywords":"VLA, 具身智能, 机器人, 技术笔记","articleSection":"机器人与具身智能系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-training-data-oxe-droid-lerobot.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人训练数据体系：Open X-Embodiment、DROID与LeRobot</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月27日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 机器人与具身智能系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>大语言模型依赖互联网万亿级文本语料实现涌现，但物理机器人没有天然存量的“动作互联网”。如何采集、对齐、清洗并高效加载跨本体、跨场景、跨传感器频率的操作轨迹数据，直接决定了 VLA 模型的泛化上限。</p>
+<p>本文围绕机器人训练数据的三大工程支柱——<strong><a href="../#/papers?kind=paper&amp;target=pub-open-x-embodiment-2023">Open X-Embodiment (OXE)</a></strong>、<strong><a href="../#/papers?kind=paper&amp;target=pub-droid-2024">DROID</a></strong> 与 <strong>LeRobot</strong>——展开格式、采集协议与混合采样策略的深度解析，并梳理 2026 年人类第一视角视频与合成数据的融合路径。</p>
+<h2>1. 研究背景：机器人数据的三重异构挑战</h2>
+<p>相比纯文本或二维图像，机器人轨迹数据集在存储与训练上面临三重固有异构性：</p>
+<ol>
+<li><strong>本体与动作空间异构</strong>：单臂 7-DoF（末端的 <code>Δx, Δy, Δz, Δroll, Δpitch, Δyaw, gripper</code>）、双臂 14-DoF、轮式底座或 22-DoF 灵巧手，坐标系朝向（手坐标系 vs 基座坐标系）与控制类型（位置/速度/绝对关节角）各不相同。</li>
+<li><strong>视角与传感器异构</strong>：第三人称固定相机（单视角或多视角）、腕部相机（Eye-in-Hand）、深度图、本体关节编码器以及触觉/力矩采样率并不对齐。</li>
+<li><strong>时间序列 I/O 瓶颈</strong>：百万级视频帧若按原始未压缩图像存储，训练吞吐会卡死在磁盘随机读取；而若把整条长轨迹切碎，又会破坏时序上下文与动作块（Action Chunk）索引。</li>
+</ol>
+<h2>2. 三大核心数据体系解析</h2>
+<h3>2.1 Open X-Embodiment（OXE）：跨本体大规模聚合语料</h3>
+<p><a href="../#/papers?kind=paper&amp;target=pub-open-x-embodiment-2023">Open X-Embodiment</a>（Open X-Embodiment Collaboration, ICRA 2024, <code>arXiv:2310.08864</code>）联合全球 34 所机构，将 60 余个既有机器人数据集统一转换为 <strong>RLDS（Reinforcement Learning Datasets）</strong> 格式：</p>
+<ul>
+<li><strong>规模与覆盖</strong>：包含超过 <strong>100 万条真实机器人轨迹</strong>，涵盖 <strong>22 种不同机器人本体</strong>（含单臂、双臂、四足等）与 527 种技能（如 RT-1 数据、BridgeData V2、BC-Z 等）。</li>
+<li><strong>历史定位</strong>：它支撑了 RT-1-X / RT-2-X、Octo（800k 轨迹子集）与 OpenVLA（约 970k episodes 清洗混合集）的预训练，首次验证了跨机器人本体的正迁移效应。</li>
+<li><strong>核心局限</strong>：由于聚合自历史各实验室独立采集的项目，各子集间相机安装角度、控制频率（如 3 Hz、5 Hz、10 Hz、20 Hz）、坐标系定义和标注粒度差异极大，训练时必须依赖人工调参的数据混合权重（Data Mixture Weights）。</li>
+</ul>
+<h3>2.2 DROID：统一硬件标准的“野外（In-the-Wild）”采集</h3>
+<p>针对 OXE 内部硬件与场景高度碎片化的问题，<a href="../#/papers?kind=paper&amp;target=pub-droid-2024">DROID</a>（Khazatsky et al., RSS 2024, <code>arXiv:2403.12945</code>）采取了相反的策略——<strong>硬件标准化 + 场景极度多样化</strong>：</p>
+<ul>
+<li><strong>统一采集工作站</strong>：13 所机构共 50 名采集员使用完全一致的移动工作站（Franka Panda 7-DoF 机械臂 + Robotiq 夹爪 + 2 个第三人称 ZED 立体相机 + 1 个腕部 ZED Mini 相机 + VR 遥操作手柄）。</li>
+<li><strong>规模与分布</strong>：历时 12 个月采集约 <strong>76,000 条轨迹（约 350 小时）</strong>，覆盖 <strong>564 个真实世界非受控场景</strong>与 <strong>86 个日常任务</strong>。</li>
+<li><strong>工程价值</strong>：由于本体与相机相对关系一致、提供标定好的外参及双目深度，DROID 成为评估<strong>环境与视觉泛化</strong>以及训练通用基础模型（如 π₀、π₀.₅、DreamZero 等）最核心的高质量公开数据集之一。</li>
+</ul>
+<h3>2.3 LeRobot（Hugging Face）：社区友好的现代存储与流水线标准</h3>
+<p>随着低成本开源硬件（如 ALOHA、SO-100/SO-101 机械臂）普及，传统 TensorFlow RLDS 对 PyTorch 生态开发者门槛偏高。Hugging Face 推出的 <strong>LeRobot</strong>（Apache 2.0 协议）逐渐成为社区事实标准（也是 <a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a> 等轻量模型与 <code>openpi</code> 生态支持的数据格式）：</p>
+<ul>
+<li><strong>双层存储结构（Parquet + MP4）</strong>：低维状态、动作、时间戳与 Episode 索引写入列式 <strong>Apache Parquet</strong> 文件，高维多路摄像头画面编码为 <strong>MP4 视频</strong>（如 H.264/AV1），大幅降低磁盘体积并支持 Hugging Face Hub 流式读取与随机帧索引。</li>
+<li><strong>内置时序切片（<code>delta_timestamps</code>）</strong>：训练时可直接按相对时间偏移声明多帧历史图像与未来动作块（Action Chunk），天然契合 ACT、Diffusion Policy 与 Flow Matching。</li>
+</ul>
+<h2>3. 三大数据体系对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Open X-Embodiment (<code>2310.08864</code>)</th>
+<th>DROID (<code>2403.12945</code>)</th>
+<th>LeRobot 数据规范 (v2/v3)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心定位</strong></td>
+<td>跨机构、跨本体历史数据集大合集</td>
+<td>单一标准化工作站的真实“野外”大规模采集</td>
+<td>面向 PyTorch 生态的轻量、可流式传输数据标准</td>
+</tr>
+<tr>
+<td><strong>规模量级</strong></td>
+<td>1M+ 轨迹 / 22 种本体 / 60+ 子集</td>
+<td><del>76k 轨迹 (</del>350 h) / 564 场景</td>
+<td>工具链与社区 Hub 托管大量开源遥操作数据集</td>
+</tr>
+<tr>
+<td><strong>存储格式</strong></td>
+<td>TFRecord / RLDS</td>
+<td>RLDS + 原始标定/SVO/HDF5</td>
+<td>Apache Parquet (张量/索引) + MP4 (多视角视频)</td>
+</tr>
+<tr>
+<td><strong>相机标定与一致性</strong></td>
+<td>跨子集差异大（视角、控制频率不统一）</td>
+<td>统一双目立体+腕部相机，含完整标定</td>
+<td>随 dataset meta 显式记录帧率、特征 shape 与统计量</td>
+</tr>
+<tr>
+<td><strong>开源协议</strong></td>
+<td>工具代码 Apache 2.0；子集多为 CC BY 4.0（需逐集核查）</td>
+<td>数据集 CC BY-NC-SA 4.0（非商业）</td>
+<td>代码库 Apache 2.0；各社区数据集遵循对应卡面协议</td>
+</tr>
+</tbody></table></div>
+<h2>4. 数据清洗、混合权重与 2026 前沿数据来源</h2>
+<h3>4.1 为什么数据不是“越多越好”：数据混合与动作归一化</h3>
+<ol>
+<li><strong>动作量纲与统计归一化</strong>：不同任务、不同机械臂的关节速度/末端位移范围差异巨大。常用做法是对每个本体计算全局 <code>1%–99%</code> 分位数并做 <code>[-1, 1]</code> 归一化（或 Z-score 标准化），防止长尾异常遥操作尖峰挤占离散区间或破坏流匹配速度场尺度。</li>
+<li><strong>去重与静止帧过滤（Idle Filtering）</strong>：人类遥操作中常包含大量停顿、犹豫或无动作帧。若不过滤静止帧，自回归或扩散策略极易学到“输出零动作”的惰性模态。</li>
+<li><strong>采样温度与混合配比</strong>：防止单一高帧率、大体积子集（如某些单调重复抓取集）淹没高难度灵巧操作子集。</li>
+</ol>
+<h3>4.2 2026 前沿补齐：仿真合成 + 人类第一视角视频</h3>
+<p>纯靠人类遥操作难以线性扩展到千万小时级别，2025–2026 年的数据工程主要从两条通路破局：</p>
+<ul>
+<li><strong>仿真合成数据管线（Isaac Lab / RoboCasa / MimicGen）</strong>：从少量人类示教出发，利用物体中心（object-centric）轨迹重放与域随机化生成海量多样化仿真轨迹；但需严格处理 <a href="../posts/sim-to-real-gap.html" class="wikilink" data-wikilink="post:sim-to-real-gap">Sim-to-Real Gap</a>。</li>
+<li><strong>大规模人类第一视角视频（Egocentric Human Video）</strong>：例如 NVIDIA 与 UC Berkeley 等于 2026 年 2 月发布的 <strong><a href="../#/papers?kind=paper&amp;target=pub-egoscale-2026">EgoScale</a></strong>（<code>arXiv:2602.16710</code>），利用 <strong>20,854 小时</strong>带动作/手部姿态标注的人类视频进行预训练，再经轻量级人-机对齐 mid-training 迁移到 22-DoF 灵巧手，在实证上揭示了人类视频规模与动作预测损失之间的对数线性缩放规律。</li>
+</ul>
+<h2>5. 架构与数据流示意（未运行概念伪代码）</h2>
+<pre><code class="language-text">多源原始采集 (遥操作 HDF5/ROS2 bag / 仿真 / 人类视频)
+   │
+   ▼  帧率重采样 + 相机外参/时间戳对齐 + 静止帧裁剪
+统一数据容器 (RLDS 或 LeRobot Parquet+MP4 + stats.json)
+   │
+   ▼  本体动作空间映射 (如 RDT-1B 物理统一空间 / OXE 末端增量)
+混合采样器 (Data Mixture Weights + 分位数归一化)
+   │
+   ▼  构造 (视觉历史帧, 语言指令/子任务提示, 未来 H 步动作块)
+送入 VLA 预训练 / 微调 (如 openpi / OpenVLA-OFT / LeRobot)
+</code></pre>
+<pre><code class="language-python"># 概念示例伪代码（未运行）：面向 Action Chunking 的分位数归一化与静止帧过滤
+def preprocess_episode(states, actions, q01, q99, idle_eps=1e-4):
+    # 1. 过滤机械臂几乎静止的冗余过渡步
+    delta = norm(actions[:, :6], axis=-1)
+    keep_mask = delta &gt; idle_eps
+    states, actions = states[keep_mask], actions[keep_mask]
+    # 2. 分位数鲁棒归一化到 [-1, 1]，抑制遥操作异常尖峰
+    denom = maximum(q99 - q01, 1e-6)
+    norm_actions = clip(2.0 * (actions - q01) / denom - 1.0, -1.0, 1.0)
+    return states, norm_actions
+</code></pre>
+<h2>6. 工程适用条件、真实局限与风险</h2>
+<ol>
+<li><strong>数据许可与商业边界</strong>：<strong>DROID</strong> 数据集遵循 <strong>CC BY-NC-SA 4.0</strong>（非商业且要求相同方式共享），<strong>OXE</strong> 内部各子集协议并不完全一致。商业团队直接用全量公开混合集训练闭源商业模型前，必须按子集逐一排查合规性。</li>
+<li><strong>遥操作质量方差</strong>：不同采集员的节奏、抓握习惯甚至误操作会直接导致动作分布多模态混杂，引发常规回归策略发生“模式平均”或犹豫震荡（见 <a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy 与 Flow Matching</a>）。</li>
+<li><strong>安全控制器边界</strong>：数据驱动模型学到的是统计动作先验，实际真机采数与策略回放必须依赖底层硬件力矩限幅、碰撞检测与工业安全控制器保护，避免高速误动作损毁硬件。</li>
+</ol>
+<h2>7. 与已有知识内容的关系</h2>
+<ul>
+<li>评测衔接：<a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">如何正确评价 VLA</a> 阐述了这些数据集与基准如何匹配正确的评估协议。</li>
+<li>模型与架构衔接：<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA 模型演进</a> 与 <a href="../posts/vla-architecture-vision-llm-action-head.html" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">VLA 架构解析</a> 展示了数据格式如何决定模型输入输出设计。</li>
+<li>产线视角：<a href="../posts/vla-industrial-challenges.html" class="wikilink" data-wikilink="post:vla-industrial-challenges">VLA模型在工业场景的落地挑战</a> 讨论了产线场景下无法轻易停机遥操作的现实约束。</li>
+</ul>
+<h2>8. 参考文献与原始链接</h2>
+<ol>
+<li>Open X-Embodiment Collaboration. <em>Open X-Embodiment: Robotic Learning Datasets and RT-X Models</em>. ICRA 2024. <a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener noreferrer">arXiv:2310.08864</a> | <a href="../#/papers?kind=paper&amp;target=pub-open-x-embodiment-2023">站内论文条目</a> | <a href="https://github.com/google-deepmind/open_x_embodiment" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Khazatsky A., Pertsch K., Nair S., et al. <em>DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset</em>. RSS 2024. <a href="https://arxiv.org/abs/2403.12945" target="_blank" rel="noopener noreferrer">arXiv:2403.12945</a> | <a href="../#/papers?kind=paper&amp;target=pub-droid-2024">站内论文条目</a> | <a href="https://github.com/droid-dataset/droid" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Hugging Face LeRobot. <em>LeRobot: Making AI for Robotics more accessible with end-to-end learning</em>. <a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Zheng R., Xu D., Fan L., Zhu Y., et al. <em>EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data</em>. 2026. <a href="https://arxiv.org/abs/2602.16710" target="_blank" rel="noopener noreferrer">arXiv:2602.16710</a> | <a href="../#/papers?kind=paper&amp;target=pub-egoscale-2026">站内论文条目</a></li>
+</ol>
+<p>在自建工位应用这些格式时，见<a href="../posts/robot-teleoperation-demonstration-pipeline.html" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">遥操作日志、时钟同步和切分协议</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="vla-architecture-vision-llm-action-head.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">VLA架构解析：视觉编码器、语言骨干与Action Head</span></a>
+      <a class="post-nav-item post-nav-next" href="evaluating-vla-benchmarks-generalization-real-robot.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">如何正确评价VLA：Benchmark、泛化与真实机器人验证</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-training-data-oxe-droid-lerobot">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

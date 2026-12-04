@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。">
+  <title>LVI-SAM与FAST-LIVO2：多传感器紧耦合 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/lvi-sam-and-fast-livo2-tightly-coupled.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="LVI-SAM与FAST-LIVO2：多传感器紧耦合 · Eric's Notebook">
+  <meta property="og:description" content="深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/lvi-sam-and-fast-livo2-tightly-coupled.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LVI-SAM与FAST-LIVO2：多传感器紧耦合 · Eric's Notebook">
+  <meta name="twitter:description" content="深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LVI-SAM与FAST-LIVO2：多传感器紧耦合","description":"深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。","datePublished":"2026-11-22","dateModified":"2026-11-22","inLanguage":"zh-CN","keywords":"SLAM, 机器人, 技术笔记","articleSection":"SLAM 技术系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/lvi-sam-and-fast-livo2-tightly-coupled.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">LVI-SAM与FAST-LIVO2：多传感器紧耦合</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月22日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 SLAM 技术系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在 <a href="../posts/fast-lio2-vs-lio-sam-math-architecture.html" class="wikilink" data-wikilink="post:fast-lio2-vs-lio-sam-math-architecture">FAST-LIO2 与 LIO-SAM 对比</a> 中，我们看到 LiDAR + IMU（LIO）在结构化环境中极其稳健，但面对长隧道、空旷草坪、光滑长走廊时，点云面/线特征约束会在沿着走廊方向出现退化（几何不可观）；而单靠相机 + IMU（VIO）在剧烈光照变化、暗光或高速运动模糊下同样容易丢帧。</p>
+<p>将 <strong>LiDAR + Camera + IMU</strong> 三者深度融合（LVI），正是为了在传感器物理互补层面彻底消除单模态盲区。代表性的两种工程范式分别是因子图路线 <strong><a href="../#/papers?kind=paper&amp;target=pub-lvi-sam-2021">LVI-SAM</a></strong> 与直接法滤波路线 <strong><a href="../#/papers?kind=paper&amp;target=pub-fast-livo-2022">FAST-LIVO</a> / <a href="../#/papers?kind=paper&amp;target=pub-fast-livo2-2024">FAST-LIVO2</a></strong>。</p>
+<h2>1. 研究背景与紧耦合的本质</h2>
+<p>所谓<strong>松耦合（Loosely Coupled）</strong>，是让 VIO 和 LIO 各自独立解算位姿后再做一次融合；一旦其中一条链路退化输出错误位姿，融合器很难分辨谁可信。而**紧耦合（Tightly Coupled）**直接在原始观测层面（视觉重投影/光度残差、激光点到面残差、IMU 惯性预测）构建联合估计目标，使单一传感器在局部特征缺失时仍能借用另一传感器的观测自由度：</p>
+<ul>
+<li><strong>LiDAR 退化（长直走廊）</strong>：激光约束矩阵沿走廊轴向特征值接近 0，视觉沿走廊壁面纹理或地面特征提供纵向运动约束；</li>
+<li><strong>视觉退化（弱纹理/强曝光变化）</strong>：相机特征跟踪数目骤降，激光雷达依然可以稳定完成几何配准，并为恢复后的视觉关键帧直接赋予精确的深度。</li>
+</ul>
+<h2>2. LVI-SAM：双向协作的双子系统因子图</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-lvi-sam-2021">LVI-SAM</a>（Shan et al., ICRA 2021）在 <a href="../#/papers?kind=paper&amp;target=pub-lio-sam-2020">LIO-SAM</a> 与 <a href="../#/papers?kind=paper&amp;target=paper-42">VINS-Mono</a> 的基础上搭建了一套**紧耦合平滑与建图（Smoothing and Mapping）**系统，核心设计是 VIS（Visual-Inertial System）与 LIS（LiDAR-Inertial System）的双向信息共享：</p>
+<ol>
+<li><strong>LIS 辅助 VIS</strong>：<ul>
+<li>LIS 连续输出的精准高频位姿与偏差估计直接作为 VIS 滑窗非线性优化的初始初值，大幅加快 VIO 初始化与收敛；</li>
+<li>将累计激光局部点云投影至相机图像平面（经外参变换与球面插值），为特征点提供可靠深度，缓解纯单目尺度模糊。</li>
+</ul>
+</li>
+<li><strong>VIS 辅助 LIS</strong>：<ul>
+<li>VIS 提供的 6-DoF 运动预测替代纯 IMU 积分，为高速旋转或振动下的激光点云去畸变提供更准确的初值；</li>
+<li><strong>退化检测与回环</strong>：当 LIS 点云配准海森矩阵最小特征值低于阈值（检测到几何退化）时，系统保留 VIS 约束维持状态；回环检测由 VIS（词袋 DBoW2）初筛候选，再交由 LIS 执行 ICP 几何验证确认，兼顾外观召回与几何精度。</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-text">IMU ──────┬─────────────────────────────┐
+          ▼                             ▼
+Camera ─► [VIS 视觉惯性子系统] ◄──互助──► [LIS 激光惯性子系统] ◄─ LiDAR
+          │  (光流角点+滑窗BA)   初值/深度    (因子图+iSAM2)       │
+          └────────► DBoW2 回环候选 ──────► ICP 验证与全局因子图 ◄─┘
+</code></pre>
+<h2>3. FAST-LIVO 与 FAST-LIVO2：共享体素地图的直接法 ESIKF</h2>
+<p>与 LVI-SAM 仍保留视觉角点提取+描述+两个子系统各自维护的思路不同，港大 MaRS Lab 提出的 <a href="../#/papers?kind=paper&amp;target=pub-fast-livo-2022">FAST-LIVO</a>（ICRA 2022）和升级版 <a href="../#/papers?kind=paper&amp;target=pub-fast-livo2-2024">FAST-LIVO2</a>（IEEE T-RO 2024）沿袭了 <a href="../#/papers?kind=paper&amp;target=paper-38">FAST-LIO2</a> 的**直接法 + 误差状态迭代卡尔曼滤波（ESIKF）**哲学：</p>
+<h3>3.1 核心架构差异</h3>
+<ul>
+<li><strong>彻底抛弃视觉角点与描述子</strong>：FAST-LIVO 直接从共享的激光体素地图中选取与图像平面重合的 3D 点，在图像金字塔上构建 <strong>Sparse-Direct 光度误差</strong>（图像块 Patch 之间的灰度/RGB 差异），直接参与状态更新。</li>
+<li><strong>单统一状态向量与顺序更新（FAST-LIVO2）</strong>：
+在 FAST-LIVO2 中，IMU 预测后，系统在同一误差状态 <code>δx</code> 上<strong>顺序执行（Sequential Update）<strong>激光点到面更新与视觉块光度更新，避免了将不同量纲的大矩阵拼接求逆带来的开销；同时在状态中显式联合估计</strong>相机实时曝光时间（exposure time）</strong>，防止自动曝光引发光度跳变导致直接法崩溃。</li>
+<li><strong>平面先验引导与按需体素射线投射（On-Demand Raycasting）</strong>：
+FAST-LIVO2 从局部平面几何先验构造图像块朝向，使跨视角仿射畸变显著减小；并通过按需体素网格查询实时生成带颜色的高精度稠密点云（可直接导出供 3D Gaussian Splatting 或 Mesh 重建使用）。</li>
+</ul>
+<h3>3.2 数学表达对比</h3>
+<p>以单帧联合估计误差状态 <code>δx = [δR, δp, δv, δb_g, δb_a, δτ_exp]^T</code> 为例：</p>
+<p><strong>1. 激光点到面残差（与 FAST-LIO2 同构）</strong>：</p>
+<pre><code class="language-text">r_L(x_k, p_i) = u_i^T · ( T_{W,I_k} · T_{I,L} · p_i - q_i )
+其中 u_i 为地图局部平面单位法向量，q_i 为平面上一点
+</code></pre>
+<p><strong>2. 视觉直接法块光度残差（FAST-LIVO2）</strong>：
+对于从地图选取并已赋参考图像块 <code>I_ref</code> 的 3D 地图点 <code>P_j</code>（附局部平面法向量），投影到当前相机帧图像 <code>I_cur</code>：</p>
+<pre><code class="language-text">r_V(x_k, P_j) = (I_cur( π(T_{C,I} · T_{I_k,W} · P_j) ) - τ_k · I_ref(P_j))
+联合卡尔曼测量更新：在流形切空间上依次迭代更新，或等价最小化：
+min_{δx} ||δx||²_{P^(-1)} + Σ ||r_L||²_{R_L^(-1)} + Σ ||r_V||²_{R_V^(-1)}
+</code></pre>
+<p>其中曝光比例项 <code>τ_k</code> 与状态同步更新，使直接法能够在户外顺光/逆光切换下保持稳定。</p>
+<h2>4. 系统维度横评与选型指南</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>LVI-SAM (<code>2104.10831</code>)</th>
+<th>FAST-LIVO (<code>2203.00893</code>)</th>
+<th>FAST-LIVO2 (<code>2408.14035</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>后端估计框架</strong></td>
+<td>双子系统紧耦合 + GTSAM/iSAM2 因子图</td>
+<td>单 ESIKF 联合观测更新</td>
+<td>单 ESIKF 顺序更新（Sequential）</td>
+</tr>
+<tr>
+<td><strong>视觉前端形态</strong></td>
+<td>特征点光流跟踪（VINS-Mono 式）</td>
+<td>稀疏直接法（图像块光度误差）</td>
+<td>平面先验引导直接法 + 曝光时间估计</td>
+</tr>
+<tr>
+<td><strong>闭环与全局优化</strong></td>
+<td>完整 SLAM（含 DBoW2+ICP 全局闭环）</td>
+<td>里程计（无内置全局闭环）</td>
+<td>里程计（侧重高频无闭环精度与稠密着色建图）</td>
+</tr>
+<tr>
+<td><strong>开源协议</strong></td>
+<td>BSD-3-Clause</td>
+<td>GPLv2</td>
+<td>GPLv2（商业授权需联系作者）</td>
+</tr>
+<tr>
+<td><strong>典型场景强项</strong></td>
+<td>需长期大环路闭环的室外/园区巡检</td>
+<td>算力受限平台上的退化环境</td>
+<td>纹理丰富、光照变化剧烈的机载彩色三维建图</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>注</strong>：FAST-LIVO / FAST-LIVO2 主体定位是<strong>紧耦合里程计（Odometry）</strong>，在无额外回环模块时存在长程微小漂移累积；LVI-SAM 则是包含完整全局闭环的 <strong>SLAM</strong> 系统。评测时需区分 VO/LIO 序列与带闭环 SLAM 的 ATE 口径。</p>
+</blockquote>
+<h2>5. 工程适用条件、标定门槛与风险</h2>
+<p>三传感器紧耦合系统的最大失败原因往往不是算法本身，而是<strong>时空标定与同步</strong>：</p>
+<ol>
+<li><strong>时间同步误差</strong>：LiDAR、相机与 IMU 必须具备硬件级 PPS/触发同步（同步误差建议 <code>&lt; 1 ms</code>）。若依靠软件时间戳对齐且机器人做高角速度机动，直接法块投影会瞬间错位，造成滤波发散。</li>
+<li><strong>六自由度外参标定</strong>：不仅要标定 <code>T_{IMU, LiDAR}</code>，还必须精准标定 <code>T_{LiDAR, Camera}</code>（包括相机内参 <code>K</code> 与畸变系数），微小像素重投影偏移都会破坏 FAST-LIVO2 的直接法灰度匹配与 LVI-SAM 的深度关联。</li>
+<li><strong>卷帘快门（Rolling Shutter）与运动模糊</strong>：普通低成本工业相机若非全局快门，高速振动下会产生果冻效应，极易污染紧耦合估计。</li>
+<li><strong>安全控制边界</strong>：多传感器 SLAM 输出的定位与三维地图用于感知与规划参考，不得绕过工业机器人的安全控制器、防碰撞急停回路与硬件限位。</li>
+</ol>
+<h2>6. 与已有知识内容的关系</h2>
+<ul>
+<li>上游对比：<a href="../posts/fast-lio2-vs-lio-sam-math-architecture.html" class="wikilink" data-wikilink="post:fast-lio2-vs-lio-sam-math-architecture">FAST-LIO2 与 LIO-SAM 对比</a> 与 <a href="../posts/orb-slam3-vins-mono-visual-inertial.html" class="wikilink" data-wikilink="post:orb-slam3-vins-mono-visual-inertial">ORB-SLAM3 与 VINS-Mono</a> 分别是 LIO 与 VIO 两条分支的理论基石。</li>
+<li>卡尔曼数学基础：可通过 <a href="../#/lab/kalman-filter">卡尔曼滤波与传感器融合实验室</a> 体验预测/更新分离、协方差传播与观测丢失退化。</li>
+<li>相机与外部坐标变换：<a href="../posts/visual-grasping-graspnet-anygrasp-hand-eye.html" class="wikilink" data-wikilink="post:visual-grasping-graspnet-anygrasp-hand-eye">手眼标定与机械臂抓取</a> 与 <a href="../#/lab/hand-eye-calibration">手眼标定实验室</a> 演示了刚体 <code>SE(3)</code> 外参求解逻辑。</li>
+</ul>
+<h2>7. 参考文献与原始链接</h2>
+<ol>
+<li>Shan T., Englot B., Ratti C., Rus D. <em>LVI-SAM: Tightly-coupled Lidar-Visual-Inertial Odometry via Smoothing and Mapping</em>. ICRA 2021. <a href="https://arxiv.org/abs/2104.10831" target="_blank" rel="noopener noreferrer">arXiv:2104.10831</a> | DOI: <code>10.1109/ICRA48506.2021.9561996</code> | <a href="../#/papers?kind=paper&amp;target=pub-lvi-sam-2021">站内论文条目</a> | <a href="https://github.com/TixiaoShan/LVI-SAM" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Zheng C., Zhu Q., Xu W., Liu X., Guo Q., Zhang F. <em>FAST-LIVO: Fast and Tightly-coupled Sparse-Direct LiDAR-Inertial-Visual Odometry</em>. ICRA 2022. <a href="https://arxiv.org/abs/2203.00893" target="_blank" rel="noopener noreferrer">arXiv:2203.00893</a> | <a href="../#/papers?kind=paper&amp;target=pub-fast-livo-2022">站内论文条目</a></li>
+<li>Zheng C., Xu W., Zou Z., et al. <em>FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry</em>. IEEE T-RO, 2024. <a href="https://arxiv.org/abs/2408.14035" target="_blank" rel="noopener noreferrer">arXiv:2408.14035</a> | <a href="../#/papers?kind=paper&amp;target=pub-fast-livo2-2024">站内论文条目</a> | <a href="https://github.com/hku-mars/FAST-LIVO2" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Xu W., Cai Y., He D., et al. <em>FAST-LIO2: Fast Direct LiDAR-inertial Odometry</em>. <a href="http://arxiv.org/abs/2107.06829" target="_blank" rel="noopener noreferrer">arXiv:2107.06829</a> | <a href="../#/papers?kind=paper&amp;target=paper-38">站内论文条目</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="fast-lio2-vs-lio-sam-math-architecture.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">FAST-LIO2与LIO-SAM的数学及系统架构对比</span></a>
+      <a class="post-nav-item post-nav-next" href="droid-slam-to-vggt-slam-learned-3d.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/lvi-sam-and-fast-livo2-tightly-coupled">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

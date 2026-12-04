@@ -1,34 +1,899 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 3,
+  "total": 54,
   "posts": [
+    {
+      "id": "3d-reconstruction-dust3r-mast3r-vggt",
+      "rel": "posts/3d-reconstruction-dust3r-mast3r-vggt.html",
+      "title": "从传统三维重建到VGGT：视觉几何基础模型",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "SLAM",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/3d-reconstruction-dust3r-mast3r-vggt.md",
+      "sourceSha256": "85609fc25cbad3923c92a841a3afc5f439132b974ea7c56d14d6d6fcbaa69d95",
+      "metaSha256": "712ee08adc6c92fcbc74b3e0d5f47ddcf29cc07ca2250c7a7f731aa927422f5a",
+      "htmlSha256": "da1264a228fcca34fc335c096b4186907ee764856e85a0c45ebe4481a7026193"
+    },
+    {
+      "id": "6d-grasp-detection-contact-graspnet-anygrasp",
+      "rel": "posts/6d-grasp-detection-contact-graspnet-anygrasp.html",
+      "title": "六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "机械臂",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/6d-grasp-detection-contact-graspnet-anygrasp.md",
+      "sourceSha256": "6608d50d4b6b6cb0ff828d97bcd6448fdb476738c9e319afd9285ed8d262b400",
+      "metaSha256": "ed6cc0ccba6d18b10bf66ae69421bd9d84797da58578d5382e3cefba5052ac73",
+      "htmlSha256": "f7eee87c01e33d13c3b6588f7dcc0ebfe0b943d95cbea06af86267bb965f57c9"
+    },
+    {
+      "id": "act-cvae-action-chunking",
+      "rel": "posts/act-cvae-action-chunking.html",
+      "title": "ACT 的 CVAE、动作分块与时序集成",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "深度学习",
+        "机械臂"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/act-cvae-action-chunking.md",
+      "sourceSha256": "dc14fa157c2dd87b2f0c5f90270b154e0ad72fd4d48db80be3fb28e383591eb8",
+      "metaSha256": "71cd552a8fbe30571db02f03cd2ccc9787a553eff58c0cd3917426ffc820f67d",
+      "htmlSha256": "b53741b635d1da7f916014fc4a4ae45cf66487c2a92ce6ff39a662d4f60cb34e"
+    },
+    {
+      "id": "action-generation-act-diffusion-flow",
+      "rel": "posts/action-generation-act-diffusion-flow.html",
+      "title": "ACT、Diffusion Policy与Flow Matching动作生成原理",
+      "date": "2026-11-29",
+      "tags": [
+        "VLA",
+        "具身智能",
+        "机械臂",
+        "深度学习"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/action-generation-act-diffusion-flow.md",
+      "sourceSha256": "cf74537c87b850d2a5ff33aa3d3c25d8bbf229bc1359759f84c1cae48ecd43ee",
+      "metaSha256": "f587b03985151ec3647ded104214dcb23312ca162d33208ae2f3bf1f1a999173",
+      "htmlSha256": "9ad990544cb7bd2f83af86428df678ad8c1099c7a5d1a6a67e7787678be1a26b"
+    },
+    {
+      "id": "arm-trajectory-planning",
+      "rel": "posts/arm-trajectory-planning.html",
+      "title": "机械臂轨迹规划简述：从多项式到优化方法",
+      "date": "2026-07-15",
+      "tags": [
+        "机械臂",
+        "运动控制",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/arm-trajectory-planning.md",
+      "sourceSha256": "beb40cbfc9c14a368388ac57b65e169007ae34bf551e34be4bbb86a1d0929c9e",
+      "metaSha256": "860b14f4489ebeea4806c9d1a1e445da49614c89a5d6364b1c76145de4d1948b",
+      "htmlSha256": "402d8f9faca5cf6a966a929689b7b7e667f30545504cbfa0f4976c0effb9909d"
+    },
+    {
+      "id": "behavior-cloning-dagger-imitation",
+      "rel": "posts/behavior-cloning-dagger-imitation.html",
+      "title": "Behavior Cloning、DAgger 与机器人模仿学习",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "机器学习"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/behavior-cloning-dagger-imitation.md",
+      "sourceSha256": "367dd7944b595330bcef5e4337d03e7789ae9af313fbacec289220afb341e635",
+      "metaSha256": "3774fdb88cbb523bd3cdf0de0bed7286b86270ab8fd2117e4855942c0a0e0e42",
+      "htmlSha256": "84156781cda26f4cd23c3d9e66259ba2979931e02a76935858ac9458dd992721"
+    },
+    {
+      "id": "camera-model-calibration-geometry",
+      "rel": "posts/camera-model-calibration-geometry.html",
+      "title": "相机模型、畸变与标定的数学原理",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "机械臂",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/camera-model-calibration-geometry.md",
+      "sourceSha256": "b3fcbb328c8a8c94ff16659163e47ed18bb509bcf7db730f5f0faf0b63d9d069",
+      "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
+      "htmlSha256": "12a5f18cdd6ec9804f3050fbbd7a3874f71086891c1fccec2a01d2318e32263b"
+    },
+    {
+      "id": "deep-learning-in-slam",
+      "rel": "posts/deep-learning-in-slam.html",
+      "title": "深度学习在SLAM中的应用",
+      "date": "2026-06-25",
+      "tags": [
+        "SLAM",
+        "深度学习",
+        "机器学习"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/deep-learning-in-slam.md",
+      "sourceSha256": "652b41c7f721b5359dd126e15282b7a2085f4cf8502e64413b2440799e38e5a8",
+      "metaSha256": "d733c36b57d2b5df0881f6ac27ee450c4ceeabf532b51e360b9272b3de4bbbb4",
+      "htmlSha256": "13df0c1c548daf3eabcf0b26d7598005dbc6e208e64d7d21e25d6fbf0975f071"
+    },
+    {
+      "id": "depth-anything-metric-depth-estimation",
+      "rel": "posts/depth-anything-metric-depth-estimation.html",
+      "title": "Depth Anything与度量深度估计：从二维图像恢复空间距离",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "三维视觉",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/depth-anything-metric-depth-estimation.md",
+      "sourceSha256": "8aeae47cce89d7111a863f9874e73094e39f1aac13322fb1714a427c6a0d71e4",
+      "metaSha256": "9528f9d2b0455fed87c64d9fb68892f1925185fa4301a7e7c34a773274cdbc3a",
+      "htmlSha256": "2bf66a4c6a9c7d0878ce665ff6861075f4a7096d72db8112571a21655cc13497"
+    },
+    {
+      "id": "diffusion-policy-training",
+      "rel": "posts/diffusion-policy-training.html",
+      "title": "Diffusion Policy 的数学原理与训练实现",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "深度学习"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/diffusion-policy-training.md",
+      "sourceSha256": "a65cacfe2edf9a4aec6a993b24181d47580ca452579c328cedd1d0531df5d132",
+      "metaSha256": "6a01be79dc48427c0c66a01c73861949ce401cc318f55b4f154063d13d97a96b",
+      "htmlSha256": "1b5d5eb894eda08ba7bd85dffe30937554e33f786946702b1b02519d6ffbc1d7"
+    },
+    {
+      "id": "digital-twin-manufacturing",
+      "rel": "posts/digital-twin-manufacturing.html",
+      "title": "数字孪生在产线中的应用：不只是好看的3D",
+      "date": "2026-05-15",
+      "tags": [
+        "智能制造",
+        "产线",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/digital-twin-manufacturing.md",
+      "sourceSha256": "0d5f9ae9af62bb56df0f75192d28663d744faba403d1e3348dd29c0f78488522",
+      "metaSha256": "373aa1a763aa04cf5429ae376ddeb924dba8bf42739e7532b13bc86f07725d24",
+      "htmlSha256": "16678af51f92870deda338146a3e27f7661400d32977b92f49248b8b5a6848d4"
+    },
+    {
+      "id": "droid-slam-to-vggt-slam-learned-3d",
+      "rel": "posts/droid-slam-to-vggt-slam-learned-3d.html",
+      "title": "从DROID-SLAM到VGGT-SLAM：学习型三维空间感知",
+      "date": "2026-11-21",
+      "tags": [
+        "SLAM",
+        "深度学习",
+        "机器学习",
+        "机器人"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/droid-slam-to-vggt-slam-learned-3d.md",
+      "sourceSha256": "af71aaf4eec678d7b20ab00a72841b35352ff6540e21b7fe81945de1ac50aa8e",
+      "metaSha256": "3a43b4aa103c09a3a129637fc87dd2537a804025784a8e02d729c5a76778f60a",
+      "htmlSha256": "9ec218050d890021e7eab0661494464510aaf02b19b633cb3eb09176e2545993"
+    },
+    {
+      "id": "embodied-ai-notes",
+      "rel": "posts/embodied-ai-notes.html",
+      "title": "具身智能：让AI真正\"住进\"物理世界",
+      "date": "2026-08-09",
+      "tags": [
+        "具身智能",
+        "AI",
+        "机器人"
+      ],
+      "series": "",
+      "source": "data/posts/embodied-ai-notes.md",
+      "sourceSha256": "7f00ec36a528035395d332668bae41a08d73793ce01ef7ebfc0c074b40412edd",
+      "metaSha256": "6a9e7d95dda401e07e2f9e07419b161e850893aa5798b72cb266c451f11102d3",
+      "htmlSha256": "12e98af51b37a627c234a237d5f87f68ad25eef155da686a7810845967a33e37"
+    },
+    {
+      "id": "evaluating-vla-benchmarks-generalization-real-robot",
+      "rel": "posts/evaluating-vla-benchmarks-generalization-real-robot.html",
+      "title": "如何正确评价VLA：Benchmark、泛化与真实机器人验证",
+      "date": "2026-11-26",
+      "tags": [
+        "VLA",
+        "具身智能",
+        "机器人",
+        "智能制造"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/evaluating-vla-benchmarks-generalization-real-robot.md",
+      "sourceSha256": "fdb43252bb4a3db81f956a08d25c424d6f6bcfc772cb2470c652cdbe5413df2b",
+      "metaSha256": "17bddd235607414e12f97bb2e5e4b68ce80d23c847a06ad9db1574bcb3ae90d4",
+      "htmlSha256": "48be3d9246ff4e8c6de5a384378e9fd5d7b44824c9929789b5029c1eef820609"
+    },
+    {
+      "id": "fast-lio2-vs-lio-sam-math-architecture",
+      "rel": "posts/fast-lio2-vs-lio-sam-math-architecture.html",
+      "title": "FAST-LIO2与LIO-SAM的数学及系统架构对比",
+      "date": "2026-11-23",
+      "tags": [
+        "SLAM",
+        "机器人",
+        "运动控制",
+        "技术笔记"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/fast-lio2-vs-lio-sam-math-architecture.md",
+      "sourceSha256": "6f7a37ccd374001fe0ca5e1bf4153ead1fe52a659528add8633ad86a21d908ce",
+      "metaSha256": "df17af3580f5fb6336219cf19675f257d974cf9eb8e263499812a0655766fec3",
+      "htmlSha256": "882e38a25e036ec623d3a92b22c9ec158654820866d795f907994519de455635"
+    },
+    {
+      "id": "flow-matching-robot-actions",
+      "rel": "posts/flow-matching-robot-actions.html",
+      "title": "Flow Matching 的连续向量场与机器人动作生成",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "深度学习",
+        "VLA"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/flow-matching-robot-actions.md",
+      "sourceSha256": "faf298cbbe58ba8db8913c385649119115faeee7e1e4f43c2d591430ad728e0f",
+      "metaSha256": "2a1fd6b79a5d425ff4e7bbf9f8a02eb4dbd870a805e632bf0cba0e527027a3a3",
+      "htmlSha256": "b5895ffc0ac9e40a6d555428c6395e055772dd2755c7ac2a9692a5d523cc98ed"
+    },
+    {
+      "id": "force-compliance-control",
+      "rel": "posts/force-compliance-control.html",
+      "title": "机械臂力控与柔顺控制：从阻抗控制到导纳控制",
+      "date": "2026-06-01",
+      "tags": [
+        "机械臂",
+        "运动控制",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/force-compliance-control.md",
+      "sourceSha256": "eb0b6aee2ba20471277066b0d7728b19cd704f70b156a791bf9a78fa045af6a8",
+      "metaSha256": "e9aff4f98716c1fb2114fd1eec73849728f9fdae34439ab7d3495f19cb3f0a2b",
+      "htmlSha256": "1a0fafee8c9ebc3f90e2c7068b3a7e09b2a943e859c9e3fe8b77a7572f619df2"
+    },
+    {
+      "id": "industrial-protocols-notes",
+      "rel": "posts/industrial-protocols-notes.html",
+      "title": "工业通信协议实战笔记：OPC UA、Modbus与Profinet",
+      "date": "2026-06-15",
+      "tags": [
+        "智能制造",
+        "产线",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/industrial-protocols-notes.md",
+      "sourceSha256": "ba2a485918802ea8c30552c6ee29d1a6313e1ea6d187973a4476860c5cd5904f",
+      "metaSha256": "70b89c1c29cfff8184d5cb24e1937af3615cde1c001a8eade8d3599beafc0c2f",
+      "htmlSha256": "4d684e7820e88d9e55b0dc58ccacf9df43faa9cc1b69330ce1b3ad81088f3d76"
+    },
+    {
+      "id": "iql-cql-offline-robot-rl",
+      "rel": "posts/iql-cql-offline-robot-rl.html",
+      "title": "IQL、CQL 与离线机器人强化学习",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "强化学习",
+        "机器学习"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/iql-cql-offline-robot-rl.md",
+      "sourceSha256": "5207490945c06e4b459d8eaa41ddf3fb09caae200c1ef81e2c77db8d2f594796",
+      "metaSha256": "ccd5bab63073b27fd97f22a62d94e7d530ff67f5f009f9e7f710152731f00c9f",
+      "htmlSha256": "608bffc0736fd067242adb91cd23e8d19a88394b159204e402ec58c5342c067a"
+    },
+    {
+      "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+      "rel": "posts/lvi-sam-and-fast-livo2-tightly-coupled.html",
+      "title": "LVI-SAM与FAST-LIVO2：多传感器紧耦合",
+      "date": "2026-11-22",
+      "tags": [
+        "SLAM",
+        "机器人",
+        "技术笔记"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/lvi-sam-and-fast-livo2-tightly-coupled.md",
+      "sourceSha256": "7767ab4b2963150ef6ecc8f9c2eec0858655085fa1cd6520986b235d6f46b161",
+      "metaSha256": "9c1854573370b207582a8a79fae1e469620a7542d937ca3420e4ae084df7dbda",
+      "htmlSha256": "799ab4771cfe5915eacc9aaa2135b36f7e7e7d282a2383bfd45f64ffefa17656"
+    },
+    {
+      "id": "ml-fundamentals-overview",
+      "rel": "posts/ml-fundamentals-overview.html",
+      "title": "机器学习入门：从线性回归到深度学习",
+      "date": "2026-08-10",
+      "tags": [
+        "机器学习",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/ml-fundamentals-overview.md",
+      "sourceSha256": "0ba051c623dfee510e5772fdec9ff4d325bdba051220e8f581666dc0d0e9298c",
+      "metaSha256": "02cf1f0d2aa9a7feed696ff13ba52dfc90cf0035aae69e408bbf5936adf29cca",
+      "htmlSha256": "85d763d87560aa546d4cccc5578991fa97181fdf7cfe9aa1d940d2d8e4f194cf"
+    },
+    {
+      "id": "object-6d-pose-estimation-foundationpose",
+      "rel": "posts/object-6d-pose-estimation-foundationpose.html",
+      "title": "六自由度物体位姿估计：从PnP到FoundationPose",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "三维视觉",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/object-6d-pose-estimation-foundationpose.md",
+      "sourceSha256": "a283591fcdf6cef848d97d50de8dccb726e95ebc04ee6242ffc402cc9e46aa74",
+      "metaSha256": "7a2272617b254fbc3b351f3c745e367ff23d6ea4a1ba43f6bc9bbb40d75aad50",
+      "htmlSha256": "15163d20d93c9bc7c91ce71e71ea29c3f21008510a25192eda88adb58db431c9"
+    },
+    {
+      "id": "object-detection-yolo-to-grounding-dino",
+      "rel": "posts/object-detection-yolo-to-grounding-dino.html",
+      "title": "从YOLO到Grounding DINO：目标检测与开放词汇识别",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "深度学习",
+        "具身智能",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/object-detection-yolo-to-grounding-dino.md",
+      "sourceSha256": "cfd20cc4376335a5b9a3d668283113d532224a2ef5a0a61fe08f1e2aa67bb390",
+      "metaSha256": "2a1156893756af7b23e6c6e5a12bf1a1ddc5ce4ef9c4a6381a8be716e51a472d",
+      "htmlSha256": "24f6cc254d48661d76e024d16092fecb595c404094ca4e806980649a65ee003d"
+    },
+    {
+      "id": "open-vocabulary-robotic-manipulation",
+      "rel": "posts/open-vocabulary-robotic-manipulation.html",
+      "title": "开放词汇机器人操作：从视觉语言感知到任务级抓取",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "VLA",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/open-vocabulary-robotic-manipulation.md",
+      "sourceSha256": "c9ca86d966139cc66452cf3bb9ff194eccc20278b44227097b29db702b886084",
+      "metaSha256": "73321fed80b0702a7b4110035438f63de5d7cded4606dd9d3cafd8b6af7894b6",
+      "htmlSha256": "3edea4ae349135f422ba949e8644a2d97377f520c38aedd359ffc0266e6cad5c"
+    },
+    {
+      "id": "orb-slam3-vins-mono-visual-inertial",
+      "rel": "posts/orb-slam3-vins-mono-visual-inertial.html",
+      "title": "ORB-SLAM3、VINS-Mono与视觉惯性定位",
+      "date": "2026-11-24",
+      "tags": [
+        "SLAM",
+        "机器人",
+        "技术笔记"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/orb-slam3-vins-mono-visual-inertial.md",
+      "sourceSha256": "e1a2148bc06167ef3825fcbff8823c1964920d7d34ee09951f1fd9163a7d183e",
+      "metaSha256": "db32bade4efb32a6c79e3fda1a347198138677e7eddda10e143eae96a80026cd",
+      "htmlSha256": "5ff51a9a3f88e982fb99aa0b58342e412db889763f61270ecccd42f51c231f18"
+    },
+    {
+      "id": "planar-grasp-detection-ggcnn-grconvnet",
+      "rel": "posts/planar-grasp-detection-ggcnn-grconvnet.html",
+      "title": "平面机器人抓取检测：GG-CNN与GR-ConvNet",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "机械臂",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/planar-grasp-detection-ggcnn-grconvnet.md",
+      "sourceSha256": "1d3f037ca5bed01b7833c3773d365de1abaa88f0dec58285bc43a4c3eea30139",
+      "metaSha256": "75d6adff0a7042d907d3aa0f690df994570056ce9c96a2742d085c8c30873252",
+      "htmlSha256": "dd3b886ce6868ac644901f30847d40f55992368bafc6f9e3c66b4519102c66df"
+    },
+    {
+      "id": "ppo-sac-robot-reinforcement-learning",
+      "rel": "posts/ppo-sac-robot-reinforcement-learning.html",
+      "title": "PPO、SAC 与机器人强化学习",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "强化学习",
+        "运动控制"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/ppo-sac-robot-reinforcement-learning.md",
+      "sourceSha256": "78ad6476cfad5104e48b18bd680212a5b8350681ed4cff3dbc55a5de2deb3ce6",
+      "metaSha256": "18045891e4714d0055b9874dcf467982d84789f7f6a19f1b5126922882175e67",
+      "htmlSha256": "73ad94a37debc745259e7c2c8194c2d41d40a5782b788ddb298858e46bbdbe64"
+    },
+    {
+      "id": "rgbd-pointcloud-open3d-processing",
+      "rel": "posts/rgbd-pointcloud-open3d-processing.html",
+      "title": "RGB-D点云处理与Open3D：从深度图到三维几何分析",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "机械臂",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/rgbd-pointcloud-open3d-processing.md",
+      "sourceSha256": "4a5fb62397afd6e872ed8e64008b3fdc26451fd98bd880a6a2aac29a9d479818",
+      "metaSha256": "cdeb8dcfe83f9b95c00d75b9b0851cec1c58e689ddca35d1ab687ee2ce17b1f6",
+      "htmlSha256": "fab8bffe569c3461e05d996170042334d921b0465bd5c014bc1ebde3449fd8b0"
+    },
+    {
+      "id": "rl-from-mdp-to-ppo",
+      "rel": "posts/rl-from-mdp-to-ppo.html",
+      "title": "强化学习入门：从MDP到PPO",
+      "date": "2026-08-03",
+      "tags": [
+        "强化学习",
+        "机器学习",
+        "技术笔记"
+      ],
+      "series": "强化学习系列",
+      "source": "data/posts/rl-from-mdp-to-ppo.md",
+      "sourceSha256": "98ba3f1f9a2a147158adc85b0e9972181ea5e9f68bf54cf077d60b5c5b17c97f",
+      "metaSha256": "0f22964c910f563e3edfe17243a5b05b2a3537256f0c8d3d111779070e1dc577",
+      "htmlSha256": "386411f391e3126e31a382be95741957a4c88075c7887edb13221298888b81fb"
+    },
+    {
+      "id": "rl-robot-control",
+      "rel": "posts/rl-robot-control.html",
+      "title": "强化学习在机器人控制中的应用",
+      "date": "2026-07-20",
+      "tags": [
+        "强化学习",
+        "机器人",
+        "技术笔记"
+      ],
+      "series": "强化学习系列",
+      "source": "data/posts/rl-robot-control.md",
+      "sourceSha256": "3a5f52c6aedd0f221cc08c3e7da58a655250c29b6a801cee56a361a7239308b3",
+      "metaSha256": "f233761c3a9b833055662319d72f8dfc08ab4dcf9f557ba7e499e111836bdee8",
+      "htmlSha256": "743742cc8fa0d4d624ef201d059178a52a5c42c3257df91227415fe3f936df3b"
+    },
+    {
+      "id": "robot-grasping-survey",
+      "rel": "posts/robot-grasping-survey.html",
+      "title": "机械臂抓取技术：从解析法到学习方法",
+      "date": "2026-07-10",
+      "tags": [
+        "机械臂",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/robot-grasping-survey.md",
+      "sourceSha256": "99ae6229681df568186e9bece3e2c04339a85978b18d77eabd197c522038ea5c",
+      "metaSha256": "d02432b88dd474eccdfeafef05ceabfe594bd85e21ba2d0a0e1477a30a5874b1",
+      "htmlSha256": "ddb3916ba6e8734ceeb991c5857b5ec0581d12f947d60d65083159451eea2b73"
+    },
+    {
+      "id": "robot-learning-end-to-end-case",
+      "rel": "posts/robot-learning-end-to-end-case.html",
+      "title": "从数据采集到部署验证的机器人学习工程案例",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "机械臂",
+        "智能制造"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/robot-learning-end-to-end-case.md",
+      "sourceSha256": "f01f5576ffdcbad1d56b56a5a489fbebd0716c08ec74ed11b49080a5449d33d5",
+      "metaSha256": "483be68514792ad19b62baac4c893fb61af8dbf50eeeaf0bc587beb421ea657d",
+      "htmlSha256": "05d8d99e9b790d99750eb353189b4c9491a59e96cf3a33826fe739627b681a5b"
+    },
     {
       "id": "robot-perception-manipulation-panorama",
       "rel": "posts/robot-perception-manipulation-panorama.html",
       "title": "机器人视觉感知系统全景：从图像到物理动作",
       "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "机械臂",
+        "具身智能",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
       "source": "data/posts/robot-perception-manipulation-panorama.md",
       "sourceSha256": "84c3a5c762ef46858e7d26fe932e64ad6497c49dedc9e29f3f852a08d9f0a816",
-      "htmlSha256": "f8caa136afff1a6b9099616d2cebed3b1b942a81fd2bb38a8c582f51d2c3534b"
+      "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
+      "htmlSha256": "56d7687a824c46ea93b5ac8b28a999b94f0b9ed24e7fd510783d5c9b6106023e"
+    },
+    {
+      "id": "robot-policy-inference-deployment",
+      "rel": "posts/robot-policy-inference-deployment.html",
+      "title": "机器人策略实时推理、部署与失效检测",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "VLA",
+        "运动控制"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/robot-policy-inference-deployment.md",
+      "sourceSha256": "65c865af52ec2ed16d61851c734f126b10b13fb28389b3050142dfcead003eed",
+      "metaSha256": "ded7cdac47488fe091fc10a80c86fb5a525e647b7fbd3d3171f842f3db808d3a",
+      "htmlSha256": "d5e948f7db3863127d5d2220e19327648ca182bed64ee2a4b4e8232fdd786852"
     },
     {
       "id": "robot-policy-learning-roadmap",
       "rel": "posts/robot-policy-learning-roadmap.html",
       "title": "机器人策略学习技术全景与学习路线",
       "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "深度学习",
+        "强化学习"
+      ],
+      "series": "机器人学习与策略训练系列",
       "source": "data/posts/robot-policy-learning-roadmap.md",
       "sourceSha256": "b276a8089abe4b89f66157aecc5faed18cbccbb3f2ecdef30551dce3edc04f6a",
-      "htmlSha256": "29ec9de728eb7986c0d145259eff4975b9c990e424f2f7eed1929e4389ed61de"
+      "metaSha256": "8dc421fb313e3d7f4876f256239950508698d171cc3c2a23b4452d15a61aa490",
+      "htmlSha256": "87e3cc4211c83dbc8022ca90da3d88d9ba6439011f2280cb1009962a1af14fb3"
+    },
+    {
+      "id": "robot-teleoperation-demonstration-pipeline",
+      "rel": "posts/robot-teleoperation-demonstration-pipeline.html",
+      "title": "机器人遥操作、示教数据采集与数据处理",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "机械臂",
+        "技术笔记"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/robot-teleoperation-demonstration-pipeline.md",
+      "sourceSha256": "e3d8f42ffe6c41ba34bd0ef662178cfbc98f3199db5b5d7678609f5c17998b5c",
+      "metaSha256": "ce3f355e402d79553806b2357111317435e3fda5a11ad6b4fc64ead7e8e3beb4",
+      "htmlSha256": "b47beb4e99e15614a3480a1c304053b8310380c392936561e800c0f8f12dcd80"
+    },
+    {
+      "id": "robot-training-data-oxe-droid-lerobot",
+      "rel": "posts/robot-training-data-oxe-droid-lerobot.html",
+      "title": "机器人训练数据体系：Open X-Embodiment、DROID与LeRobot",
+      "date": "2026-11-27",
+      "tags": [
+        "VLA",
+        "具身智能",
+        "机器人",
+        "技术笔记"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/robot-training-data-oxe-droid-lerobot.md",
+      "sourceSha256": "f9a4f3814bd62622038d729fbbc2ec8d4d90a0e47c01f10052f0f56e504d7c02",
+      "metaSha256": "113a3b3177b7d0a357bae2eb07e98252f7efabe1cc04e14de5f830173d919d95",
+      "htmlSha256": "d0aa188dd3891ab3b21d750c157e1d214a3e7442003630eb9764e876610deb24"
+    },
+    {
+      "id": "robot-visual-grasping-ur5-system-design",
+      "rel": "posts/robot-visual-grasping-ur5-system-design.html",
+      "title": "视觉抓取系统工程实践：UR5、固定相机与闭环执行",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "机械臂",
+        "运动控制",
+        "智能制造"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/robot-visual-grasping-ur5-system-design.md",
+      "sourceSha256": "93cb74e7b3d9629eabeb3e9db5c2741ded24657ab08a50deca2bcf82e97e0df6",
+      "metaSha256": "1bb734a1b5fde9f12c6f0da1264d100cc5ebd6cb053eee5c826d0846ac4c2e79",
+      "htmlSha256": "cc8bff518195b21d03c714c28b9f1913bee8edb1eac521bd67b7fba9006711ab"
     },
     {
       "id": "robotics-embodied-ai-panorama",
       "rel": "posts/robotics-embodied-ai-panorama.html",
       "title": "机器人技术全景：从传统控制到具身智能",
       "date": "2026-12-01",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "VLA",
+        "SLAM",
+        "技术笔记"
+      ],
+      "series": "机器人与具身智能系列",
       "source": "data/posts/robotics-embodied-ai-panorama.md",
       "sourceSha256": "f554255aef7ec4746be1eac1274cef622cb51bc74baeeb31fbbf4f693b05e656",
-      "htmlSha256": "077ab2b6d401d8a0a5713d279ba1c20d460bc5f18f1a0f3e246818eb2925d4ea"
+      "metaSha256": "e15b0e7f51dbe5c540d62cc7410c5b7774f30d671b6294eee24eaf79bce18334",
+      "htmlSha256": "25b56c4ad6d525463c7ad306f146341540a350669e449574a1fd1e7c92a3d664"
+    },
+    {
+      "id": "robotics-textbook-notes",
+      "rel": "posts/robotics-textbook-notes.html",
+      "title": "读书笔记：《机器人学导论》前三章重点梳理",
+      "date": "2026-05-30",
+      "tags": [
+        "读书笔记",
+        "机器人",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/robotics-textbook-notes.md",
+      "sourceSha256": "cbbb587673e3c9c6a5a98019fba8c2b69ccef47b1c9da948fb631d7226fd7be1",
+      "metaSha256": "5e78d57bcfbf4ae6cd565a42d564296e52dba0f505cc6e1dada5fc69fb2f9cda",
+      "htmlSha256": "abcd189ac3bf860b7cba316588a5fa8d510b9309d2bb466e5530e3627970f6eb"
+    },
+    {
+      "id": "segment-anything-sam-to-sam3",
+      "rel": "posts/segment-anything-sam-to-sam3.html",
+      "title": "从SAM到SAM 3：提示分割、视频跟踪与概念感知",
+      "date": "2026-12-02",
+      "tags": [
+        "机器人",
+        "深度学习",
+        "具身智能",
+        "技术笔记"
+      ],
+      "series": "机器人视觉与操作系列",
+      "source": "data/posts/segment-anything-sam-to-sam3.md",
+      "sourceSha256": "5cf481f0288066cdd08eb0043fdabf1d17ef20cb27d4d5fc4127cd34a63b734f",
+      "metaSha256": "741d6c9d6e581509da3ed9518ee7d668f78638ac8b7c7a1401e9095ebe7aa476",
+      "htmlSha256": "ab6837a159d418bbaf2b328b77b78b1b70bb0f759eb6fd9c8c1dc567ba188b62"
+    },
+    {
+      "id": "shenzhen-weekend",
+      "rel": "posts/shenzhen-weekend.html",
+      "title": "深圳周末好去处：我的私藏清单",
+      "date": "2026-06-08",
+      "tags": [
+        "生活",
+        "深圳",
+        "随笔"
+      ],
+      "series": "",
+      "source": "data/posts/shenzhen-weekend.md",
+      "sourceSha256": "4039de0df6b2566e2cb284bd153c0fd6c7995a5f9f7e69401b6d471d7145bf35",
+      "metaSha256": "c9581af31d7dc16c0e1e15513c3c0d9befb2666964dd35c5e020cdbadf50368d",
+      "htmlSha256": "2134bb2fa30bc27a56266dad67bfb6467e20278a379f0f4ad29b2cc4946aa4e3"
+    },
+    {
+      "id": "sim-to-real-gap",
+      "rel": "posts/sim-to-real-gap.html",
+      "title": "Sim-to-Real Gap：具身智能落地的最后一公里",
+      "date": "2026-08-05",
+      "tags": [
+        "具身智能",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "",
+      "source": "data/posts/sim-to-real-gap.md",
+      "sourceSha256": "df0d70d40420f5b9ba1823af8af30a52e5028c0a17e7d759c412b248c2488c07",
+      "metaSha256": "5a396ca1d4f05e35701a439d0febc04a254799f7b6d0fd91def17aaee4933053",
+      "htmlSha256": "ca77320919348ea9672147bbead6c262ec7c4bba14321bb7c2202ca3b740ac00"
+    },
+    {
+      "id": "sim-to-real-randomization-system-identification",
+      "rel": "posts/sim-to-real-randomization-system-identification.html",
+      "title": "Sim-to-Real 的域随机化与系统辨识",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "强化学习",
+        "运动控制"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/sim-to-real-randomization-system-identification.md",
+      "sourceSha256": "bbc9f9674485ba8dd1780ccd7c7a8a72c9941c822a00489ac830534d187c9e6c",
+      "metaSha256": "5d2c20d132f5a6514852c9b059b5b9ae954ffb570084797e55d0021b3016aeab",
+      "htmlSha256": "a40064817dac3f77f5a965d1ae9ef500ed373580c8f6e3d2e5f61413418f2c45"
+    },
+    {
+      "id": "slam-overview-filtering-to-graph",
+      "rel": "posts/slam-overview-filtering-to-graph.html",
+      "title": "SLAM技术全景：从滤波到图优化",
+      "date": "2026-07-28",
+      "tags": [
+        "SLAM",
+        "机器人",
+        "技术笔记"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/slam-overview-filtering-to-graph.md",
+      "sourceSha256": "307e7df4e5d525adea2250c5a4d19b13cfdb992e5ef0fe40b9a74234dbeb00bb",
+      "metaSha256": "731a044618c4cc97e1855c2e3b4fa29e97cfde3f8b982423fda32fa17d360453",
+      "htmlSha256": "535569789c797f10ac8777403992e3a6347fddf071b2fb21be014f8d03bbdb43"
+    },
+    {
+      "id": "smart-production-line",
+      "rel": "posts/smart-production-line.html",
+      "title": "从传统产线到智能产线：我做产线智能化三年的总结",
+      "date": "2026-06-20",
+      "tags": [
+        "智能制造",
+        "产线",
+        "随笔"
+      ],
+      "series": "",
+      "source": "data/posts/smart-production-line.md",
+      "sourceSha256": "5caa6a5743a984224b574e14e112c786e670f5a0529c12c04a194ee9d4aba797",
+      "metaSha256": "b5fa20333a6b1bf3699714d44942acc8413364069ddd0e9760c267d71559d90a",
+      "htmlSha256": "8847ed486fb7ad17888f64b8f4bf276ec649d6dfe32cae85cd0002a95ce26cd5"
+    },
+    {
+      "id": "visual-grasping-graspnet-anygrasp-hand-eye",
+      "rel": "posts/visual-grasping-graspnet-anygrasp-hand-eye.html",
+      "title": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定",
+      "date": "2026-11-20",
+      "tags": [
+        "机械臂",
+        "具身智能",
+        "深度学习",
+        "运动控制"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/visual-grasping-graspnet-anygrasp-hand-eye.md",
+      "sourceSha256": "4d91630e67294a3df23e0b35f894ad52f83b2137506f5bf73ea00ba32ea4ca53",
+      "metaSha256": "18fa9ef5229c5f411e60351a20d315a77255af410bde79b55f017c4fdcbc9e97",
+      "htmlSha256": "f29e9f71efc2e7409a42b791c2670de47f4cab2a41945689d6c4d1f3aeaf955f"
+    },
+    {
+      "id": "visual-slam-frontend",
+      "rel": "posts/visual-slam-frontend.html",
+      "title": "视觉SLAM前端：特征提取与匹配",
+      "date": "2026-07-05",
+      "tags": [
+        "SLAM",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "SLAM 技术系列",
+      "source": "data/posts/visual-slam-frontend.md",
+      "sourceSha256": "ab60ac8778100dc32f785ed57c1f672ddc937f4a25e5f24bf2228713b78ddfc4",
+      "metaSha256": "2f9c43cd3a833cbc891ad49d084a89193d7cd1bcfb8bb977e424da8be8737f30",
+      "htmlSha256": "ab7a9cf9363fdce56796ce3326c870c416e26da123db713e02574aff420d2084"
+    },
+    {
+      "id": "vla-architecture-vision-llm-action-head",
+      "rel": "posts/vla-architecture-vision-llm-action-head.html",
+      "title": "VLA架构解析：视觉编码器、语言骨干与Action Head",
+      "date": "2026-11-28",
+      "tags": [
+        "VLA",
+        "具身智能",
+        "深度学习",
+        "技术笔记"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/vla-architecture-vision-llm-action-head.md",
+      "sourceSha256": "a14d550f41c48dc6bedd5cfc7e95f7cc811d8270bbd9145134fd09c68a2a827a",
+      "metaSha256": "f4c15a9d1628ff25f215ff8db731aab9a1d7817c256c79365562df75fde292f1",
+      "htmlSha256": "1a19cd16b49d1a61202e82f615bd44d1ec019066dd319b28dbaef7b0279b4af3"
+    },
+    {
+      "id": "vla-evolution-rt1-to-pi07",
+      "rel": "posts/vla-evolution-rt1-to-pi07.html",
+      "title": "VLA模型技术演进：从RT-1到π₀.₇",
+      "date": "2026-11-30",
+      "tags": [
+        "VLA",
+        "具身智能",
+        "机器人",
+        "深度学习"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/vla-evolution-rt1-to-pi07.md",
+      "sourceSha256": "34a9370da0da7a7c8209288419a8d454744f724ff93a1bd32f14e1694cf4a753",
+      "metaSha256": "05a20c9808c39c095d34dac98dbad87e44244fed49f4d6440c2d7fa706f460ed",
+      "htmlSha256": "f6a44854472ae7dfe8ef92d00ff9148071a5f22ce8a4aef414b7f81dd2e8a659"
+    },
+    {
+      "id": "vla-industrial-challenges",
+      "rel": "posts/vla-industrial-challenges.html",
+      "title": "VLA模型在工业场景的落地挑战与思考",
+      "date": "2026-07-25",
+      "tags": [
+        "VLA",
+        "智能制造",
+        "产线"
+      ],
+      "series": "",
+      "source": "data/posts/vla-industrial-challenges.md",
+      "sourceSha256": "2a22f88c87c07ffb1a7e1dbaedaf8ded18c86bb4d31d911a438e93e469bbd4d7",
+      "metaSha256": "f579816e894a0289c73ae666eb4e52ed9bd1e94bc90491e43fdc85ab5ec7937f",
+      "htmlSha256": "47607203e18f83056a8b15512fc91a8c87445b41bd9c1c3eec43fdaa1a9b3ae7"
+    },
+    {
+      "id": "vla-model-intro",
+      "rel": "posts/vla-model-intro.html",
+      "title": "VLA模型入门：从RT-1到OpenVLA",
+      "date": "2026-07-28",
+      "tags": [
+        "VLA",
+        "深度学习",
+        "机器人"
+      ],
+      "series": "",
+      "source": "data/posts/vla-model-intro.md",
+      "sourceSha256": "7ab945c9d4c191a38ef24edfde9cf51de4a9a3b9a20ad5b2dcfea6c30e28d80d",
+      "metaSha256": "89032bcf5d9bffafa765a1b9d7685f00da760c4e7ba0cf2bd93b4feb04539c8d",
+      "htmlSha256": "0341a4c2e09c9c15c4ddf77b5248509727ee58b68fcaa64e06e5b3ce66ea40ec"
+    },
+    {
+      "id": "vla-pretraining-posttraining-finetuning",
+      "rel": "posts/vla-pretraining-posttraining-finetuning.html",
+      "title": "VLA 模型预训练、后训练与微调",
+      "date": "2026-12-03",
+      "tags": [
+        "机器人",
+        "具身智能",
+        "VLA",
+        "深度学习"
+      ],
+      "series": "机器人学习与策略训练系列",
+      "source": "data/posts/vla-pretraining-posttraining-finetuning.md",
+      "sourceSha256": "1e3e847a94ef58be879a514fda12257fef94ef13288d90f949d5d19ac7a35f83",
+      "metaSha256": "faa365c889478819aea1fabf4fe499ac440f4c39cbcd94654de4f022f48a77e1",
+      "htmlSha256": "5efeeb405ee0d658cfa9efd6ea9a99645e771add6e4a9690f01c1e14389cae29"
+    },
+    {
+      "id": "world-models-and-world-action-models",
+      "rel": "posts/world-models-and-world-action-models.html",
+      "title": "World Model、World-Action Model与具身智能",
+      "date": "2026-11-25",
+      "tags": [
+        "具身智能",
+        "VLA",
+        "强化学习",
+        "深度学习"
+      ],
+      "series": "机器人与具身智能系列",
+      "source": "data/posts/world-models-and-world-action-models.md",
+      "sourceSha256": "ff3403c54198c8e05d91f8d16f12d8124add2bc29803761bb4770760eeabf6c7",
+      "metaSha256": "270847e7dde0d76d1f28a53cbdc25b524f33df46b595d2f7f2fb7cfb0e30d840",
+      "htmlSha256": "8ecfb7a39e2a6d9a48a886627373a5483a2eebdb54ee1b6c0fa11dd77ce24672"
     }
   ]
 }
