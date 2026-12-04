@@ -30,6 +30,7 @@
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const vm = require('vm');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
@@ -68,8 +69,32 @@ const ENTRIES = REGISTRY.posts.slice();
 const BY_ID = {};
 ENTRIES.forEach(e => { BY_ID[e.id] = e; });
 const IDS = ENTRIES.map(e => e.id);
-const DATA_JS = readText('js/data.js');
-const POST_COUNT = (DATA_JS.match(/^\s{4}id: '/gm) || []).length;
+// 权威源：直接执行 js/data.js 取 POSTS（与生成器同一份数据），
+// 不再用正则数行数，也不把 54/71/321 当作长期契约。
+const POSTS = (function () {
+  const ctx = vm.createContext({});
+  vm.runInContext(readText('js/data.js'), ctx, { filename: 'js/data.js' });
+  return vm.runInContext('POSTS', ctx);
+})();
+const POST_COUNT = POSTS.length;
+const POST_IDS = POSTS.map(p => p.id);
+const EXCLUDE = (MANIFEST.exclude || []).map(String);
+/** 按 data/static-posts.json 的当前策略推导"应存在的静态页 id 集合"。 */
+const EXPECTED_IDS = (MANIFEST.mode === 'all' ? POST_IDS : (MANIFEST.pilot || []).slice())
+  .filter(id => EXCLUDE.indexOf(id) === -1).sort();
+/** 课程静态页集合（sitemap 的既有条目，来自生成产物 js/note-slugs.js）。 */
+const NOTE_RELS = (function () {
+  const out = [];
+  const re = /"([^"]+)"\s*:\s*"([^"]+)"/g;
+  const src = readText('js/note-slugs.js');
+  let m;
+  while ((m = re.exec(src))) out.push(m[2]);
+  return out;
+})();
+/** sitemap 的完整预期集合：3 条固定 + 课程 + 静态文章。 */
+const EXPECTED_LOCS = new Set([SITE + '/', SITE + '/notes/', SITE + '/feed.xml']
+  .concat(NOTE_RELS.map(rel => SITE + '/' + rel))
+  .concat(EXPECTED_IDS.map(id => SITE + '/posts/' + id + '.html')));
 const SLUG_MAP = (function () {
   const map = {};
   const re = /"([^"]+)"\s*:\s*"([^"]+)"/g;
@@ -99,6 +124,37 @@ function runNotes(args, cwd) {
   } catch (e) {
     return { code: e.status == null ? 1 : e.status, out: (e.stdout || '') + (e.stderr || '') };
   }
+}
+
+const PYTHON = process.env.PYTHON || 'python';
+// Windows 控制台默认 GBK：强制子进程用 UTF-8，否则中文断言会因解码错位而误判
+const PY_ENV = Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' });
+
+/** 直接调用 Python 维护门禁（content-gate / release_candidate 用的同一条命令）。 */
+function runPy(args, cwd) {
+  try {
+    return {
+      code: 0,
+      out: execFileSync(PYTHON, args, {
+        cwd: cwd || ROOT, encoding: 'utf8', env: PY_ENV, stdio: ['ignore', 'pipe', 'pipe']
+      })
+    };
+  } catch (e) {
+    return { code: e.status == null ? 1 : e.status, out: (e.stdout || '') + (e.stderr || '') };
+  }
+}
+
+/** 复制整棵仓库（跳过 node_modules / .git / 产物目录），用于 release_candidate 隔离验收。 */
+function copyRepo(dest) {
+  const skip = ['node_modules', '.git', '.papers-id', 'tests/reports', 'tests/browser/artifacts'];
+  fs.cpSync(ROOT, dest, {
+    recursive: true,
+    filter: (src) => {
+      const rel = path.relative(ROOT, src).split(path.sep).join('/');
+      if (!rel) return true;
+      return !skip.some(s => rel === s || rel.indexOf(s + '/') === 0);
+    }
+  });
 }
 
 function makeTempRoot(prefix) {
@@ -197,9 +253,12 @@ function unescapeHtml(s) {
     const t0 = Date.now();
 
     // ---------------------------------------------------------------- S1 产物契约
-    check('S1.1 全量静态化：注册表条目 == data.js 正式文章数',
-      ENTRIES.length === POST_COUNT && POST_COUNT >= 54 &&
-      MANIFEST.mode === 'all', ENTRIES.length + '/' + POST_COUNT);
+    // 断言对象是"按策略推导出的 ID 集合"，不是文章数量：新增/下线文章时契约自动跟随。
+    const regIds = ENTRIES.map(e => e.id).sort();
+    check('S1.1 静态页集合 == 按策略推导的正式文章集合（mode=all ∪ exclude）',
+      regIds.join(',') === EXPECTED_IDS.join(',') &&
+      EXPECTED_IDS.every(id => POST_IDS.indexOf(id) !== -1),
+      regIds.length + ' 篇（exclude ' + EXCLUDE.length + '）');
     const htmlFiles = fs.readdirSync(path.join(ROOT, 'posts')).filter(f => f.endsWith('.html')).sort();
     check('S1.2 posts/ 无多余静态入口（等于注册表集合）',
       htmlFiles.join(',') === ENTRIES.map(e => path.basename(e.rel)).sort().join(','), htmlFiles.length);
@@ -212,6 +271,24 @@ function unescapeHtml(s) {
     });
     check('S1.4 每个 HTML 的 sha256 与注册表一致', hashMismatch.length === 0,
       hashMismatch.slice(0, 3).map(x => x.id).join(',') || 'none');
+
+    // S1.5：mode=all 与 exclude 的策略行为（临时目录，不动生产清单）
+    const tmpPolicy = makeTempRoot('m2br-policy-'); tmpDirs.push(tmpPolicy);
+    const excluded = POST_IDS[POST_IDS.length - 1];
+    runGen(['--sync', '--root', tmpPolicy, '--now', FIXED_NOW]);
+    const policyFile = path.join(tmpPolicy, 'data', 'static-posts.json');
+    const policy = JSON.parse(fs.readFileSync(policyFile, 'utf8'));
+    policy.exclude = [excluded];
+    fs.writeFileSync(policyFile, JSON.stringify(policy, null, 2) + '\n', 'utf8');
+    const policySync = runGen(['--sync', '--root', tmpPolicy, '--now', FIXED_NOW]);
+    const policyReg = JSON.parse(fs.readFileSync(path.join(tmpPolicy, 'data', 'static-post-pages.json'), 'utf8'));
+    const policySitemap = fs.readFileSync(path.join(tmpPolicy, 'sitemap.xml'), 'utf8');
+    check('S1.5 exclude 生效：该文章退出静态页/映射/注册表/sitemap，重建后自洽',
+      policySync.code === 0 && policyReg.total === POST_COUNT - 1 &&
+      !fs.existsSync(path.join(tmpPolicy, 'posts', excluded + '.html')) &&
+      policySitemap.indexOf(excluded + '.html') === -1 &&
+      runGen(['--check', '--root', tmpPolicy, '--now', FIXED_NOW]).code === 0,
+      policyReg.total);
 
     // ---------------------------------------------------------------- S2 原始响应
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -251,11 +328,15 @@ function unescapeHtml(s) {
       }));
     const sitemap = readText('sitemap.xml');
     const locs = (sitemap.match(/<loc>([^<]+)<\/loc>/g) || []).map(s => s.replace(/<\/?loc>/g, ''));
-    check('S2.5 sitemap = 17 条基础 + 54 篇文章（无重复、无 hash）',
-      locs.length === 17 + ENTRIES.length && new Set(locs).size === locs.length &&
-      locs.every(x => x.indexOf('#') === -1) &&
-      ENTRIES.every(e => locs.filter(x => x === SITE + '/' + e.rel).length === 1),
-      locs.length);
+    // 预期集合由"真实文章 + 课程静态页"推导，不写死 17/54。
+    const locSet = new Set(locs);
+    const missingLoc = Array.from(EXPECTED_LOCS).filter(x => !locSet.has(x));
+    const extraLoc = Array.from(locSet).filter(x => !EXPECTED_LOCS.has(x));
+    check('S2.5 sitemap 集合 == 固定 3 条 + 课程静态页 + 全部文章（无重复、无 hash）',
+      locs.length === locSet.size && locs.length === EXPECTED_LOCS.size &&
+      missingLoc.length === 0 && extraLoc.length === 0 &&
+      locs.every(x => x.indexOf('#') === -1),
+      locs.length + ' 条 / 课程 ' + NOTE_RELS.length + ' / 文章 ' + ENTRIES.length);
     // 站内资源：href/src 指向仓库内文件时必须存在（避免静态页内部 404）
     const missingRes = [];
     ENTRIES.forEach(e => {
@@ -284,12 +365,11 @@ function unescapeHtml(s) {
       const pre = (main.match(/<pre/g) || []).length;
       const tables = (main.match(/<table/g) || []).length;
       const wrapped = (main.match(/class="table-scroll"/g) || []).length;
+      // 代码块里用于教学的 [[post:...]] 字面量是正常内容，先剔除再检查正文。
+      const prose = main.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<code[\s\S]*?<\/code>/g, '');
       return {
         id: e.id, h1, h2, renderedH2, fences, pre, tables, wrapped,
-        // 单个 ~ 会被 GFM 当作删除线配对，可能把中间的一段文本（含 WikiLink）包进 <del>。
-        // 这是内容语法歧义，SPA 与静态页渲染完全一致；这里只允许"有 <del> 且每页 ≤1 处"。
-        wikiResidue: (main.match(/\[\[post:/g) || []).length,
-        hasDel: main.indexOf('<del>') !== -1,
+        wikiResidue: (prose.match(/\[\[post:/g) || []).length,
         textLen: text.length, mdLen: md.length
       };
     });
@@ -303,9 +383,8 @@ function unescapeHtml(s) {
       bodyChecks.filter(x => x.pre < x.fences).length + ' 页缺代码块 / 共 ' +
       bodyChecks.reduce((s, x) => s + x.pre, 0) + ' 个');
     const wikiResidue = bodyChecks.reduce((s, x) => s + x.wikiResidue, 0);
-    check('S3.4 无未处理 WikiLink（仅允许单 ~ 删除线歧义，每页 ≤1 处）',
-      bodyChecks.every(x => x.wikiResidue === 0 || (x.wikiResidue <= 1 && x.hasDel)) && wikiResidue <= 2,
-      wikiResidue + ' 处');
+    check('S3.4 正文（代码块外）零 WikiLink 残留',
+      bodyChecks.every(x => x.wikiResidue === 0), wikiResidue + ' 处');
     check('S3.5 正文文本量合理（≥ 500 字符且 ≥ 正文 Markdown 的 35%）',
       bodyChecks.every(x => x.textLen >= 500 && x.textLen >= x.mdLen * 0.35),
       bodyChecks.filter(x => !(x.textLen >= 500 && x.textLen >= x.mdLen * 0.35))
@@ -453,7 +532,8 @@ function unescapeHtml(s) {
     const feed = await ctx.request.get(base + PREFIX + '/feed.xml');
     const feedText = await feed.text();
     const feedItems = (feedText.match(/<item>/g) || []).length;
-    check('S8.1 RSS 仍包含全部文章条目', feed.status() === 200 && feedItems === POST_COUNT, feedItems);
+    check('S8.1 RSS 条目数 == 正式文章数（由 data.js 推导）',
+      feed.status() === 200 && feedItems === POSTS.length, feedItems + '/' + POSTS.length);
 
     await sp.evaluate(id => { location.hash = '#/post/' + id; }, SAMPLE.id);
     await sp.waitForSelector('.article-detail-body', { timeout: 30000 });
@@ -467,7 +547,12 @@ function unescapeHtml(s) {
     await sp.evaluate(() => { location.hash = '#/graph'; });
     await sp.waitForSelector('.graph-node', { timeout: 30000 });
     const nodes = await sp.evaluate(() => document.querySelectorAll('.graph-node').length);
-    check('S8.3 知识图谱节点数不变（321）', nodes === 321, nodes);
+    // 以构建期权威索引为基准：渲染节点数必须覆盖索引里的全部节点（不写死 321）
+    const GRAPH_INDEX = readJson('data/content-links.json');
+    const graphNodeCount = Object.keys(GRAPH_INDEX.nodes || {}).length;
+    check('S8.3 图谱渲染节点数与权威索引一致（含孤立节点，全部渲染）',
+      nodes === graphNodeCount && nodes === GRAPH_INDEX.stats.nodes,
+      nodes + '/' + graphNodeCount + '/' + GRAPH_INDEX.stats.nodes);
 
     await sp.evaluate(() => { location.hash = '#/knowledge'; });
     await sp.waitForFunction(() => document.querySelector('main') &&
@@ -613,15 +698,70 @@ function unescapeHtml(s) {
       norm(sitemapAfterPosts) === norm(sitemapAfterNotes) &&
       sitemapAfterPosts.indexOf('posts/') !== -1, sitemapAfterNotes.split('<loc>').length - 1);
 
+    // 9.15 Python 维护门禁：只改元数据 → 失败（content-gate 用的同一条命令）
+    const tmp7 = makeTempRoot('m2br-py-meta-'); tmpDirs.push(tmp7);
+    runGen(['--sync', '--root', tmp7, '--now', FIXED_NOW]);
+    const metaTarget = EXPECTED_IDS[0];
+    const metaFile = path.join(tmp7, 'js', 'data.js');
+    fs.writeFileSync(metaFile,
+      fs.readFileSync(metaFile, 'utf8').replace('title: \'', 'title: \'（M2BR 校验）'),
+      'utf8');
+    const pyMeta = runPy(['scripts/check_static_posts.py', '--check', '--root', tmp7]);
+    check('S9.15 check_static_posts：只改元数据未重建 → 失败（元数据哈希）',
+      pyMeta.code === 1 && pyMeta.out.indexOf('元数据已变更') !== -1,
+      pyMeta.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+
+    // 9.16 Python 维护门禁：新增正式文章但未生成静态页 → 失败
+    const tmp8 = makeTempRoot('m2br-py-new-'); tmpDirs.push(tmp8);
+    runGen(['--sync', '--root', tmp8, '--now', FIXED_NOW]);
+    appendPostMeta(tmp8, 'm2br-gate-new-post', '新增文章（Python 门禁反例）');
+    fs.writeFileSync(path.join(tmp8, 'data', 'posts', 'm2br-gate-new-post.md'),
+      '# 新增文章（Python 门禁反例）\n\n仅用于隔离校验，不进入生产数据。\n', 'utf8');
+    const pyNew = runPy(['scripts/check_static_posts.py', '--check', '--root', tmp8]);
+    check('S9.16 check_static_posts：新增文章未生成静态页 → 失败',
+      pyNew.code === 1 && pyNew.out.indexOf('缺少静态页') !== -1,
+      pyNew.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+    runGen(['--sync', '--root', tmp8, '--now', FIXED_NOW]);
+    const pyNewFixed = runPy(['scripts/check_static_posts.py', '--check', '--root', tmp8]);
+    check('S9.17 新增文章完成全量重建后，Python 门禁按动态集合通过',
+      pyNewFixed.code === 0 && pyNewFixed.out.indexOf('静态文章 ' + (POST_COUNT + 1) + ' 篇') !== -1,
+      pyNewFixed.out.split('\n')[0]);
+
+    // 9.18 release_candidate：静态产物过期不得输出 CANDIDATE_READY（隔离树）
+    const copyStale = fs.mkdtempSync(path.join(os.tmpdir(), 'm2br-rc-src-'));
+    tmpDirs.push(copyStale);
+    copyRepo(copyStale);
+    fs.appendFileSync(path.join(copyStale, 'data', 'posts', metaTarget + '.md'),
+      '\n\nM2BR 反例：正文过期，静态页未重建。\n');
+    const rcOut1 = fs.mkdtempSync(path.join(os.tmpdir(), 'm2br-rc-out-'));
+    const rcOut2 = fs.mkdtempSync(path.join(os.tmpdir(), 'm2br-rc-out2-'));
+    tmpDirs.push(rcOut1, rcOut2);
+    const rcStale = runPy(['scripts/release_candidate.py', '--from-worktree',
+      '--source-dir', copyStale, '--work-dir', rcOut1]);
+    check('S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY',
+      rcStale.code === 1 && rcStale.out.indexOf('CANDIDATE_READY') === -1 &&
+      rcStale.out.indexOf('静态文章页') !== -1,
+      rcStale.out.split('\n').filter(l => l.indexOf('[FAIL]') !== -1).slice(0, 1).join(''));
+
+    // 9.19 正确重建后 release_candidate 恢复 CANDIDATE_READY
+    runPy(['scripts/build_content.py', '--sync', '--root', copyStale]);
+    runGen(['--sync', '--root', copyStale, '--now', FIXED_NOW]);
+    const rcOk = runPy(['scripts/release_candidate.py', '--from-worktree',
+      '--source-dir', copyStale, '--work-dir', rcOut2]);
+    check('S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY',
+      rcOk.code === 0 && rcOk.out.indexOf('CANDIDATE_READY') !== -1 &&
+      rcOk.out.indexOf('check_static_posts --check rc=0') !== -1,
+      rcOk.code);
+
     const after = repoArtifacts();
-    check('S9.14 全部反例只在临时目录：仓库产物零改动',
+    check('S9.20 全部反例只在临时目录：仓库产物零改动',
       JSON.stringify(before) === JSON.stringify(after), Object.keys(after).length);
 
     // ---------------------------------------------------------------- S10 SW
     const swSrc = readText('sw.js');
     const ver = (/const CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1];
     check('S10.1 CACHE_VERSION 随静态资产变更递增', !!ver && ver > PREV_CACHE_VERSION, ver);
-    check('S10.2 只预缓存映射脚本，不预缓存 54 篇静态页',
+    check('S10.2 只预缓存映射脚本，不预缓存任何静态文章页',
       /\.\/js\/post-slugs\.js/.test(swSrc) && !/'\.\/posts\//.test(swSrc));
 
     const offCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'allow' });
@@ -645,9 +785,16 @@ function unescapeHtml(s) {
     metrics.htmlKB = Math.round(metrics.generatedBytes / 1024);
     fs.writeFileSync(path.join(SHOTS, 'm2b-static-posts.json'), JSON.stringify(metrics, null, 2));
     console.log('指标: ' + JSON.stringify(metrics));
-    check('S11.1 规模与不变项：54 篇 / sitemap 71 / 图谱 321',
-      ENTRIES.length === 54 && locs.length === 71 && nodes === 321,
-      ENTRIES.length + '/' + locs.length + '/' + nodes);
+    // 断言的是"四件套闭环"，不是固定数量：文章增减时契约自动跟随。
+    const closed = EXPECTED_IDS.every(id =>
+      !!BY_ID[id] &&
+      SLUG_MAP[id] === 'posts/' + id + '.html' &&
+      locSet.has(SITE + '/posts/' + id + '.html') &&
+      fs.existsSync(path.join(ROOT, 'posts', id + '.html')));
+    check('S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）',
+      closed && regIds.length === EXPECTED_IDS.length &&
+      nodes === Object.keys(GRAPH_INDEX.nodes || {}).length,
+      EXPECTED_IDS.length + ' 篇 / sitemap ' + locs.length + ' / 图谱 ' + nodes);
 
     await ctx.close(); await noJs.close(); await themeCtx.close();
     await spaCtx.close(); await bridgeCtx.close(); await offCtx.close();

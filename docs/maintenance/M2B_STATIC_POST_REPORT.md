@@ -5,7 +5,8 @@
 范围：把 M2-A 的 3 篇试点扩到**全部 54 篇**，补齐生成/更新/删除/校验闭环。
 不新增文章、不扩充论文、不重构 SPA、不改 Pages、不自动合并。
 
-结果：**PASS 99 / FAIL 0 / SKIP 0 / BLOCKED 0**（1125.6s），`static-posts-seo` **54/54**。
+结果：**PASS 99 / FAIL 0 / SKIP 0 / BLOCKED 0**（1102.3s），`static-posts-seo` **60/60**。
+（M2-B 首轮 54/54；M2-B-R 追加 6 项动态契约与维护门禁负向用例，见 §9。）
 
 ---
 
@@ -82,7 +83,7 @@
 
 ## 5. 测试证据
 
-### 5.1 新增/改造套件（`static-posts-seo`，54 项）
+### 5.1 新增/改造套件（`static-posts-seo`，60 项）
 
 覆盖 S1 产物契约、S2 原始响应与资源、S3 正文完整性、S4 链接策略、S5 全量双视口布局、
 S6 主题、S7 SPA↔静态互通、S8 旧功能兼容、S9 生成器与 8 类反例、S10 SW、S11 规模不变项。
@@ -134,9 +135,10 @@ Top 5 最慢: sw-consistency 85.6s, static-posts-seo 53.8s, performance-accessib
 
 ## 7. 已知限制
 
-1. **单波浪线删除线歧义**：`world-models-and-world-action-models` 一篇中 `~7 Hz … (~450M)` 被 GFM 当作删除线配对，
-   导致其中一处 WikiLink 显示为字面量。SPA 与静态页渲染**完全一致**（同一渲染流水线），
-   属于内容语法问题而非静态化缺陷；建议后续内容修订时用 `~~` 或 `\~` 明确标注。测试按"每页 ≤1 处且必须在 `<del>` 上下文中"断言。
+1. **单波浪线删除线歧义已修复（M2-B-R）**：`world-models-and-world-action-models` 中 `~7 Hz` 与后文 `(~450M)` 被 GFM 当作删除线配对，
+   吞掉中间的一处 WikiLink。已只修订 Markdown 语法（`\~7 Hz` 转义），技术结论与可见文字不变；
+   现 SPA 与静态页均渲染为真实链接（`../posts/vla-evolution-rt1-to-pi07.html`）。
+   测试改为 **代码块外零残留** 的严格断言（代码块里的教学用 `[[post:...]]` 字面量仍允许）。
 2. **`lastmod` 固定为 `2026-10-22`**：与课程静态页共用同一约定（可重复构建）；比较时归一化，不随日期漂移。
 3. **静态页不承载交互**：知识中心/收藏/评论仍只在 SPA，静态页只提供入口。
 
@@ -151,3 +153,60 @@ Top 5 最慢: sw-consistency 85.6s, static-posts-seo 53.8s, performance-accessib
 - 产物：`posts/*.html` ×54、`js/post-slugs.js`、`data/static-post-pages.json`、`sitemap.xml`。
 - 文档：本报告、`M2B_STATIC_POST_MAINTENANCE.md`、`M2B_STATIC_POST_TEST_MATRIX.csv`。
 - 流程：分支 → 本地测试 → commit → push → `gh pr create` → 等待 push tests / PR tests / content-gate 全绿；不自动合并。
+
+---
+
+## 9. M2-B-R 整改（扩展契约收尾）
+
+基线：`56401c0`（PR #54 首轮提交）。本轮只做最小范围整改，不扩大 SEO 功能范围、不新增内容。
+
+### 9.1 去掉固定规模，改为权威源推导
+
+| 用例 | 改动前 | 改动后 |
+|---|---|---|
+| S1.1 | `ENTRIES.length === 54 && >= 54` | 注册表 ID **集合** == `data.js` POSTS 按策略（`mode=all` ∪ `exclude`）推导的集合 |
+| S2.5 | `locs.length === 17 + 54` | sitemap URL 集合 == 固定 3 条 + `js/note-slugs.js` 全部课程页 + 全部文章页（缺一/多一都失败） |
+| S8.3 | `nodes === 321` | 渲染节点数 == `data/content-links.json` 的 `stats.nodes` 与 `nodes` 键数 |
+| S11.1 | `54 / 71 / 321` | 每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合推导，无固定上限） |
+| 其他 | 正则数 `id:` 行数 | 直接 `vm` 执行 `js/data.js` 取 `POSTS`（与生成器同一份数据） |
+
+新增 **S1.5**：在临时目录把某篇加入 `exclude` → 该文章退出静态页/映射/注册表/sitemap，`--check` 仍通过；
+生产清单不受影响。54 / 122 / 321 仅作为**本轮交付记录**保留在本报告与矩阵中，不再是测试契约。
+
+### 9.2 修复 Markdown 单波浪线歧义
+
+- 改动：`data/posts/world-models-and-world-action-models.md` 的 `~7 Hz` → `\~7 Hz`（仅转义，文字不变）。
+- 效果：不再与后文 `(~450M)` 组成 `<del>`；该 WikiLink 渲染为真实链接
+  `<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink">SmolVLA (~450M)</a>`。
+- 全仓核验：54 页**代码块外零** `[[post:` 残留（`<del>` 计数 0）。
+- 测试：S3.4 由"每页允许 1 处且需 `<del>` 上下文"改为**严格零残留**；代码块内教学用字面量先剔除再判定。
+
+### 9.3 维护门禁负向测试（新增 6 项）
+
+| 用例 | 场景 | 期望 |
+|---|---|---|
+| S9.15 | 临时树只改元数据，跑 `check_static_posts.py --check` | 失败（`元数据已变更`） |
+| S9.16 | 临时树新增正式文章但未生成静态页，跑 Python 校验 | 失败（`缺少静态页`） |
+| S9.17 | 新增文章完成全量重建后，Python 校验 | 通过（`静态文章 55 篇；sitemap 72 条`，动态集合） |
+| S9.18 | 临时仓库副本正文过期，跑 `release_candidate.py` | 失败，**不输出** `CANDIDATE_READY` |
+| S9.19 | 副本重建后再次跑 `release_candidate.py` | 通过，输出 `CANDIDATE_READY` |
+| S9.20 | 全部反例只发生临时目录 | 仓库产物哈希零变化 |
+
+临时文章（`m2br-gate-new-post` 等）只存在于临时目录，未进入 `js/data.js`、`data/posts/` 或任何提交。
+
+### 9.4 重建与验收
+
+```bash
+python scripts/build_content.py --sync           # 正文修订 → 更新 manifest / search-index（2 个文件）
+node gen_post_pages.js --sync --now 2026-10-22   # 54 页静态页重建（957 KB，2.2s）
+```
+
+| 执行 | 结果 |
+|---|---|
+| `content-check` / `feed-check` / `split-check` / `static-posts-check` | 全部通过（正文/元数据/HTML 三重哈希 + sitemap 71 条） |
+| `static-posts-seo` | **60/60**（87.2s） |
+| `sw-consistency` / `sw-upgrade` / `test14` | 通过（`CACHE_VERSION` 保持 `2026-12-04-1`，本轮未改变静态资产形态） |
+| 全量正式回归 | **PASS 99 / FAIL 0 / SKIP 0 / BLOCKED 0**（1102.3s） |
+
+不变项：54 篇文章、122 篇论文、321 个图谱节点、全部稳定 ID 未变；未新增文章/论文，未改 Pages。
+

@@ -272,9 +272,9 @@
       "readingMinutes": 7
     },
     {
-      "contentBytes": 9992,
-      "contentChars": 5972,
-      "contentSha256": "ff3403c54198c8e05d91f8d16f12d8124add2bc29803761bb4770760eeabf6c7",
+      "contentBytes": 9993,
+      "contentChars": 5973,
+      "contentSha256": "e3692e7217ebb4fd5192e5ebf3557daa5f27c558fd0bb3334c7dcc0d4dca01aa",
       "file": "data/posts/world-models-and-world-action-models.md",
       "id": "world-models-and-world-action-models",
       "metaSha256": "270847e7dde0d76d1f28a53cbdc25b524f33df46b595d2f7f2fb7cfb0e30d840",
@@ -490,13 +490,13 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 395959,
+    "bytes": 395961,
     "path": "data/search-index.json",
-    "sha256": "05c187bd394d43012ba9efe682f65c81f901ca87cce43f952f9e8665126c5e79"
+    "sha256": "beb9db88d0219dbb73710cd5dc628ccfb35e8a7b2028aee1d4ffe42077d72f87"
   },
   "source": {
     "bytes": 25970,
-    "contentChars": 240730,
+    "contentChars": 240731,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 54,
