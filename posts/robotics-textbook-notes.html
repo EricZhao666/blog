@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Craig的《Introduction to Robotics》是机器人领域的经典教材。最近重新翻了一遍前三章，把核心概念和公式整理成笔记，方便查阅。">
+  <title>读书笔记：《机器人学导论》前三章重点梳理 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robotics-textbook-notes.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="读书笔记：《机器人学导论》前三章重点梳理 · Eric's Notebook">
+  <meta property="og:description" content="Craig的《Introduction to Robotics》是机器人领域的经典教材。最近重新翻了一遍前三章，把核心概念和公式整理成笔记，方便查阅。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robotics-textbook-notes.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="读书笔记：《机器人学导论》前三章重点梳理 · Eric's Notebook">
+  <meta name="twitter:description" content="Craig的《Introduction to Robotics》是机器人领域的经典教材。最近重新翻了一遍前三章，把核心概念和公式整理成笔记，方便查阅。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"读书笔记：《机器人学导论》前三章重点梳理","description":"Craig的《Introduction to Robotics》是机器人领域的经典教材。最近重新翻了一遍前三章，把核心概念和公式整理成笔记，方便查阅。","datePublished":"2026-05-30","dateModified":"2026-05-30","inLanguage":"zh-CN","keywords":"读书笔记, 机器人, 技术笔记","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robotics-textbook-notes.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">读书笔记：《机器人学导论》前三章重点梳理</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年五月30日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0">读书笔记</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">Craig的《Introduction to Robotics》是机器人领域的经典教材。最近重新翻了一遍前三章，把核心概念和公式整理成笔记，方便查阅。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>Craig的《Introduction to Robotics: Mechanics and Control》是机器人领域的经典教材。重新翻了一遍前三章，整理核心概念。</p>
+<h2>第一章：空间描述和齐次变换</h2>
+<h3>位置描述</h3>
+<p>一个点的位置用3D向量描述：</p>
+<pre><code>^A P = [px, py, pz]^T
+</code></pre>
+<p>上标A表示参考坐标系{A}。</p>
+<h3>姿态描述</h3>
+<p>用<strong>旋转矩阵</strong>描述姿态。旋转矩阵是一个3×3矩阵，每一列是目标坐标系各轴在参考坐标系中的表示：</p>
+<pre><code>^A_B R = [ ^A x_B  ^A y_B  ^A z_B ]
+</code></pre>
+<p>性质：</p>
+<ul>
+<li>正交矩阵：$R^{-1} = R^T$</li>
+<li>行列式 = 1</li>
+<li>三个列向量相互正交</li>
+</ul>
+<h3>齐次变换矩阵</h3>
+<p>把旋转和平移组合成一个4×4矩阵：</p>
+<pre><code>^A_B T = [ ^A_B R   ^A P_BORG ]
+         [ 0  0  0      1    ]
+</code></pre>
+<p><strong>核心公式</strong>——坐标变换：</p>
+<pre><code class="language-python">import numpy as np
+
+def transform_point(T, p_B):
+    """将点从坐标系{B}变换到坐标系{A}"""
+    p_B_hom = np.append(p_B, 1)       # 转齐次坐标
+    p_A_hom = T @ p_B_hom             # 矩阵乘法
+    return p_A_hom[:3]                 # 去掉齐次项
+</code></pre>
+<h2>第二章：运动学</h2>
+<h3>正运动学</h3>
+<p>已知关节角度，求末端执行器位姿：</p>
+<pre><code>^0_N T = f(θ1, θ2, ..., θn)
+</code></pre>
+<p>方法：<strong>D-H参数法</strong></p>
+<ol>
+<li>为每个关节建立坐标系</li>
+<li>确定四个D-H参数（a, α, d, θ）</li>
+<li>逐个计算变换矩阵并连乘</li>
+</ol>
+<h3>D-H参数表示例（2连杆）</h3>
+<pre><code>| i | α_{i-1} | a_{i-1} | d_i | θ_i  |
+|---|---------|---------|-----|------|
+| 1 | 0       | 0       | 0   | θ1   |
+| 2 | 0       | L1      | 0   | θ2   |
+</code></pre>
+<p>正运动学方程：</p>
+<pre><code>^0_2 T = ^0_1 T · ^1_2 T
+</code></pre>
+<h3>逆运动学</h3>
+<p>已知末端位姿，求关节角度。这是<strong>更难也更实用的问题</strong>。</p>
+<p>方法：</p>
+<ol>
+<li><strong>代数法</strong>：解方程组（有解析解时最优）</li>
+<li><strong>几何法</strong>：利用几何关系求解</li>
+<li><strong>数值法</strong>：迭代求解（通用但慢）</li>
+</ol>
+<h2>第三章：雅可比矩阵</h2>
+<h3>定义</h3>
+<p>雅可比矩阵描述了<strong>关节速度到末端速度的线性映射</strong>：</p>
+<pre><code>^0 v_tip = J(θ) · θ̇
+</code></pre>
+<p>J是一个6×n的矩阵（n=关节数），前3行对应线速度，后3行对应角速度。</p>
+<h3>奇异性</h3>
+<p>当det(J) = 0时，机械臂处于<strong>奇异位形</strong>：</p>
+<ul>
+<li>末端失去某些方向的移动能力</li>
+<li>关节速度可能趋于无穷</li>
+</ul>
+<p>常见奇异位形：</p>
+<ul>
+<li><strong>边界奇异</strong>：手臂完全伸直或缩回</li>
+<li><strong>对齐奇异</strong>：两个关节轴共线</li>
+</ul>
+<pre><code class="language-python">def check_singularity(J, threshold=1e-6):
+    """检测机械臂是否处于奇异位形"""
+    det_JJT = np.linalg.det(J @ J.T)
+    if abs(det_JJT) &lt; threshold:
+        return True, "奇异位形！"
+    return False, "正常"
+</code></pre>
+<h3>静力学对偶</h3>
+<p>雅可比也建立了<strong>力和力矩的映射关系</strong>：</p>
+<pre><code>τ = J^T · F
+</code></pre>
+<p>其中τ是关节力矩，F是末端力旋量。这就是<strong>静力学对偶</strong>——速度映射和力映射互为转置。</p>
+<h2>总结</h2>
+<p>前三章建立了机器人运动学的基础框架：</p>
+<ol>
+<li><strong>变换</strong>：怎么描述和变换坐标系</li>
+<li><strong>正运动学</strong>：关节角 → 末端位姿</li>
+<li><strong>雅可比</strong>：关节速度 → 末端速度</li>
+</ol>
+<p>这些是后面动力学、控制和规划的基础。建议配合代码实现来理解——光看公式很容易忘，自己写一遍正运动学和雅可比计算，理解会深很多。</p>
+<h2>我的相关实战代码</h2>
+<blockquote>
+<p>文章前三章的变换矩阵、D-H 参数、正运动学，我在 PUMA 260 六轴机械臂仿真里把它们变成了会动的代码。完整代码见 <a href="../#/codelib/matlab_backup">代码库：matlab备份</a>。</p>
+</blockquote>
+<h3>1. 用 D-H 参数连乘得到机械臂位姿</h3>
+<p><code>robot_lab2_20123540/puma_robot_20123540.m</code> 用 6 个 D-H 变换矩阵 <code>A1..A6</code> 连乘，得到从基座到末端每根坐标系原点的位置，再用 <code>plot3</code> 画出机械臂并动画：</p>
+<pre><code class="language-matlab">A1 = dh_20123540(0, 90, a, theta1);
+A2 = dh_20123540(c, 0, -b, theta2);
+% ... A3..A6 同理
+o1 = A1 * o;
+o2 = A1 * A2 * o;
+o6 = A1 * A2 * A3 * A4 * A5 * A6 * o;   % 末端执行器原点
+points_to_plot = [o0 o1 o2 o3 o4 o5 o6];
+</code></pre>
+<p><strong>含义</strong>：这就是文章里正运动学方程 <code>^0_6 T = ^0_1 T · ^1_2 T · ... · ^5_6 T</code> 的代码版——<code>dh_*</code> 函数按 (a, alpha, d, theta) 四个参数构造单关节齐次变换矩阵，<code>o6</code> 就是末端在基座坐标系下的位置。把 <code>theta1..6</code> 随时间变化，机械臂就动起来了。</p>
+<h3>2. 单关节 D-H 矩阵</h3>
+<p><code>dh_20123540.m</code> 实现了那个经典的四参数齐次变换矩阵构造，是正运动学的最小积木。</p>
+<p>完整源码 → <a href="../#/codelib/matlab_backup">代码库：matlab备份</a></p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="force-compliance-control.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机械臂力控与柔顺控制：从阻抗控制到导纳控制</span></a>
+      <a class="post-nav-item post-nav-next" href="digital-twin-manufacturing.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">数字孪生在产线中的应用：不只是好看的3D</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robotics-textbook-notes">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

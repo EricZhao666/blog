@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。">
+  <title>相机模型、畸变与标定的数学原理 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/camera-model-calibration-geometry.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="相机模型、畸变与标定的数学原理 · Eric's Notebook">
+  <meta property="og:description" content="系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/camera-model-calibration-geometry.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="相机模型、畸变与标定的数学原理 · Eric's Notebook">
+  <meta name="twitter:description" content="系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"相机模型、畸变与标定的数学原理","description":"系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 机械臂, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/camera-model-calibration-geometry.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">相机模型、畸变与标定的数学原理</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 研究背景与问题定义</h2>
+<p>视觉抓取与三维定位的起点，是回答一个精确的几何问题：<strong>图像平面上的像素坐标 <code>(u, v)</code> 究竟对应三维空间中的哪一条射线？</strong> 如果不经过严谨的内参标定与畸变校正，直接把像素坐标送入反投影或 PnP 求解，哪怕 5–10 像素的镜头径向畸变，在 0.8 m 工作距离下也会造成数毫米乃至厘米级的抓取偏移。</p>
+<hr>
+<h2>2. 针孔相机投影与内外参数</h2>
+<p>设空间点在世界坐标系 <code>{W}</code> 下的齐次坐标为 <code>P_W = [X_W, Y_W, Z_W, 1]^T</code>，通过相机外参 <code>[R | t] ∈ SE(3)</code> 变换到相机坐标系 <code>{C}</code>（<code>Z_C &gt; 0</code> 为光轴前方）：</p>
+<pre><code class="language-text">[X_C, Y_C, Z_C]^T = R · [X_W, Y_W, Z_W]^T + t
+</code></pre>
+<p>定义归一化平面坐标 <code>x_n = X_C / Z_C</code>、<code>y_n = Y_C / Z_C</code>。在理想无畸变针孔模型下，像素坐标 <code>(u, v)</code> 由相机内参矩阵 <code>K</code> 给出：</p>
+<pre><code class="language-text">        [ fx   0   cx ]   [ x_n ]     u = fx · x_n + cx
+[u, v, 1]^T = [  0  fy   cy ] · [ y_n ]  ⇒
+        [  0   0    1 ]   [  1  ]     v = fy · y_n + cy
+</code></pre>
+<p>其中 <code>fx = f / dx</code>、<code>fy = f / dy</code> 为以像素为单位的等效焦距，<code>(cx, cy)</code> 为主点（Principal Point）像素坐标。</p>
+<hr>
+<h2>3. 径向与切向畸变模型</h2>
+<p>真实工业镜头（尤其是广角或短焦镜头）存在两类主要几何畸变，均定义在<strong>归一化图像平面</strong> <code>(x_n, y_n)</code> 上，令 <code>r² = x_n² + y_n²</code>：</p>
+<ol>
+<li><strong>径向畸变（Radial Distortion）</strong>：由透镜曲率导致，表现为桶形或枕形畸变，常用偶次多项式（Brown-Conrady 模型）描述：<pre><code class="language-text">x_rad = x_n · (1 + k1·r² + k2·r⁴ + k3·r⁶)
+y_rad = y_n · (1 + k1·r² + k2·r⁴ + k3·r⁶)
+</code></pre>
+</li>
+<li><strong>切向畸变（Tangential Distortion）</strong>：由透镜与 CMOS 传感器平面不完全平行导致：<pre><code class="language-text">x_tan = 2·p1·x_n·y_n + p2·(r² + 2·x_n²)
+y_tan = p1·(r² + 2·y_n²) + 2·p2·x_n·y_n
+</code></pre>
+</li>
+</ol>
+<p>叠加后得到畸变归一化坐标 <code>x_d = x_rad + x_tan</code>、<code>y_d = y_rad + y_tan</code>，再经内参 <code>K</code> 投影得到实际观测像素 <code>(u_d, v_d)</code>。<strong>关键工程原则</strong>：所有后续三角测量、PnP 求解与反投影公式 <code>X = (u - cx)Z / fx</code>，都必须作用于<strong>去畸变后的像素坐标 <code>(u, v)</code></strong>（或直接使用 <code>cv2.undistortPoints</code> 得到的归一化坐标），绝不能把带畸变的原始像素直接代入理想针孔公式。</p>
+<hr>
+<h2>4. 张正友平面标定法（Zhang, 2000）</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-zhang-calib-2000">张正友标定法</a>（Zhang, <em>IEEE TPAMI</em>, 2000）将昂贵的三维正交标定架简化为多姿态拍摄的<strong>平面棋盘格</strong>（设标定板位于世界平面 <code>Z_W = 0</code>）：</p>
+<ol>
+<li><strong>单应矩阵估计</strong>：平面点 <code>[X_W, Y_W, 1]^T</code> 到像素 <code>[u, v, 1]^T</code> 满足 <code>s · m = H · M</code>，其中 <code>H = K [r1, r2, t]</code> 为 <code>3×3</code> 单应矩阵（每张标定图可解出一个 <code>H</code>）。</li>
+<li><strong>绝对二次曲线约束（闭式初值）</strong>：利用旋转列向量正交且等模长（<code>r1^T r2 = 0</code>、<code>‖r1‖ = ‖r2‖</code>），消去外参得到对 <code>B = K^(-T) K^(-1)</code> 的两个线性约束：<pre><code class="language-text">h1^T B h2 = 0
+h1^T B h1 = h2^T B h2
+</code></pre>
+至少 3 张不同倾斜角度的图像即可线性求解对称矩阵 <code>B</code>，再经 Cholesky 分解恢复内参 <code>K</code> 初值与每帧外参 <code>(R_i, t_i)</code>。</li>
+<li><strong>最大似然非线性优化（Bundle Adjustment）</strong>：以所有图像 <code>N</code> 与所有角点 <code>M</code> 的重投影误差平方和为目标，联合精修 <code>K</code>、畸变系数 <code>D = (k1, k2, p1, p2, k3)</code> 与每帧外参：<pre><code class="language-text">min_{K, D, R_i, t_i}  Σ_{i=1..N} Σ_{j=1..M} ‖ m_{ij} - π(K, D, R_i, t_i, M_j) ‖²
+</code></pre>
+</li>
+</ol>
+<hr>
+<h2>5. PnP、重投影误差与 RGB-Depth 对齐</h2>
+<ul>
+<li><strong>PnP（Perspective-n-Point）</strong>：当内参 <code>(K, D)</code> 已知且存在 <code>n ≥ 4</code> 组非共面 3D-2D 对应点 <code>(P_W, m)</code> 时，可通过 EPnP + RANSAC + Levenberg-Marquardt 迭代最小化重投影误差，求得物体或标定板相对相机的位姿 <code>T_camera_object</code>。</li>
+<li><strong>重投影误差（Reprojection Error）的意义</strong>：标定结束后若重投影 RMSE 为 <code>0.3 px</code>，仅说明图像平面角点拟合良好；如果标定板姿态缺乏足够俯仰/偏航变化（全部正对相机），<code>fx/fy</code> 与工作距离 <code>t_z</code> 会强耦合，导致重投影误差很小但真实三维尺度偏差较大。</li>
+<li><strong>RGB 与 Depth 对齐（Registration）</strong>：在 RealSense D435 等双传感器 RGB-D 相机中，左红外/深度相机与彩色相机物理光心并不重合（存在基线平移 <code>t_rgb_ir</code> 与微小旋转 <code>R_rgb_ir</code>）。直接用彩色图分割掩膜去索引<strong>未对齐的原始深度图</strong>，会因视差偏移而把背景桌面深度误归为前景物体。正确做法是先将深度图反投影至深度相机系，再经工厂/联合标定的外参 <code>T_rgb_depth</code> 变换并重投影至彩色相机像素栅格。</li>
+</ul>
+<hr>
+<h2>6. 相机标定 vs 手眼标定：必须严格区分</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>相机标定（Camera Calibration）</th>
+<th>手眼标定（Hand-Eye Calibration）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>求解对象</strong></td>
+<td>相机内参 <code>K</code>、畸变 <code>D</code>（以及每帧标定板外参）</td>
+<td>相机坐标系与机器人基座/法兰间的刚体变换 <code>T_base_camera</code> 或 <code>T_flange_camera</code></td>
+</tr>
+<tr>
+<td><strong>数学核心</strong></td>
+<td>单应分解 + 非线性重投影优化</td>
+<td>李群方程 <code>A X = X B</code>（<a href="../#/papers?kind=paper&amp;target=pub-tsai-lenz-1989">Tsai-Lenz</a>）</td>
+</tr>
+<tr>
+<td><strong>常见工程误区</strong></td>
+<td>只标 3 张正视图导致焦距退化</td>
+<td>把 Eye-in-Hand 与 Eye-to-Hand 矩阵方向写反</td>
+</tr>
+</tbody></table></div>
+<p>关于 <code>A X = X B</code> 的双旋转轴可观测性条件与 180° 符号歧义，可在站内交互式 <a href="../posts/visual-grasping-graspnet-anygrasp-hand-eye.html" class="wikilink" data-wikilink="post:visual-grasping-graspnet-anygrasp-hand-eye">手眼标定专题</a> 与 <a href="../#/lab/hand-eye-calibration">手眼标定实验室</a> 中进一步实验验证。</p>
+<hr>
+<h2>7. 误差对物理定位的影响与局限</h2>
+<ol>
+<li><strong>角度多样性决定可观测性</strong>：棋盘格应覆盖图像中心与四角边缘（充分激励径向畸变 <code>k1, k2</code>），并包含 20°–45° 倾斜视角以解耦焦距与深度。</li>
+<li><strong>温度与机械松动漂移</strong>：工业现场温度变化或镜头调焦环轻微震动都会改变 <code>fx, cx</code>；严禁在拧动变焦/对焦环后继续复用旧标定参数。</li>
+<li><strong>重投影误差 ≠ 三维定位精度</strong>：必须另用已知尺寸标准块或双目/机器人工装做独立三维距离核验。</li>
+</ol>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Zhang Z. <em>A Flexible New Technique for Camera Calibration</em>. IEEE TPAMI, 2000. DOI: <code>10.1109/34.888718</code> | <a href="../#/papers?kind=paper&amp;target=pub-zhang-calib-2000">站内条目</a></li>
+<li>Tsai R. Y., Lenz R. K. <em>A new technique for fully autonomous and efficient 3D robotics hand/eye calibration</em>. IEEE TRA, 1989. DOI: <code>10.1109/70.34770</code> | <a href="../#/papers?kind=paper&amp;target=pub-tsai-lenz-1989">站内条目</a></li>
+<li>OpenCV Documentation. <em>Camera Calibration and 3D Reconstruction</em>. <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer">opencv.org</a></li>
+</ol>
+<p>下游示教需要追溯外参版本和帧时龄，见<a href="../posts/robot-teleoperation-demonstration-pipeline.html" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">遥操作数据协议</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="6d-grasp-detection-contact-graspnet-anygrasp.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp</span></a>
+      <a class="post-nav-item post-nav-next" href="depth-anything-metric-depth-estimation.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">Depth Anything与度量深度估计：从二维图像恢复空间距离</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/camera-model-calibration-geometry">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

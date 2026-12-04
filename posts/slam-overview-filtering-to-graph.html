@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。">
+  <title>SLAM技术全景：从滤波到图优化 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/slam-overview-filtering-to-graph.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="SLAM技术全景：从滤波到图优化 · Eric's Notebook">
+  <meta property="og:description" content="SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/slam-overview-filtering-to-graph.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SLAM技术全景：从滤波到图优化 · Eric's Notebook">
+  <meta name="twitter:description" content="SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SLAM技术全景：从滤波到图优化","description":"SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。","datePublished":"2026-07-28","dateModified":"2026-07-28","inLanguage":"zh-CN","keywords":"SLAM, 机器人, 技术笔记","articleSection":"SLAM 技术系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/slam-overview-filtering-to-graph.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">SLAM技术全景：从滤波到图优化</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年七月28日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 SLAM 技术系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>SLAM（Simultaneous Localization and Mapping）——机器人在未知环境中一边建图一边定位自己的技术。这是自动驾驶、扫地机器人、AGV 的基础能力。</p>
+<h2>问题定义</h2>
+<p>给定：</p>
+<ul>
+<li>传感器观测（激光/相机/IMU）</li>
+<li>控制输入（里程计/速度）</li>
+</ul>
+<p>求：</p>
+<ul>
+<li>机器人轨迹：x_1, x_2, ..., x_n</li>
+<li>地图：m</li>
+</ul>
+<pre><code>SLAM = 定位（我在哪？）+ 建图（周围长什么样？）
+</code></pre>
+<p>这是一个<strong>鸡生蛋蛋生鸡</strong>的问题：定位需要地图，建图需要定位。</p>
+<h2>SLAM 的传感器分类</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>传感器</th>
+<th>类型</th>
+<th>优势</th>
+<th>劣势</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>激光雷达 (LiDAR)</td>
+<td>主动</td>
+<td>精度高、不受光照影响</td>
+<td>贵、结构化场景退化</td>
+</tr>
+<tr>
+<td>单目相机</td>
+<td>被动</td>
+<td>便宜、信息丰富</td>
+<td>尺度不确定</td>
+</tr>
+<tr>
+<td>双目相机</td>
+<td>被动</td>
+<td>有深度</td>
+<td>受光照影响</td>
+</tr>
+<tr>
+<td>RGB-D</td>
+<td>主动</td>
+<td>直接出深度</td>
+<td>距离有限、受光照影响</td>
+</tr>
+<tr>
+<td>IMU</td>
+<td>惯性</td>
+<td>高频、不受环境干扰</td>
+<td>长期漂移</td>
+</tr>
+<tr>
+<td>轮式里程计</td>
+<td>惯性</td>
+<td>便宜</td>
+<td>打滑、累积误差</td>
+</tr>
+</tbody></table></div>
+<p>实际系统通常是<strong>多传感器融合</strong>：相机+IMU（VIO）、LiDAR+IMU（LIO）。</p>
+<h2>第一阶段：基于滤波的SLAM</h2>
+<h3>贝叶斯滤波框架</h3>
+<p>SLAM 本质是一个<strong>状态估计</strong>问题。贝叶斯滤波是其数学基础：</p>
+<pre><code>预测:  p(x_t | z_{1:t-1}) = ∫ p(x_t | x_{t-1}) p(x_{t-1} | z_{1:t-1}) dx_{t-1}
+更新:  p(x_t | z_{1:t}) ∝ p(z_t | x_t) p(x_t | z_{1:t-1})
+</code></pre>
+<h3>EKF-SLAM（扩展卡尔曼滤波）</h3>
+<p>最经典的SLAM算法。用高斯分布近似状态，通过线性化处理非线性问题。</p>
+<pre><code class="language-python">import numpy as np
+
+class EKF_SLAM:
+    def __init__(self, n_landmarks):
+        # 状态: [x, y, θ, m1x, m1y, ..., mnx, mny]
+        self.mu = np.zeros(3 + 2 * n_landmarks)
+        self.Sigma = np.eye(3 + 2 * n_landmarks) * 1e6  # 初始不确定度大
+        self.n = n_landmarks
+    
+    def predict(self, u, dt):
+        """运动模型预测"""
+        x, y, theta = self.mu[:3]
+        v, omega = u
+        
+        # 运动模型
+        self.mu[0] += v * np.cos(theta) * dt
+        self.mu[1] += v * np.sin(theta) * dt
+        self.mu[2] += omega * dt
+        
+        # 雅可比矩阵
+        G = np.eye(len(self.mu))
+        G[0, 2] = -v * np.sin(theta) * dt
+        G[1, 2] = v * np.cos(theta) * dt
+        
+        # 运动噪声
+        R = np.diag([0.1, 0.1, 0.01])
+        
+        # 协方差更新
+        Gx = G[:, :3]
+        self.Sigma = G @ self.Sigma @ G.T
+        self.Sigma[:3, :3] += R
+    
+    def update(self, z, landmark_idx):
+        """观测更新"""
+        # z = [距离, 角度]
+        x, y, theta = self.mu[:3]
+        mx, my = self.mu[3 + 2*landmark_idx : 3 + 2*landmark_idx + 2]
+        
+        # 预测观测
+        dx = mx - x
+        dy = my - y
+        q = dx**2 + dy**2
+        z_pred = np.array([np.sqrt(q), np.arctan2(dy, dx) - theta])
+        
+        # 雅可比
+        H = np.zeros((2, len(self.mu)))
+        H[0, 0] = -dx / np.sqrt(q)
+        H[0, 1] = -dy / np.sqrt(q)
+        H[0, 3+2*landmark_idx] = dx / np.sqrt(q)
+        H[0, 4+2*landmark_idx] = dy / np.sqrt(q)
+        H[1, 0] = dy / q
+        H[1, 1] = -dx / q
+        H[1, 2] = -1
+        H[1, 3+2*landmark_idx] = -dy / q
+        H[1, 4+2*landmark_idx] = dx / q
+        
+        # 卡尔曼增益
+        Q = np.diag([0.1, 0.01])  # 观测噪声
+        K = self.Sigma @ H.T @ np.linalg.inv(H @ self.Sigma @ H.T + Q)
+        
+        # 状态更新
+        self.mu += K @ (z - z_pred)
+        self.Sigma = (np.eye(len(self.mu)) - K @ H) @ self.Sigma
+</code></pre>
+<p><strong>EKF-SLAM 的问题</strong>：</p>
+<ul>
+<li>状态维度随路标数线性增长 → 计算量 O(n²)</li>
+<li>高斯线性化假设在高度非线性场景不成立</li>
+<li>对数据关联错误敏感</li>
+</ul>
+<h3>粒子滤波SLAM（FastSLAM）</h3>
+<p>用粒子滤波表示位姿分布，每个粒子维护自己的地图。</p>
+<pre><code class="language-python">class FastSLAM:
+    def __init__(self, n_particles=100):
+        self.particles = [Particle() for _ in range(n_particles)]
+    
+    def update(self, u, z):
+        for p in self.particles:
+            # 1. 采样新位姿
+            p.pose = motion_model(p.pose, u)
+            
+            # 2. 更新该粒子的地图（EKF per landmark）
+            for obs in z:
+                p.update_landmark(obs)
+            
+            # 3. 计算权重
+            p.weight = p.likelihood(z)
+        
+        # 4. 重采样（避免粒子退化）
+        self.resample()
+</code></pre>
+<p>FastSLAM 把高维状态分解为"位姿（粒子滤波）+ 地图（EKF）"，计算效率更高。</p>
+<h2>第二阶段：基于图优化的SLAM</h2>
+<p>现代SLAM的主流方法。把SLAM建模为一个<strong>因子图优化</strong>问题。</p>
+<h3>核心思想</h3>
+<pre><code>SLAM → 构建因子图 → 最大后验估计（MAP）→ 非线性最小二乘
+</code></pre>
+<p>节点：机器人位姿 + 路标位置
+边：约束（运动约束 + 观测约束 + 闭环约束）</p>
+<pre><code>minimize  Σ ||r_motion(x_{t-1}, x_t, u_t)||²_{Σ_m}
+        + Σ ||r_obs(x_t, m_j, z_t)||²_{Σ_o}
+        + Σ ||r_loop(x_i, x_j)||²_{Σ_l}
+</code></pre>
+<h3>前端 + 后端架构</h3>
+<pre><code>传感器数据 → [前端] → 初始位姿估计 + 因子图 → [后端] → 优化后的轨迹和地图
+             ↑                                        ↑
+          逐帧处理                               全局优化
+</code></pre>
+<p><strong>前端</strong>负责数据关联和初始估计：</p>
+<ul>
+<li>特征提取与匹配（视觉）或扫描匹配（激光）</li>
+<li>里程计积分</li>
+</ul>
+<p><strong>后端</strong>负责全局优化：</p>
+<ul>
+<li>因子图构建</li>
+<li>非线性最小二乘求解</li>
+</ul>
+<h3>g2o / GTSAM / Ceres</h3>
+<p>主流的图优化框架：</p>
+<pre><code class="language-python"># GTSAM 示例 (Python)
+from gtsam import NonlinearFactorGraph, Values, Pose2, BetweenFactorPose2
+
+graph = NonlinearFactorGraph()
+initial = Values()
+
+# 添加位姿变量
+initial.insert(0, Pose2(0, 0, 0))
+initial.insert(1, Pose2(1, 0, 0))
+
+# 添加里程计约束（边）
+odom_noise = gtsam.noiseModel.Diagonal.Sigmas(np.array([0.1, 0.1, 0.05]))
+graph.add(BetweenFactorPose2(0, 1, Pose2(1, 0, 0), odom_noise))
+
+# 添加闭环约束
+graph.add(BetweenFactorPose2(0, 1, Pose2(1.05, 0.02, 0.01), odom_noise))
+
+# 求解
+optimizer = gtsam.LevenbergMarquardtOptimizer(graph, initial)
+result = optimizer.optimize()
+</code></pre>
+<h3>闭环检测（Loop Closure）</h3>
+<p>闭环检测是SLAM中<strong>最关键也最容易出问题</strong>的环节。</p>
+<pre><code>没有闭环:  累积误差一直增大 → 地图漂移
+有闭环:    检测到回到去过的地方 → 修正累积误差
+</code></pre>
+<p>闭环检测的核心是<strong>位置识别</strong>：</p>
+<ul>
+<li>激光：扫描匹配 + 距离阈值</li>
+<li>视觉：词袋模型（Bag of Words）→ DBoW2 / NetVLAD</li>
+</ul>
+<pre><code class="language-python">def loop_closure_detection(current_frame, keyframes, threshold=0.8):
+    """基于词袋的闭环检测"""
+    scores = []
+    for kf in keyframes:
+        # 计算视觉相似度
+        score = bow_similarity(current_frame.bow, kf.bow)
+        scores.append((kf.id, score))
+    
+    # 取相似度最高且超过阈值的
+    scores.sort(key=lambda x: x[1], reverse=True)
+    if scores[0][1] &gt; threshold:
+        return scores[0][0]  # 返回闭环候选帧
+    return None
+</code></pre>
+<p><strong>假阳性闭环</strong>是SLAM的噩梦——一个错误的闭环检测可以让整个地图崩溃。所以必须有几何验证（RANSAC）作为二次确认。</p>
+<h2>第三阶段：学习增强SLAM</h2>
+<p>传统SLAM的瓶颈在于：前端依赖手工特征，后端是纯几何优化。</p>
+<h3>深度学习在前端</h3>
+<ul>
+<li><strong>特征提取</strong>：SuperPoint / DISK 替代 ORB/SIFT</li>
+<li><strong>特征匹配</strong>：SuperGlue / LightGlue 替代暴力匹配</li>
+<li><strong>位置识别</strong>：NetVLAD 替代 DBoW</li>
+</ul>
+<h3>端到端 SLAM</h3>
+<pre><code class="language-python"># PoseNet: 直接从图像回归位姿
+class PoseNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.backbone = models.resnet18(pretrained=True)
+        self.backbone.fc = nn.Linear(512, 7)  # 3平移 + 4旋转(四元数)
+    
+    def forward(self, img):
+        return self.backbone(img)
+</code></pre>
+<p>端到端方法简洁但泛化能力差，目前还不能替代传统方法。</p>
+<h2>SLAM 系统选型</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>传感器</th>
+<th>方法</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ORB-SLAM3</td>
+<td>单目/双目/RGB-D+IMU</td>
+<td>特征+图优化</td>
+<td>最成熟的开源VSLAM</td>
+</tr>
+<tr>
+<td>Cartographer</td>
+<td>LiDAR</td>
+<td>子图+图优化</td>
+<td>Google出品，工业级</td>
+</tr>
+<tr>
+<td>LIO-SAM</td>
+<td>LiDAR+IMU</td>
+<td>紧耦合因子图</td>
+<td>激光惯导融合标杆</td>
+</tr>
+<tr>
+<td>VINS-Fusion</td>
+<td>视觉+IMU</td>
+<td>滑窗优化</td>
+<td>VIO经典</td>
+</tr>
+<tr>
+<td>FAST-LIO2</td>
+<td>LiDAR+IMU</td>
+<td>直接法+IEKF</td>
+<td>快速且精度高</td>
+</tr>
+</tbody></table></div>
+<h2>工业场景的SLAM需求</h2>
+<p>在产线和仓储AGV场景中，SLAM的选型要考虑：</p>
+<ol>
+<li><strong>环境特征</strong>：工厂走廊很长、纹理重复 → 视觉SLAM容易丢，LiDAR更稳</li>
+<li><strong>动态物体</strong>：产线上有人、叉车、物料 → 需要动态物体过滤</li>
+<li><strong>精度要求</strong>：AGV导航一般需要±50mm，精密对接需要±10mm</li>
+<li><strong>重定位</strong>：机器人断电重启后要能快速恢复定位</li>
+</ol>
+<p>我的经验：<strong>工厂场景优先选 LiDAR+IMU方案（LIO-SAM / FAST-LIO）</strong>，视觉方案在纹理匮乏的工厂环境中不可靠。</p>
+<h2>总结</h2>
+<p>SLAM 技术从滤波到图优化，从手工特征到深度学习，一直在演进。但核心问题没变——<strong>在不确定性中做最优估计</strong>。理解贝叶斯估计和图优化这两个基础，就能快速上手各种SLAM系统。</p>
+<h2>我的相关实战代码</h2>
+<blockquote>
+<p>文章里那套 EKF-SLAM 数学，我在 MATLAB 课程作业里手写过一遍可运行的 EKF 融合。完整代码见 <a href="../#/codelib/matlab_backup">代码库：matlab备份</a>。</p>
+</blockquote>
+<h3>1. 误差卡尔曼滤波（EKF）更新步</h3>
+<p><code>EKF_project_Finish/ekf.m</code> 维护一个 15 维状态 <code>[位置, 速度, 欧拉角, 陀螺零偏, 加速度零偏]</code>，融合 IMU 与位置观测。更新步就是文章里那两行卡尔曼公式的代码版：</p>
+<pre><code class="language-matlab">% 卡尔曼增益
+K = P * H' * (H * P * H' + R)^(-1);
+% 状态更新
+x = x + K * (z - H * x);
+% 协方差更新
+P = (eye(size(K, 1)) - K * H) * P;
+</code></pre>
+<p><strong>含义</strong>：<code>H</code> 把 15 维状态投影到 3 维位置观测；<code>K</code> 权衡“模型预测”和“传感器测量”的信任度；<code>P</code> 是状态不确定性，每步都被更新。预测步则是 <code>P = Fx * P * Fx' + Fw * Q * Fw'</code>（雅可比线性化）。这和文章里 <code>EKF-SLAM</code> 的 <code>predict / update</code> 完全同构，只是把“路标”换成了“IMU 零偏”。</p>
+<h3>2. IMU 运动模型</h3>
+<p>同目录 <code>propagation.m</code> 负责预测步的状态递推（IMU 积分），两个文件配合就是一套完整的“预测 - 更新”循环。</p>
+<p>完整源码 → <a href="../#/codelib/matlab_backup">代码库：matlab备份</a></p>
+<h2>延伸阅读（SLAM 技术系列后续）</h2>
+<ul>
+<li>视觉惯性定位：<a href="../posts/orb-slam3-vins-mono-visual-inertial.html" class="wikilink" data-wikilink="post:orb-slam3-vins-mono-visual-inertial">ORB-SLAM3、VINS-Mono与视觉惯性定位</a>（<a href="../#/papers?kind=paper&amp;target=pub-orb-slam3-2020">ORB-SLAM3</a> / <a href="../#/papers?kind=paper&amp;target=paper-42">VINS-Mono</a>）</li>
+<li>激光惯性对比：<a href="../posts/fast-lio2-vs-lio-sam-math-architecture.html" class="wikilink" data-wikilink="post:fast-lio2-vs-lio-sam-math-architecture">FAST-LIO2与LIO-SAM的数学及系统架构对比</a>（<a href="../#/papers?kind=paper&amp;target=paper-38">FAST-LIO2</a> / <a href="../#/papers?kind=paper&amp;target=pub-lio-sam-2020">LIO-SAM</a>）</li>
+<li>三模态紧耦合：<a href="../posts/lvi-sam-and-fast-livo2-tightly-coupled.html" class="wikilink" data-wikilink="post:lvi-sam-and-fast-livo2-tightly-coupled">LVI-SAM与FAST-LIVO2：多传感器紧耦合</a></li>
+<li>学习型三维感知：<a href="../posts/droid-slam-to-vggt-slam-learned-3d.html" class="wikilink" data-wikilink="post:droid-slam-to-vggt-slam-learned-3d">从DROID-SLAM到VGGT-SLAM：学习型三维空间感知</a></li>
+<li>交互实验：<a href="../#/lab/kalman-filter">卡尔曼滤波与传感器融合实验室</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="rl-from-mdp-to-ppo.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">强化学习入门：从MDP到PPO</span></a>
+      <a class="post-nav-item post-nav-next" href="vla-model-intro.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">VLA模型入门：从RT-1到OpenVLA</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/slam-overview-filtering-to-graph">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

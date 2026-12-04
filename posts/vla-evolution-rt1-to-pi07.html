@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。">
+  <title>VLA模型技术演进：从RT-1到π₀.₇ · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/vla-evolution-rt1-to-pi07.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="VLA模型技术演进：从RT-1到π₀.₇ · Eric's Notebook">
+  <meta property="og:description" content="系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/vla-evolution-rt1-to-pi07.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VLA模型技术演进：从RT-1到π₀.₇ · Eric's Notebook">
+  <meta name="twitter:description" content="系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLA模型技术演进：从RT-1到π₀.₇","description":"系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。","datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"zh-CN","keywords":"VLA, 具身智能, 机器人, 深度学习","articleSection":"机器人与具身智能系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/vla-evolution-rt1-to-pi07.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">VLA模型技术演进：从RT-1到π₀.₇</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月30日</span>
+          <span class="meta-item">⏱ 10 分钟阅读</span>
+          <span class="meta-item">📚 机器人与具身智能系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></div>
+        </div>
+        <p class="course-notes-summary">系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在 <a href="../posts/vla-model-intro.html" class="wikilink" data-wikilink="post:vla-model-intro">VLA模型入门：从RT-1到OpenVLA</a> 的基础之上，2024 年末至 2026 年之间，Vision-Language-Action（VLA）模型经历了从“离散动作自回归”向“连续流匹配/扩散专家”、从“静态行为克隆”向“经验强化学习（RL）+ 可引导多模态上下文 + 世界动作联合模型”的深刻跃迁。</p>
+<p>本文按时间与范式梳理从 <strong>RT-1（2022）到 π₀.₇（2026）</strong> 的完整技术谱系，明确区分各代模型的架构、数据、开源口径与实证边界。</p>
+<h2>1. 研究背景与演进主线</h2>
+<p>VLA 发展的核心驱动力始终围绕三个问题展开：</p>
+<ol>
+<li><strong>语义泛化从哪来</strong>：如何让机器人继承互联网级 VLM 的视觉常识与语言推理；</li>
+<li><strong>动作控制怎么稳</strong>：如何从 1–5 Hz 粗粒度离散跳变动作升级到 20–50 Hz 高频连续灵巧操控；</li>
+<li><strong>如何突破纯模仿上限</strong>：当静态遥操作示教碰到天花板时，如何通过人类视频、在线真实经验 RL 与世界模型实现持续自我改进。</li>
+</ol>
+<pre><code class="language-text">第一代 (2022–2023): 端到端离散先驱
+  RT-1 (35M, EfficientNet+TokenLearner) ──► RT-2 (PaLI-X 5B/55B, PaLM-E 12B 共微调, 动作=文本Token)
+
+第二代 (2024): 开源跨本体基础模型
+  Octo (Diffusion Head, 800k OXE) ──► OpenVLA (7B Llama-2, 970k OXE) ──► RDT-1B (1.2B 双臂扩散)
+
+第三代 (2024末–2025): 连续流匹配、高效微调与轻量端侧
+  π₀ (PaliGemma+300M Flow Expert) ──► OpenVLA-OFT (并行连续, 26×提速) ──► SmolVLA (450M)
+  π₀.₅ (异构协同+知识隔离) ──► Isaac GR00T N1 (2025.03) / N1.7 (Cosmos-Reason2+EgoScale)
+
+第四代 (2025末–2026): 在线经验 RL 与可引导通用基底
+  π*₀.₆ / RECAP (经验强化学习自改进) ──► π₀.₇ (2026.04, 多模态运行时上下文可引导)
+  并行分支: DreamZero (2026.02, 14B World-Action Model) &amp; MemoryVLA (长短期记忆)
+</code></pre>
+<h2>2. 四代代表性模型技术拆解</h2>
+<h3>2.1 第一代：RT-1 与 RT-2（确立范式）</h3>
+<ul>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-rt1-2022">RT-1</a></strong>（Brohan et al., <code>arXiv:2212.06817</code>, 2022-12）：约 <strong>35M</strong> 参数，使用经语言 FiLM 调制的 <strong>EfficientNet-B3</strong> 提取图像特征、<strong>TokenLearner</strong> 压缩 token，再经 Decoder-only Transformer 输出 <strong>11 维</strong> 256 桶离散动作（7 维机械臂 + 3 维移动底座 + 1 维模式/终止），在 13 台机器人收集的约 130k 条轨迹上以 <strong>3 Hz</strong> 闭环运行。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-rt2-2023">RT-2</a></strong>（Brohan et al., <code>arXiv:2307.15818</code>, 2023-07）：首次将 8 维动作（1 维终止标志 + 6-DoF 末端位移与旋转 + 1 维夹爪开合，连续维度均分为 256 桶）直接表示为文本 Token，与互联网图文问答数据联合微调 <strong>PaLI-X (5B/55B)</strong> 与 <strong>PaLM-E (12B)</strong>，使机器人涌现出视觉推理能力；代价是在论文多 TPU 云端部署条件下，55B 版本推理速度仅 <strong>1–3 Hz</strong>（5B 版本约 <strong>5 Hz</strong>），且权重与训练数据闭源。</li>
+</ul>
+<h3>2.2 第二代：Octo、OpenVLA 与 RDT-1B（开源与统一动作空间）</h3>
+<ul>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-octo-2024">Octo</a></strong>（Octo Team, RSS 2024, <code>arXiv:2405.12213</code>）：在 800k OXE 轨迹上预训练的块注意力 Transformer（MIT 开源），引入扩散 Action Head，支持灵活增减相机视角与语言/目标图条件输入。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=paper-74">OpenVLA</a></strong>（Kim et al., CoRL 2024, <code>arXiv:2406.09246</code>）：7B 参数开源模型（DINOv2 + SigLIP 双视觉编码 + Llama-2 7B，训练于 ~970k OXE 轨迹；代码 MIT、权重继承 Llama Community License）。在 BridgeData V2（WidowX, 17 任务 170 次 rollout）真机评测平均成功率 <strong>70.6%</strong>（对比同期闭源 RT-2-X 的 50.6%），在 RTX 4090 <code>bfloat16</code> 无量化下推理约 <strong>6 Hz</strong>。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-rdt1b-2024">RDT-1B</a></strong>（清华刘宋明等, ICLR 2025, <code>arXiv:2410.07864</code>）：<strong>1.2B</strong> 参数的 Diffusion Transformer（MIT 开源代码与权重），专为双臂高自由度操作设计了<strong>物理可解释统一动作空间（128 维物理量槽位对齐）</strong>，在 46 个多机器人数据集上预训练。</li>
+</ul>
+<h3>2.3 第三代：连续流匹配、OFT 加速与轻量端侧（2024 末–2025）</h3>
+<ul>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">π₀</a></strong>（Physical Intelligence, <code>arXiv:2410.24164</code>, 2024-10）：将预训练 VLM（PaliGemma 3B 级）与 ~300M 动作专家结合，使用**条件流匹配（Flow Matching）**在 50 Hz 频段直接输出连续动作块；后续衍生出用 DCT 频域压缩快速自回归的 <code>π₀-FAST</code>（以上均在 <code>openpi</code> 仓库按 Apache 2.0 开源代码，权重随 Gemma 条款开放）。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-openvla-oft-2025">OpenVLA-OFT</a></strong>（Kim, Finn, Liang, RSS 2025, <code>arXiv:2502.19645</code>）：证明在 OpenVLA 上通过<strong>并行解码 + 动作分块 + 连续动作 L1 回归 + FiLM 注入</strong>，不改底座即可实现最高 <strong>26×</strong> 动作生成吞吐加速，并在 LIBERO 四个任务套件微调后取得 <strong>97.1%</strong> 平均成功率。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-pi05-2025">π₀.₅</a></strong>（Physical Intelligence, <code>arXiv:2504.16054</code>, 2025-04）：引入异构协同训练（Web 数据 + 检测框 + 语义子任务预测 + 跨本体机器人轨迹）与<strong>知识隔离</strong>，实现向完全未见真实家庭场景的开环长程移动端操作迁移（已在 <code>openpi</code> 开放基准检查点）。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a></strong>（Shukor et al., Hugging Face, <code>arXiv:2506.01844</code>, 2025-06）：约 <strong>450M</strong> 参数轻量开源 VLA（Apache 2.0），通过 VLM 跳层裁剪、Flow Matching 连续块与异步推理栈，可在单张消费级 GPU 甚至 CPU 上驱动 SO-100 等低成本臂。</li>
+<li><strong>NVIDIA Isaac GR00T N1 → N1.7（2025.03–2026）</strong>：<a href="../#/papers?kind=paper&amp;target=pub-groot-n1-2025">GR00T N1</a>（<code>arXiv:2503.14734</code>）确立 System 2 + System 1 架构；2026 年迭代发布的 <strong>GR00T N1.7</strong>（~3B 参数）采用 <strong>Cosmos-Reason2-2B</strong> 推理骨干与流匹配 DiT 动作头，融入大规模人类第一视角视频训练（参见 <a href="../#/papers?kind=paper&amp;target=pub-egoscale-2026">EgoScale</a>），代码采用 Apache 2.0，权重在 NVIDIA Open Model License 下允许商用微调。</li>
+</ul>
+<h3>2.4 第四代（2025 末–2026）：经验强化学习与可引导基础模型</h3>
+<ul>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-pi-star-06-2025">π*₀.₆ / RECAP</a></strong>（Physical Intelligence, <code>arXiv:2511.14759</code>, 2025-11）：提出 <strong>RECAP（优势条件化策略的经验与纠正强化学习）</strong>，允许模型在真实物理世界执行中从失败、人类中途接管纠正（Corrections）与稀疏奖励信号中迭代微调，突破纯行为克隆上限。</li>
+<li><strong><a href="../#/papers?kind=paper&amp;target=pub-pi07-2026">π₀.₇</a></strong>（Physical Intelligence, <code>arXiv:2604.15483</code>, 2026-04）：针对混合质量异构数据训练容易产生的“策略平均效应”，π₀.₇（约 5B 参数级）引入<strong>多样化运行时上下文条件化（Steerable Context Conditioning）</strong>——在训练与推理提示中融合子任务文本、世界模型生成的子目标图像、速度/质量元标签与控制模式，并结合随机 Dropout。论文报告其具备显著的零样本跨本体泛化能力（如在未显式针对该构型做专项微调的机械臂上零样本叠衣服、操作咖啡机）。目前该版本主要通过技术报告与受控研究/API（Pi API beta）形式发布，<strong>尚未像 π₀ / π₀.₅ 那样在 <code>openpi</code> 中完全释放基础权重</strong>。</li>
+</ul>
+<h2>3. 核心模型参数与开放范围对比表</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>论文/发布时间</th>
+<th>参数量级</th>
+<th>动作头范式</th>
+<th>代码 / 权重开放状态（2026-12-01 核实）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RT-1</strong> (<code>2212.06817</code>)</td>
+<td>2022-12</td>
+<td>~35M</td>
+<td>11 维离散 Token (256 桶)</td>
+<td>部分开源推理框架，原完整权重与全量数据未完全开放</td>
+</tr>
+<tr>
+<td><strong>RT-2</strong> (<code>2307.15818</code>)</td>
+<td>2023-07</td>
+<td>PaLI-X 5B/55B、PaLM-E 12B</td>
+<td>8 维离散文本 Token</td>
+<td>闭源（仅论文技术报告）</td>
+</tr>
+<tr>
+<td><strong>Octo</strong> (<code>2405.12213</code>)</td>
+<td>2024-05</td>
+<td>27M / 93M</td>
+<td>Diffusion Head</td>
+<td>代码与权重全开源（MIT）</td>
+</tr>
+<tr>
+<td><strong>OpenVLA</strong> (<code>2406.09246</code>)</td>
+<td>2024-06 (v2 09)</td>
+<td>7B</td>
+<td>7 维离散自回归 Token</td>
+<td>代码 MIT；权重公开（继承 Llama-2 社区协议）</td>
+</tr>
+<tr>
+<td><strong>RDT-1B</strong> (<code>2410.07864</code>)</td>
+<td>2024-10</td>
+<td>1.2B</td>
+<td>Diffusion Transformer</td>
+<td>代码与权重全开源（MIT）</td>
+</tr>
+<tr>
+<td><strong>π₀ / π₀.₅</strong> (<code>2410.24164</code>, <code>2504.16054</code>)</td>
+<td>2024-10 / 2025-04</td>
+<td>~3.3B</td>
+<td>Flow Matching（及 FAST）</td>
+<td>代码 Apache 2.0（<code>openpi</code>）；权重随 Gemma 条款公开</td>
+</tr>
+<tr>
+<td><strong>OpenVLA-OFT</strong> (<code>2502.19645</code>)</td>
+<td>2025-02</td>
+<td>7B</td>
+<td>并行解码连续 L1 回归</td>
+<td>代码 MIT；微调脚本与权重公开</td>
+</tr>
+<tr>
+<td><strong>SmolVLA</strong> (<code>2506.01844</code>)</td>
+<td>2025-06</td>
+<td>~450M</td>
+<td>Flow Matching + 异步栈</td>
+<td>代码与权重全开源（Apache 2.0）</td>
+</tr>
+<tr>
+<td><strong>GR00T N1.7</strong></td>
+<td>2026</td>
+<td>~3B</td>
+<td>Flow Matching DiT</td>
+<td>代码 Apache 2.0；权重为 NVIDIA Open Model License</td>
+</tr>
+<tr>
+<td><strong>π*₀.₆ / π₀.₇</strong> (<code>2511.14759</code>, <code>2604.15483</code>)</td>
+<td>2025-11 / 2026-04</td>
+<td>~5B (π₀.₇)</td>
+<td>可引导 Flow Matching / RECAP</td>
+<td>公开技术报告；前沿权重/API 尚未完全放入 <code>openpi</code> 公开下载</td>
+</tr>
+</tbody></table></div>
+<h2>4. 工程适用条件、真实局限与风险</h2>
+<ol>
+<li><strong>不可混淆“论文演示”与“开放权重”</strong>：在项目选型时，π₀.₇、RT-2 等属于前沿研究报告/受控 API，实际可本地部署微调的开放主力是 <code>openpi</code>（π₀ / π₀.₅）、OpenVLA-OFT、SmolVLA、RDT-1B 与 GR00T N1.7。</li>
+<li><strong>跨本体零样本仍受运动学与传感器拓扑限制</strong>：如果目标机械臂的工作空间比例、相机安装位姿与预训练分布差距过大，零样本成功率会急剧下降，通常仍需收集真机演示做轻量微调（例如 <code>openpi</code> 文档建议在单任务微调中使用约 <code>1–20</code> 小时真实数据，具体需求随任务复杂度与本体差异而变化，参见 <a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">如何正确评价 VLA</a>）。</li>
+<li><strong>安全控制器边界</strong>：无论模型演化到第几代，视觉-语言-动作策略属于概率推断器，<strong>绝不能替代工业安全控制器</strong>、力矩硬限幅或人类安全防护区互锁。</li>
+</ol>
+<h2>5. 与已有知识内容的关系</h2>
+<ul>
+<li>入门前置：<a href="../posts/vla-model-intro.html" class="wikilink" data-wikilink="post:vla-model-intro">VLA模型入门：从RT-1到OpenVLA</a> 与 <a href="../posts/embodied-ai-notes.html" class="wikilink" data-wikilink="post:embodied-ai-notes">具身智能笔记</a>。</li>
+<li>深入拆解：<a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy 与 Flow Matching</a>、<a href="../posts/vla-architecture-vision-llm-action-head.html" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">VLA 架构解析</a>、<a href="../posts/world-models-and-world-action-models.html" class="wikilink" data-wikilink="post:world-models-and-world-action-models">World-Action Model</a>。</li>
+<li>数据与评测：<a href="../posts/robot-training-data-oxe-droid-lerobot.html" class="wikilink" data-wikilink="post:robot-training-data-oxe-droid-lerobot">训练数据体系</a> 与 <a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">VLA 评价方法</a>。</li>
+</ul>
+<h2>6. 参考文献与原始链接</h2>
+<ol>
+<li>Brohan A., et al. <em>RT-1: Robotics Transformer for Real-World Control at Scale</em>. <a href="https://arxiv.org/abs/2212.06817" target="_blank" rel="noopener noreferrer">arXiv:2212.06817</a> | <a href="../#/papers?kind=paper&amp;target=pub-rt1-2022">站内条目</a></li>
+<li>Brohan A., et al. <em>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</em>. <a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener noreferrer">arXiv:2307.15818</a> | <a href="../#/papers?kind=paper&amp;target=pub-rt2-2023">站内条目</a></li>
+<li>Octo Model Team. <em>Octo: An Open-Source Generalist Robot Policy</em>. <a href="https://arxiv.org/abs/2405.12213" target="_blank" rel="noopener noreferrer">arXiv:2405.12213</a> | <a href="../#/papers?kind=paper&amp;target=pub-octo-2024">站内条目</a></li>
+<li>Kim M. J., et al. <em>OpenVLA: An Open-Source Vision-Language-Action Model</em>. <a href="http://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">arXiv:2406.09246</a> | <a href="../#/papers?kind=paper&amp;target=paper-74">站内条目</a></li>
+<li>Liu S., et al. <em>RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation</em>. <a href="https://arxiv.org/abs/2410.07864" target="_blank" rel="noopener noreferrer">arXiv:2410.07864</a> | <a href="../#/papers?kind=paper&amp;target=pub-rdt1b-2024">站内条目</a></li>
+<li>Black K., et al. <em>π₀: A Vision-Language-Action Flow Model for General Robot Control</em>. <a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">arXiv:2410.24164</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">站内条目</a></li>
+<li>Kim M. J., Finn C., Liang P. <em>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</em> (OFT). <a href="https://arxiv.org/abs/2502.19645" target="_blank" rel="noopener noreferrer">arXiv:2502.19645</a> | <a href="../#/papers?kind=paper&amp;target=pub-openvla-oft-2025">站内条目</a></li>
+<li>Physical Intelligence. <em>π₀.₅: a Vision-Language-Action Model with Open-World Generalization</em>. <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener noreferrer">arXiv:2504.16054</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi05-2025">站内条目</a></li>
+<li>Shukor M., et al. <em>SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</em>. <a href="https://arxiv.org/abs/2506.01844" target="_blank" rel="noopener noreferrer">arXiv:2506.01844</a> | <a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">站内条目</a></li>
+<li>Physical Intelligence. <em>π</em>₀.₆: a VLA That Learns From Experience*. <a href="https://arxiv.org/abs/2511.14759" target="_blank" rel="noopener noreferrer">arXiv:2511.14759</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi-star-06-2025">站内条目</a></li>
+<li>Physical Intelligence. <em>π₀.₇: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities</em>. <a href="https://arxiv.org/abs/2604.15483" target="_blank" rel="noopener noreferrer">arXiv:2604.15483</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi07-2026">站内条目</a></li>
+</ol>
+<p>从开源权重落地时，见<a href="../posts/vla-pretraining-posttraining-finetuning.html" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 训练阶段与可更新参数</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robotics-embodied-ai-panorama.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人技术全景：从传统控制到具身智能</span></a>
+      <a class="post-nav-item post-nav-next" href="action-generation-act-diffusion-flow.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">ACT、Diffusion Policy与Flow Matching动作生成原理</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/vla-evolution-rt1-to-pi07">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。">
+  <title>机器人遥操作、示教数据采集与数据处理 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-teleoperation-demonstration-pipeline.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人遥操作、示教数据采集与数据处理 · Eric's Notebook">
+  <meta property="og:description" content="从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-teleoperation-demonstration-pipeline.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人遥操作、示教数据采集与数据处理 · Eric's Notebook">
+  <meta name="twitter:description" content="从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人遥操作、示教数据采集与数据处理","description":"从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 具身智能, 机械臂, 技术笔记","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-teleoperation-demonstration-pipeline.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人遥操作、示教数据采集与数据处理</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p><a href="../posts/robot-training-data-oxe-droid-lerobot.html" class="wikilink" data-wikilink="post:robot-training-data-oxe-droid-lerobot">R1 数据体系</a>描述公开数据怎样组织。本篇从一次示教的原始日志出发，重点解决时间、坐标、回合边界和训练样本的可追溯性。</p>
+<h2>选择遥操作接口</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>优势</th>
+<th>需要校准的误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同构主从臂</td>
+<td>关节动作语义直接，适合精细双臂</td>
+<td>零位、对应关节方向、机械主从延迟</td>
+</tr>
+<tr>
+<td>6D 鼠标或 VR 控制器</td>
+<td>可跨机构，易采笛卡尔轨迹和接管</td>
+<td>坐标轴、缩放、姿态连续性、网络延迟</td>
+</tr>
+<tr>
+<td>UMI 手持夹具</td>
+<td>可在多地采集，不要求同步占用机器人</td>
+<td>手持设备位姿估计、夹爪遮挡、机器人可达性及部署延迟</td>
+</tr>
+</tbody></table></div>
+<p><a href="../#/papers?kind=paper&amp;target=pub-mobile-aloha-2024">Mobile ALOHA</a>将全身遥操作扩展到移动操作。<a href="../#/papers?kind=paper&amp;target=pub-umi-2024">UMI</a>用相对动作表示和延迟匹配缩小人手示教与机器人执行差异。对遥操作命令用独立接口记录 operator intent 和 controller accepted command。模仿执行控制量通常选择与部署可下发命令同语义的已接受动作，同时保管原始指令供诊断。</p>
+<h2>时间与坐标对齐</h2>
+<p>原始记录保存设备时钟、主机单调时钟、序号及校准版本。可以通过同步脉冲拟合 t_host≈a·t_dev+b，并单独统计漂移残差。观测因果对齐以采集时间不晚于锚点为约束。对稀疏丢帧用最大时龄保护。离线用前后两帧插值本体状态时，必须验证部署有同样的缓冲和延迟条件，否则使用只依赖过去帧的同一处理流程。</p>
+<pre><code class="language-text">frame    camera_id, capture_ns, receive_ns, sequence, calibration_id
+state    source_ns, q, dq, gripper, fault_bits
+command  issue_ns, accept_ns, deadline_ns, requested, executed, controller_mode
+episode  uuid, scene, operator, robot_id, schema_version, success, end_reason
+sample   images[T_obs,N_cam,C,H_img,W_img], q[T_obs,D_q],
+         action[H,D_a], valid[H], source_episode, t_anchor
+</code></pre>
+<p>相对末端动作应声明是沿局部轴还是基座轴。若 T_base_tool 表示工具到基座，身体坐标增量满足 T_next=T_now·ΔT_body，所以 ΔT_body=T_now⁻¹·T_next。基座坐标左乘则 T_next=ΔT_base·T_now，两者只在特殊情况下相同。旋转方向与四元数符号先规约，慢放录制回合验证正轴、单位与软限位。通过 <a href="../#/lab/hand-eye-calibration">手眼标定实验室</a>复核变换链，标定过程见<a href="../posts/camera-model-calibration-geometry.html" class="wikilink" data-wikilink="post:camera-model-calibration-geometry">R2 相机标定</a>。</p>
+<h2>构造样本、版本和许可边界</h2>
+<pre><code class="language-text"># 伪代码：以实际策略的时钟周期生成锚点
+for episode in split_by_scene_operator_and_session(logs):
+    for t in episode.control_ticks:
+        image ← latest_frame_at_or_before(t)
+        state ← latest_state_at_or_before(t)
+        if any_stream_too_old(image, state): continue
+        actions, mask ← accepted_actions_in_episode(t, horizon=H)
+        emit(images, state, actions, mask, calibration_hash)
+fit_normalization(train_only)
+</code></pre>
+<p>写出每个阶段的计数：原始回合、同步失败、拒绝命令、接管片段、有效监督步及各策略可用回合。丢帧会集中在特定相机或动作阶段，按阶段查看淘汰率。训练和验证按回合及场景分组，切片和增强只能在分组之后做。若从同一演示派生不同视图，保留来源簇避免泄漏。动作方向或固定时延错配最容易出现在快交互，可用校时脉冲与已知命令阶跃定位，而不要仅靠闭环成功率倒推。</p>
+<p>原始 <a href="https://github.com/real-stanford/universal_manipulation_interface" target="_blank" rel="noopener noreferrer">UMI 代码与数据说明</a>、<a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3" target="_blank" rel="noopener noreferrer">LeRobot 数据格式</a>、<a href="../#/papers?kind=paper&amp;target=pub-lerobot-2026">LeRobot 论文</a>提供落盘入口。<a href="../#/papers?kind=paper&amp;target=pub-mimicgen-2023">MimicGen</a>按物体和子任务重用演示，合成数据沿用来源分组，不能代替实机对齐和持出测试。可结合 <a href="../#/course/%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%A6%7CROS%E6%9C%BA%E6%A2%B0%E8%87%82%E5%BC%80%E5%8F%91%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B">ROS 机械臂课程</a>与<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">端到端示例</a>实践。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-policy-learning-roadmap.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人策略学习技术全景与学习路线</span></a>
+      <a class="post-nav-item post-nav-next" href="sim-to-real-randomization-system-identification.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">Sim-to-Real 的域随机化与系统辨识</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-teleoperation-demonstration-pipeline">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

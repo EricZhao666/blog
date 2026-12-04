@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。">
+  <title>FAST-LIO2与LIO-SAM的数学及系统架构对比 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/fast-lio2-vs-lio-sam-math-architecture.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="FAST-LIO2与LIO-SAM的数学及系统架构对比 · Eric's Notebook">
+  <meta property="og:description" content="从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/fast-lio2-vs-lio-sam-math-architecture.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FAST-LIO2与LIO-SAM的数学及系统架构对比 · Eric's Notebook">
+  <meta name="twitter:description" content="从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"FAST-LIO2与LIO-SAM的数学及系统架构对比","description":"从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。","datePublished":"2026-11-23","dateModified":"2026-11-23","inLanguage":"zh-CN","keywords":"SLAM, 机器人, 运动控制, 技术笔记","articleSection":"SLAM 技术系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/fast-lio2-vs-lio-sam-math-architecture.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">FAST-LIO2与LIO-SAM的数学及系统架构对比</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月23日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 SLAM 技术系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/SLAM">SLAM</a><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在工业 AGV、园区巡检四足与无人机自主导航中，<strong>LiDAR + IMU（激光惯性里程计/SLAM）</strong> 是工程部署最成熟、受光照影响最小的状态估计底座。在诸多开源方案里，<strong><a href="../#/papers?kind=paper&amp;target=pub-lio-sam-2020">LIO-SAM</a></strong> 与 <strong><a href="../#/papers?kind=paper&amp;target=paper-38">FAST-LIO2</a></strong> 分别代表了当前两大主流学派：</p>
+<ul>
+<li><strong>LIO-SAM</strong>：基于**因子图优化（Factor Graph / iSAM2）**的完整紧耦合 SLAM，显式提取角点与平面特征并内建闭环因子；</li>
+<li><strong>FAST-LIO2</strong>：基于**流形迭代误差状态卡尔曼滤波（ESIKF）**的直接法激光惯性里程计（LIO），不提取特征、直接把去畸变原始点云注册到增量 k-d 树（<code>ikd-Tree</code>）地图中。</li>
+</ul>
+<h2>1. 问题定义：连续 IMU 与扫描激光的异步对齐</h2>
+<p>机械旋转或固态激光雷达并非瞬间完成一次扫描，而是在一个扫描周期（如 <code>100 ms</code>）内逐点采样；当载体快速旋转或平移时，一帧点云内部存在严重的运动畸变（Motion Distortion）。同时，IMU 以 <code>100–500 Hz</code> 连续输出角速度 <code>ω_m</code> 与比力加速度 <code>a_m</code>。因此 LIO 核心要解决三个问题：</p>
+<ol>
+<li>利用高频 IMU 运动积分对激光扫描内每个点做反向运动补偿（去畸变）；</li>
+<li>将惯性动力学先验与激光几何观测紧耦合融合，估计 <code>SE(3)</code> 位姿、速度及 IMU 零偏 <code>(b_g, b_a)</code>；</li>
+<li>高效维护随机器人移动不断扩大的三维环境点云地图。</li>
+</ol>
+<h2>2. 数学表达对比</h2>
+<h3>2.1 LIO-SAM：基于 GTSAM 因子图的最大后验估计</h3>
+<p>LIO-SAM 将关键帧状态 <code>x_k = [R_k, p_k, v_k, b_k]</code> 建模为因子图节点，通过 GTSAM 中的 <strong>iSAM2（增量平滑与建图）</strong> 求解非线性最小二乘：</p>
+<pre><code class="language-text">min_{X}  ||r_prior||²_{Σ_0}
+       + Σ ||r_IMU(x_k, x_{k+1})||²_{Σ_IMU}        (IMU 预积分因子)
+       + Σ ||r_LiDAR(x_k, x_{k+1})||²_{Σ_L}        (扫描匹配相对位姿因子)
+       + Σ ||r_GPS(x_k)||²_{Σ_GPS}                 (可选绝对 GPS 因子)
+       + Σ ||r_loop(x_i, x_j)||²_{Σ_loop}          (半径搜索+ICP 闭环因子)
+</code></pre>
+<p>注意一个工程细节：虽然 LIO-SAM 在论文标题中被称为紧耦合，但在<strong>因子图后端层面</strong>，激光模块（提取边缘点/平面点做 Scan-to-Map 匹配）先输出相对位姿观测再作为 <code>BetweenFactor</code> 插入图优化，并用图优化后的更新零偏反向重新触发 IMU 预积分（形成闭环反馈）。局部激光前端的精度直接决定了因子图边约束的质量。</p>
+<h3>2.2 FAST-LIO2：流形上的迭代误差状态卡尔曼滤波（ESIKF）</h3>
+<p>FAST-LIO2 定义在组合流形 <code>M = SO(3) × R^15</code>（姿态、位置、速度、陀螺零偏、加计零偏、外参或重力向量）上，用箱加/箱减算子 <code>⊞ / ⊟</code> 保持流形一致性：</p>
+<ol>
+<li><strong>前向传播与反向传播（去畸变）</strong>：每个 IMU 测量到来时递推状态并累积协方差；扫描结束时沿时间反向插值每个激光点到帧尾时刻的相对位姿，消除运动畸变。</li>
+<li><strong>迭代测量更新（等价于局部高斯-牛顿 MAP 优化）</strong>：
+设当前第 <code>κ</code> 次迭代的估计为 <code>x̂_k^κ</code>，其与预测均值 <code>x̂_k^pred</code> 之间的误差为 <code>δx^κ = x̂_k^κ ⊟ x̂_k^pred</code>。对点云中每个在 <code>ikd-Tree</code> 中找到 <code>5</code> 个近邻且拟合出可靠平面（法向量 <code>u_j</code>、中心点 <code>q_j</code>）的点 <code>p_j</code>，建立<strong>点到平面残差</strong>：</li>
+</ol>
+<pre><code class="language-text">z_j^κ = u_j^T · ( T̂_{W,I}^κ · T_{I,L} · p_j - q_j )
+</code></pre>
+<p>每次迭代线性化雅可比 <code>H_j^κ</code>，利用 <strong>Kalman 增益矩阵求逆恒等式（Woodbury Identity）</strong> 把测量维度的求逆转化为<strong>状态维度（~18×18 或 24×24）求逆</strong>：</p>
+<pre><code class="language-text">K = (H^T R^(-1) H + P^(-1))^(-1) H^T R^(-1)
+</code></pre>
+<p>这一数学技巧极为关键：即使单帧参与匹配的点高达数千个，矩阵求逆规模仍被锁死在 18~24 维，复杂度与点数 <code>m</code> 呈<strong>线性 <code>O(m)</code></strong> 而非立方 <code>O(m³)</code>！</p>
+<h2>3. 核心数据结构与系统架构对比</h2>
+<pre><code class="language-text">[LIO-SAM 架构]
+  LiDAR ──► 线/面特征提取 ──► 滑窗关键帧局部地图(k-d tree 重建) ──► 相对位姿
+                                                                         │
+  IMU ───► 去畸变 + 预积分因子 ─────────────────────────► [iSAM2 因子图] ◄──┘
+                                                              ▲  ▲
+                                                  GPS 因子 ───┘  └── 闭环因子(ICP)
+
+[FAST-LIO2 架构]
+  LiDAR ──► 降采样原始点 ──► IMU 反向传播去畸变 ──► 点到面残差 (直接法)
+                                                            │
+  IMU ───► 正向流形预测 (P, x̂) ────────────────────► [ESIKF 迭代更新] (状态维求逆)
+                                                            │
+                                            更新全局点云 ──► [ikd-Tree 增量树]
+                                            (动态插入 / 下采样剪枝 / 局部重平衡)
+</code></pre>
+<p><code>ikd-Tree</code> 是 FAST-LIO2 的另一大支柱：传统基于 <code>pcl::KdTreeFLANN</code> 的静态树在局部地图新增点后需要全树重建；而 <code>ikd-Tree</code> 支持增量点插入、盒状区域删除（Box-wise Delete）和懒惰标签降采样，只在子树的失衡度超过阈值时才做局部重建，使单帧更新耗时稳定在毫秒级。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>LIO-SAM (<code>2007.00258</code>)</th>
+<th>FAST-LIO2 (<code>2107.06829</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>核心估计方法</strong></td>
+<td>因子图优化（GTSAM / iSAM2）</td>
+<td>流形迭代误差状态卡尔曼滤波（ESIKF）</td>
+</tr>
+<tr>
+<td><strong>点云前端方式</strong></td>
+<td>提取曲率角点与平面点（继承自 LOAM）</td>
+<td>直接法：降采样原始点直接配准平面</td>
+</tr>
+<tr>
+<td><strong>地图数据结构</strong></td>
+<td>关键帧拼接局部点云 + 周期重建 KD-Tree</td>
+<td><code>ikd-Tree</code> 增量动态平衡 KD-Tree</td>
+</tr>
+<tr>
+<td><strong>闭环与全局一致性</strong></td>
+<td>原生支持距离+ICP 闭环因子及 GPS 融合（完整 SLAM）</td>
+<td>原生为高频 LIO（无内置全局闭环，可外接回环/图优化）</td>
+</tr>
+<tr>
+<td><strong>开源协议</strong></td>
+<td>BSD-3-Clause</td>
+<td>GPLv2</td>
+</tr>
+<tr>
+<td><strong>适用雷达类型</strong></td>
+<td>主打 16/32/64 线机械旋转雷达（依赖 ring 线号与扫描规律）</td>
+<td>原生适配机械旋转雷达与非重复扫描固态雷达（如 Livox Avia/Mid-360）</td>
+</tr>
+</tbody></table></div>
+<h2>4. 工程适用条件、真实局限与风险</h2>
+<ol>
+<li><strong>非重复扫描固态雷达适配性</strong>：以 Livox Mid-360 / Avia 为代表的固态激光雷达没有传统机械雷达的规则环号（ring），且视场角较小、扫描图案非周期；LIO-SAM 的曲率特征提取极易丢失大量有效结构点，而 FAST-LIO2 的直接点到面方法能够充分利用细微的非平面散点几何。</li>
+<li><strong>退化场景（走廊/隧道/空旷室外）</strong>：两者在缺少沿着运动方向约束的几何环境中均会发生纵向漂移；此时需升级为结合视觉的紧耦合方案（见 <a href="../posts/lvi-sam-and-fast-livo2-tightly-coupled.html" class="wikilink" data-wikilink="post:lvi-sam-and-fast-livo2-tightly-coupled">LVI-SAM 与 FAST-LIVO2</a>）或融合轮速计/GNSS。</li>
+<li><strong>VO/LIO 与完整 SLAM 的评测区分</strong>：FAST-LIO2 默认不带闭环检测，在大尺度长闭环场景评估全局 ATE 时若不外接闭环后端，自然会有累积漂移；而 LIO-SAM 开启回环后属于完整 SLAM，比较时需注明是否启用回环与 GPS 因子。</li>
+<li><strong>安全控制器边界</strong>：激光惯性定位的局部点云与轨迹不可替代安全激光扫描仪（Safety LiDAR，具备 PL d / SIL 2 安全认证）及硬件急停系统。</li>
+</ol>
+<h2>5. 与已有知识内容的关系</h2>
+<ul>
+<li>基础理论与实验：建议先阅读 <a href="../posts/slam-overview-filtering-to-graph.html" class="wikilink" data-wikilink="post:slam-overview-filtering-to-graph">SLAM技术全景：从滤波到图优化</a>，并在 <a href="../#/lab/kalman-filter">卡尔曼滤波与传感器融合实验室</a> 理解预测更新与误差状态概念。</li>
+<li>多传感器扩展：向视觉-激光-惯性三模态演进见 <a href="../posts/lvi-sam-and-fast-livo2-tightly-coupled.html" class="wikilink" data-wikilink="post:lvi-sam-and-fast-livo2-tightly-coupled">LVI-SAM与FAST-LIVO2：多传感器紧耦合</a>。</li>
+<li>课程延伸：参考 <a href="../#/course/%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%A6%7CMECH7010-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6">MECH7010 机器人学</a> 与 <a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E8%87%AA%E4%B8%BB%E7%A7%BB%E5%8A%A8%E6%9C%BA%E5%99%A8%E4%BA%BA">自主移动机器人</a>。</li>
+</ul>
+<h2>6. 参考文献与原始链接</h2>
+<ol>
+<li>Xu W., Cai Y., He D., Lin J., Zhang F. <em>FAST-LIO2: Fast Direct LiDAR-inertial Odometry</em>. IEEE Transactions on Robotics, 2022. <a href="http://arxiv.org/abs/2107.06829" target="_blank" rel="noopener noreferrer">arXiv:2107.06829</a> | <a href="../#/papers?kind=paper&amp;target=paper-38">站内论文条目</a> | <a href="https://github.com/hku-mars/FAST_LIO" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Shan T., Englot B., Meyers D., Wang W., Ratti C., Rus D. <em>LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping</em>. IROS 2020. <a href="https://arxiv.org/abs/2007.00258" target="_blank" rel="noopener noreferrer">arXiv:2007.00258</a> | DOI: <code>10.1109/IROS45743.2020.9341176</code> | <a href="../#/papers?kind=paper&amp;target=pub-lio-sam-2020">站内论文条目</a> | <a href="https://github.com/TixiaoShan/LIO-SAM" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li>Xu W., Zhang F. <em>FAST-LIO: A Fast, Robust LiDAR-inertial Odometry Package by Tightly-Coupled Iterated Kalman Filter</em>. IEEE RA-L, 2021.</li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="orb-slam3-vins-mono-visual-inertial.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">ORB-SLAM3、VINS-Mono与视觉惯性定位</span></a>
+      <a class="post-nav-item post-nav-next" href="lvi-sam-and-fast-livo2-tightly-coupled.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">LVI-SAM与FAST-LIVO2：多传感器紧耦合</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/fast-lio2-vs-lio-sam-math-architecture">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

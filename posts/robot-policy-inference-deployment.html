@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。">
+  <title>机器人策略实时推理、部署与失效检测 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-policy-inference-deployment.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人策略实时推理、部署与失效检测 · Eric's Notebook">
+  <meta property="og:description" content="为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-policy-inference-deployment.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人策略实时推理、部署与失效检测 · Eric's Notebook">
+  <meta name="twitter:description" content="为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人策略实时推理、部署与失效检测","description":"为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 具身智能, VLA, 运动控制","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-policy-inference-deployment.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人策略实时推理、部署与失效检测</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a></div>
+        </div>
+        <p class="course-notes-summary">为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>动作块在离线回放里很顺滑，到了真实工位可能因相机积压、推理重尾或任务切换而过期。部署应先定义每条命令的有效执行时刻和策略状态，再考虑压缩模型或增加预测跨度。</p>
+<h2>区分三条时钟</h2>
+<p>感测、策略和底层执行使用对齐过的时钟纪元。一个推理请求绑定观测锚点 t_obs 和任务 epoch，响应携带预测块 [H,D_a]、周期 Δ、首个目标绝对执行步 start 与有效范围。队列在控制循环逐步消费，过期动作不再补发。有 k 个承诺动作时，更新队列保留已承诺前缀，替换其后尚未承诺的有效部分。</p>
+<pre><code class="language-text">L_e2e = L_capture + L_preprocess + L_wait + L_model + L_transport + L_dispatch
+age   = t_execute − t_obs
+D     = ceil(L_e2e / Δ) + scheduling_margin_steps
+H     &gt; D                       # 延迟后还需要剩余预测
+queue_remaining ≥ D             # 触发时仍有足够步数等待新块
+</code></pre>
+<p>例如 20 Hz 时 Δ=50 ms，总延迟预算 130 ms，另留一控制周期，D=4。若 H=12，锚点在第 100 步且结果已错过第 100–103 步，新块从第 104 步才可能消费。应在实际剩余步数降到覆盖这段延迟前触发推理，并检查传输乱序、推理时任务 epoch 改变及队列的最大观测时龄。端到端 P95/P99 直接从完整轨迹统计，不将各阶段分位数简单相加当成总分位数。</p>
+<h2>降低块边界跳变</h2>
+<p>同步采样在换块时可能等待。ACT 时序集成按绝对步融合候选，适合动作表示允许插值、延迟可控的情况。直接异步替换可减少等待，也可能跳到观测等价但轨迹分支不同的模式。<a href="../#/papers?kind=paper&amp;target=pub-rtc-2025">RTC</a>在采样时约束先前承诺的动作前缀并生成其余动作；<a href="../#/papers?kind=paper&amp;target=pub-training-time-rtc-2025">训练期 RTC</a>在训练模拟推理时延，通过前缀条件减少额外推理开销。<a href="../#/papers?kind=paper&amp;target=pub-legato-2026">Legato</a>研究把可用旧动作和噪声混合成训练与推理的续接条件。较长重叠会降低对新障碍与接触变化的反应速度，需要按等待时间、动作跳变和任务反应三项验收。</p>
+<pre><code class="language-text"># 队列状态机伪代码，底层受独立工作空间及控制约束
+on_response(epoch, observation_tick, chunk):
+    if epoch != current_epoch or observation_tick &lt;= accepted_obs: discard
+    if out_of_deadline(chunk) or any_nonfinite(chunk): discard
+    merge_at_absolute_steps_preserving_committed_prefix(chunk)
+on_tick(now):
+    if sensor_stale or queue_underrun or controller_fault: transition_to_fallback
+    else: dispatch_guarded(queue.at(now))
+</code></pre>
+<h2>失效信号与准入测试</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>可观测量</th>
+<th>测试注入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入陈旧或不同步</td>
+<td>相机时龄、时间戳差、序号间隙</td>
+<td>延迟、乱序、遮挡、断流</td>
+</tr>
+<tr>
+<td>模型异常及动作不可达</td>
+<td>非有限值、归一化后越界、速度/加速度跳变</td>
+<td>坏帧、错误动作尺度、长时 GPU 抖动</td>
+</tr>
+<tr>
+<td>接触或设备异常</td>
+<td>力阈值、跟踪误差、驱动保护位</td>
+<td>仿真阻挡与设备接口回放</td>
+</tr>
+<tr>
+<td>混淆任务或失去进展</td>
+<td>独立的工位状态机、阶段超时、连续回撤次数</td>
+<td>指令切换、错误物体、初始位姿漂移</td>
+</tr>
+</tbody></table></div>
+<p>记录 fault code、触发率、误报率、诊断延迟与停止距离。安全控制由独立限制、控制器和经验证的停止机制处理。fallback 要根据负载、重力和接触状态选择受控停止或安全工序，不能把“重发最后一次命令”视为默认保持。恢复后换 epoch、清队列，并重新验证观测与任务状态。连续动作的非有限值和越界应在反归一化后再次检查。</p>
+<p><a href="https://pi.website/research/real_time_chunking" target="_blank" rel="noopener noreferrer">RTC 作者项目</a>和<a href="https://github.com/Physical-Intelligence/real-time-chunking-kinetix" target="_blank" rel="noopener noreferrer">仿真代码</a>提供复现实验入口，<a href="../#/papers?kind=paper&amp;target=pub-lerobot-2026">LeRobot 论文</a>及<a href="https://huggingface.co/docs/lerobot/async" target="_blank" rel="noopener noreferrer">异步推理文档</a>提供工程接口。<a href="https://arxiv.org/abs/2609.36540" target="_blank" rel="noopener noreferrer">较新的异步分布对齐研究</a>讨论非马尔可夫示教与异步动作分布差异。对照<a href="../#/project/arm-visual-grasping">本地视觉抓取项目</a>、<a href="../#/lab/motion-profile">运动轨迹实验室</a>和<a href="../posts/robot-visual-grasping-ur5-system-design.html" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">R2 固定相机抓取工程</a>，在共同物理边界下评估<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">从数据到验收流程</a>。</p>
+<p>工业应用的精度、产线节拍与任务边界见<a href="../posts/vla-industrial-challenges.html" class="wikilink" data-wikilink="post:vla-industrial-challenges">工业 VLA 工程挑战</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-learning-end-to-end-case.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">从数据采集到部署验证的机器人学习工程案例</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-policy-learning-roadmap.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人策略学习技术全景与学习路线</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-policy-inference-deployment">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

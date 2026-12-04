@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。">
+  <title>六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/6d-grasp-detection-contact-graspnet-anygrasp.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp · Eric's Notebook">
+  <meta property="og:description" content="深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/6d-grasp-detection-contact-graspnet-anygrasp.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp · Eric's Notebook">
+  <meta name="twitter:description" content="深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp","description":"深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 机械臂, 深度学习, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/6d-grasp-detection-contact-graspnet-anygrasp.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 为什么需要六自由度（SE(3)）抓取？</h2>
+<p>当物体侧卧在杂乱料箱、靠墙摆放或需要从侧面抓取杯柄/货架深处物品时，垂直向下的 4-DoF 平面抓取受限于单一接近方向，极易与周边容器壁发生碰撞或无法形成稳定力闭合。<strong>6-DoF 抓取</strong>直接在三维空间 <code>SE(3)</code> 中搜索夹爪位姿 <code>(R, t)</code> 及开合宽度 <code>w</code>。</p>
+<hr>
+<h2>2. Contact-GraspNet、GraspNet-1Billion 与 AnyGrasp 对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心几何表示</th>
+<th>关键技术特点</th>
+<th>许可与开放边界（2026-12-02）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-contact-graspnet-2021">Contact-GraspNet</a></strong> (<code>2103.14127</code>, ICRA 2021)</td>
+<td>将可见点云上的每个 3D 点作为<strong>夹爪潜在接触点</strong></td>
+<td>把 6-DoF 抓取降维锚定为“接触点 + 基线方向 + 接近方向 + 宽度”（每点 4-DoF），PointNet++ 主干无需体素化</td>
+<td>NVIDIA Source Code License（非商用研究）</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-graspnet-1b-2020">GraspNet-1Billion</a></strong> (<code>10.1109/CVPR42600.2020.01146</code>, CVPR 2020；预印本 <code>arXiv:1912.13470</code>)</td>
+<td>97,280 张真实 RGB-D 与 10 亿+ 6-DoF 抓取标注</td>
+<td>提出基于物体精准位姿与摩擦系数 <code>μ</code> 的解析力闭合评价协议（<code>AP_μ</code>），端到端接近向量+旋转评分网络</td>
+<td><code>graspnetAPI</code> 为 MIT；<code>graspnet-baseline</code> 代码/权重为上海交通大学学术与非营利机构<strong>非商用研究许可</strong>；数据集遵循官方非商用条款</td>
+</tr>
+<tr>
+<td><strong><a href="../#/papers?kind=paper&amp;target=pub-anygrasp-2023">AnyGrasp</a></strong> (<code>2212.08333</code>, IEEE T-RO 2023)</td>
+<td>时空连续 7-DoF（<code>(R, t, w)</code> + 时序一致性）</td>
+<td>在 GraspNet 基础上引入<strong>柱面分组（Cylinder Grouping）</strong>、重心感知评分与跨帧抓取轨迹跟踪</td>
+<td>受控机器指纹绑定 SDK（非商用/需授权）</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>3. 工程候选筛选：抓取评分高 ≠ 规划可行</h2>
+<p>网络输出的前 50 个高分 <code>SE(3)</code> 抓取候选，在送入机械臂执行前必须经过<strong>四级物理可行性过滤</strong>：</p>
+<ol>
+<li><strong>夹爪几何与场景碰撞检测（Collision Checking）</strong>：将二指夹爪简化为手指+手掌包围盒，检查在待抓位姿及沿接近轴回退 <code>5–10 cm</code> 的预抓取（Pre-Grasp）通道内是否与场景点云或桌面发生穿透。</li>
+<li><strong>目标掩膜归属过滤</strong>：仅保留接触点或抓取中心落在目标分割掩膜点云内的候选，避免抓起旁边干扰物。</li>
+<li><strong>运动学逆解与关节限位（IK &amp; Reachability）</strong>：经 <code>T_base_grasp</code> 变换到机器人基座后，许多侧向或倒扣抓取位姿虽然几何评分很高，但会超出 UR5/UR10 腕部关节限位或接近奇异构型。</li>
+<li><strong>接近方向与路径代价排序</strong>：优先选择与桌面法向夹角适中、预抓取到抓取之间无障碍平滑可达、且远离奇异点的可行解。</li>
+</ol>
+<hr>
+<h2>4. 平面 4-DoF 抓取 vs 空间 6-DoF 抓取选型</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>工程场景</th>
+<th>推荐范式</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>流水线传送带、浅托盘平放规则零件</strong></td>
+<td><strong>4-DoF 平面抓取</strong>（<a href="../posts/planar-grasp-detection-ggcnn-grconvnet.html" class="wikilink" data-wikilink="post:planar-grasp-detection-ggcnn-grconvnet">GG-CNN / GR-ConvNet</a>）</td>
+<td>自由度少、IK 稳定、推理解算快、对单视角背面遮挡不敏感</td>
+</tr>
+<tr>
+<td><strong>深料箱散乱堆叠、侧壁遮挡、货架侧抓</strong></td>
+<td><strong>6-DoF 空间抓取</strong>（Contact-GraspNet / GraspNet / AnyGrasp）</td>
+<td>允许倾斜/侧向避障进入，抓取可达率显著更高</td>
+</tr>
+<tr>
+<td><strong>需要严格定位到具体零部件 CAD 基准</strong></td>
+<td><strong>6-DoF 物体位姿</strong>（<a href="../posts/object-6d-pose-estimation-foundationpose.html" class="wikilink" data-wikilink="post:object-6d-pose-estimation-foundationpose">FoundationPose</a>）+ 预设抓取</td>
+<td>装配孔位与特定抓持面精度可控</td>
+</tr>
+</tbody></table></div>
+<p>更多点云碰撞建模与手眼坐标落地细节，可结合 <a href="../posts/visual-grasping-graspnet-anygrasp-hand-eye.html" class="wikilink" data-wikilink="post:visual-grasping-graspnet-anygrasp-hand-eye">从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定</a> 阅读。</p>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Sundermeyer M., et al. <em>Contact-GraspNet: Efficient 6-DoF Grasp Generation in Cluttered Scenes</em>. ICRA 2021. <a href="https://arxiv.org/abs/2103.14127" target="_blank" rel="noopener noreferrer">arXiv:2103.14127</a> | <a href="../#/papers?kind=paper&amp;target=pub-contact-graspnet-2021">站内条目</a></li>
+<li>Fang H.-S., et al. <em>GraspNet-1Billion: A Large-Scale Benchmark for General Object Grasping</em>. CVPR 2020 (DOI: <code>10.1109/CVPR42600.2020.01146</code>; preprint <code>arXiv:1912.13470</code>). | <a href="../#/papers?kind=paper&amp;target=pub-graspnet-1b-2020">站内条目</a></li>
+<li>Fang H.-S., et al. <em>AnyGrasp: Robust and Efficient Grasp Perception in Spatial and Temporal Domains</em>. IEEE T-RO 2023. <a href="https://arxiv.org/abs/2212.08333" target="_blank" rel="noopener noreferrer">arXiv:2212.08333</a> | <a href="../#/papers?kind=paper&amp;target=pub-anygrasp-2023">站内条目</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="3d-reconstruction-dust3r-mast3r-vggt.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">从传统三维重建到VGGT：视觉几何基础模型</span></a>
+      <a class="post-nav-item post-nav-next" href="camera-model-calibration-geometry.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">相机模型、畸变与标定的数学原理</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/6d-grasp-detection-contact-graspnet-anygrasp">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

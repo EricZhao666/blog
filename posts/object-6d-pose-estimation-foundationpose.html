@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。">
+  <title>六自由度物体位姿估计：从PnP到FoundationPose · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/object-6d-pose-estimation-foundationpose.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="六自由度物体位姿估计：从PnP到FoundationPose · Eric's Notebook">
+  <meta property="og:description" content="解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/object-6d-pose-estimation-foundationpose.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="六自由度物体位姿估计：从PnP到FoundationPose · Eric's Notebook">
+  <meta name="twitter:description" content="解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"六自由度物体位姿估计：从PnP到FoundationPose","description":"解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 三维视觉, 深度学习, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/object-6d-pose-estimation-foundationpose.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">六自由度物体位姿估计：从PnP到FoundationPose</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E4%B8%89%E7%BB%B4%E8%A7%86%E8%A7%89">三维视觉</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 研究背景与问题定义</h2>
+<p>已知物体三维模型（CAD Mesh）或若干参考视图时，<strong>6-DoF 物体位姿估计</strong>求解物体自身坐标系 <code>{O}</code> 相对相机坐标系 <code>{C}</code> 的刚体变换：</p>
+<pre><code class="language-text">T_camera_object = [ R   t ] ∈ SE(3),   R ∈ SO(3),  t ∈ R³
+                  [ 0   1 ]
+</code></pre>
+<p>在标准工业料箱分拣、精密装配（如轴孔插配）中，若能精确还原物体 6-DoF 位姿，就能把预先标定在 CAD 模型上的<strong>标准抓取位姿 <code>T_object_grasp</code></strong> 直接变换到相机与基座空间。</p>
+<hr>
+<h2>2. 技术路线：从传统 PnP 到 FoundationPose</h2>
+<h3>2.1 2D-3D 对应与 PnP</h3>
+<p>对于有丰富纹理或已知标志点的刚体，先建立图像关键点 <code>u_i</code> 与 CAD 表面点 <code>P_i^O</code> 的对应关系，再通过 EPnP + RANSAC 最小化重投影误差求 <code>T_camera_object</code>。局限在于无纹理金属件、弱光照与部分遮挡下关键点匹配极易失效。</p>
+<h3>2.2 MegaPose（Render-and-Compare）</h3>
+<p><a href="../#/papers?kind=paper&amp;target=pub-megapose-2022">MegaPose</a>（Labbé et al., CoRL 2022, <code>arXiv:2212.06870</code>）面向<strong>训练期未见过的未知物体（Novel Objects）</strong>：</p>
+<ol>
+<li><strong>粗位姿分类（Coarse Scoring）</strong>：在物体周围采样多视角渲染模板，由网络评估各候选渲染与观测裁剪图块的匹配得分；</li>
+<li><strong>迭代渲染对比细化（Refiner）</strong>：对比真实观测与当前假设位姿渲染图，多步回归 <code>SE(3)</code> 位姿残差 <code>ΔT</code>。</li>
+</ol>
+<h3>2.3 FoundationPose（模型已知与少视图无模型统一）</h3>
+<p><a href="../#/papers?kind=paper&amp;target=pub-foundationpose-2023">FoundationPose</a>（Wen et al., CVPR 2024, <code>arXiv:2312.08344</code>）将<strong>CAD 有模型</strong>与**仅给少量参考图（Model-Free）**统一到同一大一统基础模型中：</p>
+<ul>
+<li>若无 CAD 模型，先用若干带位姿的参考图像构建<strong>物体级神经隐式场（Neural Object Field）</strong>，以高效合成任意候选视角的高保真视图；</li>
+<li>借助大规模 LLM 辅助生成的合成纹理/物体数据训练统一的位姿排序（Pose Selection）与迭代细化 Transformer，并支持时序 6D 位姿跟踪。</li>
+</ul>
+<hr>
+<h2>3. 评价口径与对称物体多解问题</h2>
+<h3>3.1 ADD 与 ADD-S</h3>
+<p>给定物体模型顶点集 <code>M</code>、预测位姿 <code>(R̂, t̂)</code> 与真值位姿 <code>(R, t)</code>：</p>
+<pre><code class="language-text">ADD   = (1 / |M|) Σ_{x ∈ M} ‖ (R x + t) - (R̂ x + t̂) ‖
+ADD-S = (1 / |M|) Σ_{x1 ∈ M} min_{x2 ∈ M} ‖ (R x1 + t) - (R̂ x2 + t̂) ‖
+</code></pre>
+<ul>
+<li><strong>对称物体陷阱</strong>：圆柱体、螺栓或无标记方盒存在连续或离散旋转对称性（<code>R</code> 与 <code>R · S</code> 在视觉上完全不可区分）。若强行用非对称 ADD 评判对称物体，模型即使输出物理上完全等价的朝向也会被判错；因此 <strong>ADD-S</strong>（及 <strong>BOP Benchmark</strong> 的 MSSD/MSPD/VSD 指标）通过最小最近点距离或最大对称等价表面距离消除对称惩罚。</li>
+<li><strong>工程注意</strong>：即使外观轴对称（如带缺口的齿轮或单侧接口的瓶子），若微小非对称特征被遮挡，位姿依然存在多解，此时需要多假设追踪或主动切换观测视角。</li>
+</ul>
+<hr>
+<h2>4. 物体 6D 位姿 ≠ 夹爪抓取位姿</h2>
+<p>这是机器人新手最容易混淆的概念之一：</p>
+<ul>
+<li><strong>物体位姿 <code>T_camera_object</code></strong> 描述的是“物体本身在哪里、朝向哪”；</li>
+<li><strong>夹爪抓取位姿 <code>T_camera_grasp</code></strong> 取决于夹爪几何、物体可抓部位、周围障碍物及机械臂可达性：<pre><code class="language-text">T_camera_grasp = T_camera_object · T_object_grasp
+</code></pre>
+</li>
+<li>如果物体缺乏 CAD 模型且无需固定语义朝向（如杂乱抓取未知日用品），往往不必先硬求 6-DoF 物体位姿，而可以直接采用 <a href="../posts/6d-grasp-detection-contact-graspnet-anygrasp.html" class="wikilink" data-wikilink="post:6d-grasp-detection-contact-graspnet-anygrasp">Contact-GraspNet / AnyGrasp</a> 直接在点云上预测可抓 <code>SE(3)</code> 位姿。</li>
+</ul>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Labbé Y., et al. <em>MegaPose: 6D Pose Estimation of Novel Objects via Render &amp; Compare</em>. CoRL 2022. <a href="https://arxiv.org/abs/2212.06870" target="_blank" rel="noopener noreferrer">arXiv:2212.06870</a> | <a href="../#/papers?kind=paper&amp;target=pub-megapose-2022">站内条目</a></li>
+<li>Wen B., et al. <em>FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects</em>. CVPR 2024. <a href="https://arxiv.org/abs/2312.08344" target="_blank" rel="noopener noreferrer">arXiv:2312.08344</a> | <a href="../#/papers?kind=paper&amp;target=pub-foundationpose-2023">站内条目</a></li>
+<li>BOP Benchmark Toolkit. <a href="https://github.com/thodan/bop_toolkit" target="_blank" rel="noopener noreferrer">github.com/thodan/bop_toolkit</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="depth-anything-metric-depth-estimation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">Depth Anything与度量深度估计：从二维图像恢复空间距离</span></a>
+      <a class="post-nav-item post-nav-next" href="object-detection-yolo-to-grounding-dino.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">从YOLO到Grounding DINO：目标检测与开放词汇识别</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/object-6d-pose-estimation-foundationpose">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

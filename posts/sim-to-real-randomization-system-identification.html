@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。">
+  <title>Sim-to-Real 的域随机化与系统辨识 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/sim-to-real-randomization-system-identification.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="Sim-to-Real 的域随机化与系统辨识 · Eric's Notebook">
+  <meta property="og:description" content="以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/sim-to-real-randomization-system-identification.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sim-to-Real 的域随机化与系统辨识 · Eric's Notebook">
+  <meta name="twitter:description" content="以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sim-to-Real 的域随机化与系统辨识","description":"以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 强化学习, 运动控制","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/sim-to-real-randomization-system-identification.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">Sim-to-Real 的域随机化与系统辨识</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a></div>
+        </div>
+        <p class="course-notes-summary">以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p><a href="../posts/sim-to-real-gap.html" class="wikilink" data-wikilink="post:sim-to-real-gap">Sim-to-Real 差距总览</a>列出迁移方法。工程上先量化真实系统和仿真之间的差异，再让随机化覆盖剩余不确定性。相机、驱动和接触同时扰动虽然容易实现，但失败后无法判断该收窄哪个范围。</p>
+<h2>把执行链纳入动力学参数</h2>
+<p>状态方程可以写成 x_(t+1)=f(x_t,u_(t−d);θ)+w_t，观测 y_t=g(x_t;φ)+v_t。θ 包括质量、摩擦、刚度、阻尼、驱动器增益与时延 d；φ 包括相机、偏置、噪声和测量延迟。标定集用安全范围内的多段频率或速度激励，保持激励幅值、工况与控制器配置可追溯。准静态数据通常无法区分惯性和黏性阻尼，需增加不同频率或者负载条件。</p>
+<p>一个单轴教学模型用 τ=J·q̈+b·q̇+k·q，观测回归矩阵 Φ=[q̈,q̇,q]∈R^(N×3)。目标是带正值约束的加权残差平方和。运动区间近水平且惯性等条件适用时才简化到这个方程；有重力、死区或库仑摩擦应增加相应项。直接两次差分 q 会放大噪声，优先使用标定过的速度、扭矩传感、积分形式或带相位控制的滤波。</p>
+<pre><code class="language-text">J(θ,d) = Σ_t || W^(1/2) · [y_t − y_hat_t(θ,d)] ||²
+for d in physical_delay_candidates:
+    fit θ with bounded least_squares on identification trajectories
+    score on heldout trajectories (step response, residual autocorrelation)
+choose delay and parameter region using heldout error and observability
+</code></pre>
+<p>检查 Φ 的奇异值和残差随频率的分布。参数不可辨识时，重设计激励或固定独立测得的参数。将跨负载/设备的估计差异作为参数区间依据。滚动仿真状态必须由相同初态出发，用多步预测另测误差，因为单步重置会隐藏累积偏差。</p>
+<h2>训练时随机化与上线核对</h2>
+<pre><code class="language-text">episode_params   [N_env,D_param]   质量、摩擦、增益、设备间偏置
+step_noise       [T,N_env,D_obs]   逐步噪声，含经验相关性
+delay_queue      [N_env,D_delay,D_a]
+policy_obs       [T,N_env,D_deploy]
+privileged_obs   [T,N_env,D_priv]  仅训练时供 critic / teacher 使用
+θ_e ~ calibrated_distribution
+maximize E_{θ_e,trajectory}[Σ_t γ^t r_t]
+</code></pre>
+<p>把刚体惯性、物体材质和相机外参按 episode 固定，避免在一个 episode 每帧重抽惯性。模拟每帧感测噪声时考虑相关性、时钟漂移和丢帧突发。质量与惯性、摩擦和材料应按物理关系耦合。保留标称参数、单因素扰动、联合扰动三个验证组。若极端扰动看起来都成功，要检查任务成功判定是否能被穿透、摩擦或碰撞求解异常绕过。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-visual-domain-randomization-2017">Tobin 等人的视觉域随机化</a>研究通过合成外观扰动训练视觉定位，<a href="../#/papers?kind=paper&amp;target=pub-dynamics-randomization-2017">Peng 等人的动力学随机化</a>面向机器人控制，二者对应不同扰动对象。<a href="../#/papers?kind=paper&amp;target=pub-rma-2021">RMA</a>使用近期历史推断适应隐变量。当初始化历史不足、地面材料骤变或超出训练范围时，适应模块可能滞后。先看动作滞后、滑移率、接触峰值和保护触发，再对比各域成功分布。</p>
+<p>最后对照标定、随机化、二者结合三个配置，固定同一策略架构和实机评测协议。低速、卸载隔离和受控工装逐步验证，保留人工接管与独立安全控制。可从 <a href="https://github.com/google-deepmind/mujoco" target="_blank" rel="noopener noreferrer">MuJoCo</a>或 <a href="https://github.com/isaac-sim/IsaacLab" target="_blank" rel="noopener noreferrer">Isaac Lab</a>构造仿真，与<a href="../#/project/digital-twin-line">产线数字孪生</a>对照参数版本。用<a href="../#/lab/kalman-filter">卡尔曼滤波实验室</a>比较传感噪声与错误动力学的创新表现，并参考<a href="../posts/robot-visual-grasping-ur5-system-design.html" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">R2 固定相机抓取</a>的几何误差预算。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-teleoperation-demonstration-pipeline.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人遥操作、示教数据采集与数据处理</span></a>
+      <a class="post-nav-item post-nav-next" href="vla-pretraining-posttraining-finetuning.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">VLA 模型预训练、后训练与微调</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/sim-to-real-randomization-system-identification">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

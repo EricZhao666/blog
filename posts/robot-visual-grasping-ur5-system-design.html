@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。">
+  <title>视觉抓取系统工程实践：UR5、固定相机与闭环执行 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-visual-grasping-ur5-system-design.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="视觉抓取系统工程实践：UR5、固定相机与闭环执行 · Eric's Notebook">
+  <meta property="og:description" content="基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-visual-grasping-ur5-system-design.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="视觉抓取系统工程实践：UR5、固定相机与闭环执行 · Eric's Notebook">
+  <meta name="twitter:description" content="基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"视觉抓取系统工程实践：UR5、固定相机与闭环执行","description":"基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 机械臂, 运动控制, 智能制造","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-visual-grasping-ur5-system-design.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">视觉抓取系统工程实践：UR5、固定相机与闭环执行</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a></div>
+        </div>
+        <p class="course-notes-summary">基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<blockquote>
+<p><strong>声明</strong>：本文使用公开技术资料（ROS 2、MoveIt 2、<code>Universal_Robots_ROS2_Driver</code>）与合成教学数值案例说明系统工程设计，不连接或控制真实硬件设备，不代表实机部署验收结论。</p>
+</blockquote>
+<hr>
+<h2>1. 固定顶部相机（Eye-to-Hand）系统架构</h2>
+<p>在常见 UR5 桌面分拣工位中，RGB-D 相机固定安装在工作台上方支架上（<strong>Eye-to-Hand</strong>，与相机装在机械臂末端的 Eye-in-Hand 严格区分）：</p>
+<pre><code class="language-text">[固定顶部 RGB-D] ──(内参 K, D)──► [目标检测/分割 + 深度/点云] ──► T_camera_grasp
+                                                                       │
+[标定好的 T_base_camera] ──────────────────────────────────────────────▼
+                                                    T_base_grasp = T_base_camera · T_camera_grasp
+                                                                       │
+[固定夹爪偏置 T_grasp_tcp] ────────────────────────────────────────────▼
+                                                    T_base_tcp = T_base_grasp · T_grasp_tcp
+                                                                       │
+[MoveIt 2 (IK + 碰撞体 + 轨迹规划)] ──► [ur_robot_driver / 力控 / 夹爪反馈]
+</code></pre>
+<hr>
+<h2>2. 坐标系与刚体变换矩阵的严格定义</h2>
+<p>为防止矩阵乘法顺序或求逆方向写反，本文统一约定符号 <strong><code>T_A_B</code> 表示将坐标系 <code>{B}</code> 中的点/位姿变换到坐标系 <code>{A}</code> 中</strong>（<code>p_A = T_A_B · p_B</code>）：</p>
+<ul>
+<li><code>T_base_camera</code>：通过 Eye-to-Hand 手眼标定得到的<strong>固定常数变换</strong>，把相机系 <code>{camera}</code> 坐标变换到机械臂基座系 <code>{base}</code>；</li>
+<li><code>T_camera_grasp</code>：由抓取检测算法在相机系下输出的目标夹爪指尖抓取位姿 <code>{grasp}</code>；</li>
+<li><code>T_grasp_tcp</code>：由夹爪机械图纸或工具标定确定的<strong>工具中心点（TCP/法兰末端）相对指尖抓取点的固定变换</strong>（若已知 <code>T_tcp_grasp</code>，则 <code>T_grasp_tcp = (T_tcp_grasp)⁻¹</code>，不可在未求逆的情况下直接右乘）。</li>
+</ul>
+<p>因此完整目标位姿链为：</p>
+<pre><code class="language-text">T_base_grasp = T_base_camera · T_camera_grasp
+T_base_tcp   = T_base_grasp  · T_grasp_tcp
+</code></pre>
+<blockquote>
+<p><strong>已实际执行的合成数值算例（Python 校验通过）</strong>：
+设顶部固定相机光心位于基座 <code>(0.50, 0.00, 1.10) m</code>，相机朝向桌面下方（<code>X_cam = +X_base, Y_cam = -Y_base, Z_cam = -Z_base</code>，旋转矩阵行列式 <code>+1</code>）。
+视觉抓取模块在相机系测得目标抓取位姿 <code>p_cam = (0.04, -0.05, 0.72) m</code>（姿态与相机同向），夹爪指尖位于 TCP 沿 <code>+Z_tcp</code> 方向 <code>0.16 m</code> 处（故 <code>T_grasp_tcp</code> 平移为 <code>(0, 0, -0.16) m</code>）：</p>
+<ol>
+<li><code>p_base_grasp = T_base_camera · [0.04, -0.05, 0.72, 1]^T = (0.5400, 0.0500, 0.3800) m</code>；</li>
+<li><code>p_base_tcp   = T_base_grasp  · [0.00,  0.00, -0.16, 1]^T = (0.5400, 0.0500, 0.5400) m</code>。
+注意不可交换 <code>T_base_camera</code> 与 <code>T_camera_grasp</code> 的乘法顺序，也不可把 Eye-in-Hand 的 <code>T_flange_camera</code> 直接套用在这里。</li>
+</ol>
+</blockquote>
+<hr>
+<h2>3. ROS 2、MoveIt 2 与轨迹规划链路</h2>
+<p>在基于 ROS 2 与 <code>Universal_Robots_ROS2_Driver</code>（Apache 2.0）的工程架构中：</p>
+<ol>
+<li><strong>状态与 TF 树</strong>：驱动通过 <code>ros2_control</code> 以固定控制周期上报 6 轴关节角，发布 <code>base_link → tool0</code> 实时 TF，静态节点发布标定后的 <code>base_link → camera_color_optical_frame</code>。</li>
+<li><strong>两段式规划（Pre-Grasp → Grasp）与 <code>computeCartesianPath</code> 契约</strong>：先由 MoveIt 2（OMPL / Pilz 工业规划器）在完整场景碰撞体（桌面、相机支架、围栏、点云 OctoMap）约束下规划到沿抓取接近轴后退 <code>8–12 cm</code> 的 <code>Pre-Grasp</code> 位姿，再调用 <code>MoveGroupInterface::computeCartesianPath</code> 生成沿接近轴的笛卡尔几何路径。需严格遵守 MoveIt 2 官方接口语义：<ul>
+<li><strong><code>computeCartesianPath</code> 仅计算运动学几何路径，不自动保证恒定笛卡尔速度</strong>，执行前必须经过时间参数化（如 TOTG / IPTP 或 Ruckig 平滑）分配时间戳、速度与加速度；</li>
+<li><strong>路径完成比例（<code>fraction</code>）门禁</strong>：仅当 <code>fraction == 1.0</code>（或明确达到任务要求的完整路径阈值）且通过碰撞检测、关节限位与跳变阈值核验后才允许下发执行，<strong>绝不可把部分路径直接当作完整可执行轨迹</strong>；随后闭合夹爪并垂直抬升（<a href="../posts/arm-trajectory-planning.html" class="wikilink" data-wikilink="post:arm-trajectory-planning">机械臂轨迹规划</a>）。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>4. IBVS 与 PBVS 视觉伺服闭环</h2>
+<p>对于移动目标或要求亚毫米精细对准的场景，开环“看一次抓一次（Look-Then-Move）”往往不足，需引入经典视觉伺服（<a href="../#/papers?kind=paper&amp;target=pub-visual-servoing-2006">Chaumette &amp; Hutchinson, 2006</a>）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>误差定义空间</th>
+<th>控制律核心</th>
+<th>优势与局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IBVS（基于图像）</strong></td>
+<td>二维图像特征误差 <code>e = s - s*</code></td>
+<td>经典相机运动形式 <code>v_c = -λ · L̂_s^+ · (s - s*)</code></td>
+<td>对内参与手眼粗误差更鲁棒；<code>L_s</code> 仅局部有效，大旋转下可能退化或导致特征出视野</td>
+</tr>
+<tr>
+<td><strong>PBVS（基于位姿）</strong></td>
+<td>三维 <code>SE(3)</code> 空间位姿误差</td>
+<td>直接在三维任务空间控制目标相对位姿趋近零</td>
+<td>三维路径直观；但高度依赖标定与 6D 位姿估计精度，且特征可能中途移出视野</td>
+</tr>
+</tbody></table></div>
+<p><strong>Eye-to-Hand 固定相机关键修正</strong>：经典 IBVS 公式 <code>v_c = -λ · L̂_s^+ · (s - s*)</code> 中的 <code>v_c</code> 是<strong>相机自身运动的速度旋量（Eye-in-Hand 语义）</strong>。在固定顶部相机（Eye-to-Hand）场景下，相机静止、目标位置在视野中固定而机械臂末端运动，若直接按经典相机速度控制律下发指令会导致运动方向符号错误与坐标系失配。</p>
+<p>对于固定目标、静止相机与局部可微前提，更直接且不易写错符号的表述是追踪<strong>机器人末端或夹爪上的特征点</strong>，由正运动学经手眼变换投影到图像平面：</p>
+<pre><code class="language-text">p_C(q) = R_C_B · p_B(q) + t_C_B
+s      = projection(p_C)
+ṡ      = J_projection(p_C) · R_C_B · J_point(q) · q̇
+</code></pre>
+<p>其中 <code>(R_C_B, t_C_B)</code> 为从基座系 <code>{B}</code> 到固定相机系 <code>{C}</code> 的外参，<strong><code>J_point(q)</code> 为该末端特征点在基座系中的位置雅可比（已包含特征点相对末端原点的偏置杠杆臂影响 <code>ω × r</code>）</strong>，<code>J_projection(p_C)</code> 为透视投影雅可比。若在表述中沿用经典图像交互矩阵 <code>L_s</code>，则必须明确<strong>相机运动与观测目标相对相机运动的符号相反</strong>（<code>ṡ = -L_s · V_feature_in_cam</code>，即把末端特征相对相机的速度旋量取反后再代入）。两类方法均受限于<strong>局部收敛性、工作空间边界与奇异构型</strong>，工业上常配合末端力/力矩限制（<a href="../posts/force-compliance-control.html" class="wikilink" data-wikilink="post:force-compliance-control">机械臂力控与柔顺控制</a>）。</p>
+<hr>
+<h2>5. 误差预算、失败恢复与安全边界</h2>
+<blockquote>
+<p>说明：下表中的 <code>0.5 px</code>、<code>2 mm</code>、<code>0.5°</code>、<code>3–5 mm</code> 等数值均为<strong>教学设计示例量级</strong>，并非通用行业验收标准；实际产线指标必须根据具体工件公差、夹爪指尖容差与工艺节拍单独制定。</p>
+</blockquote>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>误差来源</th>
+<th>教学设计示例指标</th>
+<th>验证与失败恢复方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>相机内参 + 去畸变</strong></td>
+<td>重投影 RMSE <code>&lt; 0.5 px</code>（示例）</td>
+<td>独立已知间距靶标三维距离复测</td>
+</tr>
+<tr>
+<td><strong>Eye-to-Hand 手眼标定</strong></td>
+<td>平移 <code>&lt; 2 mm</code>，旋转 <code>&lt; 0.5°</code>（示例）</td>
+<td>在 <a href="../#/lab/hand-eye-calibration">手眼标定实验室</a> 验证 <code>AX=XB</code> 可观测性，并用末端探针轻触已知网格点核验</td>
+</tr>
+<tr>
+<td><strong>深度与分割边缘</strong></td>
+<td>腐蚀边缘 + 中值滤波 <code>&lt; 3–5 mm</code>（示例）</td>
+<td>对反光/透明物体接入多帧或结构化约束</td>
+</tr>
+<tr>
+<td><strong>系统延迟与抓取状态闭环</strong></td>
+<td>急停/电子围栏 + 联合抓取确认</td>
+<td>抓取成功判定不能仅看单一夹爪行程，应结合<strong>夹爪几何与目标预期尺寸比对、手指电机电流/力反馈，以及抬升后的必要视觉确认</strong>；判定抓空时退回安全高度重试</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Chaumette F., Hutchinson S. <em>Visual servo control. I. Basic approaches</em>. IEEE Robotics &amp; Automation Magazine, 2006. DOI: <code>10.1109/MRA.2006.250573</code> | <a href="../#/papers?kind=paper&amp;target=pub-visual-servoing-2006">站内条目</a></li>
+<li>Universal Robots. <em>Universal_Robots_ROS2_Driver</em>. <a href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver" target="_blank" rel="noopener noreferrer">Universal Robots ROS 2 Driver</a></li>
+<li>MoveIt 2 <code>MoveGroupInterface</code> API Reference (<code>computeCartesianPath</code>). <a href="https://moveit.picknik.ai/main/api/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html" target="_blank" rel="noopener noreferrer">moveit.picknik.ai</a></li>
+</ol>
+<p>验证学习策略接入同类固定相机工位时，可结合<a href="../posts/sim-to-real-randomization-system-identification.html" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">辨识与迁移</a>及<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">动作队列与失效测试</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-perception-manipulation-panorama.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人视觉感知系统全景：从图像到物理动作</span></a>
+      <a class="post-nav-item post-nav-next" href="segment-anything-sam-to-sam3.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">从SAM到SAM 3：提示分割、视频跟踪与概念感知</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-visual-grasping-ur5-system-design">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

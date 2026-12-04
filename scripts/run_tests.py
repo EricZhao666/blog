@@ -250,7 +250,7 @@ TESTS = [
      'desc': 'B6C：RSS 产物与数据一致（--check）', 'pass_marker': 'OK:'},
     {'name': 'static-posts-check', 'file': 'scripts/check_static_posts.py', 'kind': 'python',
      'args': ['--check'],
-     'desc': 'M2A：静态文章页一致性（正文哈希/产物哈希/SPA 映射/sitemap 无重复）',
+     'desc': 'M2B：静态文章页一致性（正文/元数据/HTML 三重哈希 + 过期入口 + SPA 映射 + sitemap）',
      'pass_marker': 'OK:'},
     {'name': 'browser', 'file': 'tests/browser/sw.spec.js', 'kind': 'browser',
      'desc': 'B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量'},
@@ -345,7 +345,7 @@ TESTS = [
     {'name': 'robot-learning-content', 'file': 'tests/browser/robot-learning-content.spec.js', 'kind': 'browser',
      'desc': 'Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索'},
     {'name': 'static-posts-seo', 'file': 'tests/browser/static-posts-seo.spec.js', 'kind': 'browser',
-     'desc': 'M2A：静态文章 SEO（原始 HTML/无 JS 阅读/canonical/OG/JSON-LD/sitemap/SPA 互通/幂等/未重建失败/SW 离线）'},
+     'desc': 'M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

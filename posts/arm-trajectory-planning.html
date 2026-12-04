@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="机械臂的运动控制中，轨迹规划是核心环节之一。本文从最基础的多项式插值讲起，到现代优化方法，梳理一条清晰的学习路径。">
+  <title>机械臂轨迹规划简述：从多项式到优化方法 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/arm-trajectory-planning.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机械臂轨迹规划简述：从多项式到优化方法 · Eric's Notebook">
+  <meta property="og:description" content="机械臂的运动控制中，轨迹规划是核心环节之一。本文从最基础的多项式插值讲起，到现代优化方法，梳理一条清晰的学习路径。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/arm-trajectory-planning.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机械臂轨迹规划简述：从多项式到优化方法 · Eric's Notebook">
+  <meta name="twitter:description" content="机械臂的运动控制中，轨迹规划是核心环节之一。本文从最基础的多项式插值讲起，到现代优化方法，梳理一条清晰的学习路径。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机械臂轨迹规划简述：从多项式到优化方法","description":"机械臂的运动控制中，轨迹规划是核心环节之一。本文从最基础的多项式插值讲起，到现代优化方法，梳理一条清晰的学习路径。","datePublished":"2026-07-15","dateModified":"2026-07-15","inLanguage":"zh-CN","keywords":"机械臂, 运动控制, 技术笔记","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/arm-trajectory-planning.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机械臂轨迹规划简述：从多项式到优化方法</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年七月15日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">机械臂的运动控制中，轨迹规划是核心环节之一。本文从最基础的多项式插值讲起，到现代优化方法，梳理一条清晰的学习路径。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>机械臂的运动控制中，轨迹规划是核心环节。好的轨迹不仅要"到达目标"，还要平滑、高效、不碰撞。</p>
+<h2>基本概念</h2>
+<p><strong>路径（Path）</strong>：空间中的几何曲线，只关心"经过哪些点"。
+<strong>轨迹（Trajectory）</strong>：路径 + 时间律，关心"什么时候在什么位置"。</p>
+<pre><code>路径:  q(s),  s ∈ [0, 1]      ← 纯几何
+轨迹:  q(t),  t ∈ [t0, tf]    ← 几何 + 时间
+</code></pre>
+<h2>1. 多项式插值</h2>
+<p>最简单的轨迹规划方法。给定起点和终点（及可选的中间点），用多项式拟合。</p>
+<h3>三次多项式（Cubic）</h3>
+<p>约束：起止位置 + 起止速度 = 4个条件 → 三次多项式</p>
+<pre><code class="language-python">import numpy as np
+
+def cubic_trajectory(q0, qf, v0, vf, T):
+    """三次多项式轨迹"""
+    t = np.linspace(0, T, 100)
+    a0 = q0
+    a1 = v0
+    a2 = (3*(qf-q0) - (2*v0+vf)*T) / T**2
+    a3 = (2*(q0-qf) + (v0+vf)*T) / T**3
+
+    q = a0 + a1*t + a2*t**2 + a3*t**3
+    qd = a1 + 2*a2*t + 3*a3*t**2      # 速度
+    qdd = 2*a2 + 6*a3*t               # 加速度
+    return q, qd, qdd
+</code></pre>
+<h3>五次多项式（Quintic）</h3>
+<p>约束：起止位置 + 速度 + 加速度 = 6个条件 → 五次多项式</p>
+<p>比三次多项式多了加速度连续的约束，<strong>更适合需要平滑加减速的场景</strong>。</p>
+<h2>2. B样条轨迹</h2>
+<p>B样条的优势：</p>
+<ul>
+<li><strong>局部可控性</strong>：移动一个控制点只影响局部轨迹</li>
+<li><strong>凸包性</strong>：轨迹被限制在控制点的凸包内</li>
+<li><strong>可微分性</strong>：n次B样条有n-1阶连续导数</li>
+</ul>
+<pre><code class="language-python">from scipy.interpolate import BSpline
+
+# 通过控制点生成平滑轨迹
+control_points = np.array([[0, 0], [1, 2], [3, 1], [4, 3], [5, 0]])
+tck, u = splprep(control_points.T, s=0, k=3)  # k=3: 三次B样条
+</code></pre>
+<h2>3. 最优控制方法（CHOP / TOPP）</h2>
+<p><strong>Time-Optimal Path Parameterization (TOPP)</strong> 是工业界广泛使用的方法：</p>
+<p>核心思想：在满足速度、加速度约束的前提下，<strong>沿给定路径以最短时间运动</strong>。</p>
+<pre><code>minimize  T (总时间)
+subject to:
+  |q'(s)| ≤ v_max    (速度约束)
+  |q''(s)| ≤ a_max   (加速度约束)
+  碰撞约束
+  关节限位约束
+</code></pre>
+<h2>4. 优化方法（现代方法）</h2>
+<p>基于数值优化的轨迹规划，可以同时处理多种约束：</p>
+<pre><code class="language-python"># 伪代码：基于优化的轨迹规划
+problem = TrajectoryOptimization(
+    cost = sum((q_ref - q)^2) + lambda * sum(qdd^2),  # 跟踪误差 + 平滑性
+    constraints = [
+        joint_limits,        # 关节限位
+        velocity_limits,     # 速度限制
+        collision_free,      # 无碰撞
+        boundary_conditions  # 起止条件
+    ]
+)
+trajectory = problem.solve()
+</code></pre>
+<p>常见框架：</p>
+<ul>
+<li><strong>CasADi</strong>：通用优化求解</li>
+<li><strong>TrajOpt</strong>：凸优化的轨迹规划</li>
+<li><strong>CHOMP</strong>：协变哈密顿优化</li>
+<li><strong>STOMP</strong>：随机轨迹优化</li>
+</ul>
+<h2>实践选择指南</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐方法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>简单点到点运动</td>
+<td>三次/五次多项式</td>
+<td>简单可靠</td>
+</tr>
+<tr>
+<td>多中间点路径</td>
+<td>B样条</td>
+<td>平滑且局部可控</td>
+</tr>
+<tr>
+<td>高速 pick&amp;place</td>
+<td>TOPP</td>
+<td>时间最优</td>
+</tr>
+<tr>
+<td>避障规划</td>
+<td>优化方法</td>
+<td>可加入碰撞约束</td>
+</tr>
+<tr>
+<td>在线重规划</td>
+<td>STOMP</td>
+<td>不需要梯度</td>
+</tr>
+</tbody></table></div>
+<h2>总结</h2>
+<p>轨迹规划没有银弹。理解每种方法的适用场景，根据实际需求选择（或组合使用），才是工程上的正确做法。</p>
+<h2>延伸阅读</h2>
+<ul>
+<li>视觉抓取中的 Pre-Grasp 与 MoveIt 2 规划链路：<a href="../posts/robot-visual-grasping-ur5-system-design.html" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">视觉抓取系统工程实践：UR5、固定相机与闭环执行</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="rl-robot-control.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">强化学习在机器人控制中的应用</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-grasping-survey.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机械臂抓取技术：从解析法到学习方法</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/arm-trajectory-planning">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

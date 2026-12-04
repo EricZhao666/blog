@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。">
+  <title>VLA架构解析：视觉编码器、语言骨干与Action Head · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/vla-architecture-vision-llm-action-head.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="VLA架构解析：视觉编码器、语言骨干与Action Head · Eric's Notebook">
+  <meta property="og:description" content="拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/vla-architecture-vision-llm-action-head.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VLA架构解析：视觉编码器、语言骨干与Action Head · Eric's Notebook">
+  <meta name="twitter:description" content="拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLA架构解析：视觉编码器、语言骨干与Action Head","description":"拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。","datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"zh-CN","keywords":"VLA, 具身智能, 深度学习, 技术笔记","articleSection":"机器人与具身智能系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/vla-architecture-vision-llm-action-head.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">VLA架构解析：视觉编码器、语言骨干与Action Head</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十一月28日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 机器人与具身智能系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>如果把 <a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA 模型演进</a> 看作一条时间轴，那么几乎所有主流 VLA（RT-2、Octo、OpenVLA、OpenVLA-OFT、π₀、π₀.₅、Isaac GR00T N1/N1.7、SmolVLA）都可以被解构为三大工程模块与两条核心数据流：</p>
+<ol>
+<li><strong>多视角视觉编码器（Vision Encoder）</strong>；</li>
+<li><strong>语言与跨模态推理骨干（VLM Backbone / System 2）</strong>；</li>
+<li><strong>动作解码头（Action Head / System 1）</strong>，以及连接 2 与 3 的<strong>知识隔离（Knowledge Insulation）<strong>与</strong>状态注入机制</strong>。</li>
+</ol>
+<h2>1. 研究背景与问题定义</h2>
+<p>早期 VLM（Vision-Language Model）面向“图生文”设计：输入分辨率适中即可、允许单次自回归输出数秒完成、不关心亚厘米级空间坐标与 20–50 Hz 控制节拍。而将 VLM 改造成物理机器人策略时，立刻面临三重架构矛盾：</p>
+<ul>
+<li><strong>语义感知 vs 几何空间精度</strong>：CLIP/SigLIP 擅长“这是杯子”，但往往丢失边缘深度与精准空间相对位置；</li>
+<li><strong>大模型通用知识遗忘</strong>：若用有限的机器人窄分布轨迹直接全参微调 VLM，会破坏其预训练语义推理能力；</li>
+<li><strong>自回归串行瓶颈</strong>：标准逐 token 解码每步输出 1 个动作维度（7 步/动作），在 7B 模型上延迟达百毫秒级，无法支撑动态连续控制。</li>
+</ul>
+<h2>2. 模块一：视觉编码器（Vision Encoder）</h2>
+<h3>2.1 单编码器 vs 双编码器融合（SigLIP + DINOv2）</h3>
+<p><a href="../#/papers?kind=paper&amp;target=paper-74">OpenVLA</a> 基于 Prismatic VLM 发现了一个经典现象：仅用 CLIP/SigLIP 语义预训练编码器在细粒度空间定位上偏弱，而仅用自监督几何编码器 DINOv2 又缺乏语言对齐能力。因此 OpenVLA 将图像分别送入 <strong>DINOv2</strong>（捕获几何/空间结构）与 <strong>SigLIP</strong>（捕获高层语言对齐语义），将两路 patch tokens 沿特征维度拼接后再通过 MLP 投影器映射入 LLM 嵌入空间。</p>
+<h3>2.2 多视角输入与高分辨率局部感知</h3>
+<ul>
+<li><strong>第三人称全局相机 + 腕部相机（Wrist Camera）</strong>：单靠桌面固定视角极易被机械臂自身遮挡；加入腕部第一视角图像后，视觉编码器需区分视角角色（通过视角位置编码或 token 分隔符），同时避免腕部图像的高频剧烈晃动干扰高层推理。</li>
+<li><strong>Token 压缩与层跳过（Layer Skipping）</strong>：RT-1 使用 <strong>TokenLearner</strong> 将空间特征压缩至少量 token；<a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a> 结合图像分块/下采样与 VLM 浅层特征提取，在 ~450M 参数下维持实时吞吐。</li>
+</ul>
+<h2>3. 模块二：语言骨干、多模态融合与“知识隔离”</h2>
+<h3>3.1 统一序列拼接 vs 双系统（System 2 + System 1）</h3>
+<pre><code class="language-text">[范式 A：单流离散自回归 (RT-2 / OpenVLA)]
+  [Image Tokens] + [Text Tokens] ──► [LLM (如 Llama-2 7B)] ──► 离散 Action Tokens
+
+[范式 B：双流混合/动作专家 (π₀ / π₀.₅ / GR00T N1 &amp; N1.7 / SmolVLA)]
+  [Image + Text] ──► [VLM 骨干 (System 2, e.g. PaliGemma / Cosmos-Reason2)]
+                          │ KV-cache / Cross-Attention
+                          ▼
+  [本体状态 q_t + 噪声动作块] ──► [Action Expert (System 1, 300M DiT/Flow)] ──► 连续动作块
+</code></pre>
+<h3>3.2 为什么需要“知识隔离（Knowledge Insulation）”</h3>
+<p>在 π₀.₅（<code>arXiv:2504.16054</code>）及现代双系统 VLA（如 Isaac GR00T N1 <code>arXiv:2503.14734</code>）中，**动作专家（Action Expert）**是一个独立参数子网络（通常 100M–300M 参数），通过交叉注意力或共享 KV-cache 读取 VLM 骨干层的隐藏表征：</p>
+<ol>
+<li><strong>保护预训练 VLM 语义</strong>：训练初期随机初始化的连续动作头梯度噪声很大，若不阻断或限制动作损失对 VLM 权重的剧烈冲击（或在特定阶段停止反向传播到 VLM 权重，即 Knowledge Insulation），VLM 很容易忘记原有的物体识别与指令推理能力。</li>
+<li><strong>解耦推理频率</strong>：在异步推理框架下，厚重的 VLM 骨干可以较低频率刷新场景语义与子任务 KV-cache，而轻量的 Action Expert 可以较高频率结合最新本体关节状态 <code>q_t</code> 进行连续去噪生成（参考 <a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-groot-n1-2025">GR00T N1</a>）。</li>
+</ol>
+<h3>3.3 本体状态（Proprioception）注入位置</h3>
+<p>若直接把当前关节角 <code>q_t</code> 拼入 VLM 文本提示，模型易产生<strong>状态捷径过拟合（State Shortcut）</strong>——忽略视觉画面而仅依据上一帧关节角外推下一帧。常见解法包括：</p>
+<ul>
+<li>将 <code>q_t</code> 经线性投影后<strong>仅注入 Action Expert</strong>，而不暴露给 VLM 语义层；</li>
+<li>训练时对历史状态施加随机 Dropout（如部分步置零），强迫模型真正依赖视觉反馈完成闭环对齐。</li>
+</ul>
+<h2>4. 模块三：Action Head 演进与加速机制</h2>
+<p>Action Head 是决定推理频率、动作精度与多模态拟合能力的关键部件，目前已有四条清晰演进路线：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>Action Head 路线</th>
+<th>代表模型</th>
+<th>动作表示与损失函数</th>
+<th>推理延迟与特征</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>自回归离散 Bin Token</strong></td>
+<td>RT-2, OpenVLA</td>
+<td>每维 256 桶离散分类，Cross-Entropy 损失</td>
+<td>串行解码 <code>D</code> 次前向；单峰离散误差，~3–6 Hz</td>
+</tr>
+<tr>
+<td><strong>FAST 频域动作分词</strong></td>
+<td>π₀-FAST</td>
+<td>对动作块做 DCT 离散余弦变换 + BPE 压缩为少量离散 token</td>
+<td>显著缩短自回归步数，兼顾高频灵巧块与离散交叉熵训练</td>
+</tr>
+<tr>
+<td><strong>并行解码 + L1 连续回归</strong></td>
+<td>OpenVLA-OFT (<code>2502.19645</code>)</td>
+<td>一次前向并行输出整个 Action Chunk (<code>H×D</code>)，连续 L1/MSE 回归</td>
+<td>相比串行解码最高提速 <strong>26×</strong>，LIBERO 四套件均分 <strong>97.1%</strong></td>
+</tr>
+<tr>
+<td><strong>Flow Matching / Diffusion DiT</strong></td>
+<td>π₀, π₀.₅, RDT-1B, GR00T N1/N1.7, SmolVLA</td>
+<td>连续动作块条件速度场/噪声回归，5–10 步 ODE/SDE 采样</td>
+<td>保留完整多模态动作分布，可配合异步执行实现 20–50 Hz 控制</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>前沿权衡注记（2026）</strong>：2026 年已有探索将多步扩散/流匹配 Action Head 压缩为单步生成（如 <em>One-Step Drifting Action Heads for GR00T N1.7</em>, <code>arXiv:2609.18108</code>），报告了在缩短动作头前向延迟的同时，也可能因确定性单步回归引发模式平均（mode averaging）而导致部分长程基准成功率下降——多模态表达与推理步数之间的工程权衡仍在持续演进。</p>
+</blockquote>
+<h2>5. 数学与伪代码示意：OpenVLA-OFT 并行连续解码 vs 双系统 Cross-Attention</h2>
+<pre><code class="language-python"># 概念示例伪代码（未运行）：双系统 VLA（VLM 骨干 + 流匹配 Action Expert）
+class DualSystemVLA:
+    def encode_vlm(self, images, text_prompt):
+        # 1. 多视角图像编码（如 SigLIP+DINOv2 或 ViT）
+        vis_tokens = self.vision_proj(self.vision_encoder(images))
+        txt_tokens = self.tokenizer_embed(text_prompt)
+        # 2. System 2 前向传播，缓存跨模态 KV
+        kv_cache = self.vlm_backbone(concat(vis_tokens, txt_tokens), return_kv=True)
+        return kv_cache
+
+    def sample_action_chunk(self, kv_cache, proprio_state, chunk_len=16, n_steps=10):
+        # 3. System 1（轻量 Action Expert）通过 KV/Cross-Attn 迭代去噪
+        x = randn(chunk_len, action_dim)
+        dt = 1.0 / n_steps
+        s_emb = self.state_proj(proprio_state)
+        for i in range(n_steps):
+            t = i * dt
+            v = self.action_expert(x, t, s_emb, context_kv=kv_cache)
+            x = x + dt * v
+        return x  # 连续动作块 [chunk_len, action_dim]
+</code></pre>
+<h2>6. 工程适用条件、真实局限与风险</h2>
+<ol>
+<li><strong>显存与部署算力</strong>：7B 级 VLA（如 OpenVLA <code>bfloat16</code> 推理约需 ~15 GB 显存）难以直接放入无独立大显存的嵌入式工控机；边缘部署往往需采用轻量骨干（如 <a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">SmolVLA</a> ~450M）、INT4/FP8 量化或“远端 GPU 推理服务器 + 机械臂端轻量接收器”架构（参见 <code>openpi</code> WebSocket 策略服务）。</li>
+<li><strong>高频力控缺失</strong>：即使 Action Head 达到 50 Hz 动作块输出，常规视觉 VLA 仍缺少微秒/千赫兹级的关节电流与六维力闭环（<a href="../posts/force-compliance-control.html" class="wikilink" data-wikilink="post:force-compliance-control">机械臂力控与柔顺控制</a>）。</li>
+<li><strong>安全控制边界</strong>：VLA 输出的高层或连续轨迹必须经运动学限幅、奇异点检测与硬实时安全控制器校验，不可直接替代安全 PLC 或机械硬限位。</li>
+</ol>
+<h2>7. 与已有知识内容的关系</h2>
+<ul>
+<li>上游演进与原理：<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">VLA 模型技术演进</a> 与 <a href="../posts/action-generation-act-diffusion-flow.html" class="wikilink" data-wikilink="post:action-generation-act-diffusion-flow">ACT、Diffusion Policy 与 Flow Matching</a>。</li>
+<li>站内基础对照：对比 <a href="../posts/vla-model-intro.html" class="wikilink" data-wikilink="post:vla-model-intro">VLA 模型入门</a> 中展示的早期迷你教学代码（<a href="../#/codelib/pythoncodeplace">pythoncodeplace</a>），理解真实大模型与教学原型的差异。</li>
+<li>评测与数据衔接：<a href="../posts/robot-training-data-oxe-droid-lerobot.html" class="wikilink" data-wikilink="post:robot-training-data-oxe-droid-lerobot">机器人训练数据体系</a> 与 <a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">如何正确评价 VLA</a>。</li>
+</ul>
+<h2>8. 参考文献与原始链接</h2>
+<ol>
+<li>Kim M. J., Pertsch K., Karamcheti S., et al. <em>OpenVLA: An Open-Source Vision-Language-Action Model</em>. CoRL 2024. <a href="http://arxiv.org/abs/2406.09246" target="_blank" rel="noopener noreferrer">arXiv:2406.09246</a> | <a href="../#/papers?kind=paper&amp;target=paper-74">站内论文条目</a></li>
+<li>Kim M. J., Finn C., Liang P. <em>Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success</em> (OpenVLA-OFT). RSS 2025. <a href="https://arxiv.org/abs/2502.19645" target="_blank" rel="noopener noreferrer">arXiv:2502.19645</a> | <a href="../#/papers?kind=paper&amp;target=pub-openvla-oft-2025">站内论文条目</a></li>
+<li>Black K., Brown N., Driess D., et al. <em>π₀: A Vision-Language-Action Flow Model for General Robot Control</em>. 2024. <a href="https://arxiv.org/abs/2410.24164" target="_blank" rel="noopener noreferrer">arXiv:2410.24164</a> | <a href="../#/papers?kind=paper&amp;target=pub-pi0-2024">站内论文条目</a></li>
+<li>NVIDIA. <em>GR00T N1: An Open Foundation Model for Generalist Humanoid Robots</em>. 2025. <a href="https://arxiv.org/abs/2503.14734" target="_blank" rel="noopener noreferrer">arXiv:2503.14734</a> | <a href="../#/papers?kind=paper&amp;target=pub-groot-n1-2025">站内论文条目</a></li>
+<li>Shukor M., Aubakirova D., Capuano F., et al. <em>SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics</em>. 2025. <a href="https://arxiv.org/abs/2506.01844" target="_blank" rel="noopener noreferrer">arXiv:2506.01844</a> | <a href="../#/papers?kind=paper&amp;target=pub-smolvla-2025">站内论文条目</a></li>
+</ol>
+<ul>
+<li>模块化开放词汇操作对照：<a href="../posts/open-vocabulary-robotic-manipulation.html" class="wikilink" data-wikilink="post:open-vocabulary-robotic-manipulation">开放词汇机器人操作：从视觉语言感知到任务级抓取</a></li>
+</ul>
+<p>进一步检查数据分流、冻结和梯度路由，见<a href="../posts/vla-pretraining-posttraining-finetuning.html" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 预训练与后训练</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="action-generation-act-diffusion-flow.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">ACT、Diffusion Policy与Flow Matching动作生成原理</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-training-data-oxe-droid-lerobot.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人训练数据体系：Open X-Embodiment、DROID与LeRobot</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/vla-architecture-vision-llm-action-head">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

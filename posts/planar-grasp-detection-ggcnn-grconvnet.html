@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。">
+  <title>平面机器人抓取检测：GG-CNN与GR-ConvNet · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/planar-grasp-detection-ggcnn-grconvnet.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="平面机器人抓取检测：GG-CNN与GR-ConvNet · Eric's Notebook">
+  <meta property="og:description" content="深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/planar-grasp-detection-ggcnn-grconvnet.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="平面机器人抓取检测：GG-CNN与GR-ConvNet · Eric's Notebook">
+  <meta name="twitter:description" content="深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"平面机器人抓取检测：GG-CNN与GR-ConvNet","description":"深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"zh-CN","keywords":"机器人, 机械臂, 深度学习, 技术笔记","articleSection":"机器人视觉与操作系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/planar-grasp-detection-ggcnn-grconvnet.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">平面机器人抓取检测：GG-CNN与GR-ConvNet</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月2日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 机器人视觉与操作系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0">技术笔记</a></div>
+        </div>
+        <p class="course-notes-summary">深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<h2>1. 研究背景与 4-DoF 平面抓取参数化</h2>
+<p>在桌面垂直向下抓取（Top-Down Grasping）场景中，夹爪接近方向固定垂直于桌面（<code>-Z_base</code>），此时只需确定图像空间中的<strong>平面抓取矩形</strong>：</p>
+<pre><code class="language-text">g = (u, v, θ, w, q)
+</code></pre>
+<p>其中 <code>(u, v)</code> 为抓取中心像素坐标，<code>θ ∈ [-π/2, π/2)</code> 为夹爪闭合轴在图像平面内的旋转角，<code>w</code> 为像素或物理夹爪开合宽度，<code>q ∈ [0, 1]</code> 为该位置成功抓取的质量置信度。结合顶部已知桌面深度或深度图像素 <code>(u, v) → Z</code>，即可反投影恢复出 4-DoF 物理抓取姿态 <code>(X, Y, Z, yaw)</code>。</p>
+<hr>
+<h2>2. 核心数学技巧：为什么预测 <code>cos(2θ)</code> 与 <code>sin(2θ)</code>？</h2>
+<p>二指平行夹爪在物理上具有 <strong>180° 旋转对称性</strong>：抓取角 <code>θ = +90°</code> 与 <code>θ = -90°</code> 对应完全相同的物理抓取姿态！如果让神经网络直接回归标量角度 <code>θ ∈ [-π/2, π/2)</code>，就会在边界处发生灾难性的数值跳变（<code>-89°</code> 和 <code>+89°</code> 物理上只差 <code>2°</code>，L1/L2 损失却极大）。</p>
+<p>为此，<a href="../#/papers?kind=paper&amp;target=pub-ggcnn-2018">GG-CNN</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-grconvnet-2019">GR-ConvNet</a> 均将角度映射为倍角单位向量：</p>
+<pre><code class="language-text">c = cos(2θ),   s = sin(2θ)
+</code></pre>
+<ul>
+<li>当 <code>θ = +π/2</code> 与 <code>θ = -π/2</code> 时，<code>2θ = ±π</code>，<code>cos(±π) = -1</code>、<code>sin(±π) = 0</code> 完全重合，<strong>彻底消除了周期边界不连续性</strong>；</li>
+<li>推理解码时通过四象限反正切还原唯一主值角：<pre><code class="language-text">θ = 0.5 · atan2(s, c)  ∈ [-π/2, π/2]
+</code></pre>
+</li>
+</ul>
+<hr>
+<h2>3. GG-CNN 与 GR-ConvNet 架构对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th><a href="../#/papers?kind=paper&amp;target=pub-ggcnn-2018">GG-CNN</a> (Morrison et al., RSS 2018)</th>
+<th><a href="../#/papers?kind=paper&amp;target=pub-grconvnet-2019">GR-ConvNet</a> (Kumra et al., IROS 2020)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>输入模态</strong></td>
+<td>单通道归一化深度图</td>
+<td>RGB + Depth（4 通道，也支持仅 Depth 或仅 RGB）</td>
+</tr>
+<tr>
+<td><strong>网络结构</strong></td>
+<td>极轻量全卷积编码器-解码器（约 62k 参数级）</td>
+<td>卷积下采样 + <strong>多层残差块（Residual Blocks）</strong> + 转置卷积上采样</td>
+</tr>
+<tr>
+<td><strong>输出图</strong></td>
+<td>像素级 <code>Q_map</code>、<code>cos(2θ)_map</code>、<code>sin(2θ)_map</code>、<code>W_map</code></td>
+<td>像素级对称抓取 <code>Quality</code>、<code>Angle (cos/sin)</code>、<code>Width</code> 图像</td>
+</tr>
+<tr>
+<td><strong>工程优势</strong></td>
+<td>推理速度可达 ~50 Hz，适合 Eye-in-Hand 实时闭环视觉伺服追踪</td>
+<td>残差结构表达能力更强，在多物体杂乱桌面表现更稳定</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>工程口径提醒</strong>：本站如存在历史项目或代码库中的 <code>GRCNN</code> 相关实现，均代表对应工程或课程的独立实现版本，<strong>不应与公开学术论文 GR-ConvNet（<code>arXiv:1909.04810</code>）的官方代码库默认视为完全一致</strong>，参数配置、输入通道与后处理阈值需按实际代码分别核对。</p>
+</blockquote>
+<hr>
+<h2>4. Cornell 与 Jacquard 数据集口径</h2>
+<ul>
+<li><strong>Cornell Grasping Dataset</strong>：约 1,035 张真实桌面 RGB-D 图像（单物体为主，人工矩形标注），采用物体级或图像级 5 折交叉验证；注意该数据集未附带标准开源许可证文本（<code>UNKNOWN</code>）。</li>
+<li><strong>Jacquard Dataset</strong>：基于仿真生成的 54k+ 场景与上百万自动物理验证抓取标注，覆盖更丰富的物体姿态，但受限于<strong>学术/非商用 EULA</strong>，不可直接用于商业产品训练或再分发。</li>
+</ul>
+<hr>
+<h2>5. 像素宽度到物理宽度的换算与方向变换</h2>
+<h3>5.1 一般宽度换算公式与适用条件</h3>
+<p>仅当 <code>fx = fy</code> 或抓取角 <code>θ = 0</code> 时，才可简化为 <code>width_m = width_px · Z / fx</code>。在一般内参（允许 <code>fx ≠ fy</code>）及任意平面方向 <code>θ</code> 下，若满足以下条件：</p>
+<ol>
+<li>像素坐标 <code>(u, v)</code> 与抓取宽度均处于<strong>已去畸变</strong>的成像平面；</li>
+<li>抓取局部区域满足<strong>近似等深度 <code>Z</code></strong>（平面或平缓顶面）；</li>
+<li><code>width_px</code> 定义为<strong>沿夹爪闭合方向（角度 <code>θ</code>）的真实原图像素长度</strong>；</li>
+</ol>
+<p>则物理抓取宽度为：</p>
+<pre><code class="language-text">width_m = Z · width_px · sqrt(cos(θ)² / fx² + sin(θ)² / fy²)
+</code></pre>
+<p><strong>工程关键注意点</strong>：</p>
+<ul>
+<li><strong>裁剪与缩放还原</strong>：若网络输入是经过 <code>ROI</code> 裁剪（偏移 <code>(u_roi, v_roi)</code>）并缩放到固定尺寸（如 <code>224×224</code> 或 <code>300×300</code>，缩放比例 <code>s_x, s_y</code>）的特征图，必须先把峰值恢复到原图去畸变像素坐标 <code>(u_full, v_full)</code>，并在 <code>s_x ≠ s_y</code> 时把 <code>(cos θ, sin θ)</code> 与 <code>width_px</code> 映射回原图尺度后再代入公式。</li>
+<li><strong>端点深度不一致</strong>：若抓取两指尖落点处的局部深度 <code>Z_1, Z_2</code> 存在明显差异（例如斜坡或阶梯边缘），上述局部等深度公式不再准确，应分别对两端点像素 <code>(u_1, v_1, Z_1)</code> 与 <code>(u_2, v_2, Z_2)</code> 反投影为三维点 <code>P_1, P_2</code>，取欧氏距离 <code>‖P_2 - P_1‖</code> 并核查指尖倾斜角是否仍在夹爪可包容范围内。</li>
+</ul>
+<h3>5.2 统一几何向量：从非等比例 ROI 到 <code>d_cam</code>、<code>width_m</code> 与 <code>SO(3)</code> 姿态</h3>
+<p><strong>不能直接把图像抓取角 <code>θ</code> 当作机器人基座 <code>yaw</code>，也不能在 <code>fx ≠ fy</code> 或 <code>sx ≠ sy</code> 时直接写 <code>d_cam = [cos θ, sin θ, 0]^T</code>！</strong></p>
+<p>设网络输入图相对原图去畸变 ROI 的缩放比例为 <code>(sx, sy)</code>，网络预测方向角为 <code>θ_net</code>、预测宽度为 <code>width_net</code>。先将位移向量还原到原图去畸变像素坐标，再由相机内参映射为相机系三维闭合位移向量 <code>delta_p_camera</code>：</p>
+<pre><code class="language-text">delta_u = width_net · cos(θ_net) / sx
+delta_v = width_net · sin(θ_net) / sy
+delta_p_camera = Z · [delta_u / fx,  delta_v / fy,  0]^T
+width_m = norm(delta_p_camera)
+d_cam   = normalize(delta_p_camera)
+</code></pre>
+<p>当 <code>sx = sy = 1</code> 时，上式自然退化为 <code>d_cam = normalize([cos(θ)/fx, sin(θ)/fy, 0]^T)</code> 与 <code>width_m = Z · width_px · sqrt(cos(θ)²/fx² + sin(θ)²/fy²)</code>，<strong>保证宽度与方向由同一个真实几何向量导出</strong>。</p>
+<p>随后由闭合方向 <code>d_cam</code> 与固定平面抓取接近轴 <code>a_cam</code> 构造右手正交旋转矩阵 <code>R_camera_grasp</code>：</p>
+<ul>
+<li>若相机光轴未严格垂直桌面，平面抓取接近轴 <code>a_cam</code> 应取<strong>由标定或点云平面拟合得到的实际工作台法向</strong>（指向桌面方向），而不是默认 <code>[0, 0, 1]^T</code>；</li>
+<li>先将 <code>d_cam</code> 投影到垂直于 <code>a_cam</code> 的切平面并归一化得 <code>x_axis</code>，再取 <code>y_axis = normalize(a_cam × x_axis)</code> 与 <code>x_axis = y_axis × a_cam</code>，组成 <code>R_camera_grasp = [x_axis, y_axis, a_cam]</code> 并核验 <code>det(R_camera_grasp) = +1</code>；</li>
+<li>最后左乘手眼标定旋转矩阵得 <code>R_base_grasp = R_base_camera · R_camera_grasp</code>，再转换为末端欧拉角或四元数。</li>
+</ul>
+<h3>5.3 已实际执行的合成数值验证（Python 校验通过）</h3>
+<p>使用统一向量 <code>delta_p_camera</code> 与右手系构造在 <code>Z = 0.60 m</code> 下验证结果如下：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>测试条件</th>
+<th align="center">物理宽度 <code>width_m</code></th>
+<th align="center">相机系空间方向角</th>
+<th align="center"><code>det(R)</code> / 状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fx = 600, fy = 450, θ = 45°, width = 50 px</code></td>
+<td align="center"><code>0.058925565 m</code></td>
+<td align="center"><code>53.130102°</code></td>
+<td align="center"><code>1.000000</code>（各向异性内参修正）</td>
+</tr>
+<tr>
+<td><code>fx = fy = 600, θ = 45°, width = 50 px</code></td>
+<td align="center"><code>0.050000000 m</code></td>
+<td align="center"><code>45.000000°</code></td>
+<td align="center"><code>1.000000</code>（各向同性基准）</td>
+</tr>
+<tr>
+<td>非等比例缩放 <code>sx=0.5, sy=0.75, width_net=30 px, θ_net=45°</code> (<code>fx=fy=600</code>)</td>
+<td align="center"><code>0.050990195 m</code></td>
+<td align="center"><code>33.690068°</code></td>
+<td align="center"><code>1.000000</code>（先还原位移向量）</td>
+</tr>
+<tr>
+<td>端点深度差（<code>Z1=0.60, Z2=0.64 m</code>）</td>
+<td align="center"><code>0.066667 m</code>（3D 距）</td>
+<td align="center"><code>—</code></td>
+<td align="center">深度差显著时需改用两端点反投影</td>
+</tr>
+<tr>
+<td>无效深度 <code>Z = 0</code> / 退化向量 <code>(1e-5, 1e-5)</code></td>
+<td align="center"><code>—</code></td>
+<td align="center"><code>—</code></td>
+<td align="center"><code>invalid-depth</code> / <code>degenerate-angle-vector</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>6. 固定顶部 RGB-D 相机平面抓取算法流程（伪代码）</h2>
+<pre><code class="language-python"># 伪代码（未运行）：固定顶部 Eye-to-Hand 平面抓取执行流程
+# 1. 对齐 RGB-D，按相同 ROI 与缩放映射同步处理 target_mask
+rgb_in, depth_in, mask_in, tf_roi = preprocess_roi_and_resize(
+    rgb, depth_aligned, target_mask, roi_box, net_size=(300, 300)
+)
+# 2. 网络前向预测四张稠密特征图
+q_map, cos_map, sin_map, w_map = model(rgb_in, depth_in)
+q_smooth = gaussian_blur(q_map, sigma=2.0)
+if mask_in is not None:
+    q_smooth = where(mask_in &gt; 0, q_smooth, -inf)
+# 3. 拒绝无有效候选的情况
+if max(q_smooth) &lt;= q_min_threshold:
+    return reject("no-valid-grasp-candidate")
+v_net, u_net = argmax_2d(q_smooth)
+c_val, s_val = cos_map[v_net, u_net], sin_map[v_net, u_net]
+if hypot(s_val, c_val) &lt; 1e-3:
+    return reject("degenerate-angle-vector")
+theta = 0.5 * atan2(s_val, c_val)
+# 4. 恢复原图去畸变中心 (u_full, v_full) 与原图尺度下的像素位移向量 (delta_u, delta_v)
+u_full, v_full, delta_u, delta_v = restore_to_full_undistorted_pixels(
+    u_net, v_net, w_map[v_net, u_net], theta, tf_roi
+)
+# 5. 检查有效度量深度，由统一几何向量计算 3D 位置、物理宽度与相机系闭合方向
+Z = median_valid_depth_patch(depth_aligned, u_full, v_full, radius=2)
+if Z is None or Z &lt; z_min or Z &gt; z_max:
+    return reject("invalid-metric-depth")
+X = (u_full - cx) * Z / fx
+Y = (v_full - cy) * Z / fy
+delta_p_camera = Z * array([delta_u / fx, delta_v / fy, 0.0])
+width_m = norm(delta_p_camera)
+if width_m &lt; w_min or width_m &gt; w_max:
+    return reject("width-out-of-gripper-range")
+d_cam = delta_p_camera / width_m
+# 6. 结合桌面法向接近轴 a_cam 与 d_cam 构造右手正交 R_camera_grasp（det=+1），经 T_base_camera 变换至基座做 IK 与碰撞校验
+</code></pre>
+<hr>
+<h2>7. 检测精度 ≠ 物理执行成功率</h2>
+<p>在 Cornell/Jacquard 离线评测中，预测矩形与任一真值矩形满足“角度差 <code>&lt; 30°</code> 且 Jaccard 指数 <code>&gt; 0.25</code>”即计为正确。但真实机械臂抓取失败往往来自<strong>离线指标未衡量的物理因素</strong>：</p>
+<ol>
+<li><strong>深度缺失或偏高/偏低</strong>：黑色吸光或反光物体导致深度 <code>Z</code> 失真，夹爪抓空或撞击桌面；</li>
+<li><strong>邻近物体碰撞</strong>：<code>q_map</code> 峰值点两侧没有足够空间容纳指尖张开宽度；</li>
+<li><strong>非垂直物体滑移</strong>：斜坡或大曲率物体仅靠垂直向下 4-DoF 抓取会产生侧向挤推，此时必须升级到 <a href="../posts/6d-grasp-detection-contact-graspnet-anygrasp.html" class="wikilink" data-wikilink="post:6d-grasp-detection-contact-graspnet-anygrasp">六自由度空间抓取</a>。</li>
+</ol>
+<hr>
+<h2>参考文献</h2>
+<ol>
+<li>Morrison D., Corke P., Leitner J. <em>Closing the Loop for Robotic Grasping: A Real-time, Generative Grasp Synthesis Approach</em>. RSS 2018. <a href="https://arxiv.org/abs/1804.05172" target="_blank" rel="noopener noreferrer">arXiv:1804.05172</a> | <a href="../#/papers?kind=paper&amp;target=pub-ggcnn-2018">站内条目</a></li>
+<li>Kumra S., Joshi S., Sahin F. <em>Antipodal Robotic Grasping using Generative Residual Convolutional Neural Network</em>. IROS 2020. <a href="https://arxiv.org/abs/1909.04810" target="_blank" rel="noopener noreferrer">arXiv:1909.04810</a> | <a href="../#/papers?kind=paper&amp;target=pub-grconvnet-2019">站内条目</a></li>
+</ol>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="open-vocabulary-robotic-manipulation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">开放词汇机器人操作：从视觉语言感知到任务级抓取</span></a>
+      <a class="post-nav-item post-nav-next" href="rgbd-pointcloud-open3d-processing.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">RGB-D点云处理与Open3D：从深度图到三维几何分析</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/planar-grasp-detection-ggcnn-grconvnet">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

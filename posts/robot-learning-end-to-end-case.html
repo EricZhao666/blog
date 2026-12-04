@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。">
+  <title>从数据采集到部署验证的机器人学习工程案例 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-learning-end-to-end-case.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="从数据采集到部署验证的机器人学习工程案例 · Eric's Notebook">
+  <meta property="og:description" content="可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-learning-end-to-end-case.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="从数据采集到部署验证的机器人学习工程案例 · Eric's Notebook">
+  <meta name="twitter:description" content="可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从数据采集到部署验证的机器人学习工程案例","description":"可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 具身智能, 机械臂, 智能制造","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-learning-end-to-end-case.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">从数据采集到部署验证的机器人学习工程案例</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 5 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a></div>
+        </div>
+        <p class="course-notes-summary">可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>本案例先用可运行的一维仿真复现“示教到闭环”的证据链，再给出将其扩展为带相机桌面到位任务的验收协议。模拟量和验收示例用于教学，涉及碰撞、相机、真实机器人和模型泛化的指标需在对应实验里另测。</p>
+<h2>工位目标与记录接口</h2>
+<p>工位接收“将工具移动到指定标记”的目标。目标在机器人基座坐标系内，真实场景可以由固定相机产生，距离由手眼外参和标定决定。该例把主任务限制在一轴，让观测先于控制命令记录，示教策略给出速度，控制器报告实际接受命令。后续扩展到多自由度时，保留同一时间索引及动作接口。</p>
+<pre><code class="language-text">每条样本   episode, tick, capture_time, goal, measured_x, accepted_velocity
+监督输入   error [B,1] = goal − measured_x
+监督输出   velocity [B,1]，物理速度上限 0.8 m/s
+动态模型   x_(t+1) = x_t + Δ · gain · u_t，Δ = 0.05 s
+闭环验收   |goal − x| ≤ 0.01 m，100 步内到达
+</code></pre>
+<p>普通 BC 用平方损失学习 u=w·e。最小化 Σ(w e−u)² 对 w 求导给出 w=Σ(eu)/Σ(e²)。训练与验证均从 x=0.0 m 开始。训练示教的目标为 −0.30 m 和 +0.30 m，驱动增益为 1.0。闭环验证使用两组训练中未出现的目标与增益，分别是 (−0.50 m, 0.65) 和 (+0.55 m, 1.15)。示教的 |e|≤0.30 m，用于学习未饱和区间的斜率。验证选用更远的目标以触发速度限幅。实际应用应按完整回合和工位划分，并记录动作归一化、时间间隔和物体状态。</p>
+<h2>标准库可运行的闭环示例</h2>
+<pre><code class="language-python">from math import isclose, isfinite
+
+DT = 0.05
+LIMIT = 0.8
+MAX_AGE = 2
+
+def clip(u):
+    return max(-LIMIT, min(LIMIT, u))
+
+def demo(goal, gain):
+    x = 0.0
+    rows = []
+    for tick in range(45):
+        error = goal - x
+        action = clip(2.0 * error)
+        rows.append((tick, error, action))
+        x += DT * gain * action
+    return rows
+
+def guard(action, now, observed_at):
+    # 教学仿真里的停机动作为零速度。
+    if not isfinite(action) or not 0 &lt;= now - observed_at &lt;= MAX_AGE:
+        return 0.0, True
+    return clip(action), False
+
+def rollout(goal, gain, weight, stale_at=None):
+    x = 0.0
+    faults = 0
+    for tick in range(100):
+        observed = tick - MAX_AGE - 1 if tick == stale_at else tick
+        action, blocked = guard(weight * (goal - x), tick, observed)
+        faults += int(blocked)
+        x += DT * gain * action
+        if abs(goal - x) &lt;= 0.01:
+            return tick + 1, abs(goal - x), faults
+    return None, abs(goal - x), faults
+
+train = demo(-0.30, 1.0) + demo(0.30, 1.0)
+weight = sum(e * a for _, e, a in train) / sum(e * e for _, e, _ in train)
+assert isclose(weight, 2.0)
+assert guard(float("nan"), 10, 10) == (0.0, True)
+assert guard(2.0, 10, 10) == (0.8, False)
+
+for goal, gain in ((-0.50, 0.65), (0.55, 1.15)):
+    step, err, faults = rollout(goal, gain, weight, stale_at=3)
+    assert step is not None and faults == 1
+    print(f"goal={goal:+.2f} gain={gain:.2f} settle={step} error={err:.4f} faults={faults}")
+</code></pre>
+<p>示例强制把一次过期命令置为零，然后继续测试。真实工位的失效恢复可能需要重置任务、人工复位、重新定位并校验负载状态。轨迹、限幅与错误检测分别记录，方便判断“成功”是否依赖频繁拦截。</p>
+<h2>扩展到实际工位的验收设计</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>实物输入与证据</th>
+<th>失败后排查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>采集</td>
+<td>原始相机、机械臂轨迹、接受命令、回合日志、独立场景切分</td>
+<td>对齐脉冲、基座变换、动作正向、丢帧率</td>
+</tr>
+<tr>
+<td>训练</td>
+<td>同切分 BC 与动作块对照、数据哈希、种子、模型与归一化器</td>
+<td>单回合过拟合、padding、场景泄漏</td>
+</tr>
+<tr>
+<td>离线回放</td>
+<td>同一日志重放，比较反归一化目标和关节约束</td>
+<td>旧标定、夹爪语义不一致、模型输入换序</td>
+</tr>
+<tr>
+<td>仿真闭环</td>
+<td>保留域、不同初态和延迟，统计成功率、接管、到位误差与周期</td>
+<td>系统辨识残差、动作正方向和迟滞</td>
+</tr>
+<tr>
+<td>现场验证</td>
+<td>按工位风险分析先做影子模式，再做受控速度验证；独立看门狗及回退记录</td>
+<td>日志按 epoch 聚合，保留失败和超限样本</td>
+</tr>
+</tbody></table></div>
+<p>动作简单时可用这里的 BC；示教存在绕行和长时协调时比较<a href="../posts/act-cvae-action-chunking.html" class="wikilink" data-wikilink="post:act-cvae-action-chunking">ACT</a>与<a href="../posts/diffusion-policy-training.html" class="wikilink" data-wikilink="post:diffusion-policy-training">扩散策略</a>。涉及多物体指令后，再用<a href="../posts/vla-pretraining-posttraining-finetuning.html" class="wikilink" data-wikilink="post:vla-pretraining-posttraining-finetuning">VLA 微调</a>与已有模型对照。对真实成功率要报告试验分母、保留场景分层和区间，对 p99 记录测量样本与硬件配置。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-robomimic-study-2021">Robomimic 研究</a>、<a href="../#/papers?kind=paper&amp;target=pub-mimicgen-2023">MimicGen</a>及<a href="https://github.com/NVlabs/mimicgen" target="_blank" rel="noopener noreferrer">官方环境</a>适合扩展到仿真操作。可参照<a href="../posts/robot-teleoperation-demonstration-pipeline.html" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">采集协议</a>、<a href="../posts/sim-to-real-randomization-system-identification.html" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">仿真迁移</a>和<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">实时准入</a>，并与<a href="../#/project/arm-visual-grasping">视觉抓取</a>、<a href="../#/project/force-assembly">柔顺装配</a>的侧重点比较。</p>
+<p>真实试验口径见<a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">VLA 评测协议</a>，抓取基线见<a href="../posts/robot-grasping-survey.html" class="wikilink" data-wikilink="post:robot-grasping-survey">抓取技术综述</a>和<a href="../posts/open-vocabulary-robotic-manipulation.html" class="wikilink" data-wikilink="post:open-vocabulary-robotic-manipulation">开放词汇抓取</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="ppo-sac-robot-reinforcement-learning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">PPO、SAC 与机器人强化学习</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-policy-inference-deployment.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人策略实时推理、部署与失效检测</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-learning-end-to-end-case">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

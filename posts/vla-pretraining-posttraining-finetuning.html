@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。">
+  <title>VLA 模型预训练、后训练与微调 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/vla-pretraining-posttraining-finetuning.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="VLA 模型预训练、后训练与微调 · Eric's Notebook">
+  <meta property="og:description" content="对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/vla-pretraining-posttraining-finetuning.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VLA 模型预训练、后训练与微调 · Eric's Notebook">
+  <meta name="twitter:description" content="对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"VLA 模型预训练、后训练与微调","description":"对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"zh-CN","keywords":"机器人, 具身智能, VLA, 深度学习","articleSection":"机器人学习与策略训练系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/vla-pretraining-posttraining-finetuning.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">VLA 模型预训练、后训练与微调</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月3日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人学习与策略训练系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/VLA">VLA</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a></div>
+        </div>
+        <p class="course-notes-summary">对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p><a href="../posts/vla-architecture-vision-llm-action-head.html" class="wikilink" data-wikilink="post:vla-architecture-vision-llm-action-head">R1 VLA 架构专题</a>介绍视觉编码、语言骨干和动作头。本篇关注每阶段实际更新的参数、batch 路由、动作接口和训练发布证据。用同一候选 checkpoint 对照任务内适配和通用能力变化。</p>
+<h2>预训练和动作表示</h2>
+<p>语言/图文 batch 训练视觉语义；机器人 batch 增加本体状态、任务文本、动作块和机构标识。若 tokenizer 将动作离散化，先按机构和动作定义归一化，再转 token 序列。FAST 用时域动作块的 DCT 系数、量化和 BPE 压缩。动作块数字化后仍需测重构误差，例如夹爪切换或快速接触这类高频动作。连续流头接受带噪动作、观测及 τ，监督是<a href="../posts/flow-matching-robot-actions.html" class="wikilink" data-wikilink="post:flow-matching-robot-actions">条件速度</a>。</p>
+<pre><code class="language-text">pixels      [B,N_cam,C,H_img,W_img]
+input_ids   [B,L]， language/vision tokens
+logits      [B,L,V]，V 为词表大小，按训练标签位对齐移位
+A           [B,H,D_a]，正确机构的动作
+a_valid     [B,H,D_a]，有效位置与自由度
+L_action_CE = −Σ_mask log p(token_j | prompt, token_&lt;j) / Σ_mask
+L_mix       = w_vl L_vl + w_token L_action_CE + w_flow L_flow
+</code></pre>
+<p>L_mix 是可选组合示意。各来源有独立样本权重、归约分母及梯度路由，未提供某监督的样本不参与其分母。若 CE 被长文本支配，可分别记录每流 token 数、动作样本数和有效机构维数。<a href="../#/papers?kind=paper&amp;target=pub-knowledge-insulation-2025">Knowledge Insulation</a>研究联合训练连续动作专家与 VLM，通过梯度隔离防止连续动作专家的梯度破坏骨干，而动作 token 等训练信号仍更新骨干。只冻结骨干时应在优化器和反向图检查所有可训练参数。</p>
+<h2>选择后训练路径</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>改动</th>
+<th>验证对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冻结骨干、训练新动作头</td>
+<td>适配新动作空间和低预算</td>
+<td>单回合过拟合、同任务重现、语言敏感性</td>
+</tr>
+<tr>
+<td>LoRA 或部分解冻</td>
+<td>低秩或选定投影适配</td>
+<td>adapter 内存、合并前后输出、旧任务遗忘</td>
+</tr>
+<tr>
+<td>全量微调</td>
+<td>所有或大部可训练权重</td>
+<td>固定预训练对照、梯度规模、分布外回归</td>
+</tr>
+<tr>
+<td>示教纠偏与奖励后训练</td>
+<td>收集部署分布上的数据、记录策略版本</td>
+<td>数据滞后、接管率、成功和恢复</td>
+</tr>
+</tbody></table></div>
+<p>LoRA 用 W′=W+(α/r)BA，B∈R^(d_out×r)、A∈R^(r×d_in)。冻结基权重时仍有激活显存；配合低精度和梯度累积须记录真正的 optimizer step。新 action head 需要独立保存，尤其是 adapter 恢复包含 action head、归一化器和 processor 的场景。任务泛化下降时，比较语言 prompt 数据混合比例和梯度开关前后的对照。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-openvla-oft-2025">OpenVLA-OFT</a>提供并行解码和连续动作的微调范例，<a href="../#/papers?kind=paper&amp;target=pub-pi-star-06-2025">π*₀.₆ / RECAP</a>用经验及优势条件后训练。<a href="../#/papers?kind=paper&amp;target=pub-sop-2026">SOP</a>将 HG-DAgger 或 RECAP 放进分布式采集与学习循环。对持续采集系统记录 actor 版本、样本来源、接管与奖励版本，按回合固定策略切换点，再通过影子执行、回放和独立验证决定升版。</p>
+<pre><code class="language-text">基座版本 → 数据条目与动作协议 → 分流监督与更新项 → 验证快照
+→ 导出 processor / normalizer / head / adapter → 同接口冷启动回放
+→ 固定初态闭环测试 → 保留旧版本回退
+</code></pre>
+<p>部署成了错误机构、数据集统计值泄漏或动作恢复出现饱和时，先做一个已知动作的 encode→decode 往返。再将开放词汇、未见布置、异机器人、失败恢复分开验收。官方 <a href="https://huggingface.co/physical-intelligence/fast" target="_blank" rel="noopener noreferrer">FAST tokenizer</a>、<a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener noreferrer">openpi</a>、<a href="https://github.com/moojink/openvla-oft" target="_blank" rel="noopener noreferrer">OpenVLA-OFT</a>分别提供 checkpoint 或微调入口，以各仓库和模型卡为准。<a href="../#/papers?kind=paper&amp;target=pub-fast-tokenizer-2025">FAST 论文</a>与<a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">R1 VLA 评测</a>可核对实验口径，<a href="../#/project/vla-industrial">工业场景 VLA 项目</a>与<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">部署验收</a>可用于接口对照。</p>
+<p>模型选型见<a href="../posts/vla-evolution-rt1-to-pi07.html" class="wikilink" data-wikilink="post:vla-evolution-rt1-to-pi07">R1 VLA 演进</a>，语言定位和任务级接口见<a href="../posts/open-vocabulary-robotic-manipulation.html" class="wikilink" data-wikilink="post:open-vocabulary-robotic-manipulation">R2 开放词汇操作</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="sim-to-real-randomization-system-identification.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">Sim-to-Real 的域随机化与系统辨识</span></a>
+      <a class="post-nav-item post-nav-next" href="3d-reconstruction-dust3r-mast3r-vggt.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">从传统三维重建到VGGT：视觉几何基础模型</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/vla-pretraining-posttraining-finetuning">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
