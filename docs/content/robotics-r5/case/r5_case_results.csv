@@ -1,0 +1,12 @@
+scenario,attempt,status,reason,target_x,target_y,duration_s,ee_pos_err_m,max_track_err_rad,goal_rejects,reject_reasons
+S1-normal,1,DONE,,0.45,0.25,1.74,2.7917776117558197e-06,0.014745201,0,
+S2-unreachable,1,PLAN_FAILED,unreachable-target,0.95,0.1,0.01,,0.0,0,
+S2-unreachable,2,DONE,,0.3,0.45,1.62,3.921101012941012e-06,0.014698951,0,
+S3-feedback-timeout,1,CANCELLED,FEEDBACK_TIMEOUT,0.45,0.25,0.95,,0.014745201,0,
+S3-feedback-timeout,2,DONE,,0.45,0.25,0.935,4.483143498109007e-06,0.007304743,0,
+S4a-expired-command,1,DONE,,0.45,0.25,2.04,2.7917776117558197e-06,0.014745201,1,expired-command
+S4b-stale-command,1,DONE,,0.45,0.25,1.79,2.7917776117558197e-06,0.014745201,1,stale-command
+S5-error-limit,1,CANCELLED,ERROR_LIMIT,0.45,0.25,0.495,,0.054816537,0,
+S5-error-limit,2,DONE,,0.45,0.25,1.425,3.941917464177454e-06,0.013910886,0,
+S6-node-crash,1,CANCELLED,FEEDBACK_TIMEOUT,0.45,0.25,1.52,,0.014745201,0,
+S6-node-crash,2,DONE,,0.45,0.25,0.695,4.337109228873235e-06,0.004131775,0,

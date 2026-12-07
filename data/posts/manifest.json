@@ -2,6 +2,114 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
+      "contentBytes": 5473,
+      "contentChars": 3187,
+      "contentSha256": "bffff8da03f4d1f6b60852752bd9d73bea99a4d2fb282d9de8163a9558f0c19a",
+      "file": "data/posts/robot-software-engineering-case.md",
+      "id": "robot-software-engineering-case",
+      "metaSha256": "905191ccc199c43eaaf92e8dfece26e509e93a22479d48f6405dc8e0d505c9ba",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4549,
+      "contentChars": 2699,
+      "contentSha256": "6aaaef5d3de776e68020778a6a9dc26192e6562b7be17b19e03ca66d89dfc16b",
+      "file": "data/posts/robot-testing-rosbag2-diagnostics.md",
+      "id": "robot-testing-rosbag2-diagnostics",
+      "metaSha256": "f853e59db26b8a741e71a2fda4500c59f7dbe4555b680e8e40f85e08ef2ecf82",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4157,
+      "contentChars": 2481,
+      "contentSha256": "8ccfa9c8be80709c4eb829d407bb7f6e013b74d3514a53217ef805d13d78268b",
+      "file": "data/posts/robot-realtime-deployment.md",
+      "id": "robot-realtime-deployment",
+      "metaSha256": "2c6fd8dbcd0bde25cb02a8684771dc017bfe2d098265c5c44aaa6d2275964f54",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4373,
+      "contentChars": 2547,
+      "contentSha256": "ce2106f7274a364e4b4bebecc36d47ee5b53f5ee893757f376582662575b961c",
+      "file": "data/posts/nav2-behavior-tree-navigation.md",
+      "id": "nav2-behavior-tree-navigation",
+      "metaSha256": "d6b0980070b35bd80532d7aab75f185bd86f1e588e2cb8461808165571d0f534",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4261,
+      "contentChars": 2109,
+      "contentSha256": "bceb9de98d252255618b45945c820fdecb507651f604bb04f0a079bab45dba9c",
+      "file": "data/posts/robot-simulation-physics-engines.md",
+      "id": "robot-simulation-physics-engines",
+      "metaSha256": "bf29b3234262df6e1b5dd0ec86f943153022436f45e04a241c3e11391e457337",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4452,
+      "contentChars": 2734,
+      "contentSha256": "bc088df8a5dc8e53e27508941df75a9ce3ec798488d151a8ea9e9d9b24193b2d",
+      "file": "data/posts/gazebo-mujoco-isaac-sim-comparison.md",
+      "id": "gazebo-mujoco-isaac-sim-comparison",
+      "metaSha256": "96a26da03087118a087496ba2594fa1ebaf1306af04b2e6c9b3b3da9fcab42d4",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4664,
+      "contentChars": 3088,
+      "contentSha256": "67f172d35b6e617461518d6b5e57ff87245c2200c4a81f7552a392e6ad63a021",
+      "file": "data/posts/ros2-control-hardware-interface.md",
+      "id": "ros2-control-hardware-interface",
+      "metaSha256": "4519337437ce46d50b72d9263e9c188ebac7c9cf4047721fb82886dad1d79978",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4891,
+      "contentChars": 3041,
+      "contentSha256": "1a2b965822a9a48d799a178da8ead6ffd8065afbec95c0b3e14213e434b4d54a",
+      "file": "data/posts/moveit2-planning-scene-execution.md",
+      "id": "moveit2-planning-scene-execution",
+      "metaSha256": "08e7dce7f6658d71ee2dd71794dea5bc0f521b148ad741c8740d271263892b9f",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5328,
+      "contentChars": 3513,
+      "contentSha256": "3d8e14731922a89f42aea4a0f75eef95c053139c1021f674778d5ac2e7b363cf",
+      "file": "data/posts/urdf-xacro-srdf-tf2-model.md",
+      "id": "urdf-xacro-srdf-tf2-model",
+      "metaSha256": "caba394e552c5eac4983fe40d899d4a897f2c02511ad159de86ce12250c611ea",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5410,
+      "contentChars": 3404,
+      "contentSha256": "0a105d8259532332bbf7c4db4a39da2b6c0a22b420918d051856959349c275ff",
+      "file": "data/posts/ros2-executor-lifecycle-concurrency.md",
+      "id": "ros2-executor-lifecycle-concurrency",
+      "metaSha256": "3eea01e22122c2cecbbc8d420c328684067c9abd0801e2102e9e3dc8a885ea97",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5753,
+      "contentChars": 3531,
+      "contentSha256": "0178e68525ee61c5b147ab17c4f17fc190b55bdbce5b2db595153cdac62b1594",
+      "file": "data/posts/ros2-dds-qos-communication.md",
+      "id": "ros2-dds-qos-communication",
+      "metaSha256": "bc82c2f07a897aaab17f584a87479c86b68bd8822a1bccd31dc7a2fab57e4709",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 6793,
+      "contentChars": 3856,
+      "contentSha256": "5e489c6317c7fb98eedb83b9784979f3e78c2b68bcbfcd77f992e2b7fd320a48",
+      "file": "data/posts/robot-software-engineering-panorama.md",
+      "id": "robot-software-engineering-panorama",
+      "metaSha256": "4c53c38e03c0d672711491da0f1ad8626ef7e1931de16b0c1023e349f80476a6",
+      "readingMinutes": 5
+    },
+    {
       "contentBytes": 6817,
       "contentChars": 3845,
       "contentSha256": "26d58fc66c443b71b4ff8f86bb1950d7f62f52d9c8bd7a64d4dc89df09730cd2",
@@ -47,18 +155,18 @@
       "readingMinutes": 5
     },
     {
-      "contentBytes": 5960,
-      "contentChars": 3306,
-      "contentSha256": "c6d5cce0c146b0b44d3d8f6326a0e6f102fc7fd8b8cce503ded4d2ed62a10533",
+      "contentBytes": 6293,
+      "contentChars": 3521,
+      "contentSha256": "9ff6cc5144a80021142dda81f56504009b80b0e46d067817ae345b96535c177f",
       "file": "data/posts/robot-motion-planning-control-panorama.md",
       "id": "robot-motion-planning-control-panorama",
       "metaSha256": "b39feec5f035b2afe17b5b577e8bacfaa70a674a9481de5438e7b5554d99ef77",
       "readingMinutes": 5
     },
     {
-      "contentBytes": 7866,
-      "contentChars": 4533,
-      "contentSha256": "cce3e534d500bdc82d732661c2e2e260bd5642488598f7412f08b0d8608cf41c",
+      "contentBytes": 8119,
+      "contentChars": 4650,
+      "contentSha256": "11cc0d4ac9298e274456f0355f5c8adee139bd3cc2baea09bed0f73c4fde1aa2",
       "file": "data/posts/robot-motion-planning-control-case.md",
       "id": "robot-motion-planning-control-case",
       "metaSha256": "b0996342789b6aacf01838824ab1e4f9916f9d9e5bb189d55b310a338152e3bd",
@@ -110,9 +218,9 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 5814,
-      "contentChars": 3084,
-      "contentSha256": "fc3bdbe12f25a81e6a6cab4966a0e301fb37d89293b1fe164d2593b6a267f238",
+      "contentBytes": 6144,
+      "contentChars": 3252,
+      "contentSha256": "79ef8e2fa4d54159d5e37828b43694b9948dd87eb66e8829f16d8bae9068bf76",
       "file": "data/posts/robot-policy-learning-roadmap.md",
       "id": "robot-policy-learning-roadmap",
       "metaSha256": "ca6179937da0f93246b0a5fb9ad197374baa6fe14372bfcad32977a398cc50fe",
@@ -200,9 +308,9 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 4618,
-      "contentChars": 2529,
-      "contentSha256": "65c865af52ec2ed16d61851c734f126b10b13fb28389b3050142dfcead003eed",
+      "contentBytes": 4866,
+      "contentChars": 2643,
+      "contentSha256": "d3fc058af91c47d954a4f2209858ca323503bffe11c62fc8264944df9d0ac282",
       "file": "data/posts/robot-policy-inference-deployment.md",
       "id": "robot-policy-inference-deployment",
       "metaSha256": "ded7cdac47488fe091fc10a80c86fb5a525e647b7fbd3d3171f842f3db808d3a",
@@ -308,31 +416,31 @@
       "readingMinutes": 5
     },
     {
-      "contentBytes": 6956,
-      "contentChars": 4131,
-      "contentSha256": "b3fcbb328c8a8c94ff16659163e47ed18bb509bcf7db730f5f0faf0b63d9d069",
+      "contentBytes": 7261,
+      "contentChars": 4264,
+      "contentSha256": "3a851034c1092a264d345071afabc678f2d866c9da24457cfb67fa82849a3867",
       "file": "data/posts/camera-model-calibration-geometry.md",
       "id": "camera-model-calibration-geometry",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
       "readingMinutes": 6
     },
     {
-      "contentBytes": 18016,
-      "contentChars": 12380,
-      "contentSha256": "8d0f7e815c5815702ee4ab68600b92880eeaac84ec7390f49f8135b3a899da70",
+      "contentBytes": 18400,
+      "contentChars": 12606,
+      "contentSha256": "0b5c99bffeb480217601d437c7b2565fd1c44f8c7aa27b1cefd3d08b1d512b98",
       "file": "data/posts/robot-perception-manipulation-panorama.md",
       "id": "robot-perception-manipulation-panorama",
       "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
       "readingMinutes": 13
     },
     {
-      "contentBytes": 20670,
-      "contentChars": 13580,
-      "contentSha256": "026f6e5a2844c6c854126686865056d8c994021c45c665815562a13a2fa41fdd",
+      "contentBytes": 21077,
+      "contentChars": 13783,
+      "contentSha256": "587b27740cc84cfcd6e04c0bc434494c79b76caacf90c5fddf7a8f103aaf115a",
       "file": "data/posts/robotics-embodied-ai-panorama.md",
       "id": "robotics-embodied-ai-panorama",
-      "metaSha256": "e15b0e7f51dbe5c540d62cc7410c5b7774f30d671b6294eee24eaf79bce18334",
-      "readingMinutes": 14
+      "metaSha256": "9288f38388cd703d68a8105cbb520027c7b80b22ecfc429b628aaae9e51f289f",
+      "readingMinutes": 15
     },
     {
       "contentBytes": 13164,
@@ -533,9 +641,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5285,
-      "contentChars": 3129,
-      "contentSha256": "0d5f9ae9af62bb56df0f75192d28663d744faba403d1e3348dd29c0f78488522",
+      "contentBytes": 5582,
+      "contentChars": 3316,
+      "contentSha256": "79561dd7d958d3707e8470b8c63d252f6620bfa30b5ce4134a929607e2d3c37c",
       "file": "data/posts/digital-twin-manufacturing.md",
       "id": "digital-twin-manufacturing",
       "metaSha256": "cdf913851ddcc66ffa6ab432a229b64ead3d386fe56bfa805613b353e8e881c3",
@@ -560,13 +668,13 @@
       "readingMinutes": 7
     },
     {
-      "contentBytes": 11301,
-      "contentChars": 7752,
-      "contentSha256": "307e7df4e5d525adea2250c5a4d19b13cfdb992e5ef0fe40b9a74234dbeb00bb",
+      "contentBytes": 11541,
+      "contentChars": 7880,
+      "contentSha256": "c3d4b16a41de7bd15ec41290542fc28a865aec9db5188e54da6d25ed5e091fbe",
       "file": "data/posts/slam-overview-filtering-to-graph.md",
       "id": "slam-overview-filtering-to-graph",
-      "metaSha256": "731a044618c4cc97e1855c2e3b4fa29e97cfde3f8b982423fda32fa17d360453",
-      "readingMinutes": 8
+      "metaSha256": "13d6d3082c9cf422fef4cf57cdc796fe9f643e8c48b7d734e2b2149c226ac4ef",
+      "readingMinutes": 9
     },
     {
       "contentBytes": 9076,
@@ -598,17 +706,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 491319,
+    "bytes": 555724,
     "path": "data/search-index.json",
-    "sha256": "42fc8657a2f536fcf68b85bd14e3ff9be5081a8ddd389a078c4024e80070fd48"
+    "sha256": "d199fc60a40091349c31e5cbac4a69e9b672b33bbd8b9f8f0c3652b4ed35c14c"
   },
   "source": {
-    "bytes": 31568,
-    "contentChars": 292685,
+    "bytes": 37480,
+    "contentChars": 330366,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 66,
-    "sha256": "1a120cfc595c3bb2adcdd07e8058e2d334958b064309d993c905d1660e9b41ee"
+    "posts": 78,
+    "sha256": "40d4ffb916e963d6fcfa9049c9d61d02899a6f40fd724be1b56cc0652428cf77"
   },
   "tagOrder": [
     "具身智能",
@@ -637,7 +745,36 @@
     "优化",
     "工程实践",
     "力控",
-    "动力学"
+    "动力学",
+    "软件工程",
+    "ROS 2",
+    "系统架构",
+    "DDS",
+    "QoS",
+    "Executor",
+    "实时调度",
+    "URDF",
+    "TF2",
+    "MoveIt 2",
+    "ros2_control",
+    "控制",
+    "实时",
+    "仿真",
+    "Gazebo",
+    "Isaac Sim",
+    "物理引擎",
+    "接触动力学",
+    "Nav2",
+    "行为树",
+    "导航",
+    "实时系统",
+    "调度",
+    "部署",
+    "测试",
+    "rosbag2",
+    "可靠性",
+    "综合案例",
+    "故障恢复"
   ],
   "version": 2
 }

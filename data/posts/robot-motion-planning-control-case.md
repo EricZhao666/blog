@@ -149,3 +149,8 @@ python docs/content/robotics-r4/case/r4_planar_arm_case.py
 ## 与站内内容的关联
 
 本文是[[post:robot-motion-planning-control-panorama|机器人运动规划与控制技术全景]]的收尾篇，对应前十一篇的每一环：运动学见[[post:robot-lie-groups-se3-kinematics|李群李代数与空间运动学]]与[[post:robot-inverse-kinematics-jacobian-singularity|逆运动学、雅可比与奇异性]]，动力学见[[post:robot-rigid-body-dynamics-algorithms|刚体动力学与 RNEA、CRBA、ABA]]，规划见[[post:robot-sampling-based-motion-planning|采样式运动规划]]，轨迹见[[post:robot-trajectory-time-parameterization|轨迹时间参数化]]，碰撞见[[post:robot-collision-detection-realtime-planning|碰撞检测与实时规划]]，控制见[[post:robot-joint-servo-disturbance-compensation|关节伺服与扰动补偿]]。站内交互验证可用[二连杆运动学实验室](#/lab/robot-2r)与[PID 控制实验室](#/lab/pid-control)。前一轮的[[post:robot-learning-end-to-end-case|从数据采集到部署验证的机器人学习工程案例]]展示学习链路的端到端流程，可与本文的经典链路对照。
+
+
+## 软件工程对照案例
+
+本案例聚焦算法对照；[[post:robot-software-engineering-case|机器人软件综合工程案例]]则聚焦软件链路本身——通信、任务状态机、看门狗、日志回放与故障恢复，两者互补。

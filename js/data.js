@@ -11,6 +11,126 @@
 
 const POSTS = [
   {
+    id: 'robot-software-engineering-case',
+    title: '从感知输入到规划、执行和监控的机器人软件综合工程案例',
+    date: '2026-12-07',
+    tags: ['机器人', '软件工程', '综合案例', '故障恢复'],
+    excerpt: '一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 12,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-testing-rosbag2-diagnostics',
+    title: '机器人系统测试、rosbag2、诊断、监控与故障恢复',
+    date: '2026-12-07',
+    tags: ['机器人', '测试', 'rosbag2', '可靠性'],
+    excerpt: '机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-realtime-deployment',
+    title: '机器人实时软件部署：通信延迟、抖动、调度与确定性',
+    date: '2026-12-07',
+    tags: ['机器人', '实时系统', '调度', '部署'],
+    excerpt: '机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 10,
+    readingMinutes: 3
+  },
+  {
+    id: 'nav2-behavior-tree-navigation',
+    title: 'Nav2、行为树、移动机器人定位导航与任务执行',
+    date: '2026-12-07',
+    tags: ['机器人', 'Nav2', '行为树', '导航'],
+    excerpt: 'Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 9,
+    readingMinutes: 3
+  },
+  {
+    id: 'robot-simulation-physics-engines',
+    title: '机器人仿真物理引擎：接触、约束、摩擦与数值求解',
+    date: '2026-12-07',
+    tags: ['机器人', '仿真', '物理引擎', '接触动力学'],
+    excerpt: '刚体仿真的接触互补、库仑摩擦、时间步进与约束求解，解释仿真穿透、抖动与能量漂移的数值根源。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: 'gazebo-mujoco-isaac-sim-comparison',
+    title: 'Gazebo、MuJoCo、Isaac Sim 与 Isaac Lab 仿真平台对比',
+    date: '2026-12-07',
+    tags: ['机器人', '仿真', 'Gazebo', 'Isaac Sim'],
+    excerpt: '四类机器人仿真平台的定位、物理引擎、GPU 加速与适用场景，厘清 Gazebo Classic 与新 Gazebo、Isaac Sim 与 Isaac Lab 的区别。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 7,
+    readingMinutes: 4
+  },
+  {
+    id: 'ros2-control-hardware-interface',
+    title: 'ros2_control、Controller Manager 与机器人硬件接口',
+    date: '2026-12-07',
+    tags: ['机器人', 'ros2_control', '控制', '实时'],
+    excerpt: 'ros2_control 的 Controller Manager、硬件抽象与控制器链，把规划轨迹变成关节力矩/速度，并隔离真实硬件与仿真。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 6,
+    readingMinutes: 3
+  },
+  {
+    id: 'moveit2-planning-scene-execution',
+    title: 'MoveIt 2 运动规划架构、Planning Scene 与轨迹执行',
+    date: '2026-12-07',
+    tags: ['机器人', 'MoveIt 2', '运动规划', 'ROS 2'],
+    excerpt: 'MoveIt 2 的 move_group 架构、Planning Scene 世界模型、规划管线与轨迹执行，把 R4 的规划算法接入软件系统。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 5,
+    readingMinutes: 4
+  },
+  {
+    id: 'urdf-xacro-srdf-tf2-model',
+    title: 'URDF、Xacro、SRDF、TF2 与机器人模型描述',
+    date: '2026-12-07',
+    tags: ['机器人', 'URDF', 'TF2', '运动学'],
+    excerpt: 'URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'ros2-executor-lifecycle-concurrency',
+    title: 'ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发',
+    date: '2026-12-07',
+    tags: ['机器人', 'ROS 2', 'Executor', '实时调度'],
+    excerpt: 'Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 3,
+    readingMinutes: 4
+  },
+  {
+    id: 'ros2-dds-qos-communication',
+    title: 'ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action',
+    date: '2026-12-07',
+    tags: ['机器人', 'ROS 2', 'DDS', 'QoS'],
+    excerpt: 'ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 2,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-software-engineering-panorama',
+    title: '机器人软件工程技术全景与系统架构',
+    date: '2026-12-07',
+    tags: ['机器人', '软件工程', 'ROS 2', '系统架构'],
+    excerpt: '从感知到执行的机器人软件分层、中间件选型与模块化架构，把算法落到可部署、可测试、可维护的工程系统。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 1,
+    readingMinutes: 5
+  },
+  {
     id: 'robot-trajectory-time-parameterization',
     title: '机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束',
     date: '2026-12-07',
@@ -378,7 +498,7 @@ const POSTS = [
     excerpt: '机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。',
     series: '机器人与具身智能系列',
     seriesOrder: 1,
-    readingMinutes: 14
+    readingMinutes: 15
   },
   {
     id: 'vla-evolution-rt1-to-pi07',
@@ -612,7 +732,7 @@ const POSTS = [
     excerpt: 'SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。',
     series: 'SLAM 技术系列',
     seriesOrder: 1,
-    readingMinutes: 8
+    readingMinutes: 9
   },
   {
     id: 'rl-robot-control',
@@ -647,4 +767,4 @@ const POSTS = [
 ];
 
 // 标签信息（自动从文章中提取，这里用于排序）
-const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学'];
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学', '软件工程', 'ROS 2', '系统架构', 'DDS', 'QoS', 'Executor', '实时调度', 'URDF', 'TF2', 'MoveIt 2', 'ros2_control', '控制', '实时', '仿真', 'Gazebo', 'Isaac Sim', '物理引擎', '接触动力学', 'Nav2', '行为树', '导航', '实时系统', '调度', '部署', '测试', 'rosbag2', '可靠性', '综合案例', '故障恢复'];

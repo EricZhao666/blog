@@ -98,3 +98,8 @@
 3. OpenCV Documentation. *Camera Calibration and 3D Reconstruction*. [opencv.org](https://opencv.org/)
 
 下游示教需要追溯外参版本和帧时龄，见[[post:robot-teleoperation-demonstration-pipeline|遥操作数据协议]]。
+
+
+## 系统工程延伸
+
+标定给出相机内外参，但运行期位姿要在统一坐标与时间基准下传递。[[post:urdf-xacro-srdf-tf2-model|TF2 与机器人模型描述]]说明坐标变换树与时间戳同步如何避免用错时刻的变换，是标定之外的另一类系统误差来源。

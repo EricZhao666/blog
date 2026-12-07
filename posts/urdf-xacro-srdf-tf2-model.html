@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。">
+  <title>URDF、Xacro、SRDF、TF2 与机器人模型描述 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/urdf-xacro-srdf-tf2-model.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="URDF、Xacro、SRDF、TF2 与机器人模型描述 · Eric's Notebook">
+  <meta property="og:description" content="URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/urdf-xacro-srdf-tf2-model.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="URDF、Xacro、SRDF、TF2 与机器人模型描述 · Eric's Notebook">
+  <meta name="twitter:description" content="URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"URDF、Xacro、SRDF、TF2 与机器人模型描述","description":"URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, URDF, TF2, 运动学","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/urdf-xacro-srdf-tf2-model.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">URDF、Xacro、SRDF、TF2 与机器人模型描述</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/URDF">URDF</a><a class="tag" href="../#/tags/TF2">TF2</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6">运动学</a></div>
+        </div>
+        <p class="course-notes-summary">URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>规划器要做碰撞检测、控制器要算雅可比、仿真器要生成刚体、可视化要画模型——它们都需要同一份机器人几何与坐标描述。ROS 生态用 URDF/Xacro/SRDF 描述模型，用 TF2 维护运行期坐标变换。模型描述错了，上层算法再对也白搭。本篇是<a href="../posts/robot-software-engineering-panorama.html" class="wikilink" data-wikilink="post:robot-software-engineering-panorama">软件工程全景</a>的几何基础层，与<a href="../posts/robot-lie-groups-se3-kinematics.html" class="wikilink" data-wikilink="post:robot-lie-groups-se3-kinematics">李群与空间运动学</a>的数学表示衔接。</p>
+<h2>URDF：连杆与关节的树</h2>
+<p>URDF（Unified Robot Description Format）用 XML 描述一棵刚体树：link（连杆，含惯性、视觉、碰撞几何）与 joint（关节，含类型、父子、轴、限位）。</p>
+<pre><code class="language-xml">&lt;link name="link1"&gt;
+  &lt;inertial&gt;&lt;mass value="2.0"/&gt;
+    &lt;inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/&gt;&lt;/inertial&gt;
+  &lt;visual&gt;&lt;geometry&gt;&lt;cylinder radius="0.04" length="0.4"/&gt;&lt;/geometry&gt;&lt;/visual&gt;
+  &lt;collision&gt;&lt;geometry&gt;&lt;cylinder radius="0.04" length="0.4"/&gt;&lt;/geometry&gt;&lt;/collision&gt;
+&lt;/link&gt;
+&lt;joint name="joint1" type="revolute"&gt;
+  &lt;parent link="base_link"/&gt;&lt;child link="link1"/&gt;
+  &lt;axis xyz="0 0 1"/&gt;
+  &lt;limit lower="-2.6" upper="2.6" effort="50" velocity="1.5"/&gt;
+&lt;/joint&gt;
+</code></pre>
+<p>关节类型：revolute（有限位旋转）、continuous（无限位旋转）、prismatic（移动）、fixed（固定）。URDF 是树，不能表达闭链；闭链机构需额外约束或改用 SDF。</p>
+<h2>Xacro：可参数化的 URDF</h2>
+<p>手写 URDF 重复且易错。Xacro 用宏、属性与数学表达式生成 URDF：</p>
+<pre><code class="language-xml">&lt;xacro:property name="arm_len" value="0.4"/&gt;
+&lt;xacro:macro name="arm_link" params="name length"&gt;
+  &lt;link name="${name}"&gt;
+    &lt;visual&gt;&lt;geometry&gt;&lt;cylinder radius="0.04" length="${length}"/&gt;&lt;/geometry&gt;&lt;/visual&gt;
+  &lt;/link&gt;
+&lt;/xacro:macro&gt;
+&lt;xacro:arm_link name="link1" length="${arm_len}"/&gt;
+</code></pre>
+<p><code>xacro model.xacro</code> 展开为纯 URDF。改一个参数即可缩放整臂，避免多处不一致。</p>
+<h2>SRDF：语义补充</h2>
+<p>URDF 只有几何，没有"哪些连杆之间不必检测碰撞""哪个位形是 home""末端执行器是哪个"。SRDF（Semantic Robot Description Format）补充这些语义：group（规划组）、group_state（命名位形）、disable_collisions（免检碰撞对）、end_effector。MoveIt 2 的 Planning Scene 依赖 SRDF 的免检表来避免相邻连杆误报碰撞。</p>
+<h2>TF2：运行期坐标变换树</h2>
+<p>模型描述给出静态结构，TF2 维护运行期各坐标系随时间的变换。每个变换带时间戳，订阅方可查询"某时刻 camera_link 到 base_link 的变换"。</p>
+<pre><code class="language-python">from tf2_ros import Buffer, TransformListener
+buf = Buffer(); TransformListener(buf, node)
+# 查询目标时刻的变换（外推/插值由 TF2 处理）
+tf = buf.lookup_transform('base_link', 'camera_link', stamp, timeout)
+</code></pre>
+<p>TF2 是一棵树（每个 frame 只有一个父），保证变换唯一。感知位姿在相机系、规划在基座系、执行在关节空间，全靠 TF2 串联。时间戳不同步会导致用错时刻的变换——这是<a href="../posts/camera-model-calibration-geometry.html" class="wikilink" data-wikilink="post:camera-model-calibration-geometry">相机标定</a>与手眼标定之外的另一类系统误差。</p>
+<pre><code class="language-text">base_link ──(joint1)── link1 ──(joint2)── link2 ──(fixed)── tool0
+   └──(fixed)── camera_link ──(感知估计)── object_frame
+TF2 查询：object_frame → base_link = T_base_camera · T_camera_object
+</code></pre>
+<h2>模型驱动与一致性</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-dhouib-robotml-2012">RobotML</a> 这类模型驱动语言试图用统一 DSL 设计、仿真、部署机器人应用，跨中间件生成代码。工程上更朴素的一致性原则是：URDF 是规划、控制、仿真、可视化的单一几何权威源，任何一方私改几何都会引入不一致。综合案例的 2R 臂连杆长度 L1=0.40、L2=0.35 m 就是这种单一参数源的简化体现。</p>
+<h2>调试方法</h2>
+<pre><code class="language-bash">ros2 run xacro xacro model.xacro          # 展开检查
+check_urdf model.urdf                      # 校验树结构
+ros2 run tf2_tools view_frames             # 导出 TF 树 PDF
+ros2 run tf2_ros tf2_echo base_link tool0  # 实时看变换
+</code></pre>
+<ul>
+<li>碰撞误报：检查 SRDF disable_collisions 是否覆盖相邻连杆。</li>
+<li>TF 报错 "frame does not exist"：查 frame_id 拼写与发布节点是否存活。</li>
+<li>TF 外推失败：查时间戳同步与 lookup 的 timeout。</li>
+</ul>
+<h2>常见故障与限制</h2>
+<ul>
+<li>URDF 惯性张量缺省或为零 → 仿真动力学异常。</li>
+<li>用 URDF 表达闭链 → 无法描述，需 SDF 或约束。</li>
+<li>TF 多父节点 → 树断裂，变换不唯一。</li>
+<li>视觉几何与碰撞几何不一致 → 看着没碰其实碰了。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>官方：ROS 2 Jazzy <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html" target="_blank" rel="noopener noreferrer">URDF</a>、<a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html" target="_blank" rel="noopener noreferrer">TF2</a>；<a href="https://moveit.picknik.ai/" target="_blank" rel="noopener noreferrer">MoveIt 2 SRDF</a>。</li>
+<li>论文：<a href="../#/papers?kind=paper&amp;target=pub-dhouib-robotml-2012">RobotML 模型驱动</a>。</li>
+<li>数学表示见<a href="../posts/robot-lie-groups-se3-kinematics.html" class="wikilink" data-wikilink="post:robot-lie-groups-se3-kinematics">李群与空间运动学</a>与<a href="../posts/robot-inverse-kinematics-jacobian-singularity.html" class="wikilink" data-wikilink="post:robot-inverse-kinematics-jacobian-singularity">逆运动学与奇异性</a>；感知坐标链路见<a href="../posts/robot-visual-grasping-ur5-system-design.html" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">UR5 视觉抓取系统</a>；碰撞检测见<a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时规划</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="ros2-executor-lifecycle-concurrency.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发</span></a>
+      <a class="post-nav-item post-nav-next" href="act-cvae-action-chunking.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">ACT 的 CVAE、动作分块与时序集成</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/urdf-xacro-srdf-tf2-model">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

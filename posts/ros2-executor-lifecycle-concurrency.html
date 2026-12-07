@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。">
+  <title>ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/ros2-executor-lifecycle-concurrency.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发 · Eric's Notebook">
+  <meta property="og:description" content="Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/ros2-executor-lifecycle-concurrency.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发 · Eric's Notebook">
+  <meta name="twitter:description" content="Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发","description":"Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, ROS 2, Executor, 实时调度","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/ros2-executor-lifecycle-concurrency.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/ROS%202">ROS 2</a><a class="tag" href="../#/tags/Executor">Executor</a><a class="tag" href="../#/tags/%E5%AE%9E%E6%97%B6%E8%B0%83%E5%BA%A6">实时调度</a></div>
+        </div>
+        <p class="course-notes-summary">Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>ROS 2 节点收到消息后，回调在哪个线程、按什么顺序、能不能并发执行，由 Executor 与 Callback Group 决定。这套执行模型直接决定系统的时延与确定性，也是"为什么我的回调被阻塞"这类问题的根源。本篇是<a href="../posts/ros2-dds-qos-communication.html" class="wikilink" data-wikilink="post:ros2-dds-qos-communication">通信机制</a>的执行侧对应，并为<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>打基础。</p>
+<h2>Executor：回调的调度器</h2>
+<p>Executor 用一个或多个操作系统线程调用订阅、定时器、服务、动作的回调。rclcpp 提供几种 Executor（Jazzy 官方文档）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>Executor</th>
+<th>线程</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SingleThreadedExecutor</td>
+<td>1</td>
+<td>所有回调串行，最简单</td>
+</tr>
+<tr>
+<td>MultiThreadedExecutor</td>
+<td>可配 N</td>
+<td>回调可并行，受 Callback Group 约束</td>
+</tr>
+<tr>
+<td>StaticSingleThreadedExecutor</td>
+<td>1</td>
+<td>只在 add_node 时扫描一次结构，运行期开销低</td>
+</tr>
+<tr>
+<td>EventsExecutor（experimental）</td>
+<td>事件驱动</td>
+<td>减少轮询扫描开销</td>
+</tr>
+</tbody></table></div>
+<p><code>rclcpp::spin(node)</code> 等价于单线程 Executor。StaticSingleThreadedExecutor 适合所有订阅/定时器都在初始化时创建好的节点；运行期动态增删订阅的节点不能用它。</p>
+<pre><code class="language-cpp">rclcpp::executors::MultiThreadedExecutor exec(rclcpp::ExecutorOptions(), 4);
+exec.add_node(node_a);
+exec.add_node(node_b);
+exec.spin();
+</code></pre>
+<h2>Callback Group：并发的边界</h2>
+<p>MultiThreadedExecutor 的并行度不是"线程数"，而是由 Callback Group 决定：</p>
+<pre><code class="language-text">MutuallyExclusive（默认）：同一组内回调互斥，同一时刻最多一个在跑
+Reentrant：同一组内回调可并发（甚至同一回调重入）
+</code></pre>
+<p>每个节点有一个默认 MutuallyExclusive 组。若把订阅和定时器都放默认组，即使开 8 线程它们也串行。要让感知回调与控制回调真正并行，需把它们放进不同的组，或显式用 Reentrant 组。</p>
+<pre><code class="language-python">from rclpy.callback_groups import ReentrantCallbackGroup, MutuallyExclusiveCallbackGroup
+cb_group = ReentrantCallbackGroup()
+node.create_subscription(JointState, '/joint_states', fb_cb, 10, callback_group=cb_group)
+node.create_timer(0.01, ctrl_cb, callback_group=MutuallyExclusiveCallbackGroup())
+</code></pre>
+<p>陷阱：Reentrant 组里若回调访问共享状态，必须自己加锁；Executor 不再替你互斥。</p>
+<h2>处理链与实时性分析</h2>
+<p>机器人功能往往是"处理链"：感知回调 → 规划回调 → 控制回调，跨节点跨线程。链的端到端时延不等于各段时延简单相加，因为存在排队、抢占与回调组互斥。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-blass-ros2-rta-2021">ROS 2 处理链的响应时间分析</a>利用饥饿自由与执行时间方差给出更紧的实时界；<a href="../#/papers?kind=paper&amp;target=pub-choi-picas-2021">PiCAS</a> 沿处理链分配优先级以降低端到端时延；<a href="../#/papers?kind=paper&amp;target=pub-tang-ros2-executor-2022">多线程 Executor 的调度分析</a>建模回调并发与竞争。这些工作的共同启示：默认 Executor 不为硬实时设计，关键链需要显式优先级与调度配置。</p>
+<pre><code class="language-text">端到端时延 = Σ(各段执行时间) + Σ(排队等待) + 调度/抢占开销
+默认 Executor 的排队等待不可忽略，尤其当高优先级回调与低优先级回调同组互斥时
+</code></pre>
+<h2>Lifecycle：受管节点</h2>
+<p>Lifecycle Node 把节点生命周期标准化为状态机：Unconfigured → Inactive → Active → Finalized，转换由外部触发（configure / activate / deactivate / cleanup / shutdown）。Nav2、ros2_control 的组件多为 Lifecycle 节点，好处是启动顺序可控、可整体激活/去激活、故障时可干净下线。</p>
+<pre><code class="language-bash">ros2 lifecycle set /planner_node configure
+ros2 lifecycle set /planner_node activate
+ros2 lifecycle get /planner_node
+</code></pre>
+<p>把"节点进程在跑"和"节点功能就绪"分开，是大型系统可编排的前提。综合案例的任务状态机正是这种受管思想的简化版。</p>
+<h2>调试方法</h2>
+<ul>
+<li>回调被阻塞：检查是否同处默认 MutuallyExclusive 组；用 <code>ros2 topic hz</code> 看回调实际触发频率。</li>
+<li>时延抖动：用 <a href="../#/papers?kind=paper&amp;target=pub-bedard-ros2tracing-2022">ros2_tracing</a>（LTTng）采集回调级时间线，定位排队段（见<a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">测试诊断</a>）。</li>
+<li>CPU 占满但吞吐低：多半是 Executor 反复扫描节点结构，换 StaticSingleThreadedExecutor 或 EventsExecutor。</li>
+</ul>
+<h2>常见故障与限制</h2>
+<ul>
+<li>默认组互斥导致"多线程不并行"。</li>
+<li>Reentrant 组共享状态未加锁 → 数据竞争。</li>
+<li>StaticSingleThreadedExecutor 用于动态订阅节点 → 新订阅不被调度。</li>
+<li>把回调当硬实时任务：默认调度无优先级保证，需 PREEMPT_RT + 显式调度策略。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>官方：ROS 2 Jazzy <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html" target="_blank" rel="noopener noreferrer">About Executors</a>、<a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Managed-Nodes.html" target="_blank" rel="noopener noreferrer">Managed Nodes</a>。</li>
+<li>论文：<a href="../#/papers?kind=paper&amp;target=pub-blass-ros2-rta-2021">处理链响应时间分析</a>、<a href="../#/papers?kind=paper&amp;target=pub-choi-picas-2021">PiCAS</a>、<a href="../#/papers?kind=paper&amp;target=pub-tang-ros2-executor-2022">多线程 Executor 分析</a>。</li>
+<li>通信底座见<a href="../posts/ros2-dds-qos-communication.html" class="wikilink" data-wikilink="post:ros2-dds-qos-communication">通信机制</a>；实时调度与确定性见<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>；控制周期与伺服见<a href="../posts/robot-joint-servo-disturbance-compensation.html" class="wikilink" data-wikilink="post:robot-joint-servo-disturbance-compensation">关节伺服</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="ros2-dds-qos-communication.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action</span></a>
+      <a class="post-nav-item post-nav-next" href="urdf-xacro-srdf-tf2-model.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">URDF、Xacro、SRDF、TF2 与机器人模型描述</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/ros2-executor-lifecycle-concurrency">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

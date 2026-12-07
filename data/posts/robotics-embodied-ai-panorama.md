@@ -179,3 +179,7 @@ def embodied_control_tick(sensors, instruction, slam_est, vla_policy, safety_ctr
 从[[post:robot-policy-learning-roadmap|机器人策略学习路线]]选择训练与验证路径。
 
 运动规划与控制的完整链路见[[post:robot-motion-planning-control-panorama|机器人运动规划与控制技术全景]]，它把本系列的六层结构落到运动学、动力学、规划、轨迹与控制五层。
+
+## 机器人软件工程延伸
+
+算法之外，把这些能力黏合成可部署系统的是软件工程层。[[post:robot-software-engineering-panorama|机器人软件工程技术全景]]展开 ROS 2 通信、执行、模型、仿真、实时与测试的完整链路，[[post:robot-software-engineering-case|综合工程案例]]用一个确定性仿真跑通感知到监控的全链路与故障恢复。

@@ -68,3 +68,8 @@ PD 加重力补偿结构简单、鲁棒，但高速时跟踪误差大。计算�
 - [PID 控制实验室](#/lab/pid-control)：离散 PID、饱和与抗饱和。
 
 课程侧可以配合[机器人与自动化 (CS422)](#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96-(CS422))、[MECH7010 机器人学](#/course/%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%A6%7CMECH7010-%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6)与[控制系统设计 (EE311)](#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1-(EE311))。已有文章[[post:arm-trajectory-planning|机械臂轨迹规划简述]]是本系列的入门前置，[[post:force-compliance-control|机械臂力控与柔顺控制]]与[[post:rl-robot-control|强化学习在机器人控制中的应用]]分别在力控与学习控制方向做延伸。
+
+
+## 软件工程延伸
+
+规划与控制算法要落到系统，需要框架与中间件。[[post:robot-software-engineering-panorama|机器人软件工程全景]]展开整体架构，[[post:moveit2-planning-scene-execution|MoveIt 2]]与[[post:ros2-control-hardware-interface|ros2_control]]分别是规划与执行的软件载体。

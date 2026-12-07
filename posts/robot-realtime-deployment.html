@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。">
+  <title>机器人实时软件部署：通信延迟、抖动、调度与确定性 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-realtime-deployment.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人实时软件部署：通信延迟、抖动、调度与确定性 · Eric's Notebook">
+  <meta property="og:description" content="机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-realtime-deployment.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人实时软件部署：通信延迟、抖动、调度与确定性 · Eric's Notebook">
+  <meta name="twitter:description" content="机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人实时软件部署：通信延迟、抖动、调度与确定性","description":"机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 实时系统, 调度, 部署","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-realtime-deployment.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人实时软件部署：通信延迟、抖动、调度与确定性</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F">实时系统</a><a class="tag" href="../#/tags/%E8%B0%83%E5%BA%A6">调度</a><a class="tag" href="../#/tags/%E9%83%A8%E7%BD%B2">部署</a></div>
+        </div>
+        <p class="course-notes-summary">机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>控制周期 4 ms，但回调偶尔 20 ms 才跑一次——这种抖动在仿真里看不出来，在真机上会变成力矩波动甚至失稳。实时部署的目标不是"平均快"，而是"最坏情况可预测"。本篇量化时延与抖动来源，给出调度与配置手段，是<a href="../posts/ros2-executor-lifecycle-concurrency.html" class="wikilink" data-wikilink="post:ros2-executor-lifecycle-concurrency">执行机制</a>与<a href="../posts/ros2-control-hardware-interface.html" class="wikilink" data-wikilink="post:ros2-control-hardware-interface">ros2_control</a>的实时性落地。</p>
+<h2>时延与抖动的来源</h2>
+<pre><code class="language-text">端到端时延 = 传感器采样 + 驱动/传输 + DDS 序列化/发现 + Executor 排队
+            + 回调执行 + 控制计算 + 硬件通信
+抖动来源：OS 调度抢占、内存分配/页错误、锁竞争、DDS 重传、回调组互斥、CPU 频率缩放
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-gutierrez-ros2-rt-2018">ROS 2 实时通信评估</a>实测了 ROS 2 通信的时延与抖动，指出默认配置不满足硬实时。<a href="../#/papers?kind=paper&amp;target=pub-ros2-design-2022">ROS 2 设计论文</a>也明确实时支持需要额外配置而非开箱即用。</p>
+<h2>实时调度基础</h2>
+<p>硬实时要求最坏执行时间（WCET）可界定、调度可分析。Linux 默认 CFS 调度器不保证这一点。手段：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PREEMPT_RT 内核</td>
+<td>把内核变成可抢占，降低中断/调度延迟</td>
+</tr>
+<tr>
+<td>SCHED_FIFO/RR + 优先级</td>
+<td>控制线程抢占普通线程</td>
+</tr>
+<tr>
+<td>CPU 绑核（isolcpus/nohz_full）</td>
+<td>隔离控制核，减少干扰</td>
+</tr>
+<tr>
+<td>锁内存（mlockall）</td>
+<td>避免页错误抖动</td>
+</tr>
+<tr>
+<td>控制循环无分配/无阻塞 I/O</td>
+<td>消除不确定耗时</td>
+</tr>
+</tbody></table></div>
+<p><a href="../#/papers?kind=paper&amp;target=pub-blass-ros2-rta-2021">处理链响应时间分析</a>与 <a href="../#/papers?kind=paper&amp;target=pub-choi-picas-2021">PiCAS</a> 给出 ROS 2 处理链的可调度性分析方法：沿链分配优先级、界定排队等待。</p>
+<h2>DDS 实时配置</h2>
+<pre><code class="language-text">传输：共享内存/UDP 单播优于多播；同机用 intra-process 零拷贝
+QoS：控制指令 RELIABLE + KEEP_LAST(1)；传感器 BEST_EFFORT
+发现：静态发现（discovery server）减少动态发现开销
+线程：rmw 传输线程与控制线程优先级分离
+</code></pre>
+<p>ros2_control 的控制循环应跑在独立实时线程，与 ROS 通信线程隔离，避免 DDS 回调抢占控制周期。</p>
+<h2>确定性的量化</h2>
+<p>确定性不是"感觉稳"，要用数据说话：</p>
+<pre><code class="language-text">指标：周期抖动（jitter）= max|实际周期 − 标称周期|
+      端到端时延的 p50 / p95 / p99 / max
+      超时/丢帧率
+方法：ros2_tracing 采集回调级时间线；硬件 GPIO 翻转测控制周期
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-bedard-ros2tracing-2022">ros2_tracing</a> 提供低开销 LTTng 追踪，能定位排队段与抢占段（见<a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">测试诊断</a>）。综合案例用确定性仿真时钟与重跑一致性自检，演示"同输入同输出"的确定性验收思路——但那是教学仿真的确定性，不等同于真机硬实时。</p>
+<h2>调试方法</h2>
+<ul>
+<li><code>cyclictest</code>（rt-tests）测内核调度延迟基线。</li>
+<li>ros2_tracing + Trace Compass 看回调时间线与抢占。</li>
+<li>控制周期抖动：在 write() 翻转 GPIO，示波器测。</li>
+<li>查 CPU 频率 governor 是否 performance、是否绑核。</li>
+</ul>
+<h2>常见故障与限制</h2>
+<ul>
+<li>只调平均时延不调最坏情况 → 偶发失稳。</li>
+<li>控制循环里 new/malloc 或日志 I/O → 页错误/阻塞抖动。</li>
+<li>未绑核未隔离 → 被其他进程抢占。</li>
+<li>把仿真确定性当真机实时性 → 误判。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>论文：<a href="../#/papers?kind=paper&amp;target=pub-gutierrez-ros2-rt-2018">ROS 2 实时评估</a>、<a href="../#/papers?kind=paper&amp;target=pub-blass-ros2-rta-2021">处理链分析</a>、<a href="../#/papers?kind=paper&amp;target=pub-choi-picas-2021">PiCAS</a>、<a href="../#/papers?kind=paper&amp;target=pub-bedard-ros2tracing-2022">ros2_tracing</a>。</li>
+<li>官方：<a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html" target="_blank" rel="noopener noreferrer">ROS 2 Real-Time</a>、<a href="https://wiki.linuxfoundation.org/realtime/start" target="_blank" rel="noopener noreferrer">PREEMPT_RT</a>。</li>
+<li>执行模型见<a href="../posts/ros2-executor-lifecycle-concurrency.html" class="wikilink" data-wikilink="post:ros2-executor-lifecycle-concurrency">执行机制</a>；控制循环见<a href="../posts/ros2-control-hardware-interface.html" class="wikilink" data-wikilink="post:ros2-control-hardware-interface">ros2_control</a>；策略推理实时性见<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">策略部署</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-optimization-based-motion-planning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">CHOMP、STOMP、TrajOpt 与优化式运动规划</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-rigid-body-dynamics-algorithms.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-realtime-deployment">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

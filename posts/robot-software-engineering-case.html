@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。">
+  <title>从感知输入到规划、执行和监控的机器人软件综合工程案例 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-software-engineering-case.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="从感知输入到规划、执行和监控的机器人软件综合工程案例 · Eric's Notebook">
+  <meta property="og:description" content="一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-software-engineering-case.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="从感知输入到规划、执行和监控的机器人软件综合工程案例 · Eric's Notebook">
+  <meta name="twitter:description" content="一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从感知输入到规划、执行和监控的机器人软件综合工程案例","description":"一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 软件工程, 综合案例, 故障恢复","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-software-engineering-case.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">从感知输入到规划、执行和监控的机器人软件综合工程案例</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B">软件工程</a><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E6%81%A2%E5%A4%8D">故障恢复</a></div>
+        </div>
+        <p class="course-notes-summary">一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>前面十一篇分别讲通信、执行、模型、规划、控制、仿真、导航、实时与测试。本篇用一个可运行的综合案例把它们串起来：感知输入 → 任务管理 → 规划 → 轨迹执行 → 反馈监控 → 日志回放 → 故障处理状态机。案例源码与复现说明在 <code>docs/content/robotics-r5/case/</code>，是<a href="../posts/robot-software-engineering-panorama.html" class="wikilink" data-wikilink="post:robot-software-engineering-panorama">软件工程全景</a>的落地，与 R4 的<a href="../posts/robot-motion-planning-control-case.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-case">规划控制案例</a>互补——R4 聚焦算法对照，本篇聚焦软件链路与故障处理。</p>
+<h2>真实性边界（务必区分）</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已实际执行</td>
+<td>案例脚本全部逻辑：确定性总线、任务状态机、2R 解析 IK、quintic 轨迹、P+前馈执行、看门狗/误差监控、安全停止与恢复、日志回放、确定性重跑自检，均在本机真实运行。</td>
+</tr>
+<tr>
+<td>模拟行为</td>
+<td>通信延迟、反馈超时、节点崩溃、扰动、指令乱序/超龄，都是确定性注入的模拟事件，非真实 DDS 网络或硬件。</td>
+</tr>
+<tr>
+<td>尚未运行</td>
+<td>任何真实 ROS 2 / Gazebo / Isaac Sim / 硬件。本机 Windows 无 WSL2/ROS 2；迁移设计见案例 README，相关 rclpy 代码未执行。</td>
+</tr>
+</tbody></table></div>
+<p>不得把本仿真结果当作真实 ROS 2 或硬件验证结果。</p>
+<h2>系统结构</h2>
+<pre><code class="language-text">PerceptionNode ─/perception/target─▶ TaskManager ─/planner/request─▶ PlannerNode
+                                          │◀────/planner/result──────┘
+                                          └─/executor/goal─▶ ExecutorNode
+MonitorNode ◀─/executor/feedback─ ExecutorNode      │
+     └─/monitor/event─▶ SafetyLayer ─/safety/stop─▶ ExecutorNode
+TaskManager：IDLE→PLANNING→EXECUTING→IDLE；故障 SAFE_STOP→RECOVERING→IDLE
+Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
+</code></pre>
+<p>模块到 ROS 2 节点/Topic/Action 的迁移映射见案例 README：规划/执行用 Action 获得接受/拒绝/反馈/取消语义，指令时效用 stamp + 年龄/单调性检查，看门狗用 deadline QoS，安全停止用 TransientLocal。</p>
+<h2>关键机制与数值</h2>
+<p>执行器用离散 P+速度前馈：q̇_cmd = q̇_ref + KP·(q_ref − q)，KP=12 s⁻¹，控制周期 10 ms（dt·KP=0.12，稳定）。规划用 quintic 多项式，闭式峰值 v_peak=1.875·dq/T、a_peak≈5.7735·dq/T² 反解时长。看门狗按反馈"到达时刻"计算（与消息 stamp 区分），阈值 150 ms；误差上限 0.05 rad；指令年龄上限 0.25 s。</p>
+<p>正逆运动学互验（200 个固定种子随机目标）：最大位置误差 2.133e-16 m。确定性重跑两次结果字节级一致；日志回放重建的状态序列与状态机记录一致。</p>
+<h2>六类验证场景（实测）</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>注入</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1 正常</td>
+<td>无</td>
+<td>DONE，末端误差 2.792e-6 m，最大跟踪误差 0.0147 rad</td>
+</tr>
+<tr>
+<td>S2 不可达</td>
+<td>目标超工作空间</td>
+<td>PLAN_FAILED（unreachable-target），随后正常目标 DONE</td>
+</tr>
+<tr>
+<td>S3 通信超时</td>
+<td>反馈延迟 +0.5 s</td>
+<td>FEEDBACK_TIMEOUT（检测间隔 0.155 s）→ 安全停止 → 恢复 DONE</td>
+</tr>
+<tr>
+<td>S4a 过期指令</td>
+<td>指令延迟 0.6 s</td>
+<td>拒绝 expired-command（年龄 0.603 s &gt; 0.25 s），新指令 DONE</td>
+</tr>
+<tr>
+<td>S4b 乱序指令</td>
+<td>旧指令延迟 0.12 s</td>
+<td>拒绝 stale-command（stamp 单调性），新指令 DONE</td>
+</tr>
+<tr>
+<td>S5 误差超限</td>
+<td>关节 2 扰动 0.9 rad/s</td>
+<td>ERROR_LIMIT（误差 0.0548 rad &gt; 0.05）→ 安全停止 → 恢复 DONE</td>
+</tr>
+<tr>
+<td>S6 节点崩溃</td>
+<td>执行节点中途失联</td>
+<td>看门狗超时 → 停止确认超时 → 重启恢复 DONE</td>
+</tr>
+</tbody></table></div>
+<p>S3/S5/S6 恢复后任务完成率回到 100%。延迟统计：正常场景 mean≈2 ms、p95≈3 ms；S3 注入后 p95≈502 ms，如实反映通信劣化。</p>
+<h2>一个真实返工：恢复态重同步</h2>
+<p>S3 初稿重试时误触发 ERROR_LIMIT（误差 0.16 rad）。根因：延迟反馈使规划器持有过期位形，而执行器已冻结在另一位置，重试轨迹起点与真实状态不符。修正：重启时执行器上报当前位形，规划器按单调时间戳过滤迟到反馈。这正是<a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">测试诊断</a>强调的"恢复后必须用真实状态重新规划"，也是过期消息处理的实例。</p>
+<h2>复现</h2>
+<pre><code class="language-bash">python docs/content/robotics-r5/case/r5_robot_software_case.py
+</code></pre>
+<p>只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv。脚本内置 IK 互验、确定性重跑、日志回放三项自检，失败即非零退出。</p>
+<h2>局限</h2>
+<ul>
+<li>教学仿真：2R 平面臂、理想通信注入，不涉及真实接触、三维臂、传感器噪声、真实 DDS。</li>
+<li>结论只在仿真模型与参数下成立；真机实时性需按<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>另行验证。</li>
+<li>ROS 2 迁移设计未在本机编译运行。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>案例源码：<code>docs/content/robotics-r5/case/r5_robot_software_case.py</code> 与 README。</li>
+<li>链路各层：<a href="../posts/ros2-dds-qos-communication.html" class="wikilink" data-wikilink="post:ros2-dds-qos-communication">通信</a>、<a href="../posts/ros2-executor-lifecycle-concurrency.html" class="wikilink" data-wikilink="post:ros2-executor-lifecycle-concurrency">执行</a>、<a href="../posts/moveit2-planning-scene-execution.html" class="wikilink" data-wikilink="post:moveit2-planning-scene-execution">规划</a>、<a href="../posts/ros2-control-hardware-interface.html" class="wikilink" data-wikilink="post:ros2-control-hardware-interface">控制</a>、<a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">测试</a>。</li>
+<li>算法对照见 R4 <a href="../posts/robot-motion-planning-control-case.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-case">规划控制案例</a>；学习链路见 R3 <a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">学习端到端案例</a>；感知输入见 R2 <a href="../posts/robot-visual-grasping-ur5-system-design.html" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">UR5 视觉抓取</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-simulation-physics-engines.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人仿真物理引擎：接触、约束、摩擦与数值求解</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-software-engineering-panorama.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人软件工程技术全景与系统架构</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-software-engineering-case">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

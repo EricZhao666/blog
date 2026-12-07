@@ -156,6 +156,8 @@ h1^T B h1 = h2^T B h2
 <li>OpenCV Documentation. <em>Camera Calibration and 3D Reconstruction</em>. <a href="https://opencv.org/" target="_blank" rel="noopener noreferrer">opencv.org</a></li>
 </ol>
 <p>下游示教需要追溯外参版本和帧时龄，见<a href="../posts/robot-teleoperation-demonstration-pipeline.html" class="wikilink" data-wikilink="post:robot-teleoperation-demonstration-pipeline">遥操作数据协议</a>。</p>
+<h2>系统工程延伸</h2>
+<p>标定给出相机内外参，但运行期位姿要在统一坐标与时间基准下传递。<a href="../posts/urdf-xacro-srdf-tf2-model.html" class="wikilink" data-wikilink="post:urdf-xacro-srdf-tf2-model">TF2 与机器人模型描述</a>说明坐标变换树与时间戳同步如何避免用错时刻的变换，是标定之外的另一类系统误差来源。</p>
 
       </div>
     </article>

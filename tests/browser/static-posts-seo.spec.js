@@ -424,7 +424,9 @@ function unescapeHtml(s) {
     for (const e of ENTRIES) {
       for (const vp of [{ w: 1440, h: 900, k: 'desktop' }, { w: 390, h: 844, k: 'mobile' }]) {
         await np.setViewportSize({ width: vp.w, height: vp.h });
-        await np.goto(base + PREFIX + '/' + e.rel, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        // 无 JS 上下文下外部 CSS 不阻塞 DOMContentLoaded；须等 load（含样式表）再测最终布局，
+        // 否则宽表格的 .table-scroll 裁剪尚未生效会误报横向溢出。断言阈值不变。
+        await np.goto(base + PREFIX + '/' + e.rel, { waitUntil: 'load', timeout: 30000 });
         const info = await np.evaluate(() => ({
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           h1: document.querySelectorAll('main h1').length,

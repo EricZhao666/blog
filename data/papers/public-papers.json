@@ -2167,5 +2167,545 @@
       "最优控制与MPC"
     ],
     "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-ros2-design-2022",
+    "title": "Robot Operating System 2: Design, architecture, and uses in the wild",
+    "authors": "Macenski Steven, Foote Tully, Gerkey Brian, Lalancette Chris, Woodall William",
+    "type": "journalArticle",
+    "date": "2022-05-25",
+    "venue": "Science Robotics",
+    "abstract": "Describes the design and architecture of ROS 2, its DDS-based middleware, real-time and embedded support, and lessons from production deployments; the canonical reference for ROS 2 software architecture.",
+    "url": "https://doi.org/10.1126/scirobotics.abm6074",
+    "arxivId": "",
+    "doi": "10.1126/scirobotics.abm6074",
+    "category": "机器人中间件",
+    "collections": [
+      "机器人中间件",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-maruyama-ros2-2016",
+    "title": "Exploring the performance of ROS2",
+    "authors": "Maruyama Yuya, Kato Shinpei, Azumi Takuya",
+    "type": "conferencePaper",
+    "date": "2016-10",
+    "venue": "EMSOFT 2016",
+    "abstract": "Empirically evaluates ROS 2 communication performance (latency, throughput) across DDS implementations and compares with ROS 1, characterizing real-time suitability.",
+    "url": "https://doi.org/10.1145/2968478.2968502",
+    "arxivId": "",
+    "doi": "10.1145/2968478.2968502",
+    "category": "机器人中间件",
+    "collections": [
+      "机器人中间件",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-metta-yarp-2006",
+    "title": "YARP: Yet Another Robot Platform",
+    "authors": "Metta Giorgio, Fitzpatrick Paul, Natale Lorenzo",
+    "type": "journalArticle",
+    "date": "2006-03-01",
+    "venue": "International Journal of Advanced Robotic Systems",
+    "abstract": "Presents YARP, a portable component-based robot middleware with name-server discovery and pluggable transports, designed for humanoid and distributed robot systems.",
+    "url": "https://doi.org/10.5772/5761",
+    "arxivId": "",
+    "doi": "10.5772/5761",
+    "category": "机器人中间件",
+    "collections": [
+      "机器人中间件",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-bruyninckx-orocos-2001",
+    "title": "Open robot control software: the OROCOS project",
+    "authors": "Bruyninckx H.",
+    "type": "conferencePaper",
+    "date": "2001-05",
+    "venue": "ICRA 2001",
+    "abstract": "Introduces the OROCOS open robot control software project and its real-time motion-control core, motivating modular open-source robot control architectures.",
+    "url": "https://doi.org/10.1109/robot.2001.933002",
+    "arxivId": "",
+    "doi": "10.1109/robot.2001.933002",
+    "category": "机器人中间件",
+    "collections": [
+      "机器人中间件",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-ando-rtm-2005",
+    "title": "RT-middleware: distributed component middleware for RT (robot technology)",
+    "authors": "Ando N., Suehiro T., Kitagaki K., Kotoku T., Woo-Keun Yoon",
+    "type": "conferencePaper",
+    "date": "2005",
+    "venue": "IROS 2005",
+    "abstract": "Proposes RT-Middleware, a distributed component middleware for robot technology with the RT-Component model, later standardized as OMG RTC.",
+    "url": "https://doi.org/10.1109/iros.2005.1545521",
+    "arxivId": "",
+    "doi": "10.1109/iros.2005.1545521",
+    "category": "机器人中间件",
+    "collections": [
+      "机器人中间件",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-pardo-dds-2003",
+    "title": "OMG data-distribution service: architectural overview",
+    "authors": "Pardo-Castellote G.",
+    "type": "conferencePaper",
+    "date": "2003-05",
+    "venue": "ICDCS Workshops 2003",
+    "abstract": "Architectural overview of the OMG Data Distribution Service (DDS), the publish-subscribe middleware standard underlying ROS 2 rmw, covering DCPS topics, QoS and discovery.",
+    "url": "https://doi.org/10.1109/icdcsw.2003.1203555",
+    "arxivId": "",
+    "doi": "10.1109/icdcsw.2003.1203555",
+    "category": "实时通信与调度",
+    "collections": [
+      "实时通信与调度",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-gutierrez-ros2-rt-2018",
+    "title": "Towards a distributed and real-time framework for robots: Evaluation of ROS 2.0 communications for real-time robotic applications",
+    "authors": "Carlos San Vicente Gutiérrez, Lander Usategui San Juan, Irati Zamalloa Ugarte, Víctor Mayoral Vilches",
+    "type": "preprint",
+    "date": "2018-09-07",
+    "venue": "arXiv",
+    "abstract": "Evaluates ROS 2.0 communications for real-time robotic applications, measuring latency and jitter and discussing distributed real-time framework design.",
+    "url": "https://arxiv.org/abs/1809.02595",
+    "arxivId": "1809.02595",
+    "doi": "",
+    "category": "实时通信与调度",
+    "collections": [
+      "实时通信与调度",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-blass-ros2-rta-2021",
+    "title": "A ROS 2 Response-Time Analysis Exploiting Starvation Freedom and Execution-Time Variance",
+    "authors": "Blaß Tobias, Casini Daniel, Bozhko Sergey, Brandenburg Björn B.",
+    "type": "conferencePaper",
+    "date": "2021-12",
+    "venue": "RTSS 2021",
+    "abstract": "Response-time analysis for ROS 2 processing chains exploiting starvation freedom and execution-time variance, giving tighter real-time bounds for executor scheduling.",
+    "url": "https://doi.org/10.1109/rtss52674.2021.00016",
+    "arxivId": "",
+    "doi": "10.1109/rtss52674.2021.00016",
+    "category": "实时通信与调度",
+    "collections": [
+      "实时通信与调度",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-choi-picas-2021",
+    "title": "PiCAS: New Design of Priority-Driven Chain-Aware Scheduling for ROS2",
+    "authors": "Choi Hyunjong, Xiang Yecheng, Kim Hyoseung",
+    "type": "conferencePaper",
+    "date": "2021-05",
+    "venue": "RTAS 2021",
+    "abstract": "PiCAS: a priority-driven chain-aware scheduler for ROS 2 that assigns priorities along processing chains to reduce end-to-end latency and improve real-time predictability.",
+    "url": "https://doi.org/10.1109/rtas52030.2021.00028",
+    "arxivId": "",
+    "doi": "10.1109/rtas52030.2021.00028",
+    "category": "实时通信与调度",
+    "collections": [
+      "实时通信与调度",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-tang-ros2-executor-2022",
+    "title": "Real-Time Scheduling and Analysis of Processing Chains on Multi-threaded Executor in ROS 2",
+    "authors": "Jiang Xu, Ji Dong, Guan Nan, Li Ruoxiang, Tang Yue, Wang Yi",
+    "type": "conferencePaper",
+    "date": "2022-12",
+    "venue": "RTSS 2022",
+    "abstract": "Real-time scheduling and response-time analysis of processing chains on the ROS 2 multi-threaded executor, modeling callback concurrency and contention.",
+    "url": "https://doi.org/10.1109/rtss55097.2022.00013",
+    "arxivId": "",
+    "doi": "10.1109/rtss55097.2022.00013",
+    "category": "实时通信与调度",
+    "collections": [
+      "实时通信与调度",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-ahmad-robot-arch-2016",
+    "title": "Software architectures for robotic systems: A systematic mapping study",
+    "authors": "Ahmad Aakash, Babar Muhammad Ali",
+    "type": "journalArticle",
+    "date": "2016-12",
+    "venue": "Journal of Systems and Software",
+    "abstract": "A systematic mapping study of software architectures for robotic systems, classifying architectural styles, components and quality concerns across the literature.",
+    "url": "https://doi.org/10.1016/j.jss.2016.08.039",
+    "arxivId": "",
+    "doi": "10.1016/j.jss.2016.08.039",
+    "category": "机器人软件架构",
+    "collections": [
+      "机器人软件架构",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-bruyninckx-brics-2013",
+    "title": "The BRICS component model: a model-based development paradigm for complex robotics software systems",
+    "authors": "Bruyninckx Herman, Klotzbücher Markus, Hochgeschwender Nico, Kraetzschmar Gerhard, Gherardi Luca, Brugali Davide",
+    "type": "conferencePaper",
+    "date": "2013-03-18",
+    "venue": "SAC 2013",
+    "abstract": "The BRICS component model: a model-based development paradigm separating computation, communication, coordination and configuration concerns for complex robot software.",
+    "url": "https://doi.org/10.1145/2480362.2480693",
+    "arxivId": "",
+    "doi": "10.1145/2480362.2480693",
+    "category": "机器人软件架构",
+    "collections": [
+      "机器人软件架构",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-fleury-genom-1997",
+    "title": "GenoM: a tool for the specification and the implementation of operating modules in a distributed robot architecture",
+    "authors": "Fleury S., Herrb M., Chatila R.",
+    "type": "conferencePaper",
+    "date": "1997-09",
+    "venue": "IROS 1997",
+    "abstract": "GenoM: a tool to specify and implement operating modules in a distributed robot architecture, generating standardized module skeletons and control flows.",
+    "url": "https://doi.org/10.1109/iros.1997.655108",
+    "arxivId": "",
+    "doi": "10.1109/iros.1997.655108",
+    "category": "机器人软件架构",
+    "collections": [
+      "机器人软件架构",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-schlegel-smartsoft-2006",
+    "title": "Communication Patterns as Key towards Component-Based Robotics",
+    "authors": "Schlegel Christian",
+    "type": "journalArticle",
+    "date": "2006-03-01",
+    "venue": "International Journal of Advanced Robotic Systems",
+    "abstract": "Communication patterns as the key to component-based robotics: the SmartSoft approach restricts component interaction to a few well-defined patterns for interoperability.",
+    "url": "https://doi.org/10.5772/5759",
+    "arxivId": "",
+    "doi": "10.5772/5759",
+    "category": "机器人软件架构",
+    "collections": [
+      "机器人软件架构",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-dhouib-robotml-2012",
+    "title": "RobotML, a Domain-Specific Language to Design, Simulate and Deploy Robotic Applications",
+    "authors": "Dhouib Saadia, Kchir Selma, Stinckwich Serge, Ziadi Tewfik, Ziane Mikal",
+    "type": "bookSection",
+    "date": "2012",
+    "venue": "SIMPAR 2012 (LNCS)",
+    "abstract": "RobotML, a domain-specific language and model-driven toolchain to design, simulate and deploy robotic applications across middleware platforms.",
+    "url": "https://doi.org/10.1007/978-3-642-34327-8_16",
+    "arxivId": "",
+    "doi": "10.1007/978-3-642-34327-8_16",
+    "category": "机器人软件架构",
+    "collections": [
+      "机器人软件架构",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-todorov-mujoco-2012",
+    "title": "MuJoCo: A physics engine for model-based control",
+    "authors": "Todorov Emanuel, Erez Tom, Tassa Yuval",
+    "type": "conferencePaper",
+    "date": "2012-10",
+    "venue": "IROS 2012",
+    "abstract": "MuJoCo: a physics engine for model-based control using generalized coordinates and a convex contact model, enabling fast and stable simulation of contact-rich dynamics.",
+    "url": "https://doi.org/10.1109/iros.2012.6386109",
+    "arxivId": "",
+    "doi": "10.1109/iros.2012.6386109",
+    "category": "仿真物理引擎",
+    "collections": [
+      "仿真物理引擎",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-koenig-gazebo-2004",
+    "title": "Design and use paradigms for gazebo, an open-source multi-robot simulator",
+    "authors": "Koenig N., Howard A.",
+    "type": "conferencePaper",
+    "date": "2004-09",
+    "venue": "IROS 2004",
+    "abstract": "Design and use paradigms for Gazebo, an open-source multi-robot simulator with pluggable physics engines (ODE) for 3D rigid-body simulation.",
+    "url": "https://doi.org/10.1109/iros.2004.1389727",
+    "arxivId": "",
+    "doi": "10.1109/iros.2004.1389727",
+    "category": "仿真物理引擎",
+    "collections": [
+      "仿真物理引擎",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-mittal-orbit-2023",
+    "title": "Orbit: A Unified Simulation Framework for Interactive Robot Learning Environments",
+    "authors": "Mittal Mayank, Yu Calvin, Yu Qinxi, Liu Jingzhou, Rudin Nikita, Hoeller David, Yuan Jia Lin, Singh Ritvik, Guo Yunrong, Mazhar Hammad, Mandlekar Ajay, Babich Buck",
+    "type": "journalArticle",
+    "date": "2023-06",
+    "venue": "IEEE RA-L 2023",
+    "abstract": "Orbit (later Isaac Lab): a unified GPU-accelerated simulation framework for interactive robot learning environments built on NVIDIA Isaac Sim / PhysX.",
+    "url": "https://doi.org/10.1109/lra.2023.3270034",
+    "arxivId": "2301.04195",
+    "doi": "10.1109/lra.2023.3270034",
+    "category": "仿真物理引擎",
+    "collections": [
+      "仿真物理引擎",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-anitescu-potra-1997",
+    "title": "Formulating Dynamic Multi-Rigid-Body Contact Problems with Friction as Solvable Linear Complementarity Problems",
+    "authors": "Anitescu M., Potra F. A.",
+    "type": "journalArticle",
+    "date": "1997-11",
+    "venue": "Nonlinear Dynamics",
+    "abstract": "Formulates dynamic multi-rigid-body contact with friction as a solvable linear complementarity problem, foundational for time-stepping contact simulation.",
+    "url": "https://doi.org/10.1023/a:1008292328909",
+    "arxivId": "",
+    "doi": "10.1023/a:1008292328909",
+    "category": "仿真物理引擎",
+    "collections": [
+      "仿真物理引擎",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-stewart-trinkle-2000",
+    "title": "An implicit time-stepping scheme for rigid body dynamics with Coulomb friction",
+    "authors": "Stewart D., Trinkle J.C.",
+    "type": "conferencePaper",
+    "date": "2000-04",
+    "venue": "ICRA 2000",
+    "abstract": "An implicit time-stepping scheme for rigid-body dynamics with Coulomb friction, the basis of many non-smooth contact solvers used in robotics simulators.",
+    "url": "https://doi.org/10.1109/robot.2000.844054",
+    "arxivId": "",
+    "doi": "10.1109/robot.2000.844054",
+    "category": "仿真物理引擎",
+    "collections": [
+      "仿真物理引擎",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-macenski-marathon2-2020",
+    "title": "The Marathon 2: A Navigation System",
+    "authors": "Macenski Steve, Martin Francisco, White Ruffin, Clavero Jonatan Gines",
+    "type": "conferencePaper",
+    "date": "2020-10-24",
+    "venue": "IROS 2020",
+    "abstract": "The Marathon 2 navigation system, the architecture behind ROS 2 Nav2: behavior-tree task sequencing, planner/controller servers and lifecycle-managed navigation.",
+    "url": "https://doi.org/10.1109/iros45743.2020.9341207",
+    "arxivId": "2003.00368",
+    "doi": "10.1109/iros45743.2020.9341207",
+    "category": "导航与行为树",
+    "collections": [
+      "导航与行为树",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-colledanchise-bt-2017",
+    "title": "How Behavior Trees Modularize Hybrid Control Systems and Generalize Sequential Behavior Compositions, the Subsumption Architecture, and Decision Trees",
+    "authors": "Colledanchise Michele, Ogren Petter",
+    "type": "journalArticle",
+    "date": "2017-04",
+    "venue": "IEEE T-RO 2017",
+    "abstract": "Shows how behavior trees modularize hybrid control systems and generalize sequential behavior compositions, subsumption architecture and decision trees, with formal properties.",
+    "url": "https://doi.org/10.1109/tro.2016.2633567",
+    "arxivId": "",
+    "doi": "10.1109/tro.2016.2633567",
+    "category": "导航与行为树",
+    "collections": [
+      "导航与行为树",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-dellaert-mcl-1999",
+    "title": "Monte Carlo localization for mobile robots",
+    "authors": "Dellaert F., Fox D., Burgard W., Thrun S.",
+    "type": "conferencePaper",
+    "date": "1999-05",
+    "venue": "ICRA 1999",
+    "abstract": "Monte Carlo localization for mobile robots: particle-filter pose estimation, the basis of AMCL in ROS navigation.",
+    "url": "https://doi.org/10.1109/robot.1999.772544",
+    "arxivId": "",
+    "doi": "10.1109/robot.1999.772544",
+    "category": "导航与行为树",
+    "collections": [
+      "导航与行为树",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-fox-dwa-1997",
+    "title": "The dynamic window approach to collision avoidance",
+    "authors": "Fox D., Burgard W., Thrun S.",
+    "type": "journalArticle",
+    "date": "1997-03",
+    "venue": "IEEE RAM 1997",
+    "abstract": "The dynamic window approach to collision avoidance: velocity-space search constrained by robot dynamics, used in local planners such as DWB.",
+    "url": "https://doi.org/10.1109/100.580977",
+    "arxivId": "",
+    "doi": "10.1109/100.580977",
+    "category": "导航与行为树",
+    "collections": [
+      "导航与行为树",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-macenski-slamtoolbox-2021",
+    "title": "SLAM Toolbox: SLAM for the dynamic world",
+    "authors": "Macenski Steve, Jambrecic Ivona",
+    "type": "journalArticle",
+    "date": "2021-05-13",
+    "venue": "JOSS 2021",
+    "abstract": "SLAM Toolbox: lifelong SLAM for the dynamic world in ROS 2, with pose-graph optimization, localization and map serialization.",
+    "url": "https://doi.org/10.21105/joss.02783",
+    "arxivId": "",
+    "doi": "10.21105/joss.02783",
+    "category": "导航与行为树",
+    "collections": [
+      "导航与行为树",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-timperley-rosdiscover-2022",
+    "title": "ROSDiscover: Statically Detecting Run-Time Architecture Misconfigurations in Robotics Systems",
+    "authors": "Timperley Christopher S., Durschmid Tobias, Schmerl Bradley, Garlan David, Le Goues Claire",
+    "type": "conferencePaper",
+    "date": "2022-03",
+    "venue": "ICSA 2022",
+    "abstract": "ROSDiscover: static detection of run-time architecture misconfigurations in ROS-based robotics systems by extracting and checking the computation graph.",
+    "url": "https://doi.org/10.1109/icsa53651.2022.00019",
+    "arxivId": "",
+    "doi": "10.1109/icsa53651.2022.00019",
+    "category": "软件测试与可靠性",
+    "collections": [
+      "软件测试与可靠性",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-santos-haros-2021",
+    "title": "The High-Assurance ROS Framework",
+    "authors": "Santos Andre, Cunha Alcino, Macedo Nuno",
+    "type": "conferencePaper",
+    "date": "2021-06",
+    "venue": "RoSE 2021",
+    "abstract": "The High-Assurance ROS (HAROS) framework for quality assurance of ROS repositories via static analysis, property specification and computation-graph extraction.",
+    "url": "https://doi.org/10.1109/rose52553.2021.00013",
+    "arxivId": "",
+    "doi": "10.1109/rose52553.2021.00013",
+    "category": "软件测试与可靠性",
+    "collections": [
+      "软件测试与可靠性",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-bedard-ros2tracing-2022",
+    "title": "ros2_tracing: Multipurpose Low-Overhead Framework for Real-Time Tracing of ROS 2",
+    "authors": "Bedard Christophe, Lutkebohle Ingo, Dagenais Michel",
+    "type": "journalArticle",
+    "date": "2022-07",
+    "venue": "IEEE RA-L 2022",
+    "abstract": "ros2_tracing: a multipurpose low-overhead framework for real-time tracing of ROS 2 (LTTng), enabling latency, scheduling and callback analysis.",
+    "url": "https://doi.org/10.1109/lra.2022.3174346",
+    "arxivId": "2201.00393",
+    "doi": "10.1109/lra.2022.3174346",
+    "category": "软件测试与可靠性",
+    "collections": [
+      "软件测试与可靠性",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-miyazawa-robochart-2019",
+    "title": "RoboChart: modelling and verification of the functional behaviour of robotic applications",
+    "authors": "Miyazawa Alvaro, Ribeiro Pedro, Li Wei, Cavalcanti Ana, Timmis Jon, Woodcock Jim",
+    "type": "journalArticle",
+    "date": "2019-10",
+    "venue": "Software &amp; Systems Modeling",
+    "abstract": "RoboChart: a domain-specific modelling language with formal semantics for modelling and verification of the functional behaviour of robotic applications.",
+    "url": "https://doi.org/10.1007/s10270-018-00710-z",
+    "arxivId": "",
+    "doi": "10.1007/s10270-018-00710-z",
+    "category": "软件测试与可靠性",
+    "collections": [
+      "软件测试与可靠性",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-desai-soter-2019",
+    "title": "SOTER: A Runtime Assurance Framework for Programming Safe Robotics Systems",
+    "authors": "Desai Ankush, Ghosh Shromona, Seshia Sanjit A., Shankar Natarajan, Tiwari Ashish",
+    "type": "conferencePaper",
+    "date": "2019-06",
+    "venue": "DSN 2019",
+    "abstract": "SOTER: a runtime assurance framework for programming safe robotics systems, switching between a high-performance and a provably safe controller.",
+    "url": "https://doi.org/10.1109/dsn.2019.00027",
+    "arxivId": "",
+    "doi": "10.1109/dsn.2019.00027",
+    "category": "软件测试与可靠性",
+    "collections": [
+      "软件测试与可靠性",
+      "机器人软件工程"
+    ],
+    "retrievedAt": "2026-12-07"
   }
 ]
