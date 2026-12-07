@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。">
+  <title>机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-collision-detection-realtime-planning.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划 · Eric's Notebook">
+  <meta property="og:description" content="区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-collision-detection-realtime-planning.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划 · Eric's Notebook">
+  <meta name="twitter:description" content="区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划","description":"区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 运动规划, 算法, 机械臂","articleSection":"机器人运动规划与控制系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-collision-detection-realtime-planning.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动规划与控制系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92">运动规划</a><a class="tag" href="../#/tags/%E7%AE%97%E6%B3%95">算法</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a></div>
+        </div>
+        <p class="course-notes-summary">区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>规划器每个采样点、每条边都要问一次"这里碰不碰"。碰撞检测占了采样式规划绝大部分耗时，也决定了安全边界在哪里设。离散检测在高速运动下会漏检，连续检测能补上这个缺口但更贵；GPU 批量检测与预计算距离场则是从吞吐上解决。</p>
+<h2>三个层次的问题</h2>
+<pre><code class="language-text">1. 是否相交        布尔查询，最快
+2. 最近距离是多少  距离查询，可用于安全间距与优化梯度
+3. 穿透多深        穿透深度查询，用于接触与恢复
+</code></pre>
+<p>规划只需要第 1 和第 2 类。第 3 类主要在物理仿真与接触控制里用。</p>
+<h2>GJK：凸体间距离的经典算法</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-gilbert-gjk-1988">Gilbert、Johnson 与 Keerthi 的快速距离计算</a>给出凸多面体间最小距离的迭代求解。核心是支持映射：对凸体 C 与方向 d，返回 C 上沿 d 最远的点。</p>
+<pre><code class="language-text">迭代：
+  维护一个最多 4 个点的单纯形 W
+  求 W 上离原点最近的点 v
+  若 |v| 已收敛，返回 |v|
+  取方向 d = -v，向两个凸体各求一次支持点，扩单纯形
+  若新点不能把 v 推远，终止
+</code></pre>
+<p>GJK 只处理凸体。非凸物体需要先做凸分解，或用基于层次包围盒的变体。这是工业碰撞库的标准做法。</p>
+<h2>离散检测的漏检问题</h2>
+<p>按步长采样检查边时，两个采样点之间机器人可能已经穿过障碍物。漏检条件很明确：</p>
+<pre><code class="language-text">采样间隔内机器人扫过的最大距离 &gt; 最薄障碍的厚度
+</code></pre>
+<pre><code class="language-python">def step_is_safe(max_joint_step, link_length, min_obstacle_thickness):
+    """采样步长是否足以避免漏检。"""
+    swept = max_joint_step * link_length      # 关节转动扫过的弧长上界
+    return swept &lt; min_obstacle_thickness
+</code></pre>
+<h2>连续碰撞检测</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-redon-ccd-2002">刚体间的快速连续碰撞检测</a>检查整个运动区间而不是采样点。它把问题化为在时间区间 [t0, t1] 内两个物体的最近距离是否降到零。</p>
+<pre><code class="language-text">离散：检查 t0, t1, t2, ... 这些时刻
+连续：检查 [t0, t1], [t1, t2], ... 这些区间
+
+区间检查：距离函数在区间上有下界
+        若下界 &gt; 0，则整个区间无碰撞
+        否则细分区间递归检查
+</code></pre>
+<p>代价是每次检查更贵。实用策略是两级：先用离散检测快速排除明显无碰撞的区间，只对距离下界接近零的区间做连续检测。</p>
+<h2>距离场：把查询变成查表</h2>
+<p>距离场预计算每个空间位置到最近障碍物的距离。查询从几何计算变成数组访问。</p>
+<pre><code class="language-text">工作空间距离场  d(x, y, z)          维度低，适合固定环境
+配置空间距离场  d(q1, ..., qn)      维度高，内存随 n 指数增长
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-li-csdf-2024">配置空间距离场</a>把碰撞与自碰撞代价预计算到位形空间，使查询与梯度都直接可得。对固定机器人与固定环境，查询是 O(1)，但 n 维栅格在 n &gt; 4 时内存不可行，实际需要稀疏表示或学习近似。</p>
+<p>工作空间距离场的用法：</p>
+<pre><code class="language-python">def clearance_from_field(field, x, y, z):
+    """三线性插值查询距离场。"""
+    i, j, k = to_index(x, y, z)
+    return trilinear(field, i, j, k)
+</code></pre>
+<p>插值让距离场可微，可以直接给优化提供梯度。但插值误差在障碍物表面附近最大，规划时需要留出比插值误差更大的安全间距。</p>
+<h2>GPU 批量规划</h2>
+<p>采样式规划的采样、扩展、碰撞检测都可以并行。<a href="../#/papers?kind=paper&amp;target=pub-ichter-gmt-2017">Group Marching Tree</a>把规划组织成批量操作，在 GPU 上同时扩展大量采样点，得到近似最优解。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-batchrrt-2026">BatchRRT</a>把 RRT 整体重构为批量化形式，并配合 GPU 加速的符号距离场查询做碰撞检测，用于实时人机避碰。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-curobo-2023">cuRobo</a>把批量轨迹优化与 GPU 碰撞查询结合，实现毫秒级运动生成。</p>
+<p>批量化的三个前提：</p>
+<ol>
+<li>候选之间相互独立，可以同时评估。</li>
+<li>碰撞检测可以在 GPU 上实现（距离场、凸体分离轴）。</li>
+<li>结果合并有明确规则（取最优、取全部可行解）。</li>
+</ol>
+<p>第三条最容易被忽略：批量得到一批可行路径后，选择规则与后续的平滑、时间参数化都要能处理多条候选。</p>
+<h2>通用碰撞库</h2>
+<p><a href="https://doi.org/10.1109/ICRA.2012.6225337" target="_blank" rel="noopener noreferrer">FCL</a>实现了通用的碰撞与邻近查询，覆盖离散距离、连续碰撞与穿透深度，是 ROS 生态的标准依赖。</p>
+<p>选库时的检查项：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>支持的几何类型</td>
+<td>球、盒、圆柱、网格、点云</td>
+</tr>
+<tr>
+<td>查询类型</td>
+<td>相交、距离、穿透深度、连续碰撞</td>
+</tr>
+<tr>
+<td>宽相加速</td>
+<td>BVH、层次包围盒</td>
+</tr>
+<tr>
+<td>线程安全</td>
+<td>能否并行调用</td>
+</tr>
+</tbody></table></div>
+<h2>安全间距怎么设</h2>
+<p>安全间距不是越大越好：太大压缩可行空间，太小在模型误差下会碰撞。建议按误差预算分配：</p>
+<pre><code class="language-text">定位误差    编码器与减速器回差
+模型误差    连杆长度、装配、标定残差
+跟踪误差    控制器在高速下的滞后
+检测误差    距离场插值、离散采样
+                    |
+安全间距 = sqrt(各项平方和) + 安全系数
+</code></pre>
+<p>这个预算要写进文档并定期复核。产线上间距被临时调小是常见的隐患来源。</p>
+<h2>适用条件与工程限制</h2>
+<ul>
+<li>离散检测的步长必须由机器人尺寸与最薄障碍共同决定，不能用固定常数。</li>
+<li>连续检测开销大，应作为离散检测的补充而非替代。</li>
+<li>距离场的内存随维度指数增长，配置空间距离场需要稀疏表示或降维。</li>
+<li>GPU 方案有数据传输开销，小批量查询反而比 CPU 慢。</li>
+<li>距离场插值在表面附近误差最大，梯度方向可能不准确。</li>
+<li>碰撞检测给出的是几何判断，不包含动力学与接触力；接触任务需要物理模型。</li>
+</ul>
+<h2>经典方法与现代方法的对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>经典做法</th>
+<th>现代做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查询方式</td>
+<td>逐对几何计算</td>
+<td>距离场查表、GPU 批量</td>
+</tr>
+<tr>
+<td>时间连续性</td>
+<td>离散采样</td>
+<td>连续检测、区间算术</td>
+</tr>
+<tr>
+<td>表示</td>
+<td>解析几何体</td>
+<td>隐式表示、学习到的场</td>
+</tr>
+<tr>
+<td>吞吐</td>
+<td>串行</td>
+<td>批量并行</td>
+</tr>
+</tbody></table></div>
+<h2>与站内内容的关联</h2>
+<p>本文是<a href="../posts/robot-motion-planning-control-panorama.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-panorama">机器人运动规划与控制技术全景</a>的第八篇。采样与边的检查见<a href="../posts/robot-sampling-based-motion-planning.html" class="wikilink" data-wikilink="post:robot-sampling-based-motion-planning">采样式运动规划</a>，距离场梯度在优化中的作用见<a href="../posts/robot-optimization-based-motion-planning.html" class="wikilink" data-wikilink="post:robot-optimization-based-motion-planning">优化式运动规划</a>，接触与力的处理见<a href="../posts/robot-operational-space-impedance-control.html" class="wikilink" data-wikilink="post:robot-operational-space-impedance-control">操作空间与阻抗控制</a>。本系列的<a href="../posts/robot-motion-planning-control-case.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-case">端到端规划控制案例</a>给出按步长离散采样做边检测并记录最小间距的完整实现。课程侧配合<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96-(CS422)">机器人与自动化 (CS422)</a>与<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6-(CS428)">计算机图形学 (CS428)</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <span class="post-nav-item post-nav-empty"></span>
+      <a class="post-nav-item post-nav-next" href="robot-inverse-kinematics-jacobian-singularity.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-collision-detection-realtime-planning">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

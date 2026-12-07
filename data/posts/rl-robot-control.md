@@ -291,3 +291,5 @@ class RLController:
 RL 在机器人控制中的价值不在于替代传统控制，而在于**解决传统控制搞不定的问题**——未知环境、复杂接触、灵巧操作。理解 RL 的优势和边界，在合适的场景用合适的方法，才是工程上的正确做法。
 
 当部署数据已有奖励但无法继续在线采样时，可对照[[post:iql-cql-offline-robot-rl|IQL 与 CQL]]。
+
+策略输出参考或残差后，执行仍依赖伺服层：[[post:robot-joint-servo-disturbance-compensation|机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿]]；带约束与预测的控制见[[post:robot-lqr-ilqr-ddp-mpc|LQR、iLQR、DDP 与模型预测控制]]。

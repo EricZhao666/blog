@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。">
+  <title>机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-rigid-body-dynamics-algorithms.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA · Eric's Notebook">
+  <meta property="og:description" content="对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-rigid-body-dynamics-algorithms.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA · Eric's Notebook">
+  <meta name="twitter:description" content="对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA","description":"对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 动力学, 数学, 机械臂","articleSection":"机器人运动规划与控制系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-rigid-body-dynamics-algorithms.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动规划与控制系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6">动力学</a><a class="tag" href="../#/tags/%E6%95%B0%E5%AD%A6">数学</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a></div>
+        </div>
+        <p class="course-notes-summary">对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>控制器要算出"给定关节加速度需要多大电机力矩"，或者反过来"给定力矩关节会怎么加速"。前者是逆动力学，后者是正动力学。同一套动力学方程，三种算法分别针对不同的计算目标做了优化，选错算法会让实时控制超时。</p>
+<h2>动力学方程的标准形式</h2>
+<p>开链机械臂的动力学方程：</p>
+<pre><code class="language-text">M(q) q̈ + C(q, q̇) q̇ + G(q) + F(q̇) = τ
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>含义</th>
+<th>维度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M(q)</td>
+<td>惯量矩阵，对称正定</td>
+<td>n × n</td>
+</tr>
+<tr>
+<td>C(q, q̇) q̇</td>
+<td>科氏力与离心力</td>
+<td>n</td>
+</tr>
+<tr>
+<td>G(q)</td>
+<td>重力项</td>
+<td>n</td>
+</tr>
+<tr>
+<td>F(q̇)</td>
+<td>摩擦（粘性、库仑、Stribeck）</td>
+<td>n</td>
+</tr>
+<tr>
+<td>τ</td>
+<td>关节力矩</td>
+<td>n</td>
+</tr>
+</tbody></table></div>
+<p>M 对称正定意味着它总是可逆的，这是正动力学有唯一解的前提。科氏项 C(q,q̇) 本身不唯一（可以加上满足 Ṁ = C + Cᵀ 的任意项），但 C q̇ 是唯一的。</p>
+<h2>拉格朗日法：推导的通用路径</h2>
+<p>拉格朗日法从能量出发，不直接分析约束力。动能 T 与势能 V 给出：</p>
+<pre><code class="language-text">d/dt (∂L/∂q̇) − ∂L/∂q = τ ，L = T − V
+</code></pre>
+<p>动能是二次型：T = ½ q̇ᵀ M(q) q̇。把它代入并整理，就得到标准形式，且自动给出 M、C、G 的表达式。</p>
+<p>拉格朗日法的价值在于通用性：任何构型（含闭链、含柔性关节）都能按同一套流程推导。代价是符号表达式随关节数迅速膨胀，且没有给出高效计算结构。对 n 个关节，拉格朗日法直接展开后的运算量是 O(n⁴) 量级。六轴机械臂尚可，十几轴的人形机器人就无法实时使用。</p>
+<h2>RNEA：逆动力学的线性复杂度</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-luh-rnea-1980">递推牛顿-欧拉算法</a>（RNEA）把牛顿-欧拉方程沿运动链递推，复杂度降到 O(n)。前向递推从基座到末端，由 q、q̇、q̈ 求各连杆的角速度、角加速度与质心加速度；后向递推从末端回到基座，由外力求各关节所需力矩。</p>
+<pre><code class="language-python">import math
+
+def rnea_planar(q, qd, qdd, L, LC, M, I, g, viscous):
+    """平面开链 RNEA：返回关节力矩 tau = M(q)qdd + C(q,qd)qd + G(q) + F。
+
+    重力通过把基座线加速度设为 (0, +g) 引入。
+    """
+    n = len(L)
+
+    def add(a, b): return (a[0] + b[0], a[1] + b[1])
+    def sub(a, b): return (a[0] - b[0], a[1] - b[1])
+    def scale(a, s): return (a[0] * s, a[1] * s)
+    def cross2(a, b): return a[0] * b[1] - a[1] * b[0]
+    def rot(ang, r): return (-ang * r[1], ang * r[0])
+
+    ang = [sum(q[:i + 1]) for i in range(n)]
+    pts = [(0.0, 0.0)]
+    for i in range(n):
+        prev = pts[-1]
+        pts.append((prev[0] + L[i] * math.cos(ang[i]),
+                    prev[1] + L[i] * math.sin(ang[i])))
+    link = [sub(pts[i + 1], pts[i]) for i in range(n)]
+    com = [(LC[i] * math.cos(ang[i]), LC[i] * math.sin(ang[i])) for i in range(n)]
+
+    omega, alpha, acc_com = [], [], []
+    a_prev, w_prev, al_prev = (0.0, g), 0.0, 0.0
+    for i in range(n):
+        w = w_prev + qd[i]
+        al = al_prev + qdd[i]
+        if i == 0:
+            a_i = a_prev
+        else:
+            r_prev = link[i - 1]
+            a_i = add(a_prev, rot(al_prev, r_prev))
+            a_i = add(a_i, scale(r_prev, -(w_prev * w_prev)))
+        a_c = add(a_i, rot(al, com[i]))
+        a_c = add(a_c, scale(com[i], -(w * w)))
+        omega.append(w); alpha.append(al); acc_com.append(a_c)
+        a_prev, w_prev, al_prev = a_i, w, al
+
+    tau = [0.0] * n
+    f_next, n_next = (0.0, 0.0), 0.0
+    for i in range(n - 1, -1, -1):
+        force = scale(acc_com[i], M[i])
+        moment = I[i] * alpha[i]
+        f_i = add(force, f_next)
+        n_i = moment + n_next + cross2(com[i], force)
+        if i &lt; n - 1:
+            n_i += cross2(link[i], f_next)
+        tau[i] = n_i + viscous[i] * qd[i]
+        f_next, n_next = f_i, n_i
+    return tuple(tau)
+</code></pre>
+<p>后向递推里最容易错的是力矩项：本连杆质心惯性力对近端关节的力矩是 <code>r_ci × F_i</code>（用<strong>本连杆</strong>的惯性力），远端连杆合力的力矩是 <code>r_link × f_next</code>。把两者混用会得到不对称的质量矩阵。</p>
+<p>三条验证都值得做成单元测试：</p>
+<pre><code class="language-text">1. 质量矩阵对称性        max |M − Mᵀ| ≈ 1e-15
+2. 重力项与势能梯度一致    G 与 dU/dq 数值差 ≈ 1e-9
+3. 能量守恒              无重力无摩擦下相对漂移 ≈ 1e-14
+</code></pre>
+<p>第 3 条最严格：任何符号或力臂错误都会让能量迅速漂移。</p>
+<h2>CRBA：质量矩阵的高效计算</h2>
+<p>复合刚体算法（CRBA）专门计算 M(q)。核心观察是：子树 i 的所有连杆在关节 i 之后运动，可以先把这棵子树聚合成一个"复合刚体"，算出它的惯量，再沿链向基座递推。复杂度 O(n²)，而直接由 RNEA 逐列求 M 需要 O(n³)。<a href="../#/papers?kind=paper&amp;target=pub-featherstone-crba-2021">Encyclopedia of Robotics 的 CRBA 条目</a>给出了递推结构与复杂度分析。</p>
+<h2>ABA：正动力学的线性复杂度</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-featherstone-aba-1983">铰接体算法</a>（ABA）直接算 q̈ = M⁻¹(τ − C q̇ − G)，不需要显式构造 M，复杂度 O(n)。关键概念是"铰接体惯量"：把子树 i 在关节 i 处看作一个整体刚体，它对关节 i 的等效惯量只取决于子树结构，与基座一侧无关。这个分解让三次递推成为可能。</p>
+<h2>三种算法怎么选</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>算法</th>
+<th>复杂度</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>逆动力学（已知 q̈ 求 τ）</td>
+<td>RNEA</td>
+<td>O(n)</td>
+<td>前馈控制、仿真校验</td>
+</tr>
+<tr>
+<td>质量矩阵 M(q)</td>
+<td>CRBA</td>
+<td>O(n²)</td>
+<td>碰撞检测的逆惯量、操作空间惯量</td>
+</tr>
+<tr>
+<td>正动力学（已知 τ 求 q̈）</td>
+<td>ABA</td>
+<td>O(n)</td>
+<td>仿真器、基于模型的规划</td>
+</tr>
+<tr>
+<td>符号推导与教学</td>
+<td>拉格朗日</td>
+<td>O(n⁴)</td>
+<td>验证实现、离线生成代码</td>
+</tr>
+</tbody></table></div>
+<p>选择原则：</p>
+<ul>
+<li>只做前馈补偿 → RNEA，不必构造 M。</li>
+<li>需要操作空间惯量 Λ = (J M⁻¹ Jᵀ)⁻¹ → 先 CRBA 求 M，再分解。</li>
+<li>仿真循环里同时需要 τ 与 q̈ → RNEA 与 ABA 都要。</li>
+<li>需要梯度（模型预测控制、轨迹优化）→ 用可微分的自动生成代码，而不是手写解析导数。</li>
+</ul>
+<h2>计算量与实时性</h2>
+<p>以 n = 6、1 kHz 控制周期为例：</p>
+<pre><code class="language-text">RNEA  O(n)      约数百次浮点运算，耗时远小于 1 ms
+CRBA  O(n²)     约数千次，仍在预算内
+拉格朗日展开 O(n⁴)  数万次以上，且含大量三角函数
+</code></pre>
+<p>对人形机器人（n ≈ 30）差距更明显。工程实现上还要注意：</p>
+<ul>
+<li>三角函数用查表或 SIMD 近似可显著提速，但会引入可预测的精度损失。</li>
+<li>参数（质量、惯量、摩擦）必须与真实机器人一致，否则前馈补偿失效。参数辨识本身是一个独立问题。</li>
+<li>柔性关节与谐波减速器会引入额外自由度与摩擦，理想刚体模型在高速时会失配。</li>
+</ul>
+<h2>摩擦模型</h2>
+<p>粘性摩擦 F_v q̇ 只是最简单的一阶近似。更完整的模型包含库仑项与 Stribeck 效应：</p>
+<pre><code class="language-text">F(q̇) = F_c · sign(q̇) + F_v · q̇ + (F_s − F_c) · exp(−|q̇|/v_s) · sign(q̇)
+</code></pre>
+<p>库仑项在零速附近不连续，会引起极限环与抖振。工程上常用平滑近似（tanh(q̇/ε)）替代 sign，并把补偿误差留给反馈控制器。谐波减速器的摩擦通常占关节力矩的相当比例，不能忽略。</p>
+<h2>适用条件与限制</h2>
+<ul>
+<li>RNEA/CRBA/ABA 假设刚体连杆、理想旋转关节。开链是前提；闭链需要额外约束处理。</li>
+<li>动力学参数存在可辨识性问题：并非所有参数都能从测量中唯一确定，需要重组为基本参数集。</li>
+<li>模型误差在高速、大负载时放大。计算力矩控制对模型精度的依赖见<a href="../posts/robot-joint-servo-disturbance-compensation.html" class="wikilink" data-wikilink="post:robot-joint-servo-disturbance-compensation">关节伺服与扰动补偿</a>。</li>
+<li>数值积分的步长与阶数影响仿真可信度：显式方法在刚度大时不稳定。</li>
+</ul>
+<h2>与站内内容的关联</h2>
+<p>本文是<a href="../posts/robot-motion-planning-control-panorama.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-panorama">机器人运动规划与控制技术全景</a>的第四篇。雅可比与奇异性的前置见<a href="../posts/robot-inverse-kinematics-jacobian-singularity.html" class="wikilink" data-wikilink="post:robot-inverse-kinematics-jacobian-singularity">逆运动学、雅可比与奇异性</a>，动力学在控制律中的使用见<a href="../posts/robot-joint-servo-disturbance-compensation.html" class="wikilink" data-wikilink="post:robot-joint-servo-disturbance-compensation">关节伺服与扰动补偿</a>与<a href="../posts/robot-lqr-ilqr-ddp-mpc.html" class="wikilink" data-wikilink="post:robot-lqr-ilqr-ddp-mpc">LQR、iLQR、DDP 与 MPC</a>，在操作空间的投影见<a href="../posts/robot-operational-space-impedance-control.html" class="wikilink" data-wikilink="post:robot-operational-space-impedance-control">操作空间与阻抗控制</a>。本系列的<a href="../posts/robot-motion-planning-control-case.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-case">端到端规划控制案例</a>给出平面三连杆 RNEA 的完整实现与验证。课程侧配合<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96-(CS422)">机器人与自动化 (CS422)</a>与<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E8%BF%90%E5%8A%A8%E4%B8%8E%E4%BC%A0%E6%84%9F-(EE413)">机器运动与传感 (EE413)</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-optimization-based-motion-planning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">CHOMP、STOMP、TrajOpt 与优化式运动规划</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-sampling-based-motion-planning.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-rigid-body-dynamics-algorithms">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

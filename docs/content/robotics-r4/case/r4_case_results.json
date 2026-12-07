@@ -1,0 +1,291 @@
+{
+  "model": {
+    "L": [
+      0.5,
+      0.4,
+      0.3
+    ],
+    "mass": [
+      2.0,
+      1.5,
+      1.0
+    ],
+    "dt": 0.001,
+    "seed": 20261207,
+    "obstacle": {
+      "cx": 0.8,
+      "cy": 0.68,
+      "r": 0.08
+    },
+    "safety_margin": 0.02
+  },
+  "scenarios": [
+    {
+      "name": "S1-detour",
+      "target": [
+        0.42,
+        0.62,
+        1.6580627893946132
+      ],
+      "obstacle": {
+        "cx": 0.8,
+        "cy": 0.68,
+        "r": 0.08
+      },
+      "note": "障碍物位于起点与目标的直连路径上"
+    },
+    {
+      "name": "S2-unreachable",
+      "target": [
+        1.6,
+        0.8,
+        0.5235987755982988
+      ],
+      "obstacle": {
+        "cx": 0.8,
+        "cy": 0.68,
+        "r": 0.08
+      },
+      "note": "目标超出 L1+L2+L3 可达范围"
+    },
+    {
+      "name": "S3-target-in-obstacle",
+      "target": [
+        0.6,
+        0.3,
+        0.0
+      ],
+      "obstacle": {
+        "cx": 0.6,
+        "cy": 0.3,
+        "r": 0.1
+      },
+      "note": "目标末端位于障碍物内部（该场景使用独立障碍物）"
+    },
+    {
+      "name": "S4-joint-limit",
+      "target": [
+        0.6401923788646684,
+        0.14999999999999997,
+        2.6179938779914944
+      ],
+      "obstacle": {
+        "cx": 0.8,
+        "cy": 0.68,
+        "r": 0.08
+      },
+      "note": "目标位形要求 q3=150°，超出 ±120° 限位"
+    },
+    {
+      "name": "S5-disturbance",
+      "target": [
+        0.42,
+        0.62,
+        1.6580627893946132
+      ],
+      "obstacle": {
+        "cx": 0.8,
+        "cy": 0.68,
+        "r": 0.08
+      },
+      "note": "0.6–0.9 s 施加 (12, -9, 6) N·m 外部力矩"
+    }
+  ],
+  "kinematics_check": {
+    "samples": 200,
+    "checked": 200,
+    "max_pos_err_m": 6.661338147750939e-16,
+    "max_ori_err_rad": 8.881784197001252e-16
+  },
+  "rows": [
+    {
+      "scenario": "S1-detour",
+      "planner": "A-quintic-direct",
+      "controller": "-",
+      "status": "PLAN_FAILED",
+      "reason": "collision-or-limit-on-direct-edge",
+      "arrived": false,
+      "plan_ms": 0.23329997202381492,
+      "traj_time_s": 0.0,
+      "ee_pos_err_m": null,
+      "ee_ori_err_deg": null,
+      "rmse_track_rad": null,
+      "max_track_err_rad": null,
+      "viol_total": 0,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 0,
+      "viol_collision": 0,
+      "min_clearance_m": 0.01704393063742321,
+      "peak_torque_nm": 0.0
+    },
+    {
+      "scenario": "S1-detour",
+      "planner": "B-rrt-connect",
+      "controller": "1-pd-gravity",
+      "status": "RUN",
+      "reason": "",
+      "plan_ms": 79.03129997430369,
+      "traj_time_s": 1.4258304264524693,
+      "arrived": true,
+      "ee_pos_err_m": 0.0006537499017057551,
+      "ee_ori_err_deg": 0.09610979377095816,
+      "rmse_track_rad": 0.04425774094367502,
+      "max_track_err_rad": 0.08088977307613292,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 322,
+      "viol_collision": 0,
+      "viol_total": 322,
+      "min_clearance_m": 0.038479161418979974,
+      "peak_torque_nm": 31.20120154595462
+    },
+    {
+      "scenario": "S1-detour",
+      "planner": "B-rrt-connect",
+      "controller": "2-computed-torque",
+      "status": "RUN",
+      "reason": "",
+      "plan_ms": 79.03129997430369,
+      "traj_time_s": 1.4258304264524693,
+      "arrived": true,
+      "ee_pos_err_m": 2.3517241916309947e-07,
+      "ee_ori_err_deg": 2.1863251909458612e-05,
+      "rmse_track_rad": 0.0014334291680526776,
+      "max_track_err_rad": 0.002552927176486336,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 8,
+      "viol_collision": 0,
+      "viol_total": 8,
+      "min_clearance_m": 0.03654200779638836,
+      "peak_torque_nm": 30.382448034331873
+    },
+    {
+      "scenario": "S2-unreachable",
+      "planner": "-",
+      "controller": "-",
+      "status": "REJECTED",
+      "reason": "unreachable-target",
+      "arrived": false,
+      "plan_ms": 0.0,
+      "traj_time_s": 0.0,
+      "ee_pos_err_m": null,
+      "ee_ori_err_deg": null,
+      "rmse_track_rad": null,
+      "max_track_err_rad": null,
+      "viol_total": 0,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 0,
+      "viol_collision": 0,
+      "min_clearance_m": null,
+      "peak_torque_nm": 0.0
+    },
+    {
+      "scenario": "S3-target-in-obstacle",
+      "planner": "-",
+      "controller": "-",
+      "status": "REJECTED",
+      "reason": "target-violates-limits-or-collision",
+      "arrived": false,
+      "plan_ms": 0.0,
+      "traj_time_s": 0.0,
+      "ee_pos_err_m": null,
+      "ee_ori_err_deg": null,
+      "rmse_track_rad": null,
+      "max_track_err_rad": null,
+      "viol_total": 0,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 0,
+      "viol_collision": 0,
+      "min_clearance_m": null,
+      "peak_torque_nm": 0.0
+    },
+    {
+      "scenario": "S4-joint-limit",
+      "planner": "-",
+      "controller": "-",
+      "status": "REJECTED",
+      "reason": "target-violates-limits-or-collision",
+      "arrived": false,
+      "plan_ms": 0.0,
+      "traj_time_s": 0.0,
+      "ee_pos_err_m": null,
+      "ee_ori_err_deg": null,
+      "rmse_track_rad": null,
+      "max_track_err_rad": null,
+      "viol_total": 0,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 0,
+      "viol_collision": 0,
+      "min_clearance_m": null,
+      "peak_torque_nm": 0.0
+    },
+    {
+      "scenario": "S5-disturbance",
+      "planner": "A-quintic-direct",
+      "controller": "-",
+      "status": "PLAN_FAILED",
+      "reason": "collision-or-limit-on-direct-edge",
+      "arrived": false,
+      "plan_ms": 0.22719998378306627,
+      "traj_time_s": 0.0,
+      "ee_pos_err_m": null,
+      "ee_ori_err_deg": null,
+      "rmse_track_rad": null,
+      "max_track_err_rad": null,
+      "viol_total": 0,
+      "viol_joint": 0,
+      "viol_vel": 0,
+      "viol_acc": 0,
+      "viol_collision": 0,
+      "min_clearance_m": 0.01704393063742321,
+      "peak_torque_nm": 0.0
+    },
+    {
+      "scenario": "S5-disturbance",
+      "planner": "B-rrt-connect",
+      "controller": "1-pd-gravity",
+      "status": "RUN",
+      "reason": "",
+      "plan_ms": 73.85009998688474,
+      "traj_time_s": 1.4258304264524693,
+      "arrived": true,
+      "ee_pos_err_m": 0.000657223821550564,
+      "ee_ori_err_deg": 0.09590315217585474,
+      "rmse_track_rad": 0.18245427607963857,
+      "max_track_err_rad": 0.4850357837511098,
+      "viol_joint": 0,
+      "viol_vel": 120,
+      "viol_acc": 639,
+      "viol_collision": 0,
+      "viol_total": 759,
+      "min_clearance_m": 0.03694416309999882,
+      "peak_torque_nm": 31.20120154595462
+    },
+    {
+      "scenario": "S5-disturbance",
+      "planner": "B-rrt-connect",
+      "controller": "2-computed-torque",
+      "status": "RUN",
+      "reason": "",
+      "plan_ms": 73.85009998688474,
+      "traj_time_s": 1.4258304264524693,
+      "arrived": true,
+      "ee_pos_err_m": 2.972871048057899e-07,
+      "ee_ori_err_deg": 1.7959942638847464e-05,
+      "rmse_track_rad": 0.7453231780362208,
+      "max_track_err_rad": 1.9792577028755152,
+      "viol_joint": 0,
+      "viol_vel": 485,
+      "viol_acc": 716,
+      "viol_collision": 0,
+      "viol_total": 1201,
+      "min_clearance_m": 0.007436383065137789,
+      "peak_torque_nm": 46.7581321769117
+    }
+  ]
+}

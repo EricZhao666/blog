@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。">
+  <title>机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-inverse-kinematics-jacobian-singularity.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制 · Eric's Notebook">
+  <meta property="og:description" content="解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-inverse-kinematics-jacobian-singularity.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制 · Eric's Notebook">
+  <meta name="twitter:description" content="解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制","description":"解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 运动学, 机械臂, 数学","articleSection":"机器人运动规划与控制系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-inverse-kinematics-jacobian-singularity.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动规划与控制系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E5%AD%A6">运动学</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a><a class="tag" href="../#/tags/%E6%95%B0%E5%AD%A6">数学</a></div>
+        </div>
+        <p class="course-notes-summary">解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>正运动学回答"关节角给定，末端在哪"。逆运动学回答"末端要到这里，关节角是多少"，它可能无解、可能多解、可能在解附近剧烈变化。这三个"可能"分别对应不可达、多分支与奇异性，是机械臂控制里最常出问题的地方。</p>
+<h2>逆运动学的三种情形</h2>
+<pre><code class="language-text">末端目标 x ∈ R^m，关节 q ∈ R^n
+
+m &gt; n  超定：一般无解，只能最小化误差
+m = n  定解：有限个解析解或数值解
+m &lt; n  欠定（冗余）：无穷多解，需要额外准则
+</code></pre>
+<p>工业六轴机械臂在腕部未退化时 m = n = 6，有限个解。平面三连杆对末端位姿是 m = 3、n = 3，两个分支。人形或七轴机械臂 m = 6、n = 7，冗余一个自由度。</p>
+<h3>解析解的构造</h3>
+<p>以平面三连杆求末端位姿 (x, y, φ) 为例。末端姿态角 φ = q₁ + q₂ + q₃，因此腕部位置唯一确定：</p>
+<pre><code class="language-text">w_x = x − L₃ cos φ
+w_y = y − L₃ sin φ
+</code></pre>
+<p>对腕部做平面二连杆解析求解：</p>
+<pre><code class="language-python">import math
+
+def ik_planar3(x, y, phi, L1, L2, L3):
+    """平面三连杆逆运动学：返回两个解析分支；不可达返回空列表。"""
+    wx = x - L3 * math.cos(phi)
+    wy = y - L3 * math.sin(phi)
+    d2 = wx * wx + wy * wy
+    d = math.sqrt(d2)
+    if d &gt; (L1 + L2) or d &lt; abs(L1 - L2):
+        return []                       # 超出可达环域
+    c2 = (d2 - L1 * L1 - L2 * L2) / (2.0 * L1 * L2)
+    c2 = max(-1.0, min(1.0, c2))        # 数值保护：浮点误差可能越界
+    s2 = math.sqrt(max(0.0, 1.0 - c2 * c2))
+    out = []
+    for sign in (1.0, -1.0):            # 肘上 / 肘下两个分支
+        q2 = sign * math.atan2(s2, c2)
+        q1 = math.atan2(wy, wx) - math.atan2(L2 * math.sin(q2), L1 + L2 * math.cos(q2))
+        q3 = phi - q1 - q2
+        out.append((q1, q2, q3))
+    return out
+</code></pre>
+<p>两个分支对应肘上与肘下位形。选哪个分支不是数学问题而是工程问题：要看关节限位、障碍物、上一时刻的连续性。</p>
+<h3>数值解与阻尼最小二乘</h3>
+<p>没有解析解时用雅可比迭代。给定误差 e = x_d − f(q)，一步牛顿更新：</p>
+<pre><code class="language-text">Δq = J⁺ e        J⁺ = J^T (J J^T)^{-1}     (m ≤ n，列满秩)
+</code></pre>
+<p>J 接近奇异时 J⁺ 的元素爆炸，关节速度失控。<a href="../#/papers?kind=paper&amp;target=pub-wampler-dls-1986">阻尼最小二乘</a>用一个阻尼项换稳定性：</p>
+<pre><code class="language-text">Δq = J^T (J J^T + λ² I)^{-1} e
+
+λ 越大：解越平滑、收敛越慢、稳态误差越大
+λ 越小：收敛越快、越接近最小范数解、奇异处越危险
+</code></pre>
+<p>λ 的选择有两条实用规则：固定值按精度要求调；自适应取 λ² = λ₀²(1 − w/w₀)²，w 为可操作度、w₀ 为阈值，接近奇异时自动增大阻尼。Wampler 的原始论文给出了阻尼最小二乘在向量形式下的完整推导与奇异附近的连续性分析。</p>
+<h2>雅可比：速度与力的桥梁</h2>
+<p>几何雅可比把关节速度映到末端速度：</p>
+<pre><code class="language-text">[ v ]   [ J_v ]          [ J_v ]
+[ ω ] = [ J_ω ] q̇ ，J =  [ J_ω ]
+</code></pre>
+<p>对旋转关节 i，J 的第 i 列由关节轴 z_i 与关节到末端的向量 p_i 决定：</p>
+<pre><code class="language-text">J_v[:, i] = z_i × (p_e − p_i)
+J_ω[:, i] = z_i
+</code></pre>
+<p>雅可比的三个用途：</p>
+<ol>
+<li>速度级逆解：q̇ = J⁺ ẋ。</li>
+<li>力映射：τ = J^T F，末端力 F 折算到关节力矩。</li>
+<li>可操作度：w = sqrt(det(J J^T))，衡量当前位形下末端能往各方向运动的能力。</li>
+</ol>
+<p>第 2 条的转置关系是虚功原理的结果，不是巧合。它在操作空间控制与阻抗控制里直接使用。</p>
+<h2>奇异性：三种类型</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-gosselin-angeles-singularity-1990">闭链机构的奇异性分析</a>把奇异性分成三类，这个分类同样适用于串联臂的理解：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>含义</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正运动学奇异</td>
+<td>关节锁定后末端仍可动</td>
+<td>结构失去支撑</td>
+</tr>
+<tr>
+<td>逆运动学奇异</td>
+<td>末端某方向无法运动</td>
+<td>关节速度趋于无穷</td>
+</tr>
+<tr>
+<td>混合奇异</td>
+<td>两者同时发生</td>
+<td>分析与控制都困难</td>
+</tr>
+</tbody></table></div>
+<p>串联臂最常遇到的是逆运动学奇异：J 秩亏，det(J J^T) → 0，某个方向的速度需求需要无穷大的关节速度。</p>
+<p>典型情形：</p>
+<ul>
+<li>肘部完全伸直（q₂ → 0）：沿前臂方向无法运动。</li>
+<li>腕部共线（q₅ → 0）：绕某轴的姿态无法调整。</li>
+<li>肩部对准：末端到基座连线与某关节轴共线。</li>
+</ul>
+<h3>工程上的四层处理</h3>
+<pre><code class="language-text">1. 离线规避    规划时把奇异距离当作代价项，把路径推离奇异区
+2. 阻尼        接近奇异时增大 λ，牺牲精度换连续
+3. 任务降级    接近奇异时放弃低优先级任务（姿态让位于位置）
+4. 速度限幅    对 q̇ 做硬限幅，保证指令可执行
+</code></pre>
+<p>四层可以叠加使用。只靠阻尼会让末端在奇异区附近"发软"，只靠限幅会让轨迹滞后。只做离线规避则无法应对运行时才出现的奇异位形。</p>
+<h2>冗余自由度：无穷多解怎么选</h2>
+<p>m &lt; n 时 J⁺ e 给出最小范数解，但最小范数不一定满足关节限位、避障或姿态要求。<a href="https://doi.org/10.1177/027836498700600201" target="_blank" rel="noopener noreferrer">任务优先级法</a>把主任务与次任务分层：</p>
+<pre><code class="language-text">q̇ = J₁⁺ ẋ₁ + (I − J₁⁺ J₁) J₂⁺ (ẋ₂ − J₂ J₁⁺ ẋ₁)
+     └─ 主任务 ─┘  └─ 零空间投影 ─┘ └─ 次任务残差 ─┘
+</code></pre>
+<p>第二项在主任务的零空间内运动，因此不干扰主任务。理解这个式子的关键是中间的投影算子 (I − J₁⁺ J₁)：它把次任务的速度需求投影到"主任务不敏感"的方向上。</p>
+<p><a href="https://doi.org/10.1109/70.585902" target="_blank" rel="noopener noreferrer">奇异鲁棒的任务优先级求解</a>进一步处理了主任务本身接近奇异的情形，通过对主任务也加阻尼，避免零空间投影把问题放大。</p>
+<h3>常用的次任务</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>次任务</th>
+<th>目标函数</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>关节居中</td>
+<td>最小化 ‖(q − q_mid)/q_range‖²</td>
+<td>远离限位</td>
+</tr>
+<tr>
+<td>可操作度</td>
+<td>最大化 w</td>
+<td>远离奇异</td>
+</tr>
+<tr>
+<td>避障</td>
+<td>最小化连杆到障碍的距离</td>
+<td>有障碍环境</td>
+</tr>
+<tr>
+<td>最小运动</td>
+<td>最小化 ‖q̇‖²</td>
+<td>节能与平滑</td>
+</tr>
+</tbody></table></div>
+<p>次任务之间可能冲突。这时按优先级排队，或用加权伪逆统一处理。</p>
+<h2>伪代码：带阻尼与限幅的逆解</h2>
+<pre><code class="language-python">import numpy as np
+
+def ik_step(J, e, lam, q, qd_max, dt):
+    """一步阻尼最小二乘逆解，带关节速度限幅。"""
+    m = J.shape[0]
+    A = J @ J.T + lam * lam * np.eye(m)
+    dq = J.T @ np.linalg.solve(A, e)
+    dq = dq / dt                                  # 换算为速度
+    scale = 1.0
+    for i in range(len(dq)):
+        if abs(dq[i]) &gt; qd_max[i]:
+            scale = min(scale, qd_max[i] / abs(dq[i]))
+    return dq * scale, scale                      # 返回缩放系数供诊断
+</code></pre>
+<p>返回缩放系数是有用的：它等于 1 说明约束未激活，小于 1 说明限幅生效、跟踪会滞后。</p>
+<h2>计算复杂度与工程限制</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>复杂度</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>解析解</td>
+<td>O(1)</td>
+<td>精确、可枚举分支，但只适用于特定构型</td>
+</tr>
+<tr>
+<td>最小二乘伪逆</td>
+<td>O(m²n + m³)</td>
+<td>通用，奇异处不稳定</td>
+</tr>
+<tr>
+<td>阻尼最小二乘</td>
+<td>O(m²n + m³)</td>
+<td>稳定，牺牲精度</td>
+</tr>
+<tr>
+<td>任务优先级</td>
+<td>O(Σ m_i²n + m_i³)</td>
+<td>每层一次求解，层数不宜过多</td>
+</tr>
+</tbody></table></div>
+<p>限制：</p>
+<ul>
+<li>数值解依赖初值，可能收敛到非期望分支；需要用关节限位与连续性筛选。</li>
+<li>阻尼项会让稳态误差无法消除，不能在需要高精度定位的场合单独使用。</li>
+<li>零空间投影假设主任务雅可比满秩；主任务奇异时投影算子的行为需要额外处理。</li>
+<li>速度级逆解不保证位置级收敛，需要外层做位置闭环或迭代。</li>
+</ul>
+<h2>与站内内容的关联</h2>
+<p>本文是<a href="../posts/robot-motion-planning-control-panorama.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-panorama">机器人运动规划与控制技术全景</a>的第三篇，位姿表示见<a href="../posts/robot-lie-groups-se3-kinematics.html" class="wikilink" data-wikilink="post:robot-lie-groups-se3-kinematics">李群李代数与空间运动学</a>，雅可比的动力学用途见<a href="../posts/robot-rigid-body-dynamics-algorithms.html" class="wikilink" data-wikilink="post:robot-rigid-body-dynamics-algorithms">刚体动力学与 RNEA、CRBA、ABA</a>。正逆运动学与双分支、奇异边界可以在<a href="../#/lab/robot-2r">二连杆运动学实验室</a>动手验证；冗余自由度与操作空间的关系在<a href="../posts/robot-operational-space-impedance-control.html" class="wikilink" data-wikilink="post:robot-operational-space-impedance-control">操作空间与阻抗控制</a>展开。课程侧配合<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96-(CS422)">机器人与自动化 (CS422)</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-collision-detection-realtime-planning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-joint-servo-disturbance-compensation.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-inverse-kinematics-jacobian-singularity">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

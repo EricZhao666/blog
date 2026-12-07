@@ -1,0 +1,10 @@
+﻿scenario,planner,controller,status,reason,arrived,plan_ms,traj_time_s,ee_pos_err_m,ee_ori_err_deg,rmse_track_rad,max_track_err_rad,viol_total,viol_joint,viol_vel,viol_acc,viol_collision,min_clearance_m,peak_torque_nm
+S1-detour,A-quintic-direct,-,PLAN_FAILED,collision-or-limit-on-direct-edge,False,0.23329997202381492,0.0,nan,nan,nan,nan,0,0,0,0,0,0.01704393063742321,0.0
+S1-detour,B-rrt-connect,1-pd-gravity,RUN,,True,79.03129997430369,1.4258304264524693,0.0006537499017057551,0.09610979377095816,0.04425774094367502,0.08088977307613292,322,0,0,322,0,0.038479161418979974,31.20120154595462
+S1-detour,B-rrt-connect,2-computed-torque,RUN,,True,79.03129997430369,1.4258304264524693,2.3517241916309947e-07,2.1863251909458612e-05,0.0014334291680526776,0.002552927176486336,8,0,0,8,0,0.03654200779638836,30.382448034331873
+S2-unreachable,-,-,REJECTED,unreachable-target,False,0.0,0.0,nan,nan,nan,nan,0,0,0,0,0,nan,0.0
+S3-target-in-obstacle,-,-,REJECTED,target-violates-limits-or-collision,False,0.0,0.0,nan,nan,nan,nan,0,0,0,0,0,nan,0.0
+S4-joint-limit,-,-,REJECTED,target-violates-limits-or-collision,False,0.0,0.0,nan,nan,nan,nan,0,0,0,0,0,nan,0.0
+S5-disturbance,A-quintic-direct,-,PLAN_FAILED,collision-or-limit-on-direct-edge,False,0.22719998378306627,0.0,nan,nan,nan,nan,0,0,0,0,0,0.01704393063742321,0.0
+S5-disturbance,B-rrt-connect,1-pd-gravity,RUN,,True,73.85009998688474,1.4258304264524693,0.000657223821550564,0.09590315217585474,0.18245427607963857,0.4850357837511098,759,0,120,639,0,0.03694416309999882,31.20120154595462
+S5-disturbance,B-rrt-connect,2-computed-torque,RUN,,True,73.85009998688474,1.4258304264524693,2.972871048057899e-07,1.7959942638847464e-05,0.7453231780362208,1.9792577028755152,1201,0,485,716,0,0.007436383065137789,46.7581321769117

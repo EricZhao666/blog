@@ -1624,5 +1624,548 @@
       "实时部署"
     ],
     "retrievedAt": "2026-12-03"
+  },
+  {
+    "id": "pub-micro-lie-theory-2018",
+    "title": "A micro Lie theory for state estimation in robotics",
+    "authors": "Solà, Joan, Deray, Jeremie, Atchuthan, Dinesh",
+    "type": "preprint",
+    "date": "2018-12-04",
+    "venue": "arXiv",
+    "abstract": "以微李理论统一 SO(3)、SE(3)、Sim(3) 等流形上的切空间、指数与对数映射及雅可比的计算约定。",
+    "url": "https://arxiv.org/abs/1812.01537",
+    "arxivId": "1812.01537",
+    "doi": "",
+    "category": "运动学与动力学",
+    "collections": [
+      "机器人运动规划与控制",
+      "运动学与动力学"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-wampler-dls-1986",
+    "title": "Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods",
+    "authors": "Wampler, Charles",
+    "type": "journalArticle",
+    "date": "1986-01-01",
+    "venue": "IEEE Transactions on Systems, Man, and Cybernetics",
+    "abstract": "提出阻尼最小二乘逆运动学，在奇异位形附近用阻尼项换取数值稳定与连续解。",
+    "url": "https://doi.org/10.1109/TSMC.1986.289285",
+    "arxivId": "",
+    "doi": "10.1109/tsmc.1986.289285",
+    "category": "运动学与动力学",
+    "collections": [
+      "机器人运动规划与控制",
+      "运动学与动力学"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-gosselin-angeles-singularity-1990",
+    "title": "Singularity analysis of closed-loop kinematic chains",
+    "authors": "Gosselin, C., Angeles, J.",
+    "type": "journalArticle",
+    "date": "1990-06-01",
+    "venue": "IEEE Transactions on Robotics and Automation",
+    "abstract": "把闭链机构奇异性分解为正运动学、逆运动学与混合三类，并给出各自的判别条件。",
+    "url": "https://doi.org/10.1109/70.56660",
+    "arxivId": "",
+    "doi": "10.1109/70.56660",
+    "category": "运动学与动力学",
+    "collections": [
+      "机器人运动规划与控制",
+      "运动学与动力学"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-luh-rnea-1980",
+    "title": "On-Line Computational Scheme for Mechanical Manipulators",
+    "authors": "Luh, J. Y. S., Walker, M. W., Paul, R. P. C.",
+    "type": "journalArticle",
+    "date": "1980-06-01",
+    "venue": "Journal of Dynamic Systems, Measurement, and Control",
+    "abstract": "给出机械臂在线动力学计算的递推牛顿-欧拉格式，复杂度随关节数线性增长。",
+    "url": "https://doi.org/10.1115/1.3149599",
+    "arxivId": "",
+    "doi": "10.1115/1.3149599",
+    "category": "运动学与动力学",
+    "collections": [
+      "机器人运动规划与控制",
+      "运动学与动力学"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-featherstone-aba-1983",
+    "title": "The Calculation of Robot Dynamics Using Articulated-Body Inertias",
+    "authors": "Featherstone, R.",
+    "type": "journalArticle",
+    "date": "1983-03-01",
+    "venue": "The International Journal of Robotics Research",
+    "abstract": "提出铰接体算法，用铰接体惯量沿树递推求正动力学，复杂度随关节数线性增长。",
+    "url": "https://doi.org/10.1177/027836498300200102",
+    "arxivId": "",
+    "doi": "10.1177/027836498300200102",
+    "category": "运动学与动力学",
+    "collections": [
+      "机器人运动规划与控制",
+      "运动学与动力学"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-featherstone-crba-2021",
+    "title": "The Composite-Rigid-Body Algorithm",
+    "authors": "Featherstone, Roy",
+    "type": "bookSection",
+    "date": "2021-01-01",
+    "venue": "Encyclopedia of Robotics",
+    "abstract": "以条目形式给出复合刚体算法的递推结构、复杂度与在质量矩阵计算中的作用。",
+    "url": "https://doi.org/10.1007/978-3-642-41610-1_163-1",
+    "arxivId": "",
+    "doi": "10.1007/978-3-642-41610-1_163-1",
+    "category": "运动学与动力学",
+    "collections": [
+      "机器人运动规划与控制",
+      "运动学与动力学"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-kavraki-prm-1996",
+    "title": "Probabilistic roadmaps for path planning in high-dimensional configuration spaces",
+    "authors": "Kavraki, L.E., Svestka, P., Latombe, J.-C., Overmars, M.H.",
+    "type": "journalArticle",
+    "date": "1996-08-01",
+    "venue": "IEEE Transactions on Robotics and Automation",
+    "abstract": "提出概率路图法，在位形空间随机采样建图，把高维路径规划化归为图搜索。",
+    "url": "https://doi.org/10.1109/70.508439",
+    "arxivId": "",
+    "doi": "10.1109/70.508439",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-lavalle-kuffner-rrt-1999",
+    "title": "Randomized kinodynamic planning",
+    "authors": "LaValle, S.M., Kuffner, J.J.",
+    "type": "conferencePaper",
+    "date": "1999-05-01",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA 1999)",
+    "abstract": "把快速扩展随机树扩展到含动力学约束的规划问题，状态空间同时包含位形与速度。",
+    "url": "https://doi.org/10.1109/ROBOT.1999.770022",
+    "arxivId": "",
+    "doi": "10.1109/robot.1999.770022",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-kuffner-rrt-connect-2000",
+    "title": "RRT-connect: An efficient approach to single-query path planning",
+    "authors": "Kuffner, J.J., LaValle, S.M.",
+    "type": "conferencePaper",
+    "date": "2000-04-01",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA 2000)",
+    "abstract": "从起点与终点同时生长两棵树并用贪心连接，实现高效的单次查询规划。",
+    "url": "https://doi.org/10.1109/ROBOT.2000.844730",
+    "arxivId": "",
+    "doi": "10.1109/robot.2000.844730",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-karaman-frazzoli-rrt-star-2011",
+    "title": "Sampling-based Algorithms for Optimal Motion Planning",
+    "authors": "Karaman, Sertac, Frazzoli, Emilio",
+    "type": "preprint",
+    "date": "2011-05-05",
+    "venue": "arXiv",
+    "abstract": "证明 PRM*、RRT* 等算法在采样数趋于无穷时以概率一收敛到最优代价，并给出渐近最优的采样与连接规则。",
+    "url": "https://arxiv.org/abs/1105.1186",
+    "arxivId": "1105.1186",
+    "doi": "",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-gammell-informed-rrt-star-2014",
+    "title": "Informed RRT*: Optimal Sampling-based Path Planning Focused via Direct Sampling of an Admissible Ellipsoidal Heuristic",
+    "authors": "Gammell, Jonathan D., Srinivasa, Siddhartha S., Barfoot, Timothy D.",
+    "type": "conferencePaper",
+    "date": "2014-04-08",
+    "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2014)",
+    "abstract": "用当前最优代价构造可采纳椭球启发并只在椭球内采样，加速 RRT* 向最优解收敛。",
+    "url": "https://doi.org/10.1109/IROS.2014.6942976",
+    "arxivId": "1404.2334",
+    "doi": "10.1109/iros.2014.6942976",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-gammell-bit-star-2015",
+    "title": "Batch Informed Trees (BIT*): Sampling-based optimal planning via the heuristically guided search of implicit random geometric graphs",
+    "authors": "Gammell, Jonathan D., Srinivasa, Siddhartha S., Barfoot, Timothy D.",
+    "type": "conferencePaper",
+    "date": "2015-05-26",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA 2015)",
+    "abstract": "按批采样并用启发式图搜索处理隐式随机几何图，兼顾渐近最优与实际收敛速度。",
+    "url": "https://doi.org/10.1109/ICRA.2015.7139620",
+    "arxivId": "1405.5848",
+    "doi": "10.1109/icra.2015.7139620",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-janson-fmt-star-2015",
+    "title": "Fast marching tree: A fast marching sampling-based method for optimal motion planning in many dimensions",
+    "authors": "Janson, Lucas, Schmerling, Edward, Clark, Ashley, Pavone, Marco",
+    "type": "journalArticle",
+    "date": "2015-05-18",
+    "venue": "The International Journal of Robotics Research",
+    "abstract": "用快速行进法思想在采样点集合上做一次外扩式搜索，得到渐近最优且无重复重连的路径。",
+    "url": "https://doi.org/10.1177/0278364915577958",
+    "arxivId": "",
+    "doi": "10.1177/0278364915577958",
+    "category": "采样式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-zucker-chomp-2013",
+    "title": "CHOMP: Covariant Hamiltonian optimization for motion planning",
+    "authors": "Zucker, Matt, Ratliff, Nathan, Dragan, Anca D., Pivtoraiko, Mihail, Klingensmith, Matthew, Dellin, Christopher M., Bagnell, J. Andrew, Srinivasa, Siddhartha S.",
+    "type": "journalArticle",
+    "date": "2013-08-01",
+    "venue": "The International Journal of Robotics Research",
+    "abstract": "把轨迹优化写成协变梯度下降，用平滑项与障碍项的梯度共同更新整条轨迹。",
+    "url": "https://doi.org/10.1177/0278364913488805",
+    "arxivId": "",
+    "doi": "10.1177/0278364913488805",
+    "category": "优化式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "优化式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-kalakrishnan-stomp-2011",
+    "title": "STOMP: Stochastic trajectory optimization for motion planning",
+    "authors": "Kalakrishnan, Mrinal, Chitta, Sachin, Theodorou, Evangelos, Pastor, Peter, Schaal, Stefan",
+    "type": "conferencePaper",
+    "date": "2011-05-01",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA 2011)",
+    "abstract": "用随机采样的探索策略代替梯度，避免碰撞代价不可微时的优化困难。",
+    "url": "https://doi.org/10.1109/ICRA.2011.5980280",
+    "arxivId": "",
+    "doi": "10.1109/icra.2011.5980280",
+    "category": "优化式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "优化式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-schulman-trajopt-2014",
+    "title": "Motion planning with sequential convex optimization and convex collision checking",
+    "authors": "Schulman, John, Duan, Yan, Ho, Jonathan, Lee, Alex, Awwal, Ibrahim, Bradlow, Henry, Pan, Jia, Patil, Sachin, Goldberg, Ken, Abbeel, Pieter",
+    "type": "journalArticle",
+    "date": "2014-06-11",
+    "venue": "The International Journal of Robotics Research",
+    "abstract": "用带惩罚的序列凸优化与连续碰撞检测求解无碰撞轨迹，并给出凸化与信赖域的工程细节。",
+    "url": "https://doi.org/10.1177/0278364914528132",
+    "arxivId": "",
+    "doi": "10.1177/0278364914528132",
+    "category": "优化式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "优化式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-curobo-2023",
+    "title": "cuRobo: Parallelized Collision-Free Minimum-Jerk Robot Motion Generation",
+    "authors": "Sundaralingam, Balakumar, Hari, Siva Kumar Sastry, Fishman, Adam, Garrett, Caelan, Van Wyk, Karl, Blukis, Valts, Millane, Alexander, Oleynikova, Helen, Handa, Ankur, Ramos, Fabio, Ratliff, Nathan, Fox, Dieter",
+    "type": "preprint",
+    "date": "2023-10-26",
+    "venue": "arXiv",
+    "abstract": "把批量轨迹优化、GPU 碰撞查询与图搜索并行化，实现毫秒级的无碰撞最小加加速度运动生成。",
+    "url": "https://arxiv.org/abs/2310.17274",
+    "arxivId": "2310.17274",
+    "doi": "",
+    "category": "优化式规划",
+    "collections": [
+      "机器人运动规划与控制",
+      "优化式规划",
+      "碰撞检测"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-bobrow-topp-1985",
+    "title": "Time-Optimal Control of Robotic Manipulators Along Specified Paths",
+    "authors": "Bobrow, J.E., Dubowsky, S., Gibson, J.S.",
+    "type": "journalArticle",
+    "date": "1985-09-01",
+    "venue": "The International Journal of Robotics Research",
+    "abstract": "把沿固定路径的时间最优问题化为相平面上的速度约束曲线与最大速度曲线分析。",
+    "url": "https://doi.org/10.1177/027836498500400301",
+    "arxivId": "",
+    "doi": "10.1177/027836498500400301",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "机器人运动规划与控制",
+      "轨迹时间参数化"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-shin-mckay-topp-1985",
+    "title": "Minimum-time control of robotic manipulators with geometric path constraints",
+    "authors": "Shin, Kang, McKay, N.",
+    "type": "journalArticle",
+    "date": "1985-06-01",
+    "venue": "IEEE Transactions on Automatic Control",
+    "abstract": "在几何路径约束下用参数化方法求解最小时间控制，约束来自关节力矩上限。",
+    "url": "https://doi.org/10.1109/TAC.1985.1104009",
+    "arxivId": "",
+    "doi": "10.1109/tac.1985.1104009",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "机器人运动规划与控制",
+      "轨迹时间参数化"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-pham-toppra-2014",
+    "title": "A General, Fast, and Robust Implementation of the Time-Optimal Path Parameterization Algorithm",
+    "authors": "Pham, Quang-Cuong",
+    "type": "journalArticle",
+    "date": "2014-12-01",
+    "venue": "IEEE Transactions on Robotics",
+    "abstract": "给出 TOPP-RA 的可达性分析实现，把速度平方作为状态、路径参数作为自变量做前向-后向扫描。",
+    "url": "https://doi.org/10.1109/TRO.2014.2351113",
+    "arxivId": "1312.6533",
+    "doi": "10.1109/tro.2014.2351113",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "机器人运动规划与控制",
+      "轨迹时间参数化"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-pham-toppra-reachability-2018",
+    "title": "A New Approach to Time-Optimal Path Parameterization Based on Reachability Analysis",
+    "authors": "Pham, Hung, Pham, Quang-Cuong",
+    "type": "journalArticle",
+    "date": "2018-06-01",
+    "venue": "IEEE Transactions on Robotics",
+    "abstract": "用可达性分析统一处理速度、加速度与加加速度约束下的时间最优路径参数化。",
+    "url": "https://doi.org/10.1109/TRO.2018.2819195",
+    "arxivId": "1707.07239",
+    "doi": "10.1109/tro.2018.2819195",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "机器人运动规划与控制",
+      "轨迹时间参数化"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-berscheid-ruckig-2021",
+    "title": "Jerk-limited Real-time Trajectory Generation with Arbitrary Target States",
+    "authors": "Berscheid, Lars, Kröger, Torsten",
+    "type": "conferencePaper",
+    "date": "2021-07-12",
+    "venue": "Robotics: Science and Systems (RSS 2021)",
+    "abstract": "给出任意初始与目标状态下的加加速度受限轨迹在线生成方法，时间最优且可实时求解。",
+    "url": "https://doi.org/10.15607/RSS.2021.XVII.015",
+    "arxivId": "2105.04830",
+    "doi": "10.15607/rss.2021.xvii.015",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "机器人运动规划与控制",
+      "轨迹时间参数化"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-gilbert-gjk-1988",
+    "title": "A fast procedure for computing the distance between complex objects in three-dimensional space",
+    "authors": "Gilbert, E.G., Johnson, D.W., Keerthi, S.S.",
+    "type": "journalArticle",
+    "date": "1988-04-01",
+    "venue": "IEEE Journal on Robotics and Automation",
+    "abstract": "给出凸多面体间最小距离的迭代求解过程，成为后续距离与穿透查询算法的基础。",
+    "url": "https://doi.org/10.1109/56.2083",
+    "arxivId": "",
+    "doi": "10.1109/56.2083",
+    "category": "碰撞检测",
+    "collections": [
+      "机器人运动规划与控制",
+      "碰撞检测"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-redon-ccd-2002",
+    "title": "Fast Continuous Collision Detection between Rigid Bodies",
+    "authors": "Redon, Stéphane, Kheddar, Abderrahmane, Coquillart, Sabine",
+    "type": "journalArticle",
+    "date": "2002-09-01",
+    "venue": "Computer Graphics Forum",
+    "abstract": "用运动区间上的连续检测避免离散采样漏检高速运动的碰撞。",
+    "url": "https://doi.org/10.1111/1467-8659.00587",
+    "arxivId": "",
+    "doi": "10.1111/1467-8659.00587",
+    "category": "碰撞检测",
+    "collections": [
+      "机器人运动规划与控制",
+      "碰撞检测"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-ichter-gmt-2017",
+    "title": "Group Marching Tree: Sampling-Based Approximately Optimal Motion Planning on GPUs",
+    "authors": "Ichter, Brian, Schmerling, Edward, Pavone, Marco",
+    "type": "conferencePaper",
+    "date": "2017-04-01",
+    "venue": "IEEE International Conference on Robotic Computing (IRC 2017)",
+    "abstract": "把采样式规划组织成批量并行操作，在 GPU 上同时扩展大量采样点以获得近似最优解。",
+    "url": "https://doi.org/10.1109/IRC.2017.72",
+    "arxivId": "",
+    "doi": "10.1109/irc.2017.72",
+    "category": "碰撞检测",
+    "collections": [
+      "机器人运动规划与控制",
+      "碰撞检测",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-li-csdf-2024",
+    "title": "Configuration Space Distance Fields for Manipulation Planning",
+    "authors": "Li, Yiming, Chi, Xuemin, Razmjoo, Amirreza, Calinon, Sylvain",
+    "type": "conferencePaper",
+    "date": "2024-07-15",
+    "venue": "Robotics: Science and Systems (RSS 2024)",
+    "abstract": "在位形空间构造距离场，使碰撞与自碰撞代价可查询并可直接用于梯度式规划。",
+    "url": "https://doi.org/10.15607/RSS.2024.XX.131",
+    "arxivId": "",
+    "doi": "10.15607/rss.2024.xx.131",
+    "category": "碰撞检测",
+    "collections": [
+      "机器人运动规划与控制",
+      "碰撞检测"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-batchrrt-2026",
+    "title": "BatchRRT: A Fully-Batched Reformulation of RRT With GPU-Accelerated SDF Collision Checking for Real-Time Human-Robot Collision Avoidance",
+    "authors": "Liu, Jie, Li, Meng, Liu, Zian, Sun, Tianmei",
+    "type": "journalArticle",
+    "date": "2026-05-01",
+    "venue": "IEEE Robotics and Automation Letters",
+    "abstract": "把 RRT 的采样、扩展与碰撞检测整体批量化，并配合 GPU 加速的符号距离场查询实现实时避碰。",
+    "url": "https://doi.org/10.1109/LRA.2026.3681160",
+    "arxivId": "",
+    "doi": "10.1109/lra.2026.3681160",
+    "category": "碰撞检测",
+    "collections": [
+      "机器人运动规划与控制",
+      "碰撞检测",
+      "采样式规划"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-todorov-ilqg-2005",
+    "title": "A generalized iterative LQG method for locally-optimal feedback control of constrained nonlinear stochastic systems",
+    "authors": "Todorov, E., Li, Weiwei",
+    "type": "conferencePaper",
+    "date": "2005-06-01",
+    "venue": "American Control Conference (ACC 2005)",
+    "abstract": "给出带控制约束的迭代线性二次高斯方法，在局部线性化后反复求解前向-后向递推。",
+    "url": "https://doi.org/10.1109/ACC.2005.1469949",
+    "arxivId": "",
+    "doi": "10.1109/acc.2005.1469949",
+    "category": "最优控制与MPC",
+    "collections": [
+      "机器人运动规划与控制",
+      "最优控制与MPC"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-tassa-cl-ddp-2014",
+    "title": "Control-limited differential dynamic programming",
+    "authors": "Tassa, Yuval, Mansard, Nicolas, Todorov, Emo",
+    "type": "conferencePaper",
+    "date": "2014-05-01",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA 2014)",
+    "abstract": "在微分动态规划中显式处理控制上限约束，用盒约束投影与价值函数修正保持收敛。",
+    "url": "https://doi.org/10.1109/ICRA.2014.6907001",
+    "arxivId": "",
+    "doi": "10.1109/icra.2014.6907001",
+    "category": "最优控制与MPC",
+    "collections": [
+      "机器人运动规划与控制",
+      "最优控制与MPC"
+    ],
+    "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-mayne-constrained-mpc-2000",
+    "title": "Constrained model predictive control: Stability and optimality",
+    "authors": "Mayne, D.Q., Rawlings, J.B., Rao, C.V., Scokaert, P.O.M.",
+    "type": "journalArticle",
+    "date": "2000-06-01",
+    "venue": "Automatica",
+    "abstract": "系统整理约束模型预测控制的稳定性与最优性条件，包括终端约束、终端代价与不变集。",
+    "url": "https://doi.org/10.1016/S0005-1098(99)00214-9",
+    "arxivId": "",
+    "doi": "10.1016/s0005-1098(99)00214-9",
+    "category": "最优控制与MPC",
+    "collections": [
+      "机器人运动规划与控制",
+      "最优控制与MPC"
+    ],
+    "retrievedAt": "2026-12-07"
   }
 ]

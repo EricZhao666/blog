@@ -177,3 +177,5 @@ def embodied_control_tick(sensors, instruction, slam_est, vla_policy, safety_ctr
 - 视觉感知与操作全链路专题（R2 系列）：[[post:robot-perception-manipulation-panorama|机器人视觉感知系统全景：从图像到物理动作]]
 
 从[[post:robot-policy-learning-roadmap|机器人策略学习路线]]选择训练与验证路径。
+
+运动规划与控制的完整链路见[[post:robot-motion-planning-control-panorama|机器人运动规划与控制技术全景]]，它把本系列的六层结构落到运动学、动力学、规划、轨迹与控制五层。

@@ -123,7 +123,8 @@ GROUPS = {
         'test21', 'test22', 'test23', 'test25', 'test26', 'test27',
         'test28', 'test29', 'test30', 'test31', 'test33', 'test34',
         'test45', 'split-check', 'image-check', 'content-check', 'feed-check',
-        'content-links', 'robot-learning-content', 'static-posts-check',
+        'content-links', 'robot-learning-content', 'robot-motion-control-content',
+        'static-posts-check',
     ],
     'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade'],
     'browser': [
@@ -133,7 +134,7 @@ GROUPS = {
         'ui-refresh', 'performance-accessibility', 'robot-kinematics', 'pid-control',
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
         'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
-        'static-posts-seo',
+        'robot-motion-control-content', 'static-posts-seo',
     ],
     'lab': ['robot-math', 'robot-kinematics', 'pid-math', 'pid-control', 'oee-math', 'oee-analysis',
             'spc-math', 'spc-analysis', 'kalman-math', 'kalman-filter',
@@ -344,6 +345,8 @@ TESTS = [
      'desc': 'B9B2：图谱与反向链接浏览器验收（WikiLink 渲染/未解析/反向链接/筛选搜索/缩放平移/键盘列表/390px/深色/离线/降级/快速路由/三引擎）'},
     {'name': 'robot-learning-content', 'file': 'tests/browser/robot-learning-content.spec.js', 'kind': 'browser',
      'desc': 'Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索'},
+    {'name': 'robot-motion-control-content', 'file': 'tests/browser/robot-motion-control-content.spec.js', 'kind': 'browser',
+     'desc': 'Content-R4：系列正文、30 篇新增论文深链、案例实际运行与复现、桌面/移动渲染、推荐和搜索'},
     {'name': 'static-posts-seo', 'file': 'tests/browser/static-posts-seo.spec.js', 'kind': 'browser',
      'desc': 'M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）'},
 ]
