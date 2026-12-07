@@ -146,6 +146,7 @@ node gen_notes_pages.js --now 2026-10-22
 | `sitemap 有重复 URL` | 两个注册表重叠 | 检查 `js/note-slugs.js` 与注册表是否串了路径 |
 | `exclude 引用了不存在的文章` | 策略写错 id | 修正 `data/static-posts.json` |
 | 页面移动端横向溢出 | 表格没包裹 | 生成器会自动包 `.table-scroll`；若手改了 HTML 请重建 |
+| 正文里某段被误划删除线、链接不渲染 | GFM 把两个孤立的 `~` 配对成 `<del>`（如 `~7 Hz` 与 `(~450M)`） | 用 `\~` 转义其中一个（`\~7 Hz`），或 `~~` 表示真正的删除线；重建后静态页与 SPA 同步生效 |
 
 ---
 
