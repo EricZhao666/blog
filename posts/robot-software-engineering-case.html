@@ -59,7 +59,7 @@
         <h1 class="article-detail-title">从感知输入到规划、执行和监控的机器人软件综合工程案例</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月7日</span>
-          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
           <span class="meta-item">📚 机器人软件工程与仿真系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B">软件工程</a><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E6%81%A2%E5%A4%8D">故障恢复</a></div>
         </div>
@@ -100,7 +100,7 @@ Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
 </code></pre>
 <p>模块到 ROS 2 节点/Topic/Action 的迁移映射见案例 README：规划/执行用 Action 获得接受/拒绝/反馈/取消语义，指令时效用 stamp + 年龄/单调性检查，看门狗用 deadline QoS，安全停止用 TransientLocal。</p>
 <h2>关键机制与数值</h2>
-<p>执行器用离散 P+速度前馈：q̇_cmd = q̇_ref + KP·(q_ref − q)，KP=12 s⁻¹，控制周期 10 ms（dt·KP=0.12，稳定）。规划用 quintic 多项式，闭式峰值 v_peak=1.875·dq/T、a_peak≈5.7735·dq/T² 反解时长。看门狗按反馈"到达时刻"计算（与消息 stamp 区分），阈值 150 ms；误差上限 0.05 rad；指令年龄上限 0.25 s。</p>
+<p>执行器用离散 P+速度前馈：q̇_cmd = q̇_ref + KP·(q_ref − q)，KP=12 s⁻¹，控制周期 10 ms（dt·KP=0.12，稳定）。规划用 quintic 多项式，闭式峰值 v_peak=1.875·dq/T、a_peak≈5.7735·dq/T² 反解时长。看门狗按反馈"到达时刻"计算（与消息 stamp 区分），阈值 150 ms；误差上限 0.05 rad；指令年龄上限 0.25 s。末端到达容差 1e-4 m；指令接受超时 0.2 s（最大重发 2 次）；停止确认超时 0.25 s。</p>
 <p>正逆运动学互验（200 个固定种子随机目标）：最大位置误差 2.133e-16 m。确定性重跑两次结果字节级一致；日志回放重建的状态序列与状态机记录一致。</p>
 <h2>六类验证场景（实测）</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
@@ -148,12 +148,67 @@ Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
 </tr>
 </tbody></table></div>
 <p>S3/S5/S6 恢复后任务完成率回到 100%。延迟统计：正常场景 mean≈2 ms、p95≈3 ms；S3 注入后 p95≈502 ms，如实反映通信劣化。</p>
+<h2>可靠性契约与七类反例（R5-R 整改）</h2>
+<p>独立审查发现初稿在状态机与通信边界上的真实缺陷，整改后以确定性反例固化：</p>
+<ul>
+<li><strong>安全停止锁存</strong>：锁存期间拒绝新轨迹（safety-latched）；恢复清空 active，不得续跑停止前/停止期间的旧轨迹。</li>
+<li><strong>指令接受超时</strong>：accept 前崩溃、指令未送达时按 0.2 s 超时重发，重发耗尽判 CMD_ACCEPT_TIMEOUT，不得无限停留 EXECUTING。</li>
+<li><strong>幂等与 attempt 围栏</strong>：同 attempt 重复指令幂等应答不重启轨迹；已结束 attempt 拒绝重执行（attempt-closed）；旧 attempt 的故障/反馈/结果/停止确认按编号围栏忽略。</li>
+<li><strong>看门狗单调性</strong>：旧/重复 stamp 反馈不刷新看门狗。</li>
+<li><strong>停止确认 ≠ 超时</strong>：收到 stopped 才确认；超时仅触发受控重启（仿真节点重新初始化），stop_confirmed=False 留痕，不推断真实硬件已制动。</li>
+<li><strong>末端容差成功判定</strong>：轨迹时间结束不等于成功；最终末端误差超 1e-4 m 记 FAILED，不得标 DONE；T_MAX 未完成任务记 TIMEOUT/NOT_STARTED，保证明确终态。</li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>反例</th>
+<th>注入</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S7 重复指令</td>
+<td>同 attempt 同 stamp 复制</td>
+<td>轨迹启动次数=1、幂等应答，DONE</td>
+</tr>
+<tr>
+<td>S8 已结束 attempt</td>
+<td>完成后迟到指令</td>
+<td>拒绝 attempt-closed，仅 1 条记录</td>
+</tr>
+<tr>
+<td>S9 accept 前崩溃</td>
+<td>接受前失联</td>
+<td>CMD_ACCEPT_TIMEOUT（停止未确认）→ 恢复 DONE</td>
+</tr>
+<tr>
+<td>S10 旧 attempt 迟到</td>
+<td>旧故障/反馈延迟到当前</td>
+<td>围栏忽略，当前 attempt DONE</td>
+</tr>
+<tr>
+<td>S11 末端超容差</td>
+<td>收敛期偏置残差</td>
+<td>FAILED（末端误差 1.373e-3 m &gt; 1e-4 m），非 DONE</td>
+</tr>
+<tr>
+<td>S12 锁存期新轨迹</td>
+<td>锁存期间投递</td>
+<td>拒绝 safety-latched，恢复不续跑</td>
+</tr>
+<tr>
+<td>S13 旧 stamp 反馈</td>
+<td>中断期旧 stamp 复制</td>
+<td>看门狗仍触发 FEEDBACK_TIMEOUT</td>
+</tr>
+</tbody></table></div>
+<p>产物验收防过期：浏览器专项以 <code>--outdir</code> 隔离临时目录重跑，再与已提交 JSON/CSV 字节级比较，已提交产物过期必然失败；内置篡改反例与仓库零污染断言。</p>
 <h2>一个真实返工：恢复态重同步</h2>
 <p>S3 初稿重试时误触发 ERROR_LIMIT（误差 0.16 rad）。根因：延迟反馈使规划器持有过期位形，而执行器已冻结在另一位置，重试轨迹起点与真实状态不符。修正：重启时执行器上报当前位形，规划器按单调时间戳过滤迟到反馈。这正是<a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">测试诊断</a>强调的"恢复后必须用真实状态重新规划"，也是过期消息处理的实例。</p>
 <h2>复现</h2>
 <pre><code class="language-bash">python docs/content/robotics-r5/case/r5_robot_software_case.py
 </code></pre>
-<p>只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv。脚本内置 IK 互验、确定性重跑、日志回放三项自检，失败即非零退出。</p>
+<p>只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv；支持 <code>--outdir &lt;目录&gt;</code> 隔离输出供测试做字节级比较。脚本内置 IK 互验、确定性重跑、日志回放三项自检与六类场景+七类反例断言，失败即非零退出。</p>
 <h2>局限</h2>
 <ul>
 <li>教学仿真：2R 平面臂、理想通信注入，不涉及真实接触、三维臂、传感器噪声、真实 DDS。</li>

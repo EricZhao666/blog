@@ -114,6 +114,36 @@ python docs/content/robotics-r5/case/r5_robot_software_case.py
 - Token 用量与平台额度：执行侧未获得可信的精确计数，标注为「不可得」，不做未经换算的跨平台额度比较。
 - 主要返工原因：DOI 核实修正、案例故障路径数值修正、移动端长 token 溢出、静态页测量竞态与子进程 PATH。
 
+## Content-R5-R 可靠性与验收契约整改
+
+基于 PR #57 / `78c5f5b` 在原分支小范围整改，修复独立审查发现的真实缺陷，不新增文章/论文，保持 78 文章 / 182 论文 / 405 图谱节点与稳定 ID。
+
+### 缺陷复现（整改前，确定性 harness 直接驱动案例模块）
+
+| 缺陷 | 整改前实测 |
+| --- | --- |
+| D1 安全停止锁存缺失 | latch 期间接受新轨迹=True；restart 后续跑旧轨迹=True |
+| D2 accept 前崩溃无接受超时 | 5 s 后仍停留 EXECUTING=True |
+| D3 同 attempt 重复指令 | 重启轨迹=True（t0 0.120→0.200） |
+| D4 旧 stamp 反馈 | 刷新看门狗=True |
+| D5 末端容差缺失 | result `ok=True` 硬编码、无容差校验（源码级） |
+| D6 旧 attempt 故障 | 取消当前 attempt=True |
+
+### 修复与整改后证据
+
+- 状态机/通信：安全停止锁存拒绝新轨迹且恢复不续跑旧轨迹；接受超时 0.2 s + 最大重发 2 次耗尽判 `CMD_ACCEPT_TIMEOUT`；同 attempt 幂等、已结束 attempt 拒绝（`attempt-closed`）；旧 attempt 故障/反馈/结果/停止确认按编号围栏；看门狗仅接受严格更新 stamp；停止确认与超时区分（`stop_confirmed` 留痕，超时不推断硬件已制动）。
+- 成功判定：末端到达容差 `EE_TOL_M=1e-4 m`；执行器按容差返回 ok/失败结果，TaskManager 超容差记 `FAILED/final-error-out-of-tolerance`；T_MAX 未完成任务记 `TIMEOUT`/`NOT_STARTED`，每场景明确终态。
+- 整改后 harness：D1/D2/D3/D4/D6 全部消失（latch 拒绝、恢复 IDLE、t0 不变、看门狗不刷新、旧故障被忽略）；D5 由 S11 实证（FAILED，末端误差 1.373e-3 m > 1e-4 m）。
+- 新增七类确定性反例 S7–S13 全部通过；原 S1–S6 数值保持不变。案例自检（IK 互验、确定性重跑、日志回放）与 13 场景断言全过。
+
+### 产物验收防过期
+
+浏览器专项改为 `--outdir` 隔离临时目录运行案例，与已提交 `r5_case_results.json/csv` **字节级比较**（已提交产物过期必然失败）；内置篡改反例（改一字节必须被比较器拒绝）与运行后仓库零污染断言。不再以运行结果掩盖产物过期。
+
+### 整改回归
+
+定向：Python 案例 13 场景全过；R5 专项（含产物字节比较与七反例复核）通过；内容/静态校验通过。正式本地全量回归运行一次：**PASS 101 / FAIL 0 / SKIP 0 / BLOCKED 0**（见测试矩阵）。SW 按静态资产变化升至 `2026-12-07-3`。
+
 ## 风险和边界
 
 - 案例为平面 2R 模块化软件系统教学仿真，通信与故障为模拟注入，不涉及真实 ROS 2、Gazebo、Isaac Sim 或机器人硬件验证。已实际执行的功能、模拟的通信/硬件行为、尚未运行的 ROS 2 示例在 `case/README.md` 明确区分。

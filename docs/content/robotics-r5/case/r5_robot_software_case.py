@@ -39,6 +39,10 @@ VMAX_PLAN = 1.5            # 规划速度上限（rad/s）
 AMAX_PLAN = 4.0            # 规划加速度上限（rad/s^2）
 SETTLE_TIME = 0.3          # 轨迹终点后的收敛等待（s）
 RECOVERY_DELAY = 0.3       # 安全停止后到重启节点的间隔（s）
+EE_TOL_M = 1e-4            # 末端到达容差（m）：最终末端误差 <= 该值才判 DONE
+ACCEPT_TIMEOUT = 0.2       # 指令接受超时（s）：超时必须重发或判故障，不得停留 EXECUTING
+MAX_RESENDS = 2            # 接受超时最大重发次数，耗尽即 CMD_ACCEPT_TIMEOUT
+STOP_CONFIRM_TIMEOUT = 0.25  # 停止确认超时（s）：超时!=已制动，仅触发受控重启恢复
 L1, L2 = 0.40, 0.35        # 2R 平面臂连杆长度（m）
 Q_LIMIT = 2.6              # 关节限位（rad）
 HOME = (0.3, 0.5)          # 初始位形（rad）
@@ -127,13 +131,14 @@ class Bus:
     def subscribe(self, topic, fn):
         self.subs.setdefault(topic, []).append(fn)
 
-    def publish(self, topic, payload, now, sender):
+    def publish(self, topic, payload, now, sender, stamp=None):
         delay = BASE_LATENCY[topic]
         for itopic, t0, t1, extra in self.injections:
             if itopic == topic and t0 <= now <= t1:
                 delay += extra
         self.seq += 1
-        msg = {'seq': self.seq, 'topic': topic, 'stamp': now,
+        # stamp 默认=发布时刻；重放/重复投递可保留原始 stamp（模拟网络复制/迟到）
+        msg = {'seq': self.seq, 'topic': topic, 'stamp': now if stamp is None else stamp,
                'deliver_at': now + delay, 'sender': sender, 'payload': payload}
         heapq.heappush(self.queue, (msg['deliver_at'], self.seq, msg))
 
@@ -151,6 +156,35 @@ class Bus:
         p95 = lat[min(len(lat) - 1, int(math.ceil(0.95 * len(lat))) - 1)]
         return {'count': len(lat), 'mean_ms': sum(lat) / len(lat),
                 'p95_ms': p95, 'max_ms': lat[-1]}
+
+
+# ---------------------------------------------------------------- 重放/重复投递节点
+class ReplayNode:
+    """确定性模拟网络复制/迟到投递：捕获某 topic 第 index 条消息，
+    在 delay 后以**原始 stamp** 重新投递同一 payload。用于构造幂等、
+    旧 attempt 围栏、旧 stamp 看门狗、锁存拒绝等反例。非真实网络行为。"""
+
+    def __init__(self, bus, replays):
+        self.bus = bus
+        self.specs = list(replays or [])     # [{'topic','index','delay'}]
+        self.count = {}
+        self.pending = []                    # (due, topic, payload, stamp)
+        for sp in self.specs:
+            bus.subscribe(sp['topic'], self._make_capture(sp))
+
+    def _make_capture(self, sp):
+        def cap(msg, now):
+            k = sp['topic']
+            self.count[k] = self.count.get(k, 0) + 1
+            if self.count[k] - 1 == sp.get('index', 0):
+                self.pending.append((now + sp['delay'], k, msg['payload'], msg['stamp']))
+        return cap
+
+    def tick(self, now):
+        due = [p for p in self.pending if p[0] <= now + 1e-12]
+        self.pending = [p for p in self.pending if p[0] > now + 1e-12]
+        for _, topic, payload, stamp in due:
+            self.bus.publish(topic, payload, now, 'replay', stamp=stamp)
 
 
 # ---------------------------------------------------------------- 感知节点
@@ -226,6 +260,10 @@ class ExecutorNode:
         self.disturbance = disturbance       # (t_start, t_end, qd_dist) 相对轨迹起点
         self.last_fb = -1.0
         self.max_err = 0.0
+        self.closed_attempts = set()         # 已结束的 attempt：拒绝重新执行
+        self.dup_acks = 0                    # 同 attempt 重复指令的幂等应答计数
+        self.traj_starts = {}                # attempt -> 轨迹启动次数（幂等证据）
+        self.stop_attempt = None             # 最近一次安全停止对应的 attempt
         bus.subscribe('/executor/goal', self.on_goal)
         bus.subscribe('/safety/stop', self.on_stop)
         bus.subscribe('/executor/restart', self.on_restart)
@@ -235,6 +273,17 @@ class ExecutorNode:
         age = now - msg['stamp']
         if self.crashed:
             return                           # 崩溃节点不响应（模拟失联）
+        if self.safe_stopped:
+            # 安全停止锁存期间拒绝任何新轨迹，恢复也不得续跑旧轨迹
+            self.bus.publish('/executor/reject',
+                             {'attempt': p['attempt'], 'reason': 'safety-latched',
+                              'age_s': age}, now, 'executor')
+            return
+        if p['attempt'] in self.closed_attempts:
+            self.bus.publish('/executor/reject',
+                             {'attempt': p['attempt'], 'reason': 'attempt-closed',
+                              'age_s': age}, now, 'executor')
+            return
         if age > MAX_COMMAND_AGE:
             self.bus.publish('/executor/reject',
                              {'attempt': p['attempt'], 'reason': 'expired-command',
@@ -245,9 +294,15 @@ class ExecutorNode:
                              {'attempt': p['attempt'], 'reason': 'stale-command',
                               'age_s': age}, now, 'executor')
             return
+        if self.active is not None and self.active['attempt'] == p['attempt']:
+            # 同 attempt 重复指令：幂等应答，不重启轨迹
+            self.dup_acks += 1
+            self.bus.publish('/executor/accept', {'attempt': p['attempt']}, now, 'executor')
+            return
         self.last_accepted_stamp = msg['stamp']
         self.active = {'attempt': p['attempt'], 'traj': p['traj'], 'T': p['T'],
                        't0': now, 'stamp': msg['stamp']}
+        self.traj_starts[p['attempt']] = self.traj_starts.get(p['attempt'], 0) + 1
         self.max_err = 0.0
         self.last_fb = now
         self.bus.publish('/executor/accept', {'attempt': p['attempt']}, now, 'executor')
@@ -255,13 +310,18 @@ class ExecutorNode:
     def on_stop(self, msg, now):
         if self.crashed:
             return                           # 崩溃节点不响应，任务侧走停止确认超时
+        self.stop_attempt = self.active['attempt'] if self.active else self.stop_attempt
+        if self.active is not None:
+            self.closed_attempts.add(self.active['attempt'])
         self.safe_stopped = True
         self.active = None                   # 速度指令清零，位形冻结
-        self.bus.publish('/executor/stopped', {'q': list(self.q)}, now, 'executor')
+        self.bus.publish('/executor/stopped',
+                         {'q': list(self.q), 'attempt': self.stop_attempt}, now, 'executor')
 
     def on_restart(self, msg, now):
         self.crashed = False
         self.safe_stopped = False
+        self.active = None                   # 恢复不得续跑停止前/停止期间的旧轨迹
         self.bus.publish('/executor/restarted', {'q': list(self.q)}, now, 'executor')
 
     def sample_traj(self, traj, t):
@@ -304,8 +364,15 @@ class ExecutorNode:
                              {'attempt': a['attempt'], 't': t, 'q': list(self.q),
                               'err': err}, now, 'executor')
         if t >= a['T'] + SETTLE_TIME:
+            # 轨迹时间结束 != 任务成功：按末端到达容差判定最终结果
+            qg = (a['traj'][-1][1], a['traj'][-1][2])
+            xg, yg = fk(qg)
+            xa, ya = fk(self.q)
+            ee_err = math.hypot(xa - xg, ya - yg)
+            ok = ee_err <= EE_TOL_M
+            self.closed_attempts.add(a['attempt'])
             self.bus.publish('/executor/result',
-                             {'attempt': a['attempt'], 'ok': True,
+                             {'attempt': a['attempt'], 'ok': ok, 'ee_err_m': ee_err,
                               'q': list(self.q), 'max_err': self.max_err},
                              now, 'executor')
             self.active = None
@@ -335,6 +402,8 @@ class MonitorNode:
     def on_feedback(self, msg, now):
         if msg['payload']['attempt'] != self.watching:
             return                           # 过期 attempt 的迟到反馈直接忽略
+        if msg['stamp'] <= self.last_stamp + 1e-12:
+            return                           # 旧/重复时间戳反馈不得刷新看门狗
         self.last_arrival = now
         self.last_stamp = msg['stamp']
         if msg['payload']['err'] > ERR_LIMIT and 'ERROR_LIMIT' not in self.fired:
@@ -348,7 +417,8 @@ class MonitorNode:
             self.watching = None
 
     def on_stopped(self, msg, now):
-        self.watching = None
+        if msg['payload'].get('attempt') == self.watching:
+            self.watching = None
 
     def tick(self, now):
         if self.watching is None or 'FEEDBACK_TIMEOUT' in self.fired:
@@ -377,14 +447,14 @@ class SafetyLayer:
 class TaskManager:
     """状态机：IDLE→PLANNING→EXECUTING→IDLE；故障走 SAFE_STOP→RECOVERING。"""
 
-    def __init__(self, bus, retries=1, resend_after=None, max_resends=1):
+    def __init__(self, bus, retries=1, resend_after=None, max_resends=MAX_RESENDS):
         self.bus = bus
         self.state = 'IDLE'
         self.queue = []
         self.attempt = None
         self.attempt_no = 0
         self.retries_left = retries
-        self.resend_after = resend_after
+        self.accept_deadline = resend_after if resend_after is not None else ACCEPT_TIMEOUT
         self.max_resends = max_resends
         self.resends = 0
         self.accepted = False
@@ -392,6 +462,7 @@ class TaskManager:
         self.pending_goal = None
         self.restart_at = None
         self.fault_time = None
+        self.stop_confirmed = False
         self.transitions = []
         self.rows = []
         self.rejections = []
@@ -452,16 +523,17 @@ class TaskManager:
         self.bus.publish('/executor/goal', dict(self.pending_goal), now, 'task_manager')
 
     def on_accept(self, msg, now):
-        if msg['payload']['attempt'] == self.attempt_no:
+        if self.state == 'EXECUTING' and msg['payload']['attempt'] == self.attempt_no:
             self.accepted = True
 
     def on_reject(self, msg, now):
         p = msg['payload']
+        # 全局拒绝日志始终记录（含已结束 attempt 的迟到指令拒绝）
+        self.rejections.append({'attempt': p['attempt'], 'reason': p['reason'],
+                                'age_s': round(p['age_s'], 6), 't': round(now, 6)})
         if p['attempt'] != self.attempt_no or self.attempt is None:
             return
         self.attempt['rejects'].append(p['reason'])
-        self.rejections.append({'attempt': self.attempt_no, 'reason': p['reason'],
-                                'age_s': round(p['age_s'], 6), 't': round(now, 6)})
 
     def on_feedback(self, msg, now):
         if self.attempt is not None and msg['payload']['attempt'] == self.attempt_no:
@@ -471,29 +543,47 @@ class TaskManager:
     def on_result(self, msg, now):
         p = msg['payload']
         if self.state != 'EXECUTING' or p['attempt'] != self.attempt_no:
-            return
+            return                           # 旧 attempt 的迟到结果不得影响当前任务
         self.attempt['max_err'] = p['max_err']
         self.attempt['q_final'] = p['q']
-        self.finish('DONE', '', now)
+        self.attempt['ee_err_m'] = p.get('ee_err_m')
+        if p['ok']:
+            self.finish('DONE', '', now)
+        else:
+            # 轨迹时间结束但末端未达容差：明确失败终态，不得标记 DONE
+            self.finish('FAILED', 'final-error-out-of-tolerance', now)
 
     def on_fault(self, msg, now):
         if self.state != 'EXECUTING':
             return
+        if msg['payload'].get('attempt') != self.attempt_no:
+            return                           # 旧 attempt 的迟到故障不得取消当前任务
         self.attempt['fault'] = msg['payload']['type']
         self.attempt['fault_detail'] = {k: v for k, v in msg['payload'].items()
                                         if k not in ('type', 'attempt')}
         self.fault_time = now
+        self.stop_confirmed = False
         self.goto('SAFE_STOP', msg['payload']['type'], now)
+
+    def raise_fault(self, ftype, now):
+        """任务侧自发故障（如接受超时）：请求安全停止并进入故障处理。"""
+        self.bus.publish('/safety/stop', {'cause': ftype}, now, 'task_manager')
+        self.bus.publish('/task/fault', {'type': ftype, 'attempt': self.attempt_no},
+                         now, 'task_manager')
 
     def on_stopped(self, msg, now):
         if self.state != 'SAFE_STOP':
             return
-        self.enter_recovery(now)
+        if msg['payload'].get('attempt') != self.attempt_no:
+            return                           # 旧 attempt 的迟到停止确认不得触发当前恢复
+        self.stop_confirmed = True
+        self.enter_recovery(now, confirmed=True)
 
-    def enter_recovery(self, now):
+    def enter_recovery(self, now, confirmed):
+        self.attempt['stop_confirmed'] = confirmed
         self.finish('CANCELLED', self.attempt.get('fault', 'fault'), now,
                     keep_target=True)
-        self.goto('RECOVERING', 'stopped', now)
+        self.goto('RECOVERING', 'stopped' if confirmed else 'stop-unconfirmed', now)
         self.restart_at = now + RECOVERY_DELAY
         self.fault_time = None
 
@@ -505,6 +595,13 @@ class TaskManager:
 
     def finish(self, status, reason, now, keep_target=False):
         a = self.attempt
+        ee_err = None
+        if status == 'DONE':
+            x, y = fk(a['q_final'])
+            ee_err = math.hypot(x - a['target']['x'], y - a['target']['y'])
+            if ee_err > EE_TOL_M:
+                # 双重保险：末端未达容差不得标记 DONE
+                status, reason = 'FAILED', 'final-error-out-of-tolerance'
         row = {'attempt': a['no'], 'status': status, 'reason': reason,
                'target_x': a['target']['x'], 'target_y': a['target']['y'],
                'duration_s': round(now - a['start'], 6),
@@ -512,12 +609,12 @@ class TaskManager:
                'goal_rejects': len(a['rejects']),
                'reject_reasons': ';'.join(a['rejects'])}
         if status == 'DONE':
-            x, y = fk(a['q_final'])
-            row['ee_pos_err_m'] = math.hypot(x - a['target']['x'],
-                                            y - a['target']['y'])
+            row['ee_pos_err_m'] = ee_err
             self.targets_done += 1
         else:
-            row['ee_pos_err_m'] = None
+            row['ee_pos_err_m'] = ee_err if ee_err is not None else a.get('ee_err_m')
+        if 'stop_confirmed' in a:
+            row['stop_confirmed'] = a['stop_confirmed']
         if 'fault_detail' in a:
             row['fault_detail'] = a['fault_detail']
         self.rows.append(row)
@@ -531,16 +628,20 @@ class TaskManager:
             self.goto('IDLE', 'plan-failed', now)
 
     def tick(self, now):
-        if (self.state == 'EXECUTING' and not self.accepted
-                and self.resend_after is not None
-                and self.resends < self.max_resends
-                and now - self.goal_sent >= self.resend_after):
-            self.resends += 1
-            self.send_goal(now)              # 重发携带新 stamp 的同一目标
+        # 指令接受超时：始终生效。超时必须重发；重发耗尽判故障，不得停留 EXECUTING
+        if self.state == 'EXECUTING' and not self.accepted \
+                and now - self.goal_sent >= self.accept_deadline:
+            if self.resends < self.max_resends:
+                self.resends += 1
+                self.send_goal(now)          # 重发携带新 stamp 的同一目标
+            else:
+                self.raise_fault('CMD_ACCEPT_TIMEOUT', now)
         if (self.state == 'SAFE_STOP' and self.fault_time is not None
-                and now - self.fault_time > 0.25):
-            # 崩溃节点不应答安全停止：停止确认超时后仍进入恢复（硬件层已制动）
-            self.enter_recovery(now)
+                and not self.stop_confirmed
+                and now - self.fault_time > STOP_CONFIRM_TIMEOUT):
+            # 停止确认超时 != 已制动：仅触发受控重启恢复（仿真节点重新初始化），
+            # 不得据此推断真实硬件已制动；stop_confirmed 保持 False 留痕。
+            self.enter_recovery(now, confirmed=False)
         if self.state == 'RECOVERING' and self.restart_at is not None \
                 and now >= self.restart_at:
             self.restart_at = None
@@ -573,6 +674,32 @@ SCENARIOS = [
     {'name': 'S6-node-crash', 'desc': '执行节点崩溃→看门狗→重启恢复',
      'targets': [(0.1, 0.45, 0.25)],
      'crash_runs': [0], 'crash_at': 1.2},
+    # ---- R5-R 整改新增确定性反例 ----
+    {'name': 'S7-duplicate-command', 'desc': '同 attempt 重复指令幂等，不重启轨迹',
+     'targets': [(0.1, 0.45, 0.25)],
+     'replays': [{'topic': '/executor/goal', 'index': 0, 'delay': 0.05}]},
+    {'name': 'S8-closed-attempt', 'desc': '已结束 attempt 的迟到指令拒绝重执行',
+     'targets': [(0.1, 0.45, 0.25)],
+     'replays': [{'topic': '/executor/goal', 'index': 0, 'delay': 3.0}]},
+    {'name': 'S9-accept-timeout', 'desc': 'accept 前崩溃→接受超时重发耗尽→受控恢复',
+     'targets': [(0.1, 0.45, 0.25)],
+     'crash_runs': [0], 'crash_at': 0.115},
+    {'name': 'S10-late-old-attempt', 'desc': '旧 attempt 迟到故障/反馈不得影响当前 attempt',
+     'targets': [(0.1, 0.45, 0.25)],
+     'disturbance_runs': [0], 'disturbance': (0.4, 1.2, 0.9),
+     'replays': [{'topic': '/task/fault', 'index': 0, 'delay': 1.2},
+                 {'topic': '/executor/feedback', 'index': 0, 'delay': 1.2}]},
+    {'name': 'S11-final-error-tolerance', 'desc': '轨迹结束但末端超容差→FAILED 非 DONE',
+     'targets': [(0.1, 0.45, 0.25)],
+     'disturbance_runs': [0], 'disturbance': (1.5, 2.0, 0.05)},
+    {'name': 'S12-safe-stop-latch', 'desc': '安全停止锁存期间拒绝新轨迹',
+     'targets': [(0.1, 0.45, 0.25)],
+     'disturbance_runs': [0], 'disturbance': (0.4, 1.2, 0.9),
+     'replays': [{'topic': '/executor/goal', 'index': 0, 'delay': 0.6}]},
+    {'name': 'S13-old-stamp-watchdog', 'desc': '旧时间戳反馈不得刷新看门狗',
+     'targets': [(0.1, 0.45, 0.25)],
+     'injections': [('/executor/feedback', 0.9, 1.6, 0.5)],
+     'replays': [{'topic': '/executor/feedback', 'index': 20, 'delay': 0.7}]},
 ]
 
 
@@ -590,7 +717,9 @@ def run_scenario(cfg):
     executor = ExecutorNode(bus, disturbance=disturbance, crash_at=crash_at)
     monitor = MonitorNode(bus)
     safety = SafetyLayer(bus)
-    tm = TaskManager(bus, resend_after=cfg.get('resend_after'))
+    tm = TaskManager(bus, resend_after=cfg.get('resend_after'),
+                     max_resends=cfg.get('max_resends', MAX_RESENDS))
+    replay = ReplayNode(bus, cfg.get('replays'))
 
     # 重试时按场景配置决定是否保留注入（第二次运行注入关闭）
     orig_finish = tm.finish
@@ -608,13 +737,25 @@ def run_scenario(cfg):
     while now <= T_MAX:
         bus.step(now)
         perception.tick(now)
+        replay.tick(now)
         executor.tick(now)
         monitor.tick(now)
         tm.tick(now)
         if tm.targets_total == len(cfg['targets']) and tm.idle_and_empty() \
-                and not bus.queue and now > 0.5:
+                and not bus.queue and not replay.pending and now > 0.5:
             break
         now += DT
+
+    # T_MAX 终态化：不得因到达仿真上限而把未完成任务视为通过
+    if tm.attempt is not None:
+        tm.finish('TIMEOUT', 't-max-reached', now)
+    for tgt in tm.queue:
+        tm.rows.append({'attempt': None, 'status': 'NOT_STARTED', 'reason': 't-max-reached',
+                        'target_x': tgt['x'], 'target_y': tgt['y'], 'duration_s': 0.0,
+                        'max_track_err_rad': 0.0, 'goal_rejects': 0, 'reject_reasons': '',
+                        'ee_pos_err_m': None})
+    tm.queue = []
+    all_terminal = tm.attempt is None and not tm.queue
 
     # 日志回放校验：从 /task/state 消息重建状态序列，与状态机自身记录一致
     replayed = [{'t': round(m['stamp'], 6), 'from': m['payload']['from'],
@@ -632,6 +773,8 @@ def run_scenario(cfg):
         'completion_rate': tm.targets_done / tm.targets_total if tm.targets_total else 0.0,
         'rows': rows, 'rejections': tm.rejections,
         'transitions': tm.transitions,
+        'traj_starts': executor.traj_starts, 'dup_acks': executor.dup_acks,
+        'all_targets_terminal': all_terminal,
         'latency': bus.latency_stats(),
         'message_count': len(bus.log),
         'replay_ok': replay_ok,
@@ -668,7 +811,8 @@ def json_safe(obj):
     return obj
 
 
-def main():
+def main(outdir=None):
+    outdir = outdir or HERE
     print('=== Content-R5 模块化机器人软件系统教学仿真 ===')
     print('（通信延迟/超时/崩溃/扰动均为确定性模拟注入；无真实 ROS 2 或硬件）')
 
@@ -722,7 +866,34 @@ def main():
                for r in by_name['S6-node-crash']['rows'])
     for name in ('S3-feedback-timeout', 'S5-error-limit', 'S6-node-crash'):
         assert by_name[name]['rows'][-1]['status'] == 'DONE', name + ' 恢复后未完成'
-    print('\n六类验证场景断言全部通过。')
+
+    # ---- R5-R 整改反例断言 ----
+    s7 = by_name['S7-duplicate-command']
+    assert s7['traj_starts'][1] == 1 and s7['dup_acks'] >= 1, '重复指令应幂等不重启'
+    assert s7['rows'][-1]['status'] == 'DONE'
+    s8 = by_name['S8-closed-attempt']
+    assert any(r['reason'] == 'attempt-closed' for r in s8['rejections']), '已结束 attempt 应拒绝'
+    assert s8['targets_done'] == 1 and len(s8['rows']) == 1, '已结束 attempt 不得重执行'
+    s9 = by_name['S9-accept-timeout']
+    assert any(r['reason'] == 'CMD_ACCEPT_TIMEOUT' and r.get('stop_confirmed') is False
+               for r in s9['rows']), '接受超时应判故障且停止未确认'
+    assert s9['rows'][-1]['status'] == 'DONE', '接受超时恢复后应完成'
+    s10 = by_name['S10-late-old-attempt']
+    assert s10['rows'][-1]['status'] == 'DONE' and s10['rows'][-1]['attempt'] == 2, \
+        '旧 attempt 迟到消息不得取消当前 attempt'
+    s11 = by_name['S11-final-error-tolerance']
+    assert s11['rows'][0]['status'] == 'FAILED' \
+        and s11['rows'][0]['reason'] == 'final-error-out-of-tolerance', '末端超容差应 FAILED'
+    assert s11['rows'][0]['ee_pos_err_m'] > EE_TOL_M, 'FAILED 行应记录超容差末端误差'
+    s12 = by_name['S12-safe-stop-latch']
+    assert any(r['reason'] == 'safety-latched' for r in s12['rejections']), '锁存期间应拒绝新轨迹'
+    assert s12['rows'][-1]['status'] == 'DONE'
+    s13 = by_name['S13-old-stamp-watchdog']
+    assert any(r['reason'] == 'FEEDBACK_TIMEOUT' for r in s13['rows']), \
+        '旧 stamp 反馈不得抑制看门狗'
+    for res in results:
+        assert res['all_targets_terminal'], res['name'] + ' 存在未终态化任务'
+    print('\n六类验证场景 + 七类整改反例断言全部通过。')
 
     checks = {
         'ik_roundtrip': ikc,
@@ -731,17 +902,21 @@ def main():
         'watchdog_deadline_s': FEEDBACK_DEADLINE,
         'err_limit_rad': ERR_LIMIT,
         'max_command_age_s': MAX_COMMAND_AGE,
+        'ee_tol_m': EE_TOL_M,
+        'accept_timeout_s': ACCEPT_TIMEOUT,
+        'max_resends': MAX_RESENDS,
+        'stop_confirm_timeout_s': STOP_CONFIRM_TIMEOUT,
     }
     out = json_safe({'meta': {'case': 'r5-robot-software', 'dt_s': DT,
                               'arm': {'L1_m': L1, 'L2_m': L2, 'q_limit_rad': Q_LIMIT},
                               'note': '教学仿真；通信/故障为模拟注入；无真实 ROS 2/硬件'},
                      'checks': checks, 'scenarios': results, 'rows': all_rows})
-    json_path = os.path.join(HERE, 'r5_case_results.json')
+    json_path = os.path.join(outdir, 'r5_case_results.json')
     with open(json_path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write('\n')
 
-    csv_path = os.path.join(HERE, 'r5_case_results.csv')
+    csv_path = os.path.join(outdir, 'r5_case_results.csv')
     fields = ['scenario', 'attempt', 'status', 'reason', 'target_x', 'target_y',
               'duration_s', 'ee_pos_err_m', 'max_track_err_rad',
               'goal_rejects', 'reject_reasons']
@@ -754,4 +929,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    _outdir = None
+    if '--outdir' in sys.argv:
+        _outdir = sys.argv[sys.argv.index('--outdir') + 1]
+    main(_outdir)

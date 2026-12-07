@@ -1,6 +1,8 @@
 {
  "checks": {
+  "accept_timeout_s": 0.2,
   "determinism_rerun_identical": true,
+  "ee_tol_m": 0.0001,
   "err_limit_rad": 0.05,
   "ik_roundtrip": {
    "accepted": 134,
@@ -9,7 +11,9 @@
    "samples": 200
   },
   "max_command_age_s": 0.25,
+  "max_resends": 2,
   "replay_all_ok": true,
+  "stop_confirm_timeout_s": 0.25,
   "watchdog_deadline_s": 0.15
  },
  "meta": {
@@ -76,6 +80,7 @@
    "reject_reasons": "",
    "scenario": "S3-feedback-timeout",
    "status": "CANCELLED",
+   "stop_confirmed": true,
    "target_x": 0.45,
    "target_y": 0.25
   },
@@ -131,6 +136,7 @@
    "reject_reasons": "",
    "scenario": "S5-error-limit",
    "status": "CANCELLED",
+   "stop_confirmed": true,
    "target_x": 0.45,
    "target_y": 0.25
   },
@@ -161,6 +167,7 @@
    "reject_reasons": "",
    "scenario": "S6-node-crash",
    "status": "CANCELLED",
+   "stop_confirmed": false,
    "target_x": 0.45,
    "target_y": 0.25
   },
@@ -176,12 +183,172 @@
    "status": "DONE",
    "target_x": 0.45,
    "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 1.74,
+   "ee_pos_err_m": 2.7917776117558197e-06,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.014745201,
+   "reason": "",
+   "reject_reasons": "",
+   "scenario": "S7-duplicate-command",
+   "status": "DONE",
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 1.74,
+   "ee_pos_err_m": 2.7917776117558197e-06,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.014745201,
+   "reason": "",
+   "reject_reasons": "",
+   "scenario": "S8-closed-attempt",
+   "status": "DONE",
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 0.865,
+   "ee_pos_err_m": null,
+   "fault_detail": {},
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.0,
+   "reason": "CMD_ACCEPT_TIMEOUT",
+   "reject_reasons": "",
+   "scenario": "S9-accept-timeout",
+   "status": "CANCELLED",
+   "stop_confirmed": false,
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 2,
+   "duration_s": 1.74,
+   "ee_pos_err_m": 2.7917776117558197e-06,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.014745201,
+   "reason": "",
+   "reject_reasons": "",
+   "scenario": "S9-accept-timeout",
+   "status": "DONE",
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 0.495,
+   "ee_pos_err_m": null,
+   "fault_detail": {
+    "err": 0.05481653663900121
+   },
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.054816537,
+   "reason": "ERROR_LIMIT",
+   "reject_reasons": "",
+   "scenario": "S10-late-old-attempt",
+   "status": "CANCELLED",
+   "stop_confirmed": true,
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 2,
+   "duration_s": 1.425,
+   "ee_pos_err_m": 3.941917464177454e-06,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.013910886,
+   "reason": "",
+   "reject_reasons": "",
+   "scenario": "S10-late-old-attempt",
+   "status": "DONE",
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 1.74,
+   "ee_pos_err_m": 0.0013727467311069606,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.014745201,
+   "reason": "final-error-out-of-tolerance",
+   "reject_reasons": "",
+   "scenario": "S11-final-error-tolerance",
+   "status": "FAILED",
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 0.495,
+   "ee_pos_err_m": null,
+   "fault_detail": {
+    "err": 0.05481653663900121
+   },
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.054816537,
+   "reason": "ERROR_LIMIT",
+   "reject_reasons": "",
+   "scenario": "S12-safe-stop-latch",
+   "status": "CANCELLED",
+   "stop_confirmed": true,
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 2,
+   "duration_s": 1.425,
+   "ee_pos_err_m": 3.941917464177454e-06,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.013910886,
+   "reason": "",
+   "reject_reasons": "",
+   "scenario": "S12-safe-stop-latch",
+   "status": "DONE",
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 1,
+   "duration_s": 0.95,
+   "ee_pos_err_m": null,
+   "fault_detail": {
+    "gap_s": 0.15499999999999914,
+    "staleness_s": 0.15999999999999914
+   },
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.014745201,
+   "reason": "FEEDBACK_TIMEOUT",
+   "reject_reasons": "",
+   "scenario": "S13-old-stamp-watchdog",
+   "status": "CANCELLED",
+   "stop_confirmed": true,
+   "target_x": 0.45,
+   "target_y": 0.25
+  },
+  {
+   "attempt": 2,
+   "duration_s": 0.935,
+   "ee_pos_err_m": 4.483143498109007e-06,
+   "goal_rejects": 0,
+   "max_track_err_rad": 0.007304743,
+   "reason": "",
+   "reject_reasons": "",
+   "scenario": "S13-old-stamp-watchdog",
+   "status": "DONE",
+   "target_x": 0.45,
+   "target_y": 0.25
   }
  ],
  "scenarios": [
   {
+   "all_targets_terminal": true,
    "completion_rate": 1.0,
    "desc": "正常任务执行",
+   "dup_acks": 0,
    "latency": {
     "count": 94,
     "max_ms": 4.0000000000000036,
@@ -210,6 +377,9 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 1,
+   "traj_starts": {
+    "1": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -226,8 +396,10 @@
    ]
   },
   {
+   "all_targets_terminal": true,
    "completion_rate": 0.5,
    "desc": "不可达目标后继续正常任务",
+   "dup_acks": 0,
    "latency": {
     "count": 93,
     "max_ms": 4.0000000000000036,
@@ -269,6 +441,9 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 2,
+   "traj_starts": {
+    "2": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -297,8 +472,10 @@
    ]
   },
   {
+   "all_targets_terminal": true,
    "completion_rate": 1.0,
    "desc": "通信超时→安全停止→恢复重试",
+   "dup_acks": 0,
    "latency": {
     "count": 114,
     "max_ms": 502.0,
@@ -324,6 +501,7 @@
      "reject_reasons": "",
      "scenario": "S3-feedback-timeout",
      "status": "CANCELLED",
+     "stop_confirmed": true,
      "target_x": 0.45,
      "target_y": 0.25
     },
@@ -344,6 +522,10 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 1,
+   "traj_starts": {
+    "1": 1,
+    "2": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -390,8 +572,10 @@
    ]
   },
   {
+   "all_targets_terminal": true,
    "completion_rate": 1.0,
    "desc": "延迟指令超龄拒绝",
+   "dup_acks": 0,
    "latency": {
     "count": 96,
     "max_ms": 603.0,
@@ -427,6 +611,9 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 1,
+   "traj_starts": {
+    "1": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -443,8 +630,10 @@
    ]
   },
   {
+   "all_targets_terminal": true,
    "completion_rate": 1.0,
    "desc": "乱序旧指令拒绝",
+   "dup_acks": 0,
    "latency": {
     "count": 96,
     "max_ms": 123.00000000000001,
@@ -480,6 +669,9 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 1,
+   "traj_starts": {
+    "1": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -496,8 +688,10 @@
    ]
   },
   {
+   "all_targets_terminal": true,
    "completion_rate": 1.0,
    "desc": "执行误差超限→安全停止→恢复重试",
+   "dup_acks": 0,
    "latency": {
     "count": 116,
     "max_ms": 4.0000000000000036,
@@ -522,6 +716,7 @@
      "reject_reasons": "",
      "scenario": "S5-error-limit",
      "status": "CANCELLED",
+     "stop_confirmed": true,
      "target_x": 0.45,
      "target_y": 0.25
     },
@@ -542,6 +737,10 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 1,
+   "traj_starts": {
+    "1": 1,
+    "2": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -588,8 +787,10 @@
    ]
   },
   {
+   "all_targets_terminal": true,
    "completion_rate": 1.0,
    "desc": "执行节点崩溃→看门狗→重启恢复",
+   "dup_acks": 0,
    "latency": {
     "count": 109,
     "max_ms": 4.0000000000000036,
@@ -615,6 +816,7 @@
      "reject_reasons": "",
      "scenario": "S6-node-crash",
      "status": "CANCELLED",
+     "stop_confirmed": false,
      "target_x": 0.45,
      "target_y": 0.25
     },
@@ -635,6 +837,10 @@
    "sim_duration_s": 40.0,
    "targets_done": 1,
    "targets_total": 1,
+   "traj_starts": {
+    "1": 1,
+    "2": 1
+   },
    "transitions": [
     {
      "from": "IDLE",
@@ -658,7 +864,7 @@
      "from": "SAFE_STOP",
      "t": 1.625,
      "to": "RECOVERING",
-     "trigger": "stopped"
+     "trigger": "stop-unconfirmed"
     },
     {
      "from": "RECOVERING",
@@ -675,6 +881,567 @@
     {
      "from": "PLANNING",
      "t": 1.95,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 1.0,
+   "desc": "同 attempt 重复指令幂等，不重启轨迹",
+   "dup_acks": 1,
+   "latency": {
+    "count": 96,
+    "max_ms": 58.000000000000036,
+    "mean_ms": 2.6458333333333344,
+    "p95_ms": 3.0000000000000027
+   },
+   "message_count": 96,
+   "name": "S7-duplicate-command",
+   "rejections": [],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 1.74,
+     "ee_pos_err_m": 2.7917776117558197e-06,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.014745201,
+     "reason": "",
+     "reject_reasons": "",
+     "scenario": "S7-duplicate-command",
+     "status": "DONE",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 1,
+   "targets_total": 1,
+   "traj_starts": {
+    "1": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 1.0,
+   "desc": "已结束 attempt 的迟到指令拒绝重执行",
+   "dup_acks": 0,
+   "latency": {
+    "count": 96,
+    "max_ms": 3007.9999999999554,
+    "mean_ms": 33.37499999999954,
+    "p95_ms": 3.0000000000000027
+   },
+   "message_count": 96,
+   "name": "S8-closed-attempt",
+   "rejections": [
+    {
+     "age_s": 3.01,
+     "attempt": 1,
+     "reason": "attempt-closed",
+     "t": 3.13
+    }
+   ],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 1.74,
+     "ee_pos_err_m": 2.7917776117558197e-06,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.014745201,
+     "reason": "",
+     "reject_reasons": "",
+     "scenario": "S8-closed-attempt",
+     "status": "DONE",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 1,
+   "targets_total": 1,
+   "traj_starts": {
+    "1": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 1.0,
+   "desc": "accept 前崩溃→接受超时重发耗尽→受控恢复",
+   "dup_acks": 0,
+   "latency": {
+    "count": 108,
+    "max_ms": 4.0000000000000036,
+    "mean_ms": 2.0277777777776684,
+    "p95_ms": 3.0000000000000027
+   },
+   "message_count": 108,
+   "name": "S9-accept-timeout",
+   "rejections": [],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 0.865,
+     "ee_pos_err_m": null,
+     "fault_detail": {},
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.0,
+     "reason": "CMD_ACCEPT_TIMEOUT",
+     "reject_reasons": "",
+     "scenario": "S9-accept-timeout",
+     "status": "CANCELLED",
+     "stop_confirmed": false,
+     "target_x": 0.45,
+     "target_y": 0.25
+    },
+    {
+     "attempt": 2,
+     "duration_s": 1.74,
+     "ee_pos_err_m": 2.7917776117558197e-06,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.014745201,
+     "reason": "",
+     "reject_reasons": "",
+     "scenario": "S9-accept-timeout",
+     "status": "DONE",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 1,
+   "targets_total": 1,
+   "traj_starts": {
+    "2": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    },
+    {
+     "from": "EXECUTING",
+     "t": 0.72,
+     "to": "SAFE_STOP",
+     "trigger": "CMD_ACCEPT_TIMEOUT"
+    },
+    {
+     "from": "SAFE_STOP",
+     "t": 0.97,
+     "to": "RECOVERING",
+     "trigger": "stop-unconfirmed"
+    },
+    {
+     "from": "RECOVERING",
+     "t": 1.285,
+     "to": "IDLE",
+     "trigger": "restarted"
+    },
+    {
+     "from": "IDLE",
+     "t": 1.285,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 1.295,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 1.0,
+   "desc": "旧 attempt 迟到故障/反馈不得影响当前 attempt",
+   "dup_acks": 0,
+   "latency": {
+    "count": 118,
+    "max_ms": 1206.9999999999932,
+    "mean_ms": 22.42372881355909,
+    "p95_ms": 3.0000000000000027
+   },
+   "message_count": 118,
+   "name": "S10-late-old-attempt",
+   "rejections": [],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 0.495,
+     "ee_pos_err_m": null,
+     "fault_detail": {
+      "err": 0.05481653663900121
+     },
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.054816537,
+     "reason": "ERROR_LIMIT",
+     "reject_reasons": "",
+     "scenario": "S10-late-old-attempt",
+     "status": "CANCELLED",
+     "stop_confirmed": true,
+     "target_x": 0.45,
+     "target_y": 0.25
+    },
+    {
+     "attempt": 2,
+     "duration_s": 1.425,
+     "ee_pos_err_m": 3.941917464177454e-06,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.013910886,
+     "reason": "",
+     "reject_reasons": "",
+     "scenario": "S10-late-old-attempt",
+     "status": "DONE",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 1,
+   "targets_total": 1,
+   "traj_starts": {
+    "1": 1,
+    "2": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    },
+    {
+     "from": "EXECUTING",
+     "t": 0.595,
+     "to": "SAFE_STOP",
+     "trigger": "ERROR_LIMIT"
+    },
+    {
+     "from": "SAFE_STOP",
+     "t": 0.6,
+     "to": "RECOVERING",
+     "trigger": "stopped"
+    },
+    {
+     "from": "RECOVERING",
+     "t": 0.91,
+     "to": "IDLE",
+     "trigger": "restarted"
+    },
+    {
+     "from": "IDLE",
+     "t": 0.91,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.92,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 0.0,
+   "desc": "轨迹结束但末端超容差→FAILED 非 DONE",
+   "dup_acks": 0,
+   "latency": {
+    "count": 94,
+    "max_ms": 4.0000000000000036,
+    "mean_ms": 2.0531914893617027,
+    "p95_ms": 3.0000000000000027
+   },
+   "message_count": 94,
+   "name": "S11-final-error-tolerance",
+   "rejections": [],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 1.74,
+     "ee_pos_err_m": 0.0013727467311069606,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.014745201,
+     "reason": "final-error-out-of-tolerance",
+     "reject_reasons": "",
+     "scenario": "S11-final-error-tolerance",
+     "status": "FAILED",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 0,
+   "targets_total": 1,
+   "traj_starts": {
+    "1": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 1.0,
+   "desc": "安全停止锁存期间拒绝新轨迹",
+   "dup_acks": 0,
+   "latency": {
+    "count": 118,
+    "max_ms": 608.0000000000006,
+    "mean_ms": 7.1525423728813315,
+    "p95_ms": 3.0000000000000027
+   },
+   "message_count": 118,
+   "name": "S12-safe-stop-latch",
+   "rejections": [
+    {
+     "age_s": 0.61,
+     "attempt": 1,
+     "reason": "safety-latched",
+     "t": 0.73
+    }
+   ],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 0.495,
+     "ee_pos_err_m": null,
+     "fault_detail": {
+      "err": 0.05481653663900121
+     },
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.054816537,
+     "reason": "ERROR_LIMIT",
+     "reject_reasons": "",
+     "scenario": "S12-safe-stop-latch",
+     "status": "CANCELLED",
+     "stop_confirmed": true,
+     "target_x": 0.45,
+     "target_y": 0.25
+    },
+    {
+     "attempt": 2,
+     "duration_s": 1.425,
+     "ee_pos_err_m": 3.941917464177454e-06,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.013910886,
+     "reason": "",
+     "reject_reasons": "",
+     "scenario": "S12-safe-stop-latch",
+     "status": "DONE",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 1,
+   "targets_total": 1,
+   "traj_starts": {
+    "1": 1,
+    "2": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    },
+    {
+     "from": "EXECUTING",
+     "t": 0.595,
+     "to": "SAFE_STOP",
+     "trigger": "ERROR_LIMIT"
+    },
+    {
+     "from": "SAFE_STOP",
+     "t": 0.6,
+     "to": "RECOVERING",
+     "trigger": "stopped"
+    },
+    {
+     "from": "RECOVERING",
+     "t": 0.91,
+     "to": "IDLE",
+     "trigger": "restarted"
+    },
+    {
+     "from": "IDLE",
+     "t": 0.91,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.92,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    }
+   ]
+  },
+  {
+   "all_targets_terminal": true,
+   "completion_rate": 1.0,
+   "desc": "旧时间戳反馈不得刷新看门狗",
+   "dup_acks": 0,
+   "latency": {
+    "count": 115,
+    "max_ms": 706.9999999999951,
+    "mean_ms": 42.921739130434695,
+    "p95_ms": 501.9999999999999
+   },
+   "message_count": 115,
+   "name": "S13-old-stamp-watchdog",
+   "rejections": [],
+   "replay_ok": true,
+   "rows": [
+    {
+     "attempt": 1,
+     "duration_s": 0.95,
+     "ee_pos_err_m": null,
+     "fault_detail": {
+      "gap_s": 0.15499999999999914,
+      "staleness_s": 0.15999999999999914
+     },
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.014745201,
+     "reason": "FEEDBACK_TIMEOUT",
+     "reject_reasons": "",
+     "scenario": "S13-old-stamp-watchdog",
+     "status": "CANCELLED",
+     "stop_confirmed": true,
+     "target_x": 0.45,
+     "target_y": 0.25
+    },
+    {
+     "attempt": 2,
+     "duration_s": 0.935,
+     "ee_pos_err_m": 4.483143498109007e-06,
+     "goal_rejects": 0,
+     "max_track_err_rad": 0.007304743,
+     "reason": "",
+     "reject_reasons": "",
+     "scenario": "S13-old-stamp-watchdog",
+     "status": "DONE",
+     "target_x": 0.45,
+     "target_y": 0.25
+    }
+   ],
+   "sim_duration_s": 40.0,
+   "targets_done": 1,
+   "targets_total": 1,
+   "traj_starts": {
+    "1": 1,
+    "2": 1
+   },
+   "transitions": [
+    {
+     "from": "IDLE",
+     "t": 0.105,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 0.115,
+     "to": "EXECUTING",
+     "trigger": "plan-ok"
+    },
+    {
+     "from": "EXECUTING",
+     "t": 1.05,
+     "to": "SAFE_STOP",
+     "trigger": "FEEDBACK_TIMEOUT"
+    },
+    {
+     "from": "SAFE_STOP",
+     "t": 1.055,
+     "to": "RECOVERING",
+     "trigger": "stopped"
+    },
+    {
+     "from": "RECOVERING",
+     "t": 1.37,
+     "to": "IDLE",
+     "trigger": "restarted"
+    },
+    {
+     "from": "IDLE",
+     "t": 1.37,
+     "to": "PLANNING",
+     "trigger": "target"
+    },
+    {
+     "from": "PLANNING",
+     "t": 1.38,
      "to": "EXECUTING",
      "trigger": "plan-ok"
     }

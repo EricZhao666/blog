@@ -1,6 +1,6 @@
 # R5 综合工程案例：模块化机器人软件系统教学仿真
 
-本案例用一个**确定性、只依赖 Python 标准库**的教学仿真，把「感知输入 → 任务管理 → 规划 → 轨迹执行 → 反馈监控 → 日志回放 → 故障处理状态机」整条机器人软件链路跑通，并覆盖六类验证场景。它是[机器人软件综合工程案例](../../../data/posts/robot-software-engineering-case.md)正文的可运行配套。
+本案例用一个**确定性、只依赖 Python 标准库**的教学仿真，把「感知输入 → 任务管理 → 规划 → 轨迹执行 → 反馈监控 → 日志回放 → 故障处理状态机」整条机器人软件链路跑通，覆盖六类验证场景与七类可靠性反例（R5-R 整改）。它是[机器人软件综合工程案例](../../../data/posts/robot-software-engineering-case.md)正文的可运行配套。
 
 ## 1. 真实性边界（务必区分）
 
@@ -16,15 +16,17 @@
 
 ```bash
 python docs/content/robotics-r5/case/r5_robot_software_case.py
+# 隔离输出（不写仓库产物，供测试做字节级比较）：
+python docs/content/robotics-r5/case/r5_robot_software_case.py --outdir <临时目录>
 ```
 
 - 无需第三方依赖，固定随机种子 `20261207`，全部时间来自仿真时钟（与墙钟无关）。
 - 脚本内置三项自检并在失败时以非零码退出：正逆运动学互验（< 1e-12 m）、确定性重跑（两次结果字节级一致）、日志回放（从 `/task/state` 消息重建的状态序列与状态机自身记录一致）。
 - 输出：`r5_case_results.json`（完整场景、状态转换、拒绝原因、延迟统计、校验）与 `r5_case_results.csv`（逐次任务尝试）。
 
-## 3. 模块与六类验证场景
+## 3. 模块与验证场景
 
-模块：`PerceptionNode`（目标位姿输入）、`TaskManager`（状态机）、`PlannerNode`（解析 IK + quintic 轨迹）、`ExecutorNode`（离散 P+前馈跟踪、指令拒绝、扰动/崩溃注入）、`MonitorNode`（看门狗 + 误差监控）、`SafetyLayer`（安全停止）、`Bus`（确定性模拟总线 + 日志）。
+模块：`PerceptionNode`（目标位姿输入）、`TaskManager`（状态机）、`PlannerNode`（解析 IK + quintic 轨迹）、`ExecutorNode`（离散 P+前馈跟踪、指令拒绝、扰动/崩溃注入）、`MonitorNode`（看门狗 + 误差监控）、`SafetyLayer`（安全停止）、`ReplayNode`（确定性网络复制/迟到投递）、`Bus`（确定性模拟总线 + 日志）。
 
 | 场景 | 注入 | 期望行为 |
 | --- | --- | --- |
@@ -35,10 +37,31 @@ python docs/content/robotics-r5/case/r5_robot_software_case.py
 | S4b 乱序指令 | 旧指令延迟 0.12 s、新指令先到 | 拒绝 `stale-command`（stamp 单调性），新指令 DONE |
 | S5 误差超限 | 关节 2 等效速度扰动 0.9 rad/s | `ERROR_LIMIT`（> 0.05 rad）→ 安全停止 → 恢复 DONE |
 | S6 节点崩溃 | 执行节点中途失联 | 看门狗超时 → 停止确认超时 → 重启恢复 DONE |
+| S7 重复指令 | 同 attempt 同 stamp 复制投递 | 幂等应答，轨迹启动次数=1，不重启，DONE |
+| S8 已结束 attempt | 任务完成后迟到指令 | 拒绝 `attempt-closed`，不重执行，仅 1 条任务记录 |
+| S9 accept 前崩溃 | 执行节点在接受前失联 | 接受超时重发耗尽 → `CMD_ACCEPT_TIMEOUT`（停止未确认）→ 受控恢复 DONE |
+| S10 旧 attempt 迟到消息 | 旧故障/旧反馈延迟到当前 attempt | attempt 围栏忽略，当前 attempt 正常 DONE |
+| S11 末端超容差 | 收敛期偏置扰动留下残差 | 轨迹结束但末端误差 > 容差 → `FAILED`（非 DONE） |
+| S12 安全停止锁存 | 锁存期间投递新轨迹 | 拒绝 `safety-latched`，恢复不续跑旧轨迹 |
+| S13 旧 stamp 反馈 | 反馈中断期投递旧 stamp 复制 | 不刷新看门狗，`FEEDBACK_TIMEOUT` 仍触发 |
 
-关键参数：仿真步长 5 ms、控制周期 10 ms、反馈周期 20 ms、看门狗阈值 0.15 s、误差上限 0.05 rad、指令年龄上限 0.25 s、P 增益 12 s⁻¹（dt·KP=0.12，稳定）。
+关键参数：仿真步长 5 ms、控制周期 10 ms、反馈周期 20 ms、看门狗阈值 0.15 s、误差上限 0.05 rad、指令年龄上限 0.25 s、P 增益 12 s⁻¹（dt·KP=0.12，稳定）、**末端到达容差 1e-4 m**、**指令接受超时 0.2 s（最大重发 2 次）**、**停止确认超时 0.25 s**。
 
 恢复态重同步：重启时执行器上报当前位形，规划器按**单调时间戳**过滤迟到反馈，避免用过期状态重新规划（S3 重试因此不会误触发误差超限）。
+
+### 3.1 R5-R 可靠性契约
+
+- **安全停止锁存**：锁存期间执行器拒绝任何新轨迹（`safety-latched`）；`on_restart` 清空 active，恢复不得续跑停止前/停止期间收到的旧轨迹。
+- **指令接受超时**：TaskManager 始终监控 accept；超时重发（新 stamp），重发耗尽判 `CMD_ACCEPT_TIMEOUT` 并走安全停止，不得无限停留 EXECUTING。
+- **幂等与 attempt 围栏**：同 attempt 重复指令只幂等应答不重启轨迹；已结束 attempt 拒绝重执行（`attempt-closed`）；旧 attempt 的故障/反馈/结果/停止确认一律按 attempt 编号围栏忽略。
+- **看门狗单调性**：仅当反馈 stamp 严格新于已记录 stamp 才刷新看门狗；旧/重复 stamp 不刷新。
+- **停止确认 ≠ 超时**：收到 `stopped` 才置 `stop_confirmed=True`；停止确认超时仅触发受控重启恢复（仿真节点重新初始化），`stop_confirmed=False` 留痕，**不得据此推断真实硬件已制动**。
+- **末端到达容差**：轨迹时间结束不等于成功；执行器按 `EE_TOL_M=1e-4 m` 判定最终末端误差，超容差返回失败结果，TaskManager 记 `FAILED/final-error-out-of-tolerance`，不得标 DONE。
+- **T_MAX 终态化**：到达仿真上限时未完成任务记 `TIMEOUT`、未启动目标记 `NOT_STARTED`，每个场景必须具备明确终态与完整任务记录。
+
+### 3.2 产物验收（防过期）
+
+浏览器专项不在仓库内直接重跑覆盖产物，而是 `--outdir` 隔离临时目录运行，再与已提交 `r5_case_results.json/csv` **字节级比较**；已提交产物过期必然导致测试失败。专项内置篡改反例（改一个字节必须被比较器拒绝），并断言运行后仓库产物零污染。
 
 ## 4. 到 ROS 2 的迁移设计（未在本机运行）
 

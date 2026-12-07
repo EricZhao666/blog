@@ -4,6 +4,7 @@
 // 断言全部由权威数据推导，不冻结全站数量。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
@@ -19,6 +20,7 @@ const searchPostId = 'nav2-behavior-tree-navigation';
 const searchPaperId = 'pub-colledanchise-bt-2017';
 const caseScript = 'docs/content/robotics-r5/case/r5_robot_software_case.py';
 const caseJson = 'docs/content/robotics-r5/case/r5_case_results.json';
+const caseCsv = 'docs/content/robotics-r5/case/r5_case_results.csv';
 let passed = 0;
 
 function read(relative) {
@@ -83,8 +85,34 @@ function loadCoverage() {
 }
 
 function runCase() {
-  const out = execFileSync('python', [path.join(root, caseScript)], { cwd: root, encoding: 'utf8' });
-  const result = JSON.parse(read(caseJson));
+  // 隔离临时目录运行，避免覆盖仓库产物；再与已提交产物字节级比较，
+  // 使「已提交产物过期」必然导致测试失败（而非被运行结果掩盖）。
+  const committedJson = fs.readFileSync(path.join(root, caseJson));
+  const committedCsv = fs.readFileSync(path.join(root, caseCsv));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'r5r-case-'));
+  let out, freshJson, freshCsv;
+  try {
+    out = execFileSync('python', [path.join(root, caseScript), '--outdir', tmp],
+      { cwd: root, encoding: 'utf8' });
+    freshJson = fs.readFileSync(path.join(tmp, 'r5_case_results.json'));
+    freshCsv = fs.readFileSync(path.join(tmp, 'r5_case_results.csv'));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  // 零污染：运行后仓库产物字节不变
+  assert.ok(fs.readFileSync(path.join(root, caseJson)).equals(committedJson), '案例运行污染了仓库 JSON');
+  assert.ok(fs.readFileSync(path.join(root, caseCsv)).equals(committedCsv), '案例运行污染了仓库 CSV');
+  // 字节级一致：已提交产物必须与隔离重跑完全相同
+  assert.ok(freshJson.equals(committedJson), '已提交案例 JSON 过期（与隔离重跑字节不一致）');
+  assert.ok(freshCsv.equals(committedCsv), '已提交案例 CSV 过期（与隔离重跑字节不一致）');
+  pass('案例产物字节级一致且仓库零污染');
+  // 反例自检：篡改一个字节必须被比较器判为不一致（证明旧产物会失败）
+  const tampered = Buffer.from(freshJson);
+  tampered[Math.floor(tampered.length / 2)] ^= 0x01;
+  assert.ok(!tampered.equals(committedJson), '字节比较器未能识别过期/篡改产物');
+  pass('过期产物反例：篡改字节被比较器拒绝');
+
+  const result = JSON.parse(freshJson.toString('utf8'));
   assert.ok(result.rows.length > 0, '案例结果为空');
   const rows = result.rows;
   const scen = result.scenarios;
@@ -106,11 +134,38 @@ function runCase() {
   assert.equal(result.checks.replay_all_ok, true, '日志回放不一致');
   assert.ok(scen.every(s => s.replay_ok), '存在回放不一致场景');
   assert.ok(out.includes('正逆运动学互验'), '案例输出缺少运动学互验');
-  assert.ok(out.includes('六类验证场景断言全部通过'), '案例六场景断言未通过');
+  assert.ok(out.includes('七类整改反例断言全部通过'), '案例整改反例断言未通过');
+
+  // ---- R5-R 整改反例（浏览器侧独立复核） ----
+  const s7 = byName['S7-duplicate-command'];
+  assert.equal(s7.traj_starts['1'], 1, '重复指令不得重启轨迹');
+  assert.ok(s7.dup_acks >= 1, '重复指令应幂等应答');
+  const s8 = byName['S8-closed-attempt'];
+  assert.ok(s8.rejections.some(r => r.reason === 'attempt-closed'), '已结束 attempt 应拒绝');
+  assert.equal(s8.rows.length, 1, '已结束 attempt 不得重执行');
+  const s9 = byName['S9-accept-timeout'];
+  assert.ok(s9.rows.some(r => r.reason === 'CMD_ACCEPT_TIMEOUT' && r.stop_confirmed === false),
+    '接受超时应判故障且停止未确认');
+  assert.equal(s9.rows[s9.rows.length - 1].status, 'DONE', '接受超时恢复后应完成');
+  const s10 = byName['S10-late-old-attempt'];
+  assert.equal(s10.rows[s10.rows.length - 1].status, 'DONE', '旧 attempt 消息不得取消当前任务');
+  assert.equal(s10.rows[s10.rows.length - 1].attempt, 2);
+  const s11 = byName['S11-final-error-tolerance'];
+  assert.equal(s11.rows[0].status, 'FAILED', '末端超容差不得 DONE');
+  assert.equal(s11.rows[0].reason, 'final-error-out-of-tolerance');
+  assert.ok(s11.rows[0].ee_pos_err_m > result.checks.ee_tol_m, 'FAILED 应记录超容差误差');
+  const s12 = byName['S12-safe-stop-latch'];
+  assert.ok(s12.rejections.some(r => r.reason === 'safety-latched'), '锁存期间应拒绝新轨迹');
+  const s13 = byName['S13-old-stamp-watchdog'];
+  assert.ok(s13.rows.some(r => r.reason === 'FEEDBACK_TIMEOUT'), '旧 stamp 不得抑制看门狗');
+  assert.ok(scen.every(s => s.all_targets_terminal), '存在未终态化任务');
+  pass('R5-R 七类整改反例浏览器侧复核通过');
+
   pass('综合案例实际运行：完成 ' + rows.filter(r => r.status === 'DONE').length +
     ' 项、拒绝 ' + rejections.length + ' 项、规划失败 ' +
     rows.filter(r => r.status === 'PLAN_FAILED').length + ' 项、安全停止 ' +
-    rows.filter(r => r.status === 'CANCELLED').length + ' 项');
+    rows.filter(r => r.status === 'CANCELLED').length + ' 项、失败终态 ' +
+    rows.filter(r => r.status === 'FAILED').length + ' 项');
   return result;
 }
 

@@ -865,9 +865,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/robot-software-engineering-case.md",
-      "sourceSha256": "bffff8da03f4d1f6b60852752bd9d73bea99a4d2fb282d9de8163a9558f0c19a",
-      "metaSha256": "905191ccc199c43eaaf92e8dfece26e509e93a22479d48f6405dc8e0d505c9ba",
-      "htmlSha256": "3030d54fae433e83e42580b4a0b5e387206a0b5da4b6fd9e148da5eedea03849"
+      "sourceSha256": "ff2849f220f7c219f30cefb132a42f5fbf9029b9621ca7cc0717d0a6f793ad5b",
+      "metaSha256": "61be1b1d89563c01f06d95bc87ae4c563c26bbacaf002c9172c1454eeaf5bff5",
+      "htmlSha256": "06f1972dc1361c2e8840ea32ad4ad032d5fd88fba815a9a1961fcb3b17240604"
     },
     {
       "id": "robot-software-engineering-panorama",

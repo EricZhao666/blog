@@ -17,3 +17,11 @@ SW 升级与兼容,sw-consistency;sw-upgrade;browser,browser+sw,版本 2026-12-0
 系列继承与双向交叉引用,robot-learning-content;content-links,browser+content,R3/R4 系列字段与稳定 ID 保留；9 篇既有文章追加 R5 反向入口,PASS
 全站巡检死链与资源,audit,jsdom,78 文章路由渲染/死链/静态页一致性/404 资源,PASS
 正式全量回归,full,all,101 套：PASS 101 / FAIL 0 / SKIP 0 / BLOCKED 0,PASS
+R5-R 安全停止锁存与恢复不续跑,robot-software-simulation-content,browser+content,S12 拒绝 safety-latched；restart 清空 active,PASS
+R5-R 指令接受超时,robot-software-simulation-content,browser+content,S9 accept 前崩溃→CMD_ACCEPT_TIMEOUT（停止未确认）→恢复 DONE,PASS
+R5-R 幂等与已结束 attempt,robot-software-simulation-content,browser+content,S7 轨迹启动=1 幂等应答；S8 拒绝 attempt-closed 仅 1 记录,PASS
+R5-R 旧 attempt 围栏,robot-software-simulation-content,browser+content,S10 旧故障/反馈忽略，当前 attempt DONE,PASS
+R5-R 看门狗单调性,robot-software-simulation-content,browser+content,S13 旧 stamp 不刷新，FEEDBACK_TIMEOUT 仍触发,PASS
+R5-R 停止确认与超时区分,robot-software-simulation-content,browser+content,stop_confirmed 留痕；超时不推断硬件制动,PASS
+R5-R 末端容差成功判定,robot-software-simulation-content,browser+content,S11 超容差 FAILED 非 DONE；T_MAX 终态化,PASS
+R5-R 产物字节级验收,robot-software-simulation-content,browser+content,隔离重跑与已提交 JSON/CSV 字节一致；篡改反例拒绝；仓库零污染,PASS
