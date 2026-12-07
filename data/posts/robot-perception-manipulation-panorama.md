@@ -133,3 +133,5 @@
 - **承上启下文章**：[[post:robotics-embodied-ai-panorama|机器人技术全景：从传统控制到具身智能]]、[[post:robot-grasping-survey|机械臂抓取技术：从解析法到学习方法]]、[[post:visual-grasping-graspnet-anygrasp-hand-eye|从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定]]、[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]。
 
 感知与经典规划跑通后，可按[[post:robot-policy-learning-roadmap|R3 学习路线]]比较训练策略。
+
+感知给出目标位姿后，如何安全按时地到达见[[post:robot-motion-planning-control-panorama|机器人运动规划与控制技术全景]]；固定相机与闭环执行的具体工程链路见[[post:robot-visual-grasping-ur5-system-design|视觉抓取系统工程实践]]，逆运动学与奇异性见[[post:robot-inverse-kinematics-jacobian-singularity|机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制]]。

@@ -277,13 +277,67 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-collision-detection-realtime-planning.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-grasping-survey.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-inverse-kinematics-jacobian-singularity.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-joint-servo-disturbance-compensation.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-learning-end-to-end-case.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-lie-groups-se3-kinematics.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-lqr-ilqr-ddp-mpc.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-motion-planning-control-case.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-motion-planning-control-panorama.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-operational-space-impedance-control.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-optimization-based-motion-planning.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -307,6 +361,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-rigid-body-dynamics-algorithms.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-sampling-based-motion-planning.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-teleoperation-demonstration-pipeline.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -314,6 +380,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-training-data-oxe-droid-lerobot.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-trajectory-time-parameterization.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

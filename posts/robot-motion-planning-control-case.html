@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。">
+  <title>从目标位姿到机器人执行的端到端规划控制案例 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-motion-planning-control-case.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="从目标位姿到机器人执行的端到端规划控制案例 · Eric's Notebook">
+  <meta property="og:description" content="在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-motion-planning-control-case.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="从目标位姿到机器人执行的端到端规划控制案例 · Eric's Notebook">
+  <meta name="twitter:description" content="在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"从目标位姿到机器人执行的端到端规划控制案例","description":"在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 运动规划, 运动控制, 工程实践","articleSection":"机器人运动规划与控制系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-motion-planning-control-case.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">从目标位姿到机器人执行的端到端规划控制案例</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动规划与控制系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92">运动规划</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5">工程实践</a></div>
+        </div>
+        <p class="course-notes-summary">在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>本文用一个确定性的平面三连杆机械臂仿真，把前十一篇的链路串起来：目标位姿、逆运动学、碰撞检查、路径生成、轨迹时间规划、闭环跟踪，以及失败情形的检测。全部代码与结果在 <code>docs/content/robotics-r4/case/</code> 下，可直接运行复现。</p>
+<p><strong>性质声明</strong>：这是教学仿真，在本地确定性运行，不涉及真实机器人或工业生产验证。结论只在仿真模型与参数下成立。</p>
+<h2>统一模型与约束</h2>
+<pre><code class="language-text">机械臂    平面 3R，L = (0.50, 0.40, 0.30) m
+质量      m = (2.0, 1.5, 1.0) kg
+质心      lc = (0.25, 0.20, 0.15) m
+惯量      I = (0.020, 0.012, 0.006) kg*m^2
+重力      g = 9.81 m/s^2
+摩擦      粘性 (0.05, 0.04, 0.03) N*m*s/rad
+控制周期  dt = 0.001 s
+随机种子  20261207
+</code></pre>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>约束</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>关节限位</td>
+<td>q1 ±170°, q2 ±150°, q3 ±120°</td>
+</tr>
+<tr>
+<td>速度上限</td>
+<td>(120, 150, 180) °/s</td>
+</tr>
+<tr>
+<td>加速度上限</td>
+<td>(400, 600, 800) °/s²</td>
+</tr>
+<tr>
+<td>障碍物</td>
+<td>圆心 (0.80, 0.68) m，半径 0.08 m</td>
+</tr>
+<tr>
+<td>安全间距</td>
+<td>0.02 m</td>
+</tr>
+</tbody></table></div>
+<p>对比方案在完全相同的模型、约束、初值与评价标准下运行：</p>
+<pre><code class="language-text">规划  A = 关节空间五次多项式直达
+      B = RRT-Connect 双向扩展 + 捷径平滑 + 分段五次多项式
+
+控制  1 = PD + 重力补偿
+      2 = 计算力矩控制（动力学前馈 + 加速度域 PD）
+
+增益  两种控制器共享 wn = 20 rad/s、zeta = 1.0
+</code></pre>
+<h2>动力学实现与验证</h2>
+<p>逆动力学用平面递推牛顿-欧拉实现，正动力学由 M、C、G 组装后解线性方程组。重力通过把基座线加速度设为 (0, +g) 引入。</p>
+<p>后向递推的力矩项容易写错：本连杆质心惯性力对近端关节的力矩是 <code>r_ci × F_i</code>，远端连杆合力的力矩是 <code>r_link × f_next</code>。混用会得到不对称的质量矩阵。</p>
+<p>三项验证的实际结果：</p>
+<pre><code class="language-text">质量矩阵对称性      max |M - M^T| = 8.882e-16
+重力项与势能梯度     数值差 8.867e-10
+静态平衡            tau = G(q) 时加速度精确为 0
+能量守恒            无重力无摩擦 2 s 相对漂移 1.430e-14
+</code></pre>
+<p>正逆运动学互验（200 个随机关节位形）：</p>
+<pre><code class="language-text">可解 200/200
+最大位置误差 6.661e-16 m
+最大姿态误差 8.882e-16 rad
+</code></pre>
+<h2>场景设计：包含失败情形</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>目标</th>
+<th>设计意图</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1-detour</td>
+<td>(0.42, 0.62, 95°)</td>
+<td>障碍物位于直连路径上，需绕行</td>
+</tr>
+<tr>
+<td>S2-unreachable</td>
+<td>(1.60, 0.80, 30°)</td>
+<td>超出可达范围</td>
+</tr>
+<tr>
+<td>S3-target-in-obstacle</td>
+<td>(0.60, 0.30, 0°)</td>
+<td>目标在障碍物内部</td>
+</tr>
+<tr>
+<td>S4-joint-limit</td>
+<td>要求 q3 = 150°</td>
+<td>超出关节限位</td>
+</tr>
+<tr>
+<td>S5-disturbance</td>
+<td>同 S1</td>
+<td>0.6–0.9 s 施加 (12, −9, 6) N·m 扰动</td>
+</tr>
+</tbody></table></div>
+<p>S2–S4 是必须被检测并拒绝的失败情形，不能只展示成功案例。</p>
+<h2>实际运行结果</h2>
+<h3>失败情形检测</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>解析解</th>
+<th>可行解</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S2-unreachable</td>
+<td>0</td>
+<td>0</td>
+<td>目标不可达：IK 无解</td>
+</tr>
+<tr>
+<td>S3-target-in-obstacle</td>
+<td>2</td>
+<td>0</td>
+<td>目标位形与障碍物间距不足</td>
+</tr>
+<tr>
+<td>S4-joint-limit</td>
+<td>2</td>
+<td>0</td>
+<td>目标位形超出关节限位</td>
+</tr>
+</tbody></table></div>
+<h3>规划对比</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>规划</th>
+<th>结果</th>
+<th>路点</th>
+<th>轨迹时长</th>
+<th>最小间距</th>
+<th>规划耗时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td>A 直达</td>
+<td>失败（直连路径碰撞）</td>
+<td>—</td>
+<td>—</td>
+<td>0.0170 m</td>
+<td>0.25 ms</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>B RRT-Connect</td>
+<td>成功</td>
+<td>3</td>
+<td>1.426 s</td>
+<td>0.0365 m</td>
+<td>68.95 ms</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>A 直达</td>
+<td>失败（直连路径碰撞）</td>
+<td>—</td>
+<td>—</td>
+<td>0.0170 m</td>
+<td>0.23 ms</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>B RRT-Connect</td>
+<td>成功</td>
+<td>3</td>
+<td>1.426 s</td>
+<td>0.0365 m</td>
+<td>66.09 ms</td>
+</tr>
+</tbody></table></div>
+<p>方案 A 的直连路径最小间距 0.0170 m 小于安全间距 0.02 m，被正确拒绝。方案 B 用 3 个路点绕开障碍，最小间距 0.0365 m。代价是规划耗时从 0.25 ms 增加到约 68 ms。</p>
+<h3>控制对比（S1，无扰动）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>控制</th>
+<th>到达</th>
+<th>末端位置误差</th>
+<th>末端姿态误差</th>
+<th>跟踪 RMSE</th>
+<th>约束违反</th>
+<th>最小间距</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 PD + 重力补偿</td>
+<td>是</td>
+<td>6.537e-04 m</td>
+<td>9.611e-02°</td>
+<td>4.426e-02 rad</td>
+<td>322</td>
+<td>0.0385 m</td>
+</tr>
+<tr>
+<td>2 计算力矩</td>
+<td>是</td>
+<td>2.352e-07 m</td>
+<td>2.186e-05°</td>
+<td>1.433e-03 rad</td>
+<td>8</td>
+<td>0.0365 m</td>
+</tr>
+</tbody></table></div>
+<h3>控制对比（S5，有扰动）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>控制</th>
+<th>到达</th>
+<th>末端位置误差</th>
+<th>跟踪 RMSE</th>
+<th>约束违反</th>
+<th>最小间距</th>
+<th>峰值力矩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 PD + 重力补偿</td>
+<td>是</td>
+<td>6.572e-04 m</td>
+<td>1.825e-01 rad</td>
+<td>759</td>
+<td>0.0369 m</td>
+<td>31.20 N·m</td>
+</tr>
+<tr>
+<td>2 计算力矩</td>
+<td>是</td>
+<td>2.973e-07 m</td>
+<td>7.453e-01 rad</td>
+<td>1201</td>
+<td>0.0074 m</td>
+<td>46.76 N·m</td>
+</tr>
+</tbody></table></div>
+<h2>结果解读</h2>
+<h3>无扰动时计算力矩明显占优</h3>
+<p>末端误差相差三个数量级，跟踪 RMSE 相差 30 倍。原因是计算力矩把动力学放进前馈，闭环误差动力学与位形、速度无关；PD 只补偿重力，科氏力与惯量耦合都留给反馈去纠。</p>
+<h3>约束违反来自参考轨迹贴着上限</h3>
+<p>参考轨迹的峰值加速度正好等于上限 600°/s²（按峰值公式反解段时长）。任何跟踪误差都会让实际加速度超限：</p>
+<pre><code class="language-text">PD + 重力补偿   322 步违反，最大超出 1.1109 rad/s^2 = 上限的 10.61%
+计算力矩         8 步违反，最大超出 0.0058 rad/s^2 = 上限的 0.06%
+</code></pre>
+<p>这说明两点：参考轨迹应当留余量（工程上 5%–10%）；前馈精度直接决定约束满足程度。</p>
+<h3>扰动下结论反转</h3>
+<p>施加外部力矩后，计算力矩的跟踪 RMSE（0.745 rad）反而比 PD（0.182 rad）差，约束违反也更多，最小间距降到 0.0074 m。</p>
+<p>原因是第 3 关节惯量极小（0.0285 kg·m²），6 N·m 的扰动在该关节产生约 210 rad/s² 的等效加速度扰动。计算力矩在加速度域用统一高增益（wn² = 400）响应，把扰动放大为更剧烈的力矩动作（峰值 46.76 N·m 对 31.20 N·m）；PD 的力矩域增益按惯量缩放，对小惯量关节的作用更温和。</p>
+<p>这个结果不能推广为"扰动下 PD 更好"。它说明的是：<strong>高增益的模型依赖控制律在未建模扰动下可能比低增益反馈更激进</strong>。工程含义是扰动观测器与力矩限幅必须与高增益控制配套设计。</p>
+<h2>复现方式</h2>
+<pre><code class="language-bash">python docs/content/robotics-r4/case/r4_planar_arm_case.py
+</code></pre>
+<p>脚本只依赖 Python 标准库，固定随机种子，结果逐位可复现（规划耗时为实测值，会有波动）。输出 <code>r4_case_results.csv</code> 与 <code>r4_case_results.json</code>。</p>
+<h2>本案例不覆盖的部分</h2>
+<ul>
+<li>三维空间与六轴机械臂：雅可比与奇异性的复杂度显著上升。</li>
+<li>碰撞检测：只用圆障碍物与线段-点距离，未涉及凸分解与连续检测。</li>
+<li>优化式规划：RRT-Connect 加捷径平滑是后处理，不是梯度优化。</li>
+<li>接触与力控：全部场景为自由空间运动。</li>
+<li>真实执行器：未建模减速器、力矩带宽、编码器噪声与延迟。</li>
+</ul>
+<h2>与站内内容的关联</h2>
+<p>本文是<a href="../posts/robot-motion-planning-control-panorama.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-panorama">机器人运动规划与控制技术全景</a>的收尾篇，对应前十一篇的每一环：运动学见<a href="../posts/robot-lie-groups-se3-kinematics.html" class="wikilink" data-wikilink="post:robot-lie-groups-se3-kinematics">李群李代数与空间运动学</a>与<a href="../posts/robot-inverse-kinematics-jacobian-singularity.html" class="wikilink" data-wikilink="post:robot-inverse-kinematics-jacobian-singularity">逆运动学、雅可比与奇异性</a>，动力学见<a href="../posts/robot-rigid-body-dynamics-algorithms.html" class="wikilink" data-wikilink="post:robot-rigid-body-dynamics-algorithms">刚体动力学与 RNEA、CRBA、ABA</a>，规划见<a href="../posts/robot-sampling-based-motion-planning.html" class="wikilink" data-wikilink="post:robot-sampling-based-motion-planning">采样式运动规划</a>，轨迹见<a href="../posts/robot-trajectory-time-parameterization.html" class="wikilink" data-wikilink="post:robot-trajectory-time-parameterization">轨迹时间参数化</a>，碰撞见<a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时规划</a>，控制见<a href="../posts/robot-joint-servo-disturbance-compensation.html" class="wikilink" data-wikilink="post:robot-joint-servo-disturbance-compensation">关节伺服与扰动补偿</a>。站内交互验证可用<a href="../#/lab/robot-2r">二连杆运动学实验室</a>与<a href="../#/lab/pid-control">PID 控制实验室</a>。前一轮的<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">从数据采集到部署验证的机器人学习工程案例</a>展示学习链路的端到端流程，可与本文的经典链路对照。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-lqr-ilqr-ddp-mpc.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">LQR、iLQR、DDP 与模型预测控制</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-motion-planning-control-panorama.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人运动规划与控制技术全景</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-motion-planning-control-case">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

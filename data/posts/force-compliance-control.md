@@ -144,3 +144,5 @@ def hybrid_force_position_control(F_ext, x_desired, S):
 ## 延伸阅读
 
 - 视觉抓取闭环与力控安全边界：[[post:robot-visual-grasping-ur5-system-design|视觉抓取系统工程实践：UR5、固定相机与闭环执行]]
+
+- 操作空间公式、选择矩阵与接触稳定性的进阶讨论：[[post:robot-operational-space-impedance-control|操作空间控制、混合位置力控制、阻抗与导纳控制的进阶工程应用]]

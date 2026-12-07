@@ -166,3 +166,4 @@ points_to_plot = [o0 o1 o2 o3 o4 o5 o6];
 
 完整源码 → [代码库：matlab备份](#/codelib/matlab_backup)
 
+位姿表示的现代写法见[[post:robot-lie-groups-se3-kinematics|SO(3)、SE(3)、李群李代数与机器人空间运动学]]，雅可比、奇异性与冗余自由度见[[post:robot-inverse-kinematics-jacobian-singularity|机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制]]，D-H 之后的动力学递推算法见[[post:robot-rigid-body-dynamics-algorithms|机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA]]。

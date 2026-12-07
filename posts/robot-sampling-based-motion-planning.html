@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。">
+  <title>PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-sampling-based-motion-planning.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法 · Eric's Notebook">
+  <meta property="og:description" content="按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-sampling-based-motion-planning.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法 · Eric's Notebook">
+  <meta name="twitter:description" content="按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法","description":"按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 运动规划, 算法, 机械臂","articleSection":"机器人运动规划与控制系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-sampling-based-motion-planning.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动规划与控制系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92">运动规划</a><a class="tag" href="../#/tags/%E7%AE%97%E6%B3%95">算法</a><a class="tag" href="../#/tags/%E6%9C%BA%E6%A2%B0%E8%87%82">机械臂</a></div>
+        </div>
+        <p class="course-notes-summary">按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>位形空间的维度上去之后，网格化搜索不可行。采样式方法放弃"穷举所有位形"，改为随机采样并连接，把路径规划化归为图搜索或树搜索。它们在高维空间里几乎总能给出解，但"几乎总"和"最优"是两件事，需要不同的算法保证。</p>
+<h2>四个性质</h2>
+<p>评价采样式算法先看这四条：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>性质</th>
+<th>含义</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>概率完备</td>
+<td>有解时，采样数趋于无穷则以概率一找到解</td>
+<td>不保证有限时间内成功</td>
+</tr>
+<tr>
+<td>渐近最优</td>
+<td>代价随采样数增加收敛到最优</td>
+<td>需要重连或批量处理</td>
+</tr>
+<tr>
+<td>完备性</td>
+<td>有限时间内确定给出解或判定无解</td>
+<td>需要解析结构，通常不可得</td>
+</tr>
+<tr>
+<td>单次查询效率</td>
+<td>一次查询的耗时</td>
+<td>取决于预处理与碰撞检测</td>
+</tr>
+</tbody></table></div>
+<p>实用系统里概率完备已经足够，关键是把有限时间内的成功率与路径质量做上去。</p>
+<h2>PRM：预处理建图</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-kavraki-prm-1996">概率路图</a>（PRM）分两阶段。预处理阶段在自由空间采样并连接邻近点建图；查询阶段把起终点接入图并做图搜索。</p>
+<pre><code class="language-text">预处理（只做一次，可复用）
+  重复 N 次：采样 q_rand；拒绝落在障碍内或超限位的点
+  对每个新点 q：找 k 个近邻，逐条做边碰撞检测，通过则连边
+查询
+  把 q_start 与 q_goal 分别接入图（同样做边检测）
+  用 Dijkstra 或 A* 搜索
+</code></pre>
+<p>PRM 适合"环境不变、查询很多"的场合，例如固定工位的多种抓取点。预处理成本可以摊销。缺点是环境变化后需要重建图，动态障碍下不适用。</p>
+<h3>边碰撞检测是主要开销</h3>
+<p>每条边都要沿线段做碰撞检测。常见做法是按步长离散采样，步长越小越安全但越慢。更严格的做法是连续碰撞检测，见<a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时规划</a>。</p>
+<pre><code class="language-python">import math
+
+def edge_free(qa, qb, is_free, step=0.02):
+    """按最大关节步长离散采样检查整条边。"""
+    delta = [qb[i] - qa[i] for i in range(len(qa))]
+    n = max(1, int(math.ceil(max(abs(d) for d in delta) / step)))
+    for k in range(n + 1):
+        s = k / n
+        q = tuple(qa[i] + s * delta[i] for i in range(len(qa)))
+        if not is_free(q):
+            return False
+    return True
+</code></pre>
+<p>步长必须与机器人尺寸匹配：机器人最快扫过的距离要小于最薄障碍的厚度，否则会漏检。</p>
+<h2>RRT：单次查询的树搜索</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-lavalle-kuffner-rrt-1999">随机运动学规划</a>把 RRT 扩展到含动力学约束的情形，状态空间同时包含位形与速度。对纯几何问题，RRT 从起点长一棵树：</p>
+<pre><code class="language-text">q_new = steer(q_nearest, q_rand, step)
+if 边无碰撞: 加入树
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-kuffner-rrt-connect-2000">RRT-Connect</a>改进了两点：从起点与终点同时长树，并让每棵树朝对方贪心延伸直到障碍。双向生长显著减少搜索时间，是工业实现里的默认选择。</p>
+<p>RRT 的问题：它只保证概率完备，路径质量随采样数增加不收敛到最优。原因在于新点只连最近邻，而最近邻会随新点加入而变化，已有的边不会被修正。</p>
+<h2>RRT*：渐近最优的重连</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-gammell-bit-star-2015">采样式最优规划</a>给出了 PRM*、RRT* 等算法的渐近最优性证明，核心改动是两点：</p>
+<pre><code class="language-text">1. 邻域半径随采样数缩小：r(n) = γ (log n / n)^(1/d)
+   而不是固定 k 近邻
+2. 重连：新点先在邻域内选代价最小的父节点，
+   再检查能否通过新点降低邻域内其他节点的代价
+</code></pre>
+<p>重连让整棵树随采样数增加不断改善。代价是每插入一个点都要遍历邻域，计算量比 RRT 高一个量级。</p>
+<h3>渐近最优的收敛速度</h3>
+<p>渐近最优只保证收敛，不保证收敛速度。实际经验：</p>
+<pre><code class="language-text">RRT      很快给出可行解，路径明显次优
+RRT*     前期与 RRT 接近，后期逐渐改善，收敛很慢
+</code></pre>
+<p>高维空间里 RRT* 在有限时间内往往改善有限。工程上更常见的是"RRT 给解 + 后处理平滑"，而不是指望 RRT* 收敛。</p>
+<h2>Informed RRT*：把采样集中到有希望的区域</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-gammell-informed-rrt-star-2014">Informed RRT*</a>用当前最优代价 c_best 构造一个椭球启发：任何比当前解更优的路径都必须完全落在该椭球内。采样只在椭球内进行。</p>
+<pre><code class="language-text">起点与终点为椭球焦点的超椭球，长轴 = c_best
+c_best 越小，椭球越小，采样越集中
+</code></pre>
+<p>这个改动不改算法结构，只改采样分布，因此在同等采样数下收敛更快。初始时 c_best = ∞，退化为普通 RRT*，无需特殊处理。</p>
+<h2>BIT*：批量采样加启发式图搜索</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-gammell-bit-star-2015">BIT*</a>把采样与搜索解耦：按批采样，把批内所有点与边组织成隐式随机几何图，用带启发的图搜索处理，并只保留可能改善当前解的边。</p>
+<pre><code class="language-text">每批：采样一批点 → 加入隐式图
+      按 f 值优先队列扩展边
+      边碰撞检测后加入或丢弃
+      更新当前最优解 → 剪掉代价超过 c_best 的边
+</code></pre>
+<p>BIT* 兼具渐近最优与更好的实际收敛表现，代价是实现复杂、需要维护优先队列与边的状态。</p>
+<h2>FMT*：一次外扩式搜索</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-janson-fmt-star-2015">快速行进树</a>（FMT*）在固定采样点集合上做一次类似 Dijkstra 的外扩搜索，不做重复重连，因此每次查询只需一遍扫描。它在高维空间里比 RRT* 快，但需要预先采样足够的点。</p>
+<h2>对照表</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>渐近最优</th>
+<th>预处理</th>
+<th>单次查询</th>
+<th>实现复杂度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PRM</td>
+<td>否（PRM* 是）</td>
+<td>重</td>
+<td>快</td>
+<td>低</td>
+</tr>
+<tr>
+<td>RRT</td>
+<td>否</td>
+<td>无</td>
+<td>中</td>
+<td>低</td>
+</tr>
+<tr>
+<td>RRT-Connect</td>
+<td>否</td>
+<td>无</td>
+<td>快</td>
+<td>低</td>
+</tr>
+<tr>
+<td>RRT*</td>
+<td>是</td>
+<td>无</td>
+<td>慢</td>
+<td>中</td>
+</tr>
+<tr>
+<td>Informed RRT*</td>
+<td>是</td>
+<td>无</td>
+<td>中</td>
+<td>中</td>
+</tr>
+<tr>
+<td>BIT*</td>
+<td>是</td>
+<td>无</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>FMT*</td>
+<td>是</td>
+<td>采样</td>
+<td>快</td>
+<td>中</td>
+</tr>
+</tbody></table></div>
+<p><a href="https://doi.org/10.1109/ACCESS.2014.2302442" target="_blank" rel="noopener noreferrer">采样式规划综述</a>对这些方法的分类、性质与评估口径有更完整的整理。</p>
+<h2>捷径平滑：最实用的后处理</h2>
+<p>采样路径是锯齿状的，捷径平滑几乎总是能显著改善质量：</p>
+<pre><code class="language-python">import random
+
+def shortcut(path, is_free, rng, iters=300):
+    """随机尝试用直线替换中间段，保留起止点。"""
+    best = list(path)
+    for _ in range(iters):
+        if len(best) &lt;= 2:
+            break
+        i = rng.randrange(0, len(best) - 2)
+        j = rng.randrange(i + 2, len(best))
+        if edge_free(best[i], best[j], is_free):
+            best = best[:i + 1] + best[j:]
+    return best
+</code></pre>
+<p>300 次尝试通常能把路点数量从几十个降到个位数。平滑后再做轨迹生成，比在规划阶段追求最优更划算。</p>
+<h2>适用条件与工程限制</h2>
+<ul>
+<li>概率完备不等于"总能成功"。狭窄通道里采样命中率极低，需要专门的窄通道策略或增加采样数。</li>
+<li>采样点的碰撞检测是主要开销，GPU 批量检测可以显著加速，见<a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时规划</a>。</li>
+<li>渐近最优的收敛速度在高维空间里通常不实用。</li>
+<li>几何规划不处理速度与加速度上限。这要交给<a href="../posts/robot-trajectory-time-parameterization.html" class="wikilink" data-wikilink="post:robot-trajectory-time-parameterization">轨迹时间参数化</a>。</li>
+<li>采样路径由直线段组成，关节速度在路点处不连续，必须做轨迹平滑后才能执行。</li>
+<li>随机性使结果不可复现。工程上必须固定随机种子，并在日志里记录，否则无法排查偶发失败。</li>
+</ul>
+<h2>经典方法与现代方法的对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>经典采样式</th>
+<th>现代做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>碰撞检测</td>
+<td>逐点串行</td>
+<td>GPU 批量、距离场预计算</td>
+</tr>
+<tr>
+<td>启发</td>
+<td>欧氏距离</td>
+<td>可采纳椭球、学习到的代价</td>
+</tr>
+<tr>
+<td>后处理</td>
+<td>捷径平滑</td>
+<td>轨迹优化、基于梯度的平滑</td>
+</tr>
+<tr>
+<td>不确定性</td>
+<td>假设环境已知</td>
+<td>置信度感知的规划</td>
+</tr>
+</tbody></table></div>
+<p>现代做法没有取代采样式，而是加速它的瓶颈环节。本系列的<a href="../posts/robot-optimization-based-motion-planning.html" class="wikilink" data-wikilink="post:robot-optimization-based-motion-planning">优化式运动规划</a>讨论如何用优化进一步改善路径质量。</p>
+<h2>与站内内容的关联</h2>
+<p>本文是<a href="../posts/robot-motion-planning-control-panorama.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-panorama">机器人运动规划与控制技术全景</a>的第五篇。位形空间与碰撞检测见<a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时规划</a>，采样路径的时间化见<a href="../posts/robot-trajectory-time-parameterization.html" class="wikilink" data-wikilink="post:robot-trajectory-time-parameterization">轨迹时间参数化</a>，平滑与优化见<a href="../posts/robot-optimization-based-motion-planning.html" class="wikilink" data-wikilink="post:robot-optimization-based-motion-planning">优化式运动规划</a>。移动机器人的网格搜索可对照<a href="../#/lab/path-planning">路径规划实验室</a>的 A* 与 Dijkstra 实现。本系列的<a href="../posts/robot-motion-planning-control-case.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-case">端到端规划控制案例</a>给出 RRT-Connect 加捷径平滑的完整可运行实现。课程侧配合<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E8%87%AA%E4%B8%BB%E7%A7%BB%E5%8A%A8%E6%9C%BA%E5%99%A8%E4%BA%BA">自主移动机器人</a>与<a href="../#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">算法与数据结构</a>。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-rigid-body-dynamics-algorithms.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-trajectory-time-parameterization.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-sampling-based-motion-planning">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

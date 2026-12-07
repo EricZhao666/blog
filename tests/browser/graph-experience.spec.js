@@ -238,15 +238,15 @@ const clickNode = (page, key) => page.evaluate(k => {
     await s8.ctx.close();
 
     // ---------------------------------------------------------------- R9 WikiLink 渲染（隔离 fixture）
-    const origBody = fs.readFileSync(path.join(ROOT, 'data', 'posts', 'robotics-textbook-notes.md'), 'utf8');
-    server.state.overrides['/data/posts/robotics-textbook-notes.md'] = origBody +
+    const origBody = fs.readFileSync(path.join(ROOT, 'data', 'posts', 'ml-fundamentals-overview.md'), 'utf8');
+    server.state.overrides['/data/posts/ml-fundamentals-overview.md'] = origBody +
       '\n\n## 9B-2 验收夹具（仅测试注入）\n\n' +
       '合法引用 [[post:rl-from-mdp-to-ppo]] 与显示文本 [[post:rl-from-mdp-to-ppo|自定义别名]]。\n\n' +
       '未解析 [[post:zz-nonexistent-target]]。\n\n' +
       '围栏不解析：\n```\n[[post:rl-from-mdp-to-ppo]]\n```\n\n' +
       '行内不解析：`[[post:rl-from-mdp-to-ppo]]`。\n\n' +
       '恶意显示文本 [[post:rl-from-mdp-to-ppo|<img src=x onerror=alert(1)>]]。\n';
-    const s9 = await newSession(browser, base, { route: '/post/robotics-textbook-notes' });
+    const s9 = await newSession(browser, base, { route: '/post/ml-fundamentals-overview' });
     const p9 = s9.page;
     await p9.waitForSelector('.article-detail-body', { timeout: 30000 });
     await p9.waitForSelector('.wikilink', { timeout: 30000 });
@@ -269,7 +269,7 @@ const clickNode = (page, key) => page.evaluate(k => {
     check('R9.5 WikiLink 点击跳转到真实目标文章', r9b === '#/post/rl-from-mdp-to-ppo', r9b);
     check('R9.6 WikiLink 场景无运行时异常', s9.errors.length === 0, s9.errors.slice(0, 2).join(' | ') || 'none');
     await s9.ctx.close();
-    delete server.state.overrides['/data/posts/robotics-textbook-notes.md'];
+    delete server.state.overrides['/data/posts/ml-fundamentals-overview.md'];
 
     // ---------------------------------------------------------------- R10 编辑器预览一致
     const s10 = await newSession(browser, base, { route: '/editor' });
@@ -288,11 +288,11 @@ const clickNode = (page, key) => page.evaluate(k => {
 
     // ---------------------------------------------------------------- R11 反向链接（fixture 索引）
     const fixtureIndex = JSON.parse(JSON.stringify(REAL_INDEX));
-    fixtureIndex.explicit.push({ source: 'post:rl-from-mdp-to-ppo', target: 'post:robotics-textbook-notes', via: 'wikilink' });
-    fixtureIndex.byTarget['post:robotics-textbook-notes'] = ['post:rl-from-mdp-to-ppo'];
-    fixtureIndex.bySource['post:rl-from-mdp-to-ppo'] = (fixtureIndex.bySource['post:rl-from-mdp-to-ppo'] || []).concat(['post:robotics-textbook-notes']);
+    fixtureIndex.explicit.push({ source: 'post:rl-from-mdp-to-ppo', target: 'post:ml-fundamentals-overview', via: 'wikilink' });
+    fixtureIndex.byTarget['post:ml-fundamentals-overview'] = ['post:rl-from-mdp-to-ppo'];
+    fixtureIndex.bySource['post:rl-from-mdp-to-ppo'] = (fixtureIndex.bySource['post:rl-from-mdp-to-ppo'] || []).concat(['post:ml-fundamentals-overview']);
     server.state.overrides['/data/content-links.json'] = JSON.stringify(fixtureIndex);
-    const s11 = await newSession(browser, base, { route: '/post/robotics-textbook-notes' });
+    const s11 = await newSession(browser, base, { route: '/post/ml-fundamentals-overview' });
     const p11 = s11.page;
     await p11.waitForSelector('.backlinks:not([hidden])', { timeout: 30000 });
     const r11 = await p11.evaluate(() => ({
@@ -325,7 +325,7 @@ const clickNode = (page, key) => page.evaluate(k => {
 
     // ---------------------------------------------------------------- R12 降级
     server.state.faults['/data/content-links.json'] = 500;
-    const s12 = await newSession(browser, base, { route: '/post/robotics-textbook-notes' });
+    const s12 = await newSession(browser, base, { route: '/post/ml-fundamentals-overview' });
     await sleep(800);
     const r12 = await s12.page.evaluate(() => ({
       body: !!document.querySelector('.article-detail-body'),

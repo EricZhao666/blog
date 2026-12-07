@@ -11,6 +11,126 @@
 
 const POSTS = [
   {
+    id: 'robot-trajectory-time-parameterization',
+    title: '机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '运动控制', '机械臂'],
+    excerpt: '从五次多项式的闭式峰值到 TOPP-RA 的可达性分析与 Ruckig 的即时生成，说明约束来源与退化情形。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 7,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-sampling-based-motion-planning',
+    title: 'PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '算法', '机械臂'],
+    excerpt: '按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 5,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-rigid-body-dynamics-algorithms',
+    title: '机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA',
+    date: '2026-12-07',
+    tags: ['机器人', '动力学', '数学', '机械臂'],
+    excerpt: '对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 4,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-optimization-based-motion-planning',
+    title: 'CHOMP、STOMP、TrajOpt 与优化式运动规划',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '优化', '机械臂'],
+    excerpt: '比较协变梯度、随机探索与序列凸优化三条路线，给出信赖域与碰撞回退的实现骨架。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 6,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-operational-space-impedance-control',
+    title: '操作空间控制、混合位置力控制、阻抗与导纳控制的进阶工程应用',
+    date: '2026-12-07',
+    tags: ['机器人', '运动控制', '力控', '机械臂'],
+    excerpt: '以末端动力学矩阵统一运动与力控制，说明选择矩阵、阻抗参数整定与接触稳定性的工程边界。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 11,
+    readingMinutes: 5
+  },
+  {
+    id: 'robot-motion-planning-control-panorama',
+    title: '机器人运动规划与控制技术全景',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '运动控制', '机械臂'],
+    excerpt: '从目标位姿到关节执行的五层链路，按运动学、动力学、规划、轨迹与控制的依赖关系给出选型顺序。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 1,
+    readingMinutes: 5
+  },
+  {
+    id: 'robot-motion-planning-control-case',
+    title: '从目标位姿到机器人执行的端到端规划控制案例',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '运动控制', '工程实践'],
+    excerpt: '在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 12,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-lqr-ilqr-ddp-mpc',
+    title: 'LQR、iLQR、DDP 与模型预测控制',
+    date: '2026-12-07',
+    tags: ['机器人', '运动控制', '优化', '数学'],
+    excerpt: '从 Riccati 递推到 iLQR 线性化与带控制约束的 DDP，再讨论 MPC 的终端项与实时性手段。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 10,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-lie-groups-se3-kinematics',
+    title: 'SO(3)、SE(3)、李群李代数与机器人空间运动学',
+    date: '2026-12-07',
+    tags: ['机器人', '数学', '运动学', '机械臂'],
+    excerpt: '确定位姿的表示、复合、求逆与微分约定，给出指数与对数映射在零角与平角处的分支处理。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 2,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-joint-servo-disturbance-compensation',
+    title: '机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿',
+    date: '2026-12-07',
+    tags: ['机器人', '运动控制', '机械臂', 'PID'],
+    excerpt: '按反馈、前馈与扰动补偿三层组织伺服设计，给出按关节惯量设定增益的公式与验证清单。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 9,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-inverse-kinematics-jacobian-singularity',
+    title: '机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制',
+    date: '2026-12-07',
+    tags: ['机器人', '运动学', '机械臂', '数学'],
+    excerpt: '解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 3,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-collision-detection-realtime-planning',
+    title: '机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '算法', '机械臂'],
+    excerpt: '区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 8,
+    readingMinutes: 6
+  },
+  {
     id: 'robot-policy-learning-roadmap',
     title: '机器人策略学习技术全景与学习路线',
     date: '2026-12-03',
@@ -18,7 +138,7 @@ const POSTS = [
     excerpt: '从观测、动作接口和监督信号选择 BC、生成式策略、强化学习或 VLA，以固定闭环协议串起本系列。',
     series: '机器人学习与策略训练系列',
     seriesOrder: 1,
-    readingMinutes: 4
+    readingMinutes: 5
   },
   {
     id: 'behavior-cloning-dagger-imitation',
@@ -527,4 +647,4 @@ const POSTS = [
 ];
 
 // 标签信息（自动从文章中提取，这里用于排序）
-const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉'];
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学'];

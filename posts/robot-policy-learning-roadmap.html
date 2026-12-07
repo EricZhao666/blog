@@ -59,7 +59,7 @@
         <h1 class="article-detail-title">机器人策略学习技术全景与学习路线</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月3日</span>
-          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">⏱ 5 分钟阅读</span>
           <span class="meta-item">📚 机器人学习与策略训练系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD">具身智能</a><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a></div>
         </div>
@@ -137,6 +137,7 @@ elapsed   n × Δt                              从观测锚点到执行经过�
 <li>用<a href="../posts/sim-to-real-randomization-system-identification.html" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">系统辨识</a>校准仿真，按<a href="../posts/robot-policy-inference-deployment.html" class="wikilink" data-wikilink="post:robot-policy-inference-deployment">实时部署</a>的时序协议验收，并跑通<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">端到端案例</a>。</li>
 </ol>
 <p><a href="../#/papers?kind=paper&amp;target=pub-robomimic-study-2021">Robomimic 离线示教研究</a>提供可隔离数据来源与策略架构的实验起点，<a href="../#/papers?kind=paper&amp;target=pub-lerobot-2026">LeRobot 论文</a>和<a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener noreferrer">官方实现</a>覆盖采集到部署。要对照传统抓取链路，可先读<a href="../posts/robot-perception-manipulation-panorama.html" class="wikilink" data-wikilink="post:robot-perception-manipulation-panorama">R2 感知与操作全景</a>并在<a href="../#/lab/robot-2r">二连杆运动学实验室</a>复查工作空间。</p>
+<p>学习策略最终要落到执行层：参考轨迹的生成见<a href="../posts/robot-trajectory-time-parameterization.html" class="wikilink" data-wikilink="post:robot-trajectory-time-parameterization">机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束</a>，底层伺服见<a href="../posts/robot-joint-servo-disturbance-compensation.html" class="wikilink" data-wikilink="post:robot-joint-servo-disturbance-compensation">机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿</a>，经典链路的端到端对照见<a href="../posts/robot-motion-planning-control-case.html" class="wikilink" data-wikilink="post:robot-motion-planning-control-case">从目标位姿到机器人执行的端到端规划控制案例</a>。</p>
 
       </div>
     </article>

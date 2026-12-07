@@ -115,3 +115,5 @@ trajectory = problem.solve()
 ## 延伸阅读
 
 - 视觉抓取中的 Pre-Grasp 与 MoveIt 2 规划链路：[[post:robot-visual-grasping-ur5-system-design|视觉抓取系统工程实践：UR5、固定相机与闭环执行]]
+
+- 采样式与优化式规划的完整对照：[[post:robot-sampling-based-motion-planning|PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法]]、[[post:robot-optimization-based-motion-planning|CHOMP、STOMP、TrajOpt 与优化式运动规划]]
