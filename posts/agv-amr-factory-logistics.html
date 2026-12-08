@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。">
+  <title>AGV、AMR 与工厂智能物流 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/agv-amr-factory-logistics.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="AGV、AMR 与工厂智能物流 · Eric's Notebook">
+  <meta property="og:description" content="从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/agv-amr-factory-logistics.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AGV、AMR 与工厂智能物流 · Eric's Notebook">
+  <meta name="twitter:description" content="从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AGV、AMR 与工厂智能物流","description":"从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"AGV, AMR, 智能物流, 调度规则, 载具管理","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/agv-amr-factory-logistics.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">AGV、AMR 与工厂智能物流</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/AGV">AGV</a><a class="tag" href="../#/tags/AMR">AMR</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E7%89%A9%E6%B5%81">智能物流</a><a class="tag" href="../#/tags/%E8%B0%83%E5%BA%A6%E8%A7%84%E5%88%99">调度规则</a><a class="tag" href="../#/tags/%E8%BD%BD%E5%85%B7%E7%AE%A1%E7%90%86">载具管理</a></div>
+        </div>
+        <p class="course-notes-summary">从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>工厂物流的目标是让物料在正确的时间到达正确的工位，同时不把在制品堆满通道。AGV（自动导引车）沿固定路径运行，AMR（自主移动机器人）依靠地图与定位自主规划路径；两者在调度层面的差别远小于在导航层面的差别。本篇从车队规模、派车规则与死锁规避三个角度展开。</p>
+<h2>车队规模估算</h2>
+<p>把运输系统看作一个闭环：每台车完成一个"取货 → 运输 → 卸货 → 返回"的循环，平均循环时间为 <code>T_loop</code>。若系统需要每小时完成 <code>N</code> 次运输，则最少车辆数为：</p>
+<pre><code class="language-text">n_min = ceil( N * T_loop / 3600 )
+实际配置:  n = ceil( n_min / (1 - margin) )，margin 为可用率余量（充电、故障、拥堵），经验取 15%–25%
+Little 定律:  在途运输任务数 L = lambda * W，lambda 为任务到达率，W 为任务平均等待加运输时间
+</code></pre>
+<h2>派车规则</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>做法</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最近车辆（NV）</td>
+<td>把任务分配给距取货点最近的车</td>
+<td>任务密集、路径短</td>
+</tr>
+<tr>
+<td>最短等待（MW）</td>
+<td>优先执行等待时间最长的任务</td>
+<td>公平性要求高</td>
+</tr>
+<tr>
+<td>缺料优先（SR）</td>
+<td>优先服务即将缺料的工位</td>
+<td>缓存小、缺料代价高</td>
+</tr>
+<tr>
+<td>组合打分</td>
+<td>距离、等待、缺料风险加权</td>
+<td>需要调参</td>
+</tr>
+</tbody></table></div>
+<p><a href="../#/papers?kind=paper&amp;target=pub-vis-agv-survey-2006">Vis 2006</a> 对 AGV 系统的设计与控制做了系统综述；<a href="../#/papers?kind=paper&amp;target=pub-li-drl-agv-jsp-2025">Li 2025</a> 则展示了深度强化学习在带 AGV 运输的作业车间调度中的应用。</p>
+<h2>用 Python 估算车队规模与运输能力</h2>
+<pre><code class="language-python">import math
+
+def fleet_size(tasks_per_hour, loop_s, margin=0.2):
+    n_min = tasks_per_hour * loop_s / 3600.0
+    return math.ceil(n_min / (1.0 - margin)), n_min
+
+def loop_time(pick_s, travel_m, speed_mps, drop_s):
+    return pick_s + travel_m / speed_mps + drop_s + travel_m / speed_mps   # 含空程返回
+
+loop = loop_time(8.0, 60.0, 1.5, 8.0)        # 单程 60 m，速度 1.5 m/s
+print('loop %.0f s' % loop)
+for n in (30, 60, 90):
+    print(n, 'tasks/h -&gt; fleet', fleet_size(n, loop))
+# 30 -&gt; (3, 2.5)；60 -&gt; (6, 5.0)；90 -&gt; (9, 7.5)
+</code></pre>
+<p>这段代码忽略了多车路径冲突与充电策略，只能作为初始估算；精确值需要离散事件仿真，这正是第 12 篇综合案例要做的事。</p>
+<h2>死锁与拥堵</h2>
+<p>多车系统最常见的故障不是撞车，而是死锁：两台车互相等待对方让路。工程做法包括：</p>
+<ul>
+<li>单向环路或主通道设计，减少对向会车；</li>
+<li>路口预约（路口资源互斥）；</li>
+<li>任务分配时避开已被占用的站台。</li>
+</ul>
+<p>站内 <a href="../#/lab/agv-scheduling">AGV 调度实验室</a>把这些规则做成了可交互的离散事件仿真。</p>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>电池与充电</strong>：充电时间会占用可用率，换电站位置会改变循环时间。</li>
+<li><strong>定位失效</strong>：AMR 在动态环境中丢失定位，需要重定位策略与安全停车。</li>
+<li><strong>地图更新</strong>：产线改造后地图失效，需版本化管理。</li>
+<li><strong>人与车混行</strong>：安全靠区域扫描与限速，不靠"车会躲"。</li>
+</ul>
+<h2>对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>柔性</th>
+<th>节拍</th>
+<th>成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>传送带</td>
+<td>低</td>
+<td>极高</td>
+<td>中（长距离高）</td>
+</tr>
+<tr>
+<td>AGV（固定路径）</td>
+<td>中</td>
+<td>中</td>
+<td>中</td>
+</tr>
+<tr>
+<td>AMR（自主导航）</td>
+<td>高</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>人工叉车</td>
+<td>高</td>
+<td>低</td>
+<td>低（人力成本高）</td>
+</tr>
+</tbody></table></div>
+<h2>与 R1–R5 的关联</h2>
+<ul>
+<li><a href="../posts/nav2-behavior-tree-navigation.html" class="wikilink" data-wikilink="post:nav2-behavior-tree-navigation">Nav2 行为树导航</a>是 AMR 导航栈的软件落点。</li>
+<li><a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时规划</a>对应动态避障。</li>
+<li>本篇的车队规模估算会在第 12 篇的联合仿真里被实际检验。</li>
+</ul>
+<h2>小结</h2>
+<p>物流调度先用 Little 定律估车队，再用派车规则决定任务分配，最后用路径与路口设计避免死锁；这三层分别对应容量、策略与安全。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <span class="post-nav-item post-nav-empty"></span>
+      <a class="post-nav-item post-nav-next" href="equipment-health-fault-diagnosis-predictive-maintenance.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">设备健康管理、故障诊断与预测性维护</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/agv-amr-factory-logistics">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -63,3 +63,6 @@ Brax、Dojo、ADD 等可微引擎让接触动力学可求梯度，用于基于�
 - 论文：[接触 LCP](#/papers?kind=paper&target=pub-anitescu-potra-1997)、[隐式时间步进](#/papers?kind=paper&target=pub-stewart-trinkle-2000)、[MuJoCo](#/papers?kind=paper&target=pub-todorov-mujoco-2012)。可微引擎 Brax/Dojo/ADD 仅作方向性提及，未纳入本批论文库。
 - 官方：[MuJoCo Computation](https://mujoco.readthedocs.io/en/stable/computation/index.html)。
 - 动力学算法见[[post:robot-rigid-body-dynamics-algorithms|刚体动力学]]；平台见[[post:gazebo-mujoco-isaac-sim-comparison|仿真平台]]；碰撞检测见[[post:robot-collision-detection-realtime-planning|碰撞检测]]；力控见[[post:force-compliance-control|力控柔顺]]。
+
+## 离散事件仿真延伸
+连续时间物理仿真之外，产线级问题用离散事件仿真更合适，见[[post:industrial-digital-twin-discrete-event-simulation|工业数字孪生与离散事件仿真]]。

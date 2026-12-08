@@ -66,3 +66,6 @@ R2 讲视觉感知与抓取，R3 讲策略学习与部署，R4 讲运动规划�
 - 课程[机器人与自动化 (CS422)](#/course/%E6%9C%AC%E7%A7%91%E8%AF%BE%E7%A8%8B%7C%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96-(CS422))。
 - 已有[[post:industrial-protocols-notes|工业协议笔记]]给出产线通信背景，[[post:robot-policy-inference-deployment|策略推理部署]]给出学习模型的部署视角。
 - 本系列后续依次是[[post:ros2-dds-qos-communication|ROS 2 通信机制]]、[[post:ros2-executor-lifecycle-concurrency|执行机制]]、[[post:urdf-xacro-srdf-tf2-model|模型描述]]、[[post:moveit2-planning-scene-execution|MoveIt 2]]、[[post:ros2-control-hardware-interface|ros2_control]]、[[post:gazebo-mujoco-isaac-sim-comparison|仿真平台]]、[[post:robot-simulation-physics-engines|物理引擎]]、[[post:nav2-behavior-tree-navigation|Nav2 导航]]、[[post:robot-realtime-deployment|实时部署]]、[[post:robot-testing-rosbag2-diagnostics|测试诊断]]，最后用[[post:robot-software-engineering-case|综合工程案例]]跑通整条链路。
+
+## 工业控制延伸
+机器人软件之外，工作站与产线依赖 PLC、状态机与工业协议，见[[post:plc-state-machine-industrial-control|PLC、状态机与工业控制系统]]与[[post:industrial-protocols-it-ot-convergence|工业通信协议与 IT/OT 融合]]。

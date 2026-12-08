@@ -69,3 +69,6 @@ liveliness QoS：检测发布方失联
 - 论文：[ROSDiscover](#/papers?kind=paper&target=pub-timperley-rosdiscover-2022)、[HAROS](#/papers?kind=paper&target=pub-santos-haros-2021)、[RoboChart](#/papers?kind=paper&target=pub-miyazawa-robochart-2019)、[SOTER](#/papers?kind=paper&target=pub-desai-soter-2019)、[ros2_tracing](#/papers?kind=paper&target=pub-bedard-ros2tracing-2022)。
 - 官方：[rosbag2](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)、[diagnostics](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Testing/Testing-Main.html)。
 - 实时追踪见[[post:robot-realtime-deployment|实时部署]]；综合故障案例见[[post:robot-software-engineering-case|工程案例]]；学习系统评测见[[post:evaluating-vla-benchmarks-generalization-real-robot|VLA 评测]]。
+
+## 预测性维护延伸
+软件侧的诊断与设备侧的健康管理是同一问题的两面，见[[post:equipment-health-fault-diagnosis-predictive-maintenance|设备健康管理、故障诊断与预测性维护]]。

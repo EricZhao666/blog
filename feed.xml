@@ -5,7 +5,91 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 01:04:05 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:56:47 +0000</lastBuildDate>
+    <item>
+      <title>智能制造综合工程实践：生产、物流、质量与调度联合仿真</title>
+      <link>https://ericzhao666.github.io/blog/#/post/smart-manufacturing-joint-simulation-case</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/smart-manufacturing-joint-simulation-case</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。</description>
+    </item>
+    <item>
+      <title>工业 AI 生产闭环控制与优化</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-ai-closed-loop-process-optimization</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-ai-closed-loop-process-optimization</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从 PID 整定与响应时间预算出发，说明贝叶斯优化与强化学习在过程优化中的位置，并给出 SIMC 整定与期望改进量计算的 Python 示例。</description>
+    </item>
+    <item>
+      <title>设备健康管理、故障诊断与预测性维护</title>
+      <link>https://ericzhao666.github.io/blog/#/post/equipment-health-fault-diagnosis-predictive-maintenance</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/equipment-health-fault-diagnosis-predictive-maintenance</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。</description>
+    </item>
+    <item>
+      <title>工业数字孪生与离散事件仿真</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-digital-twin-discrete-event-simulation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-digital-twin-discrete-event-simulation</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。</description>
+    </item>
+    <item>
+      <title>生产调度、资源分配与组合优化</title>
+      <link>https://ericzhao666.github.io/blog/#/post/production-scheduling-resource-allocation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/production-scheduling-resource-allocation</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从 Graham 等人的 α|β|γ 记号出发，对比派工规则、精确算法（约翰逊法则与整数规划）和强化学习调度，说明何时该用哪种方法。</description>
+    </item>
+    <item>
+      <title>AGV、AMR 与工厂智能物流</title>
+      <link>https://ericzhao666.github.io/blog/#/post/agv-amr-factory-logistics</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/agv-amr-factory-logistics</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。</description>
+    </item>
+    <item>
+      <title>工业 AI 缺陷检测、异常检测与质量预测</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-ai-defect-detection-quality-prediction</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-ai-defect-detection-quality-prediction</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。</description>
+    </item>
+    <item>
+      <title>工业机器视觉、标定与精密检测</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-machine-vision-calibration-inspection</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-machine-vision-calibration-inspection</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。</description>
+    </item>
+    <item>
+      <title>工业通信协议与 IT/OT 融合</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-protocols-it-ot-convergence</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-protocols-it-ot-convergence</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。</description>
+    </item>
+    <item>
+      <title>PLC、状态机与工业控制系统</title>
+      <link>https://ericzhao666.github.io/blog/#/post/plc-state-machine-industrial-control</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/plc-state-machine-industrial-control</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从 PLC 扫描周期、IEC 61131-3 五种编程语言与确定性出发，用结构化文本实现一个可恢复、可拒绝过期命令的工位状态机，并说明响应时间预算与常见故障模式。</description>
+    </item>
+    <item>
+      <title>工业机器人工作站、末端执行器与产线集成</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robot-workstation-end-effector-line-integration</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robot-workstation-end-effector-line-integration</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从负载与惯量校核、TCP 与手眼标定、抓取力预算到节拍预算与安全接口，说明一个机器人工作站如何从机械选型走到可运行的产线单元。</description>
+    </item>
+    <item>
+      <title>工业机器人与智能制造技术全景</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-robot-smart-manufacturing-panorama</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-robot-smart-manufacturing-panorama</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。</description>
+    </item>
     <item>
       <title>从感知输入到规划、执行和监控的机器人软件综合工程案例</title>
       <link>https://ericzhao666.github.io/blog/#/post/robot-software-engineering-case</link>

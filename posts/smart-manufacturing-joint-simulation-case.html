@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。">
+  <title>智能制造综合工程实践：生产、物流、质量与调度联合仿真 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/smart-manufacturing-joint-simulation-case.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="智能制造综合工程实践：生产、物流、质量与调度联合仿真 · Eric's Notebook">
+  <meta property="og:description" content="用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/smart-manufacturing-joint-simulation-case.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="智能制造综合工程实践：生产、物流、质量与调度联合仿真 · Eric's Notebook">
+  <meta name="twitter:description" content="用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"智能制造综合工程实践：生产、物流、质量与调度联合仿真","description":"用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"综合案例, 离散事件仿真, 调度对比, 可靠性断言, 智能制造","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/smart-manufacturing-joint-simulation-case.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">智能制造综合工程实践：生产、物流、质量与调度联合仿真</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 5 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F">离散事件仿真</a><a class="tag" href="../#/tags/%E8%B0%83%E5%BA%A6%E5%AF%B9%E6%AF%94">调度对比</a><a class="tag" href="../#/tags/%E5%8F%AF%E9%9D%A0%E6%80%A7%E6%96%AD%E8%A8%80">可靠性断言</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a></div>
+        </div>
+        <p class="course-notes-summary">用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>这是 R6 的收尾案例：一个四工位、两台搬运设备、有限缓存与载具回收的合成产线，用 Python 标准库实现离散事件仿真，对比 FIFO 基线与动态调度。所有输入都是公开构造的合成数据，不接入任何真实 PLC、数据库或工厂网络；文中的数字是<strong>实际运行</strong>得到的，但结论只在本文的合成系统内成立，不代表经过现场验证的工业方案。</p>
+<h2>系统与策略</h2>
+<pre><code class="language-text">原料库 ─▶ [B1] WS1 ─(搬运)─▶ [B2] WS2 ─(搬运)─▶ [B3] WS3 ─(搬运)─▶ [B4] WS4(检测)
+                                                                                 ├─ OK    ─▶ 成品库
+                                                                                 ├─ NG(1) ─▶ 回 [B2] 返修一次
+                                                                                 └─ NG(2) ─▶ 报废区
+</code></pre>
+<ul>
+<li>工位 WS1–WS4 串联，加工时间服从对数正态分布；WS4 完成质量检测。</li>
+<li>缓存 B1–B4 容量有限；工位加工完成后零件压在出料口，堵塞工位直到被取走。</li>
+<li>6 个载具；原料必须装上空载具才能被搬运；成品与报废卸料后空载具回收到原料库。</li>
+<li>2 台搬运设备，每次只执行一个任务（移动、装载 8 s、移动、卸载 8 s）。</li>
+<li><strong>FIFO 基线</strong>：按请求创建时刻先到先服务。</li>
+<li><strong>动态调度</strong>：按缺料风险、源缓存堵塞风险、等待时间与运输距离加权打分，选择最优的设备与请求组合。</li>
+</ul>
+<h2>实验设计</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常</td>
+<td>基础参数（到达间隔均值 220 s）</td>
+</tr>
+<tr>
+<td>负载波动</td>
+<td>到达间隔按 1 小时周期在前 1/3 时间取 90 s、其余取 400 s</td>
+</tr>
+<tr>
+<td>物料延迟</td>
+<td>订单物料在到达后 1800 s 才可用</td>
+</tr>
+<tr>
+<td>设备故障</td>
+<td>工位故障率 1/2400 s、MTTR 600 s；搬运设备故障率 1/3600 s</td>
+</tr>
+<tr>
+<td>质量异常</td>
+<td>NG 率 0.25（基础 0.03）</td>
+</tr>
+<tr>
+<td>资源紧张</td>
+<td>1 台搬运设备、4 个载具、缓存 2/1/1/1</td>
+</tr>
+</tbody></table></div>
+<p>10 个固定种子（<code>20261208</code>–<code>20261217</code>），6 工况 × 10 种子 × 2 策略 = 120 次运行。两种策略共享<strong>完全相同</strong>的订单、加工时间、质量随机数与故障区间，它们由种子预先生成，与策略无关。</p>
+<h2>结果（10 个种子均值）</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th>策略</th>
+<th>合格品/8h</th>
+<th>平均等待 s</th>
+<th>未完成</th>
+<th>缺料 s</th>
+<th>堵塞 s</th>
+<th>搬运利用率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常</td>
+<td>FIFO</td>
+<td>107.3</td>
+<td>2724</td>
+<td>24.0</td>
+<td>31879</td>
+<td>30933</td>
+<td>0.79</td>
+</tr>
+<tr>
+<td>正常</td>
+<td>动态</td>
+<td>114.2</td>
+<td>1993</td>
+<td>17.1</td>
+<td>29670</td>
+<td>30265</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>负载波动</td>
+<td>FIFO</td>
+<td>112.6</td>
+<td>4002</td>
+<td>31.1</td>
+<td>29285</td>
+<td>31720</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>负载波动</td>
+<td>动态</td>
+<td>120.6</td>
+<td>3222</td>
+<td>23.1</td>
+<td>25510</td>
+<td>32004</td>
+<td>0.81</td>
+</tr>
+<tr>
+<td>设备故障</td>
+<td>FIFO</td>
+<td>73.2</td>
+<td>6499</td>
+<td>56.6</td>
+<td>33133</td>
+<td>29366</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>设备故障</td>
+<td>动态</td>
+<td>76.4</td>
+<td>6148</td>
+<td>53.4</td>
+<td>32382</td>
+<td>28654</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>质量异常</td>
+<td>FIFO</td>
+<td>92.1</td>
+<td>4204</td>
+<td>36.5</td>
+<td>31841</td>
+<td>28554</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>质量异常</td>
+<td>动态</td>
+<td>97.0</td>
+<td>3652</td>
+<td>31.4</td>
+<td>29499</td>
+<td>28271</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>资源紧张</td>
+<td>FIFO</td>
+<td>57.3</td>
+<td>8097</td>
+<td>71.5</td>
+<td>43118</td>
+<td>42217</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>资源紧张</td>
+<td>动态</td>
+<td>66.0</td>
+<td>7142</td>
+<td>62.8</td>
+<td>43646</td>
+<td>37805</td>
+<td>0.94</td>
+</tr>
+</tbody></table></div>
+<p>完整数据（含标准差、物料延迟工况与逐次运行明细）见案例目录下的 <code>r6_case_summary.csv</code> 与 <code>r6_case_results.csv</code>。</p>
+<h3>反例：动态策略不是处处占优</h3>
+<p>在资源紧张工况下，动态策略的合格品吞吐比 FIFO 高 15%，堵塞时间从 42217 s 降到 37805 s，但<strong>缺料停机时间反而增加</strong>（43118 s → 43646 s）。原因是单台设备优先服务最空的目的缓存时，空驶距离变长，运输周期随之变长。这说明动态调度的收益来自缓解堵塞，而不是消除缺料；如果把 KPI 定为缺料停机，这个策略就是退步。</p>
+<h3>未完成任务如实报告</h3>
+<p>在资源紧张与设备故障工况下，完成率只有 45%–59%。仿真结束时仍在系统内的在制件与在途件计入 <code>unfinished</code>，不视为完成，也不因仿真到达 8 小时而判定成功。</p>
+<h2>可靠性断言</h2>
+<p>每次运行结束时，仿真器校验：缓存不超容量且预留计数不为负；零件与载具数量守恒；同一设备不执行冲突任务；同一任务不重复完成；故障工位不开始加工；搬运设备修复后过期任务被取消而不执行；NG 不计入合格品；每个订单都有可追踪的最终状态。120 次运行硬约束违规为 0，同输入重跑结果字节级一致。</p>
+<h2>复现</h2>
+<pre><code class="language-bash">python docs/content/robotics-r6/case/r6_manufacturing_case.py --outdir /tmp/r6-case
+</code></pre>
+<p>案例源码、README、JSON 结果、CSV 明细与汇总、SVG 图表都在 <code>docs/content/robotics-r6/case/</code>；与<a href="../posts/robot-software-engineering-case.html" class="wikilink" data-wikilink="post:robot-software-engineering-case">机器人软件综合工程案例</a>相比，本案例把重心从软件故障恢复转到产线物流与调度的资源竞争。相关方法分别来自 <a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与组合优化</a>、<a href="../posts/industrial-digital-twin-discrete-event-simulation.html" class="wikilink" data-wikilink="post:industrial-digital-twin-discrete-event-simulation">数字孪生与离散事件仿真</a>、<a href="../posts/agv-amr-factory-logistics.html" class="wikilink" data-wikilink="post:agv-amr-factory-logistics">AGV、AMR 与工厂智能物流</a> 与 <a href="../posts/industrial-ai-defect-detection-quality-prediction.html" class="wikilink" data-wikilink="post:industrial-ai-defect-detection-quality-prediction">缺陷检测与质量预测</a>；<a href="../#/papers?kind=paper&amp;target=pub-panwalkar-scheduling-rules-1977">Panwalkar 1977</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-grieves-digital-twin-2017">Grieves 2017</a> 分别是调度规则与数字孪生的背景文献。</p>
+<h2>小结</h2>
+<p>这个案例的目的不是证明某种调度更优，而是展示如何把产线、物流、质量与调度放进同一个可复现的仿真，并用断言保证结果可信。动态策略在本系统中提高了吞吐，但在缺料指标上出现了退步，这类反例应当与正例一起报告。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-workstation-end-effector-line-integration.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业机器人工作站、末端执行器与产线集成</span></a>
+      <a class="post-nav-item post-nav-next" href="gazebo-mujoco-isaac-sim-comparison.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">Gazebo、MuJoCo、Isaac Sim 与 Isaac Lab 仿真平台对比</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/smart-manufacturing-joint-simulation-case">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

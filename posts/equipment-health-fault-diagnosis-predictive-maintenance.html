@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。">
+  <title>设备健康管理、故障诊断与预测性维护 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/equipment-health-fault-diagnosis-predictive-maintenance.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="设备健康管理、故障诊断与预测性维护 · Eric's Notebook">
+  <meta property="og:description" content="从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/equipment-health-fault-diagnosis-predictive-maintenance.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="设备健康管理、故障诊断与预测性维护 · Eric's Notebook">
+  <meta name="twitter:description" content="从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"设备健康管理、故障诊断与预测性维护","description":"从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"预测性维护, 故障诊断, 剩余寿命, 振动分析, C-MAPSS","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/equipment-health-fault-diagnosis-predictive-maintenance.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">设备健康管理、故障诊断与预测性维护</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E9%A2%84%E6%B5%8B%E6%80%A7%E7%BB%B4%E6%8A%A4">预测性维护</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">故障诊断</a><a class="tag" href="../#/tags/%E5%89%A9%E4%BD%99%E5%AF%BF%E5%91%BD">剩余寿命</a><a class="tag" href="../#/tags/%E6%8C%AF%E5%8A%A8%E5%88%86%E6%9E%90">振动分析</a><a class="tag" href="../#/tags/C-MAPSS">C-MAPSS</a></div>
+        </div>
+        <p class="course-notes-summary">从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>设备维护有三种模式：坏了再修（事后）、按日历换（定期）、按状态修（预测性）。预测性维护的目标是在故障发生前以最小代价干预，它由两部分组成：诊断（现在是什么状态）与预测（还能用多久）。本篇从振动信号出发解释这两个问题。</p>
+<h2>故障诊断：特征频率</h2>
+<p>滚动轴承的局部缺陷会在振动频谱中产生特征频率，它们由轴承几何与转速决定：</p>
+<pre><code class="language-text">BPFO = n/2 * (1 - d/D * cos(alpha)) * f_r      外圈
+BPFI = n/2 * (1 + d/D * cos(alpha)) * f_r      内圈
+BSF  = D/(2d) * (1 - (d/D * cos(alpha))^2) * f_r   滚动体
+FTF  = 1/2 * (1 - d/D * cos(alpha)) * f_r      保持架
+</code></pre>
+<p>其中 <code>n</code> 为滚动体数，<code>d</code> 为滚动体直径，<code>D</code> 为节圆直径，<code>alpha</code> 为接触角，<code>f_r</code> 为轴转频。诊断的流程是：采样 → 去趋势 → 频谱或包络谱 → 与特征频率比对 → 判定故障部位。</p>
+<h2>剩余寿命预测</h2>
+<p>剩余寿命（RUL）预测在健康指标基础上建立退化模型：</p>
+<pre><code class="language-text">健康指标 HI(t)   : RMS、峭度、频带能量比或模型输出的异常得分
+退化模型         : HI(t) = HI(0) + k * t^p + noise        （经验退化曲线）
+RUL(t) = t_fail - t，其中 t_fail 为 HI 首次超过阈值的时刻
+误差指标         : score = sum(exp(-d_i/13) - 1) 或 RMSE，d_i = RUL_pred - RUL_true
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-saxena-cmapss-2008">Saxena 2008</a> 构建的 C-MAPSS 涡扇发动机仿真数据是 RUL 预测最常用的公开基准；<a href="../#/papers?kind=paper&amp;target=pub-lee-phm-rotary-2014">Lee 2014</a> 系统综述了旋转机械 PHM 的方法与流程；<a href="../#/papers?kind=paper&amp;target=pub-lei-rul-review-2018">Lei 2018</a> 从数据采集到 RUL 预测做了更完整的梳理。</p>
+<h2>用 Python 计算健康指标与特征频率</h2>
+<pre><code class="language-python">import math
+import numpy as np
+
+def bearing_freqs(n, d, D, alpha_deg, rpm):
+    c = math.cos(math.radians(alpha_deg))
+    fr = rpm / 60.0
+    return {'BPFO': n / 2 * (1 - d / D * c) * fr,
+            'BPFI': n / 2 * (1 + d / D * c) * fr,
+            'BSF': D / (2 * d) * (1 - (d / D * c) ** 2) * fr,
+            'FTF': 0.5 * (1 - d / D * c) * fr}
+
+def health(x):
+    x = x - x.mean()
+    rms = math.sqrt((x ** 2).mean())
+    kurt = ((x - x.mean()) ** 4).mean() / (x.std() ** 4 + 1e-12)
+    return rms, kurt
+
+print(bearing_freqs(n=9, d=7.94, D=39.04, alpha_deg=0, rpm=1800))   # 示例轴承参数
+rng = np.random.default_rng(0)
+print('healthy', health(rng.normal(size=4096)))
+print('worn   ', health(np.r_[rng.normal(size=4000), rng.normal(loc=6, size=96)]))   # 周期性冲击
+</code></pre>
+<p>加入周期性冲击后峭度显著上升而 RMS 变化较小，这正是为什么峭度对早期局部缺陷更敏感。</p>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>变工况</strong>：转速与负载变化会移动特征频率，需要阶次分析或转速跟踪。</li>
+<li><strong>传感器安装</strong>：加速度计安装位置与耦合方式会改变频谱，换传感器必须重新建立基线。</li>
+<li><strong>数据不平衡</strong>：故障样本远少于正常样本，评估必须用召回率与误报率，而不是准确率。</li>
+<li><strong>阈值依赖经验</strong>：退化模型的失效阈值往往来自历史事故，没有事故就没有标签。</li>
+</ul>
+<h2>方法对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>需要故障样本</th>
+<th>可解释性</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>特征频率与包络分析</td>
+<td>否</td>
+<td>高</td>
+<td>轴承、齿轮等旋转机械</td>
+</tr>
+<tr>
+<td>统计指标与控制图</td>
+<td>否</td>
+<td>中</td>
+<td>通用趋势监控</td>
+</tr>
+<tr>
+<td>监督回归预测 RUL</td>
+<td>是</td>
+<td>低</td>
+<td>有退化标签的部件</td>
+</tr>
+<tr>
+<td>相似度与健康管理</td>
+<td>少量</td>
+<td>中</td>
+<td>多机组运行数据</td>
+</tr>
+</tbody></table></div>
+<h2>与 R1–R5 的关联</h2>
+<ul>
+<li>站内 <a href="../#/lab/kalman-filter">卡尔曼滤波实验室</a>给出了退化状态估计的基础工具。</li>
+<li><a href="../posts/industrial-digital-twin-discrete-event-simulation.html" class="wikilink" data-wikilink="post:industrial-digital-twin-discrete-event-simulation">工业数字孪生与离散事件仿真</a>把预测结果接到产线仿真。</li>
+<li><a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">机器人系统测试与诊断</a>是软件侧的健康管理对照。</li>
+</ul>
+<h2>小结</h2>
+<p>诊断回答"哪里坏了"，预测回答"还能用多久"；前者依赖特征频率与包络分析，后者依赖退化模型与阈值，两者都必须在变工况下验证。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="agv-amr-factory-logistics.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">AGV、AMR 与工厂智能物流</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-ai-closed-loop-process-optimization.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业 AI 生产闭环控制与优化</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/equipment-health-fault-diagnosis-predictive-maintenance">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

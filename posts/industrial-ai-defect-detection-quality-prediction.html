@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。">
+  <title>工业 AI 缺陷检测、异常检测与质量预测 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-ai-defect-detection-quality-prediction.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业 AI 缺陷检测、异常检测与质量预测 · Eric's Notebook">
+  <meta property="og:description" content="从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-ai-defect-detection-quality-prediction.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业 AI 缺陷检测、异常检测与质量预测 · Eric's Notebook">
+  <meta name="twitter:description" content="从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业 AI 缺陷检测、异常检测与质量预测","description":"从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"缺陷检测, 异常检测, 质量预测, PatchCore, SPC","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-ai-defect-detection-quality-prediction.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业 AI 缺陷检测、异常检测与质量预测</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%BC%BA%E9%99%B7%E6%A3%80%E6%B5%8B">缺陷检测</a><a class="tag" href="../#/tags/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B">异常检测</a><a class="tag" href="../#/tags/%E8%B4%A8%E9%87%8F%E9%A2%84%E6%B5%8B">质量预测</a><a class="tag" href="../#/tags/PatchCore">PatchCore</a><a class="tag" href="../#/tags/SPC">SPC</a></div>
+        </div>
+        <p class="course-notes-summary">从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>工业缺陷检测的难点不是模型不够大，而是缺陷样本太少、缺陷形态会变、标注成本高。因此工程上把问题分成两类：有足够缺陷样本时做监督分割；几乎没有缺陷样本时做"只学习正常样本"的异常检测。本篇覆盖两条路径，并把结果接到质量预测。</p>
+<h2>监督分割：样本足够时</h2>
+<pre><code class="language-text">输入图像 X -&gt; 编码器 -&gt; 解码器 -&gt; 像素级缺陷概率 P(defect | x_i)
+损失:  L = - sum_i [ y_i log p_i + (1 - y_i) log (1 - p_i) ] / N
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-tabernik-segmentation-defect-2020">Tabernik 2020</a> 的方法通过分割网络减少了对大量标注的依赖；但即便如此，工业数据仍需要在<strong>每类缺陷</strong>上收集足够样本，否则召回率无法保证。</p>
+<h2>无监督异常检测：只学习正常样本</h2>
+<pre><code class="language-text">特征提取:  z_i = phi(x_i)            （预训练网络中间层特征）
+记忆库:    M = { z : z 来自正常样本 }
+异常得分:  s(x) = min_{m in M} || phi(x) - m ||^2
+阈值:      s(x) &gt; tau  -&gt; 判为异常
+</code></pre>
+<p>这就是 PatchCore 的核心：用局部感知的 patch 特征建立记忆库，再用核心集采样压缩记忆库规模。<a href="../#/papers?kind=paper&amp;target=pub-roth-patchcore-2022">Roth 2022</a> 在 MVTec AD 上验证了这种简单方法的精度。更早的<a href="../#/papers?kind=paper&amp;target=pub-scholkopf-ocsvm-2001">Schölkopf 2001</a> 用单类 SVM 估计高维分布的支撑集，是同一思想的核方法版本。</p>
+<h2>用 Python 实现一个最小异常检测器</h2>
+<pre><code class="language-python">import numpy as np
+
+def patch_scores(train_features, test_features, k=1):
+    """train_features: (N, D) 正常样本特征；test_features: (M, D) 待测样本特征。"""
+    scores = []
+    for z in test_features:
+        d = np.linalg.norm(train_features - z, axis=1)
+        scores.append(np.sort(d)[:k].mean())     # 最近 k 个邻居的平均距离
+    return np.array(scores)
+
+rng = np.random.default_rng(0)
+normal = rng.normal(size=(500, 8))
+test = np.vstack([rng.normal(size=(50, 8)), rng.normal(loc=4.0, size=(5, 8))])
+s = patch_scores(normal, test)
+tau = np.quantile(patch_scores(normal, normal[:100]), 0.99)
+print('flagged:', int((s &gt; tau).sum()), 'of', len(s))   # 预期约 5 个异常被标出
+</code></pre>
+<p>这个示例省略了特征提取与图像 patch 处理，但保留了"距离 + 阈值"的结构。阈值 <code>tau</code> 的选择要在验证集上做，而不能用训练集的最小距离。</p>
+<h2>质量预测与统计过程控制</h2>
+<p>缺陷检测回答"这一件好不好"，质量预测回答"下一批会不会出问题"。多变量统计过程控制用主成分或偏最小二乘把高维过程变量投影到低维空间，再监控 Hotelling 统计量与平方预测误差：</p>
+<pre><code class="language-text">T^2 = x^T P Sigma^-1 P^T x        SPE = || x - P P^T x ||^2
+控制限由历史正常数据估计；超出控制限即报警。
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-macgregor-spc-multivariate-1995">MacGregor 1995</a> 是这一方向的经典综述。站内 <a href="../#/lab/spc-analysis">SPC 分析实验室</a>给出了单变量控制图的交互演示。</p>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>域偏移</strong>：换批次、换光源、换相机后模型失效，需要持续监控输入分布。</li>
+<li><strong>阈值漂移</strong>：异常得分分布随产品变化，固定阈值会误报或漏报。</li>
+<li><strong>标注偏差</strong>：人工标注不一致会让"监督"模型学习标注者的习惯而不是缺陷本身。</li>
+<li><strong>可解释性</strong>：产线需要知道"为什么判 NG"，热力图或缺陷区域是必要输出。</li>
+</ul>
+<h2>方法对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>需要缺陷样本</th>
+<th>优点</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>监督分割</td>
+<td>多</td>
+<td>精度高、可定位</td>
+<td>样本收集成本高</td>
+</tr>
+<tr>
+<td>单类 SVM 或自编码器</td>
+<td>否</td>
+<td>部署简单</td>
+<td>对复杂纹理误报高</td>
+</tr>
+<tr>
+<td>记忆库异常检测（PatchCore 类）</td>
+<td>否</td>
+<td>无需训练、可解释</td>
+<td>记忆库与推理开销随样本增长</td>
+</tr>
+<tr>
+<td>多变量 SPC</td>
+<td>否</td>
+<td>过程变量可直接使用</td>
+<td>对非线性过程建模不足</td>
+</tr>
+</tbody></table></div>
+<h2>与 R1–R5 的关联</h2>
+<ul>
+<li><a href="../posts/object-detection-yolo-to-grounding-dino.html" class="wikilink" data-wikilink="post:object-detection-yolo-to-grounding-dino">目标检测从 YOLO 到 Grounding DINO</a>覆盖通用检测器；工业缺陷需要针对小样本与高分辨率做适配。</li>
+<li><a href="../posts/segment-anything-sam-to-sam3.html" class="wikilink" data-wikilink="post:segment-anything-sam-to-sam3">SAM 系列</a>可用于半自动标注，降低缺陷标注成本。</li>
+<li><a href="../posts/robot-perception-manipulation-panorama.html" class="wikilink" data-wikilink="post:robot-perception-manipulation-panorama">感知与操作全景</a>把视觉放在机器人系统的上游。</li>
+</ul>
+<h2>小结</h2>
+<p>工业缺陷检测应优先问"有没有缺陷样本"，再决定用监督分割还是无监督异常检测；质量预测把检测前移到过程变量，用统计控制图降低事后报废。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-ai-closed-loop-process-optimization.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业 AI 生产闭环控制与优化</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-digital-twin-discrete-event-simulation.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业数字孪生与离散事件仿真</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-ai-defect-detection-quality-prediction">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

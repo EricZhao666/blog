@@ -63,3 +63,6 @@ Fallback
 - 官方：[Nav2 文档](https://docs.nav2.org/)、[Nav2 Concepts](https://docs.nav2.org/concepts/index.html)。
 - 论文：[Marathon 2/Nav2](#/papers?kind=paper&target=pub-macenski-marathon2-2020)、[行为树](#/papers?kind=paper&target=pub-colledanchise-bt-2017)、[MCL](#/papers?kind=paper&target=pub-dellaert-mcl-1999)、[DWA](#/papers?kind=paper&target=pub-fox-dwa-1997)、[SLAM Toolbox](#/papers?kind=paper&target=pub-macenski-slamtoolbox-2021)。
 - 定位建图见[[post:slam-overview-filtering-to-graph|SLAM 概述]]；路径搜索见[路径规划实验室](#/lab/path-planning)；任务编排对照见[[post:robot-software-engineering-case|综合案例]]。
+
+## 工厂物流延伸
+移动机器人进入工厂后要解决车队规模、派车与死锁，见[[post:agv-amr-factory-logistics|AGV、AMR 与工厂智能物流]]。

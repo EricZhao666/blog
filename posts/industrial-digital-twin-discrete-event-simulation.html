@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。">
+  <title>工业数字孪生与离散事件仿真 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-digital-twin-discrete-event-simulation.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业数字孪生与离散事件仿真 · Eric's Notebook">
+  <meta property="og:description" content="从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-digital-twin-discrete-event-simulation.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业数字孪生与离散事件仿真 · Eric's Notebook">
+  <meta name="twitter:description" content="从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业数字孪生与离散事件仿真","description":"从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"数字孪生, 离散事件仿真, 事件日历, 模型验证, 仿真时钟","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-digital-twin-discrete-event-simulation.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业数字孪生与离散事件仿真</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F">数字孪生</a><a class="tag" href="../#/tags/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F">离散事件仿真</a><a class="tag" href="../#/tags/%E4%BA%8B%E4%BB%B6%E6%97%A5%E5%8E%86">事件日历</a><a class="tag" href="../#/tags/%E6%A8%A1%E5%9E%8B%E9%AA%8C%E8%AF%81">模型验证</a><a class="tag" href="../#/tags/%E4%BB%BF%E7%9C%9F%E6%97%B6%E9%92%9F">仿真时钟</a></div>
+        </div>
+        <p class="course-notes-summary">从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>数字孪生是物理系统的一个可计算映射，用来回答"如果……会怎样"的问题。工厂里它通常有三种形态：设计阶段的几何与工艺孪生、产线运行前的流程孪生、运行中的实时孪生。三者用的模型不同，但核心都是"用仿真替代试错"。</p>
+<h2>数字孪生的层次</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>数据来源</th>
+<th>更新频率</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品孪生</td>
+<td>CAD、材料、工艺</td>
+<td>设计时</td>
+<td>可制造性、装配验证</td>
+</tr>
+<tr>
+<td>流程孪生</td>
+<td>工艺参数、节拍</td>
+<td>小时到天</td>
+<td>产能评估、布局优化</td>
+</tr>
+<tr>
+<td>运行孪生</td>
+<td>PLC、SCADA、MES</td>
+<td>秒到分钟</td>
+<td>实时监控、异常回放、预测</td>
+</tr>
+</tbody></table></div>
+<p><a href="../#/papers?kind=paper&amp;target=pub-grieves-digital-twin-2017">Grieves 2017</a> 给出了数字孪生的概念框架；<a href="../#/papers?kind=paper&amp;target=pub-tao-digital-twin-industry-2019">Tao 2019</a> 综述了工业数字孪生的现状与参考架构。</p>
+<h2>离散事件仿真的四个要素</h2>
+<pre><code class="language-text">实体 (entity)   : 在系统中流动的对象，如工件、载具、订单
+资源 (resource) : 提供服务的对象，如工位、搬运设备、检测台
+队列 (queue)    : 等待资源的实体集合，容量可为有限
+事件 (event)    : 在某一仿真时刻改变系统状态的动作，如到达、加工完成、故障
+</code></pre>
+<p>仿真核心是一个<strong>事件日历</strong>（优先队列），每次取出最早的事件，把仿真时钟推进到该时刻，执行事件处理函数，并由处理函数产生新事件。</p>
+<h2>用 Python 实现最小事件循环</h2>
+<pre><code class="language-python">import heapq
+
+def simulate(arrivals, service_s):
+    clock, queue, events, waits = 0.0, [], [], []
+    for t in arrivals:
+        heapq.heappush(events, (t, 'arrive'))
+    heapq.heappush(events, (float('inf'), 'end'))
+    free_at = 0.0
+    while True:
+        t, kind = heapq.heappop(events)
+        if kind == 'end':
+            break
+        start = max(t, free_at)
+        waits.append(start - t)
+        free_at = start + service_s
+        heapq.heappush(events, (free_at, 'done'))
+    return sum(waits) / len(waits)
+
+print('mean wait', simulate([0, 10, 12, 30, 31], 15.0))   # 10.8 s
+</code></pre>
+<p>这 20 行代码包含事件日历、资源占用与等待统计，是第 12 篇综合案例的骨架。真实系统需要加入多资源、有限缓存、故障与取消，这些都会让状态管理成为主要工作量。</p>
+<h2>仿真时钟与可复现性</h2>
+<ul>
+<li><strong>仿真时钟</strong>只由事件推进，与真实时间无关；不要把墙钟耗时写入结果。</li>
+<li><strong>随机数</strong>必须与策略无关地预先生成或按流分离，否则两种策略得不到相同的外生输入。</li>
+<li><strong>事件顺序</strong>要确定：同一时刻的事件用递增序号打破平局。</li>
+</ul>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>模型漂移</strong>：产线改造后仿真模型未更新，预测会系统性偏乐观。</li>
+<li><strong>验证不足</strong>：仿真输出与实测节拍、等待时间未对账，模型只是"看起来合理"。</li>
+<li><strong>状态管理错误</strong>：取消、故障与恢复路径容易留下悬挂状态，需要断言守恒与唯一完成。</li>
+<li><strong>过度建模</strong>：把所有细节放进模型会让仿真变慢且难以验证，应只建模与问题相关的部分。</li>
+</ul>
+<h2>方法对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>适用</th>
+<th>优点</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>离散事件仿真</td>
+<td>排队、物流、调度</td>
+<td>直观、可复现</td>
+<td>需要准确的到达与服务分布</td>
+</tr>
+<tr>
+<td>系统动力学</td>
+<td>长期产能与库存</td>
+<td>适合宏观策略</td>
+<td>不适合单件级决策</td>
+</tr>
+<tr>
+<td>基于代理的仿真</td>
+<td>多主体交互</td>
+<td>灵活</td>
+<td>参数校准困难</td>
+</tr>
+</tbody></table></div>
+<p><a href="../posts/digital-twin-manufacturing.html" class="wikilink" data-wikilink="post:digital-twin-manufacturing">数字孪生制造</a>是本篇的早期笔记；<a href="../posts/robot-simulation-physics-engines.html" class="wikilink" data-wikilink="post:robot-simulation-physics-engines">机器人仿真与物理引擎</a>对应机器人级的连续时间仿真，与本篇的离散事件视角互补。</p>
+<h2>小结</h2>
+<p>数字孪生的价值取决于模型是否被验证、数据是否及时、状态是否可守恒。离散事件仿真用事件日历把这三点变成可以测试的代码，而不是停留在概念层。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-ai-defect-detection-quality-prediction.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业 AI 缺陷检测、异常检测与质量预测</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-machine-vision-calibration-inspection.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业机器视觉、标定与精密检测</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-digital-twin-discrete-event-simulation">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

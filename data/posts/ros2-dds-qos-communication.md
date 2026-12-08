@@ -83,3 +83,6 @@ ros2 doctor                     # 环境与中间件体检
 - 官方：ROS 2 Jazzy [About QoS](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html)、[About Interfaces](https://docs.ros.org/en/jazzy/Concepts/Basic/About-Interfaces.html)；[OMG DDS 规范](https://www.omg.org/spec/DDS/)。
 - 论文：[ROS 2 设计](#/papers?kind=paper&target=pub-ros2-design-2022)、[DDS 架构](#/papers?kind=paper&target=pub-pardo-dds-2003)、[ROS 2 性能](#/papers?kind=paper&target=pub-maruyama-ros2-2016)。
 - 执行侧并发见[[post:ros2-executor-lifecycle-concurrency|执行机制]]；通信时延的量化分析见[[post:robot-realtime-deployment|实时部署]]；已有[[post:industrial-protocols-notes|工业协议笔记]]可对照产线总线。
+
+## 工业协议延伸
+ROS 2 通信的取舍在工业协议中同样存在，见[[post:industrial-protocols-it-ot-convergence|工业通信协议与 IT/OT 融合]]。

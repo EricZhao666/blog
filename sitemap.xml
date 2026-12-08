@@ -121,6 +121,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/agv-amr-factory-logistics.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/arm-trajectory-planning.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -175,6 +181,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/equipment-health-fault-diagnosis-predictive-maintenance.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/evaluating-vla-benchmarks-generalization-real-robot.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -205,7 +217,43 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-ai-closed-loop-process-optimization.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-ai-defect-detection-quality-prediction.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-digital-twin-discrete-event-simulation.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-machine-vision-calibration-inspection.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-protocols-it-ot-convergence.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/industrial-protocols-notes.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-robot-smart-manufacturing-panorama.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -271,7 +319,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/plc-state-machine-industrial-control.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/ppo-sac-robot-reinforcement-learning.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/production-scheduling-resource-allocation.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -445,6 +505,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-workstation-end-effector-line-integration.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -500,6 +566,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/slam-overview-filtering-to-graph.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/smart-manufacturing-joint-simulation-case.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

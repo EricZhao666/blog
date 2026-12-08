@@ -2707,5 +2707,545 @@
       "机器人软件工程"
     ],
     "retrievedAt": "2026-12-07"
+  },
+  {
+    "id": "pub-brogardh-robot-control-2007",
+    "title": "Present and future robot control development—An industrial perspective",
+    "authors": "Brogårdh Torgny",
+    "type": "journalArticle",
+    "date": "2007-01",
+    "venue": "Annual Reviews in Control 31(1), 2007",
+    "abstract": "An industrial perspective on present and future robot control development, covering motion control, calibration and the gap between research prototypes and industrial product requirements.",
+    "url": "https://doi.org/10.1016/j.arcontrol.2007.01.002",
+    "arxivId": "",
+    "doi": "10.1016/j.arcontrol.2007.01.002",
+    "category": "工业机器人与协作机器人",
+    "collections": [
+      "工业机器人与协作机器人",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-monostori-ai-manufacturing-2003",
+    "title": "AI and machine learning techniques for managing complexity, changes and uncertainties in manufacturing",
+    "authors": "Monostori László",
+    "type": "journalArticle",
+    "date": "2003-06",
+    "venue": "Engineering Applications of Artificial Intelligence 16(4), 2003",
+    "abstract": "Review of AI and machine learning techniques for handling complexity, changes and uncertainties in manufacturing, from scheduling to monitoring and diagnosis.",
+    "url": "https://doi.org/10.1016/s0952-1976(03)00078-2",
+    "arxivId": "",
+    "doi": "10.1016/s0952-1976(03)00078-2",
+    "category": "工业机器人与协作机器人",
+    "collections": [
+      "工业机器人与协作机器人",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-haddadin-safe-robots-2009",
+    "title": "Requirements for Safe Robots: Measurements, Analysis and New Insights",
+    "authors": "Haddadin Sami, Albu-Schäffer Alin, Hirzinger Gerd",
+    "type": "journalArticle",
+    "date": "2009-08",
+    "venue": "The International Journal of Robotics Research 28(11-12), 2009",
+    "abstract": "Measurements and analysis of robot impacts and collisions that define requirements for safe physical human-robot interaction and injury-aware robot control.",
+    "url": "https://doi.org/10.1177/0278364909343970",
+    "arxivId": "",
+    "doi": "10.1177/0278364909343970",
+    "category": "工业机器人与协作机器人",
+    "collections": [
+      "工业机器人与协作机器人",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-villani-hrc-survey-2018",
+    "title": "Survey on human–robot collaboration in industrial settings: Safety, intuitive interfaces and applications",
+    "authors": "Villani Valeria, Pini Fabio, Leali Francesco, Secchi Cristian",
+    "type": "journalArticle",
+    "date": "2018-11",
+    "venue": "Mechatronics 55, 2018",
+    "abstract": "Survey of human-robot collaboration in industrial settings covering safety, intuitive interfaces and application domains.",
+    "url": "https://doi.org/10.1016/j.mechatronics.2018.02.009",
+    "arxivId": "",
+    "doi": "10.1016/j.mechatronics.2018.02.009",
+    "category": "工业机器人与协作机器人",
+    "collections": [
+      "工业机器人与协作机器人",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-elzaatari-cobot-programming-2019",
+    "title": "Cobot programming for collaborative industrial tasks: An overview",
+    "authors": "El Zaatari Shirine, Marei Mohamed, Li Weidong, Usman Zahid",
+    "type": "journalArticle",
+    "date": "2019-06",
+    "venue": "Robotics and Autonomous Systems 116, 2019",
+    "abstract": "Overview of cobot programming methods for collaborative industrial tasks, from traditional programming to demonstration-based and sensor-based programming.",
+    "url": "https://doi.org/10.1016/j.robot.2019.03.003",
+    "arxivId": "",
+    "doi": "10.1016/j.robot.2019.03.003",
+    "category": "工业机器人与协作机器人",
+    "collections": [
+      "工业机器人与协作机器人",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-kopetz-tta-2003",
+    "title": "The time-triggered architecture",
+    "authors": "Kopetz Hermann, Bauer Günther",
+    "type": "journalArticle",
+    "date": "2003-01",
+    "venue": "Proceedings of the IEEE 91(1), 2003",
+    "abstract": "The time-triggered architecture: a model for building dependable real-time distributed systems with global time and deterministic communication schedules.",
+    "url": "https://doi.org/10.1109/jproc.2002.805821",
+    "arxivId": "",
+    "doi": "10.1109/jproc.2002.805821",
+    "category": "工业控制与网络物理系统",
+    "collections": [
+      "工业控制与网络物理系统",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-decotignie-ethernet-2005",
+    "title": "Ethernet-Based Real-Time and Industrial Communications",
+    "authors": "Decotignie Jean-Dominique",
+    "type": "journalArticle",
+    "date": "2005-06",
+    "venue": "Proceedings of the IEEE 93(6), 2005",
+    "abstract": "Overview of Ethernet-based real-time industrial communication protocols, the mechanisms they use to achieve determinism and the trade-offs among them.",
+    "url": "https://doi.org/10.1109/jproc.2005.849721",
+    "arxivId": "",
+    "doi": "10.1109/jproc.2005.849721",
+    "category": "工业控制与网络物理系统",
+    "collections": [
+      "工业控制与网络物理系统",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-willig-wireless-industrial-2008",
+    "title": "Recent and Emerging Topics in Wireless Industrial Communications: A Selection",
+    "authors": "Willig Andreas",
+    "type": "journalArticle",
+    "date": "2008-05",
+    "venue": "IEEE Transactions on Industrial Informatics 4(2), 2008",
+    "abstract": "Selection of recent and emerging topics in wireless industrial communications, covering protocols, reliability and real-time aspects.",
+    "url": "https://doi.org/10.1109/tii.2008.923194",
+    "arxivId": "",
+    "doi": "10.1109/tii.2008.923194",
+    "category": "工业控制与网络物理系统",
+    "collections": [
+      "工业控制与网络物理系统",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-lee-cps-design-2008",
+    "title": "Cyber Physical Systems: Design Challenges",
+    "authors": "Lee Edward A.",
+    "type": "conferencePaper",
+    "date": "2008-05",
+    "venue": "11th IEEE International Symposium on Object and Component-Oriented Real-Time Distributed Computing (ISORC 2008)",
+    "abstract": "Design challenges of cyber-physical systems that integrate computation with physical processes, with emphasis on abstraction, time and system architectures.",
+    "url": "https://doi.org/10.1109/isorc.2008.25",
+    "arxivId": "",
+    "doi": "10.1109/isorc.2008.25",
+    "category": "工业控制与网络物理系统",
+    "collections": [
+      "工业控制与网络物理系统",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-rajkumar-cps-2010",
+    "title": "Cyber-physical systems",
+    "authors": "Rajkumar Ragunathan (Raj), Lee Insup, Sha Lui, Stankovic John",
+    "type": "conferencePaper",
+    "date": "2010-06",
+    "venue": "Proceedings of the 47th Design Automation Conference (DAC 2010)",
+    "abstract": "Position paper on cyber-physical systems as the next computing revolution, their structure and the associated research agenda.",
+    "url": "https://doi.org/10.1145/1837274.1837461",
+    "arxivId": "",
+    "doi": "10.1145/1837274.1837461",
+    "category": "工业控制与网络物理系统",
+    "collections": [
+      "工业控制与网络物理系统",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-scholkopf-ocsvm-2001",
+    "title": "Estimating the Support of a High-Dimensional Distribution",
+    "authors": "Schölkopf Bernhard, Platt John C., Shawe-Taylor John, Smola Alex J., Williamson Robert C.",
+    "type": "journalArticle",
+    "date": "2001-07",
+    "venue": "Neural Computation 13(7), 2001",
+    "abstract": "The one-class SVM: estimating the support of a high-dimensional distribution with a kernel method for novelty and anomaly detection.",
+    "url": "https://doi.org/10.1162/089976601750264965",
+    "arxivId": "",
+    "doi": "10.1162/089976601750264965",
+    "category": "工业视觉与质量预测",
+    "collections": [
+      "工业视觉与质量预测",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-macgregor-spc-multivariate-1995",
+    "title": "Statistical process control of multivariate processes",
+    "authors": "MacGregor John F., Kourti Theodora",
+    "type": "journalArticle",
+    "date": "1995-03",
+    "venue": "Control Engineering Practice 3(3), 1995",
+    "abstract": "Statistical process control of multivariate processes using latent variable projection methods (PCA/PLS) for monitoring and fault detection.",
+    "url": "https://doi.org/10.1016/0967-0661(95)00014-l",
+    "arxivId": "",
+    "doi": "10.1016/0967-0661(95)00014-l",
+    "category": "工业视觉与质量预测",
+    "collections": [
+      "工业视觉与质量预测",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-mvtec-ad-2021",
+    "title": "The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+    "authors": "Bergmann Paul, Batzner Kilian, Fauser Michael, Sattlegger David, Steger Carsten",
+    "type": "journalArticle",
+    "date": "2021-01",
+    "venue": "International Journal of Computer Vision 129(4), 2021",
+    "abstract": "A comprehensive real-world benchmark dataset for unsupervised anomaly detection across 15 object and texture categories with pixel-precise ground truth.",
+    "url": "https://doi.org/10.1007/s11263-020-01400-4",
+    "arxivId": "",
+    "doi": "10.1007/s11263-020-01400-4",
+    "category": "工业视觉与质量预测",
+    "collections": [
+      "工业视觉与质量预测",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-tabernik-segmentation-defect-2020",
+    "title": "Segmentation-based deep-learning approach for surface-defect detection",
+    "authors": "Tabernik Domen, Šela Samo, Skvarč Jure, Skočaj Danijel",
+    "type": "journalArticle",
+    "date": "2019-05",
+    "venue": "Journal of Intelligent Manufacturing 31(3), 2020 (online first 2019)",
+    "abstract": "Segmentation-based deep learning approach for surface-defect detection that reduces the number of annotated training samples required.",
+    "url": "https://doi.org/10.1007/s10845-019-01476-x",
+    "arxivId": "",
+    "doi": "10.1007/s10845-019-01476-x",
+    "category": "工业视觉与质量预测",
+    "collections": [
+      "工业视觉与质量预测",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-roth-patchcore-2022",
+    "title": "Towards Total Recall in Industrial Anomaly Detection",
+    "authors": "Roth Karsten, Pemula Latha, Zepeda Joaquin, Schölkopf Bernhard, Brox Thomas, Gehler Peter",
+    "type": "conferencePaper",
+    "date": "2022-06",
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022)",
+    "abstract": "A memory-bank approach with locally aware patch features and coreset subsampling for industrial anomaly detection, trained on normal images only.",
+    "url": "https://doi.org/10.1109/cvpr52688.2022.01392",
+    "arxivId": "2106.08265",
+    "doi": "10.1109/cvpr52688.2022.01392",
+    "category": "工业视觉与质量预测",
+    "collections": [
+      "工业视觉与质量预测",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-johnson-flowshop-1954",
+    "title": "Optimal two- and three-stage production schedules with setup times included",
+    "authors": "Johnson S. M.",
+    "type": "journalArticle",
+    "date": "1954-03",
+    "venue": "Naval Research Logistics Quarterly 1(1), 1954",
+    "abstract": "Classic constructive algorithms producing optimal two- and three-stage production schedules with setup times included.",
+    "url": "https://doi.org/10.1002/nav.3800010110",
+    "arxivId": "",
+    "doi": "10.1002/nav.3800010110",
+    "category": "智能物流与生产调度",
+    "collections": [
+      "智能物流与生产调度",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-panwalkar-scheduling-rules-1977",
+    "title": "A Survey of Scheduling Rules",
+    "authors": "Panwalkar S. S., Iskander Wafik",
+    "type": "journalArticle",
+    "date": "1977-02",
+    "venue": "Operations Research 25(1), 1977",
+    "abstract": "Survey and classification of scheduling (dispatching) rules used in job-shop and production scheduling.",
+    "url": "https://doi.org/10.1287/opre.25.1.45",
+    "arxivId": "",
+    "doi": "10.1287/opre.25.1.45",
+    "category": "智能物流与生产调度",
+    "collections": [
+      "智能物流与生产调度",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-graham-scheduling-survey-1979",
+    "title": "Optimization and Approximation in Deterministic Sequencing and Scheduling: a Survey",
+    "authors": "Graham R. L., Lawler E. L., Lenstra J. K., Rinnooy Kan A. H. G.",
+    "type": "bookSection",
+    "date": "1979",
+    "venue": "Annals of Discrete Mathematics 5, 1979",
+    "abstract": "The α|β|γ classification scheme for deterministic sequencing and scheduling problems, with a survey of optimization and approximation results.",
+    "url": "https://doi.org/10.1016/s0167-5060(08)70356-x",
+    "arxivId": "",
+    "doi": "10.1016/s0167-5060(08)70356-x",
+    "category": "智能物流与生产调度",
+    "collections": [
+      "智能物流与生产调度",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-vis-agv-survey-2006",
+    "title": "Survey of research in the design and control of automated guided vehicle systems",
+    "authors": "Vis Iris F. A.",
+    "type": "journalArticle",
+    "date": "2006-05",
+    "venue": "European Journal of Operational Research 170(3), 2006",
+    "abstract": "Survey of research on the design and control of automated guided vehicle systems: vehicle routing, dispatching, scheduling and system design issues.",
+    "url": "https://doi.org/10.1016/j.ejor.2004.09.020",
+    "arxivId": "",
+    "doi": "10.1016/j.ejor.2004.09.020",
+    "category": "智能物流与生产调度",
+    "collections": [
+      "智能物流与生产调度",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-li-drl-agv-jsp-2025",
+    "title": "Evolutionary experience-guided deep reinforcement learning for job shop scheduling with AGV transportation",
+    "authors": "Li Chen, Lin Lin, Qiu Xuze, Zhao Xiyan, Zhang Wenqiang, Gen Mitsuo",
+    "type": "journalArticle",
+    "date": "2025-11",
+    "venue": "Computers & Industrial Engineering 209, 2025",
+    "abstract": "Evolutionary experience-guided deep reinforcement learning for job shop scheduling with AGV transportation.",
+    "url": "https://doi.org/10.1016/j.cie.2025.111465",
+    "arxivId": "",
+    "doi": "10.1016/j.cie.2025.111465",
+    "category": "智能物流与生产调度",
+    "collections": [
+      "智能物流与生产调度",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-saxena-cmapss-2008",
+    "title": "Damage propagation modeling for aircraft engine run-to-failure simulation",
+    "authors": "Saxena Abhinav, Goebel Kai, Simon Don, Eklund Neil",
+    "type": "conferencePaper",
+    "date": "2008-10",
+    "venue": "International Conference on Prognostics and Health Management (PHM 2008)",
+    "abstract": "Damage propagation modeling for aircraft engine run-to-failure simulation, the basis of the C-MAPSS data set for prognostics research.",
+    "url": "https://doi.org/10.1109/phm.2008.4711414",
+    "arxivId": "",
+    "doi": "10.1109/phm.2008.4711414",
+    "category": "数字孪生与预测性维护",
+    "collections": [
+      "数字孪生与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-lee-phm-rotary-2014",
+    "title": "Prognostics and health management design for rotary machinery systems—Reviews, methodology and applications",
+    "authors": "Lee Jay, Wu Fangji, Zhao Wenyu, Ghaffari Masoud, Liao Linxia, Siegel David",
+    "type": "journalArticle",
+    "date": "2014-01",
+    "venue": "Mechanical Systems and Signal Processing 42(1-2), 2014",
+    "abstract": "Review of prognostics and health management design for rotary machinery systems: methodology from data acquisition to remaining useful life prediction, with applications.",
+    "url": "https://doi.org/10.1016/j.ymssp.2013.06.004",
+    "arxivId": "",
+    "doi": "10.1016/j.ymssp.2013.06.004",
+    "category": "数字孪生与预测性维护",
+    "collections": [
+      "数字孪生与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-lei-rul-review-2018",
+    "title": "Machinery health prognostics: A systematic review from data acquisition to RUL prediction",
+    "authors": "Lei Yaguo, Li Naipeng, Guo Liang, Li Ningbo, Yan Tao, Lin Jing",
+    "type": "journalArticle",
+    "date": "2018-05",
+    "venue": "Mechanical Systems and Signal Processing 104, 2018",
+    "abstract": "Systematic review of machinery health prognostics from data acquisition through health indicator construction to remaining useful life prediction.",
+    "url": "https://doi.org/10.1016/j.ymssp.2017.11.016",
+    "arxivId": "",
+    "doi": "10.1016/j.ymssp.2017.11.016",
+    "category": "数字孪生与预测性维护",
+    "collections": [
+      "数字孪生与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-grieves-digital-twin-2017",
+    "title": "Digital Twin: Mitigating Unpredictable, Undesirable Emergent Behavior in Complex Systems",
+    "authors": "Grieves Michael, Vickers John",
+    "type": "bookSection",
+    "date": "2017",
+    "venue": "Transdisciplinary Perspectives on Complex Systems, Springer, 2017",
+    "abstract": "Introduces the digital twin concept: the pairing of a physical product with a virtual product, the data connections between them and their lifecycle.",
+    "url": "https://doi.org/10.1007/978-3-319-38756-7_4",
+    "arxivId": "",
+    "doi": "10.1007/978-3-319-38756-7_4",
+    "category": "数字孪生与预测性维护",
+    "collections": [
+      "数字孪生与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-tao-digital-twin-industry-2019",
+    "title": "Digital Twin in Industry: State-of-the-Art",
+    "authors": "Tao Fei, Zhang He, Liu Ang, Nee Andrew Y. C.",
+    "type": "journalArticle",
+    "date": "2019-04",
+    "venue": "IEEE Transactions on Industrial Informatics 15(4), 2019",
+    "abstract": "Survey of digital twin research in industry, a reference framework for digital twin implementation in manufacturing.",
+    "url": "https://doi.org/10.1109/tii.2018.2873186",
+    "arxivId": "",
+    "doi": "10.1109/tii.2018.2873186",
+    "category": "数字孪生与预测性维护",
+    "collections": [
+      "数字孪生与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-astrom-pid-autotuning-1984",
+    "title": "Automatic tuning of simple regulators with specifications on phase and amplitude margins",
+    "authors": "Åström Karl J., Hägglund Tore",
+    "type": "journalArticle",
+    "date": "1984-09",
+    "venue": "Automatica 20(5), 1984",
+    "abstract": "Automatic tuning of simple regulators with specifications on phase and amplitude margins, based on relay-feedback experiments.",
+    "url": "https://doi.org/10.1016/0005-1098(84)90014-1",
+    "arxivId": "",
+    "doi": "10.1016/0005-1098(84)90014-1",
+    "category": "工业AI与过程优化",
+    "collections": [
+      "工业AI与过程优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-skogestad-simc-2003",
+    "title": "Simple analytic rules for model reduction and PID controller tuning",
+    "authors": "Skogestad Sigurd",
+    "type": "journalArticle",
+    "date": "2003-06",
+    "venue": "Journal of Process Control 13(4), 2003",
+    "abstract": "Simple analytic rules for model reduction and PID controller tuning derived from the SIMC method.",
+    "url": "https://doi.org/10.1016/s0959-1524(02)00062-8",
+    "arxivId": "",
+    "doi": "10.1016/s0959-1524(02)00062-8",
+    "category": "工业AI与过程优化",
+    "collections": [
+      "工业AI与过程优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-shahriari-bayesopt-2016",
+    "title": "Taking the Human Out of the Loop: A Review of Bayesian Optimization",
+    "authors": "Shahriari Bobak, Swersky Kevin, Wang Ziyu, Adams Ryan P., de Freitas Nando",
+    "type": "journalArticle",
+    "date": "2016-01",
+    "venue": "Proceedings of the IEEE 104(1), 2016",
+    "abstract": "Review of Bayesian optimization: probabilistic surrogate models, acquisition functions and applications to expensive black-box functions.",
+    "url": "https://doi.org/10.1109/jproc.2015.2494218",
+    "arxivId": "",
+    "doi": "10.1109/jproc.2015.2494218",
+    "category": "工业AI与过程优化",
+    "collections": [
+      "工业AI与过程优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-spielberg-selfdriving-drl-2019",
+    "title": "Toward Self-Driving Processes: A Deep Reinforcement Learning Approach to Control",
+    "authors": "Spielberg Steven, Tulsyan Aditya, Lawrence Nathan P., Loewen Philip D., Gopaluni R. Bhushan",
+    "type": "journalArticle",
+    "date": "2019-06",
+    "venue": "AIChE Journal 65(10), 2019",
+    "abstract": "A deep reinforcement learning approach to the control of chemical processes that moves toward self-driving processes, discussing training and practical considerations.",
+    "url": "https://doi.org/10.1002/aic.16689",
+    "arxivId": "",
+    "doi": "10.1002/aic.16689",
+    "category": "工业AI与过程优化",
+    "collections": [
+      "工业AI与过程优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
+  },
+  {
+    "id": "pub-nian-rl-process-control-review-2020",
+    "title": "A review On reinforcement learning: Introduction and applications in industrial process control",
+    "authors": "Nian Rui, Liu Jinfeng, Huang Biao",
+    "type": "journalArticle",
+    "date": "2020-08",
+    "venue": "Computers & Chemical Engineering 139, 2020",
+    "abstract": "Review of reinforcement learning: an introduction to the main algorithm families and their applications in industrial process control.",
+    "url": "https://doi.org/10.1016/j.compchemeng.2020.106886",
+    "arxivId": "",
+    "doi": "10.1016/j.compchemeng.2020.106886",
+    "category": "工业AI与过程优化",
+    "collections": [
+      "工业AI与过程优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-08"
   }
 ]

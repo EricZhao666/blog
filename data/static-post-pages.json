@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 78,
+  "total": 90,
   "posts": [
     {
       "id": "3d-reconstruction-dust3r-mast3r-vggt",
@@ -72,6 +72,24 @@
       "htmlSha256": "9ad990544cb7bd2f83af86428df678ad8c1099c7a5d1a6a67e7787678be1a26b"
     },
     {
+      "id": "agv-amr-factory-logistics",
+      "rel": "posts/agv-amr-factory-logistics.html",
+      "title": "AGV、AMR 与工厂智能物流",
+      "date": "2026-12-08",
+      "tags": [
+        "AGV",
+        "AMR",
+        "智能物流",
+        "调度规则",
+        "载具管理"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/agv-amr-factory-logistics.md",
+      "sourceSha256": "f6db05798707c67cb1ee1e4a8b9d63b87f89be1476b91415e9ddf46ed6f7cb9c",
+      "metaSha256": "4585a9400d585a95c70ffb1a44263e3e9c68fe9c54f71a2dd6fb15267d1e6626",
+      "htmlSha256": "66cce3dc10495b80b5dd20d1a97de052e4bf60a10252d5b16613cea049856219"
+    },
+    {
       "id": "arm-trajectory-planning",
       "rel": "posts/arm-trajectory-planning.html",
       "title": "机械臂轨迹规划简述：从多项式到优化方法",
@@ -115,9 +133,9 @@
       ],
       "series": "机器人视觉与操作系列",
       "source": "data/posts/camera-model-calibration-geometry.md",
-      "sourceSha256": "3a851034c1092a264d345071afabc678f2d866c9da24457cfb67fa82849a3867",
+      "sourceSha256": "45a0738ebec2c6efa91d99d3fbd8edc8418b317399d57f470fca46d5c8a733af",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
-      "htmlSha256": "bc6ee70b8305869262e82405e010e254a1ee1ad9366f0701ac440f42c71ad68a"
+      "htmlSha256": "1bb855ed3471f8887374edf0f2eb0028f82bb44f5552bff93cb06ab3c4b72519"
     },
     {
       "id": "deep-learning-in-slam",
@@ -180,9 +198,9 @@
       ],
       "series": "",
       "source": "data/posts/digital-twin-manufacturing.md",
-      "sourceSha256": "79561dd7d958d3707e8470b8c63d252f6620bfa30b5ce4134a929607e2d3c37c",
+      "sourceSha256": "c335f77ca7426397365630ed6e8e42e8253d3274e5119197e75d65ff519dbae6",
       "metaSha256": "373aa1a763aa04cf5429ae376ddeb924dba8bf42739e7532b13bc86f07725d24",
-      "htmlSha256": "7e3cad6275558c3a130d6e92d98b55e634d42fa033b7f7c509aea1f216571a04"
+      "htmlSha256": "fcffd746bd05066dd90ec8b609528560859228da5fe62c1d4f8ce28effaefefb"
     },
     {
       "id": "droid-slam-to-vggt-slam-learned-3d",
@@ -216,6 +234,24 @@
       "sourceSha256": "7f00ec36a528035395d332668bae41a08d73793ce01ef7ebfc0c074b40412edd",
       "metaSha256": "6a9e7d95dda401e07e2f9e07419b161e850893aa5798b72cb266c451f11102d3",
       "htmlSha256": "12e98af51b37a627c234a237d5f87f68ad25eef155da686a7810845967a33e37"
+    },
+    {
+      "id": "equipment-health-fault-diagnosis-predictive-maintenance",
+      "rel": "posts/equipment-health-fault-diagnosis-predictive-maintenance.html",
+      "title": "设备健康管理、故障诊断与预测性维护",
+      "date": "2026-12-08",
+      "tags": [
+        "预测性维护",
+        "故障诊断",
+        "剩余寿命",
+        "振动分析",
+        "C-MAPSS"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/equipment-health-fault-diagnosis-predictive-maintenance.md",
+      "sourceSha256": "611a4d11d7d1fc4671e61b79a02b4d5a967bfceed6b04c3c0d4de473b93db06b",
+      "metaSha256": "6ea7b146cb87fff67b9b81ba48c7f1c4b8bc9e1d7de41c7d0746adb3c93f6adb",
+      "htmlSha256": "b6bd0f063893c6b93998c57688a1558142652294a5deb447d1fde8033a51a0b0"
     },
     {
       "id": "evaluating-vla-benchmarks-generalization-real-robot",
@@ -299,7 +335,97 @@
       "source": "data/posts/gazebo-mujoco-isaac-sim-comparison.md",
       "sourceSha256": "bc088df8a5dc8e53e27508941df75a9ce3ec798488d151a8ea9e9d9b24193b2d",
       "metaSha256": "96a26da03087118a087496ba2594fa1ebaf1306af04b2e6c9b3b3da9fcab42d4",
-      "htmlSha256": "81f69d1e3f17f0e84d08d0b3cb45fe272750f422d8be8f50d3c59f7c55f4e5bc"
+      "htmlSha256": "0e4b6767389de87fc51659f1e6a92052e8855028f70d8bbefa2739ffd9a15ac7"
+    },
+    {
+      "id": "industrial-ai-closed-loop-process-optimization",
+      "rel": "posts/industrial-ai-closed-loop-process-optimization.html",
+      "title": "工业 AI 生产闭环控制与优化",
+      "date": "2026-12-08",
+      "tags": [
+        "闭环控制",
+        "PID 整定",
+        "贝叶斯优化",
+        "强化学习",
+        "过程优化"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/industrial-ai-closed-loop-process-optimization.md",
+      "sourceSha256": "411df1edfe47e10ce0ff9347decc67f0ebbc81b288ed2cf7c24485d74a58fab0",
+      "metaSha256": "4031b73754223c557419bdb93a897b9b3bec89155d49c468038da1fc65d6afaa",
+      "htmlSha256": "e577cc31e425ba1538ffe03c5ccb6490302d1e65d056e27c2a5ef5fca06c7934"
+    },
+    {
+      "id": "industrial-ai-defect-detection-quality-prediction",
+      "rel": "posts/industrial-ai-defect-detection-quality-prediction.html",
+      "title": "工业 AI 缺陷检测、异常检测与质量预测",
+      "date": "2026-12-08",
+      "tags": [
+        "缺陷检测",
+        "异常检测",
+        "质量预测",
+        "PatchCore",
+        "SPC"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/industrial-ai-defect-detection-quality-prediction.md",
+      "sourceSha256": "7408e5e01021479d094ae2abf6515793b57b2f99f0ab877d9a7f2cc73b929073",
+      "metaSha256": "2b62db2e5885bc1e18a0e6619926d460e8067151ca09eabe05f553700ccd6fac",
+      "htmlSha256": "0900db3f779bc056be50f71d17e13f7e7411f2fccb8d0443f86194b9e9a1b22b"
+    },
+    {
+      "id": "industrial-digital-twin-discrete-event-simulation",
+      "rel": "posts/industrial-digital-twin-discrete-event-simulation.html",
+      "title": "工业数字孪生与离散事件仿真",
+      "date": "2026-12-08",
+      "tags": [
+        "数字孪生",
+        "离散事件仿真",
+        "事件日历",
+        "模型验证",
+        "仿真时钟"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/industrial-digital-twin-discrete-event-simulation.md",
+      "sourceSha256": "6920fff1d3fd500a9a7af9d44e87ff0775fecbd310e02406feb58cd421cf1f83",
+      "metaSha256": "8d1ab7a984fd595990a0760035c3950d0a556625fffab5ea5a0e630ebc0d7a8a",
+      "htmlSha256": "93e89460c6feee1bc2d79b45d2e500271ee13ff21fbe7d815f568f4c8eb82507"
+    },
+    {
+      "id": "industrial-machine-vision-calibration-inspection",
+      "rel": "posts/industrial-machine-vision-calibration-inspection.html",
+      "title": "工业机器视觉、标定与精密检测",
+      "date": "2026-12-08",
+      "tags": [
+        "机器视觉",
+        "相机标定",
+        "精密检测",
+        "手眼标定",
+        "远心镜头"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/industrial-machine-vision-calibration-inspection.md",
+      "sourceSha256": "57b78c86fb8a3bb5a11feb74d460cfb2792fad2cbc33ae3b4b9854846cb2f3fa",
+      "metaSha256": "8a98573d94a8cae293d7758fff528a739996bf8d26a10ea19745ecb2780a148d",
+      "htmlSha256": "bff7a702afb92fcfb0f89022c1c5d0b90298fa9e5e4a7d338dc22602623d1729"
+    },
+    {
+      "id": "industrial-protocols-it-ot-convergence",
+      "rel": "posts/industrial-protocols-it-ot-convergence.html",
+      "title": "工业通信协议与 IT/OT 融合",
+      "date": "2026-12-08",
+      "tags": [
+        "工业通信",
+        "PROFINET",
+        "OPC UA",
+        "TSN",
+        "IT/OT 融合"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/industrial-protocols-it-ot-convergence.md",
+      "sourceSha256": "53bd83803f862d27ee8e0e05b6d7b727c9b642e2163d934b369e8464f3e9cae6",
+      "metaSha256": "7ffd461d57ccbd82374de45527c8ce0c6fb6805fcfab793785b99dd80a62d5ee",
+      "htmlSha256": "4f6f309a49150d4b7c421740bdff3fe37601a4723d3113fdd3bb64b54da39279"
     },
     {
       "id": "industrial-protocols-notes",
@@ -313,9 +439,27 @@
       ],
       "series": "",
       "source": "data/posts/industrial-protocols-notes.md",
-      "sourceSha256": "ba2a485918802ea8c30552c6ee29d1a6313e1ea6d187973a4476860c5cd5904f",
+      "sourceSha256": "0ccc2146b51ea2bc6814a177b1f75d027c1ab72735e48ef225256af1faa25661",
       "metaSha256": "70b89c1c29cfff8184d5cb24e1937af3615cde1c001a8eade8d3599beafc0c2f",
-      "htmlSha256": "4d684e7820e88d9e55b0dc58ccacf9df43faa9cc1b69330ce1b3ad81088f3d76"
+      "htmlSha256": "fabe78ad6c839240aded322c0805cf456e04dec2fbb1589bd99420706ad1e631"
+    },
+    {
+      "id": "industrial-robot-smart-manufacturing-panorama",
+      "rel": "posts/industrial-robot-smart-manufacturing-panorama.html",
+      "title": "工业机器人与智能制造技术全景",
+      "date": "2026-12-08",
+      "tags": [
+        "工业机器人",
+        "智能制造",
+        "全景",
+        "产线集成",
+        "OEE"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/industrial-robot-smart-manufacturing-panorama.md",
+      "sourceSha256": "943735f3e57194375bdecdbeae7062e8f8f9016d9410b052dc10d9e05582490a",
+      "metaSha256": "c45278854540842d8e655e78609b00969e15b5c66506319a9911ebe128e21d9d",
+      "htmlSha256": "688cfe9360bb630a39526f9f3a0203a32bc5bfa5f47f06e2a7bd8c08b6850543"
     },
     {
       "id": "iql-cql-offline-robot-rl",
@@ -395,9 +539,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/nav2-behavior-tree-navigation.md",
-      "sourceSha256": "ce2106f7274a364e4b4bebecc36d47ee5b53f5ee893757f376582662575b961c",
-      "metaSha256": "d6b0980070b35bd80532d7aab75f185bd86f1e588e2cb8461808165571d0f534",
-      "htmlSha256": "304cd133f8f59d3b15905a0318ebc34da7655ce1664706f0a97e17e0a406381d"
+      "sourceSha256": "b2c84c8d61f5e38f286d8ebd6648395afacef2e32b44cda0aa14de9eaa13b5e3",
+      "metaSha256": "fd7b46593e53be71e22201f8c69365604db7a9adf7d9b799c7631f4bc0a2a7b6",
+      "htmlSha256": "77b062187d2b15614cd168d2d7675ff2ca4445b943245825610421035f19b6f3"
     },
     {
       "id": "object-6d-pose-estimation-foundationpose",
@@ -484,6 +628,24 @@
       "htmlSha256": "dd3b886ce6868ac644901f30847d40f55992368bafc6f9e3c66b4519102c66df"
     },
     {
+      "id": "plc-state-machine-industrial-control",
+      "rel": "posts/plc-state-machine-industrial-control.html",
+      "title": "PLC、状态机与工业控制系统",
+      "date": "2026-12-08",
+      "tags": [
+        "PLC",
+        "状态机",
+        "IEC 61131-3",
+        "工业控制",
+        "扫描周期"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/plc-state-machine-industrial-control.md",
+      "sourceSha256": "0c6d41e8193aaf9ed24c4fa863ec7b489ad5cdc6235d3ecf28dbde37cf15dfee",
+      "metaSha256": "0502a4128b1305cc85a8cf49c3e795c8c104a5988e3c44067b00c7be26905ff3",
+      "htmlSha256": "8ef8c767f1dbe27d9371e5e5df9dc845b0009eefd870eb94dc8e497f9038ac18"
+    },
+    {
       "id": "ppo-sac-robot-reinforcement-learning",
       "rel": "posts/ppo-sac-robot-reinforcement-learning.html",
       "title": "PPO、SAC 与机器人强化学习",
@@ -498,6 +660,24 @@
       "sourceSha256": "78ad6476cfad5104e48b18bd680212a5b8350681ed4cff3dbc55a5de2deb3ce6",
       "metaSha256": "18045891e4714d0055b9874dcf467982d84789f7f6a19f1b5126922882175e67",
       "htmlSha256": "73ad94a37debc745259e7c2c8194c2d41d40a5782b788ddb298858e46bbdbe64"
+    },
+    {
+      "id": "production-scheduling-resource-allocation",
+      "rel": "posts/production-scheduling-resource-allocation.html",
+      "title": "生产调度、资源分配与组合优化",
+      "date": "2026-12-08",
+      "tags": [
+        "生产调度",
+        "组合优化",
+        "派工规则",
+        "约翰逊法则",
+        "作业车间"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/production-scheduling-resource-allocation.md",
+      "sourceSha256": "d2938be050a4fc90668b06998a37e3f82a1a9b99045bed804c73036ffe5dadc0",
+      "metaSha256": "a51d30ef3b943d9fa32fae1a29828d09463b10812f3583508d785c6b849270ff",
+      "htmlSha256": "09af630e12cfcfe720ea0f2d3f211298646a90fc0e853b8bc8bab9c5bce282b6"
     },
     {
       "id": "rgbd-pointcloud-open3d-processing",
@@ -543,9 +723,9 @@
       ],
       "series": "强化学习系列",
       "source": "data/posts/rl-robot-control.md",
-      "sourceSha256": "d714fbf1b062e8feb9fc69973d209cccdc8d9c3b25a25ddb3004fd8d7d6ec3d8",
+      "sourceSha256": "9e88918c2990a513f97b8ee769ee55b74ab12eeead8d0139e115c331ec023232",
       "metaSha256": "f233761c3a9b833055662319d72f8dfc08ab4dcf9f557ba7e499e111836bdee8",
-      "htmlSha256": "236c4d70c58c3828031f204c4750195965f6f266b9ae61b7247119c6ef91d8bd"
+      "htmlSha256": "a684816d1b6e151e5566d72f6f87986988c85c268a9844bfb02c7bd76d74787e"
     },
     {
       "id": "robot-collision-detection-realtime-planning",
@@ -695,9 +875,9 @@
       ],
       "series": "机器人运动规划与控制系列",
       "source": "data/posts/robot-motion-planning-control-panorama.md",
-      "sourceSha256": "9ff6cc5144a80021142dda81f56504009b80b0e46d067817ae345b96535c177f",
+      "sourceSha256": "48306e06b88822bd160fde17d8209b657e7e7183216f82a2aff4402d4a8f6d5e",
       "metaSha256": "b39feec5f035b2afe17b5b577e8bacfaa70a674a9481de5438e7b5554d99ef77",
-      "htmlSha256": "3b10142b7867fa9c475f2b1d4b14acfbd02f719397fde10c4eae4bfb706c156f"
+      "htmlSha256": "8f4d95baaba6411c515449b2d9f181465e1f353bbb9ae36cdbf2e0a9c9d409ae"
     },
     {
       "id": "robot-operational-space-impedance-control",
@@ -746,9 +926,9 @@
       ],
       "series": "机器人视觉与操作系列",
       "source": "data/posts/robot-perception-manipulation-panorama.md",
-      "sourceSha256": "0b5c99bffeb480217601d437c7b2565fd1c44f8c7aa27b1cefd3d08b1d512b98",
-      "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
-      "htmlSha256": "150c411c5502e358d8500427c8721c6d49bd71298a8b87c06e382e66da918d6c"
+      "sourceSha256": "c5e86e5a120c81418cf96cf6a58219ea1b74c578cbd7ae1a54fdf3d875a1ec1b",
+      "metaSha256": "c36e4902b32feb50f90d33cb072a7211a76919a67f7a725c86679545360fc0a6",
+      "htmlSha256": "fbfadb306013742cb18999431e016c234f8ae676d35f01561bf2579587b02792"
     },
     {
       "id": "robot-policy-inference-deployment",
@@ -780,9 +960,9 @@
       ],
       "series": "机器人学习与策略训练系列",
       "source": "data/posts/robot-policy-learning-roadmap.md",
-      "sourceSha256": "79ef8e2fa4d54159d5e37828b43694b9948dd87eb66e8829f16d8bae9068bf76",
+      "sourceSha256": "ab19bffc84859d685b16d48c84e38131de1db2ca935248de1bfd63580c30b63b",
       "metaSha256": "ca6179937da0f93246b0a5fb9ad197374baa6fe14372bfcad32977a398cc50fe",
-      "htmlSha256": "8ed9a0c2d62930c7da5ab1e0ea34b9634b9c6b0d95eae49771a7f393cf3fdf2f"
+      "htmlSha256": "25c72c192c6aa80a2ac147a157a346e1fbefbd3c985031714cb3f1753920337b"
     },
     {
       "id": "robot-realtime-deployment",
@@ -848,9 +1028,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/robot-simulation-physics-engines.md",
-      "sourceSha256": "bceb9de98d252255618b45945c820fdecb507651f604bb04f0a079bab45dba9c",
+      "sourceSha256": "ebc952e3d302d4b0ab6c76db2660294d0c156b995151f657bdc3f134ad1d401b",
       "metaSha256": "bf29b3234262df6e1b5dd0ec86f943153022436f45e04a241c3e11391e457337",
-      "htmlSha256": "8596c34b5b10b63d494d63bc7f61a5a85304f39f3c00165993dce701cfe9231a"
+      "htmlSha256": "18912daf6212adc4c8b6494690305d25e4197525b1491264227843e06a6c7aea"
     },
     {
       "id": "robot-software-engineering-case",
@@ -865,9 +1045,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/robot-software-engineering-case.md",
-      "sourceSha256": "cc768c85dcf4857cfcb19ea58b337aa26b64a3d85fd18468d6d4a4d3d257816d",
+      "sourceSha256": "eb9cfdcde8fc39be556fb920641c5e69782e224d40920df1e5c0ece314d76f37",
       "metaSha256": "a10c3e5fec2c48aab6ce767f02de431ae978bf86d1e96494190a81a5d3ad9af2",
-      "htmlSha256": "aa81d1c1926897660f28eb2f08f702e606522d266c8622e9d2b22ec01659d252"
+      "htmlSha256": "d1a4e1ca179ac5e3e50cfe2431d0719479bfe5b840977029d1627da0c07e5118"
     },
     {
       "id": "robot-software-engineering-panorama",
@@ -882,9 +1062,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/robot-software-engineering-panorama.md",
-      "sourceSha256": "5e489c6317c7fb98eedb83b9784979f3e78c2b68bcbfcd77f992e2b7fd320a48",
+      "sourceSha256": "b3b8b81d3e8a607bbf8ac5c1f41b1c1da7a07ac4d790a571c12fe40bc9717d4e",
       "metaSha256": "4c53c38e03c0d672711491da0f1ad8626ef7e1931de16b0c1023e349f80476a6",
-      "htmlSha256": "42a41eaef3da809f152cb6d6238a1b5c406192415d3ec704d70cbb7bcaea78a1"
+      "htmlSha256": "f51a0be514326d41e8480b10a5bbfba70cdf8d77f8c1560eaf3befe7a0456699"
     },
     {
       "id": "robot-teleoperation-demonstration-pipeline",
@@ -916,9 +1096,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/robot-testing-rosbag2-diagnostics.md",
-      "sourceSha256": "6aaaef5d3de776e68020778a6a9dc26192e6562b7be17b19e03ca66d89dfc16b",
+      "sourceSha256": "a1e7ba968ab7b3be3fbcba1c2d61e12df697b535c673b6c466de5ab03e0e54cf",
       "metaSha256": "f853e59db26b8a741e71a2fda4500c59f7dbe4555b680e8e40f85e08ef2ecf82",
-      "htmlSha256": "f6fe55f0351e1521fccbb9faba8a21725e14a85e12449ed4678f6e09993baf7f"
+      "htmlSha256": "8699ac5a6e59aa50881176f7aa165ed7ee2a370388da307b9c35ea766f8566d2"
     },
     {
       "id": "robot-training-data-oxe-droid-lerobot",
@@ -972,6 +1152,24 @@
       "htmlSha256": "cc8bff518195b21d03c714c28b9f1913bee8edb1eac521bd67b7fba9006711ab"
     },
     {
+      "id": "robot-workstation-end-effector-line-integration",
+      "rel": "posts/robot-workstation-end-effector-line-integration.html",
+      "title": "工业机器人工作站、末端执行器与产线集成",
+      "date": "2026-12-08",
+      "tags": [
+        "工业机器人",
+        "末端执行器",
+        "工作站",
+        "节拍",
+        "产线集成"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/robot-workstation-end-effector-line-integration.md",
+      "sourceSha256": "cb60a83028f3a9289a494474c44f74a8e79146589c2a87d40c05c88b46e2ecee",
+      "metaSha256": "c8ada382963ff4782cce74bec2965e2bc262f41b65f35ea03a68f48f0d8266ba",
+      "htmlSha256": "26284010d56b5d58cafed691b2e68851cdf9fa69c752fb97a3f22019f84e71cd"
+    },
+    {
       "id": "robotics-embodied-ai-panorama",
       "rel": "posts/robotics-embodied-ai-panorama.html",
       "title": "机器人技术全景：从传统控制到具身智能",
@@ -985,9 +1183,9 @@
       ],
       "series": "机器人与具身智能系列",
       "source": "data/posts/robotics-embodied-ai-panorama.md",
-      "sourceSha256": "587b27740cc84cfcd6e04c0bc434494c79b76caacf90c5fddf7a8f103aaf115a",
+      "sourceSha256": "498ef9f75fccaf9910caf4cb04a19eb0c5538bcfda87c352dd4bd9bbf2ceae1f",
       "metaSha256": "9288f38388cd703d68a8105cbb520027c7b80b22ecfc429b628aaae9e51f289f",
-      "htmlSha256": "ac306f046ce8b9fc7ac97e0a29157258ce2371ce215bed9f325cfffb5d6d30ce"
+      "htmlSha256": "98fdf33b79ecb5b9bd670be7f6decd5c47614c717c1fa4ea47c045d3825ad498"
     },
     {
       "id": "robotics-textbook-notes",
@@ -1035,9 +1233,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/ros2-dds-qos-communication.md",
-      "sourceSha256": "0178e68525ee61c5b147ab17c4f17fc190b55bdbce5b2db595153cdac62b1594",
-      "metaSha256": "bc82c2f07a897aaab17f584a87479c86b68bd8822a1bccd31dc7a2fab57e4709",
-      "htmlSha256": "4fe97c4132c91ba3e22b6e5e524e897cc5a626fb7362a3893d9cb85de04d7eeb"
+      "sourceSha256": "1224d62eea3c5b2fe794b2afac2d9b1ff035c88eed3260989e26c833025a8307",
+      "metaSha256": "ec9ee4329eb4c911a45a6efda0b13e8501936b9f8eecb2d6c99b5823d6d61275",
+      "htmlSha256": "9369074dac7d9507c99e713e04f90954dbe39197bb1d1002cdc7f54b5ad1923f"
     },
     {
       "id": "ros2-executor-lifecycle-concurrency",
@@ -1052,9 +1250,9 @@
       ],
       "series": "机器人软件工程与仿真系列",
       "source": "data/posts/ros2-executor-lifecycle-concurrency.md",
-      "sourceSha256": "0a105d8259532332bbf7c4db4a39da2b6c0a22b420918d051856959349c275ff",
+      "sourceSha256": "bbc234f2e1508de9d661cd30f7c3365c19914135cb5409d38d895bf69fa9525e",
       "metaSha256": "3eea01e22122c2cecbbc8d420c328684067c9abd0801e2102e9e3dc8a885ea97",
-      "htmlSha256": "e66f5ff5bd15be3841b85030b680295f11a3c78a6010e936b8657e3e88c1f5c6"
+      "htmlSha256": "87d2649752b0bf3ca3015d09fbf97567f9560df045d08e593824cc094370f808"
     },
     {
       "id": "segment-anything-sam-to-sam3",
@@ -1138,6 +1336,24 @@
       "htmlSha256": "a86dc7a2292551958ba74763b0dd2fcc6c2c726cb245901abb19da8deb321039"
     },
     {
+      "id": "smart-manufacturing-joint-simulation-case",
+      "rel": "posts/smart-manufacturing-joint-simulation-case.html",
+      "title": "智能制造综合工程实践：生产、物流、质量与调度联合仿真",
+      "date": "2026-12-08",
+      "tags": [
+        "综合案例",
+        "离散事件仿真",
+        "调度对比",
+        "可靠性断言",
+        "智能制造"
+      ],
+      "series": "工业机器人与智能制造系列",
+      "source": "data/posts/smart-manufacturing-joint-simulation-case.md",
+      "sourceSha256": "175801fd23ff6476ee4753f79e64995e3c6aa3a9479d9cdaef0617d941789340",
+      "metaSha256": "ab5c8e4bf587e7b4359c5e646e919bb8516cfa3390ea27933aecd8c05d2f5202",
+      "htmlSha256": "ed42c3f5895150b5ae178f1fd15f8867ed71ca7c9cbd3562ef9998ff60571598"
+    },
+    {
       "id": "smart-production-line",
       "rel": "posts/smart-production-line.html",
       "title": "从传统产线到智能产线：我做产线智能化三年的总结",
@@ -1149,9 +1365,9 @@
       ],
       "series": "",
       "source": "data/posts/smart-production-line.md",
-      "sourceSha256": "5caa6a5743a984224b574e14e112c786e670f5a0529c12c04a194ee9d4aba797",
+      "sourceSha256": "64cfa4e2fe7458c78ae2ea90ac01b3d8742481d2408ef4b2e5cadc301fada0af",
       "metaSha256": "b5fa20333a6b1bf3699714d44942acc8413364069ddd0e9760c267d71559d90a",
-      "htmlSha256": "8847ed486fb7ad17888f64b8f4bf276ec649d6dfe32cae85cd0002a95ce26cd5"
+      "htmlSha256": "c807099570580d7bc0cee7fde22a9f9cf08e8271866ee825c23e4de23c1d4495"
     },
     {
       "id": "urdf-xacro-srdf-tf2-model",

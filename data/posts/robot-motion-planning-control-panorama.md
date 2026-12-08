@@ -73,3 +73,6 @@ PD 加重力补偿结构简单、鲁棒，但高速时跟踪误差大。计算�
 ## 软件工程延伸
 
 规划与控制算法要落到系统，需要框架与中间件。[[post:robot-software-engineering-panorama|机器人软件工程全景]]展开整体架构，[[post:moveit2-planning-scene-execution|MoveIt 2]]与[[post:ros2-control-hardware-interface|ros2_control]]分别是规划与执行的软件载体。
+
+## 产线集成延伸
+运动规划走出单机、进入工作站时，还要校核负载、惯量、抓取力与节拍预算，见[[post:robot-workstation-end-effector-line-integration|工业机器人工作站、末端执行器与产线集成]]。

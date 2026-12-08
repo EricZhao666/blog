@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。">
+  <title>工业机器视觉、标定与精密检测 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-machine-vision-calibration-inspection.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业机器视觉、标定与精密检测 · Eric's Notebook">
+  <meta property="og:description" content="从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-machine-vision-calibration-inspection.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业机器视觉、标定与精密检测 · Eric's Notebook">
+  <meta name="twitter:description" content="从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业机器视觉、标定与精密检测","description":"从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"机器视觉, 相机标定, 精密检测, 手眼标定, 远心镜头","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-machine-vision-calibration-inspection.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业机器视觉、标定与精密检测</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E8%A7%86%E8%A7%89">机器视觉</a><a class="tag" href="../#/tags/%E7%9B%B8%E6%9C%BA%E6%A0%87%E5%AE%9A">相机标定</a><a class="tag" href="../#/tags/%E7%B2%BE%E5%AF%86%E6%A3%80%E6%B5%8B">精密检测</a><a class="tag" href="../#/tags/%E6%89%8B%E7%9C%BC%E6%A0%87%E5%AE%9A">手眼标定</a><a class="tag" href="../#/tags/%E8%BF%9C%E5%BF%83%E9%95%9C%E5%A4%B4">远心镜头</a></div>
+        </div>
+        <p class="course-notes-summary">从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>工业视觉的核心问题只有一个：如何把像素坐标可信地转换为物理坐标。这个转换由相机模型、畸变模型、标定参数与安装几何决定。本篇从针孔模型出发，推导重投影误差与检测不确定度的关系。</p>
+<h2>针孔模型与畸变</h2>
+<pre><code class="language-text">像素坐标:  u = fx * X/Z + cx + 畸变,   v = fy * Y/Z + cy + 畸变
+径向畸变:  x' = x * (1 + k1 r^2 + k2 r^4 + k3 r^6)
+切向畸变:  x'' = x' + 2 p1 x y + p2 (r^2 + 2 x^2)
+重投影误差:  E = sqrt( mean( |p_observed - p_projected|^2 ) )    （以像素或毫米计）
+</code></pre>
+<p>内参 <code>(fx, fy, cx, cy)</code> 由棋盘格或多视角标定得到；重投影误差应在亚像素量级，否则标定数据或畸变模型有问题。外参是相机到机器人基座（或世界）的刚体变换，由手眼标定或标准件对位得到。</p>
+<h2>检测不确定度从哪里来</h2>
+<pre><code class="language-text">sigma_measure^2 = sigma_calibration^2 + sigma_repeat^2 + sigma_fixture^2 + sigma_thermal^2
+</code></pre>
+<p>一个视觉系统能否检出某个尺寸公差，取决于合成不确定度而不是相机分辨率。像素分辨率只是上限：1 像素对应 0.02 mm 的系统，实际测量重复性往往是 0.05 mm，原因是边缘提取、工件反光、夹具定位与温度共同放大了误差。远心镜头消除透视误差，但景深有限，工件高度变化仍会影响边缘位置。</p>
+<h2>用 Python 计算重投影误差</h2>
+<pre><code class="language-python">import math
+
+def project(K, dist, X):
+    fx, fy, cx, cy = K
+    x, y = X[0] / X[2], X[1] / X[2]
+    r2 = x * x + y * y
+    k1, k2, p1, p2 = dist
+    xd = x * (1 + k1 * r2 + k2 * r2 * r2) + 2 * p1 * x * y + p2 * (r2 + 2 * x * x)
+    yd = y * (1 + k1 * r2 + k2 * r2 * r2) + p1 * (r2 + 2 * y * y) + 2 * p2 * x * y
+    return fx * xd + cx, fy * yd + cy
+
+K = (1600.0, 1600.0, 640.0, 512.0)
+dist = (-0.28, 0.12, 0.001, -0.002)
+points_3d = [(x, y, 0.0) for x in (-20, 0, 20) for y in (-20, 0, 20)]
+observed = [(u, v) for (u, v) in (project(K, dist, p) for p in points_3d)]
+err = math.sqrt(sum((o[0] - project(K, dist, p)[0]) ** 2 + (o[1] - project(K, dist, p)[1]) ** 2
+                    for o, p in zip(observed, points_3d)) / len(points_3d))
+print('reprojection error px:', err)    # 0.0：观测本身来自同一模型
+</code></pre>
+<p>这个示例的误差为 0 是刻意的：它说明重投影误差衡量的是"模型与观测的一致性"。真实标定中，把 <code>observed</code> 换成实际检测到的角点坐标，才能得到有意义的误差。</p>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>光源漂移</strong>：LED 老化与环境光变化会改变边缘位置，要定期做标准件复检。</li>
+<li><strong>振动</strong>：机械振动让图像模糊，快门时间与触发同步必须匹配产线节拍。</li>
+<li><strong>安装松动</strong>：相机或镜头松动会让外参失效，定期的标准件校验是必要的。</li>
+<li><strong>温漂</strong>：长焦距与远心镜头对温度敏感，精密检测需要热稳定或温度补偿。</li>
+</ul>
+<h2>方案对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>精度</th>
+<th>速度</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2D 面阵相机</td>
+<td>取决于标定与光源</td>
+<td>快</td>
+<td>平面尺寸、缺陷、定位</td>
+</tr>
+<tr>
+<td>线扫相机</td>
+<td>高</td>
+<td>极快</td>
+<td>卷材、圆柱面连续检测</td>
+</tr>
+<tr>
+<td>结构光或激光三角</td>
+<td>高</td>
+<td>中</td>
+<td>3D 尺寸、焊缝、涂胶</td>
+</tr>
+<tr>
+<td>远心镜头</td>
+<td>高</td>
+<td>快</td>
+<td>小视场高精度尺寸测量</td>
+</tr>
+</tbody></table></div>
+<p><a href="../posts/camera-model-calibration-geometry.html" class="wikilink" data-wikilink="post:camera-model-calibration-geometry">相机模型与标定</a>给出更完整的推导，站内 <a href="../#/lab/hand-eye-calibration">手眼标定实验室</a>覆盖外参部分；<a href="../#/papers?kind=paper&amp;target=pub-mvtec-ad-2021">MVTec AD 数据集</a>是缺陷检测方向的公开基准。</p>
+<h2>小结</h2>
+<p>精密检测的可信度来自可验证的标定链：内参、畸变、外参、标准件复检，每一步都有可量化的残差。像素分辨率只决定上限，合成不确定度才决定能否满足公差。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-digital-twin-discrete-event-simulation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业数字孪生与离散事件仿真</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-protocols-it-ot-convergence.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业通信协议与 IT/OT 融合</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-machine-vision-calibration-inspection">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

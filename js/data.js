@@ -11,6 +11,126 @@
 
 const POSTS = [
   {
+    id: 'smart-manufacturing-joint-simulation-case',
+    title: '智能制造综合工程实践：生产、物流、质量与调度联合仿真',
+    date: '2026-12-08',
+    tags: ['综合案例', '离散事件仿真', '调度对比', '可靠性断言', '智能制造'],
+    excerpt: '用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 12,
+    readingMinutes: 5
+  },
+  {
+    id: 'industrial-ai-closed-loop-process-optimization',
+    title: '工业 AI 生产闭环控制与优化',
+    date: '2026-12-08',
+    tags: ['闭环控制', 'PID 整定', '贝叶斯优化', '强化学习', '过程优化'],
+    excerpt: '从 PID 整定与响应时间预算出发，说明贝叶斯优化与强化学习在过程优化中的位置，并给出 SIMC 整定与期望改进量计算的 Python 示例。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: 'equipment-health-fault-diagnosis-predictive-maintenance',
+    title: '设备健康管理、故障诊断与预测性维护',
+    date: '2026-12-08',
+    tags: ['预测性维护', '故障诊断', '剩余寿命', '振动分析', 'C-MAPSS'],
+    excerpt: '从振动特征频率与统计指标出发，说明故障诊断与剩余寿命预测的区别，并用 Python 计算轴承特征频率与 RMS、峭度等健康指标。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 10,
+    readingMinutes: 4
+  },
+  {
+    id: 'industrial-digital-twin-discrete-event-simulation',
+    title: '工业数字孪生与离散事件仿真',
+    date: '2026-12-08',
+    tags: ['数字孪生', '离散事件仿真', '事件日历', '模型验证', '仿真时钟'],
+    excerpt: '从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 9,
+    readingMinutes: 3
+  },
+  {
+    id: 'production-scheduling-resource-allocation',
+    title: '生产调度、资源分配与组合优化',
+    date: '2026-12-08',
+    tags: ['生产调度', '组合优化', '派工规则', '约翰逊法则', '作业车间'],
+    excerpt: '从 Graham 等人的 α|β|γ 记号出发，对比派工规则、精确算法（约翰逊法则与整数规划）和强化学习调度，说明何时该用哪种方法。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: 'agv-amr-factory-logistics',
+    title: 'AGV、AMR 与工厂智能物流',
+    date: '2026-12-08',
+    tags: ['AGV', 'AMR', '智能物流', '调度规则', '载具管理'],
+    excerpt: '从车队规模估算、派车规则与死锁规避出发，说明 AGV 与 AMR 在工厂物流中的分工，并给出一个用 Little 定律估算车队规模与运输能力的 Python 示例。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 7,
+    readingMinutes: 3
+  },
+  {
+    id: 'industrial-ai-defect-detection-quality-prediction',
+    title: '工业 AI 缺陷检测、异常检测与质量预测',
+    date: '2026-12-08',
+    tags: ['缺陷检测', '异常检测', '质量预测', 'PatchCore', 'SPC'],
+    excerpt: '从工业缺陷样本稀缺出发，对比监督分割、单类方法与基于记忆库的无监督异常检测，并把统计过程控制与回归预测接到质量闭环。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 6,
+    readingMinutes: 4
+  },
+  {
+    id: 'industrial-machine-vision-calibration-inspection',
+    title: '工业机器视觉、标定与精密检测',
+    date: '2026-12-08',
+    tags: ['机器视觉', '相机标定', '精密检测', '手眼标定', '远心镜头'],
+    excerpt: '从针孔模型、畸变与重投影误差出发，说明工业视觉系统如何通过标定把像素测量转换为毫米级结论，并给出一个用 Python 计算重投影误差的示例。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 5,
+    readingMinutes: 3
+  },
+  {
+    id: 'industrial-protocols-it-ot-convergence',
+    title: '工业通信协议与 IT/OT 融合',
+    date: '2026-12-08',
+    tags: ['工业通信', 'PROFINET', 'OPC UA', 'TSN', 'IT/OT 融合'],
+    excerpt: '从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'plc-state-machine-industrial-control',
+    title: 'PLC、状态机与工业控制系统',
+    date: '2026-12-08',
+    tags: ['PLC', '状态机', 'IEC 61131-3', '工业控制', '扫描周期'],
+    excerpt: '从 PLC 扫描周期、IEC 61131-3 五种编程语言与确定性出发，用结构化文本实现一个可恢复、可拒绝过期命令的工位状态机，并说明响应时间预算与常见故障模式。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 3,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-workstation-end-effector-line-integration',
+    title: '工业机器人工作站、末端执行器与产线集成',
+    date: '2026-12-08',
+    tags: ['工业机器人', '末端执行器', '工作站', '节拍', '产线集成'],
+    excerpt: '从负载与惯量校核、TCP 与手眼标定、抓取力预算到节拍预算与安全接口，说明一个机器人工作站如何从机械选型走到可运行的产线单元。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 2,
+    readingMinutes: 4
+  },
+  {
+    id: 'industrial-robot-smart-manufacturing-panorama',
+    title: '工业机器人与智能制造技术全景',
+    date: '2026-12-08',
+    tags: ['工业机器人', '智能制造', '全景', '产线集成', 'OEE'],
+    excerpt: '从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。',
+    series: '工业机器人与智能制造系列',
+    seriesOrder: 1,
+    readingMinutes: 5
+  },
+  {
     id: 'robot-software-engineering-case',
     title: '从感知输入到规划、执行和监控的机器人软件综合工程案例',
     date: '2026-12-07',
@@ -48,7 +168,7 @@ const POSTS = [
     excerpt: 'Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。',
     series: '机器人软件工程与仿真系列',
     seriesOrder: 9,
-    readingMinutes: 3
+    readingMinutes: 4
   },
   {
     id: 'robot-simulation-physics-engines',
@@ -118,7 +238,7 @@ const POSTS = [
     excerpt: 'ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。',
     series: '机器人软件工程与仿真系列',
     seriesOrder: 2,
-    readingMinutes: 4
+    readingMinutes: 5
   },
   {
     id: 'robot-software-engineering-panorama',
@@ -488,7 +608,7 @@ const POSTS = [
     excerpt: '系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。',
     series: '机器人视觉与操作系列',
     seriesOrder: 1,
-    readingMinutes: 13
+    readingMinutes: 14
   },
   {
     id: 'robotics-embodied-ai-panorama',
@@ -767,4 +887,4 @@ const POSTS = [
 ];
 
 // 标签信息（自动从文章中提取，这里用于排序）
-const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学', '软件工程', 'ROS 2', '系统架构', 'DDS', 'QoS', 'Executor', '实时调度', 'URDF', 'TF2', 'MoveIt 2', 'ros2_control', '控制', '实时', '仿真', 'Gazebo', 'Isaac Sim', '物理引擎', '接触动力学', 'Nav2', '行为树', '导航', '实时系统', '调度', '部署', '测试', 'rosbag2', '可靠性', '综合案例', '故障恢复'];
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学', '软件工程', 'ROS 2', '系统架构', 'DDS', 'QoS', 'Executor', '实时调度', 'URDF', 'TF2', 'MoveIt 2', 'ros2_control', '控制', '实时', '仿真', 'Gazebo', 'Isaac Sim', '物理引擎', '接触动力学', 'Nav2', '行为树', '导航', '实时系统', '调度', '部署', '测试', 'rosbag2', '可靠性', '综合案例', '故障恢复', '工业机器人', '全景', '产线集成', 'OEE', '末端执行器', '工作站', '节拍', 'PLC', '状态机', 'IEC 61131-3', '工业控制', '扫描周期', '工业通信', 'PROFINET', 'OPC UA', 'TSN', 'IT/OT 融合', '机器视觉', '相机标定', '精密检测', '手眼标定', '远心镜头', '缺陷检测', '异常检测', '质量预测', 'PatchCore', 'SPC', 'AGV', 'AMR', '智能物流', '调度规则', '载具管理', '生产调度', '组合优化', '派工规则', '约翰逊法则', '作业车间', '数字孪生', '离散事件仿真', '事件日历', '模型验证', '仿真时钟', '预测性维护', '故障诊断', '剩余寿命', '振动分析', 'C-MAPSS', '闭环控制', 'PID 整定', '贝叶斯优化', '过程优化', '调度对比', '可靠性断言'];

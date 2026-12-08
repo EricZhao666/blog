@@ -148,3 +148,6 @@ PLC程序 → 连接数字孪生仿真 → 模拟各种工况 → 验证逻辑�
 ## 仿真平台延伸
 
 数字孪生依赖高保真仿真。[[post:gazebo-mujoco-isaac-sim-comparison|Gazebo、MuJoCo、Isaac Sim 与 Isaac Lab 对比]]厘清各平台定位与 GPU 加速取舍，[[post:robot-simulation-physics-engines|仿真物理引擎]]解释接触与摩擦的数值根源。
+
+## 数字孪生方法延伸
+数字孪生如何落到可复现的离散事件仿真，见[[post:industrial-digital-twin-discrete-event-simulation|工业数字孪生与离散事件仿真]]。
