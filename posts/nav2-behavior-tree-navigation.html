@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。">
+  <title>Nav2、行为树、移动机器人定位导航与任务执行 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/nav2-behavior-tree-navigation.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="Nav2、行为树、移动机器人定位导航与任务执行 · Eric's Notebook">
+  <meta property="og:description" content="Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/nav2-behavior-tree-navigation.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nav2、行为树、移动机器人定位导航与任务执行 · Eric's Notebook">
+  <meta name="twitter:description" content="Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nav2、行为树、移动机器人定位导航与任务执行","description":"Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, Nav2, 行为树, 导航","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/nav2-behavior-tree-navigation.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">Nav2、行为树、移动机器人定位导航与任务执行</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 3 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/Nav2">Nav2</a><a class="tag" href="../#/tags/%E8%A1%8C%E4%B8%BA%E6%A0%91">行为树</a><a class="tag" href="../#/tags/%E5%AF%BC%E8%88%AA">导航</a></div>
+        </div>
+        <p class="course-notes-summary">Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>移动机器人导航不是"跑一个 A* 就完事"，而是一套要处理定位漂移、动态障碍、任务失败与恢复的软件系统。Nav2 是 ROS 2 的导航栈，用行为树把定位、规划、控制、恢复编排成可取消、可恢复的任务。本篇是<a href="../posts/robot-software-engineering-panorama.html" class="wikilink" data-wikilink="post:robot-software-engineering-panorama">软件工程全景</a>在移动机器人上的实例，与<a href="../posts/slam-overview-filtering-to-graph.html" class="wikilink" data-wikilink="post:slam-overview-filtering-to-graph">SLAM 概述</a>的定位建图衔接。</p>
+<h2>Nav2 架构</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-macenski-marathon2-2020">Nav2 的前身 Marathon 2 论文</a>描述了这套架构：用行为树（BT）做任务编排，各能力做成 Lifecycle 管理的服务器。</p>
+<pre><code class="language-text">BT Navigator（行为树解释器）
+  ├─ Planner Server   全局规划（NavFn / Smac / Theta*）
+  ├─ Controller Server 局部控制（DWB / Regulated Pure Pursuit / MPPI）
+  ├─ Smoother Server  路径平滑
+  ├─ Behavior Server  恢复行为（旋转、后退、等待）
+  └─ Waypoint Follower 航点跟随
+定位：AMCL（粒子滤波）或 SLAM Toolbox（在线建图定位）
+代价地图：global / local costmap，多层（静态/障碍/膨胀）
+</code></pre>
+<h2>行为树：可恢复的任务编排</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-colledanchise-bt-2017">行为树的形式化性质</a>证明 BT 能模块化混合控制系统，并泛化顺序行为组合、subsumption 架构与决策树。BT 用 Sequence（顺序）、Fallback（回退）、Parallel 等组合子表达任务逻辑：</p>
+<pre><code class="language-text">Fallback
+  ├─ Sequence（正常导航）
+  │    ├─ ComputePathToPose
+  │    └─ FollowPath
+  └─ Sequence（恢复）
+       ├─ ClearCostmap
+       ├─ Spin / BackUp
+       └─ Wait
+</code></pre>
+<p>正常分支失败时，Fallback 自动切到恢复分支。这比手写状态机更易扩展、更易复用，也是 Nav2 可定制任务的核心。综合案例的任务状态机是这种思想的简化对照。</p>
+<h2>定位：AMCL 与 SLAM Toolbox</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-dellaert-mcl-1999">蒙特卡洛定位</a>用粒子滤波估计位姿，是 AMCL 的基础：在已知地图上，用激光观测更新粒子权重。<a href="../#/papers?kind=paper&amp;target=pub-macenski-slamtoolbox-2021">SLAM Toolbox</a> 则支持动态世界的终身建图与定位，用位姿图优化。已知地图用 AMCL，未知/变化环境用 SLAM Toolbox。</p>
+<h2>局部控制：动态窗口</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-fox-dwa-1997">动态窗口法 DWA</a>在速度空间搜索：受机器人动力学约束的可达速度窗口内，按代价（朝向目标、避障、速度）选最优速度。Nav2 的 DWB 是其实现。Regulated Pure Pursuit 与 MPPI 是另两种局部控制器，分别偏几何跟踪与采样优化。</p>
+<h2>代价地图与恢复</h2>
+<p>代价地图把障碍膨胀成机器人半径外的安全区。局部代价地图用滚动窗口跟随机器人。恢复行为（清代价地图、旋转、后退）处理"规划失败/卡住"。恢复不是万能：若定位丢失，需重定位而非盲目恢复。</p>
+<h2>调试方法</h2>
+<ul>
+<li>RViz2 Nav2 插件：看代价地图、全局/局部路径、粒子云。</li>
+<li>导航失败：查 BT 日志（哪一步失败）、定位是否漂移、代价地图是否被动态障碍污染。</li>
+<li><code>ros2 topic hz /scan</code> / <code>/odom</code>：查传感器与里程计频率。</li>
+<li>行为树可视化：Nav2 提供 BT 日志与 Groot 集成，看节点 tick 状态。</li>
+</ul>
+<h2>常见故障与限制</h2>
+<ul>
+<li>定位漂移 → 规划路径与真实位置错位 → 撞障。</li>
+<li>动态障碍未清 → 代价地图残留 → 反复规划失败。</li>
+<li>恢复行为死循环 → 需设最大重试与超时。</li>
+<li>把导航当开环：必须闭环定位 + 局部避障，不能只发全局路径。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>官方：<a href="https://docs.nav2.org/" target="_blank" rel="noopener noreferrer">Nav2 文档</a>、<a href="https://docs.nav2.org/concepts/index.html" target="_blank" rel="noopener noreferrer">Nav2 Concepts</a>。</li>
+<li>论文：<a href="../#/papers?kind=paper&amp;target=pub-macenski-marathon2-2020">Marathon 2/Nav2</a>、<a href="../#/papers?kind=paper&amp;target=pub-colledanchise-bt-2017">行为树</a>、<a href="../#/papers?kind=paper&amp;target=pub-dellaert-mcl-1999">MCL</a>、<a href="../#/papers?kind=paper&amp;target=pub-fox-dwa-1997">DWA</a>、<a href="../#/papers?kind=paper&amp;target=pub-macenski-slamtoolbox-2021">SLAM Toolbox</a>。</li>
+<li>定位建图见<a href="../posts/slam-overview-filtering-to-graph.html" class="wikilink" data-wikilink="post:slam-overview-filtering-to-graph">SLAM 概述</a>；路径搜索见<a href="../#/lab/path-planning">路径规划实验室</a>；任务编排对照见<a href="../posts/robot-software-engineering-case.html" class="wikilink" data-wikilink="post:robot-software-engineering-case">综合案例</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="moveit2-planning-scene-execution.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">MoveIt 2 运动规划架构、Planning Scene 与轨迹执行</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-collision-detection-realtime-planning.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/nav2-behavior-tree-navigation">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

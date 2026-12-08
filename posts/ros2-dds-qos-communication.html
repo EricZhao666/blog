@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。">
+  <title>ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/ros2-dds-qos-communication.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action · Eric's Notebook">
+  <meta property="og:description" content="ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/ros2-dds-qos-communication.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action · Eric's Notebook">
+  <meta name="twitter:description" content="ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action","description":"ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, ROS 2, DDS, QoS","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/ros2-dds-qos-communication.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/ROS%202">ROS 2</a><a class="tag" href="../#/tags/DDS">DDS</a><a class="tag" href="../#/tags/QoS">QoS</a></div>
+        </div>
+        <p class="course-notes-summary">ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>机器人系统里"消息发出去了"和"消息按时、按序、可靠地到了"是两回事。控制指令丢一帧可能撞机，传感器流堵一帧可能拖垮整条链路。ROS 2 把这些取舍交给 QoS（服务质量）显式配置，而不是像 ROS 1 那样只有一种 TCP 可靠传输。本篇讲清 DDS 底座、三种通信原语与 QoS 策略，是<a href="../posts/robot-software-engineering-panorama.html" class="wikilink" data-wikilink="post:robot-software-engineering-panorama">软件工程全景</a>里通信层的展开。</p>
+<h2>DDS：发布订阅的底座</h2>
+<p>ROS 2 不自己实现传输，而是通过 rmw（ROS Middleware）抽象层对接 DDS 实现。<a href="../#/papers?kind=paper&amp;target=pub-pardo-dds-2003">DDS 的架构概述</a>定义了 DCPS（以数据为中心的发布订阅）模型：数据按 Topic 组织，带类型与键值，发布方与订阅方通过发现协议自动匹配，无需中心节点。</p>
+<p>ROS 2 Jazzy/Humble 二进制包默认中间件是 Fast DDS（rmw_fastrtps_cpp），也可切换到 Cyclone DDS（rmw_cyclonedds_cpp）等，只需设置环境变量：</p>
+<pre><code class="language-bash">export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+</code></pre>
+<p><a href="../#/papers?kind=paper&amp;target=pub-maruyama-ros2-2016">ROS 2 性能实测</a>比较了不同 DDS 实现与 ROS 1 的时延和吞吐，结论是中间件选择与配置对实时性影响显著，不能假设"换了 ROS 2 就实时了"。</p>
+<h2>三种通信原语</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>原语</th>
+<th>语义</th>
+<th>典型用途</th>
+<th>是否有反馈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Topic</td>
+<td>多对多单向流</td>
+<td>传感器、关节态、位姿</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>一对一请求/响应</td>
+<td>查询、开关、瞬时计算</td>
+<td>一次响应</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>目标/反馈/结果，可取消</td>
+<td>导航、轨迹执行</td>
+<td>持续反馈 + 结果</td>
+</tr>
+</tbody></table></div>
+<p>Topic 适合持续数据流；Service 适合"问一下就走"；Action 适合"长时间任务且要中途反馈和取消"。把轨迹执行做成 Topic 是常见错误——你无法知道执行器是否接受、进度如何、能否取消。MoveIt 2 与 Nav2 的执行都用 Action，原因在此。</p>
+<pre><code class="language-python"># rclpy：发布关节态（BestEffort 传感器流）与订阅目标位姿（Reliable）
+from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
+sensor_qos = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT,
+                        history=HistoryPolicy.KEEP_LAST, depth=1)
+cmd_qos = QoSProfile(reliability=ReliabilityPolicy.RELIABLE,
+                     history=HistoryPolicy.KEEP_LAST, depth=1)
+pub = node.create_publisher(JointState, '/joint_states', sensor_qos)
+sub = node.create_subscription(PoseStamped, '/target_pose', cb, cmd_qos)
+</code></pre>
+<h2>QoS 策略与取舍</h2>
+<p>DDS QoS 是一组可独立设置的策略，ROS 2 暴露其中最常用的几个：</p>
+<pre><code class="language-text">Reliability   RELIABLE（重传保证到达） / BEST_EFFORT（不重传，低时延）
+Durability    VOLATILE（只发给在线订阅者） / TRANSIENT_LOCAL（锁存最后值，后到者也能收到）
+History       KEEP_LAST(depth) / KEEP_ALL
+Deadline      期望两次更新的最大间隔，超期触发回调
+Lifespan      样本过期时间，超龄样本被丢弃
+Liveliness    检测发布方是否存活
+</code></pre>
+<p>关键工程规则：</p>
+<ol>
+<li>传感器流（图像、点云、关节态）用 BEST_EFFORT + KEEP_LAST(1)：宁可丢旧帧也不要堆积时延。</li>
+<li>控制指令、目标位姿用 RELIABLE：不能丢。</li>
+<li>安全停止、模式锁存用 TRANSIENT_LOCAL：后启动的节点也必须收到当前停止状态。</li>
+<li>指令时效用 Lifespan 或节点侧 stamp 检查：过期指令必须拒绝（综合案例 S4 演示）。</li>
+</ol>
+<p>发布方与订阅方的 QoS 必须兼容才能匹配：RELIABLE 发布可配 BEST_EFFORT 订阅，反之不行；Durability 同理。QoS 不匹配是"节点起来了却收不到消息"的头号原因。</p>
+<h2>时间戳与坐标变换</h2>
+<p>每条带 header 的消息都有 stamp 与 frame_id。机器人软件的正确性高度依赖时间戳同步与坐标变换一致：感知给出的位姿在相机系，规划要在基座系，执行要在关节空间。TF2 负责坐标变换（见<a href="../posts/urdf-xacro-srdf-tf2-model.html" class="wikilink" data-wikilink="post:urdf-xacro-srdf-tf2-model">模型描述</a>），而时间戳决定"用哪个时刻的变换"。用过期 TF 或错帧位姿是隐蔽 bug 的温床。</p>
+<h2>调试方法</h2>
+<pre><code class="language-bash">ros2 topic list                 # 看 Topic 是否注册
+ros2 topic info /target_pose -v # 看发布/订阅数与 QoS（排查不匹配）
+ros2 topic hz /joint_states     # 看实际频率
+ros2 topic echo /target_pose    # 看内容与 stamp
+ros2 doctor                     # 环境与中间件体检
+</code></pre>
+<p>收不到消息时，先 <code>topic info -v</code> 对比两端 QoS，再查 RMW 是否一致、是否同一 DDS domain（ROS_DOMAIN_ID）。</p>
+<h2>常见故障与限制</h2>
+<ul>
+<li>QoS 不匹配：RELIABLE 订阅配 BEST_EFFORT 发布，静默不连通。</li>
+<li>KEEP_ALL + RELIABLE 用在高频传感器：队列无限增长，时延爆炸。</li>
+<li>跨机通信未配 discovery：多播被交换机/防火墙拦截，节点互相看不见。</li>
+<li>把 DDS 当硬实时：默认配置不保证确定性，实时部署需额外调度与配置，见<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>官方：ROS 2 Jazzy <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html" target="_blank" rel="noopener noreferrer">About QoS</a>、<a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Interfaces.html" target="_blank" rel="noopener noreferrer">About Interfaces</a>；<a href="https://www.omg.org/spec/DDS/" target="_blank" rel="noopener noreferrer">OMG DDS 规范</a>。</li>
+<li>论文：<a href="../#/papers?kind=paper&amp;target=pub-ros2-design-2022">ROS 2 设计</a>、<a href="../#/papers?kind=paper&amp;target=pub-pardo-dds-2003">DDS 架构</a>、<a href="../#/papers?kind=paper&amp;target=pub-maruyama-ros2-2016">ROS 2 性能</a>。</li>
+<li>执行侧并发见<a href="../posts/ros2-executor-lifecycle-concurrency.html" class="wikilink" data-wikilink="post:ros2-executor-lifecycle-concurrency">执行机制</a>；通信时延的量化分析见<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>；已有<a href="../posts/industrial-protocols-notes.html" class="wikilink" data-wikilink="post:industrial-protocols-notes">工业协议笔记</a>可对照产线总线。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="ros2-control-hardware-interface.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">ros2_control、Controller Manager 与机器人硬件接口</span></a>
+      <a class="post-nav-item post-nav-next" href="ros2-executor-lifecycle-concurrency.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/ros2-dds-qos-communication">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

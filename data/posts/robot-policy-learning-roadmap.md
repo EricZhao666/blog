@@ -55,3 +55,7 @@ BC 的监督损失按专家状态分布求期望，部署成功率按策略自�
 [Robomimic 离线示教研究](#/papers?kind=paper&target=pub-robomimic-study-2021)提供可隔离数据来源与策略架构的实验起点，[LeRobot 论文](#/papers?kind=paper&target=pub-lerobot-2026)和[官方实现](https://github.com/huggingface/lerobot)覆盖采集到部署。要对照传统抓取链路，可先读[[post:robot-perception-manipulation-panorama|R2 感知与操作全景]]并在[二连杆运动学实验室](#/lab/robot-2r)复查工作空间。
 
 学习策略最终要落到执行层：参考轨迹的生成见[[post:robot-trajectory-time-parameterization|机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束]]，底层伺服见[[post:robot-joint-servo-disturbance-compensation|机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿]]，经典链路的端到端对照见[[post:robot-motion-planning-control-case|从目标位姿到机器人执行的端到端规划控制案例]]。
+
+## 部署与系统工程延伸
+
+策略训练之后是实时推理与系统部署。[[post:robot-realtime-deployment|机器人实时软件部署]]量化通信时延、抖动与调度确定性，[[post:robot-software-engineering-case|综合工程案例]]给出感知-规划-执行-监控的可运行软件链路与故障恢复。

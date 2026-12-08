@@ -1,0 +1,31 @@
+requirement,covering_suite,group,evidence,result
+12 篇新文章桌面端渲染,robot-software-simulation-content,browser+content,12 篇 × 1280px：h1 标题/代码块/表格/WikiLink/系列导航逐篇断言,PASS
+12 篇新文章移动端渲染,robot-software-simulation-content,browser+content,12 篇 × 390px：文档无横向溢出（scrollWidth<=clientWidth+1）,PASS
+30 条新增论文深链,robot-software-simulation-content,browser+content,30 个 pub-* 深链展开/焦点/标题匹配，覆盖六方向,PASS
+论文深链全站兼容,papers-deeplink,browser,63/63：身份稳定/焦点/滚动/历史/降级/视口/慢网 SW,PASS
+文章代码块逐段一致,robot-software-simulation-content,browser+content,正文围栏内容与浏览器 pre code 文字逐一相等,PASS
+文章表格/公式/内链,robot-software-simulation-content,browser+content,表格渲染、无 $$ 残留、WikiLink 全解析、论文引用完整渲染,PASS
+全量静态页三重哈希,static-posts-check,content,78 页正文/元数据/HTML/SPA 映射/sitemap 与权威源一致,PASS
+静态页 SEO 与双视口布局,static-posts-seo,browser,60/60：HTTP/canonical/JSON-LD/1440+390 无溢出/维护反例/幂等/SW 离线,PASS
+搜索文章与论文,robot-software-simulation-content,browser+content,行为树导航搜索命中文章；论文题名搜索点击深链展开,PASS
+推荐有效关联,robot-software-simulation-content,browser+content,案例文章相关推荐指向 R5 引用图谱节点,PASS
+图谱双向引用与零未解析,content-links;knowledge-graph;graph-experience,content+browser,405 节点/744 显式边/314 系列边/unresolved=0/invalidWikilinks=0,PASS
+综合案例正常执行,robot-software-simulation-content,browser+content,S1 末端误差 2.792e-6 m，状态 DONE,PASS
+综合案例失败场景,robot-software-simulation-content,browser+content,S2 不可达/S3 反馈超时/S4a 过期/S4b 乱序/S5 误差超限/S6 节点崩溃,PASS
+案例确定性与回放,robot-software-simulation-content,browser+content,固定种子重跑字节级一致；六场景日志回放一致,PASS
+SW 升级与兼容,sw-consistency;sw-upgrade;browser,browser+sw,版本 2026-12-07-2；安装/离线/更新/容量,PASS
+系列继承与双向交叉引用,robot-learning-content;content-links,browser+content,R3/R4 系列字段与稳定 ID 保留；9 篇既有文章追加 R5 反向入口,PASS
+全站巡检死链与资源,audit,jsdom,78 文章路由渲染/死链/静态页一致性/404 资源,PASS
+正式全量回归,full,all,101 套：PASS 101 / FAIL 0 / SKIP 0 / BLOCKED 0,PASS
+R5-R 安全停止锁存与恢复不续跑,robot-software-simulation-content,browser+content,S12 拒绝 safety-latched；restart 清空 active,PASS
+R5-R 指令接受超时,robot-software-simulation-content,browser+content,S9 accept 前崩溃→CMD_ACCEPT_TIMEOUT（停止未确认）→恢复 DONE,PASS
+R5-R 幂等与已结束 attempt,robot-software-simulation-content,browser+content,S7 轨迹启动=1 幂等应答；S8 拒绝 attempt-closed 仅 1 记录,PASS
+R5-R 旧 attempt 围栏,robot-software-simulation-content,browser+content,S10 旧故障/反馈忽略，当前 attempt DONE,PASS
+R5-R 看门狗单调性,robot-software-simulation-content,browser+content,S13 旧 stamp 不刷新，FEEDBACK_TIMEOUT 仍触发,PASS
+R5-R 停止确认与超时区分,robot-software-simulation-content,browser+content,stop_confirmed 留痕；超时不推断硬件制动,PASS
+R5-R 末端容差成功判定,robot-software-simulation-content,browser+content,S11 超容差 FAILED 非 DONE；T_MAX 终态化,PASS
+R5-R 产物字节级验收,robot-software-simulation-content,browser+content,隔离重跑与已提交 JSON/CSV 字节一致；篡改反例拒绝；仓库零污染,PASSR5-R2 任务终态与连续执行,robot-software-simulation-content,browser+content,S14 两个连续目标均 DONE、3.04 s 自然结束于 IDLE,PASS
+R5-R2 失败后继续下一目标,robot-software-simulation-content,browser+content,S15 目标 1 FAILED 后目标 2 仍 DONE,PASS
+R5-R2 旧 monitor/event 围栏,robot-software-simulation-content,browser+content,S16 旧事件落在 attempt 3 执行期且未停止当前 attempt,PASS
+R5-R2 输入未送达完整性,robot-software-simulation-content,browser+content,S17 all_targets_terminal=False，未送达记 NOT_STARTED,PASS
+R5-R2 停止链路 attempt 身份,robot-software-simulation-content,browser+content,/safety/stop 携带 attempt；执行器拒绝旧 attempt 迟到停止,PASS

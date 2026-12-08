@@ -135,3 +135,7 @@
 感知与经典规划跑通后，可按[[post:robot-policy-learning-roadmap|R3 学习路线]]比较训练策略。
 
 感知给出目标位姿后，如何安全按时地到达见[[post:robot-motion-planning-control-panorama|机器人运动规划与控制技术全景]]；固定相机与闭环执行的具体工程链路见[[post:robot-visual-grasping-ur5-system-design|视觉抓取系统工程实践]]，逆运动学与奇异性见[[post:robot-inverse-kinematics-jacobian-singularity|机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制]]。
+
+## 软件工程延伸
+
+感知位姿要进入规划与执行，离不开坐标变换与通信契约。[[post:urdf-xacro-srdf-tf2-model|URDF、Xacro、SRDF 与 TF2]]给出几何与坐标基础，[[post:robot-software-engineering-panorama|机器人软件工程全景]]与[[post:robot-software-engineering-case|综合工程案例]]给出从感知输入到执行监控的系统链路。

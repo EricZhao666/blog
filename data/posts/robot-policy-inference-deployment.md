@@ -45,3 +45,8 @@ on_tick(now):
 [RTC 作者项目](https://pi.website/research/real_time_chunking)和[仿真代码](https://github.com/Physical-Intelligence/real-time-chunking-kinetix)提供复现实验入口，[LeRobot 论文](#/papers?kind=paper&target=pub-lerobot-2026)及[异步推理文档](https://huggingface.co/docs/lerobot/async)提供工程接口。[较新的异步分布对齐研究](https://arxiv.org/abs/2609.36540)讨论非马尔可夫示教与异步动作分布差异。对照[本地视觉抓取项目](#/project/arm-visual-grasping)、[运动轨迹实验室](#/lab/motion-profile)和[[post:robot-visual-grasping-ur5-system-design|R2 固定相机抓取工程]]，在共同物理边界下评估[[post:robot-learning-end-to-end-case|从数据到验收流程]]。
 
 工业应用的精度、产线节拍与任务边界见[[post:vla-industrial-challenges|工业 VLA 工程挑战]]。
+
+
+## 实时性延伸
+
+推理时延只是部署实时性的一环。[[post:robot-realtime-deployment|机器人实时软件部署]]从操作系统调度、DDS 配置到控制循环确定性，给出端到端时延与抖动的量化与保证手段。

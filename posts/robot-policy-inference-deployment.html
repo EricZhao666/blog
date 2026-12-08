@@ -121,6 +121,8 @@ on_tick(now):
 <p>记录 fault code、触发率、误报率、诊断延迟与停止距离。安全控制由独立限制、控制器和经验证的停止机制处理。fallback 要根据负载、重力和接触状态选择受控停止或安全工序，不能把“重发最后一次命令”视为默认保持。恢复后换 epoch、清队列，并重新验证观测与任务状态。连续动作的非有限值和越界应在反归一化后再次检查。</p>
 <p><a href="https://pi.website/research/real_time_chunking" target="_blank" rel="noopener noreferrer">RTC 作者项目</a>和<a href="https://github.com/Physical-Intelligence/real-time-chunking-kinetix" target="_blank" rel="noopener noreferrer">仿真代码</a>提供复现实验入口，<a href="../#/papers?kind=paper&amp;target=pub-lerobot-2026">LeRobot 论文</a>及<a href="https://huggingface.co/docs/lerobot/async" target="_blank" rel="noopener noreferrer">异步推理文档</a>提供工程接口。<a href="https://arxiv.org/abs/2609.36540" target="_blank" rel="noopener noreferrer">较新的异步分布对齐研究</a>讨论非马尔可夫示教与异步动作分布差异。对照<a href="../#/project/arm-visual-grasping">本地视觉抓取项目</a>、<a href="../#/lab/motion-profile">运动轨迹实验室</a>和<a href="../posts/robot-visual-grasping-ur5-system-design.html" class="wikilink" data-wikilink="post:robot-visual-grasping-ur5-system-design">R2 固定相机抓取工程</a>，在共同物理边界下评估<a href="../posts/robot-learning-end-to-end-case.html" class="wikilink" data-wikilink="post:robot-learning-end-to-end-case">从数据到验收流程</a>。</p>
 <p>工业应用的精度、产线节拍与任务边界见<a href="../posts/vla-industrial-challenges.html" class="wikilink" data-wikilink="post:vla-industrial-challenges">工业 VLA 工程挑战</a>。</p>
+<h2>实时性延伸</h2>
+<p>推理时延只是部署实时性的一环。<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">机器人实时软件部署</a>从操作系统调度、DDS 配置到控制循环确定性，给出端到端时延与抖动的量化与保证手段。</p>
 
       </div>
     </article>

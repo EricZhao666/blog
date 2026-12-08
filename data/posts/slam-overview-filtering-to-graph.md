@@ -320,3 +320,8 @@ P = (eye(size(K, 1)) - K * H) * P;
 - 三模态紧耦合：[[post:lvi-sam-and-fast-livo2-tightly-coupled|LVI-SAM与FAST-LIVO2：多传感器紧耦合]]
 - 学习型三维感知：[[post:droid-slam-to-vggt-slam-learned-3d|从DROID-SLAM到VGGT-SLAM：学习型三维空间感知]]
 - 交互实验：[卡尔曼滤波与传感器融合实验室](#/lab/kalman-filter)
+
+
+## 导航系统延伸
+
+定位建图是导航的前端。[[post:nav2-behavior-tree-navigation|Nav2 与行为树导航]]说明 AMCL/SLAM Toolbox 定位如何与全局/局部规划、恢复行为编排成可取消可恢复的导航任务。

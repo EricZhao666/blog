@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。">
+  <title>机器人系统测试、rosbag2、诊断、监控与故障恢复 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-testing-rosbag2-diagnostics.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人系统测试、rosbag2、诊断、监控与故障恢复 · Eric's Notebook">
+  <meta property="og:description" content="机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-testing-rosbag2-diagnostics.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人系统测试、rosbag2、诊断、监控与故障恢复 · Eric's Notebook">
+  <meta name="twitter:description" content="机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人系统测试、rosbag2、诊断、监控与故障恢复","description":"机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"zh-CN","keywords":"机器人, 测试, rosbag2, 可靠性","articleSection":"机器人软件工程与仿真系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-testing-rosbag2-diagnostics.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人系统测试、rosbag2、诊断、监控与故障恢复</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月7日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 机器人软件工程与仿真系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E6%B5%8B%E8%AF%95">测试</a><a class="tag" href="../#/tags/rosbag2">rosbag2</a><a class="tag" href="../#/tags/%E5%8F%AF%E9%9D%A0%E6%80%A7">可靠性</a></div>
+        </div>
+        <p class="course-notes-summary">机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>机器人软件 bug 的代价可能是撞机或停产，测试与可靠性手段因此比一般软件更关键。本篇覆盖静态分析、运行时保障、数据回放、诊断监控与故障恢复，是<a href="../posts/robot-software-engineering-panorama.html" class="wikilink" data-wikilink="post:robot-software-engineering-panorama">软件工程全景</a>的质量层，也是综合案例故障处理的理论背景。</p>
+<h2>静态分析与架构校验</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-timperley-rosdiscover-2022">ROSDiscover</a> 静态提取 ROS 计算图并检测运行期架构配置错误（如 QoS 不匹配、Topic 类型不一致）——这类问题运行起来才暴露，静态分析能提前发现。<a href="../#/papers?kind=paper&amp;target=pub-santos-haros-2021">HAROS</a> 提供 ROS 仓库的质量 assurance 框架：静态分析、属性规约、计算图提取。<a href="../#/papers?kind=paper&amp;target=pub-miyazawa-robochart-2019">RoboChart</a> 用带形式语义的 DSL 建模并验证机器人应用的功能行为。</p>
+<pre><code class="language-text">测试层次
+  单元：单节点逻辑（如 IK、状态机）
+  集成：节点间消息契约（QoS/类型/时序）
+  系统：端到端任务（含故障注入）
+  静态：计算图/架构配置校验（ROSDiscover/HAROS）
+  形式：模型验证（RoboChart）
+</code></pre>
+<h2>运行时保障</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-desai-soter-2019">SOTER</a> 是运行时保障框架：在高性能控制器与可证明安全的控制器之间切换，当高性能控制器可能违反安全约束时切到安全控制器。这种"简单安全内核 + 复杂高性能外层"的结构，是安全关键机器人的常见模式。综合案例的安全层（独立安全节点 + 速度清零）是其简化体现。</p>
+<h2>rosbag2：录制与回放</h2>
+<p>rosbag2 录制 Topic 数据，回放复现时序，是机器人调试与回归的核心工具：</p>
+<pre><code class="language-bash">ros2 bag record -a                       # 录全部 Topic
+ros2 bag record /joint_states /tf /scan  # 录指定 Topic
+ros2 bag play recording --clock          # 回放并发布 /clock
+ros2 bag info recording                  # 看时长/消息数/Topic
+</code></pre>
+<p>回放配合 <code>use_sim_time</code> 让节点用录制时间戳，复现现场问题。综合案例的日志回放校验（从 /task/state 消息重建状态序列）正是 rosbag2 回放思想的确定性简化版。</p>
+<h2>诊断与看门狗</h2>
+<pre><code class="language-text">diagnostic_updater：节点周期上报健康状态 → /diagnostics
+看门狗：检测反馈/心跳中断（deadline QoS 或定时器）
+liveliness QoS：检测发布方失联
+安全停止：独立节点 + TransientLocal 锁存停止态
+</code></pre>
+<p>看门狗阈值要大于正常反馈周期、小于危险累积时间。综合案例设反馈周期 20 ms、看门狗 150 ms，实测超时检测间隔约 155 ms（一个仿真步的量化误差），既不误报也不漏报。</p>
+<h2>故障恢复模式</h2>
+<pre><code class="language-text">检测 → 安全停止 → 状态保持 → 重启/重同步 → 重试或上报
+关键：恢复后必须用执行器真实状态重新规划，按 stamp 过滤迟到消息
+</code></pre>
+<p>综合案例 S3/S5/S6 演示了通信超时、误差超限、节点崩溃三类故障的检测—停止—恢复闭环，恢复后任务完成率回到 100%。</p>
+<h2>调试方法</h2>
+<ul>
+<li>复现现场：rosbag2 回放 + use_sim_time。</li>
+<li>时延定位：ros2_tracing（见<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>）。</li>
+<li>架构配置：ROSDiscover/HAROS 静态扫描。</li>
+<li>健康监控：rqt_robot_monitor 看 /diagnostics。</li>
+</ul>
+<h2>常见故障与限制</h2>
+<ul>
+<li>只测正常路径不注入故障 → 恢复逻辑从未被验证。</li>
+<li>看门狗阈值不当 → 误报或漏报。</li>
+<li>回放未用 sim time → 时序错乱。</li>
+<li>恢复后未重同步状态 → 用过期位形规划（综合案例 S3 初稿曾因此误触发误差超限，已修正）。</li>
+</ul>
+<h2>来源与延伸</h2>
+<ul>
+<li>论文：<a href="../#/papers?kind=paper&amp;target=pub-timperley-rosdiscover-2022">ROSDiscover</a>、<a href="../#/papers?kind=paper&amp;target=pub-santos-haros-2021">HAROS</a>、<a href="../#/papers?kind=paper&amp;target=pub-miyazawa-robochart-2019">RoboChart</a>、<a href="../#/papers?kind=paper&amp;target=pub-desai-soter-2019">SOTER</a>、<a href="../#/papers?kind=paper&amp;target=pub-bedard-ros2tracing-2022">ros2_tracing</a>。</li>
+<li>官方：<a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html" target="_blank" rel="noopener noreferrer">rosbag2</a>、<a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Testing/Testing-Main.html" target="_blank" rel="noopener noreferrer">diagnostics</a>。</li>
+<li>实时追踪见<a href="../posts/robot-realtime-deployment.html" class="wikilink" data-wikilink="post:robot-realtime-deployment">实时部署</a>；综合故障案例见<a href="../posts/robot-software-engineering-case.html" class="wikilink" data-wikilink="post:robot-software-engineering-case">工程案例</a>；学习系统评测见<a href="../posts/evaluating-vla-benchmarks-generalization-real-robot.html" class="wikilink" data-wikilink="post:evaluating-vla-benchmarks-generalization-real-robot">VLA 评测</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-software-engineering-panorama.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人软件工程技术全景与系统架构</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-trajectory-time-parameterization.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-testing-rosbag2-diagnostics">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

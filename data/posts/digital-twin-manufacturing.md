@@ -144,3 +144,7 @@ PLC程序 → 连接数字孪生仿真 → 模拟各种工况 → 验证逻辑�
 ## 总结
 
 数字孪生不是目的，是手段。如果你的数字孪生项目最后只产出了一个 3D 大屏，那是失败的。真正的数字孪生应该是一个**活的、与真实产线同步的虚拟模型**，能够指导决策、优化工艺、预防故障——这才是它该有的样子。
+
+## 仿真平台延伸
+
+数字孪生依赖高保真仿真。[[post:gazebo-mujoco-isaac-sim-comparison|Gazebo、MuJoCo、Isaac Sim 与 Isaac Lab 对比]]厘清各平台定位与 GPU 加速取舍，[[post:robot-simulation-physics-engines|仿真物理引擎]]解释接触与摩擦的数值根源。
