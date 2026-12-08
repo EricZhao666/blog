@@ -18,7 +18,7 @@ const POSTS = [
     excerpt: '一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。',
     series: '机器人软件工程与仿真系列',
     seriesOrder: 12,
-    readingMinutes: 6
+    readingMinutes: 7
   },
   {
     id: 'robot-testing-rosbag2-diagnostics',

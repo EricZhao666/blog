@@ -134,7 +134,7 @@ python docs/content/robotics-r5/case/r5_robot_software_case.py
 - 状态机/通信：安全停止锁存拒绝新轨迹且恢复不续跑旧轨迹；接受超时 0.2 s + 最大重发 2 次耗尽判 `CMD_ACCEPT_TIMEOUT`；同 attempt 幂等、已结束 attempt 拒绝（`attempt-closed`）；旧 attempt 故障/反馈/结果/停止确认按编号围栏；看门狗仅接受严格更新 stamp；停止确认与超时区分（`stop_confirmed` 留痕，超时不推断硬件已制动）。
 - 成功判定：末端到达容差 `EE_TOL_M=1e-4 m`；执行器按容差返回 ok/失败结果，TaskManager 超容差记 `FAILED/final-error-out-of-tolerance`；T_MAX 未完成任务记 `TIMEOUT`/`NOT_STARTED`，每场景明确终态。
 - 整改后 harness：D1/D2/D3/D4/D6 全部消失（latch 拒绝、恢复 IDLE、t0 不变、看门狗不刷新、旧故障被忽略）；D5 由 S11 实证（FAILED，末端误差 1.373e-3 m > 1e-4 m）。
-- 新增七类确定性反例 S7–S13 全部通过；原 S1–S6 数值保持不变。案例自检（IK 互验、确定性重跑、日志回放）与 13 场景断言全过。
+- 新增七类确定性反例 S7–S13 全部通过；原 S1–S6 数值保持不变。案例自检（IK 互验、确定性重跑、日志回放）与 13 场景断言全过（R5-R2 后扩至 17 场景）。
 
 ### 产物验收防过期
 
@@ -142,7 +142,39 @@ python docs/content/robotics-r5/case/r5_robot_software_case.py
 
 ### 整改回归
 
-定向：Python 案例 13 场景全过；R5 专项（含产物字节比较与七反例复核）通过；内容/静态校验通过。正式本地全量回归运行一次：**PASS 101 / FAIL 0 / SKIP 0 / BLOCKED 0**（见测试矩阵）。SW 按静态资产变化升至 `2026-12-07-3`。
+定向：Python 案例 13 场景全过（R5-R2 扩至 17）；R5 专项（含产物字节比较与七反例复核）通过；内容/静态校验通过。正式本地全量回归运行一次：**PASS 101 / FAIL 0 / SKIP 0 / BLOCKED 0**（见测试矩阵）。SW 按静态资产变化升至 `2026-12-07-3`。
+
+## Content-R5-R2 任务终态与故障消息围栏补修
+
+基线 `0c51991`，沿用 PR #57 原分支；仅修复独立审查确认的剩余问题，不新增文章/论文，保持 78 文章 / 182 论文 / 405 图谱节点与稳定 ID。
+
+### 缺陷复现（整改前，确定性 harness 直接驱动案例模块）
+
+| 缺陷 | 整改前实测 |
+| --- | --- |
+| D7 终态未离开 EXECUTING | 两个连续可达目标：仅 attempt 1 DONE，目标 2 到 T_MAX 仍 NOT_STARTED，`all_targets_terminal=True`，仿真 40.0 s |
+| D8 旧 monitor/event 重放 | 旧 attempt 1 的 ERROR_LIMIT 重投后，新 attempt 2 被停止并以 TIMEOUT 收尾，完成率 0/1，`all_targets_terminal=True` |
+| D9 未送达输入目标 | 第三个目标排在 T_MAX 之后，仅 2 条输入送达，`all_targets_terminal=True`（虚报完整） |
+
+### 修复与整改后证据
+
+- **终态与连续执行**：`finish()` 对 DONE/FAILED/PLAN_FAILED 一律离开 `EXECUTING` 回 `IDLE` 并调用 `try_start()` 处理排队目标；故障恢复路径 `SAFE_STOP → RECOVERING` 不受影响，不提前解除安全停止。
+- **目标身份与完整性**：`target_id` 由 `/perception/target` 贯穿任务记录；`all_targets_terminal` 在清理前采样，核对「输入目标全集 = 终态目标全集」且无待处理 attempt/队列/未送达输入；未送达目标显式记 `NOT_STARTED/input-not-delivered`。
+- **故障消息端到端围栏**：`/safety/stop` 与 `/task/fault` 均携带 attempt；执行器仅接受与 active attempt 匹配的停止，已结束 attempt 的迟到停止直接忽略；缺 attempt 时按全局停止（保守失败安全）。真实当前 attempt 的 `ERROR_LIMIT`/`FEEDBACK_TIMEOUT` 停止能力不变。
+- **整改后 harness**：D7 → 2/2 DONE、3.04 s、IDLE；D8 → attempt 2 DONE、2.34 s、1/1；D9 → `all_targets_terminal=False`、`pending_inputs=[2]`。
+
+### 新增确定性反例（S14–S17）
+
+| 反例 | 实测 |
+| --- | --- |
+| S14 连续正常目标 | attempt 1/2 均 DONE，目标身份 [0,1]，3.04 s 自然结束于 IDLE |
+| S15 失败后继续 | 目标 1 `FAILED`（1.373e-3 m）后目标 2 仍 DONE |
+| S16 旧事件重放 | 旧 `/monitor/event` 在 3.19 s 投递，落在 attempt 3 执行区间 [2.345, 3.525]，attempt 3 未被停止并 DONE |
+| S17 输入未送达 | `all_targets_terminal=False`，`pending_inputs=[2]`，未送达目标记 NOT_STARTED |
+
+### 整改回归
+
+Python 案例 17 场景（六类验证 + 十一类反例）全过；R5 专项 64/64（保留 `--outdir` 隔离与已提交产物字节级比较）；正式本地全量回归一次 **PASS 101 / FAIL 0 / SKIP 0 / BLOCKED 0**。SW 升至 `2026-12-08-1`。以上均为教学仿真，不是真实 ROS 2 / 硬件验证，也不构成功能安全实现。
 
 ## 风险和边界
 

@@ -24,4 +24,8 @@ R5-R 旧 attempt 围栏,robot-software-simulation-content,browser+content,S10 �
 R5-R 看门狗单调性,robot-software-simulation-content,browser+content,S13 旧 stamp 不刷新，FEEDBACK_TIMEOUT 仍触发,PASS
 R5-R 停止确认与超时区分,robot-software-simulation-content,browser+content,stop_confirmed 留痕；超时不推断硬件制动,PASS
 R5-R 末端容差成功判定,robot-software-simulation-content,browser+content,S11 超容差 FAILED 非 DONE；T_MAX 终态化,PASS
-R5-R 产物字节级验收,robot-software-simulation-content,browser+content,隔离重跑与已提交 JSON/CSV 字节一致；篡改反例拒绝；仓库零污染,PASS
+R5-R 产物字节级验收,robot-software-simulation-content,browser+content,隔离重跑与已提交 JSON/CSV 字节一致；篡改反例拒绝；仓库零污染,PASSR5-R2 任务终态与连续执行,robot-software-simulation-content,browser+content,S14 两个连续目标均 DONE、3.04 s 自然结束于 IDLE,PASS
+R5-R2 失败后继续下一目标,robot-software-simulation-content,browser+content,S15 目标 1 FAILED 后目标 2 仍 DONE,PASS
+R5-R2 旧 monitor/event 围栏,robot-software-simulation-content,browser+content,S16 旧事件落在 attempt 3 执行期且未停止当前 attempt,PASS
+R5-R2 输入未送达完整性,robot-software-simulation-content,browser+content,S17 all_targets_terminal=False，未送达记 NOT_STARTED,PASS
+R5-R2 停止链路 attempt 身份,robot-software-simulation-content,browser+content,/safety/stop 携带 attempt；执行器拒绝旧 attempt 迟到停止,PASS

@@ -2,13 +2,13 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 7758,
-      "contentChars": 4372,
-      "contentSha256": "ff2849f220f7c219f30cefb132a42f5fbf9029b9621ca7cc0717d0a6f793ad5b",
+      "contentBytes": 9123,
+      "contentChars": 5087,
+      "contentSha256": "cc768c85dcf4857cfcb19ea58b337aa26b64a3d85fd18468d6d4a4d3d257816d",
       "file": "data/posts/robot-software-engineering-case.md",
       "id": "robot-software-engineering-case",
-      "metaSha256": "61be1b1d89563c01f06d95bc87ae4c563c26bbacaf002c9172c1454eeaf5bff5",
-      "readingMinutes": 6
+      "metaSha256": "a10c3e5fec2c48aab6ce767f02de431ae978bf86d1e96494190a81a5d3ad9af2",
+      "readingMinutes": 7
     },
     {
       "contentBytes": 4549,
@@ -706,17 +706,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 558032,
+    "bytes": 559406,
     "path": "data/search-index.json",
-    "sha256": "f81373967f82edcc70d92ed8015f4cc0cb2b70ded3f33c4d7edee9d6ba672b89"
+    "sha256": "54c75d24661481f7625ff2e02ea638df7e1eabc274699d23af857cf6491debb1"
   },
   "source": {
     "bytes": 37480,
-    "contentChars": 331551,
+    "contentChars": 332266,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 78,
-    "sha256": "7a226f8de75dc767ae1a37c70eb173866973ba72fd98b2850197c257857a85ab"
+    "sha256": "58cf68b676159a7a478d501692bf76c6e484b4152d428fe2ce0564c9ecdabb94"
   },
   "tagOrder": [
     "具身智能",

@@ -44,7 +44,7 @@ Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
 
 S3/S5/S6 恢复后任务完成率回到 100%。延迟统计：正常场景 mean≈2 ms、p95≈3 ms；S3 注入后 p95≈502 ms，如实反映通信劣化。
 
-## 可靠性契约与七类反例（R5-R 整改）
+## 可靠性契约与十一类反例（R5-R / R5-R2 整改）
 
 独立审查发现初稿在状态机与通信边界上的真实缺陷，整改后以确定性反例固化：
 
@@ -54,6 +54,9 @@ S3/S5/S6 恢复后任务完成率回到 100%。延迟统计：正常场景 mean�
 - **看门狗单调性**：旧/重复 stamp 反馈不刷新看门狗。
 - **停止确认 ≠ 超时**：收到 stopped 才确认；超时仅触发受控重启（仿真节点重新初始化），stop_confirmed=False 留痕，不推断真实硬件已制动。
 - **末端容差成功判定**：轨迹时间结束不等于成功；最终末端误差超 1e-4 m 记 FAILED，不得标 DONE；T_MAX 未完成任务记 TIMEOUT/NOT_STARTED，保证明确终态。
+- **停止链路携带 attempt**：`/safety/stop` 不是无身份的全局命令；执行器只接受与当前 active attempt 匹配的停止，旧 attempt 的迟到停止既不锁存也不停当前轨迹。
+- **终态必须离开执行态**：DONE、FAILED、PLAN_FAILED 都回到 IDLE 并继续处理排队目标；两个连续正常目标必须自然跑完，不能靠 T_MAX 清理。
+- **目标完整性真实核对**：target_id 随输入贯穿任务记录；all_targets_terminal 按输入目标全集、终态结果、状态机与待处理任务核对，未送达的输入目标也计入并显式记 NOT_STARTED。
 
 | 反例 | 注入 | 实测结果 |
 | --- | --- | --- |
@@ -64,6 +67,12 @@ S3/S5/S6 恢复后任务完成率回到 100%。延迟统计：正常场景 mean�
 | S11 末端超容差 | 收敛期偏置残差 | FAILED（末端误差 1.373e-3 m > 1e-4 m），非 DONE |
 | S12 锁存期新轨迹 | 锁存期间投递 | 拒绝 safety-latched，恢复不续跑 |
 | S13 旧 stamp 反馈 | 中断期旧 stamp 复制 | 看门狗仍触发 FEEDBACK_TIMEOUT |
+| S14 连续正常目标 | 两个可达目标先后送达 | attempt 1/2 均 DONE，3.0 s 自然结束于 IDLE |
+| S15 失败后继续 | 目标 1 末端超容差 | FAILED 后目标 2 仍启动并 DONE |
+| S16 旧事件重放 | 后续 attempt 执行期重投旧 monitor/event | 停止命令带 attempt 被围栏，当前 attempt 未被打断 |
+| S17 输入未送达 | 第三目标排在 T_MAX 之后 | all_targets_terminal=False，未送达记 NOT_STARTED |
+
+R5-R2 补修的核心是「身份与终态」：消息必须带 attempt，目标必须带 target_id，状态机必须真正走到终态。停止命令缺身份时按全局停止处理（保守失败安全），但不再允许旧 attempt 的事件借道停止新 attempt。
 
 产物验收防过期：浏览器专项以 `--outdir` 隔离临时目录重跑，再与已提交 JSON/CSV 字节级比较，已提交产物过期必然失败；内置篡改反例与仓库零污染断言。
 
@@ -77,7 +86,7 @@ S3 初稿重试时误触发 ERROR_LIMIT（误差 0.16 rad）。根因：延迟�
 python docs/content/robotics-r5/case/r5_robot_software_case.py
 ```
 
-只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv；支持 `--outdir <目录>` 隔离输出供测试做字节级比较。脚本内置 IK 互验、确定性重跑、日志回放三项自检与六类场景+七类反例断言，失败即非零退出。
+只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv；支持 `--outdir <目录>` 隔离输出供测试做字节级比较。脚本内置 IK 互验、确定性重跑、日志回放三项自检与六类场景+十一类反例断言，失败即非零退出。
 
 ## 局限
 

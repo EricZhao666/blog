@@ -134,7 +134,7 @@ function runCase() {
   assert.equal(result.checks.replay_all_ok, true, '日志回放不一致');
   assert.ok(scen.every(s => s.replay_ok), '存在回放不一致场景');
   assert.ok(out.includes('正逆运动学互验'), '案例输出缺少运动学互验');
-  assert.ok(out.includes('七类整改反例断言全部通过'), '案例整改反例断言未通过');
+  assert.ok(out.includes('十一类整改反例断言全部通过'), '案例整改反例断言未通过');
 
   // ---- R5-R 整改反例（浏览器侧独立复核） ----
   const s7 = byName['S7-duplicate-command'];
@@ -158,8 +158,35 @@ function runCase() {
   assert.ok(s12.rejections.some(r => r.reason === 'safety-latched'), '锁存期间应拒绝新轨迹');
   const s13 = byName['S13-old-stamp-watchdog'];
   assert.ok(s13.rows.some(r => r.reason === 'FEEDBACK_TIMEOUT'), '旧 stamp 不得抑制看门狗');
-  assert.ok(scen.every(s => s.all_targets_terminal), '存在未终态化任务');
-  pass('R5-R 七类整改反例浏览器侧复核通过');
+
+  // ---- R5-R2 补修反例（浏览器侧独立复核） ----
+  const s14 = byName['S14-sequential-targets'];
+  assert.equal(s14.rows.length, 2, '连续目标应各执行一次');
+  assert.deepEqual(s14.rows.map(r => [r.attempt, r.target_id, r.status]),
+    [[1, 0, 'DONE'], [2, 1, 'DONE']], '两个连续正常目标必须全部 DONE');
+  assert.equal(s14.final_state, 'IDLE', '连续目标应自然回到 IDLE');
+  assert.ok(s14.sim_duration_s < 39, '连续目标不得依赖 T_MAX 清理');
+  const s15 = byName['S15-failed-then-next'];
+  assert.equal(s15.rows[0].status, 'FAILED', '首个目标应明确失败');
+  assert.equal(s15.rows[s15.rows.length - 1].status, 'DONE', '失败后必须继续下一目标');
+  assert.equal(s15.rows[s15.rows.length - 1].target_id, 1);
+  const s16 = byName['S16-old-monitor-replay'];
+  assert.ok(!s16.rows.some(r => r.attempt >= 2 && r.status === 'CANCELLED' && r.reason === 'ERROR_LIMIT'),
+    '旧 monitor/event 重放不得停止当前 attempt');
+  assert.equal(s16.targets_done, 2, '旧事件重放后两个目标都应完成');
+  const s16hit = (s16.replays || []).find(d => d.topic === '/monitor/event' && d.attempt === 1);
+  assert.ok(s16hit, '反例必须真实投递旧 monitor/event');
+  assert.ok(s16.executing_intervals.slice(1).some(iv => s16hit.t >= iv[0] && s16hit.t <= iv[1]),
+    '旧事件必须落在后续 attempt 执行期内');
+  const s17 = byName['S17-input-not-delivered'];
+  assert.equal(s17.all_targets_terminal, false, '未送达输入目标不得虚报全部终态');
+  assert.deepEqual(s17.pending_inputs, [2], '待处理输入身份必须可核对');
+  assert.ok(s17.rows.some(r => r.status === 'NOT_STARTED' && r.reason === 'input-not-delivered'
+    && r.target_id === 2), '未送达目标必须有显式记录');
+  // 除专门的未送达反例外，所有场景都必须真正全部终态
+  assert.ok(scen.filter(s => s.name !== 'S17-input-not-delivered')
+    .every(s => s.all_targets_terminal), '存在未终态化任务');
+  pass('R5-R2 终态与故障围栏反例浏览器侧复核通过');
 
   pass('综合案例实际运行：完成 ' + rows.filter(r => r.status === 'DONE').length +
     ' 项、拒绝 ' + rejections.length + ' 项、规划失败 ' +

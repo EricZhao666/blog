@@ -47,6 +47,9 @@ L1, L2 = 0.40, 0.35        # 2R 平面臂连杆长度（m）
 Q_LIMIT = 2.6              # 关节限位（rad）
 HOME = (0.3, 0.5)          # 初始位形（rad）
 T_MAX = 40.0               # 单场景仿真时长上限（s）
+# 目标级终态：每个输入目标（按 target_id 身份）必须落到其中一种；
+# CANCELLED 是尝试级结果（目标仍会重试），不算目标终态。
+TARGET_TERMINAL_STATUSES = ('DONE', 'FAILED', 'PLAN_FAILED', 'TIMEOUT', 'NOT_STARTED')
 
 # 各 Topic 的基础传输延迟（s）——模拟值，非真实网络测量
 BASE_LATENCY = {
@@ -169,6 +172,7 @@ class ReplayNode:
         self.specs = list(replays or [])     # [{'topic','index','delay'}]
         self.count = {}
         self.pending = []                    # (due, topic, payload, stamp)
+        self.delivered = []                  # 实际重放投递记录（用于反例命中校验）
         for sp in self.specs:
             bus.subscribe(sp['topic'], self._make_capture(sp))
 
@@ -185,6 +189,10 @@ class ReplayNode:
         self.pending = [p for p in self.pending if p[0] > now + 1e-12]
         for _, topic, payload, stamp in due:
             self.bus.publish(topic, payload, now, 'replay', stamp=stamp)
+            self.delivered.append({'topic': topic, 't': round(now, 6),
+                                   'stamp': round(stamp, 6),
+                                   'attempt': payload.get('attempt')
+                                   if isinstance(payload, dict) else None})
 
 
 # ---------------------------------------------------------------- 感知节点
@@ -193,12 +201,14 @@ class PerceptionNode:
 
     def __init__(self, bus, targets):
         self.bus = bus
-        self.targets = list(targets)         # [(t, x, y), ...]
+        # (target_id, t, x, y)：身份随消息贯穿到任务记录，便于终态核对
+        self.targets = [(i, t, x, y) for i, (t, x, y) in enumerate(targets)]
 
     def tick(self, now):
-        while self.targets and self.targets[0][0] <= now + 1e-12:
-            _, x, y = self.targets.pop(0)
-            self.bus.publish('/perception/target', {'x': x, 'y': y}, now, 'perception')
+        while self.targets and self.targets[0][1] <= now + 1e-12:
+            tid, _, x, y = self.targets.pop(0)
+            self.bus.publish('/perception/target',
+                             {'target_id': tid, 'x': x, 'y': y}, now, 'perception')
 
 
 # ---------------------------------------------------------------- 规划节点
@@ -310,7 +320,15 @@ class ExecutorNode:
     def on_stop(self, msg, now):
         if self.crashed:
             return                           # 崩溃节点不响应，任务侧走停止确认超时
-        self.stop_attempt = self.active['attempt'] if self.active else self.stop_attempt
+        a_no = msg['payload'].get('attempt')
+        if a_no is not None:
+            # attempt 身份围栏：已结束 attempt 的迟到停止、或与当前执行 attempt
+            # 不匹配的停止，一律忽略——不得锁存安全态，更不得停掉当前轨迹。
+            if a_no in self.closed_attempts:
+                return
+            if self.active is None or self.active['attempt'] != a_no:
+                return
+        self.stop_attempt = self.active['attempt'] if self.active else a_no
         if self.active is not None:
             self.closed_attempts.add(self.active['attempt'])
         self.safe_stopped = True
@@ -385,6 +403,7 @@ class MonitorNode:
     def __init__(self, bus):
         self.bus = bus
         self.watching = None                 # 当前监控的 attempt
+        self.high_attempt = 0                # 已接受的最高 attempt（高水位围栏）
         self.last_arrival = 0.0
         self.last_stamp = 0.0
         self.fired = set()
@@ -394,7 +413,13 @@ class MonitorNode:
         bus.subscribe('/executor/stopped', self.on_stopped)
 
     def on_accept(self, msg, now):
-        self.watching = msg['payload']['attempt']
+        a = msg['payload']['attempt']
+        # 只接受严格更新的 attempt 的首次接受确认：旧 attempt 的迟到 accept
+        # 不得改写监控对象，重复 accept 也不得刷新看门狗窗口。
+        if a <= self.high_attempt:
+            return
+        self.high_attempt = a
+        self.watching = a
         self.last_arrival = now
         self.last_stamp = msg['stamp']
         self.fired = set()
@@ -439,8 +464,13 @@ class SafetyLayer:
         bus.subscribe('/monitor/event', self.on_event)
 
     def on_event(self, msg, now):
-        self.bus.publish('/safety/stop', {'cause': msg['payload']['type']}, now, 'safety')
-        self.bus.publish('/task/fault', dict(msg['payload']), now, 'safety')
+        p = msg['payload']
+        # attempt 身份必须随停止命令下发：执行器据此拒绝旧 attempt 的迟到停止，
+        # 任务管理器据此围栏旧故障；缺少身份时按全局停止处理（保守失败安全）。
+        self.bus.publish('/safety/stop',
+                         {'cause': p['type'], 'attempt': p.get('attempt')},
+                         now, 'safety')
+        self.bus.publish('/task/fault', dict(p), now, 'safety')
 
 
 # ---------------------------------------------------------------- 任务管理
@@ -486,8 +516,10 @@ class TaskManager:
         self.state = to
 
     def on_target(self, msg, now):
+        tgt = dict(msg['payload'])
+        tgt.setdefault('target_id', self.targets_total)
         self.targets_total += 1
-        self.queue.append(msg['payload'])
+        self.queue.append(tgt)
         self.try_start(now)
 
     def try_start(self, now):
@@ -567,7 +599,9 @@ class TaskManager:
 
     def raise_fault(self, ftype, now):
         """任务侧自发故障（如接受超时）：请求安全停止并进入故障处理。"""
-        self.bus.publish('/safety/stop', {'cause': ftype}, now, 'task_manager')
+        self.bus.publish('/safety/stop',
+                         {'cause': ftype, 'attempt': self.attempt_no},
+                         now, 'task_manager')
         self.bus.publish('/task/fault', {'type': ftype, 'attempt': self.attempt_no},
                          now, 'task_manager')
 
@@ -593,7 +627,7 @@ class TaskManager:
         self.goto('IDLE', 'restarted', now)
         self.try_start(now)
 
-    def finish(self, status, reason, now, keep_target=False):
+    def finish(self, status, reason, now, keep_target=False, advance=True):
         a = self.attempt
         ee_err = None
         if status == 'DONE':
@@ -603,6 +637,7 @@ class TaskManager:
                 # 双重保险：末端未达容差不得标记 DONE
                 status, reason = 'FAILED', 'final-error-out-of-tolerance'
         row = {'attempt': a['no'], 'status': status, 'reason': reason,
+               'target_id': a['target'].get('target_id'),
                'target_x': a['target']['x'], 'target_y': a['target']['y'],
                'duration_s': round(now - a['start'], 6),
                'max_track_err_rad': round(a.get('max_err', 0.0), 9),
@@ -624,8 +659,16 @@ class TaskManager:
             retry['_retry'] = True
             self.queue.insert(0, retry)
         self.attempt = None
+        # 终态必须真正离开执行态：DONE/FAILED/PLAN_FAILED 回到 IDLE 并处理排队目标，
+        # 不得停留在 EXECUTING 依赖 T_MAX 清理；故障恢复路径（SAFE_STOP）不在此转移。
         if self.state == 'PLANNING':
             self.goto('IDLE', 'plan-failed', now)
+        elif self.state == 'EXECUTING':
+            trigger = 'done' if status == 'DONE' else (
+                'failed' if status == 'FAILED' else 'aborted')
+            self.goto('IDLE', trigger, now)
+        if advance and self.state == 'IDLE':
+            self.try_start(now)
 
     def tick(self, now):
         # 指令接受超时：始终生效。超时必须重发；重发耗尽判故障，不得停留 EXECUTING
@@ -700,6 +743,19 @@ SCENARIOS = [
      'targets': [(0.1, 0.45, 0.25)],
      'injections': [('/executor/feedback', 0.9, 1.6, 0.5)],
      'replays': [{'topic': '/executor/feedback', 'index': 20, 'delay': 0.7}]},
+    # ---- R5-R2 补修新增反例 ----
+    {'name': 'S14-sequential-targets', 'desc': '两个连续正常目标均 DONE，自然结束',
+     'targets': [(0.1, 0.45, 0.25), (1.6, 0.30, 0.45)]},
+    {'name': 'S15-failed-then-next', 'desc': '失败目标后继续处理下一目标',
+     'targets': [(0.1, 0.45, 0.25), (1.4, 0.30, 0.45)],
+     'disturbance_runs': [0], 'disturbance': (1.5, 2.0, 0.05)},
+    {'name': 'S16-old-monitor-replay', 'desc': '重放旧 attempt 的 monitor/event 不得停止当前 attempt',
+     'targets': [(0.1, 0.45, 0.25), (1.4, 0.30, 0.45)],
+     'disturbance_runs': [0], 'disturbance': (0.4, 1.2, 0.9),
+     'replays': [{'topic': '/monitor/event', 'index': 0, 'delay': 2.6}]},
+    {'name': 'S17-input-not-delivered', 'desc': '输入目标超时未送达不得虚报全部终态',
+     'targets': [(0.1, 0.45, 0.25), (0.5, 0.30, 0.45), (45.0, 0.10, 0.20)],
+     'expect_all_terminal': False},
 ]
 
 
@@ -721,12 +777,12 @@ def run_scenario(cfg):
                      max_resends=cfg.get('max_resends', MAX_RESENDS))
     replay = ReplayNode(bus, cfg.get('replays'))
 
-    # 重试时按场景配置决定是否保留注入（第二次运行注入关闭）
+    # 首次 attempt 结束后关闭一次性注入（故障重试与失败后继续下一目标都适用）
     orig_finish = tm.finish
 
-    def finish_with_reconf(status, reason, now, keep_target=False):
-        orig_finish(status, reason, now, keep_target=keep_target)
-        if keep_target and tm.queue:
+    def finish_with_reconf(status, reason, now, keep_target=False, advance=True):
+        orig_finish(status, reason, now, keep_target=keep_target, advance=advance)
+        if run_count['n'] == 0 and tm.queue:
             run_count['n'] += 1
             executor.disturbance = None
             executor.crash_at = None
@@ -746,16 +802,40 @@ def run_scenario(cfg):
             break
         now += DT
 
+    # ---- 任务完整性核对（在清理前采样，避免清理后自证全部终态）
+    queued_inputs = [m['payload'] for (_, _, m) in bus.queue
+                     if m['topic'] == '/perception/target']
+    pending_inputs = ([{'target_id': tid} for tid, _, _, _ in perception.targets]
+                      + [{'target_id': p.get('target_id')} for p in queued_inputs])
+    pending_queue = list(tm.queue)
+    pending_attempt = tm.attempt
+
     # T_MAX 终态化：不得因到达仿真上限而把未完成任务视为通过
     if tm.attempt is not None:
-        tm.finish('TIMEOUT', 't-max-reached', now)
-    for tgt in tm.queue:
+        tm.finish('TIMEOUT', 't-max-reached', now, advance=False)
+    for tgt in pending_queue:
         tm.rows.append({'attempt': None, 'status': 'NOT_STARTED', 'reason': 't-max-reached',
+                        'target_id': tgt.get('target_id'),
                         'target_x': tgt['x'], 'target_y': tgt['y'], 'duration_s': 0.0,
                         'max_track_err_rad': 0.0, 'goal_rejects': 0, 'reject_reasons': '',
                         'ee_pos_err_m': None})
     tm.queue = []
-    all_terminal = tm.attempt is None and not tm.queue
+    for p in pending_inputs:
+        tm.rows.append({'attempt': None, 'status': 'NOT_STARTED',
+                        'reason': 'input-not-delivered',
+                        'target_id': p.get('target_id'),
+                        'target_x': None, 'target_y': None, 'duration_s': 0.0,
+                        'max_track_err_rad': 0.0, 'goal_rejects': 0, 'reject_reasons': '',
+                        'ee_pos_err_m': None})
+
+    # 真实核对：输入目标身份全集 == 已落终态的目标身份全集，且无待处理任务/未送达输入
+    terminal_ids = {r['target_id'] for r in tm.rows
+                    if r.get('target_id') is not None
+                    and r['status'] in TARGET_TERMINAL_STATUSES}
+    expected_ids = set(range(len(cfg['targets'])))
+    all_terminal = (pending_attempt is None and not pending_queue
+                    and not pending_inputs and tm.state == 'IDLE'
+                    and terminal_ids == expected_ids)
 
     # 日志回放校验：从 /task/state 消息重建状态序列，与状态机自身记录一致
     replayed = [{'t': round(m['stamp'], 6), 'from': m['payload']['from'],
@@ -763,18 +843,35 @@ def run_scenario(cfg):
                 for m in bus.log if m['topic'] == '/task/state']
     replay_ok = replayed == tm.transitions
 
+    # 执行区间（用于校验反例重放确实落在后续 attempt 的执行期内）
+    exec_intervals = []
+    opened = None
+    for tr in tm.transitions:
+        if tr['to'] == 'EXECUTING' and opened is None:
+            opened = tr['t']
+        elif tr['from'] == 'EXECUTING' and opened is not None:
+            exec_intervals.append([opened, tr['t']])
+            opened = None
+
     rows = []
     for row in tm.rows:
         rows.append({'scenario': cfg['name'], **row})
     return {
         'name': cfg['name'], 'desc': cfg['desc'],
         'sim_duration_s': round(now, 6),
-        'targets_total': tm.targets_total, 'targets_done': tm.targets_done,
-        'completion_rate': tm.targets_done / tm.targets_total if tm.targets_total else 0.0,
+        'targets_total': len(cfg['targets']), 'targets_delivered': tm.targets_total,
+        'targets_done': tm.targets_done,
+        'completion_rate': (tm.targets_done / len(cfg['targets'])
+                            if cfg['targets'] else 0.0),
         'rows': rows, 'rejections': tm.rejections,
         'transitions': tm.transitions,
+        'final_state': tm.state,
         'traj_starts': executor.traj_starts, 'dup_acks': executor.dup_acks,
         'all_targets_terminal': all_terminal,
+        'terminal_target_ids': sorted(terminal_ids),
+        'pending_inputs': [p.get('target_id') for p in pending_inputs],
+        'replays': replay.delivered,
+        'executing_intervals': exec_intervals,
         'latency': bus.latency_stats(),
         'message_count': len(bus.log),
         'replay_ok': replay_ok,
@@ -844,8 +941,9 @@ def main(outdir=None):
                 extra += '  拒绝指令 %d（%s）' % (row['goal_rejects'], row['reject_reasons'])
             if 'fault_detail' in row:
                 extra += '  故障细节 %s' % json.dumps(row['fault_detail'], ensure_ascii=False)
-            print('  attempt %d  %-12s %-22s 时长 %.3f s  最大跟踪误差 %.4f rad%s'
-                  % (row['attempt'], row['status'], row['reason'] or '-',
+            print('  attempt %s  %-12s %-22s 时长 %.3f s  最大跟踪误差 %.4f rad%s'
+                  % ('-' if row['attempt'] is None else row['attempt'],
+                     row['status'], row['reason'] or '-',
                      row['duration_s'], row['max_track_err_rad'], extra))
         assert res['replay_ok'], res['name'] + ' 日志回放不一致'
 
@@ -891,9 +989,42 @@ def main(outdir=None):
     s13 = by_name['S13-old-stamp-watchdog']
     assert any(r['reason'] == 'FEEDBACK_TIMEOUT' for r in s13['rows']), \
         '旧 stamp 反馈不得抑制看门狗'
+
+    # ---- R5-R2 补修反例断言 ----
+    s14 = by_name['S14-sequential-targets']
+    assert len(s14['rows']) == 2 and all(r['status'] == 'DONE' for r in s14['rows']), \
+        '两个连续正常目标必须全部 DONE'
+    assert [r['attempt'] for r in s14['rows']] == [1, 2], '连续目标应各执行一次'
+    assert [r['target_id'] for r in s14['rows']] == [0, 1], '目标身份必须连续完整'
+    assert s14['sim_duration_s'] < T_MAX - 1.0, '连续目标不得依赖 T_MAX 清理'
+    s15 = by_name['S15-failed-then-next']
+    assert s15['rows'][0]['status'] == 'FAILED', '首个目标应明确失败（FAILED）'
+    assert s15['rows'][-1]['status'] == 'DONE' and s15['rows'][-1]['target_id'] == 1, \
+        '失败目标后必须继续处理下一目标'
+    s16 = by_name['S16-old-monitor-replay']
+    assert not any(r['reason'] == 'ERROR_LIMIT' and r['status'] == 'CANCELLED'
+                   and r['attempt'] >= 2 for r in s16['rows']), \
+        '旧 monitor/event 重放不得停止当前 attempt'
+    assert s16['targets_done'] == 2 and s16['rows'][-1]['status'] == 'DONE', \
+        '旧 monitor/event 重放后两个目标都应完成'
+    replay_hits = [d for d in s16['replays']
+                   if d['topic'] == '/monitor/event' and d['attempt'] == 1]
+    assert replay_hits, '反例必须真实投递旧 monitor/event'
+    assert any(iv[0] <= replay_hits[0]['t'] <= iv[1]
+               for iv in s16['executing_intervals'][1:]), \
+        '旧事件必须落在后续 attempt 执行期内，反例才有意义'
+    s17 = by_name['S17-input-not-delivered']
+    assert s17['all_targets_terminal'] is False, '未送达输入目标不得虚报全部终态'
+    assert any(r['status'] == 'NOT_STARTED' and r['reason'] == 'input-not-delivered'
+               and r['target_id'] == 2 for r in s17['rows']), '未送达目标必须有显式记录'
+    assert s17['pending_inputs'] == [2], '待处理输入目标身份必须可核对'
+
+    cfg_by_name = {c['name']: c for c in SCENARIOS}
     for res in results:
-        assert res['all_targets_terminal'], res['name'] + ' 存在未终态化任务'
-    print('\n六类验证场景 + 七类整改反例断言全部通过。')
+        assert res['all_targets_terminal'] == cfg_by_name[res['name']].get(
+            'expect_all_terminal', True), res['name'] + ' 终态核对与实际不符'
+        assert res['final_state'] == 'IDLE', res['name'] + ' 未自然回到 IDLE'
+    print('\n六类验证场景 + 十一类整改反例断言全部通过。')
 
     checks = {
         'ik_roundtrip': ikc,
@@ -906,6 +1037,7 @@ def main(outdir=None):
         'accept_timeout_s': ACCEPT_TIMEOUT,
         'max_resends': MAX_RESENDS,
         'stop_confirm_timeout_s': STOP_CONFIRM_TIMEOUT,
+        'target_terminal_statuses': list(TARGET_TERMINAL_STATUSES),
     }
     out = json_safe({'meta': {'case': 'r5-robot-software', 'dt_s': DT,
                               'arm': {'L1_m': L1, 'L2_m': L2, 'q_limit_rad': Q_LIMIT},
@@ -917,7 +1049,7 @@ def main(outdir=None):
         f.write('\n')
 
     csv_path = os.path.join(outdir, 'r5_case_results.csv')
-    fields = ['scenario', 'attempt', 'status', 'reason', 'target_x', 'target_y',
+    fields = ['scenario', 'attempt', 'target_id', 'status', 'reason', 'target_x', 'target_y',
               'duration_s', 'ee_pos_err_m', 'max_track_err_rad',
               'goal_rejects', 'reject_reasons']
     with open(csv_path, 'w', encoding='utf-8', newline='') as f:

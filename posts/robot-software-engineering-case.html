@@ -59,7 +59,7 @@
         <h1 class="article-detail-title">从感知输入到规划、执行和监控的机器人软件综合工程案例</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月7日</span>
-          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
           <span class="meta-item">📚 机器人软件工程与仿真系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA">机器人</a><a class="tag" href="../#/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B">软件工程</a><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E6%81%A2%E5%A4%8D">故障恢复</a></div>
         </div>
@@ -148,7 +148,7 @@ Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
 </tr>
 </tbody></table></div>
 <p>S3/S5/S6 恢复后任务完成率回到 100%。延迟统计：正常场景 mean≈2 ms、p95≈3 ms；S3 注入后 p95≈502 ms，如实反映通信劣化。</p>
-<h2>可靠性契约与七类反例（R5-R 整改）</h2>
+<h2>可靠性契约与十一类反例（R5-R / R5-R2 整改）</h2>
 <p>独立审查发现初稿在状态机与通信边界上的真实缺陷，整改后以确定性反例固化：</p>
 <ul>
 <li><strong>安全停止锁存</strong>：锁存期间拒绝新轨迹（safety-latched）；恢复清空 active，不得续跑停止前/停止期间的旧轨迹。</li>
@@ -157,6 +157,9 @@ Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
 <li><strong>看门狗单调性</strong>：旧/重复 stamp 反馈不刷新看门狗。</li>
 <li><strong>停止确认 ≠ 超时</strong>：收到 stopped 才确认；超时仅触发受控重启（仿真节点重新初始化），stop_confirmed=False 留痕，不推断真实硬件已制动。</li>
 <li><strong>末端容差成功判定</strong>：轨迹时间结束不等于成功；最终末端误差超 1e-4 m 记 FAILED，不得标 DONE；T_MAX 未完成任务记 TIMEOUT/NOT_STARTED，保证明确终态。</li>
+<li><strong>停止链路携带 attempt</strong>：<code>/safety/stop</code> 不是无身份的全局命令；执行器只接受与当前 active attempt 匹配的停止，旧 attempt 的迟到停止既不锁存也不停当前轨迹。</li>
+<li><strong>终态必须离开执行态</strong>：DONE、FAILED、PLAN_FAILED 都回到 IDLE 并继续处理排队目标；两个连续正常目标必须自然跑完，不能靠 T_MAX 清理。</li>
+<li><strong>目标完整性真实核对</strong>：target_id 随输入贯穿任务记录；all_targets_terminal 按输入目标全集、终态结果、状态机与待处理任务核对，未送达的输入目标也计入并显式记 NOT_STARTED。</li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
 <thead>
@@ -201,14 +204,35 @@ Bus：确定性模拟总线 + 全量日志（rosbag2 思想）
 <td>中断期旧 stamp 复制</td>
 <td>看门狗仍触发 FEEDBACK_TIMEOUT</td>
 </tr>
+<tr>
+<td>S14 连续正常目标</td>
+<td>两个可达目标先后送达</td>
+<td>attempt 1/2 均 DONE，3.0 s 自然结束于 IDLE</td>
+</tr>
+<tr>
+<td>S15 失败后继续</td>
+<td>目标 1 末端超容差</td>
+<td>FAILED 后目标 2 仍启动并 DONE</td>
+</tr>
+<tr>
+<td>S16 旧事件重放</td>
+<td>后续 attempt 执行期重投旧 monitor/event</td>
+<td>停止命令带 attempt 被围栏，当前 attempt 未被打断</td>
+</tr>
+<tr>
+<td>S17 输入未送达</td>
+<td>第三目标排在 T_MAX 之后</td>
+<td>all_targets_terminal=False，未送达记 NOT_STARTED</td>
+</tr>
 </tbody></table></div>
+<p>R5-R2 补修的核心是「身份与终态」：消息必须带 attempt，目标必须带 target_id，状态机必须真正走到终态。停止命令缺身份时按全局停止处理（保守失败安全），但不再允许旧 attempt 的事件借道停止新 attempt。</p>
 <p>产物验收防过期：浏览器专项以 <code>--outdir</code> 隔离临时目录重跑，再与已提交 JSON/CSV 字节级比较，已提交产物过期必然失败；内置篡改反例与仓库零污染断言。</p>
 <h2>一个真实返工：恢复态重同步</h2>
 <p>S3 初稿重试时误触发 ERROR_LIMIT（误差 0.16 rad）。根因：延迟反馈使规划器持有过期位形，而执行器已冻结在另一位置，重试轨迹起点与真实状态不符。修正：重启时执行器上报当前位形，规划器按单调时间戳过滤迟到反馈。这正是<a href="../posts/robot-testing-rosbag2-diagnostics.html" class="wikilink" data-wikilink="post:robot-testing-rosbag2-diagnostics">测试诊断</a>强调的"恢复后必须用真实状态重新规划"，也是过期消息处理的实例。</p>
 <h2>复现</h2>
 <pre><code class="language-bash">python docs/content/robotics-r5/case/r5_robot_software_case.py
 </code></pre>
-<p>只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv；支持 <code>--outdir &lt;目录&gt;</code> 隔离输出供测试做字节级比较。脚本内置 IK 互验、确定性重跑、日志回放三项自检与六类场景+七类反例断言，失败即非零退出。</p>
+<p>只依赖标准库，固定种子 20261207，输出 r5_case_results.json/csv；支持 <code>--outdir &lt;目录&gt;</code> 隔离输出供测试做字节级比较。脚本内置 IK 互验、确定性重跑、日志回放三项自检与六类场景+十一类反例断言，失败即非零退出。</p>
 <h2>局限</h2>
 <ul>
 <li>教学仿真：2R 平面臂、理想通信注入，不涉及真实接触、三维臂、传感器噪声、真实 DDS。</li>
