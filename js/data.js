@@ -18,7 +18,7 @@ const POSTS = [
     excerpt: '用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。',
     series: '工业机器人与智能制造系列',
     seriesOrder: 12,
-    readingMinutes: 5
+    readingMinutes: 6
   },
   {
     id: 'industrial-ai-closed-loop-process-optimization',

@@ -59,7 +59,7 @@
         <h1 class="article-detail-title">智能制造综合工程实践：生产、物流、质量与调度联合仿真</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月8日</span>
-          <span class="meta-item">⏱ 5 分钟阅读</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
           <span class="meta-item">📚 工业机器人与智能制造系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F">离散事件仿真</a><a class="tag" href="../#/tags/%E8%B0%83%E5%BA%A6%E5%AF%B9%E6%AF%94">调度对比</a><a class="tag" href="../#/tags/%E5%8F%AF%E9%9D%A0%E6%80%A7%E6%96%AD%E8%A8%80">可靠性断言</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a></div>
         </div>
@@ -116,6 +116,7 @@
 </tbody></table></div>
 <p>10 个固定种子（<code>20261208</code>–<code>20261217</code>），6 工况 × 10 种子 × 2 策略 = 120 次运行。两种策略共享<strong>完全相同</strong>的订单、加工时间、质量随机数与故障区间，它们由种子预先生成，与策略无关。</p>
 <h2>结果（10 个种子均值）</h2>
+<p>统计口径先说明清楚：订单在 <code>arrival</code> 事件之后才算进入系统，<strong>尚未到达的订单不计入积压，也不计入在制品</strong>。已到达但仍在原料库等物料或空载具的算<strong>订单积压</strong>；已装上载具、进入缓存/工位/在途的才算<strong>物理在制品</strong>。等待时间只累计等待状态（原料库、缓存、工位出料口），加工与运输时间不计入；仿真结束时仍在等待的订单一律结算到 28800 s。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
 <thead>
 <tr>
@@ -123,6 +124,8 @@
 <th>策略</th>
 <th>合格品/8h</th>
 <th>平均等待 s</th>
+<th>物理在制</th>
+<th>积压</th>
 <th>未完成</th>
 <th>缺料 s</th>
 <th>堵塞 s</th>
@@ -133,7 +136,9 @@
 <td>正常</td>
 <td>FIFO</td>
 <td>107.3</td>
-<td>2724</td>
+<td>2725</td>
+<td>5.23</td>
+<td>9.73</td>
 <td>24.0</td>
 <td>31879</td>
 <td>30933</td>
@@ -143,7 +148,9 @@
 <td>正常</td>
 <td>动态</td>
 <td>114.2</td>
-<td>1993</td>
+<td>1994</td>
+<td>5.06</td>
+<td>6.65</td>
 <td>17.1</td>
 <td>29670</td>
 <td>30265</td>
@@ -154,6 +161,8 @@
 <td>FIFO</td>
 <td>112.6</td>
 <td>4002</td>
+<td>5.40</td>
+<td>17.54</td>
 <td>31.1</td>
 <td>29285</td>
 <td>31720</td>
@@ -163,17 +172,45 @@
 <td>负载波动</td>
 <td>动态</td>
 <td>120.6</td>
-<td>3222</td>
+<td>3223</td>
+<td>5.33</td>
+<td>13.83</td>
 <td>23.1</td>
 <td>25510</td>
 <td>32004</td>
 <td>0.81</td>
 </tr>
 <tr>
+<td>物料延迟</td>
+<td>FIFO</td>
+<td>103.3</td>
+<td>4276</td>
+<td>4.79</td>
+<td>17.54</td>
+<td>30.5</td>
+<td>37541</td>
+<td>27850</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>物料延迟</td>
+<td>动态</td>
+<td>109.3</td>
+<td>3671</td>
+<td>4.66</td>
+<td>14.91</td>
+<td>24.5</td>
+<td>35357</td>
+<td>27323</td>
+<td>0.75</td>
+</tr>
+<tr>
 <td>设备故障</td>
 <td>FIFO</td>
 <td>73.2</td>
-<td>6499</td>
+<td>6502</td>
+<td>5.45</td>
+<td>25.67</td>
 <td>56.6</td>
 <td>33133</td>
 <td>29366</td>
@@ -183,7 +220,9 @@
 <td>设备故障</td>
 <td>动态</td>
 <td>76.4</td>
-<td>6148</td>
+<td>6150</td>
+<td>5.43</td>
+<td>24.26</td>
 <td>53.4</td>
 <td>32382</td>
 <td>28654</td>
@@ -193,7 +232,9 @@
 <td>质量异常</td>
 <td>FIFO</td>
 <td>92.1</td>
-<td>4204</td>
+<td>4205</td>
+<td>5.42</td>
+<td>17.00</td>
 <td>36.5</td>
 <td>31841</td>
 <td>28554</td>
@@ -204,6 +245,8 @@
 <td>动态</td>
 <td>97.0</td>
 <td>3652</td>
+<td>5.40</td>
+<td>14.58</td>
 <td>31.4</td>
 <td>29499</td>
 <td>28271</td>
@@ -213,7 +256,9 @@
 <td>资源紧张</td>
 <td>FIFO</td>
 <td>57.3</td>
-<td>8097</td>
+<td>8099</td>
+<td>3.44</td>
+<td>34.29</td>
 <td>71.5</td>
 <td>43118</td>
 <td>42217</td>
@@ -223,26 +268,30 @@
 <td>资源紧张</td>
 <td>动态</td>
 <td>66.0</td>
-<td>7142</td>
+<td>7144</td>
+<td>3.18</td>
+<td>30.45</td>
 <td>62.8</td>
 <td>43646</td>
 <td>37805</td>
 <td>0.94</td>
 </tr>
 </tbody></table></div>
-<p>完整数据（含标准差、物料延迟工况与逐次运行明细）见案例目录下的 <code>r6_case_summary.csv</code> 与 <code>r6_case_results.csv</code>。</p>
-<h3>反例：动态策略不是处处占优</h3>
-<p>在资源紧张工况下，动态策略的合格品吞吐比 FIFO 高 15%，堵塞时间从 42217 s 降到 37805 s，但<strong>缺料停机时间反而增加</strong>（43118 s → 43646 s）。原因是单台设备优先服务最空的目的缓存时，空驶距离变长，运输周期随之变长。这说明动态调度的收益来自缓解堵塞，而不是消除缺料；如果把 KPI 定为缺料停机，这个策略就是退步。</p>
+<p>物理在制只有 3.2–5.5 件，而积压有 6.6–34.3 件：产线的在制量并不高，真正堆在系统里的是还没投入生产的订单。把未到达订单也算进在制品，会得到一个 80 件量级的虚假数字，这也是本轮整改修正的问题。</p>
+<p>完整数据（含标准差、时间积分与逐次运行明细）见案例目录下的 <code>r6_case_summary.csv</code> 与 <code>r6_case_results.csv</code>。</p>
+<h3>配对比较：动态策略不是处处占优</h3>
+<p>60 组同工况、同种子的配对实验（动态 − FIFO 合格品产出）中，<strong>增产 57 组、持平 2 组、减产 1 组</strong>。减产出现在设备故障工况的 1 个种子上（70 → 69 件），持平出现在物料延迟与设备故障各 1 组。也就是说，多数情况下动态策略有小幅增产，但优势并不稳定，更不能外推。</p>
+<p>在资源紧张工况下，动态策略的合格品吞吐比 FIFO 高 15%，堵塞时间从 42217 s 降到 37805 s，但<strong>缺料停机时间反而增加</strong>（43118 s → 43646 s）。案例没有记录空驶里程与每次运输的距离分布，因此不能断言"空驶变长导致缺料增加"这类因果；可以确认的只是：在这组合成输入里，动态策略用更多的缺料换来了更少的堵塞和更高的产出。如果把 KPI 定为缺料停机，这个策略就是退步。</p>
 <h3>未完成任务如实报告</h3>
 <p>在资源紧张与设备故障工况下，完成率只有 45%–59%。仿真结束时仍在系统内的在制件与在途件计入 <code>unfinished</code>，不视为完成，也不因仿真到达 8 小时而判定成功。</p>
 <h2>可靠性断言</h2>
-<p>每次运行结束时，仿真器校验：缓存不超容量且预留计数不为负；零件与载具数量守恒；同一设备不执行冲突任务；同一任务不重复完成；故障工位不开始加工；搬运设备修复后过期任务被取消而不执行；NG 不计入合格品；每个订单都有可追踪的最终状态。120 次运行硬约束违规为 0，同输入重跑结果字节级一致。</p>
+<p>每次运行结束时，仿真器校验：缓存不超容量且预留计数不为负；零件与载具数量守恒；同一设备不执行冲突任务；同一任务不重复完成；故障工位不开始加工；搬运设备修复后过期任务被取消而不执行；NG 不计入合格品；每个订单都有可追踪的最终状态。统计口径另有两道独立校验：物理在制 + 积压必须等于已到达且未完成订单数，未到达订单不得出现投入时间；WIP、积压与未完成订单的时间积分会用每件订单的到达/投入/终态时间重建区间再算一遍，与事件循环的累加器比对。等待区间进入与退出成对出现，仿真结束时把原料库、缓存与工位出料口的未结算等待统一补到 T_END。120 次运行硬约束违规为 0，同输入重跑结果字节级一致。</p>
 <h2>复现</h2>
 <pre><code class="language-bash">python docs/content/robotics-r6/case/r6_manufacturing_case.py --outdir /tmp/r6-case
 </code></pre>
 <p>案例源码、README、JSON 结果、CSV 明细与汇总、SVG 图表都在 <code>docs/content/robotics-r6/case/</code>；与<a href="../posts/robot-software-engineering-case.html" class="wikilink" data-wikilink="post:robot-software-engineering-case">机器人软件综合工程案例</a>相比，本案例把重心从软件故障恢复转到产线物流与调度的资源竞争。相关方法分别来自 <a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与组合优化</a>、<a href="../posts/industrial-digital-twin-discrete-event-simulation.html" class="wikilink" data-wikilink="post:industrial-digital-twin-discrete-event-simulation">数字孪生与离散事件仿真</a>、<a href="../posts/agv-amr-factory-logistics.html" class="wikilink" data-wikilink="post:agv-amr-factory-logistics">AGV、AMR 与工厂智能物流</a> 与 <a href="../posts/industrial-ai-defect-detection-quality-prediction.html" class="wikilink" data-wikilink="post:industrial-ai-defect-detection-quality-prediction">缺陷检测与质量预测</a>；<a href="../#/papers?kind=paper&amp;target=pub-panwalkar-scheduling-rules-1977">Panwalkar 1977</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-grieves-digital-twin-2017">Grieves 2017</a> 分别是调度规则与数字孪生的背景文献。</p>
 <h2>小结</h2>
-<p>这个案例的目的不是证明某种调度更优，而是展示如何把产线、物流、质量与调度放进同一个可复现的仿真，并用断言保证结果可信。动态策略在本系统中提高了吞吐，但在缺料指标上出现了退步，这类反例应当与正例一起报告。</p>
+<p>这个案例的目的不是证明某种调度更优，而是展示如何把产线、物流、质量与调度放进同一个可复现的仿真，并用断言保证结果可信。动态策略在多数配对中提高了吞吐，但也有持平和减产；在缺料指标上还出现了退步。这类反例应当与正例一起报告，统计口径本身也需要独立校验。</p>
 
       </div>
     </article>

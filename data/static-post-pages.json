@@ -1349,9 +1349,9 @@
       ],
       "series": "工业机器人与智能制造系列",
       "source": "data/posts/smart-manufacturing-joint-simulation-case.md",
-      "sourceSha256": "175801fd23ff6476ee4753f79e64995e3c6aa3a9479d9cdaef0617d941789340",
-      "metaSha256": "ab5c8e4bf587e7b4359c5e646e919bb8516cfa3390ea27933aecd8c05d2f5202",
-      "htmlSha256": "ed42c3f5895150b5ae178f1fd15f8867ed71ca7c9cbd3562ef9998ff60571598"
+      "sourceSha256": "bf88c0f1d393dbeb426cb2ecbbe978ae8fed4ad2f746be774bbf5557c7a377a1",
+      "metaSha256": "5df338a13f878d4fd9dc4f3283a8bd2479e320cb53f12f1a1f977438eeb2417a",
+      "htmlSha256": "d941407f1aa8a6e90db51a87457e2fa072b2d8c3e57d1ea883b538a4c42f2eb8"
     },
     {
       "id": "smart-production-line",

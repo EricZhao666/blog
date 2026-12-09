@@ -22,6 +22,7 @@ const caseScript = 'docs/content/robotics-r6/case/r6_manufacturing_case.py';
 const caseJson = 'docs/content/robotics-r6/case/r6_case_results.json';
 const caseCsv = 'docs/content/robotics-r6/case/r6_case_results.csv';
 const caseSummary = 'docs/content/robotics-r6/case/r6_case_summary.csv';
+const caseSvg = 'docs/content/robotics-r6/case/r6_case_chart.svg';
 let passed = 0;
 
 function read(relative) {
@@ -126,34 +127,103 @@ assert tp['task'] is not None and tp['task']['req_id'] == r['id'], '修复后应
 print('STALE_CANCEL_OK')
 `;
 
+// WIP 最小反例：一单在仿真结束前 10 s 到达且物料始终未就绪，另一单在结束之后才到达。
+// 断言 28800 s 上的时间平均值只算「已到达」的 10 s，未到达订单不计入积压或在制品。
+const WIP_MIN_SNIPPET = `
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location('r6', sys.argv[1])
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+T = m.T_END
+proc = {ws: 1.0 for ws in m.STATIONS}
+exo = {
+    'orders': [
+        {'id': 0, 'arrival': T - 10.0, 'ready': T + 500.0, 'proc': dict(proc), 'u_q1': 0.9, 'u_q2': 0.9},
+        {'id': 1, 'arrival': T + 50.0, 'ready': T + 500.0, 'proc': dict(proc), 'u_q1': 0.9, 'u_q2': 0.9},
+    ],
+    'station_faults': {ws: [] for ws in m.STATIONS},
+    'tp_faults': {0: [], 1: []},
+}
+sim = m.Sim('normal', 777, 'fifo', exo)
+r = sim.run()
+assert r['hard_violations'] == 0, sim.violations
+assert r['orders'] == 2 and r['orders_arrived'] == 1 and r['orders_not_arrived'] == 1, r
+assert r['unfinished'] == 2 and r['good_output'] == 0
+assert r['avg_wip'] == 0.0, r['avg_wip']
+assert r['avg_backlog'] == round(10.0 / T, 4), r['avg_backlog']
+assert r['avg_open_orders'] == round(10.0 / T, 4), r['avg_open_orders']
+assert r['wip_time_integral_s'] == 0.0
+assert abs(r['backlog_time_integral_s'] - 10.0) < 1e-9
+assert abs(r['open_orders_time_integral_s'] - 10.0) < 1e-9
+assert abs(r['mean_wait_s'] - 10.0) < 1e-9, r['mean_wait_s']
+assert abs(r['p95_wait_s'] - 10.0) < 1e-9
+naive = float(sum(1 for p in sim.parts.values() if p['terminal'] is None))
+assert naive == 2.0 and naive > 1000.0 * r['avg_open_orders'], '旧口径应显著高估'
+print('WIP_MIN_OK')
+`;
+
+// 出料口等待反例：单件在 WS1 加工 28000 s，此后无可用搬运设备，零件停在工位出料口直到 T_END。
+// 断言结束结算把这段等待补齐，且加工与运输时间没有被计入等待。
+const WAIT_SETTLE_SNIPPET = `
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location('r6', sys.argv[1])
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+T = m.T_END
+proc = {'WS1': 28000.0, 'WS2': 10.0, 'WS3': 10.0, 'WS4': 10.0}
+exo = {
+    'orders': [{'id': 0, 'arrival': 0.0, 'ready': 0.0, 'proc': proc, 'u_q1': 0.2, 'u_q2': 0.2}],
+    'station_faults': {ws: [] for ws in m.STATIONS},
+    'tp_faults': {0: [(100.0, T)], 1: [(100.0, T)]},
+}
+sim = m.Sim('normal', 4242, 'fifo', exo)
+r = sim.run()
+assert r['hard_violations'] == 0, sim.violations
+p = sim.parts[0]
+assert p['state'] == 'in_process' and sim.stations['WS1']['done_part'] is p, p['state']
+out_wait = T - p['proc_end']
+assert abs(p['proc_total'] - 28000.0) < 1e-9, p['proc_total']
+assert abs(p['wait_total'] - (m.LOAD_UNLOAD_S + out_wait)) < 1e-9, (p['wait_total'], out_wait)
+assert abs(r['mean_wait_s'] - round(p['wait_total'], 3)) < 1e-9
+assert abs(r['p95_wait_s'] - round(p['wait_total'], 3)) < 1e-9
+assert p['wait_total'] + p['proc_total'] + p['transport_total'] <= T + 1e-6
+assert p['wait_total'] < T - p['proc_total']
+assert r['avg_wip'] > 0.0
+print('WAIT_SETTLE_OK')
+`;
+
 function runCase() {
   // 隔离临时目录运行，避免覆盖仓库产物；再与已提交产物字节级比较，
   // 使「已提交产物过期」必然导致测试失败（而非被运行结果掩盖）。
   const committed = {
     json: fs.readFileSync(path.join(root, caseJson)),
     csv: fs.readFileSync(path.join(root, caseCsv)),
-    summary: fs.readFileSync(path.join(root, caseSummary))
+    summary: fs.readFileSync(path.join(root, caseSummary)),
+    svg: fs.readFileSync(path.join(root, caseSvg))
   };
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'r6r-case-'));
-  let out, freshJson, freshCsv, freshSummary;
+  let out, freshJson, freshCsv, freshSummary, freshSvg;
   try {
     out = execFileSync('python', [path.join(root, caseScript), '--outdir', tmp],
       { cwd: root, encoding: 'utf8' });
     freshJson = fs.readFileSync(path.join(tmp, 'r6_case_results.json'));
     freshCsv = fs.readFileSync(path.join(tmp, 'r6_case_results.csv'));
     freshSummary = fs.readFileSync(path.join(tmp, 'r6_case_summary.csv'));
+    freshSvg = fs.readFileSync(path.join(tmp, 'r6_case_chart.svg'));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
-  // 零污染：运行后仓库产物字节不变
+  // 零污染：运行后仓库四份产物字节不变
   assert.ok(fs.readFileSync(path.join(root, caseJson)).equals(committed.json), '案例运行污染了仓库 JSON');
   assert.ok(fs.readFileSync(path.join(root, caseCsv)).equals(committed.csv), '案例运行污染了仓库 CSV');
   assert.ok(fs.readFileSync(path.join(root, caseSummary)).equals(committed.summary), '案例运行污染了仓库汇总 CSV');
+  assert.ok(fs.readFileSync(path.join(root, caseSvg)).equals(committed.svg), '案例运行污染了仓库 SVG');
   // 字节级一致：已提交产物必须与隔离重跑完全相同
   assert.ok(freshJson.equals(committed.json), '已提交案例 JSON 过期（与隔离重跑字节不一致）');
   assert.ok(freshCsv.equals(committed.csv), '已提交案例 CSV 过期（与隔离重跑字节不一致）');
   assert.ok(freshSummary.equals(committed.summary), '已提交案例汇总 CSV 过期（与隔离重跑字节不一致）');
-  pass('案例产物字节级一致且仓库零污染');
+  assert.ok(freshSvg.equals(committed.svg), '已提交案例 SVG 过期（与隔离重跑字节不一致）');
+  pass('JSON / CSV / 汇总 CSV / SVG 四产物字节级一致且仓库零污染');
   // 反例自检：篡改一个字节必须被比较器判为不一致（证明旧产物会失败）
   const tampered = Buffer.from(freshJson);
   tampered[Math.floor(tampered.length / 2)] ^= 0x01;
@@ -193,6 +263,17 @@ function runCase() {
       assert.ok(max <= result.params[r.scenario].buffer_caps[buf], buf + ' 缓存超容量');
     }
     assert.ok(r.stale_events_ignored >= 0);
+    // 统计口径：全部订单在时域内到达；物理 WIP 不超过订单数；未完成订单 ≥ 物理 WIP
+    assert.equal(r.orders_arrived, r.orders, '全部订单应在仿真时域内到达');
+    assert.equal(r.orders_not_arrived, 0);
+    assert.ok(r.avg_wip > 0 && r.avg_wip <= r.orders, r.scenario + '/' + r.policy + ' 物理在制品均值越界');
+    assert.ok(r.avg_backlog >= 0 && r.avg_open_orders >= r.avg_wip - 1e-9,
+      '未完成订单均值应不少于物理在制品均值');
+    // 时间积分与均值自洽（avg_wip 保留 4 位，允许 2 s 舍入误差）
+    assert.ok(Math.abs(r.wip_time_integral_s - r.avg_wip * result.sim_clock_end_s) <= 2.0,
+      'WIP 时间积分与均值不自洽');
+    assert.ok(Math.abs(r.open_orders_time_integral_s - r.avg_open_orders * result.sim_clock_end_s) <= 2.0,
+      '未完成订单时间积分与均值不自洽');
   }
   for (const k of Object.keys(result.checks)) assert.equal(result.checks[k], true, '自检失败: ' + k);
   // 未完成任务必须如实统计：至少在某些运行中存在未完成件
@@ -218,11 +299,31 @@ function runCase() {
   assert.ok(tight.starve_total_s.mean > tightF.starve_total_s.mean, '资源紧张工况应出现缺料退步反例');
   pass('反例覆盖：动态策略在 ' + worse.join(', ') + ' 工况下缺料停机未改善');
 
+  // 60 组配对实验：增产 / 持平 / 减产的实际计数，不预设动态策略占优
+  const paired = result.paired_good_output;
+  assert.equal(paired.pairs, 60, '配对实验应为 60 组');
+  assert.equal(paired.runs.length, 60);
+  assert.equal(paired.increase + paired.equal + paired.decrease, 60, '配对计数之和不为 60');
+  assert.equal(paired.increase, paired.runs.filter(x => x.delta > 0).length);
+  assert.equal(paired.decrease, paired.runs.filter(x => x.delta < 0).length);
+  assert.ok(paired.decrease >= 1, '应有至少一组减产，否则配对统计可疑');
+  pass('60 组配对：增产 ' + paired.increase + ' / 持平 ' + paired.equal + ' / 减产 ' + paired.decrease);
+
   // 恢复不执行过期任务：独立 Python 反例
   const staleOut = execFileSync('python', ['-c', STALE_CANCEL_SNIPPET, path.join(root, caseScript)],
     { cwd: root, encoding: 'utf8' });
   assert.ok(staleOut.includes('STALE_CANCEL_OK'), '恢复时过期任务取消反例失败');
   pass('恢复反例：目的地故障时过期任务被取消而不执行');
+
+  // WIP 最小反例与出料口等待结算反例
+  const wipOut = execFileSync('python', ['-c', WIP_MIN_SNIPPET, path.join(root, caseScript)],
+    { cwd: root, encoding: 'utf8' });
+  assert.ok(wipOut.includes('WIP_MIN_OK'), 'WIP 最小反例失败');
+  pass('WIP 反例：结束前 10 s 到达计入积压而非在制，28800 s 均值 = 10/28800');
+  const waitOut = execFileSync('python', ['-c', WAIT_SETTLE_SNIPPET, path.join(root, caseScript)],
+    { cwd: root, encoding: 'utf8' });
+  assert.ok(waitOut.includes('WAIT_SETTLE_OK'), '出料口等待结算反例失败');
+  pass('等待反例：出料口等待结算至 T_END，加工与运输时间未计入等待');
 
   pass('综合案例实际运行：合格品合计 ' + runs.reduce((a, r) => a + r.good_output, 0) +
     ' 件、取消任务 ' + runs.reduce((a, r) => a + r.tasks_cancelled, 0) + ' 项、未完成 ' +

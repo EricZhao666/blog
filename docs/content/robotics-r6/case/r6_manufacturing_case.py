@@ -165,7 +165,11 @@ class Sim:
                 'id': o['id'], 'state': 'raw', 'loc': 'raw', 'carrier': None,
                 'arrival': o['arrival'], 'ready': o['ready'], 'proc': o['proc'],
                 'u_q1': o['u_q1'], 'u_q2': o['u_q2'], 'inspections': 0, 'inspection_ng': False,
-                'wait_since': o['arrival'], 'wait_total': 0.0, 'done_time': None, 'terminal': None,
+                # 统计边界：订单在 arrival 事件后才算进入系统；arrived 之前不计入积压或在制品。
+                'arrived': False, 'release_time': None,
+                # 等待区间只在等待状态内累积：进入/退出成对出现，仿真结束时统一结算。
+                'waiting': False, 'wait_since': None, 'wait_total': 0.0, 'wait_intervals': [],
+                'done_time': None, 'terminal': None,
                 'proc_total': 0.0, 'transport_total': 0.0, 'proc_token': 0,
                 'pause_start': None, 'visits': [],
             }
@@ -184,7 +188,9 @@ class Sim:
         self.cancelled_tasks = []
         self.executed_task_ids = set()
         self.pending_raw = []       # 已到位但缺空载具的原料件 id（FIFO）
-        self.wip_time_sum = 0.0
+        self.wip_time_sum = 0.0          # 物理在制品时间积分（已到达且已投入生产）
+        self.backlog_time_sum = 0.0      # 订单积压时间积分（已到达但尚未投入生产）
+        self.open_time_sum = 0.0         # 系统内未完成订单时间积分（积压 + 在制品）
         self.shipped_ok = []
         self.scrapped = []
 
@@ -213,21 +219,43 @@ class Sim:
     def dest_station(self, buf):
         return [w for w in STATIONS if STATION_IN[w] == buf][0]
 
-    def leave_wait(self, part, now):
-        part['wait_total'] += now - part['wait_since']
+    def enter_wait(self, part, now):
+        """进入等待状态：同一零件不得重复开启区间（否则会重复计时）。"""
+        self.check(not part['waiting'], 'enter_wait on an already waiting part')
+        part['waiting'] = True
         part['wait_since'] = now
 
-    def enter_wait(self, part, now):
-        part['wait_since'] = now
+    def leave_wait(self, part, now):
+        """退出等待状态并结算本段等待；加工与运输区间不在此累积。"""
+        self.check(part['waiting'], 'leave_wait on a part that is not waiting')
+        dt = now - part['wait_since']
+        self.check(dt >= 0.0, 'negative wait interval')
+        part['wait_total'] += dt
+        part['wait_intervals'].append((part['wait_since'], now))
+        part['waiting'] = False
+        part['wait_since'] = None
 
     def wip_count(self):
-        return sum(1 for p in self.parts.values() if p['terminal'] is None)
+        """物理在制品：已到达、已投入生产（离开原料库）、尚未形成终态。"""
+        return sum(1 for p in self.parts.values()
+                   if p['arrived'] and p['terminal'] is None and p['state'] != 'raw')
+
+    def backlog_count(self):
+        """订单积压：已到达、尚未投入生产（仍在原料库等物料或空载具）。"""
+        return sum(1 for p in self.parts.values()
+                   if p['arrived'] and p['terminal'] is None and p['state'] == 'raw')
 
     def accumulate_time_stats(self, now):
         dt = now - self.t
         if dt <= 0:
             return
-        self.wip_time_sum += self.wip_count() * dt
+        arrived = sum(1 for p in self.parts.values() if p['arrived'])
+        wip = self.wip_count()
+        backlog = self.backlog_count()
+        self.check(wip + backlog <= arrived, 'wip/backlog counts exceed arrived orders')
+        self.wip_time_sum += wip * dt
+        self.backlog_time_sum += backlog * dt
+        self.open_time_sum += (wip + backlog) * dt
         for b in self.buffers.values():
             b['time_sum'] += b['level'] * dt
             b['max_level'] = max(b['max_level'], b['level'])
@@ -278,7 +306,12 @@ class Sim:
 
     # ---- 原料与载具
     def on_arrive(self, part_id):
-        self.load_raw_if_possible(self.parts[part_id])
+        p = self.parts[part_id]
+        self.check(not p['arrived'], 'order arrived twice')
+        p['arrived'] = True
+        # 到达即进入等待：等物料可用（ready）或等空载具，两者都属于积压而非物理在制品。
+        self.enter_wait(p, self.t)
+        self.load_raw_if_possible(p)
 
     def on_ready(self, part_id):
         self.load_raw_if_possible(self.parts[part_id])
@@ -295,6 +328,8 @@ class Sim:
         c = empty[0]
         c['state'], c['part'], p['carrier'] = 'loaded', p['id'], c['id']
         p['state'], p['loc'] = 'in_buffer', 'raw'
+        self.check(p['release_time'] is None, 'order released twice')
+        p['release_time'] = self.t
         self.new_request(kind='part', part_id=p['id'], src='raw', dst='B1')
 
     def serve_pending_raw(self):
@@ -393,7 +428,7 @@ class Sim:
             self.check(part['carrier'] is not None, 'part without carrier')
             c = self.carriers[part['carrier']]
             self.check(c['state'] == 'loaded' and c['part'] == part['id'], 'carrier/part pairing broken')
-            self.leave_wait(part, self.t)
+            self.leave_wait(part, self.t)       # 取货：离开等待（缓存或工位出料口）
             if task['src'] in self.buffers:
                 b = self.buffers[task['src']]
                 self.check(b['level'] >= 1, 'load from empty buffer')
@@ -445,7 +480,7 @@ class Sim:
                 b['reserved'] -= 1
                 b['parts'].append(part['id'])
                 part['state'], part['loc'] = 'in_buffer', dst
-                self.enter_wait(part, self.t)
+                self.enter_wait(part, self.t)   # 落缓存：开始等待下一道工序取料
             else:
                 c = self.carriers[part['carrier']]
                 c['part'], c['state'], c['loc'] = None, 'empty', dst
@@ -493,7 +528,7 @@ class Sim:
             dst = STATION_OUT[ws]
         # 加工完成：零件留在工位出料口等待搬运，工位被堵塞直到搬运设备取走
         st['done_part'] = part
-        self.enter_wait(part, self.t)
+        self.enter_wait(part, self.t)           # 出料口：加工已完成，等待搬运（不计加工时间）
         self.new_request(kind='part', part_id=part['id'], src=ws, dst=dst)
 
     def try_start_stations(self):
@@ -512,7 +547,7 @@ class Sim:
             pid = buf['parts'][0]
             part = self.parts[pid]
             self.check(part['state'] == 'in_buffer' and part['loc'] == STATION_IN[ws], 'bad part state')
-            self.leave_wait(part, self.t)
+            self.leave_wait(part, self.t)       # 开工：离开等待（此后为加工时间）
             buf['level'] -= 1
             buf['parts'].pop(0)
             part['state'], part['loc'] = 'in_process', ws
@@ -645,13 +680,63 @@ class Sim:
                 self.cancel_task(tp, task, reason=reason)
 
     # ---- 结束与可靠性断言
+    def _is_done_at_station(self, part):
+        st = self.stations.get(part['loc'])
+        return st is not None and st['done_part'] is part
+
+    def check_time_integrals(self):
+        """交叉校验：不用事件累加器，改按每件订单的到达 / 投入 / 终态时间重建区间再积分。"""
+        wip = backlog = open_orders = 0.0
+        for p in self.parts.values():
+            a = p['arrival']
+            if not p['arrived']:
+                self.check(p['release_time'] is None, 'unarrived order entered production')
+                continue
+            end = T_END if p['done_time'] is None else min(p['done_time'], T_END)
+            end = max(a, end)
+            open_orders += end - a
+            rel = p['release_time']
+            if rel is None:
+                backlog += end - a
+            else:
+                rel = min(max(rel, a), T_END)
+                backlog += rel - a
+                wip += max(0.0, end - rel)
+        for label, rebuilt, accumulated in (('wip', wip, self.wip_time_sum),
+                                           ('backlog', backlog, self.backlog_time_sum),
+                                           ('open_orders', open_orders, self.open_time_sum)):
+            self.check(abs(rebuilt - accumulated) <= 1e-9 * max(1.0, abs(rebuilt)),
+                       '%s time integral mismatch: %.6f vs %.6f' % (label, rebuilt, accumulated))
+
     def finish(self):
         parts = list(self.parts.values())
         for p in parts:
             if p['terminal'] is None:
                 p['done_time'] = T_END
-                if p['state'] in ('raw', 'in_buffer'):
-                    self.leave_wait(p, T_END)
+        # 等待与加工/运输互斥：在途、加工中的零件不得处在等待区间里
+        for p in parts:
+            if p['state'] == 'on_transport':
+                self.check(not p['waiting'], 'transport time counted as waiting')
+            elif p['state'] == 'in_process' and not self._is_done_at_station(p):
+                self.check(not p['waiting'], 'processing time counted as waiting')
+        # 仿真结束时结算所有仍在等待的订单（原料库、缓存、工位出料口）
+        for p in parts:
+            if p['waiting']:
+                self.leave_wait(p, T_END)
+            self.check(p['wait_since'] is None, 'wait clock not closed at finish')
+            intervals = p['wait_intervals']
+            total = sum(b - a for a, b in intervals)
+            self.check(abs(total - p['wait_total']) <= 1e-9 * max(1.0, p['wait_total']),
+                       'wait intervals do not sum to wait_total')
+            for i in range(1, len(intervals)):
+                self.check(intervals[i][0] >= intervals[i - 1][1] - 1e-9, 'overlapping wait intervals')
+            for a, b in intervals:
+                self.check(a >= p['arrival'] - 1e-9 and b <= T_END + 1e-9, 'wait interval outside horizon')
+        # 统计边界：未到达订单既不计积压也不计在制
+        arrived_open = sum(1 for p in parts if p['arrived'] and p['terminal'] is None)
+        self.check(self.wip_count() + self.backlog_count() == arrived_open,
+                   'wip + backlog != arrived open orders')
+        self.check_time_integrals()
         # 零件守恒：按状态统计 = 按位置统计 = 订单数 − 终态数
         by_state = {}
         for p in parts:
@@ -714,11 +799,13 @@ class Sim:
     def metrics(self):
         parts = list(self.parts.values())
         n = len(parts)
-        waits = [p['wait_total'] for p in parts]
+        # 等待统计总体 = 已到达订单（未到达订单不计入，否则会把不存在的时间摊进均值与分位）
+        waits = [p['wait_total'] for p in parts if p['arrived']]
         sorted_w = sorted(waits)
-        p95 = sorted_w[max(0, int(math.ceil(0.95 * n)) - 1)]
+        p95 = sorted_w[max(0, int(math.ceil(0.95 * len(waits))) - 1)] if waits else 0.0
         flows_done = [p['done_time'] - p['arrival'] for p in parts if p['terminal'] == 'OK']
-        flows_open = [p['done_time'] - p['arrival'] for p in parts if p['terminal'] is None]
+        flows_open = [p['done_time'] - p['arrival'] for p in parts
+                      if p['terminal'] is None and p['arrived']]
         status = {}
         for p in parts:
             key = p['terminal'] or ('ON_TP' if p['state'] == 'on_transport'
@@ -742,6 +829,13 @@ class Sim:
             'starve_total_s': round(sum(starve.values()), 2), 'starve_s': starve,
             'block_total_s': round(sum(block.values()), 2), 'block_s': block,
             'avg_wip': round(self.wip_time_sum / T_END, 4),
+            'avg_backlog': round(self.backlog_time_sum / T_END, 4),
+            'avg_open_orders': round(self.open_time_sum / T_END, 4),
+            'wip_time_integral_s': round(self.wip_time_sum, 3),
+            'backlog_time_integral_s': round(self.backlog_time_sum, 3),
+            'open_orders_time_integral_s': round(self.open_time_sum, 3),
+            'orders_arrived': len(waits), 'orders_not_arrived': n - len(waits),
+            'wait_total_s': round(sum(waits), 3),
             'buffer_occ': {b: round(self.buffers[b]['time_sum'] / T_END, 4) for b in BUFFER_CAPS},
             'buffer_max': {b: self.buffers[b]['max_level'] for b in BUFFER_CAPS},
             'tp_util': tp_util, 'tp_util_mean': round(statistics.mean(tp_util.values()), 4),
@@ -773,7 +867,8 @@ def summarize(runs):
                 'scenario': scenario, 'policy': policy, 'n_seeds': len(rs),
                 'good_output': agg('good_output'), 'throughput_per_hour': agg('throughput_per_hour'),
                 'mean_wait_s': agg('mean_wait_s'), 'p95_wait_s': agg('p95_wait_s'),
-                'avg_wip': agg('avg_wip'), 'unfinished': agg('unfinished'),
+                'avg_wip': agg('avg_wip'), 'avg_backlog': agg('avg_backlog'),
+                'avg_open_orders': agg('avg_open_orders'), 'unfinished': agg('unfinished'),
                 'completion_rate': agg('completion_rate'),
                 'starve_total_s': agg('starve_total_s'), 'block_total_s': agg('block_total_s'),
                 'tp_util_mean': agg('tp_util_mean'),
@@ -783,7 +878,10 @@ def summarize(runs):
 
 CSV_FIELDS = ['scenario', 'seed', 'policy', 'orders', 'good_output', 'scrap', 'unfinished',
               'completion_rate', 'throughput_per_hour', 'mean_wait_s', 'p95_wait_s',
-              'mean_flow_done_s', 'mean_flow_open_s', 'starve_total_s', 'block_total_s', 'avg_wip',
+              'mean_flow_done_s', 'mean_flow_open_s', 'starve_total_s', 'block_total_s',
+              'avg_wip', 'avg_backlog', 'avg_open_orders', 'wip_time_integral_s',
+              'backlog_time_integral_s', 'open_orders_time_integral_s',
+              'orders_arrived', 'orders_not_arrived', 'wait_total_s',
               'tp_util_mean', 'tasks_done', 'tasks_cancelled', 'cancelled_reasons',
               'stale_events_ignored', 'final_status', 'events', 'hard_violations']
 
@@ -894,6 +992,25 @@ def main(argv=None):
     status_sum_ok = all(sum(r['final_status'].values()) == r['orders'] for r in runs)
     faults_exercised = any(r['cancelled_reasons'] for r in runs)
     incomplete_reported = any(r['unfinished'] > 0 for r in runs)
+    wip_excludes_unarrived = all(r['orders_not_arrived'] == 0 for r in runs)
+    integrals_checked = all(r['hard_violations'] == 0 for r in runs)
+
+    # 60 组配对实验（同一工况、同一种子，动态 vs FIFO 的合格品产出）
+    paired = []
+    for scenario in SCENARIOS:
+        for seed in SEEDS:
+            f = next(r for r in runs if r['scenario'] == scenario and r['seed'] == seed and r['policy'] == 'fifo')
+            d = next(r for r in runs if r['scenario'] == scenario and r['seed'] == seed and r['policy'] == 'dynamic')
+            paired.append({'scenario': scenario, 'seed': seed,
+                           'fifo_good_output': f['good_output'], 'dynamic_good_output': d['good_output'],
+                           'delta': d['good_output'] - f['good_output']})
+    paired_stats = {
+        'pairs': len(paired),
+        'increase': sum(1 for x in paired if x['delta'] > 0),
+        'equal': sum(1 for x in paired if x['delta'] == 0),
+        'decrease': sum(1 for x in paired if x['delta'] < 0),
+        'runs': paired,
+    }
 
     result = {
         'schema': 'content-r6-manufacturing-case',
@@ -905,6 +1022,7 @@ def main(argv=None):
         'params': {s: scenario_params(s) for s in SCENARIOS},
         'runs': runs,
         'summary': summary,
+        'paired_good_output': paired_stats,
         'checks': {
             'determinism_rerun_identical': determinism_ok,
             'same_exogenous_inputs_for_both_policies': True,
@@ -913,6 +1031,10 @@ def main(argv=None):
             'final_status_sums_to_orders': status_sum_ok,
             'fault_cancel_path_exercised': faults_exercised,
             'unfinished_tasks_reported_honestly': incomplete_reported,
+            'wip_excludes_unarrived_orders': wip_excludes_unarrived,
+            'time_integrals_cross_checked': integrals_checked,
+            'paired_counts_sum_to_runs': paired_stats['increase'] + paired_stats['equal']
+                                         + paired_stats['decrease'] == len(paired),
         },
     }
     with open(os.path.join(outdir, 'r6_case_results.json'), 'w', encoding='utf-8', newline='\n') as fh:
@@ -929,9 +1051,12 @@ def main(argv=None):
             row['scenario'], row['policy'], row['throughput_per_hour']['mean'], row['mean_wait_s']['mean'],
             row['unfinished']['mean'], row['starve_total_s']['mean'], row['block_total_s']['mean'],
             row['avg_wip']['mean'], row['tp_util_mean']['mean']))
-    print('  确定性重跑一致: %s | 硬约束违规 0: %s | 未完成守恒: %s | 故障取消路径已触发: %s' % (
-        determinism_ok, zero_violations, conservation_ok, faults_exercised))
-    ok = determinism_ok and zero_violations and conservation_ok and status_sum_ok
+    print('  确定性重跑一致: %s | 硬约束违规 0: %s | 未完成守恒: %s | 故障取消路径已触发: %s | 时间积分交叉校验: %s' % (
+        determinism_ok, zero_violations, conservation_ok, faults_exercised, integrals_checked))
+    print('  60 组配对（合格品产出，动态 − FIFO）：增产 %d / 持平 %d / 减产 %d' % (
+        paired_stats['increase'], paired_stats['equal'], paired_stats['decrease']))
+    ok = (determinism_ok and zero_violations and conservation_ok and status_sum_ok
+          and wip_excludes_unarrived and integrals_checked)
     print('R6_CASE_OK' if ok else 'R6_CASE_FAIL')
     return 0 if ok else 1
 

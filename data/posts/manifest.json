@@ -2,13 +2,13 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 5724,
-      "contentChars": 3246,
-      "contentSha256": "175801fd23ff6476ee4753f79e64995e3c6aa3a9479d9cdaef0617d941789340",
+      "contentBytes": 7775,
+      "contentChars": 4209,
+      "contentSha256": "bf88c0f1d393dbeb426cb2ecbbe978ae8fed4ad2f746be774bbf5557c7a377a1",
       "file": "data/posts/smart-manufacturing-joint-simulation-case.md",
       "id": "smart-manufacturing-joint-simulation-case",
-      "metaSha256": "ab5c8e4bf587e7b4359c5e646e919bb8516cfa3390ea27933aecd8c05d2f5202",
-      "readingMinutes": 5
+      "metaSha256": "5df338a13f878d4fd9dc4f3283a8bd2479e320cb53f12f1a1f977438eeb2417a",
+      "readingMinutes": 6
     },
     {
       "contentBytes": 4088,
@@ -814,17 +814,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 620310,
+    "bytes": 622371,
     "path": "data/search-index.json",
-    "sha256": "bb84aa74a5bef22b630e56eef66f8c3b5f2fe901d8d7612ac2e3a5fbb79315b7"
+    "sha256": "64d4d4502fd6ced27da1c9420988adb946073c3a0c89b7860eda49eac7737456"
   },
   "source": {
     "bytes": 44648,
-    "contentChars": 365728,
+    "contentChars": 366691,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 90,
-    "sha256": "2dd07859da09584f32f533670bfe41cbb3222d4726cc9b2f73393f617c2fc94d"
+    "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
   },
   "tagOrder": [
     "具身智能",
