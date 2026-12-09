@@ -118,13 +118,19 @@ async function waitForReloadedPost(page, expectedCount, timeout = 22000) {
   }, expectedCount, { timeout });
 }
 
-// location.reload() 后 DOMContentLoaded 可能早于 load 事件；等待 Node 侧 load 计数
-// 达到预期，再断言“只刷新一次”，避免把已开始但尚未完成的刷新算成 0/1 次。
-async function waitForLoadCount(getCount, expected, timeout = 5000) {
-  const deadline = Date.now() + timeout;
-  while (getCount() < expected && Date.now() < deadline) {
-    await new Promise(resolve => setTimeout(resolve, 50));
-  }
+// location.reload() 的 load 事件在 CI 上可能晚于 DOM 就绪；用每个文档都会执行的
+// init script 在 sessionStorage 里计数，直接统计“本标签页实际加载了几个文档”。
+async function installLoadCounter(context) {
+  await context.addInitScript(() => {
+    try {
+      const n = Number(sessionStorage.getItem('m2c-page-loads') || '0') + 1;
+      sessionStorage.setItem('m2c-page-loads', String(n));
+    } catch (e) { /* about:blank 等无 storage 的文档忽略 */ }
+  });
+}
+
+async function pageLoads(page) {
+  return page.evaluate(() => Number(sessionStorage.getItem('m2c-page-loads') || '0'));
 }
 
 async function main() {
@@ -233,11 +239,10 @@ async function main() {
       const currentData = read('js/data.js');
       const { server, origin } = await openServer();
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
       let dataCalls = 0;
       let serveCurrent = false;
-      page.on('load', () => { loads++; });
       // 首次 data.js 用历史 78 篇；部署更新后（serveCurrent=true）探测才拿到新版本。
       await page.route(/\/js\/data\.js(?:\?.*)?$/, route => {
         dataCalls++;
@@ -261,15 +266,15 @@ async function main() {
         assert.ok(expectedMissing >= 1, '反例正文必须包含旧 POSTS 中没有的目标');
         const before = await articleStats(page);
         assert.equal(before.unresolved, expectedMissing, '旧 POSTS 下无法解析的新目标应明确标记，不得静默');
-        assert.equal(loads, 1, '部署未更新前不得刷新');
+        assert.equal(await pageLoads(page), 1, '部署未更新前不得刷新');
         assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null);
         // 部署端 POSTS 更新后，下一次有界确认触发单次刷新
         serveCurrent = true;
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
         await waitForReloadedPost(page, ids.length);
-        await waitForLoadCount(() => loads, 2);
+        assert.equal(await pageLoads(page), 2, '旧 POSTS 与新正文应只刷新一次');
         assert.ok(dataCalls >= 3, '刷新前必须先向部署端确认 POSTS');
-        assert.ok(loads >= 1 && loads <= 2, '旧 POSTS 与新正文应至多刷新一次，实际 ' + loads);
+        assert.equal(await pageLoads(page), 2, '旧 POSTS 与新正文应只刷新一次');
         assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', '版本刷新不得删除用户个人数据');
         const stats = await articleStats(page);
         assert.equal(stats.unresolved, 0, 'POSTS 更新后应恢复为 0 个未解析');
@@ -410,16 +415,15 @@ async function main() {
         '/data/content-links.json': legacyIndex
       });
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       try {
         await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
         await page.waitForTimeout(1200);
         const before = await articleStats(page);
-        assert.equal(loads, 1, '部署未更新时不得因正文缺失目标就刷新');
+        assert.equal(await pageLoads(page), 1, '部署未更新时不得因正文缺失目标就刷新');
         assert.ok(before.unresolved >= 1, '旧 POSTS + 旧图谱 + 新正文必须暴露未解析目标');
         assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null, '未确认新版本前不得写刷新守卫');
         // 部署更新：POSTS 与图谱都换成当前版本；模拟用户切回该标签页
@@ -427,8 +431,7 @@ async function main() {
         delete state.overrides['/data/content-links.json'];
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
         await waitForReloadedPost(page, ids.length, 20000);
-        await waitForLoadCount(() => loads, 2);
-        assert.equal(loads, 2, '确认部署端存在目标后应只刷新一次');
+        assert.equal(await pageLoads(page), 2, '确认部署端存在目标后应只刷新一次');
         assert.equal((await articleStats(page)).unresolved, 0, '刷新后旧 POSTS + 旧图谱 + 新正文应全部解析');
         pass('D1 旧 POSTS + 旧图谱 + 新正文：确认部署版本后单次恢复');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
@@ -443,22 +446,20 @@ async function main() {
         '/data/content-links.json': legacyIndex
       });
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       try {
         await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
         await page.waitForTimeout(1000);
-        assert.equal(loads, 1);
+        assert.equal(await pageLoads(page), 1);
         assert.ok((await articleStats(page)).unresolved >= 1);
         // 页面保持打开，部署资产整体更新
         delete state.overrides['/js/data.js'];
         delete state.overrides['/data/content-links.json'];
         await waitForReloadedPost(page, ids.length);
-        await waitForLoadCount(() => loads, 2);
-        assert.equal(loads, 2, '部署更新应被一次有界重试发现并只刷新一次');
+        assert.equal(await pageLoads(page), 2, '部署更新应被一次有界重试发现并只刷新一次');
         pass('长时间打开旧页面期间更新部署：有界重试后单次恢复');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
@@ -472,9 +473,8 @@ async function main() {
         '/data/content-links.json': legacyIndex
       });
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       try {
         await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
@@ -487,8 +487,7 @@ async function main() {
         delete state.overrides['/data/content-links.json'];
         context.setOffline(false);        // 真实 online 事件；测试不主动 reload
         await waitForReloadedPost(page, ids.length);
-        await waitForLoadCount(() => loads, 2);
-        assert.equal(loads, 2, '离线转在线后应只恢复刷新一次');
+        assert.equal(await pageLoads(page), 2, '离线转在线后应只恢复刷新一次');
         pass('D2 离线转在线：online 事件有界复核并恢复，无手动 reload');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
@@ -500,9 +499,8 @@ async function main() {
       let indexCalls = 0;
       const { server, origin } = await openServer();
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       await page.route(/\/data\/content-links\.json(?:\?.*)?$/, route => {
         indexCalls++;
         return jsonRoute(route, indexCalls === 1 ? ahead : currentIndex);
@@ -513,7 +511,7 @@ async function main() {
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
         await page.waitForTimeout(2200);
         assert.ok(indexCalls >= 2, '首次超前必须触发一次重取');
-        assert.equal(loads, 1, '重取后版本已一致时不得刷新');
+        assert.equal(await pageLoads(page), 1, '重取后版本已一致时不得刷新');
         assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null, '零刷新不得写守卫');
         assert.equal((await articleStats(page)).unresolved, 0);
         pass('D3 首次索引超前、重取后一致：零次自动刷新');
@@ -530,9 +528,8 @@ async function main() {
       let dataCalls = 0, indexCalls = 0;
       const { server, origin } = await openServer();
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       await page.route(/\/js\/data\.js(?:\?.*)?$/, route => {
         dataCalls++;
         route.fulfill({
@@ -552,11 +549,10 @@ async function main() {
         await waitApp(page);
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
         await waitForReloadedPost(page, ids.length);
-        await waitForLoadCount(() => loads, 2);
-        assert.equal(loads, 2, '两次不同超前版本应最多刷新一次，实际 ' + loads);
+        assert.equal(await pageLoads(page), 2, '两次不同超前版本应只刷新一次');
         assert.ok(dataCalls >= 2 && indexCalls >= 3, '刷新前必须重取索引并向部署端确认 POSTS');
         await page.waitForTimeout(1500);
-        assert.equal(loads, 2, '刷新后不得再次安排刷新');
+        assert.equal(await pageLoads(page), 2, '刷新后不得再次安排刷新');
         pass('D3 两次超前版本：确认部署后最多一次自动刷新');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
@@ -565,10 +561,9 @@ async function main() {
     {
       const { server, origin } = await openServer();
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
       let probeRequests = 0;
-      page.on('load', () => { loads++; });
       page.on('request', req => {
         if (req.url().includes('/js/data.js?m2c=')) probeRequests++;
       });
@@ -581,7 +576,7 @@ async function main() {
           article.insertAdjacentHTML('beforeend', renderMarkdown('[[post:m2c-definitely-not-a-real-post]]'));
         });
         await page.waitForTimeout(16000);   // 覆盖 15s 有界重试
-        assert.equal(loads, 1, '真实不存在的目标不得触发刷新');
+        assert.equal(await pageLoads(page), 1, '真实不存在的目标不得触发刷新');
         assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null);
         assert.ok(probeRequests >= 1 && probeRequests <= 3, '版本确认必须有限，实际 ' + probeRequests);
         assert.equal((await articleStats(page)).unresolved, 1, '真实不存在必须保留错误提示');
@@ -598,9 +593,8 @@ async function main() {
         '/data/content-links.json': legacyIndex
       });
       const context = await browser.newContext();   // 真实 SW
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       try {
         await page.goto(origin, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
@@ -634,7 +628,8 @@ async function main() {
         await openPost(page, legacyPostId);
         await page.waitForTimeout(500);
         assert.equal((await articleStats(page)).unresolved, 0, 'SW 版本升级后新正文引用必须恢复');
-        assert.ok(loads >= 2 && loads <= 5, 'SW 升级场景不得出现刷新环，实际 ' + loads);
+        const swLoads = await pageLoads(page);
+        assert.ok(swLoads >= 2 && swLoads <= 5, 'SW 升级场景不得出现刷新环，实际 ' + swLoads);
         assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null, 'SW 升级不应触发应用自动刷新环');
         pass('真实 Service Worker 历史版本升级：混版恢复且无刷新环');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
@@ -645,9 +640,8 @@ async function main() {
       const legacyData = read('tests/browser/fixtures/data-legacy.js');
       const { server, state, origin } = await openServer({ '/js/data.js': legacyData });
       const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
       const page = await context.newPage();
-      let loads = 0;
-      page.on('load', () => { loads++; });
       try {
         await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
@@ -671,8 +665,7 @@ async function main() {
         delete state.overrides['/js/data.js'];
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
         await waitForReloadedPost(page, ids.length);
-        await waitForLoadCount(() => loads, 2);
-        assert.equal(loads, 2);
+        assert.equal(await pageLoads(page), 2);
         assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', 'localStorage 必须保留');
         const idbValue = await page.evaluate(() => new Promise((resolve, reject) => {
           const req = indexedDB.open('m2c-user-db', 1);
