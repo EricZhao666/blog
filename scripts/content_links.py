@@ -54,6 +54,16 @@ HTML_TAG_RE = re.compile(r'<[A-Za-z/!][^<>]*>')
 ESCAPABLE = set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
 
 
+def fnv1a32(text):
+    """FNV-1a 32 位（十六进制），与 js/app.js 的 postFingerprint 实现逐位一致。"""
+    h = 0x811C9DC5
+    for ch in text:
+        h ^= ord(ch)
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return '%08x' % h
+
+
+
 def _mask_spans(text, spans):
     """把保护区间替换为等长空格（保留位置，便于后续正则）。"""
     if not spans:
@@ -397,9 +407,14 @@ def build_index(p, state):
             item['example'] = True
         node_list.append(item)
 
+    # 文章集合指纹：浏览器端用它检测「旧图谱 / 新 POSTS」或反向的版本混用。
+    # 只覆盖 post 节点，按 id 排序后做 FNV-1a 32 位，值稳定、与文件字节无关。
+    post_ids = sorted(n['refId'] for n in node_list if n['type'] == 'post')
     return {
         'schemaVersion': SCHEMA_VERSION,
         'generator': GENERATOR,
+        'postFingerprint': fnv1a32('\n'.join(post_ids)),
+        'postCount': len(post_ids),
         'nodes': node_list,
         'explicit': explicit,
         'series': series_edges,

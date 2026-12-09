@@ -105,6 +105,9 @@ if (typeof DOMPurify !== 'undefined') {
 // 有界 FIFO（40 条）防止编辑器预览等高频调用场景内存无上限。
 const _renderMarkdownCache = new Map();
 const RENDER_MARKDOWN_CACHE_MAX = 40;
+// 解析环境世代：WikiLink 扩展注册、引用索引换代（含旧图谱→新索引）时 +1。
+// 缓存键带世代号，避免旧版本解析结果（例如按陈旧图谱判成“不存在”）被复用。
+let _renderEpoch = 0;
 
 // Batch M2-A：GFM 表格行的 `|` 会在行内解析之前切断单元格，
 // 使 `[[post:id|显示文本]]` 被拆成两半（渲染成字面量）。
@@ -119,7 +122,8 @@ function escapeWikiLinkPipesInTables(src) {
 
 function renderMarkdown(src) {
   const source = String(src == null ? '' : src);
-  const cached = _renderMarkdownCache.get(source);
+  const cacheKey = _renderEpoch + '\u0000' + source;
+  const cached = _renderMarkdownCache.get(cacheKey);
   if (cached !== undefined) return cached;
 
   const raw = marked.parse(escapeWikiLinkPipesInTables(source));
@@ -136,7 +140,7 @@ function renderMarkdown(src) {
     const oldest = _renderMarkdownCache.keys().next().value;
     _renderMarkdownCache.delete(oldest);
   }
-  _renderMarkdownCache.set(source, html);
+  _renderMarkdownCache.set(cacheKey, html);
   return html;
 }
 
@@ -762,18 +766,95 @@ let _contentLinksPromise = null;
 let _contentLinksRegistered = false;
 let _contentLinksIndex = null;
 let _contentLinksIndexPromise = null;
+let _contentLinksRefreshAttempted = false;
 
-// WikiLink 目标解析：只允许公开权威数据（构建索引优先，回退内置 POSTS）。
-// 不读取个人收藏（IndexedDB）、浏览历史或 USER_POSTS，保证渲染与构建索引同一契约。
+// 文章集合指纹（FNV-1a 32 位），必须与 scripts/content_links.py 的 fnv1a32 逐位一致。
+// 用于检测「旧图谱 + 新 POSTS」「旧 POSTS + 新图谱」这类跨版本混用。
+function computePostFingerprint() {
+  const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
+  const text = posts.map(function (p) { return p.id; }).sort().join('\n');
+  let h = 0x811C9DC5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+
+// 索引与当前 POSTS 的关系：
+//   same        —— 文章集合一致，可直接使用
+//   index-stale —— 索引缺少当前 POSTS 的文章（旧图谱 + 新正文/POSTS）
+//   index-ahead —— 索引含当前 POSTS 没有的文章（旧 POSTS + 新正文/新索引）
+//   diverged    —— 两边互有对方没有的文章，无法判定新旧
+function contentLinksRelation(idx) {
+  if (!idx || !Array.isArray(idx.nodes)) return 'missing';
+  const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
+  const postIds = new Set(posts.map(function (p) { return p.id; }));
+  const indexIds = new Set();
+  idx.nodes.forEach(function (n) { if (n && n.type === 'post') indexIds.add(n.refId); });
+  let postsOnly = 0, indexOnly = 0;
+  postIds.forEach(function (id) { if (!indexIds.has(id)) postsOnly++; });
+  indexIds.forEach(function (id) { if (!postIds.has(id)) indexOnly++; });
+  if (postsOnly && indexOnly) return 'diverged';
+  if (postsOnly) return 'index-stale';
+  if (indexOnly) return 'index-ahead';
+  return 'same';
+}
+
+// 索引换代：解析环境变了，渲染缓存必须失效；不无条件清空 SW/浏览器缓存。
+function adoptContentLinksIndex(idx) {
+  _contentLinksIndex = idx;
+  _renderEpoch++;
+  _renderMarkdownCache.clear();
+}
+
+// 旧 POSTS + 新索引：当前页面的元数据比部署版本旧，单次受控刷新换取一致版本。
+// 用 sessionStorage 记录已尝试的指纹组合；离线、存储不可用、已尝试过都不刷新，避免刷新环。
+function maybeReloadForVersionMix(idx) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  if (typeof location === 'undefined' || typeof location.reload !== 'function') return;
+  const sig = (idx && idx.postFingerprint ? idx.postFingerprint : '?') + ':' + computePostFingerprint();
+  try {
+    if (sessionStorage.getItem('m2c-version-reload') === sig) return;
+    sessionStorage.setItem('m2c-version-reload', sig);
+  } catch (e) { return; }   // 无 sessionStorage：宁可不刷新，也不冒循环风险
+  setTimeout(function () { location.reload(); }, 0);
+}
+
+// 单次带版本参数的索引重取：绕过浏览器 HTTP 缓存与 SW 旧运行期副本。
+function refreshContentLinksIndex(original) {
+  if (_contentLinksRefreshAttempted || typeof fetch !== 'function') return Promise.resolve(original);
+  _contentLinksRefreshAttempted = true;
+  const url = 'data/content-links.json?m2c=' + computePostFingerprint();
+  return fetch(url, { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (j) {
+      if (!j || j.schemaVersion !== 1 || !Array.isArray(j.nodes)) throw new Error('索引格式无效');
+      j._byKey = Object.create(null);
+      j.nodes.forEach(function (n) { j._byKey[n.key] = n; });
+      adoptContentLinksIndex(j);
+      if (contentLinksRelation(j) === 'index-ahead') maybeReloadForVersionMix(j);
+      return j;
+    })
+    .catch(function () { return original; });
+}
+
+// WikiLink 目标解析：文章引用以当前权威 POSTS 中的稳定 ID 为准。
+// 旧图谱（索引）不得否定 POSTS 中真实存在的文章；POSTS 中没有的 post 目标
+// 一律判定不存在（不拿陈旧图谱“补”出不存在的文章）。论文/lab/课程等非文章
+// 引用仍走构建索引，保持既有兼容。
 function resolveWikiLinkTarget(key) {
+  key = String(key);
+  if (key.slice(0, 5) === 'post:') {
+    const id = key.slice(5);
+    const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
+    for (let i = 0; i < posts.length; i++) if (posts[i].id === id) return { title: posts[i].title };
+    return null;
+  }
   if (_contentLinksIndex && _contentLinksIndex._byKey) {
     const n = _contentLinksIndex._byKey[key];
     return n ? { title: n.title } : null;
   }
-  if (String(key).slice(0, 5) !== 'post:') return null;
-  const id = String(key).slice(5);
-  const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
-  for (let i = 0; i < posts.length; i++) if (posts[i].id === id) return { title: posts[i].title };
   return null;
 }
 
@@ -786,6 +867,7 @@ function ensureContentLinks() {
       marked.use(window.ContentLinks.markedExtension(resolveWikiLinkTarget));
       _contentLinksRegistered = true;
       // 注册前渲染的缓存可能把 WikiLink 当普通文本，失效重算（有界 FIFO，代价很小）
+      _renderEpoch++;
       _renderMarkdownCache.clear();
       return true;
     })
@@ -810,7 +892,10 @@ function loadContentLinksIndex() {
       if (!j || j.schemaVersion !== 1 || !Array.isArray(j.nodes)) throw new Error('索引格式无效');
       j._byKey = Object.create(null);
       j.nodes.forEach(function (n) { j._byKey[n.key] = n; });
-      _contentLinksIndex = j;
+      adoptContentLinksIndex(j);
+      const relation = contentLinksRelation(j);
+      if (relation === 'index-ahead') maybeReloadForVersionMix(j);
+      if (relation !== 'same') return refreshContentLinksIndex(j);
       return j;
     })
     .catch(function (err) {

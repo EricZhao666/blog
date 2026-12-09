@@ -1,0 +1,770 @@
+/**
+ * Blog Posts Data（元数据）
+ *
+ * 该文件由 scripts/split_posts.py 生成，请勿手工编辑：
+ *   - 正文在 data/posts/<id>.md，按需加载（首次进入文章时）
+ *   - 全文搜索语料在 data/search-index.json，首次搜索时加载
+ *   - 完整性锚点在 data/posts/manifest.json
+ *
+ * 每篇文章包含: id, title, date, tags, excerpt, readingMinutes（正文由 id 索引）
+ */
+
+const POSTS = [
+  {
+    id: 'robot-software-engineering-case',
+    title: '从感知输入到规划、执行和监控的机器人软件综合工程案例',
+    date: '2026-12-07',
+    tags: ['机器人', '软件工程', '综合案例', '故障恢复'],
+    excerpt: '一个确定性 Python 教学仿真，跑通感知-任务-规划-执行-监控-回放-故障状态机全链路，覆盖六类验证场景。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 12,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-testing-rosbag2-diagnostics',
+    title: '机器人系统测试、rosbag2、诊断、监控与故障恢复',
+    date: '2026-12-07',
+    tags: ['机器人', '测试', 'rosbag2', '可靠性'],
+    excerpt: '机器人软件的静态分析、运行时保障、rosbag2 录制回放、诊断与看门狗，构建可验证、可恢复的可靠系统。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-realtime-deployment',
+    title: '机器人实时软件部署：通信延迟、抖动、调度与确定性',
+    date: '2026-12-07',
+    tags: ['机器人', '实时系统', '调度', '部署'],
+    excerpt: '机器人软件的时延与抖动来源、PREEMPT_RT 与调度策略、DDS 实时配置，以及如何量化与保证确定性。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 10,
+    readingMinutes: 3
+  },
+  {
+    id: 'nav2-behavior-tree-navigation',
+    title: 'Nav2、行为树、移动机器人定位导航与任务执行',
+    date: '2026-12-07',
+    tags: ['机器人', 'Nav2', '行为树', '导航'],
+    excerpt: 'Nav2 的行为树任务编排、定位（AMCL/SLAM Toolbox）、全局/局部规划与恢复行为，移动机器人导航的软件架构。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 9,
+    readingMinutes: 3
+  },
+  {
+    id: 'robot-simulation-physics-engines',
+    title: '机器人仿真物理引擎：接触、约束、摩擦与数值求解',
+    date: '2026-12-07',
+    tags: ['机器人', '仿真', '物理引擎', '接触动力学'],
+    excerpt: '刚体仿真的接触互补、库仑摩擦、时间步进与约束求解，解释仿真穿透、抖动与能量漂移的数值根源。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: 'gazebo-mujoco-isaac-sim-comparison',
+    title: 'Gazebo、MuJoCo、Isaac Sim 与 Isaac Lab 仿真平台对比',
+    date: '2026-12-07',
+    tags: ['机器人', '仿真', 'Gazebo', 'Isaac Sim'],
+    excerpt: '四类机器人仿真平台的定位、物理引擎、GPU 加速与适用场景，厘清 Gazebo Classic 与新 Gazebo、Isaac Sim 与 Isaac Lab 的区别。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 7,
+    readingMinutes: 4
+  },
+  {
+    id: 'ros2-control-hardware-interface',
+    title: 'ros2_control、Controller Manager 与机器人硬件接口',
+    date: '2026-12-07',
+    tags: ['机器人', 'ros2_control', '控制', '实时'],
+    excerpt: 'ros2_control 的 Controller Manager、硬件抽象与控制器链，把规划轨迹变成关节力矩/速度，并隔离真实硬件与仿真。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 6,
+    readingMinutes: 3
+  },
+  {
+    id: 'moveit2-planning-scene-execution',
+    title: 'MoveIt 2 运动规划架构、Planning Scene 与轨迹执行',
+    date: '2026-12-07',
+    tags: ['机器人', 'MoveIt 2', '运动规划', 'ROS 2'],
+    excerpt: 'MoveIt 2 的 move_group 架构、Planning Scene 世界模型、规划管线与轨迹执行，把 R4 的规划算法接入软件系统。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 5,
+    readingMinutes: 4
+  },
+  {
+    id: 'urdf-xacro-srdf-tf2-model',
+    title: 'URDF、Xacro、SRDF、TF2 与机器人模型描述',
+    date: '2026-12-07',
+    tags: ['机器人', 'URDF', 'TF2', '运动学'],
+    excerpt: 'URDF/Xacro 描述连杆与关节，SRDF 补充语义，TF2 维护坐标变换树，构成规划、控制与仿真共用的几何基础。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'ros2-executor-lifecycle-concurrency',
+    title: 'ROS 2 执行机制：Executor、Callback Group、Lifecycle 与并发',
+    date: '2026-12-07',
+    tags: ['机器人', 'ROS 2', 'Executor', '实时调度'],
+    excerpt: 'Executor 如何调度回调、Callback Group 如何控制并发、Lifecycle 如何管理节点状态，以及处理链的实时性分析。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 3,
+    readingMinutes: 4
+  },
+  {
+    id: 'ros2-dds-qos-communication',
+    title: 'ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action',
+    date: '2026-12-07',
+    tags: ['机器人', 'ROS 2', 'DDS', 'QoS'],
+    excerpt: 'ROS 2 以 DDS 为底座的发布订阅、服务与动作通信，QoS 策略如何决定可靠性、时延与资源占用。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 2,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-software-engineering-panorama',
+    title: '机器人软件工程技术全景与系统架构',
+    date: '2026-12-07',
+    tags: ['机器人', '软件工程', 'ROS 2', '系统架构'],
+    excerpt: '从感知到执行的机器人软件分层、中间件选型与模块化架构，把算法落到可部署、可测试、可维护的工程系统。',
+    series: '机器人软件工程与仿真系列',
+    seriesOrder: 1,
+    readingMinutes: 5
+  },
+  {
+    id: 'robot-trajectory-time-parameterization',
+    title: '机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '运动控制', '机械臂'],
+    excerpt: '从五次多项式的闭式峰值到 TOPP-RA 的可达性分析与 Ruckig 的即时生成，说明约束来源与退化情形。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 7,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-sampling-based-motion-planning',
+    title: 'PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '算法', '机械臂'],
+    excerpt: '按概率完备与渐近最优区分 PRM、RRT、RRT*、BIT* 与 FMT*，并给出捷径平滑的实用后处理。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 5,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-rigid-body-dynamics-algorithms',
+    title: '机器人刚体动力学、拉格朗日法、RNEA、CRBA 与 ABA',
+    date: '2026-12-07',
+    tags: ['机器人', '动力学', '数学', '机械臂'],
+    excerpt: '对比拉格朗日法与三种递推算法，给出 RNEA 的实现要点与对称性、能量守恒验证。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 4,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-optimization-based-motion-planning',
+    title: 'CHOMP、STOMP、TrajOpt 与优化式运动规划',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '优化', '机械臂'],
+    excerpt: '比较协变梯度、随机探索与序列凸优化三条路线，给出信赖域与碰撞回退的实现骨架。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 6,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-operational-space-impedance-control',
+    title: '操作空间控制、混合位置力控制、阻抗与导纳控制的进阶工程应用',
+    date: '2026-12-07',
+    tags: ['机器人', '运动控制', '力控', '机械臂'],
+    excerpt: '以末端动力学矩阵统一运动与力控制，说明选择矩阵、阻抗参数整定与接触稳定性的工程边界。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 11,
+    readingMinutes: 5
+  },
+  {
+    id: 'robot-motion-planning-control-panorama',
+    title: '机器人运动规划与控制技术全景',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '运动控制', '机械臂'],
+    excerpt: '从目标位姿到关节执行的五层链路，按运动学、动力学、规划、轨迹与控制的依赖关系给出选型顺序。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 1,
+    readingMinutes: 5
+  },
+  {
+    id: 'robot-motion-planning-control-case',
+    title: '从目标位姿到机器人执行的端到端规划控制案例',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '运动控制', '工程实践'],
+    excerpt: '在平面三连杆教学仿真中实测两种规划与两种控制方案，记录失败检测、约束违反与扰动下的反转结果。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 12,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-lqr-ilqr-ddp-mpc',
+    title: 'LQR、iLQR、DDP 与模型预测控制',
+    date: '2026-12-07',
+    tags: ['机器人', '运动控制', '优化', '数学'],
+    excerpt: '从 Riccati 递推到 iLQR 线性化与带控制约束的 DDP，再讨论 MPC 的终端项与实时性手段。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 10,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-lie-groups-se3-kinematics',
+    title: 'SO(3)、SE(3)、李群李代数与机器人空间运动学',
+    date: '2026-12-07',
+    tags: ['机器人', '数学', '运动学', '机械臂'],
+    excerpt: '确定位姿的表示、复合、求逆与微分约定，给出指数与对数映射在零角与平角处的分支处理。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 2,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-joint-servo-disturbance-compensation',
+    title: '机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿',
+    date: '2026-12-07',
+    tags: ['机器人', '运动控制', '机械臂', 'PID'],
+    excerpt: '按反馈、前馈与扰动补偿三层组织伺服设计，给出按关节惯量设定增益的公式与验证清单。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 9,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-inverse-kinematics-jacobian-singularity',
+    title: '机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制',
+    date: '2026-12-07',
+    tags: ['机器人', '运动学', '机械臂', '数学'],
+    excerpt: '解析与数值逆解、阻尼最小二乘、三类奇异性，以及任务优先级下的冗余自由度分配。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 3,
+    readingMinutes: 7
+  },
+  {
+    id: 'robot-collision-detection-realtime-planning',
+    title: '机器人碰撞检测、距离场、连续碰撞检测与实时 GPU 规划',
+    date: '2026-12-07',
+    tags: ['机器人', '运动规划', '算法', '机械臂'],
+    excerpt: '区分相交、距离与穿透三类查询，说明离散检测的漏检条件、距离场权衡与 GPU 批量化的前提。',
+    series: '机器人运动规划与控制系列',
+    seriesOrder: 8,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-policy-learning-roadmap',
+    title: '机器人策略学习技术全景与学习路线',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习', '强化学习'],
+    excerpt: '从观测、动作接口和监督信号选择 BC、生成式策略、强化学习或 VLA，以固定闭环协议串起本系列。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 1,
+    readingMinutes: 5
+  },
+  {
+    id: 'behavior-cloning-dagger-imitation',
+    title: 'Behavior Cloning、DAgger 与机器人模仿学习',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '机器学习'],
+    excerpt: '推导行为克隆的最大似然目标，分析访问分布偏移，设计专家查询、接管记录和恢复实验。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 2,
+    readingMinutes: 4
+  },
+  {
+    id: 'act-cvae-action-chunking',
+    title: 'ACT 的 CVAE、动作分块与时序集成',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习', '机械臂'],
+    excerpt: '从变分目标、动作掩码及张量索引实现 ACT，计算不同动作块在同一执行时刻的时序集成。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 3,
+    readingMinutes: 4
+  },
+  {
+    id: 'diffusion-policy-training',
+    title: 'Diffusion Policy 的数学原理与训练实现',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习'],
+    excerpt: '从高斯加噪推导扩散训练目标，核对反向采样、动作窗口和 DDPM、DDIM、蒸馏的工程取舍。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'flow-matching-robot-actions',
+    title: 'Flow Matching 的连续向量场与机器人动作生成',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '深度学习', 'VLA'],
+    excerpt: '推导条件路径的边缘向量场和训练目标，用数值积分检查生成时间方向、动作张量与采样成本。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 5,
+    readingMinutes: 4
+  },
+  {
+    id: 'ppo-sac-robot-reinforcement-learning',
+    title: 'PPO、SAC 与机器人强化学习',
+    date: '2026-12-03',
+    tags: ['机器人', '强化学习', '运动控制'],
+    excerpt: '对照 PPO 与 SAC 的采样和训练更新，从终止掩码、连续动作密度与奖励日志定位机器人强化学习故障。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 6,
+    readingMinutes: 4
+  },
+  {
+    id: 'iql-cql-offline-robot-rl',
+    title: 'IQL、CQL 与离线机器人强化学习',
+    date: '2026-12-03',
+    tags: ['机器人', '强化学习', '机器学习'],
+    excerpt: '以固定回放说明 IQL 的 expectile 与 CQL 的保守正则，给出数据覆盖、价值估计和闭环评测核查。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 7,
+    readingMinutes: 4
+  },
+  {
+    id: 'vla-pretraining-posttraining-finetuning',
+    title: 'VLA 模型预训练、后训练与微调',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', 'VLA', '深度学习'],
+    excerpt: '对照动作 token、连续动作专家及梯度路由，分阶段设计预训练、参数高效微调和在线后训练。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-teleoperation-demonstration-pipeline',
+    title: '机器人遥操作、示教数据采集与数据处理',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '机械臂', '技术笔记'],
+    excerpt: '从主从遥操作或手持夹具建立可追溯示教，以因果对齐、坐标变换和回合切分生成训练样本。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 9,
+    readingMinutes: 4
+  },
+  {
+    id: 'sim-to-real-randomization-system-identification',
+    title: 'Sim-to-Real 的域随机化与系统辨识',
+    date: '2026-12-03',
+    tags: ['机器人', '强化学习', '运动控制'],
+    excerpt: '以辨识残差和物理参数范围设计域随机化，隔离视角、执行链及动力学误差并验证迁移。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 10,
+    readingMinutes: 3
+  },
+  {
+    id: 'robot-policy-inference-deployment',
+    title: '机器人策略实时推理、部署与失效检测',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', 'VLA', '运动控制'],
+    excerpt: '为动作块建立绝对时序、延迟预算、异步队列和失效检测，使用故障注入验收部署。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-learning-end-to-end-case',
+    title: '从数据采集到部署验证的机器人学习工程案例',
+    date: '2026-12-03',
+    tags: ['机器人', '具身智能', '机械臂', '智能制造'],
+    excerpt: '可运行的一维教学案例串起示教、行为克隆、受限闭环和过期指令检测，并给出桌面到位工位验收设计。',
+    series: '机器人学习与策略训练系列',
+    seriesOrder: 12,
+    readingMinutes: 5
+  },
+  {
+    id: 'robot-visual-grasping-ur5-system-design',
+    title: '视觉抓取系统工程实践：UR5、固定相机与闭环执行',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '运动控制', '智能制造'],
+    excerpt: '基于公开资料与合成教学案例，完整拆解UR5固定顶部Eye-to-Hand视觉抓取架构、T_base_grasp/T_grasp_tcp严格定义、ROS 2/MoveIt 2规划链路、IBVS/PBVS视觉伺服与误差预算。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 12,
+    readingMinutes: 6
+  },
+  {
+    id: 'open-vocabulary-robotic-manipulation',
+    title: '开放词汇机器人操作：从视觉语言感知到任务级抓取',
+    date: '2026-12-02',
+    tags: ['机器人', '具身智能', 'VLA', '技术笔记'],
+    excerpt: '对比CLIPort、VoxPoser、OK-Robot与2025–2026开放词汇操作/三维策略（FP3/AnyPart），阐明语言定位、空间关系、操作约束与安全执行之间的工程边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 11,
+    readingMinutes: 4
+  },
+  {
+    id: '6d-grasp-detection-contact-graspnet-anygrasp',
+    title: '六自由度机器人抓取：Contact-GraspNet、GraspNet与AnyGrasp',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '深度学习', '技术笔记'],
+    excerpt: '深入对比Contact-GraspNet、GraspNet-1Billion与AnyGrasp的SE(3)抓取表示、接触点约束、防碰撞筛选、可达性过滤，以及平面4-DoF与空间6-DoF抓取的选型边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 10,
+    readingMinutes: 4
+  },
+  {
+    id: 'planar-grasp-detection-ggcnn-grconvnet',
+    title: '平面机器人抓取检测：GG-CNN与GR-ConvNet',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '深度学习', '技术笔记'],
+    excerpt: '深入解析4-DoF平面抓取矩形参数、为何采用(cos 2θ, sin 2θ)消除角度跳变、GG-CNN与GR-ConvNet网络结构、Cornell/Jacquard数据集差异，以及固定顶部RGB-D抓取流程。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 9,
+    readingMinutes: 8
+  },
+  {
+    id: 'object-6d-pose-estimation-foundationpose',
+    title: '六自由度物体位姿估计：从PnP到FoundationPose',
+    date: '2026-12-02',
+    tags: ['机器人', '三维视觉', '深度学习', '技术笔记'],
+    excerpt: '解析SE(3)物体6D位姿估计、2D-3D PnP、MegaPose渲染对比与FoundationPose统一框架，深入讨论对称多解、ADD/ADD-S与BOP评测口径，以及物体位姿与夹爪抓取位姿的区别。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 8,
+    readingMinutes: 4
+  },
+  {
+    id: '3d-reconstruction-dust3r-mast3r-vggt',
+    title: '从传统三维重建到VGGT：视觉几何基础模型',
+    date: '2026-12-02',
+    tags: ['机器人', 'SLAM', '深度学习', '技术笔记'],
+    excerpt: '系统梳理SfM/MVS、DUSt3R点图预测、MASt3R三维匹配、VGGT多视图前馈重建与Depth Anything 3，严格区分重建/VO/SLAM与相对/度量/Sim(3)/SE(3)/SL(4)对齐边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 7,
+    readingMinutes: 4
+  },
+  {
+    id: 'rgbd-pointcloud-open3d-processing',
+    title: 'RGB-D点云处理与Open3D：从深度图到三维几何分析',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '技术笔记'],
+    excerpt: '详细推导RGB-D反投影、误差传播、Open3D体素滤波/离群点去除/RANSAC平面分割、PCA主方向估计与180°/特征值退化歧义，以及点到点/点到面ICP配准，附已验证最小数值示例。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 6,
+    readingMinutes: 5
+  },
+  {
+    id: 'depth-anything-metric-depth-estimation',
+    title: 'Depth Anything与度量深度估计：从二维图像恢复空间距离',
+    date: '2026-12-02',
+    tags: ['机器人', '三维视觉', '深度学习', '技术笔记'],
+    excerpt: '对比单目、双目、结构光与ToF传感原理，严格区分相对深度与度量深度，解析Depth Anything V1/V2/3与UniDepth的技术路线及传感器交叉验证方法。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 5,
+    readingMinutes: 5
+  },
+  {
+    id: 'segment-anything-sam-to-sam3',
+    title: '从SAM到SAM 3：提示分割、视频跟踪与概念感知',
+    date: '2026-12-02',
+    tags: ['机器人', '深度学习', '具身智能', '技术笔记'],
+    excerpt: '解析SAM、SAM 2与SAM 3的真实架构演进（图像提示分割、流式视频记忆与可提示概念分割），说明Grounded SAM集成与掩膜裁剪三维点云的工程边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 4,
+    readingMinutes: 4
+  },
+  {
+    id: 'object-detection-yolo-to-grounding-dino',
+    title: '从YOLO到Grounding DINO：目标检测与开放词汇识别',
+    date: '2026-12-02',
+    tags: ['机器人', '深度学习', '具身智能', '技术笔记'],
+    excerpt: '系统对比单阶段YOLO、集合预测DETR与开放集Grounding DINO的架构与损失函数，厘清Precision/Recall/IoU/mAP口径，给出工业固定类别与开放环境检测的选型边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 3,
+    readingMinutes: 5
+  },
+  {
+    id: 'camera-model-calibration-geometry',
+    title: '相机模型、畸变与标定的数学原理',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '技术笔记'],
+    excerpt: '系统推导针孔投影、内参矩阵K、径向与切向畸变模型、张正友平面棋盘格标定法、PnP与重投影误差、RGB-Depth对齐，以及相机标定与手眼标定的严格区分。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 2,
+    readingMinutes: 6
+  },
+  {
+    id: 'robot-perception-manipulation-panorama',
+    title: '机器人视觉感知系统全景：从图像到物理动作',
+    date: '2026-12-02',
+    tags: ['机器人', '机械臂', '具身智能', '技术笔记'],
+    excerpt: '系统梳理从相机成像、目标检测/分割、深度与三维重建、6-DoF位姿估计到平面/空间抓取、视觉伺服与UR5闭环集成的模块化技术栈，并对照端到端VLA的工程边界。',
+    series: '机器人视觉与操作系列',
+    seriesOrder: 1,
+    readingMinutes: 13
+  },
+  {
+    id: 'robotics-embodied-ai-panorama',
+    title: '机器人技术全景：从传统控制到具身智能',
+    date: '2026-12-01',
+    tags: ['机器人', '具身智能', 'VLA', 'SLAM', '技术笔记'],
+    excerpt: '机器人、VLA、SLAM 与具身智能六层技术体系总导航：贯通空间感知、任务认知、动作生成、运动规划与控制、数据评测及系统集成，并收录 27 项经核实的开源技术资源清单。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 1,
+    readingMinutes: 15
+  },
+  {
+    id: 'vla-evolution-rt1-to-pi07',
+    title: 'VLA模型技术演进：从RT-1到π₀.₇',
+    date: '2026-11-30',
+    tags: ['VLA', '具身智能', '机器人', '深度学习'],
+    excerpt: '系统梳理 2022–2026 年 Vision-Language-Action（VLA）四代演进脉络：从 RT-1/RT-2 的离散动作 Token，到 Octo/OpenVLA/RDT-1B 开源跨本体，再到 π₀/π₀.₅/OFT/SmolVLA、GR00T N1.7 与 π*₀.₆/π₀.₇ 的在线经验学习与可引导基础模型。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 2,
+    readingMinutes: 10
+  },
+  {
+    id: 'action-generation-act-diffusion-flow',
+    title: 'ACT、Diffusion Policy与Flow Matching动作生成原理',
+    date: '2026-11-29',
+    tags: ['VLA', '具身智能', '机械臂', '深度学习'],
+    excerpt: '深入推导机器人动作生成的三大核心数学范式：ACT 的动作分块与 CVAE、Diffusion Policy 的条件去噪 DDPM/DDIM 滚动时域控制，以及 π₀ 等采用的条件 Flow Matching。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 3,
+    readingMinutes: 9
+  },
+  {
+    id: 'vla-architecture-vision-llm-action-head',
+    title: 'VLA架构解析：视觉编码器、语言骨干与Action Head',
+    date: '2026-11-28',
+    tags: ['VLA', '具身智能', '深度学习', '技术笔记'],
+    excerpt: '拆解现代 Vision-Language-Action 模型的三大核心模块：多视角视觉编码器（SigLIP/DINOv2/ViT）、语言推理骨干与知识隔离、动作表示与并行/流式 Action Head。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 4,
+    readingMinutes: 8
+  },
+  {
+    id: 'robot-training-data-oxe-droid-lerobot',
+    title: '机器人训练数据体系：Open X-Embodiment、DROID与LeRobot',
+    date: '2026-11-27',
+    tags: ['VLA', '具身智能', '机器人', '技术笔记'],
+    excerpt: '解析具身智能数据底座：从 Open X-Embodiment 的跨本体 RLDS 混合语料、DROID 的全球标准化现场采集，到 LeRobot 数据格式与 2026 年大规模人类视频（EgoScale）与仿真数据补齐。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 5,
+    readingMinutes: 9
+  },
+  {
+    id: 'evaluating-vla-benchmarks-generalization-real-robot',
+    title: '如何正确评价VLA：Benchmark、泛化与真实机器人验证',
+    date: '2026-11-26',
+    tags: ['VLA', '具身智能', '机器人', '智能制造'],
+    excerpt: '建立严谨的机器人策略评价框架：剖析 LIBERO、CALVIN、RoboCasa 与 SIMPLER 等基准的协议差异，拆解零样本与微调、多维泛化轴、延迟抖动以及工业级可靠性要求。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 6,
+    readingMinutes: 7
+  },
+  {
+    id: 'world-models-and-world-action-models',
+    title: 'World Model、World-Action Model与具身智能',
+    date: '2026-11-25',
+    tags: ['具身智能', 'VLA', '强化学习', '深度学习'],
+    excerpt: '解析具身智能中的世界模型与 2026 年前沿 World-Action Model（WAM）：从潜在空间动力学、视频生成先验到 DreamZero 联合视频-动作预测及长短期记忆机制。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 7,
+    readingMinutes: 8
+  },
+  {
+    id: 'orb-slam3-vins-mono-visual-inertial',
+    title: 'ORB-SLAM3、VINS-Mono与视觉惯性定位',
+    date: '2026-11-24',
+    tags: ['SLAM', '机器人', '技术笔记'],
+    excerpt: '解析视觉惯性定位（VIO / VI-SLAM）的核心数学与系统设计：IMU 预积分、VINS-Mono 滑窗边缘化与初始化、ORB-SLAM3 多地图 Atlas 及 MSCKF 滤波对比。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 4,
+    readingMinutes: 8
+  },
+  {
+    id: 'fast-lio2-vs-lio-sam-math-architecture',
+    title: 'FAST-LIO2与LIO-SAM的数学及系统架构对比',
+    date: '2026-11-23',
+    tags: ['SLAM', '机器人', '运动控制', '技术笔记'],
+    excerpt: '从估计理论与数据结构深层对比激光惯性两大标杆：FAST-LIO2 的流形迭代误差卡尔曼滤波（ESIKF）+ ikd-Tree，与 LIO-SAM 的紧耦合因子图（iSAM2）+ 特征扫描匹配。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 5,
+    readingMinutes: 7
+  },
+  {
+    id: 'lvi-sam-and-fast-livo2-tightly-coupled',
+    title: 'LVI-SAM与FAST-LIVO2：多传感器紧耦合',
+    date: '2026-11-22',
+    tags: ['SLAM', '机器人', '技术笔记'],
+    excerpt: '深入剖析 LiDAR + 视觉 + IMU 三模态紧耦合架构：对比 LVI-SAM 的双子系统协作因子图与 FAST-LIVO / FAST-LIVO2 的单流形稀疏直接法 ESIKF，分析退化接管与工程标定门槛。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 6,
+    readingMinutes: 8
+  },
+  {
+    id: 'droid-slam-to-vggt-slam-learned-3d',
+    title: '从DROID-SLAM到VGGT-SLAM：学习型三维空间感知',
+    date: '2026-11-21',
+    tags: ['SLAM', '深度学习', '机器学习', '机器人'],
+    excerpt: '解析学习型三维空间感知的范式跃迁：从 DROID-SLAM 的可微光流密集束调整，到 MASt3R-SLAM 的双视图先验 Sim(3) 优化，再到 VGGT-SLAM 与 VGGT-SLAM 2.0 在 SL(4) 流形上的前馈子图对齐。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 7,
+    readingMinutes: 9
+  },
+  {
+    id: 'visual-grasping-graspnet-anygrasp-hand-eye',
+    title: '从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定',
+    date: '2026-11-20',
+    tags: ['机械臂', '具身智能', '深度学习', '运动控制'],
+    excerpt: '打通机械臂抓取的完整坐标与感知链路：从六维抓取位姿参数化、GraspNet-1Billion 与 AnyGrasp 的几何感知，到 Eye-in-Hand / Eye-to-Hand 手眼标定与力控安全兜底。',
+    series: '机器人与具身智能系列',
+    seriesOrder: 8,
+    readingMinutes: 10
+  },
+  {
+    id: 'embodied-ai-notes',
+    title: '具身智能：让AI真正"住进"物理世界',
+    date: '2026-08-09',
+    tags: ['具身智能', 'AI', '机器人'],
+    excerpt: '当大语言模型学会了推理与对话，下一步是什么？具身智能（Embodied AI）试图回答这个问题——让AI不仅能思考，还能在物理世界中感知、交互和行动。',
+    readingMinutes: 3
+  },
+  {
+    id: 'vla-model-intro',
+    title: 'VLA模型入门：从RT-1到OpenVLA',
+    date: '2026-07-28',
+    tags: ['VLA', '深度学习', '机器人'],
+    excerpt: 'Vision-Language-Action模型正在重新定义机器人控制范式。本文梳理从Google RT-1到OpenVLA的技术演进路线，帮助你快速建立对这个领域的认知框架。',
+    readingMinutes: 5
+  },
+  {
+    id: 'arm-trajectory-planning',
+    title: '机械臂轨迹规划简述：从多项式到优化方法',
+    date: '2026-07-15',
+    tags: ['机械臂', '运动控制', '技术笔记'],
+    excerpt: '机械臂的运动控制中，轨迹规划是核心环节之一。本文从最基础的多项式插值讲起，到现代优化方法，梳理一条清晰的学习路径。',
+    readingMinutes: 3
+  },
+  {
+    id: 'smart-production-line',
+    title: '从传统产线到智能产线：我做产线智能化三年的总结',
+    date: '2026-06-20',
+    tags: ['智能制造', '产线', '随笔'],
+    excerpt: '在产线智能化这个领域摸爬滚打了三年，踩过不少坑，也有一些自己的思考。这篇文章不是技术教程，更像是一份"经验沉淀"。',
+    readingMinutes: 3
+  },
+  {
+    id: 'shenzhen-weekend',
+    title: '深圳周末好去处：我的私藏清单',
+    date: '2026-06-08',
+    tags: ['生活', '深圳', '随笔'],
+    excerpt: '工作日在香港，周末回深圳。这半年探索了不少深圳周边的好地方，整理成一份清单，既是记录，也分享给同样在深港两地跑的朋友。',
+    readingMinutes: 2
+  },
+  {
+    id: 'robotics-textbook-notes',
+    title: '读书笔记：《机器人学导论》前三章重点梳理',
+    date: '2026-05-30',
+    tags: ['读书笔记', '机器人', '技术笔记'],
+    excerpt: 'Craig的《Introduction to Robotics》是机器人领域的经典教材。最近重新翻了一遍前三章，把核心概念和公式整理成笔记，方便查阅。',
+    readingMinutes: 4
+  },
+  {
+    id: 'sim-to-real-gap',
+    title: 'Sim-to-Real Gap：具身智能落地的最后一公里',
+    date: '2026-08-05',
+    tags: ['具身智能', '深度学习', '技术笔记'],
+    excerpt: '仿真环境里百战百胜的机器人策略，一到真实世界就拉胯。Sim-to-Real Gap是具身智能最硬的工程骨头之一，本文梳理主流的跨越方法。',
+    readingMinutes: 3
+  },
+  {
+    id: 'vla-industrial-challenges',
+    title: 'VLA模型在工业场景的落地挑战与思考',
+    date: '2026-07-25',
+    tags: ['VLA', '智能制造', '产线'],
+    excerpt: 'VLA模型在实验室里已经能倒水、收衣服了，但放到产线上做装配、检测、上下料？还差得远。本文聊聊VLA落地工业场景的几道硬坎。',
+    readingMinutes: 4
+  },
+  {
+    id: 'robot-grasping-survey',
+    title: '机械臂抓取技术：从解析法到学习方法',
+    date: '2026-07-10',
+    tags: ['机械臂', '深度学习', '技术笔记'],
+    excerpt: '抓取是机械臂最基础也最难的技能之一。从经典的力闭合分析到现在的端到端学习，本文梳理抓取技术的完整演进脉络。',
+    readingMinutes: 4
+  },
+  {
+    id: 'industrial-protocols-notes',
+    title: '工业通信协议实战笔记：OPC UA、Modbus与Profinet',
+    date: '2026-06-15',
+    tags: ['智能制造', '产线', '技术笔记'],
+    excerpt: '做产线智能化，绕不开设备通信。这篇整理我在实际项目中用过的三种主流工业协议——OPC UA、Modbus、Profinet的实战经验。',
+    readingMinutes: 4
+  },
+  {
+    id: 'force-compliance-control',
+    title: '机械臂力控与柔顺控制：从阻抗控制到导纳控制',
+    date: '2026-06-01',
+    tags: ['机械臂', '运动控制', '技术笔记'],
+    excerpt: '纯位置控制在接触任务中会"硬碰硬"——力控与柔顺控制让机械臂学会"温柔"。本文梳理阻抗控制、导纳控制和混合力位控制的核心原理。',
+    readingMinutes: 4
+  },
+  {
+    id: 'digital-twin-manufacturing',
+    title: '数字孪生在产线中的应用：不只是好看的3D',
+    date: '2026-05-15',
+    tags: ['智能制造', '产线', '技术笔记'],
+    excerpt: '数字孪生被炒得很热，但大部分项目最后只做出了一个"好看的3D看板"。本文聊聊数字孪生在产线中真正有价值的几个应用场景。',
+    readingMinutes: 4
+  },
+  {
+    id: 'ml-fundamentals-overview',
+    title: '机器学习入门：从线性回归到深度学习',
+    date: '2026-08-10',
+    tags: ['机器学习', '深度学习', '技术笔记'],
+    excerpt: '机器学习的概念满天飞，但底层逻辑其实很朴素。本文从一个线性回归讲起，一步步到深度学习，帮你建立完整的认知框架。',
+    readingMinutes: 6
+  },
+  {
+    id: 'rl-from-mdp-to-ppo',
+    title: '强化学习入门：从MDP到PPO',
+    date: '2026-08-03',
+    tags: ['强化学习', '机器学习', '技术笔记'],
+    excerpt: '强化学习是让AI学会"做决策"的框架。本文从马尔可夫决策过程讲起，一步步到当前最主流的PPO算法，帮你建立完整认知。',
+    series: '强化学习系列',
+    seriesOrder: 1,
+    readingMinutes: 7
+  },
+  {
+    id: 'slam-overview-filtering-to-graph',
+    title: 'SLAM技术全景：从滤波到图优化',
+    date: '2026-07-28',
+    tags: ['SLAM', '机器人', '技术笔记'],
+    excerpt: 'SLAM（同时定位与建图）是移动机器人的核心技术。本文从贝叶斯滤波讲到因子图优化，梳理SLAM的完整技术脉络。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 1,
+    readingMinutes: 9
+  },
+  {
+    id: 'rl-robot-control',
+    title: '强化学习在机器人控制中的应用',
+    date: '2026-07-20',
+    tags: ['强化学习', '机器人', '技术笔记'],
+    excerpt: '强化学习让机器人不需要精确的动力学模型就能学会复杂技能。本文梳理RL在机器人控制中的应用实践，从仿真训练到真实部署。',
+    series: '强化学习系列',
+    seriesOrder: 2,
+    readingMinutes: 6
+  },
+  {
+    id: 'visual-slam-frontend',
+    title: '视觉SLAM前端：特征提取与匹配',
+    date: '2026-07-05',
+    tags: ['SLAM', '深度学习', '技术笔记'],
+    excerpt: '视觉SLAM的前端决定了系统的鲁棒性。本文从ORB特征讲到SuperPoint+SuperGlue，梳理特征提取与匹配的完整技术链路。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 2,
+    readingMinutes: 6
+  },
+  {
+    id: 'deep-learning-in-slam',
+    title: '深度学习在SLAM中的应用',
+    date: '2026-06-25',
+    tags: ['SLAM', '深度学习', '机器学习'],
+    excerpt: '传统SLAM的瓶颈在哪？深度学习能解决什么？本文梳理深度学习在SLAM各个环节中的应用现状与落地挑战。',
+    series: 'SLAM 技术系列',
+    seriesOrder: 3,
+    readingMinutes: 7
+  }
+];
+
+// 标签信息（自动从文章中提取，这里用于排序）
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学', '软件工程', 'ROS 2', '系统架构', 'DDS', 'QoS', 'Executor', '实时调度', 'URDF', 'TF2', 'MoveIt 2', 'ros2_control', '控制', '实时', '仿真', 'Gazebo', 'Isaac Sim', '物理引擎', '接触动力学', 'Nav2', '行为树', '导航', '实时系统', '调度', '部署', '测试', 'rosbag2', '可靠性', '综合案例', '故障恢复'];

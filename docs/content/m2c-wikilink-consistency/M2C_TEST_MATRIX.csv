@@ -1,0 +1,16 @@
+requirement,covering_suite,group,evidence,result
+文章引用以当前 POSTS 稳定 ID 为权威，旧图谱不得否定已存在文章,wikilink-version-consistency,browser+content,"405 节点历史索引 + 当前 POSTS：综合案例 4 条误判 → 0；点击调度文章可达",PASS
+真实不存在的 post 目标仍显示“引用目标不存在”,wikilink-version-consistency,browser,"renderMarkdown('[[post:definitely-not-a-real-post]]') 断言 wikilink-unresolved 与提示文案；未删除引用、未放宽断言",PASS
+论文/lab/课程等非文章引用兼容,wikilink-version-consistency,browser,"resolveWikiLinkTarget('paper:pub-roth-patchcore-2022') 返回标题；不存在的 paper 键返回 null",PASS
+旧图谱 + 新 POSTS 触发一次带版本参数索引重取,wikilink-version-consistency,browser,"拦截 data/content-links.json 请求，断言出现 m2c= 参数且只重取一次",PASS
+旧 POSTS + 新正文：至多一次受控刷新且不循环,wikilink-version-consistency,browser,"旧 data.js + 新正文：loads∈[1,2]，sessionStorage 守卫存在；无法解析目标明确标记",PASS
+旧 POSTS 元数据更新后自愈,wikilink-version-consistency,browser,"移除旧 data.js 覆盖并整页重载：未解析 1 → 0",PASS
+图谱索引加载失败时正文不受影响且图谱明确降级,wikilink-version-consistency,browser,"注入 500：文章 0 未解析；#/graph 出现 .graph-degraded；移除故障后正常挂载",PASS
+渲染缓存按解析世代失效、已缓存用户无旧判定,wikilink-version-consistency,browser,"_renderEpoch 进入缓存键；同上下文重复打开引用集合一致且 0 未解析",PASS
+新访客、离线读取与恢复联网,cross-browser-offline / wikilink-version-consistency,browser+sw,"SW 控制后离线重载文章 0 未解析；恢复联网后图谱可用",PASS
+全站 90 篇实际渲染的 WikiLink 全部可定位,wikilink-version-consistency,browser,"逐篇路由渲染 90 篇、502 处 WikiLink：0 未解析；链接 ID 均在 POSTS",PASS
+机器人运动规划与控制、机器人软件工程、综合工程案例三页定位,wikilink-version-consistency,browser,"逐页断言 0 未解析且标题正确（robot-motion-planning-control-panorama / robot-software-engineering-panorama / smart-manufacturing-joint-simulation-case）",PASS
+90 个静态页无未解析且目标/互链存在,wikilink-version-consistency + static-posts-check,browser+content,"静态页 0 处 wikilink-unresolved；data-wikilink 目标均在 POSTS；../posts/*.html 互链文件存在；sitemap 覆盖全部文章静态页",PASS
+动态规模契约（不写死 90）,wikilink-version-consistency,browser,"manifest 文章数 = POSTS 数 = 图谱 postCount = 静态页数；图谱 post 节点集合与 POSTS 一致；postFingerprint 由当前 ID 计算",PASS
+旧 SW 升级、缓存换代与快照一致性保持,sw-upgrade / sw-consistency,browser+sw,"CACHE_VERSION 2026-12-09-1；既有 SW 升级/离线/快照契约套件全通过",PASS
+原有 102 套正式回归与稳定 ID/旧 hash/SEO/RSS/搜索/推荐契约,full,browser+jsdom+python,"全量回归 PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0，1210.6 s；新增专项第 102 套 8/8",PASS
