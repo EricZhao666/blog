@@ -22,4 +22,4 @@ D3：刷新前先完成索引重取与部署版本确认,wikilink-version-consis
 长时间打开旧页面期间部署更新可被发现,wikilink-version-consistency,browser,不触发 focus/online，仅 15s 有界重试；部署更新后 1 次刷新、0 未解析,PASS
 真实 Service Worker 历史版本升级混版恢复,wikilink-version-consistency,browser+sw,旧 CACHE_VERSION/旧资产 + 新正文，发布新 SW（2026-12-09-2-t2 测试升级）与新资产；刷新后 0 未解析、无应用刷新环,PASS
 版本刷新后用户个人数据完整保留,wikilink-version-consistency,browser,localStorage 与 IndexedDB 记录在自动刷新后逐项断言不变,PASS
-原有 102 套正式回归与稳定 ID/旧 hash/SEO/RSS/搜索/推荐契约,full,browser+jsdom+python,全量回归 PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0，1210.6 s；新增专项第 102 套 8/8,PASS
+原有 102 套正式回归与稳定 ID/旧 hash/SEO/RSS/搜索/推荐契约,full,browser+jsdom+python,M2C-R 全量回归 PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0，1271.3 s；新增专项第 102 套 16/16,PASS

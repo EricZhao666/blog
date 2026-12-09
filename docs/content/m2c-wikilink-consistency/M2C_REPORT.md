@@ -174,7 +174,9 @@ CI 预算：新增真实浏览器套件后，103 套在 GitHub 托管机上接�
 | 15 | 真实 Service Worker 历史版本升级 | 旧缓存 + 旧资产 + 新正文 → 新 SW/新资产；刷新后 0 未解析、无应用刷新环 |
 | 16 | 用户个人数据完整保留 | 版本刷新后 localStorage 与 IndexedDB 记录均保留 |
 
-专项结果：`wikilink-version-consistency` 16/16 PASS。定向 6 套（`content-links`、`knowledge-graph`、`graph-experience`、`static-posts-check`、`industrial-robotics-manufacturing-content` 71/71、新套件）全 PASS。正式全量回归结果见第 9 节。
+专项结果：`wikilink-version-consistency` 16/16 PASS。定向 6 套（`content-links`、`knowledge-graph`、`graph-experience`、`static-posts-check`、`industrial-robotics-manufacturing-content` 71/71、新套件）全 PASS；`--group sw` 4/4 PASS。
+
+正式全量回归（代码冻结后仅一次）：`PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0`，总耗时 **1271.3 s**（browser 897.9 s / jsdom 210.6 s / python 157.4 s）。第 102 套 `wikilink-version-consistency` 执行 16/16（67.7 s）；全站规模与静态页契约保持。日志 `m2cr_full_regression.log`、报告 `m2cr_full_regression_report.txt`（任务目录）。
 
 ## 9. 记录
 
@@ -184,4 +186,5 @@ CI 预算：新增真实浏览器套件后，103 套在 GitHub 托管机上接�
 | 实际执行模型 / 推理等级 | 不可得（环境未提供） |
 | 积分消耗 | 不可得 |
 | 会话耗时 | 约 80 分钟（本地会话起止估算，非平台计费口径） |
-| 正式全量回归耗时 | 1210.6 s |
+| 正式全量回归耗时 | M2C：1210.6 s（103 套，8/8 新专项）<br>M2C-R：1271.3 s（103 套，16/16 新专项） |
+| M2C-R 最终提交 / CI | 见 PR #59；最终 SHA 对应 Push Tests、PR Tests、Content Gate |
