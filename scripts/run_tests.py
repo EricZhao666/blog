@@ -355,7 +355,7 @@ TESTS = [
     {'name': 'industrial-robotics-manufacturing-content', 'file': 'tests/browser/industrial-robotics-manufacturing-content.spec.js', 'kind': 'browser',
      'desc': 'Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索'},
     {'name': 'wikilink-version-consistency', 'file': 'tests/browser/wikilink-version-consistency.spec.js', 'kind': 'browser',
-     'desc': 'M2C：WikiLink 解析优先级、历史图谱/旧 POSTS/索引失败、渲染缓存、离线恢复、全站 90 篇实际渲染与静态页链接审计'},
+     'desc': 'M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计'},
     {'name': 'static-posts-seo', 'file': 'tests/browser/static-posts-seo.spec.js', 'kind': 'browser',
      'desc': 'M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）'},
 ]

@@ -1,16 +1,25 @@
 requirement,covering_suite,group,evidence,result
-文章引用以当前 POSTS 稳定 ID 为权威，旧图谱不得否定已存在文章,wikilink-version-consistency,browser+content,"405 节点历史索引 + 当前 POSTS：综合案例 4 条误判 → 0；点击调度文章可达",PASS
-真实不存在的 post 目标仍显示“引用目标不存在”,wikilink-version-consistency,browser,"renderMarkdown('[[post:definitely-not-a-real-post]]') 断言 wikilink-unresolved 与提示文案；未删除引用、未放宽断言",PASS
-论文/lab/课程等非文章引用兼容,wikilink-version-consistency,browser,"resolveWikiLinkTarget('paper:pub-roth-patchcore-2022') 返回标题；不存在的 paper 键返回 null",PASS
-旧图谱 + 新 POSTS 触发一次带版本参数索引重取,wikilink-version-consistency,browser,"拦截 data/content-links.json 请求，断言出现 m2c= 参数且只重取一次",PASS
-旧 POSTS + 新正文：至多一次受控刷新且不循环,wikilink-version-consistency,browser,"旧 data.js + 新正文：loads∈[1,2]，sessionStorage 守卫存在；无法解析目标明确标记",PASS
-旧 POSTS 元数据更新后自愈,wikilink-version-consistency,browser,"移除旧 data.js 覆盖并整页重载：未解析 1 → 0",PASS
-图谱索引加载失败时正文不受影响且图谱明确降级,wikilink-version-consistency,browser,"注入 500：文章 0 未解析；#/graph 出现 .graph-degraded；移除故障后正常挂载",PASS
-渲染缓存按解析世代失效、已缓存用户无旧判定,wikilink-version-consistency,browser,"_renderEpoch 进入缓存键；同上下文重复打开引用集合一致且 0 未解析",PASS
-新访客、离线读取与恢复联网,cross-browser-offline / wikilink-version-consistency,browser+sw,"SW 控制后离线重载文章 0 未解析；恢复联网后图谱可用",PASS
-全站 90 篇实际渲染的 WikiLink 全部可定位,wikilink-version-consistency,browser,"逐篇路由渲染 90 篇、502 处 WikiLink：0 未解析；链接 ID 均在 POSTS",PASS
-机器人运动规划与控制、机器人软件工程、综合工程案例三页定位,wikilink-version-consistency,browser,"逐页断言 0 未解析且标题正确（robot-motion-planning-control-panorama / robot-software-engineering-panorama / smart-manufacturing-joint-simulation-case）",PASS
-90 个静态页无未解析且目标/互链存在,wikilink-version-consistency + static-posts-check,browser+content,"静态页 0 处 wikilink-unresolved；data-wikilink 目标均在 POSTS；../posts/*.html 互链文件存在；sitemap 覆盖全部文章静态页",PASS
-动态规模契约（不写死 90）,wikilink-version-consistency,browser,"manifest 文章数 = POSTS 数 = 图谱 postCount = 静态页数；图谱 post 节点集合与 POSTS 一致；postFingerprint 由当前 ID 计算",PASS
-旧 SW 升级、缓存换代与快照一致性保持,sw-upgrade / sw-consistency,browser+sw,"CACHE_VERSION 2026-12-09-1；既有 SW 升级/离线/快照契约套件全通过",PASS
-原有 102 套正式回归与稳定 ID/旧 hash/SEO/RSS/搜索/推荐契约,full,browser+jsdom+python,"全量回归 PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0，1210.6 s；新增专项第 102 套 8/8",PASS
+文章引用以当前 POSTS 稳定 ID 为权威，旧图谱不得否定已存在文章,wikilink-version-consistency,browser+content,405 节点历史索引 + 当前 POSTS：综合案例 4 条误判 → 0；点击调度文章可达,PASS
+真实不存在的 post 目标仍显示“引用目标不存在”,wikilink-version-consistency,browser,renderMarkdown('[[post:definitely-not-a-real-post]]') 断言 wikilink-unresolved 与提示文案；未删除引用、未放宽断言,PASS
+论文/lab/课程等非文章引用兼容,wikilink-version-consistency,browser,resolveWikiLinkTarget('paper:pub-roth-patchcore-2022') 返回标题；不存在的 paper 键返回 null,PASS
+旧图谱 + 新 POSTS 触发一次带版本参数索引重取,wikilink-version-consistency,browser,拦截 data/content-links.json 请求，断言出现 m2c= 参数且只重取一次,PASS
+旧 POSTS + 新正文：至多一次受控刷新且不循环,wikilink-version-consistency,browser,"旧 data.js + 新正文：先重取索引、再确认部署端 POSTS 已更新，loads∈[1,2]，sessionStorage 守卫存在；无法解析目标明确标记",PASS
+旧 POSTS 元数据更新后自愈,wikilink-version-consistency,browser,部署端 POSTS 更新后，有界版本确认触发一次刷新：未解析 1 → 0,PASS
+图谱索引加载失败时正文不受影响且图谱明确降级,wikilink-version-consistency,browser,注入 500：文章 0 未解析；#/graph 出现 .graph-degraded；移除故障后正常挂载,PASS
+渲染缓存按解析世代失效、已缓存用户无旧判定,wikilink-version-consistency,browser,_renderEpoch 进入缓存键；同上下文重复打开引用集合一致且 0 未解析,PASS
+新访客、离线读取与恢复联网,cross-browser-offline / wikilink-version-consistency,browser+sw,SW 控制后离线重载文章 0 未解析；恢复联网后图谱可用,PASS
+全站 90 篇实际渲染的 WikiLink 全部可定位,wikilink-version-consistency,browser,逐篇路由渲染 90 篇、502 处 WikiLink：0 未解析；链接 ID 均在 POSTS,PASS
+机器人运动规划与控制、机器人软件工程、综合工程案例三页定位,wikilink-version-consistency,browser,逐页断言 0 未解析且标题正确（robot-motion-planning-control-panorama / robot-software-engineering-panorama / smart-manufacturing-joint-simulation-case）,PASS
+90 个静态页无未解析且目标/互链存在,wikilink-version-consistency + static-posts-check,browser+content,静态页 0 处 wikilink-unresolved；data-wikilink 目标均在 POSTS；../posts/*.html 互链文件存在；sitemap 覆盖全部文章静态页,PASS
+动态规模契约（不写死 90）,wikilink-version-consistency,browser,manifest 文章数 = POSTS 数 = 图谱 postCount = 静态页数；图谱 post 节点集合与 POSTS 一致；postFingerprint 由当前 ID 计算,PASS
+旧 SW 升级、缓存换代与快照一致性保持,sw-upgrade / sw-consistency,browser+sw,CACHE_VERSION 2026-12-09-2；既有 SW 升级/离线/快照一致性套件全通过,PASS
+D1：旧 POSTS + 旧图谱 + 新正文仍可被集合比较误判为 same,wikilink-version-consistency,browser,历史 78 篇 POSTS + 405 节点索引 + 当前正文：初始 1 条未解析、加载 1 次、无刷新守卫；部署更新并切回前台后确认部署端存在目标，1 次刷新、0 未解析,PASS
+D2：混版状态下离线转在线自动恢复,wikilink-version-consistency,browser,初始旧 POSTS+旧图谱+新正文，离线期间更新部署；context.setOffline(false) 触发 online 事件，1 次自动刷新、0 未解析，测试未调用 page.reload(),PASS
+D3：首次索引超前、重取后版本一致时零刷新,wikilink-version-consistency,browser,首次返回超前索引、重取返回当前索引：重取 ≥1 次、loads=1、无刷新守卫、0 未解析,PASS
+D3：两次返回不同超前版本时最多一次自动刷新,wikilink-version-consistency,browser,初始 POSTS 78、连续两次超前索引、部署端 data.js 已是 90 篇：确认后 loads=2，随后 1.5s 不再刷新,PASS
+D3：刷新前先完成索引重取与部署版本确认,wikilink-version-consistency,browser,载入路径不再直接 maybeReload；refresh 成功且仍 index-ahead 时才探测 data.js/POSTS；same 零刷新,PASS
+真实不存在的 post 引用不产生刷新环,wikilink-version-consistency,browser,真实不存在目标：16s 内版本探测 ≤3 次、loads=1、无守卫、wikilink-unresolved 保留,PASS
+长时间打开旧页面期间部署更新可被发现,wikilink-version-consistency,browser,不触发 focus/online，仅 15s 有界重试；部署更新后 1 次刷新、0 未解析,PASS
+真实 Service Worker 历史版本升级混版恢复,wikilink-version-consistency,browser+sw,旧 CACHE_VERSION/旧资产 + 新正文，发布新 SW（2026-12-09-2-t2 测试升级）与新资产；刷新后 0 未解析、无应用刷新环,PASS
+版本刷新后用户个人数据完整保留,wikilink-version-consistency,browser,localStorage 与 IndexedDB 记录在自动刷新后逐项断言不变,PASS
+原有 102 套正式回归与稳定 ID/旧 hash/SEO/RSS/搜索/推荐契约,full,browser+jsdom+python,全量回归 PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0，1210.6 s；新增专项第 102 套 8/8,PASS

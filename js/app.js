@@ -767,18 +767,28 @@ let _contentLinksRegistered = false;
 let _contentLinksIndex = null;
 let _contentLinksIndexPromise = null;
 let _contentLinksRefreshAttempted = false;
+let _versionProbePromise = null;
+let _versionProbeAttempts = 0;
+let _versionProbeTimer = null;
+let _versionRetryTimer = null;
+let _versionReloadScheduled = false;
+let _onlineRecheckCount = 0;
+const _unresolvedPostIds = Object.create(null);
 
 // 文章集合指纹（FNV-1a 32 位），必须与 scripts/content_links.py 的 fnv1a32 逐位一致。
 // 用于检测「旧图谱 + 新 POSTS」「旧 POSTS + 新图谱」这类跨版本混用。
-function computePostFingerprint() {
-  const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
-  const text = posts.map(function (p) { return p.id; }).sort().join('\n');
+function fingerprintPosts(posts) {
+  const text = (posts || []).map(function (p) { return p.id; }).sort().join('\n');
   let h = 0x811C9DC5;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
   }
   return ('00000000' + h.toString(16)).slice(-8);
+}
+
+function computePostFingerprint() {
+  return fingerprintPosts((typeof POSTS !== 'undefined') ? POSTS : []);
 }
 
 // 索引与当前 POSTS 的关系：
@@ -809,19 +819,127 @@ function adoptContentLinksIndex(idx) {
 }
 
 // 旧 POSTS + 新索引：当前页面的元数据比部署版本旧，单次受控刷新换取一致版本。
-// 用 sessionStorage 记录已尝试的指纹组合；离线、存储不可用、已尝试过都不刷新，避免刷新环。
-function maybeReloadForVersionMix(idx) {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-  if (typeof location === 'undefined' || typeof location.reload !== 'function') return;
-  const sig = (idx && idx.postFingerprint ? idx.postFingerprint : '?') + ':' + computePostFingerprint();
+// 只在索引重取/部署版本确认之后调用；离线、存储不可用、已尝试过都不刷新。
+// 同一文档由 _versionReloadScheduled 保证最多安排一次；跨文档由 sessionStorage 防循环。
+function scheduleVersionReload(sig) {
+  if (_versionReloadScheduled) return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+  if (typeof location === 'undefined' || typeof location.reload !== 'function') return false;
+  const key = 'm2c-version-reload';
+  const value = String(sig || '?') + ':' + computePostFingerprint();
   try {
-    if (sessionStorage.getItem('m2c-version-reload') === sig) return;
-    sessionStorage.setItem('m2c-version-reload', sig);
-  } catch (e) { return; }   // 无 sessionStorage：宁可不刷新，也不冒循环风险
+    if (sessionStorage.getItem(key) === value) return false;
+    sessionStorage.setItem(key, value);
+  } catch (e) { return false; }   // 无 sessionStorage：宁可不刷新，也不冒循环风险
+  _versionReloadScheduled = true;
   setTimeout(function () { location.reload(); }, 0);
+  return true;
+}
+
+function normalizeContentLinksIndex(j) {
+  if (!j || j.schemaVersion !== 1 || !Array.isArray(j.nodes)) throw new Error('索引格式无效');
+  j._byKey = Object.create(null);
+  j.nodes.forEach(function (n) { j._byKey[n.key] = n; });
+  return j;
+}
+
+function parsePostsSource(text) {
+  // data.js 是本站同源、受信任的构建产物；这里只取出 POSTS 数组做版本探测。
+  const fn = new Function(String(text) + '\nreturn (typeof POSTS !== "undefined") ? POSTS : null;');
+  const posts = fn();
+  if (!Array.isArray(posts)) throw new Error('POSTS 格式无效');
+  return posts;
+}
+
+function hasUnresolvedPosts() {
+  return Object.keys(_unresolvedPostIds).length > 0;
+}
+
+// 正文出现无法解析的 post 引用：登记目标，异步做一次有界版本确认。
+// 不在渲染路径里发请求；真实不存在的目标只会得到“无新版本”的结论。
+function noteUnresolvedPost(id) {
+  _unresolvedPostIds[id] = true;
+  if (_versionProbeTimer) return;
+  _versionProbeTimer = setTimeout(function () {
+    _versionProbeTimer = null;
+    probeDeploymentVersion('unresolved');
+  }, 0);
+  if (!_versionRetryTimer) {
+    // 长时间停留的旧页面：部署可能在页面打开后才更新，再给一次有界确认（只一次）。
+    _versionRetryTimer = setTimeout(function () {
+      _versionRetryTimer = null;
+      if (hasUnresolvedPosts()) probeDeploymentVersion('retry');
+    }, 15000);
+  }
+}
+
+// 版本确认：同时看部署端 data.js（文章权威）与 content-links.json（图谱）。
+//   - 部署端 POSTS 与当前不同，且确实包含正文里缺失的目标 → 当前元数据过期，受控刷新一次。
+//   - 部署端 POSTS 与当前相同且没有目标 → 真实不存在，保留错误提示，不刷新。
+//   - 仅索引超前但部署端 POSTS 未变 → 陈旧索引误判，不刷新（交给重取后的关系判定）。
+//   - 离线/网络失败 → 只记录待确认，等 online 再重试，绝不刷新。
+function probeDeploymentVersion(reason) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(null);
+  if (_versionReloadScheduled) return Promise.resolve(null);
+  if (_versionProbePromise) return _versionProbePromise;
+  if (_versionProbeAttempts >= 3) return Promise.resolve(null);
+  if (typeof fetch !== 'function') return Promise.resolve(null);
+  _versionProbeAttempts++;
+  const stamp = computePostFingerprint();
+  const dataUrl = 'js/data.js?m2c=' + stamp + '&probe=' + _versionProbeAttempts;
+  const indexUrl = 'data/content-links.json?m2c=' + stamp + '&probe=' + _versionProbeAttempts;
+  _versionProbePromise = Promise.all([
+    fetch(dataUrl, { cache: 'reload' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(parsePostsSource)
+      .catch(function () { return null; }),
+    fetch(indexUrl, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(normalizeContentLinksIndex)
+      .catch(function () { return null; })
+  ]).then(function (res) {
+    const remotePosts = res[0];
+    const remoteIndex = res[1];
+    if (!remotePosts) return null;
+    const remoteFp = fingerprintPosts(remotePosts);
+    const currentFp = computePostFingerprint();
+    const currentIds = new Set(((typeof POSTS !== 'undefined') ? POSTS : []).map(function (p) { return p.id; }));
+    const remoteIds = new Set(remotePosts.map(function (p) { return p.id; }));
+    // 只有索引与其 POSTS 指纹自洽时才采纳，避免把半套部署当成新版本。
+    if (remoteIndex && remoteIndex.postFingerprint === remoteFp &&
+        (!_contentLinksIndex || _contentLinksIndex.postFingerprint !== remoteFp)) {
+      adoptContentLinksIndex(remoteIndex);
+    }
+    if (remoteFp === currentFp) return false;
+    const unresolvedTargetExists = Object.keys(_unresolvedPostIds).some(function (id) {
+      return remoteIds.has(id);
+    });
+    const deploymentHasNewPosts = remotePosts.some(function (p) { return !currentIds.has(p.id); });
+    // 有明确缺失目标时，必须确认部署端真的有它；仅索引超前时，必须确认部署端文章集合确实更新。
+    const confirmed = reason === 'index-ahead' ? deploymentHasNewPosts : unresolvedTargetExists;
+    if (confirmed) {
+      scheduleVersionReload(remoteFp);
+      return true;
+    }
+    return false;
+  }).catch(function () {
+    return null;
+  }).then(function (result) {
+    _versionProbePromise = null;
+    return result;
+  });
+  return _versionProbePromise;
+}
+
+function confirmIndexAhead(idx) {
+  if (contentLinksRelation(idx) !== 'index-ahead') return Promise.resolve(false);
+  // 先完成重取；重取后仍超前，才向部署端确认 POSTS 是否真的更新，再决定刷新。
+  return probeDeploymentVersion('index-ahead');
 }
 
 // 单次带版本参数的索引重取：绕过浏览器 HTTP 缓存与 SW 旧运行期副本。
+// 关键顺序：先重取并采纳索引，再判定关系；只有“重取后仍 index-ahead 且部署端
+// POSTS 确认更新”才安排刷新。重取后已一致（same）绝不刷新。
 function refreshContentLinksIndex(original) {
   if (_contentLinksRefreshAttempted || typeof fetch !== 'function') return Promise.resolve(original);
   _contentLinksRefreshAttempted = true;
@@ -829,11 +947,11 @@ function refreshContentLinksIndex(original) {
   return fetch(url, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (j) {
-      if (!j || j.schemaVersion !== 1 || !Array.isArray(j.nodes)) throw new Error('索引格式无效');
-      j._byKey = Object.create(null);
-      j.nodes.forEach(function (n) { j._byKey[n.key] = n; });
+      normalizeContentLinksIndex(j);
       adoptContentLinksIndex(j);
-      if (contentLinksRelation(j) === 'index-ahead') maybeReloadForVersionMix(j);
+      if (contentLinksRelation(j) === 'index-ahead') {
+        return confirmIndexAhead(j).then(function () { return j; });
+      }
       return j;
     })
     .catch(function () { return original; });
@@ -849,6 +967,8 @@ function resolveWikiLinkTarget(key) {
     const id = key.slice(5);
     const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
     for (let i = 0; i < posts.length; i++) if (posts[i].id === id) return { title: posts[i].title };
+    // 当前 POSTS 中没有：可能是正文/部署已更新而页面元数据仍旧，做一次有界确认。
+    noteUnresolvedPost(id);
     return null;
   }
   if (_contentLinksIndex && _contentLinksIndex._byKey) {
@@ -889,13 +1009,14 @@ function loadContentLinksIndex() {
   _contentLinksIndexPromise = fetch('data/content-links.json')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (j) {
-      if (!j || j.schemaVersion !== 1 || !Array.isArray(j.nodes)) throw new Error('索引格式无效');
-      j._byKey = Object.create(null);
-      j.nodes.forEach(function (n) { j._byKey[n.key] = n; });
+      normalizeContentLinksIndex(j);
       adoptContentLinksIndex(j);
       const relation = contentLinksRelation(j);
-      if (relation === 'index-ahead') maybeReloadForVersionMix(j);
-      if (relation !== 'same') return refreshContentLinksIndex(j);
+      // 先重取再判定；这里绝不直接刷新。索引陈旧（旧图谱+新 POSTS）只重取，
+      // 重取后仍不一致也不会刷新（POSTS 才是文章权威）。
+      if (relation === 'index-ahead' || relation === 'index-stale' || relation === 'diverged') {
+        return refreshContentLinksIndex(j);
+      }
       return j;
     })
     .catch(function (err) {
@@ -904,6 +1025,41 @@ function loadContentLinksIndex() {
       return null;
     });
   return _contentLinksIndexPromise;
+}
+
+// 离线期间形成的版本矛盾：恢复联网后做一次有界复核（先重取索引，再确认部署 POSTS）。
+// 不依赖用户手动刷新页面；已有明确目标时必须在部署端确认存在才允许刷新。
+function recheckVersionAfterOnline() {
+  if (_versionReloadScheduled) return;
+  if (_onlineRecheckCount >= 2) return;   // 网络反复抖动也只复核两次，避免请求环
+  _onlineRecheckCount++;
+  const relation = _contentLinksIndex ? contentLinksRelation(_contentLinksIndex) : 'missing';
+  if (!hasUnresolvedPosts() && relation !== 'index-ahead') return;
+  if (_versionProbeAttempts >= 3) return;
+  _contentLinksRefreshAttempted = false;
+  _versionProbePromise = null;
+  const base = _contentLinksIndex;
+  const afterRefresh = function () {
+    if (hasUnresolvedPosts()) probeDeploymentVersion('online');
+  };
+  if (base) refreshContentLinksIndex(base).then(afterRefresh, afterRefresh);
+  else afterRefresh();
+}
+
+if (typeof window !== 'undefined' && !window._m2cVersionRecoveryWired) {
+  window._m2cVersionRecoveryWired = true;
+  window.addEventListener('online', function () { recheckVersionAfterOnline(); });
+  // 长时间停留/切回前台：只做版本确认，不重取整页；次数由 probe 统一限界。
+  window.addEventListener('focus', function () {
+    if (hasUnresolvedPosts()) probeDeploymentVersion('focus');
+  });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && hasUnresolvedPosts()) {
+        probeDeploymentVersion('visible');
+      }
+    });
+  }
 }
 
 let _graphPromise = null;

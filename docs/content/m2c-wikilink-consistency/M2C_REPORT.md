@@ -1,6 +1,6 @@
-# M2C：WikiLink 解析与版本缓存一致性整改
+# M2C / M2C-R：WikiLink 解析与版本缓存一致性整改
 
-状态：`M2C_PR_READY`
+状态：`M2CR_PR_READY`（M2C 已交付；M2C-R 的 D1/D2/D3 已整改，最终 CI 结果见 PR #59）
 
 分支：`fix/wikilink-version-consistency`，基于 PR #58 合并后的 `origin/main`（`84572eed068ba93b747f501e8a7e1012725dce41`）。
 
@@ -64,7 +64,7 @@
 
 ### 4.4 SW 版本
 
-- `sw.js` 的 `CACHE_VERSION` 从 `2026-12-08-3` 升至 `2026-12-09-1`，沿用既有安装/激活换代契约；未修改缓存策略与 Pages 配置。
+- `sw.js` 的 `CACHE_VERSION` 在本轮从 `2026-12-08-3` 升至 `2026-12-09-1`；M2C-R 再按同一契约升至 `2026-12-09-2`，未修改缓存策略与 Pages 配置。
 
 ## 5. 前后对比
 
@@ -114,7 +114,69 @@ CI 预算：新增真实浏览器套件后，103 套在 GitHub 托管机上接�
 - 未合并、未推送 main、未修改 Pages 配置。
 - 旧 POSTS + 新正文在离线且元数据无法更新时无法自行“变出”新文章，页面给出明确未解析提示；联网后的受控刷新用于恢复一致版本。
 
-## 8. 记录
+## 8. M2C-R：混版恢复与刷新守卫整改
+
+基线：`6737d568eec1b307db5abfa57d06abddb295ad5f`（PR #59 已 OPEN/CLEAN 的 M2C 版本）。独立审查确认 M2C 对文章引用权威来源的修复正确，但 D1/D2/D3 三项缺陷仍存在。
+
+### 8.1 D1：旧 POSTS + 旧图谱 + 新正文
+
+**缺陷机制**：`contentLinksRelation()` 只比较 POSTS 与索引的 post 集合。历史 78 篇 POSTS 与历史 405 节点索引的 post 集合相同，因此返回 `same`；当前正文 `camera-model-calibration-geometry.md` 引用的 R6 文章 `post:industrial-machine-vision-calibration-inspection` 既不触发重取，也不触发刷新，仍显示未解析。
+
+**修复**：
+
+- `resolveWikiLinkTarget()` 对当前 POSTS 未命中的 `post:` 目标调用 `noteUnresolvedPost()`，登记缺失 ID；渲染路径只登记，不发请求。
+- 异步执行有界版本确认：同时以 `cache:'reload'` 取部署端 `js/data.js`、以 `no-store` 取 `data/content-links.json`。
+- 只有当部署端 POSTS 指纹与当前不同、且部署端确实包含该缺失目标时，才判定“当前元数据过期”，允许受控刷新一次。
+- 部署端同样不存在该目标时，维持“引用目标不存在”，不刷新。
+- 页面打开期间部署更新：15s 一次有界重试；切回前台、`online` 也会触发复核；单文档探测最多 3 次。
+
+**反例前后**：
+
+| 阶段 | 未解析 | 自动刷新 | sessionStorage 守卫 | 加载次数 |
+| --- | --- | --- | --- | --- |
+| 旧 POSTS + 旧图谱 + 新正文，部署未更新 | 1 | 0 | 无 | 1 |
+| 部署更新后切回前台 | 0 | 1 | 有 | 2 |
+
+### 8.2 D2：离线转在线
+
+**缺陷机制**：`maybeReloadForVersionMix()` 在离线时直接 return；恢复联网后没有监听 `online`，`_contentLinksIndex` / Promise 继续复用旧值，混版不恢复。
+
+**修复**：
+
+- 增加 `online` 监听：仅在存在未解析目标或索引仍超前时复核；先重置单次索引重取额度并重取索引，再确认部署端 POSTS。
+- 单文档在线复核最多 2 次；版本探测总次数仍受 3 次上限约束。
+- 离线时探测直接返回且不写守卫；恢复联网后由真实 `online` 事件完成恢复，不依赖测试主动 `page.reload()`。
+
+**真实浏览器结果**：初始旧 POSTS + 旧图谱 + 新正文、部署在离线期间更新；`context.setOffline(false)` 后触发 1 次自动刷新，未解析 1 → 0，加载次数 1 → 2，测试未调用 `page.reload()`。
+
+### 8.3 D3：刷新守卫顺序
+
+**缺陷机制**：初载判定 `index-ahead` 时先 `maybeReloadForVersionMix()` 安排刷新，再 `refreshContentLinksIndex()`；即使重取后版本已一致，也已安排刷新。
+
+**修复**：
+
+- 载入索引后先重取、采纳、再判定关系；初载路径不再直接刷新。
+- 重取后关系为 `same` → 零刷新；`index-stale`（旧图谱 + 新 POSTS）→ 只重取，不刷新；`index-ahead` → 再向部署端确认 POSTS 是否真的更新。
+- 只有“重取后仍超前 + 部署端确认存在新文章”才安排刷新。
+- 同一文档 `_versionReloadScheduled` 保证最多一次；跨文档保留 `m2c-version-reload` sessionStorage 守卫，值包含部署指纹与当前指纹。
+- 离线、网络失败、真实不存在、sessionStorage 不可用时均安全降级（不刷新、不删用户数据、不清空缓存）。
+
+### 8.4 M2C-R 新增回归（并入原套件，原 8 项保留）
+
+| # | 用例 | 关键断言 |
+| --- | --- | --- |
+| 9 | 旧 POSTS + 旧图谱 + 新正文（D1） | 初始 1 未解析 / 0 刷新 / 无守卫；部署更新后 1 次刷新、0 未解析 |
+| 10 | 长时间打开旧页面期间更新部署 | 不触发 focus，仅靠 15s 有界重试；1 次刷新恢复 |
+| 11 | 混版状态下离线转在线（D2） | 真实 `online` 事件；无 `page.reload()`；1 次刷新、0 未解析 |
+| 12 | 首次索引超前、重取后一致（D3） | 重取 ≥1 次、加载次数 =1、无守卫、零刷新 |
+| 13 | 两次返回不同超前版本（D3） | 重取后仍超前且部署确认更新；最多 1 次刷新，之后不再刷新 |
+| 14 | 真正不存在的引用 | 加载次数 =1、无守卫、版本探测 ≤3、错误提示保留 |
+| 15 | 真实 Service Worker 历史版本升级 | 旧缓存 + 旧资产 + 新正文 → 新 SW/新资产；刷新后 0 未解析、无应用刷新环 |
+| 16 | 用户个人数据完整保留 | 版本刷新后 localStorage 与 IndexedDB 记录均保留 |
+
+专项结果：`wikilink-version-consistency` 16/16 PASS。定向 6 套（`content-links`、`knowledge-graph`、`graph-experience`、`static-posts-check`、`industrial-robotics-manufacturing-content` 71/71、新套件）全 PASS。正式全量回归结果见第 9 节。
+
+## 9. 记录
 
 | 项目 | 记录 |
 | --- | --- |

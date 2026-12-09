@@ -46,6 +46,31 @@ function fnvFingerprint(ids) {
   return ('00000000' + h.toString(16)).slice(-8);
 }
 
+function graphWithExtra(extraIds) {
+  const graph = JSON.parse(read('data/content-links.json'));
+  extraIds.forEach(id => {
+    graph.nodes.push({
+      key: 'post:' + id,
+      type: 'post',
+      refId: id,
+      title: 'Ahead ' + id,
+      href: '#/post/' + id
+    });
+  });
+  graph.postCount = (graph.postCount || 0) + extraIds.length;
+  graph.postFingerprint = fnvFingerprint(graph.nodes.filter(n => n.type === 'post').map(n => n.refId));
+  return graph;
+}
+
+function jsonRoute(route, body) {
+  return route.fulfill({
+    status: 200,
+    contentType: 'application/json; charset=utf-8',
+    headers: { 'Cache-Control': 'no-store' },
+    body: JSON.stringify(body)
+  });
+}
+
 async function openServer(overrides, faults) {
   const { server, state } = createServer(root, '/blog');
   Object.assign(state.overrides, overrides || {});
@@ -179,39 +204,56 @@ async function main() {
       } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
 
-    // 4) 旧 POSTS + 新正文：单次受控刷新，不循环；元数据更新后自愈
+    // 4) 旧 POSTS + 新正文：先重取索引，确认部署端 POSTS 已更新后单次受控刷新，不循环
     {
       const legacyData = read('tests/browser/fixtures/data-legacy.js');
-      const { server, state, origin } = await openServer({ '/js/data.js': legacyData });
+      const currentData = read('js/data.js');
+      const { server, origin } = await openServer();
       const context = await browser.newContext({ serviceWorkers: 'block' });
       const page = await context.newPage();
       let loads = 0;
+      let dataCalls = 0;
+      let serveCurrent = false;
       page.on('load', () => { loads++; });
+      // 首次 data.js 用历史 78 篇；部署更新后（serveCurrent=true）探测才拿到新版本。
+      await page.route(/\/js\/data\.js(?:\?.*)?$/, route => {
+        dataCalls++;
+        route.fulfill({
+          status: 200,
+          contentType: 'text/javascript; charset=utf-8',
+          headers: { 'Cache-Control': 'no-store' },
+          body: serveCurrent ? currentData : legacyData
+        });
+      });
       try {
         await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
         await page.evaluate(() => localStorage.setItem('m2c-user-data', 'keep-me'));
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
-        await page.waitForTimeout(2500);
-        assert.ok(loads >= 1 && loads <= 2, '旧 POSTS 与新正文应至多刷新一次，实际 ' + loads);
-        assert.ok(await page.evaluate(() => !!sessionStorage.getItem('m2c-version-reload')), '刷新必须带一次性守卫');
-        assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', '版本刷新不得删除用户个人数据');
-        const stats = await articleStats(page);
-        const legacyIds = new Function(read('tests/browser/fixtures/data-legacy.js') + '\nreturn POSTS;')().map(p => p.id);
+        await page.waitForTimeout(1200);
+        const legacyIds = new Function(legacyData + '\nreturn POSTS;')().map(p => p.id);
         const body = read('data/posts/' + legacyPostId + '.md');
         const expectedMissing = [...body.matchAll(/\[\[post:([a-z0-9-]+)/g)]
           .filter(m => !legacyIds.includes(m[1])).length;
         assert.ok(expectedMissing >= 1, '反例正文必须包含旧 POSTS 中没有的目标');
-        assert.equal(stats.unresolved, expectedMissing, '旧 POSTS 下无法解析的新目标应明确标记，不得静默');
-        // 元数据恢复（模拟发布完成后）：整页重新加载，全部引用恢复
-        delete state.overrides['/js/data.js'];
-        await page.goto(origin, { waitUntil: 'domcontentloaded' });
-        await waitApp(page);
-        await openPost(page, legacyPostId);
-        await page.waitForTimeout(400);
-        const fixed = await articleStats(page);
-        assert.equal(fixed.unresolved, 0, 'POSTS 更新后应恢复为 0 个未解析');
-        pass('旧 POSTS + 新正文：单次刷新与恢复自愈');
+        const before = await articleStats(page);
+        assert.equal(before.unresolved, expectedMissing, '旧 POSTS 下无法解析的新目标应明确标记，不得静默');
+        assert.equal(loads, 1, '部署未更新前不得刷新');
+        assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null);
+        // 部署端 POSTS 更新后，下一次有界确认触发单次刷新
+        serveCurrent = true;
+        await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+        await page.waitForFunction(() => {
+          const article = document.querySelector('article.article-detail');
+          return !!sessionStorage.getItem('m2c-version-reload') &&
+            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
+        }, null, { timeout: 15000 });
+        assert.ok(dataCalls >= 3, '刷新前必须先向部署端确认 POSTS');
+        assert.ok(loads >= 1 && loads <= 2, '旧 POSTS 与新正文应至多刷新一次，实际 ' + loads);
+        assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', '版本刷新不得删除用户个人数据');
+        const stats = await articleStats(page);
+        assert.equal(stats.unresolved, 0, 'POSTS 更新后应恢复为 0 个未解析');
+        pass('旧 POSTS + 新正文：重取确认后单次刷新与恢复自愈');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
 
@@ -338,6 +380,308 @@ async function main() {
       assert.equal(graph.postFingerprint, fnvFingerprint(dataIds), '索引指纹必须与当前 POSTS 一致');
       assert.ok(dataIds.length > 0 && fs.readdirSync(path.join(root, 'posts')).filter(f => f.endsWith('.html')).length === dataIds.length);
       pass('动态规模契约（文章数 ' + dataIds.length + '，不写死）');
+    }
+    // 9) 旧 POSTS + 旧图谱 + 新正文（D1）：集合比较看似 same，正文缺失目标触发有界确认
+    {
+      const legacyData = read('tests/browser/fixtures/data-legacy.js');
+      const legacyIndex = read('tests/browser/fixtures/content-links-legacy.json');
+      const { server, state, origin } = await openServer({
+        '/js/data.js': legacyData,
+        '/data/content-links.json': legacyIndex
+      });
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      try {
+        await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.waitForTimeout(1200);
+        const before = await articleStats(page);
+        assert.equal(loads, 1, '部署未更新时不得因正文缺失目标就刷新');
+        assert.ok(before.unresolved >= 1, '旧 POSTS + 旧图谱 + 新正文必须暴露未解析目标');
+        assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null, '未确认新版本前不得写刷新守卫');
+        // 部署更新：POSTS 与图谱都换成当前版本；模拟用户切回该标签页
+        delete state.overrides['/js/data.js'];
+        delete state.overrides['/data/content-links.json'];
+        await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+        await page.waitForFunction(() => {
+          const article = document.querySelector('article.article-detail');
+          return !!sessionStorage.getItem('m2c-version-reload') &&
+            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
+        }, null, { timeout: 20000 });
+        assert.equal(loads, 2, '确认部署端存在目标后应只刷新一次');
+        assert.equal((await articleStats(page)).unresolved, 0, '刷新后旧 POSTS + 旧图谱 + 新正文应全部解析');
+        pass('D1 旧 POSTS + 旧图谱 + 新正文：确认部署版本后单次恢复');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 10) 长时间打开旧页面期间更新部署资产：不依赖用户操作，15s 有界重试确认
+    {
+      const legacyData = read('tests/browser/fixtures/data-legacy.js');
+      const legacyIndex = read('tests/browser/fixtures/content-links-legacy.json');
+      const { server, state, origin } = await openServer({
+        '/js/data.js': legacyData,
+        '/data/content-links.json': legacyIndex
+      });
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      try {
+        await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.waitForTimeout(1000);
+        assert.equal(loads, 1);
+        assert.ok((await articleStats(page)).unresolved >= 1);
+        // 页面保持打开，部署资产整体更新
+        delete state.overrides['/js/data.js'];
+        delete state.overrides['/data/content-links.json'];
+        await page.waitForFunction(() => {
+          const article = document.querySelector('article.article-detail');
+          return !!sessionStorage.getItem('m2c-version-reload') &&
+            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
+        }, null, { timeout: 22000 });
+        assert.equal(loads, 2, '部署更新应被一次有界重试发现并只刷新一次');
+        pass('长时间打开旧页面期间更新部署：有界重试后单次恢复');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 11) 混版状态下离线转在线（D2）：真实 online 事件恢复，不调用 page.reload 掩盖
+    {
+      const legacyData = read('tests/browser/fixtures/data-legacy.js');
+      const legacyIndex = read('tests/browser/fixtures/content-links-legacy.json');
+      const { server, state, origin } = await openServer({
+        '/js/data.js': legacyData,
+        '/data/content-links.json': legacyIndex
+      });
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      try {
+        await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.waitForTimeout(1200);
+        assert.ok((await articleStats(page)).unresolved >= 1);
+        // 形成“混版 + 离线”状态；部署在离线期间更新
+        context.setOffline(true);
+        delete state.overrides['/js/data.js'];
+        delete state.overrides['/data/content-links.json'];
+        context.setOffline(false);        // 真实 online 事件；测试不主动 reload
+        await page.waitForFunction(() => {
+          const article = document.querySelector('article.article-detail');
+          return !!sessionStorage.getItem('m2c-version-reload') &&
+            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
+        }, null, { timeout: 22000 });
+        assert.equal(loads, 2, '离线转在线后应只恢复刷新一次');
+        pass('D2 离线转在线：online 事件有界复核并恢复，无手动 reload');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 12) 首次索引超前、重取后版本一致（D3）：零次自动刷新
+    {
+      const currentIndex = JSON.parse(read('data/content-links.json'));
+      const ahead = graphWithExtra(['m2c-ahead-zero-refresh']);
+      let indexCalls = 0;
+      const { server, origin } = await openServer();
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      await page.route(/\/data\/content-links\.json(?:\?.*)?$/, route => {
+        indexCalls++;
+        return jsonRoute(route, indexCalls === 1 ? ahead : currentIndex);
+      });
+      try {
+        await page.goto(origin + '#/post/' + caseId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.waitForTimeout(2200);
+        assert.ok(indexCalls >= 2, '首次超前必须触发一次重取');
+        assert.equal(loads, 1, '重取后版本已一致时不得刷新');
+        assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null, '零刷新不得写守卫');
+        assert.equal((await articleStats(page)).unresolved, 0);
+        pass('D3 首次索引超前、重取后一致：零次自动刷新');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 13) 两次返回不同超前版本（D3）：确认部署端更新后最多一次自动刷新
+    {
+      const legacyData = read('tests/browser/fixtures/data-legacy.js');
+      const currentData = read('js/data.js');
+      const currentIndex = JSON.parse(read('data/content-links.json'));
+      const aheadA = graphWithExtra(['m2c-ahead-a']);
+      const aheadB = graphWithExtra(['m2c-ahead-b']);
+      let dataCalls = 0, indexCalls = 0;
+      const { server, origin } = await openServer();
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      await page.route(/\/js\/data\.js(?:\?.*)?$/, route => {
+        dataCalls++;
+        route.fulfill({
+          status: 200,
+          contentType: 'text/javascript; charset=utf-8',
+          headers: { 'Cache-Control': 'no-store' },
+          body: dataCalls === 1 ? legacyData : currentData
+        });
+      });
+      await page.route(/\/data\/content-links\.json(?:\?.*)?$/, route => {
+        indexCalls++;
+        const body = indexCalls === 1 ? aheadA : indexCalls <= 3 ? aheadB : currentIndex;
+        return jsonRoute(route, body);
+      });
+      try {
+        await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.waitForFunction(() => {
+          const article = document.querySelector('article.article-detail');
+          return !!sessionStorage.getItem('m2c-version-reload') &&
+            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
+        }, null, { timeout: 22000 });
+        assert.equal(loads, 2, '两次不同超前版本应最多刷新一次，实际 ' + loads);
+        assert.ok(dataCalls >= 2 && indexCalls >= 3, '刷新前必须重取索引并向部署端确认 POSTS');
+        await page.waitForTimeout(1500);
+        assert.equal(loads, 2, '刷新后不得再次安排刷新');
+        pass('D3 两次超前版本：确认部署后最多一次自动刷新');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 14) 真正不存在的引用：保留错误提示，不产生刷新环
+    {
+      const { server, origin } = await openServer();
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      let probeRequests = 0;
+      page.on('load', () => { loads++; });
+      page.on('request', req => {
+        if (req.url().includes('/js/data.js?m2c=')) probeRequests++;
+      });
+      try {
+        await page.goto(origin + '#/post/' + caseId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.evaluate(() => {
+          const article = document.querySelector('article.article-detail');
+          article.insertAdjacentHTML('beforeend', renderMarkdown('[[post:m2c-definitely-not-a-real-post]]'));
+        });
+        await page.waitForTimeout(16000);   // 覆盖 15s 有界重试
+        assert.equal(loads, 1, '真实不存在的目标不得触发刷新');
+        assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null);
+        assert.ok(probeRequests >= 1 && probeRequests <= 3, '版本确认必须有限，实际 ' + probeRequests);
+        assert.equal((await articleStats(page)).unresolved, 1, '真实不存在必须保留错误提示');
+        pass('真实不存在引用：错误提示保留且无刷新环');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 15) 真实 Service Worker 历史版本升级：旧缓存/旧资产 + 新发布，刷新后引用恢复
+    {
+      const legacyData = read('tests/browser/fixtures/data-legacy.js');
+      const legacyIndex = read('tests/browser/fixtures/content-links-legacy.json');
+      const { server, state, origin } = await openServer({
+        '/js/data.js': legacyData,
+        '/data/content-links.json': legacyIndex
+      });
+      const context = await browser.newContext();   // 真实 SW
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      try {
+        await page.goto(origin, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForFunction(async () => {
+          const reg = await navigator.serviceWorker.getRegistration();
+          return !!(reg && reg.active);
+        }, null, { timeout: 20000 });
+        // SW 激活与接管存在一个事件循环窗口；最多重试两次，直到 controller 就绪。
+        for (let i = 0; i < 3; i++) {
+          await page.reload({ waitUntil: 'domcontentloaded' });
+          await page.waitForTimeout(600);
+          if (await page.evaluate(() => !!navigator.serviceWorker.controller)) break;
+        }
+        await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
+        await waitApp(page);
+        await openPost(page, legacyPostId);
+        await page.waitForTimeout(1200);
+        assert.ok((await articleStats(page)).unresolved >= 1, '旧 SW 缓存 + 新正文应先暴露混版');
+        // 发布新 SW + 新资产；真实升级流程（非测试伪造 reload 掩盖）
+        delete state.overrides['/js/data.js'];
+        delete state.overrides['/data/content-links.json'];
+        state.swBump = true;
+        state.version = 2;
+        await page.evaluate(async () => {
+          const reg = await navigator.serviceWorker.getRegistration();
+          await reg.update();
+        });
+        await page.waitForFunction(async () => (await caches.keys()).some(k => k.includes('-t2')), null, { timeout: 20000 });
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await openPost(page, legacyPostId);
+        await page.waitForTimeout(500);
+        assert.equal((await articleStats(page)).unresolved, 0, 'SW 版本升级后新正文引用必须恢复');
+        assert.ok(loads >= 2 && loads <= 5, 'SW 升级场景不得出现刷新环，实际 ' + loads);
+        assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null, 'SW 升级不应触发应用自动刷新环');
+        pass('真实 Service Worker 历史版本升级：混版恢复且无刷新环');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
+
+    // 16) 用户个人数据完整保留（localStorage + IndexedDB）
+    {
+      const legacyData = read('tests/browser/fixtures/data-legacy.js');
+      const { server, state, origin } = await openServer({ '/js/data.js': legacyData });
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      const page = await context.newPage();
+      let loads = 0;
+      page.on('load', () => { loads++; });
+      try {
+        await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.waitForTimeout(1200);
+        assert.ok((await articleStats(page)).unresolved >= 1);
+        await page.evaluate(() => localStorage.setItem('m2c-user-data', 'keep-me'));
+        await page.evaluate(() => new Promise((resolve, reject) => {
+          const req = indexedDB.open('m2c-user-db', 1);
+          req.onupgradeneeded = () => req.result.createObjectStore('kv');
+          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const db = req.result;
+            const tx = db.transaction('kv', 'readwrite');
+            tx.objectStore('kv').put({ keep: true }, 'profile');
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => reject(tx.error);
+          };
+        }));
+        // 部署端 POSTS 更新后，下一次有界确认触发刷新
+        delete state.overrides['/js/data.js'];
+        await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+        await page.waitForFunction(() => {
+          const article = document.querySelector('article.article-detail');
+          return !!sessionStorage.getItem('m2c-version-reload') &&
+            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
+        }, null, { timeout: 22000 });
+        assert.equal(loads, 2);
+        assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', 'localStorage 必须保留');
+        const idbValue = await page.evaluate(() => new Promise((resolve, reject) => {
+          const req = indexedDB.open('m2c-user-db', 1);
+          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const db = req.result;
+            const get = db.transaction('kv', 'readonly').objectStore('kv').get('profile');
+            get.onsuccess = () => { db.close(); resolve(get.result); };
+            get.onerror = () => reject(get.error);
+          };
+        }));
+        assert.deepEqual(idbValue, { keep: true }, 'IndexedDB 用户数据必须保留');
+        pass('版本刷新后用户个人数据完整保留（localStorage + IndexedDB）');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
   } finally {
     await browser.close();
