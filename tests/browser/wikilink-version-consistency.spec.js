@@ -118,6 +118,15 @@ async function waitForReloadedPost(page, expectedCount, timeout = 22000) {
   }, expectedCount, { timeout });
 }
 
+// location.reload() 后 DOMContentLoaded 可能早于 load 事件；等待 Node 侧 load 计数
+// 达到预期，再断言“只刷新一次”，避免把已开始但尚未完成的刷新算成 0/1 次。
+async function waitForLoadCount(getCount, expected, timeout = 5000) {
+  const deadline = Date.now() + timeout;
+  while (getCount() < expected && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({ channel });
   const ids = postIds();
@@ -258,6 +267,7 @@ async function main() {
         serveCurrent = true;
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
         await waitForReloadedPost(page, ids.length);
+        await waitForLoadCount(() => loads, 2);
         assert.ok(dataCalls >= 3, '刷新前必须先向部署端确认 POSTS');
         assert.ok(loads >= 1 && loads <= 2, '旧 POSTS 与新正文应至多刷新一次，实际 ' + loads);
         assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', '版本刷新不得删除用户个人数据');
@@ -417,6 +427,7 @@ async function main() {
         delete state.overrides['/data/content-links.json'];
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
         await waitForReloadedPost(page, ids.length, 20000);
+        await waitForLoadCount(() => loads, 2);
         assert.equal(loads, 2, '确认部署端存在目标后应只刷新一次');
         assert.equal((await articleStats(page)).unresolved, 0, '刷新后旧 POSTS + 旧图谱 + 新正文应全部解析');
         pass('D1 旧 POSTS + 旧图谱 + 新正文：确认部署版本后单次恢复');
@@ -446,6 +457,7 @@ async function main() {
         delete state.overrides['/js/data.js'];
         delete state.overrides['/data/content-links.json'];
         await waitForReloadedPost(page, ids.length);
+        await waitForLoadCount(() => loads, 2);
         assert.equal(loads, 2, '部署更新应被一次有界重试发现并只刷新一次');
         pass('长时间打开旧页面期间更新部署：有界重试后单次恢复');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
@@ -475,6 +487,7 @@ async function main() {
         delete state.overrides['/data/content-links.json'];
         context.setOffline(false);        // 真实 online 事件；测试不主动 reload
         await waitForReloadedPost(page, ids.length);
+        await waitForLoadCount(() => loads, 2);
         assert.equal(loads, 2, '离线转在线后应只恢复刷新一次');
         pass('D2 离线转在线：online 事件有界复核并恢复，无手动 reload');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
@@ -539,6 +552,7 @@ async function main() {
         await waitApp(page);
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
         await waitForReloadedPost(page, ids.length);
+        await waitForLoadCount(() => loads, 2);
         assert.equal(loads, 2, '两次不同超前版本应最多刷新一次，实际 ' + loads);
         assert.ok(dataCalls >= 2 && indexCalls >= 3, '刷新前必须重取索引并向部署端确认 POSTS');
         await page.waitForTimeout(1500);
@@ -657,6 +671,7 @@ async function main() {
         delete state.overrides['/js/data.js'];
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
         await waitForReloadedPost(page, ids.length);
+        await waitForLoadCount(() => loads, 2);
         assert.equal(loads, 2);
         assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', 'localStorage 必须保留');
         const idbValue = await page.evaluate(() => new Promise((resolve, reject) => {
