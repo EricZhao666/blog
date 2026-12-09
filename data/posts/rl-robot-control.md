@@ -293,3 +293,6 @@ RL 在机器人控制中的价值不在于替代传统控制，而在于**解决
 当部署数据已有奖励但无法继续在线采样时，可对照[[post:iql-cql-offline-robot-rl|IQL 与 CQL]]。
 
 策略输出参考或残差后，执行仍依赖伺服层：[[post:robot-joint-servo-disturbance-compensation|机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿]]；带约束与预测的控制见[[post:robot-lqr-ilqr-ddp-mpc|LQR、iLQR、DDP 与模型预测控制]]。
+
+## 工业闭环控制延伸
+强化学习进入过程控制前要先理解 PID 整定与安全包络，见[[post:industrial-ai-closed-loop-process-optimization|工业 AI 生产闭环控制与优化]]。

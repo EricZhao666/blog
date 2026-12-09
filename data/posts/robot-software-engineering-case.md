@@ -99,3 +99,6 @@ python docs/content/robotics-r5/case/r5_robot_software_case.py
 - 案例源码：`docs/content/robotics-r5/case/r5_robot_software_case.py` 与 README。
 - 链路各层：[[post:ros2-dds-qos-communication|通信]]、[[post:ros2-executor-lifecycle-concurrency|执行]]、[[post:moveit2-planning-scene-execution|规划]]、[[post:ros2-control-hardware-interface|控制]]、[[post:robot-testing-rosbag2-diagnostics|测试]]。
 - 算法对照见 R4 [[post:robot-motion-planning-control-case|规划控制案例]]；学习链路见 R3 [[post:robot-learning-end-to-end-case|学习端到端案例]]；感知输入见 R2 [[post:robot-visual-grasping-ur5-system-design|UR5 视觉抓取]]。
+
+## 制造联合仿真延伸
+软件工程案例之后的下一步是把生产、物流、质量与调度放进同一个仿真，见[[post:smart-manufacturing-joint-simulation-case|智能制造综合工程实践：生产、物流、质量与调度联合仿真]]。

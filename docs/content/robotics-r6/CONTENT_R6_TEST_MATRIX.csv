@@ -1,0 +1,33 @@
+requirement,covering_suite,group,evidence,result
+12 篇新文章存在且系列顺序为 1..12,industrial-robotics-manufacturing-content,browser+content,data/posts 中系列「工业机器人与智能制造系列」seriesOrder 恰为 1..12 且与覆盖矩阵一致,PASS
+12 篇新文章桌面端渲染,industrial-robotics-manufacturing-content,browser+content,12 篇 × 1280px：h1 标题/代码块/表格/WikiLink/系列导航逐篇断言,PASS
+12 篇新文章移动端渲染,industrial-robotics-manufacturing-content,browser+content,12 篇 × 390px：文档无横向溢出（scrollWidth<=clientWidth+1）,PASS
+文章公式与代码块,industrial-robotics-manufacturing-content,browser+content,每篇含 ```text 公式块与 Python/ST 代码块；正文围栏内容与浏览器 pre code 文字逐一相等；无 $$,PASS
+文章表格与 R1–R5 WikiLink,industrial-robotics-manufacturing-content,browser+content,每篇含表格与至少一个指向 R1–R5 文章的 [[post:…]]；.wikilink-unresolved 为 0,PASS
+30 篇新增论文数据与正文覆盖,industrial-robotics-manufacturing-content,browser+content,robotics_r6_papers.bib 30 条 ID 与 public-papers.json 一致且全部被系列文章引用（无缺失/多余）,PASS
+30 条新增论文深链,industrial-robotics-manufacturing-content,browser+content,30 个 pub-* 深链展开/焦点/标题匹配，覆盖六方向,PASS
+论文搜索命中,industrial-robotics-manufacturing-content,browser+content,搜索「状态机」命中系列文章；搜索 Towards Total Recall in Industrial Anomaly Detection 命中 pub-roth-patchcore-2022,PASS
+论文注册表同步,robot-learning-content robot-motion-control-content robot-software-simulation-content test22,content,既有论文注册表与 js/papers.js 一致性用例继续通过（212 条）,PASS
+综合案例隔离目录重跑,industrial-robotics-manufacturing-content,browser+content,案例以 --outdir 临时目录重跑 6 工况 × 10 种子 × 2 策略 = 120 次运行，不覆盖仓库产物,PASS
+实验结果字节级一致性,industrial-robotics-manufacturing-content,browser+content,重跑的 r6_case_results.json / r6_case_results.csv / r6_case_summary.csv / r6_case_chart.svg 四份产物与已提交产物 sha256 一致,PASS
+WIP 统计边界反例,industrial-robotics-manufacturing-content,browser+content,最小反例：一单在 T_END-10 到达且物料未就绪、另一单在 T_END 之后到达；avg_wip=0、avg_backlog=10/28800、未到达订单不计入（旧口径为 2.0）,PASS
+结束等待结算反例,industrial-robotics-manufacturing-content,browser+content,单件加工 28000 s 后停在各工位出料口至 T_END：wait_total 恰为装载等待 + (T_END − proc_end)，平均与 P95 一致，加工/运输未计入等待,PASS
+时间积分交叉校验,industrial-robotics-manufacturing-content,browser+content,按每件订单到达/投入/终态时间重建 WIP、积压、未完成订单区间，与事件累加器比对（1e-9 相对容差）,PASS
+过期产物拒绝（反例）,industrial-robotics-manufacturing-content,browser+content,篡改 JSON/CSV 后一致性断言失败；结果中无墙钟字段,PASS
+任务完成与状态复位,industrial-robotics-manufacturing-content,browser+content,连续任务可完成（正常工况单次运行合格品 > 100 件，工位状态与零件状态逐件核对）；同一任务不重复完成；订单 − 终态 = 在制品，守恒,PASS
+缓存与实体守恒,industrial-robotics-manufacturing-content,browser+content,缓存占用不超过容量；载具与零件按状态/位置守恒,PASS
+物流设备任务互斥,industrial-robotics-manufacturing-content,browser+content,同一搬运设备不执行冲突任务；硬约束违规计数为 0,PASS
+故障设备不参与生产,industrial-robotics-manufacturing-content,browser+content,故障工况中恢复后不执行过期/已取消任务（独立 Python 片段验证 stale-after-recovery 路径）,PASS
+NG 不计入合格品,industrial-robotics-manufacturing-content,browser+content,good_output 仅计终态 OK；NG/返修件不计入,PASS
+未完成与未送达任务如实统计,industrial-robotics-manufacturing-content,browser+content,unfinished 非零工况完成率 < 1；所有输入任务可追踪身份与终态,PASS
+动态策略不预设占优（反例）,industrial-robotics-manufacturing-content,browser+content,resource-tight 工况动态策略缺料停机时间高于 FIFO，测试断言该退步存在,PASS
+文章/论文搜索索引与推荐,industrial-robotics-manufacturing-content,browser+content,12 篇文章均有推荐；搜索索引与图谱数据一致,PASS
+知识图谱与反向链接,industrial-robotics-manufacturing-content graph-experience,browser+content,新增论文节点入图谱；16 篇 R1–R5 文章含 R6 延伸小节；unresolved 与 invalidWikilinks 为 0,PASS
+静态文章页与 sitemap,static-posts-check static-posts-seo,content,90 个静态页三重哈希一致；sitemap 107 条；canonical/JSON-LD/双视口布局通过,PASS
+笔记页与 sitemap 确定性,test17,content,gen_notes_pages.js 固定日期重生成 sitemap 与仓库 sitemap sha256 一致（11/11）,PASS
+RSS 结构化解析,test13,content,feed.xml 90 条结构化解析与产物安全（40/40）,PASS
+SW 版本一致性,sw-consistency sw-upgrade,browser,CACHE_VERSION 2026-12-08-2 升级/离线/回退用例通过,PASS
+论文深链全站兼容,papers-deeplink,browser,63/63：身份稳定/焦点/滚动/历史/降级/视口/慢网 SW,PASS
+搜索与无障碍回归,search-ux search-interaction performance-accessibility,browser,真实 Chromium 搜索/筛选/键盘/对比度/视口用例通过,PASS
+既有 R3–R5 内容专项回归,robot-learning-content robot-motion-control-content robot-software-simulation-content,content,旧系列正文/深链/案例复现继续通过（65/61/64）,PASS
+测试结束后工作区零污染,industrial-robotics-manufacturing-content,content,案例在临时目录运行；static-posts-check / test17 N11 校验未修改已提交产物；运行前后 JSON/CSV/汇总 CSV/SVG 四产物字节不变,PASS

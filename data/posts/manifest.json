@@ -2,18 +2,126 @@
   "generator": "scripts/split_posts.py",
   "posts": [
     {
-      "contentBytes": 9123,
-      "contentChars": 5087,
-      "contentSha256": "cc768c85dcf4857cfcb19ea58b337aa26b64a3d85fd18468d6d4a4d3d257816d",
+      "contentBytes": 7775,
+      "contentChars": 4209,
+      "contentSha256": "bf88c0f1d393dbeb426cb2ecbbe978ae8fed4ad2f746be774bbf5557c7a377a1",
+      "file": "data/posts/smart-manufacturing-joint-simulation-case.md",
+      "id": "smart-manufacturing-joint-simulation-case",
+      "metaSha256": "5df338a13f878d4fd9dc4f3283a8bd2479e320cb53f12f1a1f977438eeb2417a",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 4088,
+      "contentChars": 2475,
+      "contentSha256": "411df1edfe47e10ce0ff9347decc67f0ebbc81b288ed2cf7c24485d74a58fab0",
+      "file": "data/posts/industrial-ai-closed-loop-process-optimization.md",
+      "id": "industrial-ai-closed-loop-process-optimization",
+      "metaSha256": "4031b73754223c557419bdb93a897b9b3bec89155d49c468038da1fc65d6afaa",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 4170,
+      "contentChars": 2552,
+      "contentSha256": "611a4d11d7d1fc4671e61b79a02b4d5a967bfceed6b04c3c0d4de473b93db06b",
+      "file": "data/posts/equipment-health-fault-diagnosis-predictive-maintenance.md",
+      "id": "equipment-health-fault-diagnosis-predictive-maintenance",
+      "metaSha256": "6ea7b146cb87fff67b9b81ba48c7f1c4b8bc9e1d7de41c7d0746adb3c93f6adb",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 3983,
+      "contentChars": 2131,
+      "contentSha256": "6920fff1d3fd500a9a7af9d44e87ff0775fecbd310e02406feb58cd421cf1f83",
+      "file": "data/posts/industrial-digital-twin-discrete-event-simulation.md",
+      "id": "industrial-digital-twin-discrete-event-simulation",
+      "metaSha256": "8d1ab7a984fd595990a0760035c3950d0a556625fffab5ea5a0e630ebc0d7a8a",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4363,
+      "contentChars": 2412,
+      "contentSha256": "d2938be050a4fc90668b06998a37e3f82a1a9b99045bed804c73036ffe5dadc0",
+      "file": "data/posts/production-scheduling-resource-allocation.md",
+      "id": "production-scheduling-resource-allocation",
+      "metaSha256": "a51d30ef3b943d9fa32fae1a29828d09463b10812f3583508d785c6b849270ff",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 3903,
+      "contentChars": 2147,
+      "contentSha256": "f6db05798707c67cb1ee1e4a8b9d63b87f89be1476b91415e9ddf46ed6f7cb9c",
+      "file": "data/posts/agv-amr-factory-logistics.md",
+      "id": "agv-amr-factory-logistics",
+      "metaSha256": "4585a9400d585a95c70ffb1a44263e3e9c68fe9c54f71a2dd6fb15267d1e6626",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4593,
+      "contentChars": 2678,
+      "contentSha256": "7408e5e01021479d094ae2abf6515793b57b2f99f0ab877d9a7f2cc73b929073",
+      "file": "data/posts/industrial-ai-defect-detection-quality-prediction.md",
+      "id": "industrial-ai-defect-detection-quality-prediction",
+      "metaSha256": "2b62db2e5885bc1e18a0e6619926d460e8067151ca09eabe05f553700ccd6fac",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 3773,
+      "contentChars": 2243,
+      "contentSha256": "57b78c86fb8a3bb5a11feb74d460cfb2792fad2cbc33ae3b4b9854846cb2f3fa",
+      "file": "data/posts/industrial-machine-vision-calibration-inspection.md",
+      "id": "industrial-machine-vision-calibration-inspection",
+      "metaSha256": "8a98573d94a8cae293d7758fff528a739996bf8d26a10ea19745ecb2780a148d",
+      "readingMinutes": 3
+    },
+    {
+      "contentBytes": 4887,
+      "contentChars": 2764,
+      "contentSha256": "53bd83803f862d27ee8e0e05b6d7b727c9b642e2163d934b369e8464f3e9cae6",
+      "file": "data/posts/industrial-protocols-it-ot-convergence.md",
+      "id": "industrial-protocols-it-ot-convergence",
+      "metaSha256": "7ffd461d57ccbd82374de45527c8ce0c6fb6805fcfab793785b99dd80a62d5ee",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5243,
+      "contentChars": 2915,
+      "contentSha256": "0c6d41e8193aaf9ed24c4fa863ec7b489ad5cdc6235d3ecf28dbde37cf15dfee",
+      "file": "data/posts/plc-state-machine-industrial-control.md",
+      "id": "plc-state-machine-industrial-control",
+      "metaSha256": "0502a4128b1305cc85a8cf49c3e795c8c104a5988e3c44067b00c7be26905ff3",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5053,
+      "contentChars": 2909,
+      "contentSha256": "cb60a83028f3a9289a494474c44f74a8e79146589c2a87d40c05c88b46e2ecee",
+      "file": "data/posts/robot-workstation-end-effector-line-integration.md",
+      "id": "robot-workstation-end-effector-line-integration",
+      "metaSha256": "c8ada382963ff4782cce74bec2965e2bc262f41b65f35ea03a68f48f0d8266ba",
+      "readingMinutes": 4
+    },
+    {
+      "contentBytes": 5926,
+      "contentChars": 3055,
+      "contentSha256": "943735f3e57194375bdecdbeae7062e8f8f9016d9410b052dc10d9e05582490a",
+      "file": "data/posts/industrial-robot-smart-manufacturing-panorama.md",
+      "id": "industrial-robot-smart-manufacturing-panorama",
+      "metaSha256": "c45278854540842d8e655e78609b00969e15b5c66506319a9911ebe128e21d9d",
+      "readingMinutes": 5
+    },
+    {
+      "contentBytes": 9387,
+      "contentChars": 5213,
+      "contentSha256": "eb9cfdcde8fc39be556fb920641c5e69782e224d40920df1e5c0ece314d76f37",
       "file": "data/posts/robot-software-engineering-case.md",
       "id": "robot-software-engineering-case",
       "metaSha256": "a10c3e5fec2c48aab6ce767f02de431ae978bf86d1e96494190a81a5d3ad9af2",
       "readingMinutes": 7
     },
     {
-      "contentBytes": 4549,
-      "contentChars": 2699,
-      "contentSha256": "6aaaef5d3de776e68020778a6a9dc26192e6562b7be17b19e03ca66d89dfc16b",
+      "contentBytes": 4770,
+      "contentChars": 2820,
+      "contentSha256": "a1e7ba968ab7b3be3fbcba1c2d61e12df697b535c673b6c466de5ab03e0e54cf",
       "file": "data/posts/robot-testing-rosbag2-diagnostics.md",
       "id": "robot-testing-rosbag2-diagnostics",
       "metaSha256": "f853e59db26b8a741e71a2fda4500c59f7dbe4555b680e8e40f85e08ef2ecf82",
@@ -29,18 +137,18 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 4373,
-      "contentChars": 2547,
-      "contentSha256": "ce2106f7274a364e4b4bebecc36d47ee5b53f5ee893757f376582662575b961c",
+      "contentBytes": 4541,
+      "contentChars": 2635,
+      "contentSha256": "b2c84c8d61f5e38f286d8ebd6648395afacef2e32b44cda0aa14de9eaa13b5e3",
       "file": "data/posts/nav2-behavior-tree-navigation.md",
       "id": "nav2-behavior-tree-navigation",
-      "metaSha256": "d6b0980070b35bd80532d7aab75f185bd86f1e588e2cb8461808165571d0f534",
-      "readingMinutes": 3
+      "metaSha256": "fd7b46593e53be71e22201f8c69365604db7a9adf7d9b799c7631f4bc0a2a7b6",
+      "readingMinutes": 4
     },
     {
-      "contentBytes": 4261,
-      "contentChars": 2109,
-      "contentSha256": "bceb9de98d252255618b45945c820fdecb507651f604bb04f0a079bab45dba9c",
+      "contentBytes": 4476,
+      "contentChars": 2224,
+      "contentSha256": "ebc952e3d302d4b0ab6c76db2660294d0c156b995151f657bdc3f134ad1d401b",
       "file": "data/posts/robot-simulation-physics-engines.md",
       "id": "robot-simulation-physics-engines",
       "metaSha256": "bf29b3234262df6e1b5dd0ec86f943153022436f45e04a241c3e11391e457337",
@@ -83,27 +191,27 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5410,
-      "contentChars": 3404,
-      "contentSha256": "0a105d8259532332bbf7c4db4a39da2b6c0a22b420918d051856959349c275ff",
+      "contentBytes": 5600,
+      "contentChars": 3510,
+      "contentSha256": "bbc234f2e1508de9d661cd30f7c3365c19914135cb5409d38d895bf69fa9525e",
       "file": "data/posts/ros2-executor-lifecycle-concurrency.md",
       "id": "ros2-executor-lifecycle-concurrency",
       "metaSha256": "3eea01e22122c2cecbbc8d420c328684067c9abd0801e2102e9e3dc8a885ea97",
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5753,
-      "contentChars": 3531,
-      "contentSha256": "0178e68525ee61c5b147ab17c4f17fc190b55bdbce5b2db595153cdac62b1594",
+      "contentBytes": 5919,
+      "contentChars": 3631,
+      "contentSha256": "1224d62eea3c5b2fe794b2afac2d9b1ff035c88eed3260989e26c833025a8307",
       "file": "data/posts/ros2-dds-qos-communication.md",
       "id": "ros2-dds-qos-communication",
-      "metaSha256": "bc82c2f07a897aaab17f584a87479c86b68bd8822a1bccd31dc7a2fab57e4709",
-      "readingMinutes": 4
+      "metaSha256": "ec9ee4329eb4c911a45a6efda0b13e8501936b9f8eecb2d6c99b5823d6d61275",
+      "readingMinutes": 5
     },
     {
-      "contentBytes": 6793,
-      "contentChars": 3856,
-      "contentSha256": "5e489c6317c7fb98eedb83b9784979f3e78c2b68bcbfcd77f992e2b7fd320a48",
+      "contentBytes": 7072,
+      "contentChars": 4025,
+      "contentSha256": "b3b8b81d3e8a607bbf8ac5c1f41b1c1da7a07ac4d790a571c12fe40bc9717d4e",
       "file": "data/posts/robot-software-engineering-panorama.md",
       "id": "robot-software-engineering-panorama",
       "metaSha256": "4c53c38e03c0d672711491da0f1ad8626ef7e1931de16b0c1023e349f80476a6",
@@ -155,9 +263,9 @@
       "readingMinutes": 5
     },
     {
-      "contentBytes": 6293,
-      "contentChars": 3521,
-      "contentSha256": "9ff6cc5144a80021142dda81f56504009b80b0e46d067817ae345b96535c177f",
+      "contentBytes": 6542,
+      "contentChars": 3646,
+      "contentSha256": "48306e06b88822bd160fde17d8209b657e7e7183216f82a2aff4402d4a8f6d5e",
       "file": "data/posts/robot-motion-planning-control-panorama.md",
       "id": "robot-motion-planning-control-panorama",
       "metaSha256": "b39feec5f035b2afe17b5b577e8bacfaa70a674a9481de5438e7b5554d99ef77",
@@ -218,9 +326,9 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 6144,
-      "contentChars": 3252,
-      "contentSha256": "79ef8e2fa4d54159d5e37828b43694b9948dd87eb66e8829f16d8bae9068bf76",
+      "contentBytes": 6348,
+      "contentChars": 3358,
+      "contentSha256": "ab19bffc84859d685b16d48c84e38131de1db2ca935248de1bfd63580c30b63b",
       "file": "data/posts/robot-policy-learning-roadmap.md",
       "id": "robot-policy-learning-roadmap",
       "metaSha256": "ca6179937da0f93246b0a5fb9ad197374baa6fe14372bfcad32977a398cc50fe",
@@ -416,27 +524,27 @@
       "readingMinutes": 5
     },
     {
-      "contentBytes": 7261,
-      "contentChars": 4264,
-      "contentSha256": "3a851034c1092a264d345071afabc678f2d866c9da24457cfb67fa82849a3867",
+      "contentBytes": 7457,
+      "contentChars": 4372,
+      "contentSha256": "45a0738ebec2c6efa91d99d3fbd8edc8418b317399d57f470fca46d5c8a733af",
       "file": "data/posts/camera-model-calibration-geometry.md",
       "id": "camera-model-calibration-geometry",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
       "readingMinutes": 6
     },
     {
-      "contentBytes": 18400,
-      "contentChars": 12606,
-      "contentSha256": "0b5c99bffeb480217601d437c7b2565fd1c44f8c7aa27b1cefd3d08b1d512b98",
+      "contentBytes": 18722,
+      "contentChars": 12798,
+      "contentSha256": "c5e86e5a120c81418cf96cf6a58219ea1b74c578cbd7ae1a54fdf3d875a1ec1b",
       "file": "data/posts/robot-perception-manipulation-panorama.md",
       "id": "robot-perception-manipulation-panorama",
-      "metaSha256": "88524c35a93f56f018fb93403035a7c704ea13e909674660b690237341cff657",
-      "readingMinutes": 13
+      "metaSha256": "c36e4902b32feb50f90d33cb072a7211a76919a67f7a725c86679545360fc0a6",
+      "readingMinutes": 14
     },
     {
-      "contentBytes": 21077,
-      "contentChars": 13783,
-      "contentSha256": "587b27740cc84cfcd6e04c0bc434494c79b76caacf90c5fddf7a8f103aaf115a",
+      "contentBytes": 21334,
+      "contentChars": 13918,
+      "contentSha256": "498ef9f75fccaf9910caf4cb04a19eb0c5538bcfda87c352dd4bd9bbf2ceae1f",
       "file": "data/posts/robotics-embodied-ai-panorama.md",
       "id": "robotics-embodied-ai-panorama",
       "metaSha256": "9288f38388cd703d68a8105cbb520027c7b80b22ecfc429b628aaae9e51f289f",
@@ -569,9 +677,9 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 3205,
-      "contentChars": 1261,
-      "contentSha256": "5caa6a5743a984224b574e14e112c786e670f5a0529c12c04a194ee9d4aba797",
+      "contentBytes": 3429,
+      "contentChars": 1379,
+      "contentSha256": "64cfa4e2fe7458c78ae2ea90ac01b3d8742481d2408ef4b2e5cadc301fada0af",
       "file": "data/posts/smart-production-line.md",
       "id": "smart-production-line",
       "metaSha256": "920f870d7d4736f6b2d2bc1e03ce9b1969d60ba5e3ce2c3af29de1a348c125cc",
@@ -623,9 +731,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 4750,
-      "contentChars": 2916,
-      "contentSha256": "ba2a485918802ea8c30552c6ee29d1a6313e1ea6d187973a4476860c5cd5904f",
+      "contentBytes": 4921,
+      "contentChars": 3019,
+      "contentSha256": "0ccc2146b51ea2bc6814a177b1f75d027c1ab72735e48ef225256af1faa25661",
       "file": "data/posts/industrial-protocols-notes.md",
       "id": "industrial-protocols-notes",
       "metaSha256": "99cf3f6ff0823d551801b4ed4374b92c1d0ecc8098d53409a9693a3f9a976976",
@@ -641,9 +749,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5582,
-      "contentChars": 3316,
-      "contentSha256": "79561dd7d958d3707e8470b8c63d252f6620bfa30b5ce4134a929607e2d3c37c",
+      "contentBytes": 5773,
+      "contentChars": 3423,
+      "contentSha256": "c335f77ca7426397365630ed6e8e42e8253d3274e5119197e75d65ff519dbae6",
       "file": "data/posts/digital-twin-manufacturing.md",
       "id": "digital-twin-manufacturing",
       "metaSha256": "cdf913851ddcc66ffa6ab432a229b64ead3d386fe56bfa805613b353e8e881c3",
@@ -677,9 +785,9 @@
       "readingMinutes": 9
     },
     {
-      "contentBytes": 9076,
-      "contentChars": 6666,
-      "contentSha256": "d714fbf1b062e8feb9fc69973d209cccdc8d9c3b25a25ddb3004fd8d7d6ec3d8",
+      "contentBytes": 9280,
+      "contentChars": 6782,
+      "contentSha256": "9e88918c2990a513f97b8ee769ee55b74ab12eeead8d0139e115c331ec023232",
       "file": "data/posts/rl-robot-control.md",
       "id": "rl-robot-control",
       "metaSha256": "f233761c3a9b833055662319d72f8dfc08ab4dcf9f557ba7e499e111836bdee8",
@@ -706,17 +814,17 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 559406,
+    "bytes": 622371,
     "path": "data/search-index.json",
-    "sha256": "54c75d24661481f7625ff2e02ea638df7e1eabc274699d23af857cf6491debb1"
+    "sha256": "64d4d4502fd6ced27da1c9420988adb946073c3a0c89b7860eda49eac7737456"
   },
   "source": {
-    "bytes": 37480,
-    "contentChars": 332266,
+    "bytes": 44648,
+    "contentChars": 366691,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 78,
-    "sha256": "58cf68b676159a7a478d501692bf76c6e484b4152d428fe2ce0564c9ecdabb94"
+    "posts": 90,
+    "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
   },
   "tagOrder": [
     "具身智能",
@@ -774,7 +882,60 @@
     "rosbag2",
     "可靠性",
     "综合案例",
-    "故障恢复"
+    "故障恢复",
+    "工业机器人",
+    "全景",
+    "产线集成",
+    "OEE",
+    "末端执行器",
+    "工作站",
+    "节拍",
+    "PLC",
+    "状态机",
+    "IEC 61131-3",
+    "工业控制",
+    "扫描周期",
+    "工业通信",
+    "PROFINET",
+    "OPC UA",
+    "TSN",
+    "IT/OT 融合",
+    "机器视觉",
+    "相机标定",
+    "精密检测",
+    "手眼标定",
+    "远心镜头",
+    "缺陷检测",
+    "异常检测",
+    "质量预测",
+    "PatchCore",
+    "SPC",
+    "AGV",
+    "AMR",
+    "智能物流",
+    "调度规则",
+    "载具管理",
+    "生产调度",
+    "组合优化",
+    "派工规则",
+    "约翰逊法则",
+    "作业车间",
+    "数字孪生",
+    "离散事件仿真",
+    "事件日历",
+    "模型验证",
+    "仿真时钟",
+    "预测性维护",
+    "故障诊断",
+    "剩余寿命",
+    "振动分析",
+    "C-MAPSS",
+    "闭环控制",
+    "PID 整定",
+    "贝叶斯优化",
+    "过程优化",
+    "调度对比",
+    "可靠性断言"
   ],
   "version": 2
 }

@@ -59,3 +59,6 @@ BC 的监督损失按专家状态分布求期望，部署成功率按策略自�
 ## 部署与系统工程延伸
 
 策略训练之后是实时推理与系统部署。[[post:robot-realtime-deployment|机器人实时软件部署]]量化通信时延、抖动与调度确定性，[[post:robot-software-engineering-case|综合工程案例]]给出感知-规划-执行-监控的可运行软件链路与故障恢复。
+
+## 生产调度延伸
+学习型策略进入车间后要与派工规则、整数规划等方法竞争，见[[post:production-scheduling-resource-allocation|生产调度、资源分配与组合优化]]。

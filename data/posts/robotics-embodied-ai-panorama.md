@@ -183,3 +183,6 @@ def embodied_control_tick(sensors, instruction, slam_est, vla_policy, safety_ctr
 ## 机器人软件工程延伸
 
 算法之外，把这些能力黏合成可部署系统的是软件工程层。[[post:robot-software-engineering-panorama|机器人软件工程技术全景]]展开 ROS 2 通信、执行、模型、仿真、实时与测试的完整链路，[[post:robot-software-engineering-case|综合工程案例]]用一个确定性仿真跑通感知到监控的全链路与故障恢复。
+
+## 工业制造延伸
+具身智能的工业落点见[[post:industrial-robot-smart-manufacturing-panorama|工业机器人与智能制造技术全景]]，它从 ISA-95 分层、工作站节拍与 OEE 出发，梳理从设备层到执行层的技术链路。

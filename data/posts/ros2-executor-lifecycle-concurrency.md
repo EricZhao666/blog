@@ -81,3 +81,6 @@ ros2 lifecycle get /planner_node
 - 官方：ROS 2 Jazzy [About Executors](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html)、[Managed Nodes](https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Managed-Nodes.html)。
 - 论文：[处理链响应时间分析](#/papers?kind=paper&target=pub-blass-ros2-rta-2021)、[PiCAS](#/papers?kind=paper&target=pub-choi-picas-2021)、[多线程 Executor 分析](#/papers?kind=paper&target=pub-tang-ros2-executor-2022)。
 - 通信底座见[[post:ros2-dds-qos-communication|通信机制]]；实时调度与确定性见[[post:robot-realtime-deployment|实时部署]]；控制周期与伺服见[[post:robot-joint-servo-disturbance-compensation|关节伺服]]。
+
+## PLC 状态机延伸
+同样的确定性思想在 PLC 中表现为扫描周期与显式状态机，见[[post:plc-state-machine-industrial-control|PLC、状态机与工业控制系统]]。

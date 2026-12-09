@@ -139,3 +139,6 @@
 ## 软件工程延伸
 
 感知位姿要进入规划与执行，离不开坐标变换与通信契约。[[post:urdf-xacro-srdf-tf2-model|URDF、Xacro、SRDF 与 TF2]]给出几何与坐标基础，[[post:robot-software-engineering-panorama|机器人软件工程全景]]与[[post:robot-software-engineering-case|综合工程案例]]给出从感知输入到执行监控的系统链路。
+
+## 工业视觉延伸
+工业场景的视觉不只是识别，还要把像素可信地换成毫米，见[[post:industrial-machine-vision-calibration-inspection|工业机器视觉、标定与精密检测]]与[[post:industrial-ai-defect-detection-quality-prediction|工业 AI 缺陷检测、异常检测与质量预测]]。

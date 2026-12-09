@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。">
+  <title>工业通信协议与 IT/OT 融合 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-protocols-it-ot-convergence.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业通信协议与 IT/OT 融合 · Eric's Notebook">
+  <meta property="og:description" content="从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-protocols-it-ot-convergence.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业通信协议与 IT/OT 融合 · Eric's Notebook">
+  <meta name="twitter:description" content="从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业通信协议与 IT/OT 融合","description":"从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"工业通信, PROFINET, OPC UA, TSN, IT/OT 融合","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-protocols-it-ot-convergence.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业通信协议与 IT/OT 融合</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 4 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E9%80%9A%E4%BF%A1">工业通信</a><a class="tag" href="../#/tags/PROFINET">PROFINET</a><a class="tag" href="../#/tags/OPC%20UA">OPC UA</a><a class="tag" href="../#/tags/TSN">TSN</a><a class="tag" href="../#/tags/IT%2FOT%20%E8%9E%8D%E5%90%88">IT/OT 融合</a></div>
+        </div>
+        <p class="course-notes-summary">从周期、抖动与带宽预算出发，对比 PROFINET、EtherCAT、OPC UA、TSN 与 MQTT 的适用边界，并用 Python 估算周期网络的最坏排队时延。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>工业通信的第一目标不是"快"，而是"可预测"：一个每 1 ms 刷新的伺服回路，宁可接受 200 μs 的固定延迟，也不接受 50 μs 到 2 ms 的随机抖动。本篇从时间预算出发，解释实时以太网、OPC UA、TSN 与消息协议各自的位置。</p>
+<h2>时间预算</h2>
+<pre><code class="language-text">T_cycle  = T_tx + T_prop + T_switch * N_hops + T_rx + T_jitter
+利用率 U = 帧长 * 每周期帧数 * 带宽开销 / (链路速率 * T_cycle)    （U 应留出余量，经验上 &lt; 50%）
+</code></pre>
+<p>实时以太网的做法是让 <code>T_switch</code> 和 <code>T_jitter</code> 有上界：PROFINET IRT 与 EtherCAT 通过专用 ASIC、时隙或环上顺序处理实现微秒级确定性；标准交换机上的 PROFINET RT 则依赖优先级与带宽余量。所谓"实时"，是指最坏情况可被证明，而不是平均延迟小。</p>
+<h2>协议栈与分工</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>协议</th>
+<th>层次</th>
+<th>典型周期</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EtherCAT</td>
+<td>L1 实时以太网</td>
+<td>100 μs – 10 ms</td>
+<td>伺服、IO 密集的多轴运动控制</td>
+</tr>
+<tr>
+<td>PROFINET RT / IRT</td>
+<td>L1 实时以太网</td>
+<td>250 μs – 10 ms</td>
+<td>PLC 与远程 IO、驱动器</td>
+</tr>
+<tr>
+<td>OPC UA</td>
+<td>L2 到 L3 的信息模型</td>
+<td>100 ms 级以上</td>
+<td>SCADA、MES 读取设备模型与历史数据</td>
+</tr>
+<tr>
+<td>MQTT / Sparkplug</td>
+<td>L3 到 L4 的消息</td>
+<td>秒级</td>
+<td>云端监控、告警、跨厂汇总</td>
+</tr>
+<tr>
+<td>TSN（IEEE 802.1）</td>
+<td>L2 的确定性转发</td>
+<td>由配置决定</td>
+<td>在标准以太网上承载混合流量</td>
+</tr>
+</tbody></table></div>
+<p>OPC UA 提供的是类型化的信息模型（对象、变量、方法）与安全通道，并不保证实时；TSN 解决的是"在同一个以太网上让周期流量不被尽力而为流量阻塞"。两者经常被混为一谈。</p>
+<h2>IT/OT 融合的边界</h2>
+<p>融合的难点在于：IT 关注数据完整性与可查询性，OT 关注可用性与确定性。工程上常见的做法是分层缓冲：L1 周期数据进入 PLC 缓冲区，L2 的边缘网关按秒级采样后写入时序库，L3 的 MES 按工单读取聚合结果。任何让 OT 网络依赖云端响应的架构，都会把不确定性带回 L1。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-lee-cps-design-2008">Lee 2008</a> 把这种"计算与物理过程的耦合"归纳为信息物理系统的三个设计挑战：抽象、时间与架构；<a href="../#/papers?kind=paper&amp;target=pub-rajkumar-cps-2010">Rajkumar 2010</a> 进一步给出了 CPS 的研究议程。<a href="../#/papers?kind=paper&amp;target=pub-decotignie-ethernet-2005">Decotignie 2005</a> 对比了多种实时以太网的确定性机制；<a href="../#/papers?kind=paper&amp;target=pub-willig-wireless-industrial-2008">Willig 2008</a> 则讨论了工业无线在可靠性与实时性上的取舍。</p>
+<h2>用 Python 估算周期网络的排队时延</h2>
+<pre><code class="language-python">def worst_case_latency(frame_bytes, n_frames, link_mbps, cycle_s, n_hops, switch_delay_s):
+    link_bps = link_mbps * 1e6
+    tx = frame_bytes * 8 / link_bps              # 一帧的发送时间
+    queue = tx * n_frames                        # 同一周期内最坏排队：所有帧排在前面
+    return queue + n_hops * switch_delay_s, (queue + n_hops * switch_delay_s) / cycle_s
+
+# 64 台从站每周期各发一帧 64 B，100 Mbps 链路，1 ms 周期，经过 4 级交换机，每级 5 μs
+lat, util = worst_case_latency(64 * 8, 64, 100, 1e-3, 4, 5e-6)
+print('worst-case %.0f us, utilization %.2f' % (lat * 1e6, util))   # 约 334 us, 0.33
+</code></pre>
+<p>这个模型只算发送与交换机存储转发时延，忽略了传播、协议开销与排队策略，但它足以回答"这个网络还能不能加一台从站"。实际项目应使用厂商的规划工具与现场测量。</p>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>广播风暴</strong>：冗余环网配置错误会产生广播风暴，必须启用生成树或环网协议。</li>
+<li><strong>拓扑混用</strong>：把实时流量与办公流量放在同一交换机上，抖动会失去上界。</li>
+<li><strong>时间同步</strong>：跨设备事件顺序依赖时钟同步，PTP 失步时日志顺序不可信。</li>
+<li><strong>安全边界</strong>：工业协议的设计默认网络是可信的；OPC UA 的安全策略与 TLS 需要显式启用，不能以"内网"为由跳过。</li>
+</ul>
+<h2>对比与选择依据</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>首选</th>
+<th>不建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>多轴伺服周期小于 1 ms</td>
+<td>EtherCAT 或 PROFINET IRT</td>
+<td>标准以太网上的 RT</td>
+</tr>
+<tr>
+<td>远程 IO 与变频器，周期 1–10 ms</td>
+<td>PROFINET RT 或 EtherNet/IP</td>
+<td>自定义 TCP 轮询</td>
+</tr>
+<tr>
+<td>MES 读取设备数据</td>
+<td>OPC UA</td>
+<td>直接写 PLC 数据块</td>
+</tr>
+<tr>
+<td>跨厂告警汇总</td>
+<td>MQTT 加时序库</td>
+<td>让 PLC 直接连接云端</td>
+</tr>
+</tbody></table></div>
+<p><a href="../posts/ros2-dds-qos-communication.html" class="wikilink" data-wikilink="post:ros2-dds-qos-communication">ROS 2 DDS 与 QOS</a>里讨论的可靠性与时延折衷，与工业协议的取舍是同一类问题；<a href="../posts/industrial-protocols-notes.html" class="wikilink" data-wikilink="post:industrial-protocols-notes">工业协议笔记</a>是本篇的早期版本。</p>
+<h2>小结</h2>
+<p>工业通信的选型顺序是：先确定周期与抖动上界，再确定拓扑与冗余，最后才考虑带宽。IT/OT 融合是在 L2 与 L3 之间建立缓冲与信息模型，而不是把 OT 网络接入 IT 网络。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-machine-vision-calibration-inspection.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业机器视觉、标定与精密检测</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-robot-smart-manufacturing-panorama.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业机器人与智能制造技术全景</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-protocols-it-ot-convergence">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

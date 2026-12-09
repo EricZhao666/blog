@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。">
+  <title>工业机器人与智能制造技术全景 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-robot-smart-manufacturing-panorama.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业机器人与智能制造技术全景 · Eric's Notebook">
+  <meta property="og:description" content="从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-robot-smart-manufacturing-panorama.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业机器人与智能制造技术全景 · Eric's Notebook">
+  <meta name="twitter:description" content="从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业机器人与智能制造技术全景","description":"从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。","datePublished":"2026-12-08","dateModified":"2026-12-08","inLanguage":"zh-CN","keywords":"工业机器人, 智能制造, 全景, 产线集成, OEE","articleSection":"工业机器人与智能制造系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-robot-smart-manufacturing-panorama.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业机器人与智能制造技术全景</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月8日</span>
+          <span class="meta-item">⏱ 5 分钟阅读</span>
+          <span class="meta-item">📚 工业机器人与智能制造系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%9C%BA%E5%99%A8%E4%BA%BA">工业机器人</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a><a class="tag" href="../#/tags/%E5%85%A8%E6%99%AF">全景</a><a class="tag" href="../#/tags/%E4%BA%A7%E7%BA%BF%E9%9B%86%E6%88%90">产线集成</a><a class="tag" href="../#/tags/OEE">OEE</a></div>
+        </div>
+        <p class="course-notes-summary">从 ISA-95 分层、机器人工作站节拍与 OEE 出发，梳理工业机器人、PLC、工业通信、机器视觉、智能物流、调度、数字孪生与工业 AI 的技术全景与选型顺序。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+<p>工业机器人不是"会动的手臂"，而是一条由设备、控制器、网络、调度与信息系统共同支撑的生产系统。本系列是 R6 的开篇：先给出智能制造体系的分层与关键量，再逐篇展开工作站集成、PLC 与状态机、工业通信、机器视觉、缺陷检测、AGV/AMR、生产调度、数字孪生、预测性维护与闭环优化，最后用一个可复现的联合仿真案例收尾。</p>
+<h2>从 ISA-95 分层看智能制造</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>对象</th>
+<th>典型系统</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L4 企业</td>
+<td>订单、计划</td>
+<td>ERP</td>
+<td>做什么、做多少、何时交付</td>
+</tr>
+<tr>
+<td>L3 制造执行</td>
+<td>工单、批次、追溯</td>
+<td>MES / MOM</td>
+<td>派工、物料、质量、设备状态</td>
+</tr>
+<tr>
+<td>L2 监督控制</td>
+<td>产线、单元</td>
+<td>SCADA、HMI、调度器</td>
+<td>实时监控、配方、报警、KPI</td>
+</tr>
+<tr>
+<td>L1 控制</td>
+<td>回路、轴、逻辑</td>
+<td>PLC、DCS、机器人控制器</td>
+<td>周期性、确定性、安全联锁</td>
+</tr>
+<tr>
+<td>L0 现场设备</td>
+<td>传感器、执行器、驱动</td>
+<td>伺服、变频器、IO-Link、相机</td>
+<td>采样、延迟、噪声、故障</td>
+</tr>
+</tbody></table></div>
+<p>工业机器人横跨 L1 与 L2：它的控制器在 L1 完成伺服与插补，工作站 PLC 在 L1/L2 完成联锁与上下料协调，MES 在 L3 读取节拍与质量结果。R6 的其余文章基本沿着这张表自下而上展开。</p>
+<h2>三个贯穿全系列的基本量</h2>
+<pre><code class="language-text">节拍 (cycle time)   T_c = 单件在瓶颈工位的平均占用时间（含换型与等待分摊）
+产能 (throughput)   TH  = 合格品数 / 有效生产时间
+OEE                 = 可用率 A × 性能率 P × 合格率 Q
+Little 定律         W = TH × CT    （在制品 = 吞吐 × 平均流程时间）
+</code></pre>
+<p>OEE 把"设备停了""变慢了""做废了"分开，是对产线最常用的分解；但它不是物理定律，分母中的理想节拍与计划时间一旦定义不一致，OEE 就失去可比性。Little 定律则告诉我们：在吞吐不变的前提下，想降低在制品只能缩短流程时间，这正是调度与物流优化在做的事。</p>
+<h2>机器人工作站的节拍预算</h2>
+<p>一个机器人工作站由机器人、末端执行器、工装夹具、安全围栏或区域扫描、PLC 与 HMI 组成。它的节拍可以写成：</p>
+<pre><code class="language-text">T_station = max(T_robot, T_process, T_fixture) + T_handshake + T_scrap_allow
+T_robot   = T_approach + T_pick + T_move + T_place + T_retreat
+</code></pre>
+<p>工程上先用机器人厂商的速度与加速度上界做粗略估计，再用离线编程或现场空跑实测修正。若 <code>T_robot</code> 比工艺时间长，机器人就是瓶颈，此时增加缓存或增加机器人比提高工艺速度更有效。第 2 篇会把这个预算拆到末端执行器与工件接口。</p>
+<h2>用 Python 做一个 OEE 与节拍分解</h2>
+<pre><code class="language-python">def oee(planned_s, downtime_s, ideal_cycle_s, total_count, good_count):
+    run_s = planned_s - downtime_s
+    a = run_s / planned_s
+    p = (ideal_cycle_s * total_count) / run_s
+    q = good_count / total_count
+    return {'availability': a, 'performance': p, 'quality': q, 'oee': a * p * q}
+
+# 一个班次 8 h，停机 40 min，理想节拍 60 s，产出 380 件其中 361 件合格
+print(oee(8 * 3600, 40 * 60, 60.0, 380, 361))
+# availability 0.917, performance 0.792, quality 0.950, oee 0.690
+</code></pre>
+<p>这段代码只做算术，但它暴露了 OEE 的关键约定：<code>performance</code> 的分母是实际运行时间，<code>ideal_cycle_s</code> 必须来自工艺文件而不是观测值，否则 OEE 会被"自己定义自己"。</p>
+<h2>工程限制与故障模式</h2>
+<ul>
+<li><strong>节拍漂移</strong>：机器人轨迹在空载与满载下的跟踪误差不同，标称节拍通常偏乐观。</li>
+<li><strong>单点故障</strong>：没有缓存的串联工作站中任一设备停机即全线停机；缓存容量是可用率的杠杆。</li>
+<li><strong>数据孤岛</strong>：L1 数据不进入 L3 时，OEE 只能靠人工抄表，粒度与可信度都受限。</li>
+<li><strong>安全边界</strong>：协作机器人的"安全"取决于应用（工件、速度、接触点），不是机器人型号本身。涉及功能安全的决策必须依据风险评估与适用标准（如 ISO 10218、ISO/TS 15066）并由有资质的工程师完成，本站的教学代码不是安全实现。</li>
+</ul>
+<h2>方法与装备的对比</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>适用场景</th>
+<th>优势</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>专用自动化（凸轮或气动）</td>
+<td>单一品种、超高节拍</td>
+<td>节拍极快、成本低</td>
+<td>换型几乎不可能</td>
+</tr>
+<tr>
+<td>传统工业机器人工作站</td>
+<td>中大批量、多工位</td>
+<td>节拍快、精度高、可换程序</td>
+<td>需要围栏与安全设计</td>
+</tr>
+<tr>
+<td>协作机器人单元</td>
+<td>小批量、人机混线</td>
+<td>部署灵活、围栏少</td>
+<td>节拍与负载受限，仍需风险评估</td>
+</tr>
+<tr>
+<td>人工工位</td>
+<td>复杂装配、低产量</td>
+<td>柔性最高</td>
+<td>一致性与节拍依赖培训</td>
+</tr>
+</tbody></table></div>
+<p>选型顺序是：先确认节拍与质量需求，再确认换型频率，最后才比较机器人本体参数。<a href="../#/papers?kind=paper&amp;target=pub-brogardh-robot-control-2007">Brogårdh 2007</a> 从工业界视角说明了机器人控制从运动控制到集成接口的演进；<a href="../#/papers?kind=paper&amp;target=pub-monostori-ai-manufacturing-2003">Monostori 2003</a> 系统综述了 AI 与机器学习如何应对制造中的复杂性、变化与不确定性。</p>
+<h2>与 R1–R5 的关联</h2>
+<ul>
+<li><a href="../posts/robotics-embodied-ai-panorama.html" class="wikilink" data-wikilink="post:robotics-embodied-ai-panorama">机器人与具身智能全景</a>给出机器人系统的六层结构，本篇的 L0–L4 是其工业版本。</li>
+<li><a href="../posts/smart-production-line.html" class="wikilink" data-wikilink="post:smart-production-line">智能产线</a>与<a href="../posts/industrial-protocols-notes.html" class="wikilink" data-wikilink="post:industrial-protocols-notes">工业协议笔记</a>是早期笔记，本系列在其基础上补全公式与工程约束。</li>
+<li>站内实验室 <a href="../#/lab/oee-analysis">OEE 分析</a>可以交互验证本篇的 OEE 分解。</li>
+</ul>
+<h2>小结</h2>
+<p>智能制造不是单项技术，而是把 L0 的确定性采样、L1 的确定性控制、L2 的调度与 L3 的执行串成闭环，并让每一层的量（节拍、缓存、等待、合格率）可被定义、测量与优化。后续各篇都会回到 OEE 与 Little 定律这两个锚点。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-protocols-it-ot-convergence.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业通信协议与 IT/OT 融合</span></a>
+      <a class="post-nav-item post-nav-next" href="plc-state-machine-industrial-control.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">PLC、状态机与工业控制系统</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-robot-smart-manufacturing-panorama">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -141,3 +141,6 @@ client.disconnect()
 ```
 
 实际项目中，我的做法是用一个**边缘网关**，把底层各种协议（Modbus、Profinet、OPC UA）统一转成 OPC UA 对上，这样 MES 和数据平台只需要对接一个协议。
+
+## 工业协议体系延伸
+协议在时间预算与 IT/OT 分层中的位置，见[[post:industrial-protocols-it-ot-convergence|工业通信协议与 IT/OT 融合]]。
