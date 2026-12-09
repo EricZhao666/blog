@@ -104,6 +104,20 @@ async function articleStats(page) {
   });
 }
 
+// 等待“确认新版本 → 自动刷新 → 新文档已渲染”完成。
+// 必须同时校验 POSTS 数量：仅看到 sessionStorage 守卫或 article 暂时为空会把
+// “刷新已安排但尚未执行”误当成完成（CI 较快时曾触发）。
+async function waitForReloadedPost(page, expectedCount, timeout = 22000) {
+  await page.waitForFunction(expected => {
+    const article = document.querySelector('article.article-detail');
+    const posts = (typeof POSTS !== 'undefined') ? POSTS : [];
+    return !!sessionStorage.getItem('m2c-version-reload') &&
+      !!article &&
+      article.querySelectorAll('.wikilink-unresolved').length === 0 &&
+      posts.length === expected;
+  }, expectedCount, { timeout });
+}
+
 async function main() {
   const browser = await chromium.launch({ channel });
   const ids = postIds();
@@ -243,11 +257,7 @@ async function main() {
         // 部署端 POSTS 更新后，下一次有界确认触发单次刷新
         serveCurrent = true;
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-        await page.waitForFunction(() => {
-          const article = document.querySelector('article.article-detail');
-          return !!sessionStorage.getItem('m2c-version-reload') &&
-            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
-        }, null, { timeout: 15000 });
+        await waitForReloadedPost(page, ids.length);
         assert.ok(dataCalls >= 3, '刷新前必须先向部署端确认 POSTS');
         assert.ok(loads >= 1 && loads <= 2, '旧 POSTS 与新正文应至多刷新一次，实际 ' + loads);
         assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', '版本刷新不得删除用户个人数据');
@@ -406,11 +416,7 @@ async function main() {
         delete state.overrides['/js/data.js'];
         delete state.overrides['/data/content-links.json'];
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-        await page.waitForFunction(() => {
-          const article = document.querySelector('article.article-detail');
-          return !!sessionStorage.getItem('m2c-version-reload') &&
-            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
-        }, null, { timeout: 20000 });
+        await waitForReloadedPost(page, ids.length, 20000);
         assert.equal(loads, 2, '确认部署端存在目标后应只刷新一次');
         assert.equal((await articleStats(page)).unresolved, 0, '刷新后旧 POSTS + 旧图谱 + 新正文应全部解析');
         pass('D1 旧 POSTS + 旧图谱 + 新正文：确认部署版本后单次恢复');
@@ -439,11 +445,7 @@ async function main() {
         // 页面保持打开，部署资产整体更新
         delete state.overrides['/js/data.js'];
         delete state.overrides['/data/content-links.json'];
-        await page.waitForFunction(() => {
-          const article = document.querySelector('article.article-detail');
-          return !!sessionStorage.getItem('m2c-version-reload') &&
-            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
-        }, null, { timeout: 22000 });
+        await waitForReloadedPost(page, ids.length);
         assert.equal(loads, 2, '部署更新应被一次有界重试发现并只刷新一次');
         pass('长时间打开旧页面期间更新部署：有界重试后单次恢复');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
@@ -472,11 +474,7 @@ async function main() {
         delete state.overrides['/js/data.js'];
         delete state.overrides['/data/content-links.json'];
         context.setOffline(false);        // 真实 online 事件；测试不主动 reload
-        await page.waitForFunction(() => {
-          const article = document.querySelector('article.article-detail');
-          return !!sessionStorage.getItem('m2c-version-reload') &&
-            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
-        }, null, { timeout: 22000 });
+        await waitForReloadedPost(page, ids.length);
         assert.equal(loads, 2, '离线转在线后应只恢复刷新一次');
         pass('D2 离线转在线：online 事件有界复核并恢复，无手动 reload');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
@@ -540,11 +538,7 @@ async function main() {
         await page.goto(origin + '#/post/' + legacyPostId, { waitUntil: 'domcontentloaded' });
         await waitApp(page);
         await page.waitForSelector('article.article-detail', { timeout: 15000 });
-        await page.waitForFunction(() => {
-          const article = document.querySelector('article.article-detail');
-          return !!sessionStorage.getItem('m2c-version-reload') &&
-            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
-        }, null, { timeout: 22000 });
+        await waitForReloadedPost(page, ids.length);
         assert.equal(loads, 2, '两次不同超前版本应最多刷新一次，实际 ' + loads);
         assert.ok(dataCalls >= 2 && indexCalls >= 3, '刷新前必须重取索引并向部署端确认 POSTS');
         await page.waitForTimeout(1500);
@@ -662,11 +656,7 @@ async function main() {
         // 部署端 POSTS 更新后，下一次有界确认触发刷新
         delete state.overrides['/js/data.js'];
         await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-        await page.waitForFunction(() => {
-          const article = document.querySelector('article.article-detail');
-          return !!sessionStorage.getItem('m2c-version-reload') &&
-            (!article || article.querySelectorAll('.wikilink-unresolved').length === 0);
-        }, null, { timeout: 22000 });
+        await waitForReloadedPost(page, ids.length);
         assert.equal(loads, 2);
         assert.equal(await page.evaluate(() => localStorage.getItem('m2c-user-data')), 'keep-me', 'localStorage 必须保留');
         const idbValue = await page.evaluate(() => new Promise((resolve, reject) => {
