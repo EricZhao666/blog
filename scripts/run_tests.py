@@ -116,7 +116,7 @@ GROUPS = {
     ],
     'search': [
         'test7', 'test20', 'test39', 'test40', 'test41', 'test42',
-        'search-ux', 'search-interaction',
+        'search-ux', 'search-interaction', 'search-discovery',
     ],
     'content': [
         'test12', 'test13', 'test14', 'test15', 'test17', 'test19',
@@ -132,7 +132,7 @@ GROUPS = {
     'browser': [
         'browser', 'sw-consistency', 'sw-upgrade', 'mobile-notes', 'course-seo',
         'papers-deeplink', 'editor-ux', 'editor-history', 'search-ux',
-        'search-interaction', 'reading-experience', 'image-lightbox',
+        'search-interaction', 'search-discovery', 'reading-experience', 'image-lightbox',
         'ui-refresh', 'performance-accessibility', 'robot-kinematics', 'pid-control',
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
         'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
@@ -276,6 +276,8 @@ TESTS = [
      'desc': 'B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能'},
     {'name': 'search-interaction', 'file': 'tests/browser/search-interaction.spec.js', 'kind': 'browser',
      'desc': 'B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级'},
+    {'name': 'search-discovery', 'file': 'tests/browser/search-discovery.spec.js', 'kind': 'browser',
+     'desc': 'M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时'},
     {'name': 'reading-experience', 'file': 'tests/browser/reading-experience.spec.js', 'kind': 'browser',
      'desc': 'B8D1：真实 Chromium 下目录/进度/复制/移动端/动态高度/深链与 SW'},
     {'name': 'image-lightbox', 'file': 'tests/browser/image-lightbox.spec.js', 'kind': 'browser',

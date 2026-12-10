@@ -1,0 +1,28 @@
+ID,验收维度,测试方法/位置,关键断言,结果,证据
+M3B-01,基线核对,Node 统计 + `python scripts/run_tests.py --list-groups`,"90 文章 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap / 104 套回归与预期一致",PASS,报告第 1 节
+M3B-02,冻结评测集先于实现,`docs/maintenance/m3b-search-discovery/search-eval-set.json`,"58 条 / 11 类，写代码前冻结；期望值按站点内容人工策展，未参考算法输出",PASS,评测集文件
+M3B-03,整改前基线,`tests/browser/search-eval.js --root <origin/main worktree>`,"Top-1 62.1% / Top-3 67.2% / Top-5 70.7%；系列路线实验室 0%",PASS,search-eval-before.json
+M3B-04,ROS2/ROS 2 归一化,search-discovery.spec.js A1 / B1,"`ROS2` 扩展到 `ros 2`；目标文章进入 Top-5 且标题高亮 “ROS 2”",PASS,after-search-ros2-1280.png
+M3B-05,MPC/模型预测控制 归一化,search-discovery.spec.js A2 / B2,"`MPC` 命中《LQR、iLQR、DDP 与模型预测控制》且名次 ≤3",PASS,search-eval-after.json q28
+M3B-06,离线 RL 别名,search-discovery.spec.js A3,"`离线 RL` 扩展出 iql / cql；q38 名次 5 → 2",PASS,报告第 6.2 节
+M3B-07,有界性（无通配 / 无模糊）,search-discovery.spec.js A4–A6,"2 字符拉丁词不扩展；未知词零扩展；单查询扩展 ≤6",PASS,报告第 3.1 节
+M3B-08,精确标题不退化,search-eval.js + search-discovery.spec.js B3,"9 条精确标题 Top-1 100%（整改前后一致）；三条抽样首个结果均为对应 post",PASS,报告第 6.2 节
+M3B-09,别名不越档,`js/app.js` buildSearchResult + 全量评测,"别名派生命中不加 bonus；非精确标题 bonus 封顶 900；名次下降查询 0 条",PASS,报告第 3.2 / 6.2 节
+M3B-10,技术系列入口,search-discovery.spec.js B5–B8,"系列查询出现面板，`#/tech/series/motion` 点击后渲染 `.tn-page` 且文章链接 > 0",PASS,after-search-series-1280.png
+M3B-11,学习路线入口,search-discovery.spec.js B9,"`路线 A` 面板首项 `#/tech/route/fundamentals`",PASS,search-eval-after.json q50
+M3B-12,实验室入口,search-discovery.spec.js B10,"`手眼标定` 给出 `#/lab/hand-eye-calibration`",PASS,after-search-handeye-390.png
+M3B-13,入口无死链（动态增删）,search-discovery.spec.js A9–A10,"删除系列后不再生成入口；无模型时零入口",PASS,报告第 4.2 节
+M3B-14,局部索引失败降级,search-discovery.spec.js B22–B24,"注入 `js/tech-navigation.js` 500：四类结果仍在、状态条 5/5、面板为空、给出降级提示、无脚本错误",PASS,报告第 4.3 节
+M3B-15,无结果查询不被硬凑,search-discovery.spec.js B12,"面板为空 + “找到 0 条” + 空状态",PASS,search-eval-after.json q57–q58
+M3B-16,筛选语义不变,search-discovery.spec.js B13–B14 + search-interaction A2/A3,"仍 5 个筛选按钮；筛选时面板隐藏、分组数 1；切回全部恢复",PASS,search-interaction 56/56
+M3B-17,类型标识与系列归属,search-discovery.spec.js B17–B18,"出现文章/课程/论文/资料徽标；系列文章带 `#/tech/series/*` 徽标链接",PASS,after-search-ros2-1280.png
+M3B-18,XSS 防护,search-ux U6/U6b/U6c + search-discovery B15–B16,"恶意查询不创建元素、不执行脚本、文本被转义",PASS,search-ux 30/30
+M3B-19,键盘与选中契约,search-discovery B19–B20 + search-interaction A17–A19,"↓ 选中含技术入口的任意结果并同步 aria；Enter 打开同一 data-href",PASS,search-interaction 56/56
+M3B-20,移动端无溢出,search-discovery B25 + search-interaction D390/D375,"390px scrollWidth == clientWidth 且面板可见",PASS,after-search-handeye-390.png
+M3B-21,查询耗时,`tests/browser/search-perf`（临时脚本）+ search-discovery B26/B27,"单次最坏 2.2ms（ROS2）；50 次四查询 < 800ms；120 字符查询 < 500ms",PASS,报告第 7.1 节
+M3B-22,异步竞态与快速输入,search-ux U10 + search-interaction A20–A22,"只显示最新查询结果，输入框不被重建",PASS,search-ux 30/30
+M3B-23,旧 hash / 深链 / SEO / RSS,search-ux U7/U8/U9 + tech-navigation + content 组,"论文/资料持久 ID；前进后退恢复；静态页与 sitemap 数量不变",PASS,报告第 7.2 节
+M3B-24,SW 契约,sw-consistency 37/37 + sw-upgrade 25/25 + browser 37/37,"`CACHE_VERSION` 2026-12-10-3；新旧版本切换、离线、容量淘汰正常；新脚本在 OPTIONAL_CORE",PASS,报告第 7.2 节
+M3B-25,评测前后对照,search-eval.js before/after,"Top-1 62.1%→89.7%；Top-3 67.2%→98.3%；Top-5 70.7%→100%；提升 19 条、下降 0 条",PASS,search-eval-before/after.json
+M3B-26,新增专项回归并注册,`scripts/run_tests.py` + search-discovery.spec.js,"40 项全 PASS；正式回归 104 → 105 套",PASS,报告第 8 节
+M3B-27,全量正式回归,代码冻结后单次 `python scripts/run_tests.py`,"105 套全 PASS（1256.5s；报告 tests/reports/m3b-full.md）",PASS,PR CI 链接

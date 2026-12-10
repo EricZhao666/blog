@@ -1,0 +1,98 @@
+{
+  "version": "M3B-SEARCH-EVAL-1",
+  "frozenAt": "2026-12-10",
+  "authoring": "人工策展：先按站点内容（文章标题、论文标题、课程、技术导航定义、实验室标题）确定正确答案，再冻结此文件；预期集合不参考搜索算法实际返回结果。",
+  "hitRule": "Top-k 命中 = 期望集合中任一稳定 ID 出现在合并排序（discovery + 四类结果，按 score 降序、类型序、order、id 升序）的前 k 位。空期望集合 = 排序结果为空才算命中（Top-1/3/5 同时记命中或同时记未命中）。",
+  "idScheme": {
+    "post": "post:<post.id>",
+    "course": "course:<course.id>",
+    "paper": "paper:<paper.id>",
+    "material": "material:<material.id>",
+    "series": "series:<slug>",
+    "route": "route:<slug>",
+    "lab": "lab:<slug>"
+  },
+  "categories": [
+    { "key": "exact-post-title", "label": "精确文章标题", "note": "整条标题查询：Top-1 必须命中，任何整改都不得退化" },
+    { "key": "post-title-fragment", "label": "文章标题片段", "note": "标题内的技术短语" },
+    { "key": "zh-term", "label": "中文技术词" },
+    { "key": "en-term", "label": "英文技术词" },
+    { "key": "abbrev", "label": "缩写 / 别名归一化", "note": "ROS2、VLA、MPC、SLAM、AGV/RGV、OEE、PLC" },
+    { "key": "mixed", "label": "中英混合查询" },
+    { "key": "paper-title", "label": "论文标题", "note": "论文深链必须是持久 ID" },
+    { "key": "series", "label": "技术系列", "note": "M3A 六系列 + 扩展系列" },
+    { "key": "route", "label": "学习路线" },
+    { "key": "lab", "label": "交互实验室" },
+    { "key": "no-result", "label": "无结果查询", "note": "必须稳定返回空结果，不能靠模糊扩展硬凑" }
+  ],
+  "queries": [
+    { "id": "q01", "category": "exact-post-title", "query": "机器人运动规划与控制技术全景", "expect": ["post:robot-motion-planning-control-panorama"] },
+    { "id": "q02", "category": "exact-post-title", "query": "SO(3)、SE(3)、李群李代数与机器人空间运动学", "expect": ["post:robot-lie-groups-se3-kinematics"] },
+    { "id": "q03", "category": "exact-post-title", "query": "ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action", "expect": ["post:ros2-dds-qos-communication"] },
+    { "id": "q04", "category": "exact-post-title", "query": "IQL、CQL 与离线机器人强化学习", "expect": ["post:iql-cql-offline-robot-rl"] },
+    { "id": "q05", "category": "exact-post-title", "query": "AGV、AMR 与工厂智能物流", "expect": ["post:agv-amr-factory-logistics"] },
+    { "id": "q06", "category": "exact-post-title", "query": "PLC、状态机与工业控制系统", "expect": ["post:plc-state-machine-industrial-control"] },
+    { "id": "q07", "category": "exact-post-title", "query": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定", "expect": ["post:visual-grasping-graspnet-anygrasp-hand-eye"] },
+    { "id": "q08", "category": "exact-post-title", "query": "Diffusion Policy 的数学原理与训练实现", "expect": ["post:diffusion-policy-training"] },
+    { "id": "q09", "category": "exact-post-title", "query": "Nav2、行为树、移动机器人定位导航与任务执行", "expect": ["post:nav2-behavior-tree-navigation"] },
+
+    { "id": "q10", "category": "post-title-fragment", "query": "李群李代数", "expect": ["post:robot-lie-groups-se3-kinematics"] },
+    { "id": "q11", "category": "post-title-fragment", "query": "行为树", "expect": ["post:nav2-behavior-tree-navigation"] },
+    { "id": "q12", "category": "post-title-fragment", "query": "缺陷检测", "expect": ["post:industrial-ai-defect-detection-quality-prediction"] },
+    { "id": "q13", "category": "post-title-fragment", "query": "预测性维护", "expect": ["post:equipment-health-fault-diagnosis-predictive-maintenance"] },
+    { "id": "q14", "category": "post-title-fragment", "query": "数字孪生", "expect": ["post:industrial-digital-twin-discrete-event-simulation", "post:digital-twin-manufacturing"] },
+    { "id": "q15", "category": "post-title-fragment", "query": "抓取检测", "expect": ["post:planar-grasp-detection-ggcnn-grconvnet"] },
+
+    { "id": "q16", "category": "zh-term", "query": "具身智能", "expect": ["post:robotics-embodied-ai-panorama", "post:embodied-ai-notes", "post:world-models-and-world-action-models"] },
+    { "id": "q17", "category": "zh-term", "query": "轨迹规划", "expect": ["post:arm-trajectory-planning"] },
+    { "id": "q18", "category": "zh-term", "query": "力控", "expect": ["post:robot-operational-space-impedance-control", "post:force-compliance-control"] },
+    { "id": "q19", "category": "zh-term", "query": "生产调度", "expect": ["post:production-scheduling-resource-allocation"] },
+    { "id": "q20", "category": "zh-term", "query": "相机标定", "expect": ["post:camera-model-calibration-geometry", "post:industrial-machine-vision-calibration-inspection"] },
+    { "id": "q21", "category": "zh-term", "query": "手眼标定", "expect": ["post:visual-grasping-graspnet-anygrasp-hand-eye", "post:industrial-machine-vision-calibration-inspection", "lab:hand-eye-calibration"] },
+
+    { "id": "q22", "category": "en-term", "query": "Diffusion Policy", "expect": ["post:diffusion-policy-training", "paper:pub-diffusion-policy-2023"] },
+    { "id": "q23", "category": "en-term", "query": "MoveIt 2", "expect": ["post:moveit2-planning-scene-execution"] },
+    { "id": "q24", "category": "en-term", "query": "Nav2", "expect": ["post:nav2-behavior-tree-navigation"] },
+    { "id": "q25", "category": "en-term", "query": "Sim-to-Real", "expect": ["post:sim-to-real-randomization-system-identification"] },
+
+    { "id": "q26", "category": "abbrev", "query": "ROS2", "expect": ["post:ros2-dds-qos-communication"] },
+    { "id": "q27", "category": "abbrev", "query": "VLA", "expect": ["post:vla-evolution-rt1-to-pi07", "post:vla-architecture-vision-llm-action-head", "post:vla-pretraining-posttraining-finetuning", "post:vla-model-intro"] },
+    { "id": "q28", "category": "abbrev", "query": "MPC", "expect": ["post:robot-lqr-ilqr-ddp-mpc"] },
+    { "id": "q29", "category": "abbrev", "query": "SLAM", "expect": ["post:slam-overview-filtering-to-graph", "series:slam"] },
+    { "id": "q30", "category": "abbrev", "query": "AGV", "expect": ["post:agv-amr-factory-logistics", "lab:agv-scheduling"] },
+    { "id": "q31", "category": "abbrev", "query": "OEE", "expect": ["lab:oee-analysis"] },
+    { "id": "q32", "category": "abbrev", "query": "PLC", "expect": ["post:plc-state-machine-industrial-control"] },
+    { "id": "q33", "category": "abbrev", "query": "RGV", "expect": ["lab:agv-scheduling", "post:agv-amr-factory-logistics"] },
+
+    { "id": "q34", "category": "mixed", "query": "ROS2 DDS QoS", "expect": ["post:ros2-dds-qos-communication"] },
+    { "id": "q35", "category": "mixed", "query": "VLA 微调", "expect": ["post:vla-pretraining-posttraining-finetuning"] },
+    { "id": "q36", "category": "mixed", "query": "AGV 调度", "expect": ["lab:agv-scheduling"] },
+    { "id": "q37", "category": "mixed", "query": "SLAM 视觉惯性", "expect": ["post:orb-slam3-vins-mono-visual-inertial"] },
+    { "id": "q38", "category": "mixed", "query": "离线 RL", "expect": ["post:iql-cql-offline-robot-rl"] },
+
+    { "id": "q39", "category": "paper-title", "query": "ORB-SLAM3", "expect": ["paper:pub-orb-slam3-2020"] },
+    { "id": "q40", "category": "paper-title", "query": "OpenVLA", "expect": ["paper:paper-74"] },
+    { "id": "q41", "category": "paper-title", "query": "SmolVLA", "expect": ["paper:pub-smolvla-2025"] },
+    { "id": "q42", "category": "paper-title", "query": "GraspNet-1Billion", "expect": ["paper:pub-graspnet-1b-2020"] },
+    { "id": "q43", "category": "paper-title", "query": "VGGT-SLAM", "expect": ["paper:pub-vggt-slam-2025"] },
+    { "id": "q44", "category": "paper-title", "query": "Diffusion Policy Visuomotor", "expect": ["paper:pub-diffusion-policy-2023"] },
+
+    { "id": "q45", "category": "series", "query": "机器人与具身智能系列", "expect": ["series:embodied"] },
+    { "id": "q46", "category": "series", "query": "SLAM 技术系列", "expect": ["series:slam"] },
+    { "id": "q47", "category": "series", "query": "机器人软件工程与仿真系列", "expect": ["series:software"] },
+    { "id": "q48", "category": "series", "query": "强化学习系列", "expect": ["series:rl"] },
+    { "id": "q49", "category": "series", "query": "工业机器人与智能制造系列", "expect": ["series:industrial"] },
+
+    { "id": "q50", "category": "route", "query": "路线 A", "expect": ["route:fundamentals"] },
+    { "id": "q51", "category": "route", "query": "具身智能与机器人学习路线", "expect": ["route:embodied-learning"] },
+    { "id": "q52", "category": "route", "query": "工业机器人与智能制造工程路线", "expect": ["route:industrial"] },
+
+    { "id": "q53", "category": "lab", "query": "卡尔曼滤波", "expect": ["lab:kalman-filter"] },
+    { "id": "q54", "category": "lab", "query": "OEE 实验室", "expect": ["lab:oee-analysis"] },
+    { "id": "q55", "category": "lab", "query": "路径规划实验室", "expect": ["lab:path-planning"] },
+    { "id": "q56", "category": "lab", "query": "运动轨迹规划实验室", "expect": ["lab:motion-profile"] },
+
+    { "id": "q57", "category": "no-result", "query": "量子退火芯片封装", "expect": [] },
+    { "id": "q58", "category": "no-result", "query": "母猪产后护理", "expect": [] }
+  ]
+}

@@ -17,6 +17,7 @@
 | [js/papers.js](../../js/papers.js)、[js/codefiles.js](../../js/codefiles.js)、[js/projects.js](../../js/projects.js) | 论文/学习资料（212 篇 / 74 份）、代码库（6 个 / 7799 文件）、工程项目（6 个） |
 | [js/knowledge.js](../../js/knowledge.js)、[js/learning-stats.js](../../js/learning-stats.js) | 本地知识管理（IndexedDB 主存储，不可用时降级至内存；`localStorage` 用于同步通知回退与会话偏好等机制；收藏/待读/历史/导入导出） |
 | [js/tech-navigation.js](../../js/tech-navigation.js) | 技术导航编排与渲染（R1–R6 系列、三条学习路线、论文/案例入口）；只读进度由 `app.js` 填充，不写 IndexedDB |
+| [js/search-discovery.js](../../js/search-discovery.js) | 搜索侧受控别名表（19 组 / 71 写法）与技术入口派生（系列 / 路线 / 实验室）；纯数据、无 DOM 依赖，可在 Node 里单测 |
 | [js/related.js](../../js/related.js)、[js/knowledge-graph.js](../../js/knowledge-graph.js)、[js/graph-demo.js](../../js/graph-demo.js) | 相关推荐与知识图谱 |
 | 九大工程实验室（`js/*`） | 纯计算模块 + 独立 UI 模块（按需加载） |
 | [sw.js](../../sw.js) | Service Worker 离线缓存与版本切换 |
@@ -58,6 +59,7 @@
 - **相关推荐（`js/related.js`）**：结合显式内链（最高权重）、同系列、同标签、同分类与标题相似度，支持跨内容类型推荐，排除当前页自身并保持确定性排序。
 - **知识图谱（`js/knowledge-graph.js`）**：区分显式边（`explicit`）、系列边（`series`）与推断关联，避免将统计/标签共现误标为显式知识依赖。
 - **技术导航（`js/tech-navigation.js`）**：`CORE_SERIES` / `ROUTES` 只保存定位文案与策展 ID；系列、文章数量、顺序、全景、案例与论文入口全部由 `POSTS` 和 `data/content-links.json` 运行时推导。阅读进度只读复用 `Knowledge.list({type:'post'})`，不得在导航页调用任何写入接口。
+- **搜索与内容发现（`js/search-discovery.js` + `js/app.js`）**：`collectSearchResults` 是唯一聚合入口，四类结果（文章 / 课程 / 论文 / 学习资料）之外增加 `series` / `route` / `lab` 只读入口；别名只补召回、不产生 `TITLE_EXACT`、不参与 bonus，分档仍由 `SEARCH_RANK` 决定。新增或删除系列 / 路线 / 实验室后入口自动跟随运行时模型，不维护第二份索引；技术导航脚本加载失败只降级面板，不阻塞四类搜索。
 
 ---
 
