@@ -275,6 +275,7 @@ function setMeta(title, desc) {
 }
 
 const STATIC_META = {
+  '/tech': ['技术导航', 'R1–R6 六个机器人技术系列与三条系统化学习路线的统一入口'],
   '/courses': ['课程笔记', '香港大学与本科阶段课程的核心笔记，按学科方向整理'],
   '/papers': ['论文与学习资料', '机器人、具身智能、控制与制造方向的论文与课件收藏'],
   '/code': ['代码与文件库', '项目代码、部署脚本与工程文件的整理'],
@@ -346,6 +347,22 @@ function updateMetaForRoute(hash) {
     const statsView = kmTabFromHash(hash) === 'stats';
     setMeta(statsView ? '学习统计' : '知识库',
       statsView ? '本地学习统计：浏览、收藏、分类与技术方向分布' : '收藏、待读、浏览历史与继续阅读');
+    setCanonical(null);
+    return;
+  }
+  if (hash.indexOf('/tech') === 0 && _techModel && typeof TechNavigation !== 'undefined') {
+    // 技术导航：系列/路线详情使用动态标题；未知子路径仍回落到页面标题，
+    // 不声明任何新的静态 canonical（本轮不扩展 SEO 架构）。
+    const parsed = TechNavigation.parseHash(hash);
+    if (parsed.kind === 'series' && _techModel.bySlug[parsed.slug]) {
+      const s = _techModel.bySlug[parsed.slug];
+      setMeta(s.code + ' · ' + s.name, s.positioning);
+    } else if (parsed.kind === 'route' && _techModel.routeBySlug[parsed.slug]) {
+      const r = _techModel.routeBySlug[parsed.slug];
+      setMeta(r.title, r.goal);
+    } else {
+      setMeta('技术导航', 'R1–R6 六个机器人技术系列与三条系统化学习路线的统一入口');
+    }
     setCanonical(null);
     return;
   }
@@ -554,6 +571,7 @@ const DATA_GLOBALS = {
 const _dataPromises = {};
 const _dataFailures = {};   // key -> 加载失败次数（>0 时重试用带 cache-buster 的 URL）
 let _routeToken = 0;
+let _techModel = null;      // 技术导航当前模型（只用于只读进度填充与动态标题）
 
 // 顶层 const 不会挂到 window 上，用 eval 检测同名全局绑定是否存在
 function dataReady(key) {
@@ -615,6 +633,26 @@ function loadPidLab() {
       return false;
     });
   return _pidLabPromise;
+}
+
+// M3A：技术导航模块按需加载（只含编排与渲染，不复制文章库）。
+// 与实验脚本相同契约：缓存 Promise；失败清除以便重试，不阻塞首屏。
+let _techNavPromise = null;
+function loadTechNav() {
+  if (window.TechNavigation) return Promise.resolve(true);
+  if (_techNavPromise) return _techNavPromise;
+  _techNavPromise = loadScriptOnce('js/tech-navigation.js')
+    .then(function () {
+      const ok = !!window.TechNavigation;
+      if (!ok) _techNavPromise = null;
+      return ok;
+    })
+    .catch(function (err) {
+      console.warn('技术导航脚本加载失败:', err && err.message);
+      _techNavPromise = null;
+      return false;
+    });
+  return _techNavPromise;
 }
 
 // Batch 9C-1C：OEE 实验室脚本按需加载（数学模块 → UI 模块，顺序注入）。
@@ -1029,13 +1067,17 @@ function loadContentLinksIndex() {
 
 // 离线期间形成的版本矛盾：恢复联网后做一次有界复核（先重取索引，再确认部署 POSTS）。
 // 不依赖用户手动刷新页面；已有明确目标时必须在部署端确认存在才允许刷新。
+// M2C-R2：复核额度只在“确实存在版本矛盾、真的要复核”时才扣减 —— 先做全部资格检查，
+// 再累加 _onlineRecheckCount，避免无异常的断网抖动把两次额度白耗掉，
+// 导致真正出现新文章引用时已经没有复核机会。
 function recheckVersionAfterOnline() {
   if (_versionReloadScheduled) return;
   if (_onlineRecheckCount >= 2) return;   // 网络反复抖动也只复核两次，避免请求环
-  _onlineRecheckCount++;
   const relation = _contentLinksIndex ? contentLinksRelation(_contentLinksIndex) : 'missing';
+  // 没有未解析引用、索引也没有超前：本次重连无版本矛盾，不消耗额度。
   if (!hasUnresolvedPosts() && relation !== 'index-ahead') return;
   if (_versionProbeAttempts >= 3) return;
+  _onlineRecheckCount++;                  // 资格检查全部通过、即将真正复核时才计数
   _contentLinksRefreshAttempted = false;
   _versionProbePromise = null;
   const base = _contentLinksIndex;
@@ -7008,6 +7050,106 @@ function isKnowledgeRoute(hash) {
   return hash === '/knowledge' || hash.indexOf('/knowledge?') === 0;
 }
 
+// M3A：技术导航的阅读状态只读填充。
+// 数据只通过 Knowledge.list({type:'post'}) 读取；绝不调用 recordView / setReadState /
+// flushProgress 等写入接口，也不触碰数据库结构或清理记录。
+function techProgressRecords() {
+  if (typeof Knowledge === 'undefined' || !Knowledge || typeof Knowledge.list !== 'function') {
+    return Promise.resolve(null);
+  }
+  try {
+    return Promise.resolve(Knowledge.list({ type: 'post' })).then(function (rows) {
+      return Array.isArray(rows) ? rows : null;
+    }).catch(function () { return null; });
+  } catch (e) {
+    return Promise.resolve(null);
+  }
+}
+
+function tnStatusText(rec) {
+  if (!rec) return '未读';
+  if (rec.readState === 'done') return '已读';
+  if (rec.readState === 'reading') {
+    const pct = Math.max(0, Math.min(100, Math.round((Number(rec.progress) || 0) * 100)));
+    return pct > 0 ? '在读 ' + pct + '%' : '在读';
+  }
+  return '未读';
+}
+
+function fillTechProgress() {
+  const page = document.querySelector('.tn-page');
+  if (!page) return;
+  const token = _routeToken;
+  techProgressRecords().then(function (rows) {
+    if (token !== _routeToken) return;
+    if (!page.isConnected) return;
+    if (rows === null) {
+      page.querySelectorAll('[data-tn-series-progress], [data-tn-route-progress]').forEach(function (el) {
+        const txt = el.querySelector('.tn-progress-text');
+        if (txt) txt.textContent = '本地阅读进度暂不可用';
+        el.setAttribute('data-tn-progress-state', 'unavailable');
+      });
+      page.querySelectorAll('[data-tn-post]').forEach(function (el) {
+        const st = el.querySelector('[data-tn-status]');
+        if (st) {
+          st.textContent = '—';
+          st.className = 'tn-status';
+          st.title = '本地阅读进度暂不可用';
+        }
+      });
+      return;
+    }
+
+    const map = new Map();
+    rows.forEach(function (r) {
+      if (r && r.type === 'post' && r.refId) map.set(String(r.refId), r);
+    });
+
+    function setBlock(el, ids) {
+      const total = Number(el.getAttribute('data-tn-series-total') || el.getAttribute('data-tn-route-total') || 0);
+      let done = 0, reading = 0;
+      ids.forEach(function (id) {
+        const rec = map.get(String(id));
+        if (!rec) return;
+        if (rec.readState === 'done') done++;
+        else if (rec.readState === 'reading') reading++;
+      });
+      const txt = el.querySelector('.tn-progress-text');
+      if (txt) {
+        txt.textContent = '已读 ' + done + ' / ' + total + (reading ? ' · 在读 ' + reading : '') + (total && done >= total ? ' · 已完成' : '');
+      }
+      const track = el.querySelector('.tn-progress-track');
+      const bar = el.querySelector('.tn-progress-bar');
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      if (track) track.setAttribute('aria-valuenow', String(done));
+      if (bar) bar.style.width = pct + '%';
+      el.setAttribute('data-tn-progress-state', 'ready');
+    }
+
+    page.querySelectorAll('[data-tn-series-progress]').forEach(function (el) {
+      const slug = el.getAttribute('data-tn-series-progress');
+      const s = _techModel && _techModel.bySlug[slug];
+      if (s) setBlock(el, s.articles.map(function (a) { return a.id; }));
+    });
+    page.querySelectorAll('[data-tn-route-progress]').forEach(function (el) {
+      const slug = el.getAttribute('data-tn-route-progress');
+      const r = _techModel && _techModel.routeBySlug[slug];
+      if (r) setBlock(el, r.uniqueIds || []);
+    });
+
+    page.querySelectorAll('[data-tn-post]').forEach(function (el) {
+      const id = el.getAttribute('data-tn-post');
+      const rec = map.get(String(id));
+      const st = el.querySelector('[data-tn-status]');
+      if (!st) return;
+      const label = tnStatusText(rec);
+      st.textContent = label;
+      st.className = 'tn-status ' + (rec && rec.readState === 'done' ? 'tn-status-done' : rec && rec.readState === 'reading' ? 'tn-status-reading' : 'tn-status-none');
+      st.setAttribute('aria-label', '阅读状态：' + label);
+    });
+  });
+}
+
 function kmTabFromHash(hash) {
   const m = /[?&]tab=([a-z]+)/.exec(hash || '');
   const key = m ? m[1] : 'continue';
@@ -8404,6 +8546,9 @@ async function router() {
     if (route === '/tags' && hash.startsWith('/tags')) {
       link.classList.add('active');
     }
+    if (route === '/tech' && hash.startsWith('/tech')) {
+      link.classList.add('active');
+    }
     if (route === '/courses' && (hash.startsWith('/courses') || hash.startsWith('/course'))) {
       link.classList.add('active');
     }
@@ -8464,6 +8609,27 @@ async function router() {
       // Batch 9B-2：全站知识图谱（脚本/索引按需加载，退出路由时由 router 统一清理）
       app.innerHTML = renderGraphShell();
       initGraphPage(token);
+    } else if (hash === '/tech' || hash.indexOf('/tech?') === 0 || hash.indexOf('/tech/') === 0) {
+      // M3A：技术导航。脚本与引用索引按需加载；索引缺失时仍渲染系列与路线，
+      // 只把论文入口降级为说明，不阻塞阅读。
+      app.innerHTML = renderLoading('技术导航');
+      const navReady = await loadTechNav();
+      if (token !== _routeToken) return;
+      if (!navReady) {
+        app.innerHTML = renderLoadError('技术导航');
+        return;
+      }
+      const parsed = TechNavigation.parseHash(hash);
+      const clIndex = await loadContentLinksIndex();
+      if (token !== _routeToken) return;
+      _techModel = TechNavigation.buildModel(getAllPosts(), clIndex);
+      const page = TechNavigation.renderPage(parsed, _techModel);
+      app.innerHTML = page.html;
+      fillTechProgress();
+      if (parsed.focus === 'papers') {
+        const target = app.querySelector('.tn-papers-section');
+        if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); });
+      }
     } else if (isKnowledgeRoute(hash)) {
       const tab = kmTabFromHash(hash);
       app.innerHTML = renderKnowledgeShell(tab);

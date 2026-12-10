@@ -1,6 +1,6 @@
 # Eric's Notebook 博客架构与维护指南
 
-> 本指南基于当前仓库实际源码（基线 `ef6753d` + Batch 9 Final 冻结修订）编写，面向后续维护与开发。
+> 本指南基于当前仓库实际源码（基线 `9859b7e`，PR #59 合并后 + M3A 技术导航）编写，面向后续维护与开发。
 
 ---
 
@@ -14,8 +14,9 @@
 | [js/data.js](../../js/data.js)、[data/posts/](../../data/posts/) | 文章元数据与按需加载的正文 Markdown（由 `scripts/split_posts.py` / `scripts/build_content.py` 管理） |
 | [data/search-index.json](../../data/search-index.json)、[data/content-links.json](../../data/content-links.json) | 全文搜索语料与构建期内容引用/图谱索引 |
 | [js/courses.js](../../js/courses.js)、[js/course-notes.js](../../js/course-notes.js)、[notes/](../../notes/) | 课程目录（45 门）、笔记数据与预渲染静态笔记 HTML（15 篇） |
-| [js/papers.js](../../js/papers.js)、[js/codefiles.js](../../js/codefiles.js)、[js/projects.js](../../js/projects.js) | 论文/学习资料（32 篇 / 74 份）、代码库（6 个 / 7799 文件）、工程项目（6 个） |
+| [js/papers.js](../../js/papers.js)、[js/codefiles.js](../../js/codefiles.js)、[js/projects.js](../../js/projects.js) | 论文/学习资料（212 篇 / 74 份）、代码库（6 个 / 7799 文件）、工程项目（6 个） |
 | [js/knowledge.js](../../js/knowledge.js)、[js/learning-stats.js](../../js/learning-stats.js) | 本地知识管理（IndexedDB 主存储，不可用时降级至内存；`localStorage` 用于同步通知回退与会话偏好等机制；收藏/待读/历史/导入导出） |
+| [js/tech-navigation.js](../../js/tech-navigation.js) | 技术导航编排与渲染（R1–R6 系列、三条学习路线、论文/案例入口）；只读进度由 `app.js` 填充，不写 IndexedDB |
 | [js/related.js](../../js/related.js)、[js/knowledge-graph.js](../../js/knowledge-graph.js)、[js/graph-demo.js](../../js/graph-demo.js) | 相关推荐与知识图谱 |
 | 九大工程实验室（`js/*`） | 纯计算模块 + 独立 UI 模块（按需加载） |
 | [sw.js](../../sw.js) | Service Worker 离线缓存与版本切换 |
@@ -35,7 +36,7 @@
 
 ## 3. 路由与按需加载
 
-- `js/app.js` 维护 `STATIC_META` 与 hash 路由表（`#/`、`#/post/<id>`、`#/courses`、`#/course/<id>`、`#/papers`、`#/code`、`#/codelib/<id>`、`#/projects`、`#/project/<id>`、`#/knowledge`、`#/graph`、`#/lab`、9 个 `#/lab/*`、`#/about`、`#/links`、`#/tags`、`#/archive`、`#/editor`）。
+- `js/app.js` 维护 `STATIC_META` 与 hash 路由表（`#/`、`#/post/<id>`、`#/courses`、`#/course/<id>`、`#/papers`、`#/code`、`#/codelib/<id>`、`#/projects`、`#/project/<id>`、`#/tech`、`#/tech/series/<slug>`、`#/tech/route/<slug>`、`#/knowledge`、`#/graph`、`#/lab`、9 个 `#/lab/*`、`#/about`、`#/links`、`#/tags`、`#/archive`、`#/editor`）。
 - **防串页契约**：每次路由切换递增 `_routeToken`，所有异步加载/渲染回调必须校验 `token === _routeToken`。
 - **离开清理契约**：离开图谱或交互实验室时，在路由切换入口幂等调用对应模块的 `unmount()`，释放 `requestAnimationFrame`、定时器、事件监听与拖动状态。
 - **按需脚本加载**：`loadScriptOnce(src)` 缓存 Promise；加载失败时清空缓存以便重试，并渲染明确降级提示（不阻塞首页）。
@@ -56,6 +57,7 @@
 - **知识管理（`js/knowledge.js`）**：IndexedDB 主存储（IndexedDB 结构版本 `DB_VERSION = 1`，知识数据 Schema 版本 `SCHEMA_VERSION = 2`，含 v1→v2 迁移、未知未来版本保护、字段级并发安全）；IndexedDB 不可用时降级至内存态并明确提示非持久化，`localStorage` 用于跨标签同步通知回退（`storage` 事件）与会话偏好等机制；历史清理受保护规则约束，不会删除收藏或待读记录。
 - **相关推荐（`js/related.js`）**：结合显式内链（最高权重）、同系列、同标签、同分类与标题相似度，支持跨内容类型推荐，排除当前页自身并保持确定性排序。
 - **知识图谱（`js/knowledge-graph.js`）**：区分显式边（`explicit`）、系列边（`series`）与推断关联，避免将统计/标签共现误标为显式知识依赖。
+- **技术导航（`js/tech-navigation.js`）**：`CORE_SERIES` / `ROUTES` 只保存定位文案与策展 ID；系列、文章数量、顺序、全景、案例与论文入口全部由 `POSTS` 和 `data/content-links.json` 运行时推导。阅读进度只读复用 `Knowledge.list({type:'post'})`，不得在导航页调用任何写入接口。
 
 ---
 
@@ -64,14 +66,14 @@
 - `sw.js` 采用三层资产集合：
   - `REQUIRED_ASSETS`（8 项核心资源）：安装期必须全部写入 `CACHE`，任一缺失即安装失败回退，防止半残版本上线。
   - `FIRST_SCREEN_ASSETS`（7 项首屏资源）：网络优先（`NAV_TIMEOUT_MS = 150ms` 超时回退同版本快照），防止“新 HTML + 旧脚本”混版。
-  - `OPTIONAL_ASSETS`（27 项按需资源，含 9 个实验室双脚本、图谱、课程/论文）：安装后后台预热，缺失不阻塞安装。
+  - `OPTIONAL_ASSETS`（29 项按需资源，含 9 个实验室双脚本、图谱、课程/论文、技术导航）：安装后后台预热，缺失不阻塞安装。
 - **版本升级原则**：凡修改 `REQUIRED_ASSETS`、`FIRST_SCREEN_ASSETS`、`OPTIONAL_ASSETS` 或任一生产前端代码/静态资源，必须递增 `CACHE_VERSION`（格式 `YYYY-MM-DD-N`）；仅修改文档或测试文件时无需递增。
 
 ---
 
 ## 7. 测试运行器与 CI 门禁
 
-- **统一入口**：`python scripts/run_tests.py`默认串行执行全部已注册套件。用 `--list-groups` 查看当前套数，也可使用 `--workers 1`、`--only <names>`、`--group <name>`、`--report` 和 `--json`。
+- **统一入口**：`python scripts/run_tests.py`默认串行执行全部已注册套件（M3A 后 104 套）。用 `--list-groups` 查看当前套数，也可使用 `--workers 1`、`--only <names>`、`--group <name>`、`--report` 和 `--json`。
 - **退出码**：`0` 全部通过、`1` 存在失败、`2` 环境或依赖阻塞。
 - **CI 工作流**（`.github/workflows/`）：
   - `tests.yml`：固定 `ubuntu-24.04`（避免 `ubuntu-26.04` 源 403）、Node.js 22、Python 3.12、`npm ci`、Chromium、默认串行运行 `run_tests.py`。

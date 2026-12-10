@@ -2,7 +2,7 @@
 
 面向机器人、控制理论、人工智能与工业自动化的个人技术博客。将技术文章、课程笔记、论文资料、工程项目与交互式计算实验整合在一个轻量、可持续维护的学习平台中。
 
-**[进入博客](https://ericzhao666.github.io/blog/)** · [工程实验室](https://ericzhao666.github.io/blog/#/lab) · [知识中心](https://ericzhao666.github.io/blog/#/knowledge) · [知识图谱](https://ericzhao666.github.io/blog/#/graph) · [项目展示](https://ericzhao666.github.io/blog/#/projects)
+**[进入博客](https://ericzhao666.github.io/blog/)** · [技术导航](https://ericzhao666.github.io/blog/#/tech) · [工程实验室](https://ericzhao666.github.io/blog/#/lab) · [知识中心](https://ericzhao666.github.io/blog/#/knowledge) · [知识图谱](https://ericzhao666.github.io/blog/#/graph) · [项目展示](https://ericzhao666.github.io/blog/#/projects)
 
 [![Tests](https://github.com/EricZhao666/blog/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/EricZhao666/blog/actions/workflows/tests.yml) [![Content gate](https://github.com/EricZhao666/blog/actions/workflows/content-gate.yml/badge.svg?branch=main)](https://github.com/EricZhao666/blog/actions/workflows/content-gate.yml)
 
@@ -11,6 +11,7 @@
 | 功能 | 说明 |
 | --- | --- |
 | [技术文章](https://ericzhao666.github.io/blog/) | 机器人、具身智能、机器学习、控制与智能制造的技术笔记及研究记录 |
+| [技术导航](https://ericzhao666.github.io/blog/#/tech) | R1–R6 六个机器人技术系列、技术全景、论文与案例入口，以及三条系统化学习路线 |
 | [课程与笔记](https://ericzhao666.github.io/blog/#/courses) | 课程目录、学科笔记及独立静态课程页面 |
 | [论文与学习资料](https://ericzhao666.github.io/blog/#/papers) | 论文、课件与相关技术学习资源 |
 | [代码与文件库](https://ericzhao666.github.io/blog/#/code) | 工程代码、脚本和项目文件索引 |
@@ -22,13 +23,13 @@
 
 ### 内容规模
 
-截至 **2026 年 12 月 3 日（Content-R3 内容快照）**：
+截至 **2026 年 12 月 10 日（M3A 技术导航快照）**：
 
 | 文章 | 课程 | 静态笔记页 | 论文 | 学习资料 | 代码库 | 工程项目 | 工程实验 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 54 | 45 | 15 | 122 | 74 | 6 | 6 | 9 |
+| 90 | 45 | 15 | 212 | 74 | 6 | 6 | 9 |
 
-代码库索引覆盖 7,799 个文件，知识图谱包含 321 个节点。交付记录见 [Content-R3 报告](docs/content/robotics-r3/CONTENT_R3_REPORT.md)。
+代码库索引覆盖 7,799 个文件，知识图谱包含 447 个节点。技术导航覆盖 R1–R6 六个核心系列（68 篇文章）与 3 条学习路线；交付记录见 [M3A 报告](docs/maintenance/M3A_TECH_NAVIGATION_REPORT.md)。
 
 ## 02 · 九大交互式工程实验室
 
@@ -57,7 +58,7 @@
 - **响应式与离线访问**：深浅主题、移动端布局、按需加载、Service Worker 缓存与版本升级；已缓存页面支持离线访问。
 - **持续质量保障**：Python 内容一致性门禁、JavaScript 数学和单元测试、Playwright 浏览器测试及 GitHub Actions。
 
-Batch 9 最终发布时，**96 套正式回归全部通过**，完成 Chromium、Firefox、WebKit 验证及线上冒烟验收。网站通过 GitHub Pages 发布。
+Batch 9 最终发布时，**96 套正式回归全部通过**，完成 Chromium、Firefox、WebKit 验证及线上冒烟验收。M3A 技术导航加入后，正式回归为 **104 套**（新增 `tech-navigation` 专项，M3A-R 后 75 项断言）。网站通过 GitHub Pages 发布。
 
 ## 04 · 仓库结构
 

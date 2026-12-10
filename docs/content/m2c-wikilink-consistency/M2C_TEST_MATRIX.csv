@@ -23,3 +23,6 @@ D3：刷新前先完成索引重取与部署版本确认,wikilink-version-consis
 真实 Service Worker 历史版本升级混版恢复,wikilink-version-consistency,browser+sw,旧 CACHE_VERSION/旧资产 + 新正文，发布新 SW（2026-12-09-2-t2 测试升级）与新资产；刷新后 0 未解析、无应用刷新环,PASS
 版本刷新后用户个人数据完整保留,wikilink-version-consistency,browser,localStorage 与 IndexedDB 记录在自动刷新后逐项断言不变,PASS
 原有 102 套正式回归与稳定 ID/旧 hash/SEO/RSS/搜索/推荐契约,full,browser+jsdom+python,M2C-R 全量回归 PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0，1271.3 s；新增专项第 102 套 16/16,PASS
+断网重连复核额度不被无异常抖动消耗（M2C-R2）,wikilink-version-consistency,browser,两次 offline/online 且无未解析引用、索引未超前：_onlineRecheckCount 仍为 0；loads=1、无刷新守卫,PASS
+新正文引用 + 部署端已含目标：确认后单次自动刷新（M2C-R2）,wikilink-version-consistency,browser,先两次无异常重连，再注入 [[post:m2c-r2-new-post]] 并恢复联网：loads=2、0 未解析、localStorage 保留，随后 2.5s 不再刷新,PASS
+整改前反例：计数前置换耗额度,wikilink-version-consistency,browser,旧实现（计数在资格检查前）实测 _onlineRecheckCount=2 且后续新引用未刷新（loads=1、未解析=1）,PASS

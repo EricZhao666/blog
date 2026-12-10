@@ -681,6 +681,76 @@ async function main() {
         pass('版本刷新后用户个人数据完整保留（localStorage + IndexedDB）');
       } finally { await context.close(); await new Promise(r => server.close(r)); }
     }
+
+    // 17) M2C-R2 复核额度后置：无异常的断网重连不得白耗额度；
+    // 真正出现新文章引用、且部署端已包含该文章时，仍能确认后单次自动刷新。
+    {
+      const currentData = read('js/data.js');
+      const newPostId = 'm2c-r2-new-post';
+      const grownData = currentData + '\nPOSTS.push(' + JSON.stringify({
+        id: newPostId,
+        title: 'M2C-R2 合成新文章',
+        date: '2026-12-10',
+        category: '机器人软件工程',
+        tags: ['测试'],
+        excerpt: 'synthetic post for online recheck quota',
+        readingMinutes: 2,
+        series: '',
+        seriesOrder: 0
+      }) + ');\n';
+      const { server, origin } = await openServer();
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      await installLoadCounter(context);
+      const page = await context.newPage();
+      let serveGrown = false;
+      await page.route(/\/js\/data\.js(?:\?.*)?$/, route => {
+        route.fulfill({
+          status: 200,
+          contentType: 'text/javascript; charset=utf-8',
+          headers: { 'Cache-Control': 'no-store' },
+          body: serveGrown ? grownData : currentData
+        });
+      });
+      try {
+        await page.goto(origin + '#/post/' + caseId, { waitUntil: 'domcontentloaded' });
+        await waitApp(page);
+        await page.waitForSelector('article.article-detail', { timeout: 15000 });
+        await page.evaluate(() => localStorage.setItem('m2c-r2-user', 'keep-me'));
+        await page.waitForTimeout(600);
+        assert.equal(await page.evaluate(() => _onlineRecheckCount), 0, '初始状态不得消耗复核额度');
+
+        // 两次“无异常”断网重连：没有未解析引用，索引也未超前
+        for (let i = 0; i < 2; i++) {
+          context.setOffline(true);
+          await page.waitForTimeout(120);
+          context.setOffline(false);
+          await page.waitForTimeout(280);
+        }
+        assert.equal(await page.evaluate(() => _onlineRecheckCount), 0, '无异常断网重连不得消耗复核额度');
+        assert.equal(await pageLoads(page), 1, '无异常重连不得触发刷新');
+        assert.equal(await page.evaluate(() => sessionStorage.getItem('m2c-version-reload')), null);
+
+        // 随后正文出现新文章引用（离线期间），部署端同时已包含该文章
+        context.setOffline(true);
+        await page.evaluate(id => {
+          const article = document.querySelector('article.article-detail');
+          article.insertAdjacentHTML('beforeend', renderMarkdown('[[post:' + id + '|新文章]]'));
+        }, newPostId);
+        await page.waitForTimeout(250);
+        assert.equal(await pageLoads(page), 1, '离线期间不得刷新');
+        assert.equal((await articleStats(page)).unresolved, 1, '新引用在旧 POSTS 下应明确标记');
+
+        serveGrown = true;
+        context.setOffline(false);        // 真实 online 事件；测试不主动 reload
+        await waitForReloadedPost(page, ids.length + 1);
+        assert.equal(await pageLoads(page), 2, '确认部署端目标存在后应只自动刷新一次');
+        assert.equal((await articleStats(page)).unresolved, 0, '刷新后新引用必须可解析');
+        assert.equal(await page.evaluate(() => localStorage.getItem('m2c-r2-user')), 'keep-me', '刷新不得删除用户个人数据');
+        await page.waitForTimeout(2500);
+        assert.equal(await pageLoads(page), 2, '刷新后不得再次安排刷新');
+        pass('M2C-R2：无异常重连不耗额度，新引用确认后单次自动刷新');
+      } finally { await context.close(); await new Promise(r => server.close(r)); }
+    }
   } finally {
     await browser.close();
   }
