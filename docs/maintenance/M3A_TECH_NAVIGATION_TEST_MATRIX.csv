@@ -9,13 +9,19 @@ M3A-07,桌面端无横向溢出,tech-navigation.spec.js 1280/1024/768,"documentE
 M3A-08,移动端无横向溢出,tech-navigation.spec.js 390,"技术导航首页/六系列/三路线均无横向溢出",PASS,after-hub-390.png
 M3A-09,阅读进度只读且个人数据不变,tech-navigation.spec.js `inspectProgressReadOnly`,"显示已读 1/12；进入前后 Knowledge.snapshot rows JSON 完全相等；fav/done 保持",PASS,after-series-progress-1280.png
 M3A-10,旧 hash 路由与静态链接兼容,tech-navigation.spec.js,"新 hash 解析含 tab/focus/未知路径；旧文章 hash 正常；posts/<id>.html 返回 200 且 canonical 不变",PASS,报告第 7 节
-M3A-11,WikiLink 既有契约,tech-navigation.spec.js + wikilink-version-consistency,"文章页 .wikilink > 0 且 .wikilink-unresolved = 0；专项套件 16/16",PASS,affected-suite 日志
+M3A-11,WikiLink 既有契约,tech-navigation.spec.js + wikilink-version-consistency,"文章页 .wikilink > 0 且 .wikilink-unresolved = 0；专项套件 17/17（含 M2C-R2 复核额度用例）",PASS,affected-suite 日志
 M3A-12,搜索既有契约,tech-navigation.spec.js + search-ux,"搜索系列全景标题可命中并直达文章；search-ux 30/30",PASS,affected-suite 日志
 M3A-13,推荐既有契约,tech-navigation.spec.js + related-reading,"文章页相关阅读容器填充完成；related-reading 全通过",PASS,affected-suite 日志
-M3A-14,SW 版本与资源清单,tech-navigation.spec.js + sw-consistency,"sw.js 含 ./js/tech-navigation.js 且 CACHE_VERSION 为 2026-12-10-1；sw-consistency 37/37",PASS,报告第 9 节
+M3A-14,SW 版本与资源清单,tech-navigation.spec.js + sw-consistency,"sw.js 含 ./js/tech-navigation.js 且 CACHE_VERSION 为 2026-12-10-2；sw-consistency 37/37",PASS,报告第 9 节
 M3A-15,引用索引失败降级,tech-navigation.spec.js 路由拦截,"索引 404 时系列 12 篇仍渲染；论文区 data-tn-papers=0 且文案说明索引未加载",PASS,报告第 8.2 节
 M3A-16,导航脚本失败降级,tech-navigation.spec.js 路由拦截,"js/tech-navigation.js 被 abort 时显示 .empty-state 技术导航兜底，而非白屏",PASS,报告第 8.2 节
 M3A-17,主题与键盘,tech-navigation.spec.js,"深色主题下页面可用无溢出；Tab 聚焦「学习路线」后 Enter 可切换",PASS,after-dark-1280.png
 M3A-18,正式回归注册,scripts/run_tests.py --list-groups,"full 分组由 103 套增至 104 套，包含 tech-navigation",PASS,runner 输出
 M3A-19,受影响套件先行回归,run_tests.py --only 12 套,"12/12 PASS，0 FAIL；耗时 270.6s",PASS,tests/reports/last-run.md
 M3A-20,全量正式回归,run_tests.py（代码冻结后一次）,"104/104 PASS，0 FAIL / 0 SKIP / 0 BLOCKED；总耗时 1283.5s",PASS,tests/reports/last-run.md
+M3A-21,动态链接完整性：移除延伸目标,tech-navigation.spec.js `assertLinkResilience`,"删除 vla-industrial-challenges 后路线 B 不渲染该链接；missingExtensions 记录 #/post/vla-industrial-challenges；页面全部内部链接逐条校验通过",PASS,报告 12.1
+M3A-22,动态链接完整性：移除整个 R2,tech-navigation.spec.js `assertLinkResilience`,"core=5；R1.next=R3 且 canonical=false、skipped=[R2]、文案不含被移除系列策展句；R3.prev=R1；三路线 vision 延伸入口消失；全部页面内部链接有目标",PASS,报告 12.1
+M3A-23,路线 B 强化学习编排,tech-navigation.spec.js `assertRouteCuration`,"articleIds 顺序为 rl-from-mdp-to-ppo → ppo-sac → iql-cql → rl-robot-control；阶段说明含「MDP → PPO」且旧矛盾表述消失；页面顺序一致",PASS,报告 12.2
+M3A-24,案例语义分档,tech-navigation.spec.js `assertCaseSemantics` + inspectSeries,"R6=case、R3/R4=case、R2=inferred、R1/SLAM/RL=recommended；回退页含「不是可复现的综合工程案例」；四档入口 href 保持不变",PASS,报告 12.3
+M3A-25,受影响定向套件（本轮）,run_tests.py --only 6 套,"6/6 PASS（0 FAIL/SKIP/BLOCKED），235.6s；tech-navigation 75/75、wikilink-version-consistency 17/17、sw-consistency 37/37、sw-upgrade 25/25、ui-refresh 59/59",PASS,tests/reports/last-run.md
+M3A-26,全量正式回归（本轮）,run_tests.py（代码冻结后一次）,"104/104 PASS，0 FAIL / 0 SKIP / 0 BLOCKED；总耗时 1267.2s（browser 878.5s / jsdom 219.9s / python 163.2s）；tech-navigation 75/75、wikilink 17/17",PASS,tests/reports/last-run.md

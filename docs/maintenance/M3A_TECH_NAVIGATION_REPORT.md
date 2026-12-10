@@ -9,7 +9,7 @@
 
 M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1–R6 六个机器人技术系列按 `seriesOrder` 组织起来，并提供技术全景、论文、综合案例、前后系列关联与三条有阶段目标的学习路线。所有文章数量、顺序与论文入口均在运行时从 `POSTS` 与 `data/content-links.json` 推导，没有建立第二份文章数据库，也没有硬编码 90 篇文章或各系列数量。
 
-新增专项套件 `tech-navigation`（71 项）并注册进正式回归；正式回归由 103 套增至 **104 套**。受影响套件先行通过，代码冻结后执行一次全量回归（结果见第 8 节与 `tests/reports/last-run.md`）。
+新增专项套件 `tech-navigation`（71 项，M3A-R 后 75 项）并注册进正式回归；正式回归由 103 套增至 **104 套**。受影响套件先行通过，代码冻结后执行一次全量回归（结果见第 8 节与 `tests/reports/last-run.md`）。M3A-R 的四项精准整改见第 12 节。
 
 ## 1. 基线核对
 
@@ -93,8 +93,8 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 
 | 编号 | 系列 | 文章 | 对应论文 | 案例入口 | 前后关系 |
 | --- | --- | ---: | ---: | --- | --- |
-| R1 | 机器人与具身智能系列 | 8 | 32 | 系列综合实践（视觉抓取） | 入口 → R2 |
-| R2 | 机器人视觉与操作系列 | 12 | 34 | 系统实践（UR5 视觉抓取） | R1 → R3 |
+| R1 | 机器人与具身智能系列 | 8 | 32 | 推荐收官阅读（视觉抓取，非案例） | 入口 → R2 |
+| R2 | 机器人视觉与操作系列 | 12 | 34 | 系统实践（UR5 视觉抓取，标题推断） | R1 → R3 |
 | R3 | 机器人学习与策略训练系列 | 12 | 36 | 端到端案例 | R2 → R4 |
 | R4 | 机器人运动规划与控制系列 | 12 | 30 | 端到端规划控制案例 | R3 → R5 |
 | R5 | 机器人软件工程与仿真系列 | 12 | 30 | 综合案例 | R4 → R6 |
@@ -109,6 +109,8 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 | A 机器人基础与运动控制 | 4（空间与运动学 / 动力学与规划 / 轨迹与控制 / 端到端） | 12 | R4 规划控制案例 | R5 软件、R2 视觉、R6 工业 |
 | B 具身智能与机器人学习 | 6（全景与 VLA / 数据管线 / 模仿学习 / RL / 训练与部署 / 案例） | 21 | R3 端到端学习案例 | R2、R5、R6、VLA 工业挑战 |
 | C 工业机器人与智能制造工程 | 5（工作站 / 控制通信视觉 / 质量健康 / 物流调度孪生 / 闭环案例） | 15 | R6 联合仿真案例 | R3、R5、R2 |
+
+路线 B 的强化学习阶段（M3A-R 修正）按 `rl-from-mdp-to-ppo` → `ppo-sac-robot-reinforcement-learning` → `iql-cql-offline-robot-rl` → `rl-robot-control` 推进，阶段说明与阅读顺序一致。
 
 每条路线的阶段都有「阶段目标、先修、核心文章、实验/案例」，并附「为什么这样排」的教学理由；路线只选该目标必需的文章，不把 90 篇简单重复罗列。三条路线共覆盖 12/21/15 篇（存在跨路线复用，但同一路线内不重复）。
 
@@ -144,8 +146,8 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 
 - 文件：`tests/browser/tech-navigation.spec.js`
 - 注册：`scripts/run_tests.py` → `tech-navigation`
-- 结果：**71/71 PASS**，覆盖 Chromium 1280/1024/768/390 四档
-- 覆盖：六系列可访问与排序、路线目标存在且可点、新增/移除文章、论文/案例入口、桌面与移动无溢出、进度只读且个人数据不变、旧 hash/静态页、WikiLink/搜索/推荐/SW 契约、脚本与索引降级。
+- 结果：**75/75 PASS**，覆盖 Chromium 1280/1024/768/390 四档（M3A 初版 71 项，M3A-R 增补 4 组断言）
+- 覆盖：六系列可访问与排序、路线目标存在且可点、新增/移除文章、论文/案例入口、桌面与移动无溢出、进度只读且个人数据不变、旧 hash/静态页、WikiLink/搜索/推荐/SW 契约、脚本与索引降级；M3A-R 追加：路线 B 的 RL 阶段顺序、案例语义四档、删除 vla 目标与整系列 R2 的链接隔离反例。
 
 详细断言见 `docs/maintenance/M3A_TECH_NAVIGATION_TEST_MATRIX.csv`。
 
@@ -161,8 +163,8 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 
 - **新增文章**：照常写入 `js/data.js` / `POSTS`，填写既有 `series` 与 `seriesOrder`；技术导航自动纳入并重算数量，无需改导航代码。
 - **新增系列**：若为新核心系列，在 `js/tech-navigation.js` 的 `CORE_SERIES` 增加定位文案与 slug；未登记系列会自动进入「其他技术系列」，不会丢失。
-- **移除/改 id**：系列页与路线页只渲染现存文章；路线中缺失的策展 ID 会进入 `missingIds` 但不产生链接。发布前跑 `tech-navigation` 与全量回归。
-- **SW**：修改 `js/tech-navigation.js`、`css/style.css`、`js/app.js` 或 `index.html` 后按契约递增 `CACHE_VERSION`；本次为 `2026-12-10-1`。
+- **移除/改 id**：系列页与路线页只渲染现存文章；路线中缺失的策展 ID 会进入 `missingIds`，路线延伸中缺失的目标会进入 `missingExtensions` 且不生成链接；移除整个核心系列后，前后系列描述按实际指向重写，不残留被移除系列的文案。发布前跑 `tech-navigation` 与全量回归。
+- **SW**：修改 `js/tech-navigation.js`、`css/style.css`、`js/app.js` 或 `index.html` 后按契约递增 `CACHE_VERSION`；M3A 为 `2026-12-10-1`，M3A-R / M2C-R2 改为 `2026-12-10-2`。
 
 ## 10. 已知限制
 
@@ -170,10 +172,70 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 2. 论文关联只统计正文显式 `paper:` 引用；系列内未被正文引用的论文不会出现在「对应论文」中，避免把全库论文错误归到系列。
 3. 路线策展是编辑判断，不是自动推荐算法；新增文章不会自动插入既有路线，需人工决定是否纳入阶段。
 4. 本页进度为只读快照；在技术导航打开期间，其他标签页的进度变化需刷新或重新进入本页才会反映。
-5. R1 的案例为「系列综合实践」回退：该系列没有标签为「综合案例」的文章，入口指向现存末篇视觉抓取系统文章，文案明确标注为综合实践而非伪造案例标签。
+5. 案例入口分四档：显式「综合案例」/「端到端案例」（内容标签或 `-case` 命名）、显式「工程实践」（内容标签）、「系统实践」（仅标题推断，文案明确说明未标注案例）、「推荐收官阅读」（无任何案例时为系列末篇，文案明确说明不是可复现案例）。R1、SLAM、强化学习三个系列属于「推荐收官阅读」档，不宣称可复现实验。
 
 ## 11. 交付记录
 
 - 分支：`feature/robotics-knowledge-navigation`
 - 基线：`9859b7e`（PR #59）
 - PR / 最终 SHA / CI：见最终交付消息与 PR 页面（禁止自动合并、禁止直接推 main、未修改 Pages 配置）。
+
+## 12. M3A-R + M2C-R2 精准收尾整改
+
+沿用 PR #60 与同一分支，基线 `f918927`。只修四项，不重做技术导航、不改 UI、不新增内容。
+
+### 12.1 A. 动态链接完整性
+
+| 问题 | 整改 |
+| --- | --- |
+| 路线 `extensions` 是硬编码 href，目标文章被删后仍生成链接 | `buildRoutes(posts, allSeries)` 内 `resolveExtension()` 按当前模型校验：`#/tech/series/<slug>` 查 `bySlug`，`#/post/<id>` 查 `POSTS`；目标不存在直接不生成入口，并记入 `route.missingExtensions` 供诊断 |
+| 移除整个核心系列后，前后关系仍用过滤后数组下标取 `CORE_SERIES[i-1].nextReason` | 新增 `relationBetween(from, to)`：只有“体系下标相邻且两端都收录”才复用策展文案；否则按实际指向重写为「R1 之后直接进入 R3（R2 未收录）…」，并带 `canonical=false`、`skipped:['R2']`，页面额外标注跳过了哪个系列 |
+| 空态文案把任意末位系列说成“体系入口/体系终点” | `relationCard` 按该系列的 `canonicalIndex` 判定：仅 R1 用“体系入口”，仅 R6 用“体系终点”；被移除后改为“更靠前的系列暂未收录” |
+
+反例（整改前 `HEAD` 模块实测）：移除 `vla-industrial-challenges` 后路线 B 仍输出该链接（`true`）；移除 R2 后 R1 的后续指向 R3，但文案仍是「R2 把全景中的“感知”展开…」（错误引用被移除系列）。整改后两者分别为“不生成链接”与“R1 之后直接进入 R3（R2 未收录）”。
+
+### 12.2 B. 路线 B 强化学习编排
+
+原顺序为 PPO/SAC → IQL/CQL → MDP 基础 → 机器人控制，与“先补基础再看算法”的阶段说明冲突。现按 `rl-from-mdp-to-ppo` → `ppo-sac-robot-reinforcement-learning` → `iql-cql-offline-robot-rl` → `rl-robot-control` 排列，阶段说明同步改写为同一顺序，并有断言锁定 `articleIds` 顺序与说明文案。
+
+### 12.3 C. 案例回退语义
+
+`detectCases` 输出 `kind` 与 `explicit` 两列，页面按档位渲染不同标题与说明：
+
+| 档位 | 判定 | 文案 |
+| --- | --- | --- |
+| `case` | 标签「综合案例」，或 id 以 `-case` 结尾 | 显式综合案例：复现条件与结果见正文 |
+| `practice` | 标签「工程实践」 | 显式工程实践：复现条件以正文为准 |
+| `inferred` | 仅标题含“综合/实践/系统设计” | 按标题识别，正文未标注案例，是否可复现以正文为准 |
+| `recommended` | 以上都没有，回退为 seriesOrder 末篇 | 本系列尚未标注显式案例；这是推荐收官阅读，**不是可复现的综合工程案例** |
+
+入口与可访问性不变（仍是同一个文章链接），仅标题、图标与说明改变；`data-tn-case-kind` 供测试断言。当前 R1、SLAM、强化学习为 `recommended`，R2 为 `inferred`，R3/R4 为 `case`（`-case` 命名），R5/R6 为 `case`（综合案例标签）。
+
+### 12.4 D. M2C-R2 复核额度后置
+
+`recheckVersionAfterOnline()` 原先把 `_onlineRecheckCount++` 放在资格检查之前，两次“无异常”的断网重连就会把两次额度耗尽。现改为：
+
+```
+if (_versionReloadScheduled) return;
+if (_onlineRecheckCount >= 2) return;
+const relation = ...;
+if (!hasUnresolvedPosts() && relation !== 'index-ahead') return;  // 无矛盾，不扣额度
+if (_versionProbeAttempts >= 3) return;
+_onlineRecheckCount++;   // 资格检查全部通过、即将真正复核时才计数
+```
+
+请求上限（2 次复核 / 3 次 probe）、自动刷新守卫（`m2c-version-reload`）与用户数据保护（localStorage / IndexedDB 不动）全部保留。
+
+反例（把计数放回原位置的旧实现实测）：两次无异常重连后 `_onlineRecheckCount = 2`；随后出现新文章引用且部署端已包含该文章，页面**未**自动刷新（文档加载次数 1、未解析 1）。整改后同一场景为额度 0、确认后单次刷新、刷新后未解析 0。
+
+### 12.5 本轮测试
+
+定向（先行）：`tech-navigation`、`wikilink-version-consistency`、`sw-consistency`、`sw-upgrade`、`ui-refresh`、`content-links` 共 **6/6 PASS，0 FAIL / 0 SKIP / 0 BLOCKED，235.6s**。
+
+代码冻结后唯一一次正式全量回归：**104/104 PASS，0 FAIL / 0 SKIP / 0 BLOCKED，总耗时 1267.2s**（browser 878.5s / jsdom 219.9s / python 163.2s）。其中 `tech-navigation` **75/75**（7.5s）、`wikilink-version-consistency` **17/17**（68.9s）、`sw-consistency` 37/37（85.1s）。正式回归套件数保持 **104**，未新增/删除套件，只在两个既有专项内补充断言。
+
+### 12.6 约束确认
+
+- 文章 90 / 论文 212 / 图谱节点 447 / 静态页 90 / sitemap 107 全部未变；未新增文章、论文或静态页。
+- 未重构 UI、未改 SEO 架构、未改 Pages 配置、未提前执行 M3B 或 Content-R7。
+- 未自动合并、未直接推 `main`；两个整改各自独立提交，沿用 PR #60。

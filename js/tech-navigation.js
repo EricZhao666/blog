@@ -194,8 +194,8 @@
           title: '强化学习与离线 RL',
           goal: '区分在线 RL 的探索成本与离线 RL 的分布约束，判断何时不该用 RL。',
           prereq: 'MDP、策略梯度与价值函数基础。',
-          note: '先补 MDP/PPO 基础，再看 SAC 与 IQL/CQL，最后回到机器人任务判断数据覆盖是否足够。',
-          articleIds: ['ppo-sac-robot-reinforcement-learning', 'iql-cql-offline-robot-rl', 'rl-from-mdp-to-ppo', 'rl-robot-control'],
+          note: '按“MDP → PPO → 在线/离线算法 → 机器人控制”推进：先用 MDP 与 PPO 建立策略梯度与信任域基础，再看 SAC/PPO 在机器人控制中的用法，然后进入 IQL/CQL 的离线数据约束，最后回到机器人任务判断数据覆盖是否足够。',
+          articleIds: ['rl-from-mdp-to-ppo', 'ppo-sac-robot-reinforcement-learning', 'iql-cql-offline-robot-rl', 'rl-robot-control'],
           labs: []
         },
         {
@@ -344,6 +344,13 @@
     return null;
   }
 
+  // 体系顺序下标：-1 表示不是 R1–R6 核心系列。
+  // 前后关系只能用它判断“是否真的相邻”，不能拿过滤后的数组下标代替。
+  function canonicalIndex(name) {
+    for (let i = 0; i < CORE_SERIES.length; i++) if (CORE_SERIES[i].name === name) return i;
+    return -1;
+  }
+
   function extraMetaByName(name) {
     for (let i = 0; i < EXTRA_SERIES.length; i++) if (EXTRA_SERIES[i].name === name) return EXTRA_SERIES[i];
     return null;
@@ -382,19 +389,24 @@
     };
   }
 
-  // 综合案例优先按显式标签/稳定命名识别；都没有时以系列最后一篇作为收官实践。
+  // 案例识别分档，语义必须与内容实际标注一致（M3A-R）：
+  //   case        —— 文章自身带「综合案例」标签，或稳定 -case 命名（显式案例）；
+  //   practice    —— 文章带「工程实践」标签（显式工程实践）；
+  //   inferred    —— 仅标题含“综合/实践/系统设计”，属于按标题推断，不是内容标注；
+  //   recommended —— 以上都没有时的收官阅读：只是推荐读的最后一篇，不是案例。
+  // 只有前两档可以称为“案例”；inferred 与 recommended 的文案不得宣称可复现实验。
   function detectCases(articles) {
     const hasTag = function (a, tag) { return a.tags.indexOf(tag) !== -1; };
     const tagged = articles.filter(function (a) { return hasTag(a, '综合案例'); });
-    if (tagged.length) return { items: tagged, label: '综合案例', fallback: false };
+    if (tagged.length) return { items: tagged, label: '综合案例', kind: 'case', explicit: true, fallback: false };
     const caseId = articles.filter(function (a) { return /-case$/.test(a.id); });
-    if (caseId.length) return { items: caseId, label: '端到端案例', fallback: false };
+    if (caseId.length) return { items: caseId, label: '端到端案例', kind: 'case', explicit: true, fallback: false };
     const practice = articles.filter(function (a) { return hasTag(a, '工程实践'); });
-    if (practice.length) return { items: practice, label: '工程实践', fallback: false };
+    if (practice.length) return { items: practice, label: '工程实践', kind: 'practice', explicit: true, fallback: false };
     const titled = articles.filter(function (a) { return /综合|实践|系统设计/.test(a.title); });
-    if (titled.length) return { items: titled, label: '系统实践', fallback: false };
-    if (articles.length) return { items: [articles[articles.length - 1]], label: '系列综合实践', fallback: true };
-    return { items: [], label: '', fallback: false };
+    if (titled.length) return { items: titled, label: '系统实践', kind: 'inferred', explicit: false, fallback: false };
+    if (articles.length) return { items: [articles[articles.length - 1]], label: '推荐收官阅读', kind: 'recommended', explicit: false, fallback: true };
+    return { items: [], label: '', kind: '', explicit: false, fallback: false };
   }
 
   function collectPapers(posts, idx) {
@@ -443,6 +455,7 @@
     return {
       slug: slug,
       code: meta && meta.code ? meta.code : '扩展',
+      order: canonicalIndex(name),        // 体系下标；非核心系列为 -1
       name: name,
       core: !!coreMetaByName(name),
       positioning: meta ? meta.positioning : '该系列尚未登记定位文案；文章列表与数量仍按现有元数据动态生成。',
@@ -455,6 +468,8 @@
       panorama: articles.length ? articles[0] : null,
       cases: cases.items,
       caseLabel: cases.label,
+      caseKind: cases.kind,
+      caseExplicit: cases.explicit,
       caseFallback: cases.fallback,
       papers: [],
       paperCount: 0,
@@ -465,9 +480,35 @@
     };
   }
 
-  function buildRoutes(posts) {
+  function buildRoutes(posts, allSeries) {
     const byId = new Map();
     posts.forEach(function (p) { if (p && p.id) byId.set(String(p.id), p); });
+    const seriesBySlug = new Map();
+    (allSeries || []).forEach(function (s) { seriesBySlug.set(s.slug, s); });
+
+    // 延伸入口是策展文案，但目标是否存在必须按当前模型判断（M3A-R）。
+    // 目标已被移除时直接不生成入口，避免留下 404 式死链。
+    function resolveExtension(ext) {
+      const href = String((ext && ext.href) || '');
+      const seriesMatch = /^#\/tech\/series\/([^/?#]+)/.exec(href);
+      if (seriesMatch) {
+        const target = seriesBySlug.get(decodeSlug(seriesMatch[1]));
+        if (!target) return null;
+        return { label: ext.label, href: seriesHref(target.slug), note: ext.note || '', kind: 'series', target: target.slug, title: target.name };
+      }
+      const postMatch = /^#\/post\/([^/?#]+)/.exec(href);
+      if (postMatch) {
+        const id = decodeSlug(postMatch[1]);
+        const target = byId.get(id);
+        if (!target) return null;
+        return { label: ext.label, href: postHref(id), note: ext.note || '', kind: 'post', target: id, title: String(target.title || id) };
+      }
+      // 其他站内路由（论文/实验室等）不是本模块维护的目标，原样保留；
+      // 外部链接本轮不新增，也不在技术导航里生成。
+      if (href.indexOf('#/') === 0) return { label: ext.label, href: href, note: ext.note || '', kind: 'internal', target: href, title: '' };
+      return null;
+    }
+
     return ROUTES.map(function (def) {
       const missing = [];
       const resolve = function (ids, allowMissing) {
@@ -516,6 +557,13 @@
         const p = byId.get(id);
         return sum + (p && Number(p.readingMinutes) ? Number(p.readingMinutes) : 0);
       }, 0);
+      const extensions = [];
+      const missingExtensions = [];
+      (def.extensions || []).forEach(function (ext) {
+        const item = resolveExtension(ext);
+        if (item) extensions.push(item);
+        else missingExtensions.push(String((ext && ext.href) || ''));
+      });
       return {
         slug: def.slug,
         code: def.code,
@@ -528,7 +576,8 @@
         intro: intro,
         stages: stages,
         cases: cases,
-        extensions: def.extensions.slice(),
+        extensions: extensions,
+        missingExtensions: missingExtensions,
         articleCount: used.size,
         uniqueIds: Array.from(used),
         minutes: uniqueMinutes,
@@ -581,24 +630,51 @@
     });
 
     // 前后关系：六个核心系列按 R1→R6 的体系顺序；跨系列互链计数来自正文显式边。
+    // M3A-R：策展文案只在“体系相邻且两端都收录”时复用；有系列被移除后必须按
+    // 实际指向重写描述，不能用过滤后数组下标去取 CORE_SERIES 的 nextReason。
+    function relationBetween(fromSeries, toSeries) {
+      if (!fromSeries || !toSeries) return null;
+      const fromIdx = canonicalIndex(fromSeries.name);
+      const toIdx = canonicalIndex(toSeries.name);
+      const fromMeta = coreMetaByName(fromSeries.name);
+      const toMeta = coreMetaByName(toSeries.name);
+      const adjacent = fromIdx !== -1 && toIdx !== -1 && toIdx === fromIdx + 1;
+      const skipped = (fromIdx !== -1 && toIdx !== -1 && toIdx > fromIdx)
+        ? CORE_SERIES.slice(fromIdx + 1, toIdx).map(function (m) { return m.code; })
+        : [];
+      const fromCode = fromMeta ? fromMeta.code : '当前系列';
+      const toCode = toMeta ? toMeta.code : '目标系列';
+      let reason;
+      if (adjacent && fromMeta && fromMeta.nextReason) {
+        reason = fromMeta.nextReason;
+      } else {
+        reason = fromCode + ' 之后直接进入 ' + toCode +
+          (skipped.length ? '（' + skipped.join('、') + ' 未收录）' : '') +
+          '：跳过未收录的系列，先按 ' + toCode + ' 的先修建议补齐对应基础。';
+      }
+      return { reason: reason, canonical: adjacent, skipped: skipped };
+    }
+
     core.forEach(function (s, i) {
-      const prev = i > 0 ? core[i - 1] : null;
-      const next = i < core.length - 1 ? core[i + 1] : null;
-      s.prev = prev ? {
-        slug: prev.slug, code: prev.code, name: prev.name,
-        reason: CORE_SERIES[i - 1].nextReason,
-        outCount: countCrossLinks(s, prev, idx),
-        inCount: countCrossLinks(prev, s, idx)
+      const prevSeries = i > 0 ? core[i - 1] : null;
+      const nextSeries = i < core.length - 1 ? core[i + 1] : null;
+      const prevRel = relationBetween(prevSeries, s);
+      const nextRel = relationBetween(s, nextSeries);
+      s.prev = prevSeries ? {
+        slug: prevSeries.slug, code: prevSeries.code, name: prevSeries.name,
+        reason: prevRel.reason, canonical: prevRel.canonical, skipped: prevRel.skipped,
+        outCount: countCrossLinks(s, prevSeries, idx),
+        inCount: countCrossLinks(prevSeries, s, idx)
       } : null;
-      s.next = next ? {
-        slug: next.slug, code: next.code, name: next.name,
-        reason: CORE_SERIES[i].nextReason,
-        outCount: countCrossLinks(s, next, idx),
-        inCount: countCrossLinks(next, s, idx)
+      s.next = nextSeries ? {
+        slug: nextSeries.slug, code: nextSeries.code, name: nextSeries.name,
+        reason: nextRel.reason, canonical: nextRel.canonical, skipped: nextRel.skipped,
+        outCount: countCrossLinks(s, nextSeries, idx),
+        inCount: countCrossLinks(nextSeries, s, idx)
       } : null;
     });
 
-    const routes = buildRoutes(list);
+    const routes = buildRoutes(list, allSeries);
     routes.forEach(function (route) {
       route.seriesSlugs.forEach(function (slug) {
         const series = allSeries.filter(function (s) { return s.slug === slug; })[0];
@@ -669,9 +745,25 @@
     '</div>';
   }
 
+  // 案例文案按识别档位分派：只有显式案例/显式工程实践可以称为案例；
+  // 标题推断与“推荐收官阅读”必须明确说明没有标注案例，避免把末篇伪装成可复现案例。
+  const CASE_COPY = {
+    case: '显式综合案例：把系列方法落到一个可核对输入的工程案例，复现条件与结果见文章正文。',
+    practice: '显式工程实践：记录可核对的工程过程；复现条件与数据以文章正文为准。',
+    inferred: '按标题识别为系统实践，正文未标注「综合案例 / 工程实践」；是否附带可复现实验以正文为准。',
+    recommended: '本系列尚未标注显式综合案例或工程实践；以下是按 seriesOrder 排定的收官阅读，属于推荐阅读，不是可复现的综合工程案例。'
+  };
+
+  function caseIcon(kind) {
+    if (kind === 'recommended') return '📖';
+    if (kind === 'inferred') return '📐';
+    return '🧪';
+  }
+
   function seriesCard(s) {
     const caseLink = s.cases.length
-      ? '<a href="' + esc(postHref(s.cases[0].id)) + '">🧪 ' + esc(s.caseLabel) + '</a>'
+      ? '<a href="' + esc(postHref(s.cases[0].id)) + '" data-tn-case-kind="' + esc(s.caseKind) + '">' +
+          caseIcon(s.caseKind) + ' ' + esc(s.caseLabel) + '</a>'
       : '';
     const paperLink = s.paperReady
       ? '<a href="' + esc(seriesHref(s.slug)) + '?focus=papers">📄 论文 ' + esc(s.paperCount) + ' 篇</a>'
@@ -770,18 +862,29 @@
     '</section>';
   }
 
-  function relationCard(rel, direction) {
+  function relationCard(rel, direction, series) {
     if (!rel) {
-      return '<div class="tn-rel-card tn-rel-empty"><span class="tn-rel-dir">' + direction + '</span><p>' +
-        (direction === '前置系列' ? '体系入口，无前置系列；建议先读本系列全景。' : '体系终点；可回到 R3/R5 继续深入。') +
-        '</p></div>';
+      const idx = series ? canonicalIndex(series.name) : -1;
+      const text = direction === '前置系列'
+        ? (idx === 0
+            ? '体系入口，无前置系列；建议先读本系列全景。'
+            : '体系顺序中更靠前的系列暂未收录；建议先读本系列全景，并按「先修建议」补齐基础。')
+        : (idx === CORE_SERIES.length - 1
+            ? '体系终点；可回到 R3/R5 继续深入。'
+            : '体系顺序中更靠后的系列暂未收录；可先按本系列的产出继续实践。');
+      return '<div class="tn-rel-card tn-rel-empty"><span class="tn-rel-dir">' + direction + '</span><p>' + text + '</p></div>';
     }
     const linkCount = rel.outCount == null
       ? '正文互链计数需论文/引用索引'
       : '正文互链：本系列 → ' + esc(rel.outCount) + ' 处，反向 ' + esc(rel.inCount) + ' 处';
-    return '<div class="tn-rel-card"><span class="tn-rel-dir">' + direction + ' · ' + esc(rel.code || '') + '</span>' +
+    // 有系列未收录时把“跳过了谁”写清楚，读者才知道描述指向的是实际下一站。
+    const skipNote = rel.skipped && rel.skipped.length
+      ? '<p class="tn-rel-count">体系顺序中 ' + esc(rel.skipped.join('、')) + ' 未收录，已按实际指向重写描述。</p>'
+      : '';
+    return '<div class="tn-rel-card' + (rel.canonical ? '' : ' tn-rel-rewritten') + '" data-tn-rel-canonical="' + (rel.canonical ? '1' : '0') + '">' +
+      '<span class="tn-rel-dir">' + direction + ' · ' + esc(rel.code || '') + '</span>' +
       '<h3><a href="' + esc(seriesHref(rel.slug)) + '">' + esc(rel.name) + '</a></h3>' +
-      '<p>' + esc(rel.reason || '') + '</p>' +
+      '<p>' + esc(rel.reason || '') + '</p>' + skipNote +
       '<p class="tn-rel-count">' + linkCount + '</p></div>';
   }
 
@@ -800,16 +903,16 @@
         '</section>'
       : '';
     const cases = s.cases.length
-      ? '<section class="tn-section" aria-labelledby="tnCasesTitle"><div class="tn-section-head"><h2 id="tnCasesTitle">' + esc(s.caseLabel) + '</h2><p>把系列方法落到一个可核对输入的工程案例。</p></div>' +
+      ? '<section class="tn-section tn-cases" data-tn-case-kind="' + esc(s.caseKind) + '" aria-labelledby="tnCasesTitle"><div class="tn-section-head"><h2 id="tnCasesTitle">' + esc(s.caseLabel) + '</h2><p>' + esc(CASE_COPY[s.caseKind] || '') + '</p></div>' +
           '<div class="tn-case-grid">' + s.cases.map(function (c) {
-            return '<article class="tn-case-card"><a href="' + esc(postHref(c.id)) + '">' + esc(c.title) + '</a>' +
+            return '<article class="tn-case-card" data-tn-case-kind="' + esc(s.caseKind) + '"><a href="' + esc(postHref(c.id)) + '">' + esc(c.title) + '</a>' +
               '<p>' + esc(truncate(c.excerpt, 140)) + '</p>' +
               '<span class="tn-article-meta">' + esc(c.readingMinutes || 0) + ' 分钟 · ' + esc(c.tags.slice(0, 3).join(' / ')) + '</span></article>';
           }).join('') + '</div></section>'
       : '';
     const relations = sib
       ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">与前后系列的真实关联</h2><p>顺序来自 R1–R6 体系；互链数量来自正文显式链接索引，不是按编号推断。</p></div>' +
-          '<div class="tn-rel-grid">' + relationCard(s.prev, '前置系列') + relationCard(s.next, '后续系列') + '</div></section>'
+          '<div class="tn-rel-grid">' + relationCard(s.prev, '前置系列', s) + relationCard(s.next, '后续系列', s) + '</div></section>'
       : (s.relatedSlugs.length ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">关联系列</h2><p>补充系列与核心技术系列的真实交叉。</p></div><div class="tn-rel-grid">' +
           s.relatedSlugs.map(function (slug) { const rel = model.bySlug[slug]; return rel ? '<div class="tn-rel-card"><span class="tn-rel-dir">关联</span><h3><a href="' + esc(seriesHref(rel.slug)) + '">' + esc(rel.name) + '</a></h3><p>' + esc(rel.positioning) + '</p></div>' : ''; }).join('') +
         '</div></section>' : '');
@@ -819,7 +922,10 @@
       '<header class="tn-detail-head">' +
         '<div class="tn-detail-title"><span class="tn-code tn-code-lg">' + esc(s.code) + '</span><h1 class="page-title">' + esc(s.name) + '</h1></div>' +
         '<p class="page-desc">' + esc(s.positioning) + '</p>' +
-        '<div class="tn-facts"><span><strong>' + esc(s.count) + '</strong> 篇文章</span><span>约 ' + esc(s.minutes) + ' 分钟</span><span>' + (s.paperReady ? '<strong>' + esc(s.paperCount) + '</strong> 篇对应论文' : '论文索引加载中') + '</span><span><strong>' + esc(s.cases.length) + '</strong> 个' + esc(s.caseLabel) + '</span></div>' +
+        '<div class="tn-facts"><span><strong>' + esc(s.count) + '</strong> 篇文章</span><span>约 ' + esc(s.minutes) + ' 分钟</span><span>' + (s.paperReady ? '<strong>' + esc(s.paperCount) + '</strong> 篇对应论文' : '论文索引加载中') + '</span>' +
+          (s.cases.length
+            ? '<span><strong>' + esc(s.cases.length) + '</strong> ' + (s.caseKind === 'recommended' ? '篇推荐收官阅读' : '个' + esc(s.caseLabel)) + '</span>'
+            : '') + '</div>' +
         progressBlock('series', s.slug, s.count) +
         '<p class="tn-muted tn-progress-note">阅读进度只读自本地知识库；进入本页不会写入、修改或清空你的阅读记录。</p>' +
       '</header>' +

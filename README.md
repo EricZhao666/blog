@@ -58,7 +58,7 @@
 - **响应式与离线访问**：深浅主题、移动端布局、按需加载、Service Worker 缓存与版本升级；已缓存页面支持离线访问。
 - **持续质量保障**：Python 内容一致性门禁、JavaScript 数学和单元测试、Playwright 浏览器测试及 GitHub Actions。
 
-Batch 9 最终发布时，**96 套正式回归全部通过**，完成 Chromium、Firefox、WebKit 验证及线上冒烟验收。M3A 技术导航加入后，正式回归为 **104 套**（新增 `tech-navigation` 专项，71 项断言）。网站通过 GitHub Pages 发布。
+Batch 9 最终发布时，**96 套正式回归全部通过**，完成 Chromium、Firefox、WebKit 验证及线上冒烟验收。M3A 技术导航加入后，正式回归为 **104 套**（新增 `tech-navigation` 专项，M3A-R 后 75 项断言）。网站通过 GitHub Pages 发布。
 
 ## 04 · 仓库结构
 

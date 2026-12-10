@@ -55,6 +55,47 @@ function hrefPostIds(html) {
   return [...html.matchAll(/#\/post\/([^"?#]+)/g)].map(match => decodeURIComponent(match[1]));
 }
 
+function collectInternalHrefs(html) {
+  return [...html.matchAll(/href="(#[^"]*)"/g)].map(match => match[1]);
+}
+
+// M3A-R：技术导航生成的每一条站内链接都必须指向当前模型里真实存在的目标。
+// 文章 → POSTS；系列 → model.bySlug；路线 → model.routeBySlug；其余只允许既有站内路由。
+function assertInternalLinks(html, model, knownIds, label) {
+  const hrefs = collectInternalHrefs(html);
+  assert.ok(hrefs.length > 0, label + ' 至少应渲染出一条内部链接');
+  for (const href of hrefs) {
+    let match;
+    if ((match = /^#\/post\/([^"?#]+)/.exec(href))) {
+      const id = decodeURIComponent(match[1]);
+      assert.ok(knownIds.has(id), label + ' 出现失效文章入口：' + id);
+      continue;
+    }
+    if ((match = /^#\/tech\/series\/([^/?#]+)/.exec(href))) {
+      const slug = decodeURIComponent(match[1]);
+      assert.ok(model.bySlug[slug], label + ' 出现失效系列入口：' + slug);
+      continue;
+    }
+    if ((match = /^#\/tech\/route\/([^/?#]+)/.exec(href))) {
+      const slug = decodeURIComponent(match[1]);
+      assert.ok(model.routeBySlug[slug], label + ' 出现失效路线入口：' + slug);
+      continue;
+    }
+    assert.match(href, /^#\/(tech|papers|lab\/|courses|$)/, label + ' 出现未登记的站内链接：' + href);
+  }
+  return hrefs.length;
+}
+
+function pageList(model) {
+  return [
+    { kind: 'hub', tab: 'series', label: '技术导航首页' },
+    { kind: 'hub', tab: 'routes', label: '学习路线列表' },
+    ...model.core.map(series => ({ kind: 'series', slug: series.slug, focus: '', label: series.code + ' 系列页' })),
+    ...model.extras.map(series => ({ kind: 'series', slug: series.slug, focus: '', label: series.name })),
+    ...model.routes.map(route => ({ kind: 'route', slug: route.slug, label: route.code + ' 路线页' }))
+  ];
+}
+
 function assertModel() {
   const { posts, graph } = loadFixtures();
   const model = TN.buildModel(posts, graph);
@@ -100,17 +141,14 @@ function assertModel() {
   }
   pass('三条路线阶段目标/先修/唯一文章/案例均完整且无失效目标');
 
-  for (const parsed of [
-    { kind: 'hub', tab: 'series' }, { kind: 'hub', tab: 'routes' },
-    ...model.core.map(series => ({ kind: 'series', slug: series.slug, focus: '' })),
-    ...model.routes.map(route => ({ kind: 'route', slug: route.slug }))
-  ]) {
+  for (const parsed of pageList(model)) {
     const page = TN.renderPage(parsed, model);
     assert.ok(page.html.length > 500, JSON.stringify(parsed) + ' 渲染结果不能为空');
     assert.ok(!/undefined/.test(page.html), JSON.stringify(parsed) + ' 渲染不能出现 undefined');
     hrefPostIds(page.html).forEach(id => assert.ok(knownIds.has(id), JSON.stringify(parsed) + ' 出现失效文章入口：' + id));
+    assertInternalLinks(page.html, model, knownIds, parsed.label || JSON.stringify(parsed));
   }
-  pass('全部页面渲染无空结果、无 undefined、无失效文章入口');
+  pass('全部页面渲染无空结果、无 undefined、内部链接逐条有目标');
 
   // 新增文章：同一系列自动纳入并按 seriesOrder 排序；未知系列自动进入扩展区。
   const newPost = {
@@ -159,6 +197,109 @@ function assertModel() {
   pass('技术导航 hash 解析（含 tab/focus/未知路径）');
 }
 
+// M3A-R B：路线 B 的强化学习阶段必须按 MDP → PPO/SAC → 离线 RL → 机器人控制推进，
+// 且阶段说明与实际 articleIds 顺序一致。
+function assertRouteCuration() {
+  const { posts, graph } = loadFixtures();
+  const model = TN.buildModel(posts, graph);
+  const routeB = model.routeBySlug['embodied-learning'];
+  assert.ok(routeB, '路线 B 必须存在');
+  const rlStage = routeB.stages.find(stage => stage.title === '强化学习与离线 RL');
+  assert.ok(rlStage, '路线 B 必须保留「强化学习与离线 RL」阶段');
+  assert.deepEqual(
+    rlStage.articles.map(article => article.id),
+    ['rl-from-mdp-to-ppo', 'ppo-sac-robot-reinforcement-learning', 'iql-cql-offline-robot-rl', 'rl-robot-control'],
+    '路线 B 的 RL 阶段必须按 MDP → PPO/SAC → IQL/CQL → 机器人控制排序'
+  );
+  assert.match(rlStage.note, /MDP → PPO/, '阶段说明必须与新的阅读顺序一致');
+  assert.ok(!/再看 SAC 与 IQL\/CQL，最后回到/.test(rlStage.note), '不得保留与顺序矛盾的旧说明');
+  pass('路线 B 强化学习阶段：MDP → PPO/SAC → IQL/CQL → 机器人控制，说明与顺序一致');
+}
+
+// M3A-R C：显式综合案例 / 显式工程实践 / 标题推断 / 推荐收官阅读四档必须分别标注，
+// 回退为系列末篇时不得宣称是可复现的综合工程案例。
+function assertCaseSemantics() {
+  const { posts, graph } = loadFixtures();
+  const model = TN.buildModel(posts, graph);
+
+  assert.equal(model.bySlug.industrial.caseKind, 'case', 'R6 带「综合案例」标签，必须识别为显式案例');
+  assert.equal(model.bySlug.industrial.caseLabel, '综合案例');
+  assert.equal(model.bySlug.embodied.caseKind, 'recommended', 'R1 无显式案例，只能标注为推荐收官阅读');
+  assert.equal(model.bySlug.embodied.caseFallback, true);
+  assert.equal(model.bySlug.vision.caseKind, 'inferred', '仅标题命中的只能算推断');
+
+  const embodied = TN.renderPage({ kind: 'series', slug: 'embodied' }, model).html;
+  assert.ok(embodied.includes('data-tn-case-kind="recommended"'), '回退档必须在 DOM 上标注 recommended');
+  assert.ok(embodied.includes('不是可复现的综合工程案例'), '回退为末篇时不得宣称是可复现案例');
+  assert.ok(embodied.includes('推荐收官阅读'), '回退档标题必须是推荐收官阅读');
+  assert.ok(embodied.includes('#/post/visual-grasping-graspnet-anygrasp-hand-eye'), '回退入口必须保持可点击');
+
+  const industrial = TN.renderPage({ kind: 'series', slug: 'industrial' }, model).html;
+  assert.ok(industrial.includes('显式综合案例'), '显式案例必须明确写“显式”');
+
+  const vision = TN.renderPage({ kind: 'series', slug: 'vision' }, model).html;
+  assert.ok(vision.includes('正文未标注「综合案例 / 工程实践」'), '标题推断不得冒充显式案例');
+  assert.ok(vision.includes('#/post/robot-visual-grasping-ur5-system-design'), '推断档入口同样保持可点击');
+  pass('案例语义分档：显式案例 / 工程实践 / 标题推断 / 推荐收官阅读分别标注');
+}
+
+// M3A-R A：删目标与删整系列的隔离反例。移除后不得生成失效链接，
+// 前后系列描述必须指向实际存在的系列，而不是过滤后数组下标对应的策展文案。
+function assertLinkResilience() {
+  const { posts, graph } = loadFixtures();
+
+  // 反例 1：移除路线 B 延伸里的文章
+  const withoutVla = posts.filter(post => post.id !== 'vla-industrial-challenges');
+  const noVla = TN.buildModel(withoutVla, graph);
+  const idsNoVla = new Set(withoutVla.map(post => post.id));
+  const routeB = noVla.routeBySlug['embodied-learning'];
+  assert.ok(
+    !routeB.extensions.some(ext => String(ext.href).includes('vla-industrial-challenges')),
+    '移除目标后不得继续渲染延伸入口'
+  );
+  assert.ok(
+    routeB.missingExtensions.includes('#/post/vla-industrial-challenges'),
+    '必须记录被丢弃的延伸目标供诊断'
+  );
+  const routeBHtml = TN.renderPage({ kind: 'route', slug: 'embodied-learning' }, noVla).html;
+  assert.ok(!routeBHtml.includes('vla-industrial-challenges'), '路线 B 页面不得残留已移除文章链接');
+  assertInternalLinks(routeBHtml, noVla, idsNoVla, '移除 vla-industrial-challenges 后的路线 B');
+  pass('移除路线延伸目标后不生成失效链接，并记录 missingExtensions');
+
+  // 反例 2：移除整个 R2 系列
+  const withoutR2 = posts.filter(post => post.series !== '机器人视觉与操作系列');
+  const noR2 = TN.buildModel(withoutR2, graph);
+  const idsNoR2 = new Set(withoutR2.map(post => post.id));
+  assert.equal(noR2.core.length, 5, '移除 R2 后核心系列应为 5 个');
+  assert.equal(noR2.bySlug.vision, undefined, '已移除的系列不得仍可路由');
+
+  const r1 = noR2.bySlug.embodied;
+  assert.equal(r1.next.slug, 'learning', 'R1 的后续系列必须指向仍然存在的 R3');
+  assert.equal(r1.next.code, 'R3');
+  assert.equal(r1.next.canonical, false, '跳过了 R2，必须标记为非体系相邻');
+  assert.deepEqual(r1.next.skipped, ['R2'], '必须如实记录被跳过的系列');
+  assert.ok(!r1.next.reason.includes('R2 把全景'), '不得复用被移除系列的策展文案');
+  assert.match(r1.next.reason, /R3/, '描述必须指向实际下一站 R3');
+
+  const r3 = noR2.bySlug.learning;
+  assert.equal(r3.prev.slug, 'embodied', 'R3 的前置系列必须指向仍然存在的 R1');
+  assert.equal(r3.prev.code, 'R1');
+  assert.ok(!r3.prev.reason.includes('R3 消费视觉'), '前置描述不得引用被移除的 R2 文案');
+  assert.match(r3.prev.reason, /R3/, '前置描述必须落在当前系列 R3 上');
+
+  for (const route of noR2.routes) {
+    assert.ok(
+      !route.extensions.some(ext => ext.target === 'vision'),
+      route.code + ' 不得保留已移除系列的延伸入口'
+    );
+  }
+
+  for (const page of pageList(noR2)) {
+    assertInternalLinks(TN.renderPage(page, noR2).html, noR2, idsNoR2, '移除 R2 后的' + page.label);
+  }
+  pass('移除整个 R2 后前后系列描述与实际指向一致，全部内部链接无失效目标');
+}
+
 async function assertNoOverflow(page, label) {
   const layout = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
@@ -183,6 +324,13 @@ async function inspectSeries(page, base, series, viewport) {
   assert.equal(Number(progressTotal), series.count, series.name + ' 进度分母必须动态等于文章数');
   assert.ok(await detail.locator('.tn-progress-text').innerText() !== '', series.name + ' 进度必须可读');
   assert.equal(await detail.locator('.tn-case-card a').count(), series.cases.length, series.name + ' 案例入口数量');
+  assert.equal(await detail.locator('.tn-cases').getAttribute('data-tn-case-kind'), series.caseKind,
+    series.name + ' 案例语义档位必须与模型一致');
+  if (series.caseKind === 'recommended') {
+    const caseText = await detail.locator('.tn-cases').innerText();
+    assert.ok(caseText.includes('不是可复现的综合工程案例'), series.name + ' 回退档不得宣称是可复现案例');
+    assert.ok(caseText.includes('推荐收官阅读'), series.name + ' 回退档必须标注为推荐收官阅读');
+  }
   assert.equal(await detail.locator('.tn-panorama-link').getAttribute('href'), '#/post/' + series.panorama.id,
     series.name + ' 技术全景入口');
   assert.equal(Number(await detail.locator('.tn-papers-section').getAttribute('data-tn-papers')), series.paperCount,
@@ -266,6 +414,9 @@ async function inspectProgressReadOnly(browser, base) {
 
 async function main() {
   assertModel();
+  assertRouteCuration();
+  assertCaseSemantics();
+  assertLinkResilience();
 
   const { posts, graph } = loadFixtures();
   const model = TN.buildModel(posts, graph);
