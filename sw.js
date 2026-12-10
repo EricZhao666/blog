@@ -11,7 +11,7 @@
 //   - vendor / 静态资源：stale-while-revalidate（先快后新）
 //   - 第三方（giscus 等）：不拦截
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-09-2';
+const CACHE_VERSION = '2026-12-10-1';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -62,6 +62,9 @@ const OPTIONAL_ASSETS = [
   // 与 note-slugs.js 同为轻量生成物，随 warmOptionalAssets 预热，不进 install 必需清单。
   './js/post-slugs.js',
   './js/papers.js',
+  // M3A：技术导航（编排 + 渲染，约 40KB）。随 warmOptionalAssets 预热，
+  // 保证首次离线访问 /tech 也能渲染；索引缺失时页面内降级论文入口。
+  './js/tech-navigation.js',
   // Batch 9C-1A：机器人演示的两个小脚本（合计 <30KB）。
   // 不进 install 必需清单；随 warmOptionalAssets 预热，保证首次离线访问 /lab/robot-2r 也可用。
   './js/robot-kinematics.js',

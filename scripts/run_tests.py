@@ -356,6 +356,8 @@ TESTS = [
      'desc': 'Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索'},
     {'name': 'wikilink-version-consistency', 'file': 'tests/browser/wikilink-version-consistency.spec.js', 'kind': 'browser',
      'desc': 'M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计'},
+    {'name': 'tech-navigation', 'file': 'tests/browser/tech-navigation.spec.js', 'kind': 'browser',
+     'desc': 'M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）'},
     {'name': 'static-posts-seo', 'file': 'tests/browser/static-posts-seo.spec.js', 'kind': 'browser',
      'desc': 'M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）'},
 ]
