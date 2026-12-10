@@ -1,0 +1,13 @@
+{
+  "scenario": "同一历史图谱资产 + 修复后 js/app.js",
+  "article": "smart-manufacturing-joint-simulation-case",
+  "unresolved": [],
+  "resolved": [
+    "post:robot-software-engineering-case",
+    "post:production-scheduling-resource-allocation",
+    "post:industrial-digital-twin-discrete-event-simulation",
+    "post:agv-amr-factory-logistics",
+    "post:industrial-ai-defect-detection-quality-prediction"
+  ],
+  "note": "文章引用以当前 POSTS 为准，旧图谱不再否定已存在目标；同一资产下 4 条误判全部恢复为链接"
+}

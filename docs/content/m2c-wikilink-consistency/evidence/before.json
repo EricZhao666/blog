@@ -1,0 +1,14 @@
+{
+  "scenario": "历史图谱（PR #58 合并前 405 节点）+ 当前 POSTS",
+  "asset": "tests/browser/fixtures/content-links-legacy.json",
+  "app": "基线 js/app.js（修复前）",
+  "article": "smart-manufacturing-joint-simulation-case",
+  "unresolved": [
+    {"key": "post:production-scheduling-resource-allocation", "text": "生产调度与组合优化", "color": "rgb(180, 35, 24)"},
+    {"key": "post:industrial-digital-twin-discrete-event-simulation", "text": "数字孪生与离散事件仿真", "color": "rgb(180, 35, 24)"},
+    {"key": "post:agv-amr-factory-logistics", "text": "AGV、AMR 与工厂智能物流", "color": "rgb(180, 35, 24)"},
+    {"key": "post:industrial-ai-defect-detection-quality-prediction", "text": "缺陷检测与质量预测", "color": "rgb(180, 35, 24)"}
+  ],
+  "resolved": ["post:robot-software-engineering-case"],
+  "note": "4 条当前 POSTS 中真实存在的文章被旧图谱判为不存在，浏览器计算色为 rgb(180, 35, 24)"
+}

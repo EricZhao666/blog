@@ -22,7 +22,9 @@ jobs:
     name: node-22 / python-3.12
     # 固定 ubuntu-24.04：ubuntu-latest 已切至 26.04 (resolute)，其 packages.microsoft.com 源返回 403 Forbidden
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # 103 套全量（含真实 Chromium）在 GitHub 托管机上接近 20 分钟；
+    # 原 20 分钟上限会在最后 1–2 套被平台取消，留出稳定余量。
+    timeout-minutes: 25
 
     steps:
       - name: 检出代码
