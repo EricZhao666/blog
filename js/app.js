@@ -1067,13 +1067,17 @@ function loadContentLinksIndex() {
 
 // 离线期间形成的版本矛盾：恢复联网后做一次有界复核（先重取索引，再确认部署 POSTS）。
 // 不依赖用户手动刷新页面；已有明确目标时必须在部署端确认存在才允许刷新。
+// M2C-R2：复核额度只在“确实存在版本矛盾、真的要复核”时才扣减 —— 先做全部资格检查，
+// 再累加 _onlineRecheckCount，避免无异常的断网抖动把两次额度白耗掉，
+// 导致真正出现新文章引用时已经没有复核机会。
 function recheckVersionAfterOnline() {
   if (_versionReloadScheduled) return;
   if (_onlineRecheckCount >= 2) return;   // 网络反复抖动也只复核两次，避免请求环
-  _onlineRecheckCount++;
   const relation = _contentLinksIndex ? contentLinksRelation(_contentLinksIndex) : 'missing';
+  // 没有未解析引用、索引也没有超前：本次重连无版本矛盾，不消耗额度。
   if (!hasUnresolvedPosts() && relation !== 'index-ahead') return;
   if (_versionProbeAttempts >= 3) return;
+  _onlineRecheckCount++;                  // 资格检查全部通过、即将真正复核时才计数
   _contentLinksRefreshAttempted = false;
   _versionProbePromise = null;
   const base = _contentLinksIndex;

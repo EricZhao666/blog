@@ -173,8 +173,15 @@ CI 预算：新增真实浏览器套件后，103 套在 GitHub 托管机上接�
 | 14 | 真正不存在的引用 | 加载次数 =1、无守卫、版本探测 ≤3、错误提示保留 |
 | 15 | 真实 Service Worker 历史版本升级 | 旧缓存 + 旧资产 + 新正文 → 新 SW/新资产；刷新后 0 未解析、无应用刷新环 |
 | 16 | 用户个人数据完整保留 | 版本刷新后 localStorage 与 IndexedDB 记录均保留 |
+| 17 | M2C-R2 复核额度（本轮） | 两次无异常 offline/online 后 `_onlineRecheckCount` 仍为 0、加载次数 =1；随后注入新文章引用并恢复联网 → 加载次数 =2、0 未解析、localStorage 保留、2.5s 内不再刷新 |
 
-专项结果：`wikilink-version-consistency` 16/16 PASS。定向 6 套（`content-links`、`knowledge-graph`、`graph-experience`、`static-posts-check`、`industrial-robotics-manufacturing-content` 71/71、新套件）全 PASS；`--group sw` 4/4 PASS。
+### 8.1 M2C-R2 复核额度后置（本轮整改）
+
+`recheckVersionAfterOnline()` 原先在资格检查之前执行 `_onlineRecheckCount++`：两次“无异常”的断网重连就会耗尽两次复核额度，真正出现新文章引用时不再复核。现改为先做全部资格检查（已安排刷新、额度、未解析引用/索引超前、probe 次数），全部通过后才计数并执行复核。
+
+反例（旧实现实测）：两次无异常重连后 `_onlineRecheckCount = 2`；随后出现新引用且部署端已含该文章，页面未刷新（加载次数 1、未解析 1）。整改后：额度 0 → 确认部署端存在目标 → 单次自动刷新（加载次数 2、未解析 0）。请求上限（2 次复核 / 3 次 probe）、`m2c-version-reload` 守卫与用户数据保护均未改动。
+
+专项结果：`wikilink-version-consistency` 17/17 PASS。定向 6 套（`content-links`、`knowledge-graph`、`graph-experience`、`static-posts-check`、`industrial-robotics-manufacturing-content` 71/71、新套件）全 PASS；`--group sw` 4/4 PASS。
 
 正式全量回归（代码冻结后仅一次）：`PASS 103 / FAIL 0 / SKIP 0 / BLOCKED 0`，总耗时 **1271.3 s**（browser 897.9 s / jsdom 210.6 s / python 157.4 s）。第 102 套 `wikilink-version-consistency` 执行 16/16（67.7 s）；全站规模与静态页契约保持。日志 `m2cr_full_regression.log`、报告 `m2cr_full_regression_report.txt`（任务目录）。
 
