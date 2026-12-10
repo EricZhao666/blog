@@ -56,6 +56,7 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 
 - `after-hub-1280.png`、`after-hub-390.png`：六个系列卡片与概览，动态显示 6 / 68 / 3 / 183。
 - `after-series-motion-1280.png`、`after-series-motion-390.png`：R4 系列页的全景、按 `seriesOrder` 的 12 篇文章、案例、30 篇论文、前后关系。
+- `after-series-embodied-1280.png`：R1 系列页的「推荐收官阅读」区，暖色提示说明它不是可复现案例（M3A-R 案例语义）。
 - `after-routes-1280.png`：三条学习路线。
 - `after-route-embodied-1280.png`、`after-route-industrial-1280.png`：阶段目标、先修、文章、实验与案例。
 - `after-series-progress-1280.png`：只读阅读进度（测试前置一条已读记录，展示「已读 1/12」，不写回数据）。
@@ -209,7 +210,7 @@ M3A 在现有博客上新增了统一的「技术导航」入口：把现有 R1�
 | `inferred` | 仅标题含“综合/实践/系统设计” | 按标题识别，正文未标注案例，是否可复现以正文为准 |
 | `recommended` | 以上都没有，回退为 seriesOrder 末篇 | 本系列尚未标注显式案例；这是推荐收官阅读，**不是可复现的综合工程案例** |
 
-入口与可访问性不变（仍是同一个文章链接），仅标题、图标与说明改变；`data-tn-case-kind` 供测试断言。当前 R1、SLAM、强化学习为 `recommended`，R2 为 `inferred`，R3/R4 为 `case`（`-case` 命名），R5/R6 为 `case`（综合案例标签）。
+入口与可访问性不变（仍是同一个文章链接），仅标题、图标与说明改变；`data-tn-case-kind` 供测试断言。当前 R1、SLAM、强化学习为 `recommended`，R2 为 `inferred`，R3/R4 为 `case`（`-case` 命名），R5/R6 为 `case`（综合案例标签）。证据：`after-hub-1280.png`（R1 卡片显示「推荐收官阅读」）、`after-series-embodied-1280.png`（R1 详情页回退档说明）。
 
 ### 12.4 D. M2C-R2 复核额度后置
 
