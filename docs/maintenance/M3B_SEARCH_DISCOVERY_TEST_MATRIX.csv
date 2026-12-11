@@ -36,5 +36,6 @@ M3BR-07,D3 评测契约,tests/browser/search-eval.js,"完整结果排名；未�
 M3BR-08,评测重算,search-eval-before/m3b/after.json,"internal 60.7/66.1/69.6→89.3/98.2/100；UI 55.4/58.9/62.5→66.1/85.7/92.9；相对 M3B 0 退步",PASS,报告 11.5
 M3BR-09,定向套件,browser 13 套,"search-discovery 59/59、search-ux 30/30、search-interaction 56/56、tech-navigation 75/75、wikilink 17/17、perf-a11y 59/59、sw-consistency 37/37、sw-upgrade 25/25、内容 5 套全 PASS",PASS,报告 11.6
 M3BR-10,SW 契约,sw-consistency + sw-upgrade + search-ux U15,"CACHE_VERSION 2026-12-11-1；新旧版本切换与离线正常",PASS,报告 11.6
-M3BR-11,全量正式回归,代码冻结后单次 `python scripts/run_tests.py`,"PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0（1270.5s）",PASS,tests/reports/m3br-full.md
+M3BR-11,全量正式回归,代码冻结后单次 `python scripts/run_tests.py`,"PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0（1270.5s）",PASS,tests/reports/m3br-full.log
 M3BR-12,文档与 PR,报告 11 / 矩阵 / 评测 JSON / PR 正文,已更新且与最终 SHA 对齐,PASS,PR #61
+

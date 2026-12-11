@@ -339,6 +339,8 @@ M3B 没有重建搜索：`collectSearchResults` 仍然是唯一的聚合入口�
 
 SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `2026-12-10-3` 升为 `2026-12-11-1`。
 
+代码冻结后只执行一次正式全量回归：**PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0**（1270.5s；日志 `tests/reports/m3br-full.log`，摘要 `tests/reports/last-run.md`）。
+
 ### 11.7 不变项与范围
 
 90 篇文章 / 212 篇论文 / 447 个图谱节点 / 90 篇静态页 / 107 条 sitemap / 105 套正式回归均未变化；稳定 ID、旧 hash 路由、静态 SEO、个人知识记录全部保留。未执行 M3C 或 Content-R7，未引入新框架，未自动合并、未推 main、未改 Pages 配置。
