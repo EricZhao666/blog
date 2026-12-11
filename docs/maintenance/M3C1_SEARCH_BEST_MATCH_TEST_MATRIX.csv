@@ -1,0 +1,40 @@
+ID,验收维度,测试方法/位置,关键断言,结果,证据
+M3C1-01,开发基线,git fetch / gh pr view / Pages API,"分支基于 8716301；PR #61 已合并；Pages 最新构建为 8716301 / built；本地 main 与 origin/main 一致",PASS,报告第 2 节
+M3C1-02,评分冻结,search-eval.js before/after 逐条比对,"58 条 internalRank / uiRank / status 差异 0；internal Top-1/3/5 保持 89.3% / 98.2% / 100%",PASS,search-eval-before.json / search-eval-after.json
+M3C1-03,最佳匹配候选覆盖,search-best-match.spec.js M1,"post / course / paper / material / series / route / lab 七类候选均可成为最佳匹配",PASS,search-best-match 38/38
+M3C1-04,默认单条与展示条件,search-best-match.spec.js D1 / D9 / D11 / D12,"默认 1 条；仅「全部 + 相关性」展示；分类、标题排序、日期排序均隐藏",PASS,报告第 3.2 节
+M3C1-05,高置信度原因,search-best-match.spec.js D3 / D15,"精确标题显示「标题完全匹配」；MPC 论文显示「等价术语命中标题」",PASS,evidence/paper-openvla-after-1280.png
+M3C1-06,低置信度不包装,search-best-match.spec.js M2,"rank < 4 或仅 related 字段的结果返回 none，不生成最佳匹配",PASS,报告第 3.2 节
+M3C1-07,数据源未就绪降级,search-best-match.spec.js M3 / S1 / S3,"加载中与加载失败均不展示局部最优，给出明确降级提示；其余结果不阻塞",PASS,报告第 3.4 节
+M3C1-08,稳定 ID 与深链接,search-best-match.spec.js D2 / I3,"最佳匹配使用原 type + id，data-href / href 与既有路由一致；Enter 打开同一深链接",PASS,报告第 3.3 节
+M3C1-09,按 type + 稳定 ID 去重,search-best-match.spec.js D4 / D14 / D16,"最佳匹配不在原分组重复出现；DOM 内 type+id 唯一；论文提升后论文分组不重复",PASS,search-dom-after.json duplicates=0
+M3C1-10,统计数量守恒,search-best-match.spec.js D5,"「找到 N 条」取 bundle.total；分组显示数按剩余结果计算；提升前后总数不变",PASS,报告第 5 节
+M3C1-11,单组唯一结果提升,search-best-match.spec.js D13 / D14,"唯一文章被提升后不渲染空白分组，总数仍为 1",PASS,报告第 3.3 节
+M3C1-12,展开与折叠,search-best-match.spec.js D6–D8,"默认 6 条、剩余 13 条时展开 7 条、按钮文案与 aria-expanded 同步、收起回到 6 条",PASS,报告第 7 节
+M3C1-13,分类 / 排序 / 查询恢复,search-best-match.spec.js D9–D12 / I4,"切分类、标题排序、日期排序隐藏后原结果回到分组；回相关性或返回搜索结果后恢复",PASS,报告第 7 节
+M3C1-14,技术入口上限与访问,search-best-match.spec.js D17 / D18 / W1 + search-discovery B5–B10,"面板 ≤4 条；被提升入口保留不可聚焦置顶指路条；系列/路线/实验室首项与真实跳转不退化",PASS,search-discovery 73/73
+M3C1-15,键盘焦点顺序,search-best-match.spec.js I1–I3,"↓ 首先选中最佳匹配；第二次 ↓ 到下一个结果；无重复焦点；Enter 跳转",PASS,报告第 7 节
+M3C1-16,返回状态恢复,search-best-match.spec.js I4,"浏览器返回后查询值与最佳匹配均恢复",PASS,报告第 7 节
+M3C1-17,异步加载与快速输入,search-best-match.spec.js I5–I6 / S1–S2,"连续输入只保留最终查询；加载中降级，就绪后补全；无重复结果",PASS,报告第 7 节
+M3C1-18,移动端,search-best-match.spec.js V1,"390px 下最佳匹配可见、头部换行、无横向溢出；论文卡片标题不再逐字换行",PASS,evidence/mobile-best-match-390.png
+M3C1-19,深色主题,search-best-match.spec.js V2,"深色背景为 rgb(26,29,35)，非白底；最佳匹配与正文可读",PASS,evidence/dark-best-match-1280.png
+M3C1-20,XSS 防护,search-best-match.spec.js V3–V4,"恶意查询不创建 img/script/onerror，不执行脚本，文本保持转义",PASS,报告第 7 节
+M3C1-21,SW 缓存更新,search-best-match.spec.js W2 + sw.js,"CACHE_VERSION=2026-12-11-4；app.js 与 style.css 已进入 Cache Storage",PASS,报告第 3.6 节
+M3C1-22,离线搜索,search-best-match.spec.js W3,"真实离线状态下已加载搜索数据仍展示最佳匹配",PASS,报告第 7 节
+M3C1-23,DOM 整改前基线,tests/browser/search-dom-eval.js --root 8716301 worktree,"58 条冻结查询；默认/展开均 Top-1 66.1% / Top-3 85.7% / Top-5 92.9%；重复 0",PASS,search-dom-before.json
+M3C1-24,DOM 整改后总体,search-dom-eval.js --root 当前分支,"默认/展开 Top-1 89.3% / Top-3 92.9% / Top-5 98.2%；重复 0；无结果 2/2",PASS,search-dom-after.json
+M3C1-25,既有内容 44 条,search-dom-summary.json,"DOM Top-1 56.8% → 86.4%；Top-3 81.8% → 90.9%；Top-5 90.9% → 97.7%",PASS,报告第 5 节
+M3C1-26,新增技术入口 12 条,search-dom-summary.json,"series / route / lab 三组 Top-1/3/5 均 100%，整改前后不退化",PASS,报告第 5 节
+M3C1-27,精确文章标题 9 条,search-dom-after.json,"Top-1/3/5 均 100%，与基线一致",PASS,报告第 5 节
+M3C1-28,论文标题 6 条,search-dom-after.json,"Top-1 0% → 83.3%；Top-3 16.7% → 83.3%；Top-5 33.3% → 83.3%",PASS,evidence/paper-openvla-before-1280.png / after
+M3C1-29,无结果查询 2 条,search-dom-after.json noResult,"2/2 通过，不硬凑结果",PASS,报告第 5 节
+M3C1-30,排名变化与退步,search-dom-rank-changes.csv,"13 条提升 / 4 条退步 / 41 条不变；4 条退步均未丢失 Top-1，q38 跨出 Top-3；原因逐条记录",PASS,报告第 6 节
+M3C1-31,加点性能,evidence/performance.json,"5 条代表查询 HTML 构建中位数 1.1–5.6ms；最大变化 +0.1ms；无感知回归",PASS,报告第 9 节
+M3C1-32,既有 search-discovery 契约,search-discovery.spec.js,"73/73 PASS；D4/D5/D6、AGV/RGV、IQL/CQL、ROS2 全半角契约全部保留",PASS,targeted-tests.json
+M3C1-33,新增专项,search-best-match.spec.js,"38/38 PASS；覆盖模型/去重/展开/筛选排序/键盘/竞态/移动深色/XSS/降级/离线",PASS,targeted-tests.json
+M3C1-34,受影响套件,targeted-tests.json,"browser 37/37、sw-consistency 37/37、sw-upgrade 25/25、search-ux 30/30、search-interaction 56/56、search-discovery 73/73、search-best-match 38/38、performance-accessibility 59/59",PASS,targeted-tests.md
+M3C1-34A,test41 折叠计数口径,test41_search_filters.js,"44/44 PASS；文章组计数收窄到 .article-list，按剩余 8 条计算展开更多 2 条；6 条上限/展开/折叠/搜索计算不截断契约不变",PASS,full-regression.json
+M3C1-35,正式全量回归,scripts/run_tests.py full,"106/106 PASS；FAIL 0 / SKIP 0 / BLOCKED 0；总耗时 1361.5s；search-best-match 38/38、search-discovery 73/73、test41 44/44",PASS,full-regression.md / .json
+M3C1-36,内容规模与稳定契约,content-check / audit / static-posts-check,"90 文章 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap；稳定 ID、旧 hash、静态 SEO、知识中心个人数据不变；正式全量对应套件全部 PASS",PASS,full-regression.md / .json
+M3C1-37,范围约束,git diff 审查,"不修改 UI 分组顺序；不新增文章/论文；不执行 M3C-2/3、M4、Content-R7；不引入新搜索框架/向量/大模型搜索",PASS,报告第 10 节
+M3C1-38,PR 与 CI,gh pr view 62,"PR #62；push tests、PR tests、content-gate 均 success；不自动合并、不推 main、不改 Pages",PASS,https://github.com/EricZhao666/blog/pull/62

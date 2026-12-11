@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-11T07:04:57.321Z",
+  "viewport": "1280x900",
+  "iterations": 15,
+  "queries": [
+    "机器人运动规划与控制技术全景",
+    "MPC",
+    "AGV RGV",
+    "OpenVLA",
+    "机器人"
+  ],
+  "before": {
+    "机器人运动规划与控制技术全景": {
+      "collect": {
+        "avg": 1.31,
+        "median": 1.3,
+        "p95": 2,
+        "max": 2
+      },
+      "build": {
+        "avg": 1.11,
+        "median": 1.1,
+        "p95": 1.3,
+        "max": 1.3
+      }
+    },
+    "MPC": {
+      "collect": {
+        "avg": 1.33,
+        "median": 1.3,
+        "p95": 1.8,
+        "max": 1.8
+      },
+      "build": {
+        "avg": 1.41,
+        "median": 1.4,
+        "p95": 1.6,
+        "max": 1.6
+      }
+    },
+    "AGV RGV": {
+      "collect": {
+        "avg": 5.28,
+        "median": 5.3,
+        "p95": 6.5,
+        "max": 6.5
+      },
+      "build": {
+        "avg": 5.51,
+        "median": 5.6,
+        "p95": 5.8,
+        "max": 5.8
+      }
+    },
+    "OpenVLA": {
+      "collect": {
+        "avg": 1.19,
+        "median": 1.2,
+        "p95": 1.4,
+        "max": 1.4
+      },
+      "build": {
+        "avg": 1.27,
+        "median": 1.3,
+        "p95": 1.4,
+        "max": 1.4
+      }
+    },
+    "机器人": {
+      "collect": {
+        "avg": 1.94,
+        "median": 1.9,
+        "p95": 2.6,
+        "max": 2.6
+      },
+      "build": {
+        "avg": 1.97,
+        "median": 2,
+        "p95": 2.2,
+        "max": 2.2
+      }
+    }
+  },
+  "after": {
+    "机器人运动规划与控制技术全景": {
+      "collect": {
+        "avg": 1.35,
+        "median": 1.2,
+        "p95": 2.4,
+        "max": 2.4
+      },
+      "build": {
+        "avg": 1.22,
+        "median": 1.2,
+        "p95": 1.7,
+        "max": 1.7
+      }
+    },
+    "MPC": {
+      "collect": {
+        "avg": 1.44,
+        "median": 1.4,
+        "p95": 2.1,
+        "max": 2.1
+      },
+      "build": {
+        "avg": 1.53,
+        "median": 1.5,
+        "p95": 1.9,
+        "max": 1.9
+      }
+    },
+    "AGV RGV": {
+      "collect": {
+        "avg": 5.43,
+        "median": 5.4,
+        "p95": 6.7,
+        "max": 6.7
+      },
+      "build": {
+        "avg": 5.16,
+        "median": 5.1,
+        "p95": 5.8,
+        "max": 5.8
+      }
+    },
+    "OpenVLA": {
+      "collect": {
+        "avg": 1.2,
+        "median": 1.2,
+        "p95": 1.5,
+        "max": 1.5
+      },
+      "build": {
+        "avg": 1.27,
+        "median": 1.3,
+        "p95": 1.5,
+        "max": 1.5
+      }
+    },
+    "机器人": {
+      "collect": {
+        "avg": 1.94,
+        "median": 2,
+        "p95": 2.3,
+        "max": 2.3
+      },
+      "build": {
+        "avg": 2.1,
+        "median": 2.1,
+        "p95": 2.3,
+        "max": 2.3
+      }
+    }
+  }
+}
