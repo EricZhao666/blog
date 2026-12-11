@@ -686,7 +686,7 @@ async function main() {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-3$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-4$/.test(cacheVer), cacheVer);
       check('B30 新脚本进入首屏与预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') !== -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }

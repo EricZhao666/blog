@@ -1,0 +1,59 @@
+﻿查询ID,分类,范围,查询,期望目标,Internal排名,旧UI排名,整改前DOM排名,整改后DOM排名,排名变化(正=提升),整改前展开排名,整改后展开排名,结果,说明
+q01,exact-post-title,既有内容,机器人运动规划与控制技术全景,post:robot-motion-planning-control-panorama,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q02,exact-post-title,既有内容,SO(3)、SE(3)、李群李代数与机器人空间运动学,post:robot-lie-groups-se3-kinematics,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q03,exact-post-title,既有内容,ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action,post:ros2-dds-qos-communication,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q04,exact-post-title,既有内容,IQL、CQL 与离线机器人强化学习,post:iql-cql-offline-robot-rl,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q05,exact-post-title,既有内容,AGV、AMR 与工厂智能物流,post:agv-amr-factory-logistics,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q06,exact-post-title,既有内容,PLC、状态机与工业控制系统,post:plc-state-machine-industrial-control,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q07,exact-post-title,既有内容,从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定,post:visual-grasping-graspnet-anygrasp-hand-eye,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q08,exact-post-title,既有内容,Diffusion Policy 的数学原理与训练实现,post:diffusion-policy-training,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q09,exact-post-title,既有内容,Nav2、行为树、移动机器人定位导航与任务执行,post:nav2-behavior-tree-navigation,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q10,post-title-fragment,既有内容,李群李代数,post:robot-lie-groups-se3-kinematics,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q11,post-title-fragment,既有内容,行为树,post:nav2-behavior-tree-navigation,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q12,post-title-fragment,既有内容,缺陷检测,post:industrial-ai-defect-detection-quality-prediction,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q13,post-title-fragment,既有内容,预测性维护,post:equipment-health-fault-diagnosis-predictive-maintenance,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q14,post-title-fragment,既有内容,数字孪生,"post:industrial-digital-twin-discrete-event-simulation,post:digital-twin-manufacturing",1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q15,post-title-fragment,既有内容,抓取检测,post:planar-grasp-detection-ggcnn-grconvnet,2,2,2,3,-1,2,3,TOP3,最佳匹配将课程 GRCNN 提至首位，期望文章顺延 1 位（内部第 2）
+q16,zh-term,既有内容,具身智能,"post:robotics-embodied-ai-panorama,post:embodied-ai-notes,post:world-models-and-world-action-models",1,3,3,1,2,3,1,TOP1,DOM 排名提升 2 位
+q17,zh-term,既有内容,轨迹规划,post:arm-trajectory-planning,1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q18,zh-term,既有内容,力控,"post:robot-operational-space-impedance-control,post:force-compliance-control",1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q19,zh-term,既有内容,生产调度,post:production-scheduling-resource-allocation,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q20,zh-term,既有内容,相机标定,"post:camera-model-calibration-geometry,post:industrial-machine-vision-calibration-inspection",1,1,1,1,0,1,1,TOP1,Top-1 不变
+q21,zh-term,既有内容,手眼标定,"post:visual-grasping-graspnet-anygrasp-hand-eye,post:industrial-machine-vision-calibration-inspection,lab:hand-eye-calibration",1,1,1,1,0,1,1,TOP1,Top-1 不变
+q22,en-term,既有内容,Diffusion Policy,"post:diffusion-policy-training,paper:pub-diffusion-policy-2023",1,1,1,1,0,1,1,TOP1,Top-1 不变
+q23,en-term,既有内容,MoveIt 2,post:moveit2-planning-scene-execution,1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q24,en-term,既有内容,Nav2,post:nav2-behavior-tree-navigation,1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q25,en-term,既有内容,Sim-to-Real,post:sim-to-real-randomization-system-identification,2,4,4,4,0,4,4,TOP5,排名不变（未进 Top-1）
+q26,abbrev,既有内容,ROS2,post:ros2-dds-qos-communication,4,4,4,4,0,4,4,TOP5,排名不变（未进 Top-1）
+q27,abbrev,既有内容,VLA,"post:vla-evolution-rt1-to-pi07,post:vla-architecture-vision-llm-action-head,post:vla-pretraining-posttraining-finetuning,post:vla-model-intro",1,4,4,1,3,4,1,TOP1,DOM 排名提升 3 位
+q28,abbrev,既有内容,MPC,post:robot-lqr-ilqr-ddp-mpc,2,2,2,3,-1,2,3,TOP3,最佳匹配将等价术语论文提至首位，期望文章顺延 1 位（内部第 2）
+q29,abbrev,既有内容,SLAM,"post:slam-overview-filtering-to-graph,series:slam",1,1,1,1,0,1,1,TOP1,Top-1 不变
+q30,abbrev,既有内容,AGV,"post:agv-amr-factory-logistics,lab:agv-scheduling",1,1,1,1,0,1,1,TOP1,Top-1 不变
+q31,abbrev,既有内容,OEE,lab:oee-analysis,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q32,abbrev,既有内容,PLC,post:plc-state-machine-industrial-control,1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q33,abbrev,既有内容,RGV,"lab:agv-scheduling,post:agv-amr-factory-logistics",1,1,1,1,0,1,1,TOP1,Top-1 不变
+q34,mixed,既有内容,ROS2 DDS QoS,post:ros2-dds-qos-communication,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q35,mixed,既有内容,VLA 微调,post:vla-pretraining-posttraining-finetuning,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q36,mixed,既有内容,AGV 调度,lab:agv-scheduling,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q37,mixed,既有内容,SLAM 视觉惯性,post:orb-slam3-vins-mono-visual-inertial,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q38,mixed,既有内容,离线 RL,post:iql-cql-offline-robot-rl,2,3,3,4,-1,3,4,TOP5,最佳匹配将 IQL 论文提至首位，期望文章顺延 1 位（内部第 2）
+q39,paper-title,既有内容,ORB-SLAM3,paper:pub-orb-slam3-2020,2,9,8,9,-1,9,9,LOW,最佳匹配为文章 VINS-Mono，论文目标仍在文章分组之后（内部第 2，DOM 第 9）
+q40,paper-title,既有内容,OpenVLA,paper:paper-74,1,12,7,1,6,12,1,TOP1,DOM 排名提升 6 位
+q41,paper-title,既有内容,SmolVLA,paper:pub-smolvla-2025,1,9,7,1,6,9,1,TOP1,DOM 排名提升 6 位
+q42,paper-title,既有内容,GraspNet-1Billion,paper:pub-graspnet-1b-2020,1,4,4,1,3,4,1,TOP1,DOM 排名提升 3 位
+q43,paper-title,既有内容,VGGT-SLAM,paper:pub-vggt-slam-2025,1,10,7,1,6,10,1,TOP1,DOM 排名提升 6 位
+q44,paper-title,既有内容,Diffusion Policy Visuomotor,paper:pub-diffusion-policy-2023,1,2,2,1,1,2,1,TOP1,DOM 排名提升 1 位
+q45,series,新增技术入口,机器人与具身智能系列,series:embodied,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q46,series,新增技术入口,SLAM 技术系列,series:slam,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q47,series,新增技术入口,机器人软件工程与仿真系列,series:software,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q48,series,新增技术入口,强化学习系列,series:rl,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q49,series,新增技术入口,工业机器人与智能制造系列,series:industrial,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q50,route,新增技术入口,路线 A,route:fundamentals,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q51,route,新增技术入口,具身智能与机器人学习路线,route:embodied-learning,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q52,route,新增技术入口,工业机器人与智能制造工程路线,route:industrial,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q53,lab,新增技术入口,卡尔曼滤波,lab:kalman-filter,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q54,lab,新增技术入口,OEE 实验室,lab:oee-analysis,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q55,lab,新增技术入口,路径规划实验室,lab:path-planning,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q56,lab,新增技术入口,运动轨迹规划实验室,lab:motion-profile,1,1,1,1,0,1,1,TOP1,Top-1 不变
+q57,no-result,既有内容,量子退火芯片封装,,1,1,1,1,0,1,1,EMPTY_OK,无结果查询通过
+q58,no-result,既有内容,母猪产后护理,,1,1,1,1,0,1,1,EMPTY_OK,无结果查询通过
