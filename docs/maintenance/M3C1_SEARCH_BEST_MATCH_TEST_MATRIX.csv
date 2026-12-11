@@ -37,4 +37,4 @@ M3C1-34A,test41 折叠计数口径,test41_search_filters.js,"44/44 PASS；文章
 M3C1-35,正式全量回归,scripts/run_tests.py full,"106/106 PASS；FAIL 0 / SKIP 0 / BLOCKED 0；总耗时 1361.5s；search-best-match 38/38、search-discovery 73/73、test41 44/44",PASS,full-regression.md / .json
 M3C1-36,内容规模与稳定契约,content-check / audit / static-posts-check,"90 文章 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap；稳定 ID、旧 hash、静态 SEO、知识中心个人数据不变；正式全量对应套件全部 PASS",PASS,full-regression.md / .json
 M3C1-37,范围约束,git diff 审查,"不修改 UI 分组顺序；不新增文章/论文；不执行 M3C-2/3、M4、Content-R7；不引入新搜索框架/向量/大模型搜索",PASS,报告第 10 节
-M3C1-38,PR 与 CI,gh pr create / gh pr checks,"push tests、PR tests、content-gate 全绿；不自动合并、不推 main、不改 Pages",PENDING,PR 链接与 CI
+M3C1-38,PR 与 CI,gh pr view 62,"PR #62；push tests、PR tests、content-gate 均 success；不自动合并、不推 main、不改 Pages",PASS,https://github.com/EricZhao666/blog/pull/62

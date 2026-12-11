@@ -5,7 +5,10 @@
 - 基线：PR #61 合并后的 `main`，合并提交 `8716301f2d9d1dc2b42f19933df68dc86edc27c8`
 - 基线 Pages：`8716301` / `built`，站点 `https://ericzhao666.github.io/blog/`
 - 推荐模型：DeepSeek V4.1 Flash
-- 交付状态：`M3C1_PR_READY`（本地实现、定向回归与真实 DOM 评测完成；等待 PR 三项 CI）
+- PR：[#62](https://github.com/EricZhao666/blog/pull/62)
+- 代码提交：`0fbe492a8863f5a9249513953cca828855d8a09c`
+- 交付状态：`M3C1_PR_READY`（PR 三项 CI 已全绿；未自动合并、未推 `main`、未修改 Pages）
+- CI：push tests / PR tests / content-gate 均 success
 
 ## 1. 结论
 
@@ -335,11 +338,9 @@ Internal 与旧 UI 口径逐条完全一致，说明本轮没有通过改评分�
 
 ## 12. PR 与 CI
 
-待提交后回填：
-
-- PR：`（创建后回填）`
-- 实现提交 SHA：`（提交后回填）`
-- push tests：`（待 CI）`
-- PR tests：`（待 CI）`
-- content-gate：`（待 CI）`
-- 最终状态：三项 CI 全绿后输出 `M3C1_PR_READY`，等待人工合并；不自动合并、不推 main、不修改 Pages 配置。
+- PR：[#62](https://github.com/EricZhao666/blog/pull/62)，base `main`，head `feature/search-best-match-presentation`。
+- 代码提交：`0fbe492a8863f5a9249513953cca828855d8a09c`。
+- push tests：success（run [48741840266](https://github.com/EricZhao666/blog/actions/runs/48741840266)）。
+- PR tests：success（run [48741900907](https://github.com/EricZhao666/blog/actions/runs/48741900907)）。
+- content-gate：success（run [48741901025](https://github.com/EricZhao666/blog/actions/runs/48741901025)）。
+- 未自动合并、未直接推 `main`、未修改 Pages 配置；等待人工审查与合并。
