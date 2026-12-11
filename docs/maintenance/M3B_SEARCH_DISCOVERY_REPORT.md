@@ -368,7 +368,7 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 - 标题等级内的 `band`：字面 5、别名 3；辅助字段 bonus 封顶 99，**永远不能跨过一个 100 分宽的来源层**，因此同档字面标题必然高于别名标题，不需要靠加大固定 bonus。
 - BODY 的 `band`：跨字段完整覆盖 4、单字段全字面 2、单字段别名 1、纯 related 0；跨字段覆盖（1400）高于单概念相关召回（1000），但低于 DESC（2000）与任何标题等级，不冒充标题或纯字面短语命中。
 - D5：最高标题等级与“是否字面”由**同一个标题字段**给出；只有更高等级或同等级字面才替换当前标题证据，字段 A 的别名等级不能借字段 B 的字面部分升级。
-- D6：逐 token 记录 `literal / alias / related` 与字段序号；只有每个 token 都由 literal 或严格等价写法覆盖、且没有任何一个字段能单独覆盖全部 token 时才算 `crossFieldCoverage`；related 不能顶替覆盖。该计算独立于单字段 `matched/related`，不会因已存在 related 命中而跳过。
+- D6：逐 token 记录 `literal / alias / related` 与字段序号；存在字面命中时仍收集严格等价别名字段，覆盖判断使用字面与别名字段的并集。只有每个 token 都由 literal 或严格等价写法覆盖、且没有任何一个字段能单独覆盖全部 token 时才算 `crossFieldCoverage`；related 不能顶替覆盖。单字段覆盖再区分“该字段全字面（band 2）”与“该字段含别名（band 1）”，不会因为另一字段有字面命中而把别名单字段覆盖抬成字面层。该计算独立于单字段 `matched/related`，不会因已存在 related 命中而跳过。
 - 等价写法（如 `ROS2` / `ROS 2`）可参与覆盖；`AGV` / `RGV`、`IQL` / `CQL` 仍是相关概念而非等价，不能互相冒充，也不能把同一概念在两个字段重复出现算成双概念。
 
 ### 12.3 整改前后真实评分
@@ -383,10 +383,12 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 | D6 标题 AGV + 标签 RGV / 标题 AGV + 标签 AGV / 仅标签 RGV | 1000 / 1000 / 1000 | **1400 / 1000 / 1000** | 双概念跨字段覆盖优先，单概念不冒充 |
 | D6 单标题同时含 AGV、RGV | — | **4500** | 标题等级仍高于 BODY 覆盖层 |
 | D6 等价写法 `ROS2` + `DDS` 跨字段 | — | **1400** | 等价归一可覆盖，顺序无关 |
+| D6 `MPC DDS`：A「模型预测控制 和 DDS」+ B「MPC」 | 误判为 **1400** | **1100（band 1，coverage=false）** | 字面命中仍收集别名，A 已独立覆盖两概念，不算跨字段；反转同分 |
+| D6 `MPC DDS`：A「MPC 和 DDS」+ B「MPC」 | — | **1211（band 2，coverage=false）** | 单字段全字面覆盖仍保持字面层 |
 
 ### 12.4 新增测试
 
-`search-discovery` 套件由 59 项增至 **72 项**，原 59 项全部保留；新增 B47–B59 共 13 项：
+`search-discovery` 套件由 59 项增至 **73 项**，原 59 项全部保留；新增 B47–B60 共 14 项：
 
 1. B47 字面标题 vs 高辅助分别名标题（D4a）。
 2. B48 多词字面部分 vs 别名部分 + 辅助分（D4b）。
@@ -401,6 +403,7 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 11. B57 单个字段已覆盖两概念时不得冒充跨字段，字段顺序反转同分。
 12. B58 纯 BODY 跨字段覆盖顺序无关，且高于单字段命中。
 13. B59 评分反例路径无页面脚本错误。
+14. B60 `MPC DDS` 字面命中仍收集等价别名字段：单字段别名覆盖不冒充跨字段（band 1），单字段全字面仍为 band 2。
 
 原有精确标题、AGV/RGV、IQL/CQL、ROS2 全半角契约由 B1–B46 继续覆盖并全部通过。
 
@@ -420,9 +423,11 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 
 | 分组 | 查询数 | internal | ui | legacy |
 | --- | ---: | ---: | ---: | ---: |
-| 既有内容（精确标题 / 标题片段 / 中英术语 / 缩写 / 混合 / 论文标题） | 46 | 87.0% | 58.7% | 87.0% |
+| 既有内容（精确标题 / 标题片段 / 中英术语 / 缩写 / 混合 / 论文标题） | 44 | 86.4% | 56.8% | 86.4% |
 | 新增技术入口（系列 / 路线 / 实验室） | 12 | 100% | 100% | 100% |
 | 无结果查询 | 2 | 2 / 2 通过 | 2 / 2 通过 | 2 / 2 通过 |
+
+> 分类口径：44 条既有有效查询 + 12 条新增技术入口 + 2 条无结果查询 = 58 条。此前的 46 条把 2 条无结果查询误计入既有内容分母，导致 87.0% / 58.7% 的旧口径；本表已修正为 86.4% / 56.8%，无结果查询不参与 Top-K 分母。
 
 - 相对 `c448486`：`internalRank` / `uiRank` **逐条 0 变化，0 退步**；相对 M3B 首版同样 0 变化。
 - 排名未变的原因：分层只改变同等级内的次序与 BODY 覆盖层，本冻结集中同等级反例的既有顺序没有被反转；D4/D5/D6 的反例由新增合成测试与真实评分探针覆盖。
@@ -432,7 +437,7 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 
 | 套件 | 结果 |
 | --- | --- |
-| search-discovery | **72 / 72 PASS** |
+| search-discovery | **73 / 73 PASS** |
 | search-ux | 30 / 30 PASS |
 | search-interaction | 56 / 56 PASS |
 | tech-navigation | 75 / 75 PASS（首跑一次环境残留失败，随后连续两次 75/75；无代码改动） |
@@ -440,6 +445,8 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 | performance-accessibility | 59 / 59 PASS |
 | sw-consistency | 37 / 37 PASS |
 | sw-upgrade | 25 / 25 PASS |
+| sw | 37 / 37 PASS |
+| sw-snapshot-unit | 15 / 15 PASS |
 | robot-learning-content | 65 / 65 PASS |
 | robot-motion-control-content | 61 / 61 PASS |
 | robot-software-simulation-content | 64 / 64 PASS |
@@ -447,7 +454,7 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 | related-content | 22 / 22 PASS |
 | test39_search_ranking | 37 / 37 PASS |
 
-代码冻结后只执行一次正式全量回归：**PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0**（详见 `tests/reports/m3br2-full.log` 与 `last-run.md`）。
+`2f4191a` 代码冻结后曾完成一次本地全量回归：**PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0**（1294.4s；详见 `tests/reports/m3br2-full.log` 与 `last-run.md`）。本轮最终收尾按约定不再重复执行本地 105 套，由最终提交的 GitHub CI 完成完整回归。
 
 ### 12.7 范围与不变项
 
@@ -457,4 +464,16 @@ SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `20
 - `js/app.js` 变更后 `CACHE_VERSION` 由 `2026-12-11-1` 递增为 **`2026-12-11-2`**；SW 一致性与升级套件通过。
 - 未自动合并、未推 main、未修改 Pages；PR #61 保持 OPEN，等待三项 CI。
 
-**最终状态：`M3BR2_PR_READY`**
+### 12.8 最终收尾（2026-12-11）
+
+在 `2f4191a` 上做最后一次小范围修正，不扩大功能：
+
+- `searchTokenEvidence()` 在存在字面命中时仍收集严格等价别名字段；覆盖判断使用字面 + 别名字段并集，但来源权重仍按字面优先。单字段已覆盖全部概念时，再区分该字段“全字面（band 2）”与“含别名（band 1）”，避免另一字段的字面命中把别名单字段覆盖抬成字面层。
+- 新增反例 `MPC DDS`：A「模型预测控制 和 DDS」+ B「MPC」。A 已独立覆盖两概念，修正前误判 `crossFieldCoverage` 得 1400；修正后 **1100（band 1、coverage=false）**，字段反转同为 1100；A 改为「MPC 和 DDS」时单字段全字面为 **1211（band 2）**。
+- 报告分类口径修正为 **44 条既有有效查询 + 12 条新增入口 + 2 条无结果查询 = 58 条**；既有内容 Top-1 为 internal **86.4%**、ui **56.8%**、legacy **86.4%**，不再把 2 条无结果查询计入既有内容分母。
+- `search-discovery` **73 / 73 PASS**；冻结 58 条评测三口径排名仍为 **0 变化 / 0 退步**；受影响 SW 检查：search-ux 30/30、search-interaction 56/56、sw-consistency 37/37、sw-upgrade 25/25、sw 37/37、sw-snapshot-unit 15/15。
+- 本轮按约定不重复本地 105 套全量，由最终提交的 GitHub CI 完成完整回归。
+- `CACHE_VERSION` 由 `2026-12-11-2` 递增为 **`2026-12-11-3`**。
+- 未改 UI 分组顺序、未引入新搜索框架、未新增文章/论文、未执行 M3C / Content-R7；未自动合并、未推 main、未修改 Pages。
+
+**最终状态：`M3B_MERGE_READY`**

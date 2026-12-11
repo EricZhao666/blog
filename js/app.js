@@ -513,14 +513,15 @@ function searchTokensPresent(text, q) {
   return searchTokenMatch(text, q).ok;
 }
 
-// 跨字段概念证据：逐 token 收集所有可命中的字段（literal / alias / related），
-// 再判断是否存在“单个字段就能覆盖全部 token”的情况。只有每个 token 都由
-// literal 或严格等价写法覆盖、且没有任何一个字段能单独覆盖全部 token 时，
+// 跨字段概念证据：逐 token 收集所有可命中的字段（literal + 严格等价别名 + related），
+// 再判断是否存在“单个字段就能覆盖全部 token”的情况。字面命中存在时仍要收集等价别名
+// 字段，覆盖判断使用两者并集；但来源权重仍按字面优先（kind=literal）。
+// 只有每个 token 都由 literal/别名覆盖、且没有任何一个字段能单独覆盖全部 token 时，
 // 才算“跨字段完整覆盖”；related 不能顶替概念，避免相关概念合并身份。
 // 该判定与字段遍历顺序无关，不会因贪心选择字段而把单字段命中误判成跨字段。
 function searchTokenEvidence(texts, q) {
   const groups = q.tokenGroups || (q.tokenGroups = searchTokenGroups(q));
-  if (!groups.length) return { ok: false, evidence: [], related: false, allLiteral: false, fields: [], coverage: false };
+  if (!groups.length) return { ok: false, evidence: [], related: false, allLiteral: false, singleLiteral: false, fields: [], coverage: false };
   const evidence = [];
   for (let i = 0; i < groups.length; i++) {
     const g = groups[i];
@@ -528,12 +529,13 @@ function searchTokenEvidence(texts, q) {
     for (let t = 0; t < texts.length; t++) {
       if (texts[t].indexOf(g.token) !== -1) literalFields.push(t);
     }
+    // 即使已有字面命中，也要收集严格等价别名，供“单字段是否已覆盖全部概念”判断。
     const aliasFields = [];
-    if (!literalFields.length) {
-      const variants = g.variants || [];
-      for (let v = 1; v < variants.length; v++) {
-        for (let t = 0; t < texts.length; t++) {
-          if (texts[t].indexOf(variants[v]) !== -1 && aliasFields.indexOf(t) === -1) aliasFields.push(t);
+    const variants = g.variants || [];
+    for (let v = 1; v < variants.length; v++) {
+      for (let t = 0; t < texts.length; t++) {
+        if (literalFields.indexOf(t) === -1 && texts[t].indexOf(variants[v]) !== -1 && aliasFields.indexOf(t) === -1) {
+          aliasFields.push(t);
         }
       }
     }
@@ -546,33 +548,43 @@ function searchTokenEvidence(texts, q) {
         }
       }
     }
+    const fields = literalFields.concat(aliasFields);
     let kind = 'literal';
-    let fields = literalFields;
-    if (!fields.length) {
+    if (!literalFields.length) {
       if (aliasFields.length) {
         kind = 'alias';
-        fields = aliasFields;
       } else if (relatedFields.length) {
         kind = 'related';
-        fields = relatedFields;
+        fields.length = 0;
+        Array.prototype.push.apply(fields, relatedFields);
       } else {
-        return { ok: false, evidence: [], related: false, allLiteral: false, fields: [], coverage: false };
+        return { ok: false, evidence: [], related: false, allLiteral: false, singleLiteral: false, fields: [], coverage: false };
       }
     }
-    evidence.push({ kind: kind, field: fields[0], fields: fields });
+    evidence.push({ kind: kind, field: fields[0], fields: fields, literal: literalFields });
   }
   const related = evidence.some(function (e) { return e.kind === 'related'; });
   const allLiteral = evidence.every(function (e) { return e.kind === 'literal'; });
   // 每个 token 的候选字段集合；related 不参与覆盖。
   const eligible = evidence.map(function (e) { return e.kind === 'related' ? [] : e.fields; });
   let coverage = false;
+  let singleLiteral = false;
   if (!related && eligible.every(function (s) { return s.length > 0; })) {
     let common = eligible[0].slice();
     for (let i = 1; i < eligible.length && common.length; i++) {
       common = common.filter(function (f) { return eligible[i].indexOf(f) !== -1; });
     }
-    // 存在一个字段能单独覆盖全部 token → 属于单字段命中，不是跨字段覆盖。
-    coverage = common.length === 0;
+    if (common.length) {
+      // 存在一个字段能单独覆盖全部 token → 单字段命中；再判断该字段是否全字面，
+      // 避免“另一个字段有字面命中”把只有别名的单字段覆盖错误抬成字面层。
+      let literalCommon = evidence[0].literal.slice();
+      for (let i = 1; i < evidence.length && literalCommon.length; i++) {
+        literalCommon = literalCommon.filter(function (f) { return evidence[i].literal.indexOf(f) !== -1; });
+      }
+      singleLiteral = literalCommon.length > 0;
+    } else {
+      coverage = true;
+    }
   }
   const used = [];
   evidence.forEach(function (e) {
@@ -583,6 +595,7 @@ function searchTokenEvidence(texts, q) {
     evidence: evidence,
     related: related,
     allLiteral: allLiteral,
+    singleLiteral: singleLiteral,
     fields: used,
     coverage: coverage
   };
@@ -2986,7 +2999,7 @@ function buildSearchResult(type, spec, q) {
   } else if (rank === SEARCH_RANK.BODY) {
     if (coverageCross) band = SEARCH_BODY_BAND.coverage;
     else if (evidence && evidence.ok && !evidence.related) {
-      band = evidence.allLiteral ? SEARCH_BODY_BAND.literalToken : SEARCH_BODY_BAND.aliasToken;
+      band = evidence.singleLiteral ? SEARCH_BODY_BAND.literalToken : SEARCH_BODY_BAND.aliasToken;
     } else {
       band = SEARCH_BODY_BAND.related;
     }

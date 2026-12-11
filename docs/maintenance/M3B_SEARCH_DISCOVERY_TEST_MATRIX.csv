@@ -47,3 +47,6 @@ M3BR2-05,D6 跨字段覆盖,B53/B55/B57,"双概念 1400 > 单概念 1000 < DESC 
 M3BR2-06,D6 概念身份与等价,B54/B56,"AGV/RGV 单概念 1000；ROS2+DDS 1400；相关不合并",PASS,报告 12.3
 M3BR2-07,冻结评测,search-eval-after.json,"58 条三口径不变；internal 89.3/98.2/100；ui 66.1/85.7/92.9；legacy 89.7/98.3/100；0 退步",PASS,报告 12.5
 M3BR2-08,全量与交付,search-discovery + run_tests.py + sw-consistency,"72/72 PASS；全量 PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0（1294.4s）；SW 2026-12-11-2",PASS,报告 12.6
+M3B-FINAL-01,最终覆盖集合收尾,search-discovery B60 + 报告 12.8,"MPC DDS：修正前误判 1400；修正后单字段别名覆盖 1100 band1 且 coverage=false；反转同分；全字面 1211 band2",PASS,报告 12.8
+M3B-FINAL-02,分类口径修正,search-eval-after.json,"44 既有内容 + 12 技术入口 + 2 无结果 = 58；既有内容 internal 86.4% / ui 56.8% / legacy 86.4%",PASS,报告 12.5/12.8
+M3B-FINAL-03,最终 SW 检查,browser SW 6 套 + search-discovery,"search-discovery 73/73；search-ux 30/30；search-interaction 56/56；sw-consistency 37/37；sw-upgrade 25/25；sw 37/37；sw-snapshot-unit 15/15；CACHE_VERSION 2026-12-11-3",PASS,报告 12.8

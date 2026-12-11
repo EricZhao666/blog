@@ -621,7 +621,12 @@ async function main() {
           build('body-cross', 'AGV RGV', [content('AGV 物流调度'), content('RGV 入库')]),
           build('body-cross-reversed', 'AGV RGV', [content('RGV 入库'), content('AGV 物流调度')])
         ];
-        return { d4a, d4b, maxAlias, maxLiteral, d5, d6, singleField, bodyCross };
+        const aliasCoverage = [
+          build('mpc-dds-alias-cover', 'MPC DDS', [content('模型预测控制 和 DDS'), content('MPC')]),
+          build('mpc-dds-alias-cover-reversed', 'MPC DDS', [content('MPC'), content('模型预测控制 和 DDS')]),
+          build('mpc-dds-literal-cover', 'MPC DDS', [content('MPC 和 DDS'), content('MPC')])
+        ];
+        return { d4a, d4b, maxAlias, maxLiteral, d5, d6, singleField, bodyCross, aliasCoverage };
       });
 
       check('B47 D4 同档字面标题优先：字面前缀分高于“别名前缀 + 标签/摘要”',
@@ -667,6 +672,12 @@ async function main() {
         score.bodyCross[1].score === score.bodyCross[0].score,
         score.bodyCross.map(x => x.id + '=' + x.score).join(' | '));
       check('B59 评分反例路径无页面脚本错误', s.errors.length === 0, s.errors.slice(0, 2).join(' | '));
+      check('B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段',
+        score.aliasCoverage[0].coverage === false && score.aliasCoverage[0].band === 1 &&
+        score.aliasCoverage[0].score === score.aliasCoverage[1].score &&
+        score.aliasCoverage[0].score < 1400 &&
+        score.aliasCoverage[2].coverage === false && score.aliasCoverage[2].band === 2,
+        score.aliasCoverage.map(x => x.id + '=' + x.score + '/band' + x.band + '/cov' + x.coverage).join(' | '));
       await s.ctx.close();
     }
 
@@ -675,7 +686,7 @@ async function main() {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-2$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-3$/.test(cacheVer), cacheVer);
       check('B30 新脚本进入首屏与预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') !== -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }
