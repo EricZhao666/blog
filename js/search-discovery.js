@@ -21,18 +21,23 @@
 
   // 受控别名表：每组是同一概念的等价写法，第一项为规范形式。
   // 只做"整词/整串等价"，不做通配或编辑距离模糊匹配，避免无界召回。
+  // 严格等价组：组内写法指向同一个技术概念，可互换召回，可参与标题匹配（但仍不算字面命中）。
+  // 不同技术方案（AGV / RGV、IQL / CQL、模仿学习 / 行为克隆）不放在同一组，见 RELATED_PAIRS。
   const ALIAS_GROUPS = [
     { id: 'ros2', terms: ['ros2', 'ros 2', 'ros-2', 'ros2.0', 'ros 二'] },
     { id: 'vla', terms: ['vla', 'vision-language-action', 'vision language action', '视觉语言动作', '视觉-语言-动作'] },
     { id: 'mpc', terms: ['mpc', 'model predictive control', '模型预测控制'] },
     { id: 'slam', terms: ['slam', 'simultaneous localization and mapping', '同步定位与建图'] },
-    { id: 'agv', terms: ['agv', 'rgv', 'agv/rgv', '自动导引车', '自动导引运输车'] },
+    { id: 'agv', terms: ['agv', 'automated guided vehicle', '自动导引车', '自动导引运输车'] },
+    { id: 'rgv', terms: ['rgv', 'rail guided vehicle', '有轨制导车辆', '有轨穿梭车'] },
     { id: 'oee', terms: ['oee', 'overall equipment effectiveness', '设备综合效率', '全局设备效率'] },
     { id: 'plc', terms: ['plc', 'programmable logic controller', '可编程逻辑控制器'] },
-    { id: 'hand-eye', terms: ['手眼标定', 'hand-eye calibration', 'hand eye calibration', 'eye-in-hand', 'eye-to-hand'] },
-    { id: 'offline-rl', terms: ['离线强化学习', '离线 rl', 'offline rl', 'offline reinforcement learning', '离线机器人强化学习', 'iql', 'cql'] },
+    { id: 'hand-eye', terms: ['手眼标定', 'hand-eye calibration', 'hand eye calibration'] },
+    { id: 'offline-rl', terms: ['离线强化学习', '离线 rl', 'offline rl', 'offline reinforcement learning', '离线机器人强化学习'] },
+    { id: 'iql', terms: ['iql', 'implicit q-learning'] },
+    { id: 'cql', terms: ['cql', 'conservative q-learning'] },
     { id: 'reinforcement-learning', terms: ['强化学习', 'reinforcement learning'] },
-    { id: 'imitation-learning', terms: ['模仿学习', 'imitation learning', '行为克隆', 'behavior cloning'] },
+    { id: 'imitation-learning', terms: ['模仿学习', 'imitation learning'] },
     { id: 'sim2real', terms: ['sim-to-real', 'sim2real', 'sim to real', '仿真到现实', '仿真迁移'] },
     { id: 'dds', terms: ['dds', 'data distribution service', '数据分发服务'] },
     { id: 'qos', terms: ['qos', 'quality of service', '服务质量'] },
@@ -40,7 +45,22 @@
     { id: 'inverse-kinematics', terms: ['逆运动学', 'inverse kinematics'] },
     { id: 'forward-kinematics', terms: ['正运动学', 'forward kinematics'] },
     { id: 'motion-planning', terms: ['运动规划', 'motion planning'] },
-    { id: 'grasp', terms: ['抓取', 'grasping', '抓取检测', 'grasp detection'] }
+    { id: 'grasp', terms: ['抓取', 'grasping'] }
+  ];
+
+  // 相关概念：只用于“补充召回”（低权重、不得冒充标题命中），不参与整串等价扩展。
+  // 典型：AGV↔RGV 是两种不同的物流装备；IQL↔CQL 是两种不同的离线 RL 算法。
+  const RELATED_PAIRS = [
+    ['agv', 'rgv'],
+    ['offline-rl', 'iql'],
+    ['offline-rl', 'cql'],
+    ['iql', 'cql'],
+    ['imitation-learning', '行为克隆'],
+    ['imitation-learning', 'behavior cloning'],
+    ['hand-eye', 'eye-in-hand'],
+    ['hand-eye', 'eye-to-hand'],
+    ['grasp', '抓取检测'],
+    ['grasp', 'grasp detection']
   ];
 
   const MAX_QUERY_VARIANTS = 6;     // 单次查询最多生成的等价整串候选
@@ -79,9 +99,38 @@
     return TERM_INDEX[key] ? TERM_INDEX[key].slice() : [];
   }
 
+  // 相关概念索引：规范化写法 → 相关写法（对称，单跳）。
+  const GROUP_BY_ID = (function () {
+    const map = Object.create(null);
+    ALIAS_GROUPS.forEach(function (group) { map[group.id] = group.terms.map(normalizeTerm).filter(aliasEligible); });
+    return map;
+  })();
+
+  const RELATED_INDEX = (function () {
+    const map = Object.create(null);
+    const link = function (a, b) {
+      if (!a || !b || a === b) return;
+      if (!map[a]) map[a] = [];
+      if (map[a].indexOf(b) === -1) map[a].push(b);
+    };
+    RELATED_PAIRS.forEach(function (pair) {
+      const left = GROUP_BY_ID[pair[0]] || [normalizeTerm(pair[0])];
+      const right = GROUP_BY_ID[pair[1]] || [normalizeTerm(pair[1])];
+      left.filter(aliasEligible).forEach(function (l) {
+        right.filter(aliasEligible).forEach(function (r) { link(l, r); link(r, l); });
+      });
+    });
+    return map;
+  })();
+
+  function relatedOf(term) {
+    const key = normalizeTerm(term);
+    return RELATED_INDEX[key] ? RELATED_INDEX[key].slice() : [];
+  }
+
   function tokenGroups(tokens) {
     return (tokens || []).map(function (t) {
-      return { token: t, variants: [t].concat(variantsOf(t)) };
+      return { token: t, variants: [t].concat(variantsOf(t)), related: relatedOf(t) };
     });
   }
 
@@ -179,9 +228,11 @@
 
   return {
     ALIAS_GROUPS: ALIAS_GROUPS,
+    RELATED_PAIRS: RELATED_PAIRS,
     MAX_QUERY_VARIANTS: MAX_QUERY_VARIANTS,
     normalizeTerm: normalizeTerm,
     variantsOf: variantsOf,
+    relatedOf: relatedOf,
     tokenGroups: tokenGroups,
     expandQuery: expandQuery,
     buildEntries: buildEntries

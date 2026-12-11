@@ -439,7 +439,14 @@ function searchQueryVariants(q) {
 }
 
 function normalizeSearchQuery(query) {
-  const raw = String(query == null ? '' : query).trim().slice(0, SEARCH_QUERY_MAX).toLowerCase();
+  // 全角字母/数字在入口处折叠为半角，保证“ＲＯＳ２”和“ROS2”排序完全一致；
+  // 全角标点保持原样（标题里的“：”“、”是正文字符，不能改写用户输入）。
+  const raw = String(query == null ? '' : query).trim().slice(0, SEARCH_QUERY_MAX)
+    .replace(/[\uFF01-\uFF5E]/g, function (ch) {
+      const half = String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+      return /[0-9A-Za-z]/.test(half) ? half : ch;
+    })
+    .toLowerCase().replace(/\s+/g, ' ').trim();
   const tokens = raw.split(/[\s,，、;；/\\|+]+/).filter(Boolean).slice(0, SEARCH_TOKEN_MAX);
   const q = { raw: raw, tokens: tokens, variants: [] };
   q.variants = searchQueryVariants(q);
@@ -474,12 +481,28 @@ function searchTokenGroups(q) {
   return api.tokenGroups(tokens);
 }
 
-function searchTokensPresent(text, q) {
+// 多词 AND 的匹配来源：literal（原样出现）> alias（严格等价写法）> related（相关概念）。
+// 返回 {ok, literal, alias, related}：related 只允许补充召回，调用方不得把它当成标题/字面命中。
+function searchTokenMatch(text, q) {
   const groups = q.tokenGroups || (q.tokenGroups = searchTokenGroups(q));
-  if (!groups.length) return false;
-  return groups.every(function (g) {
-    return g.variants.some(function (v) { return v && text.indexOf(v) !== -1; });
-  });
+  if (!groups.length) return { ok: false, literal: false, alias: false, related: false };
+  let literal = true, alias = false, related = false;
+  for (let i = 0; i < groups.length; i++) {
+    const g = groups[i];
+    const hit = function (v) { return v && text.indexOf(v) !== -1; };
+    if (hit(g.token)) continue;
+    literal = false;
+    const variants = g.variants || [];
+    if (variants.some(function (v) { return v !== g.token && hit(v); })) { alias = true; continue; }
+    const rel = g.related || [];
+    if (rel.some(hit)) { related = true; continue; }
+    return { ok: false, literal: false, alias: false, related: false };
+  }
+  return { ok: true, literal: literal, alias: alias, related: related };
+}
+
+function searchTokensPresent(text, q) {
+  return searchTokenMatch(text, q).ok;
 }
 
 // 关键词高亮：先把文本转义，再把同样转义过的关键词做成正则，只插入 <mark>。
@@ -613,6 +636,7 @@ const _dataPromises = {};
 const _dataFailures = {};   // key -> 加载失败次数（>0 时重试用带 cache-buster 的 URL）
 let _routeToken = 0;
 let _techModel = null;      // 技术导航当前模型（只用于只读进度填充与动态标题）
+let _techModelSig = '';     // 该模型构建时的文章指纹，缓存复用前必须与当前文章一致
 
 // 顶层 const 不会挂到 window 上，用 eval 检测同名全局绑定是否存在
 function dataReady(key) {
@@ -2766,7 +2790,7 @@ function renderHome() {
 // ============================================
 const SEARCH_TYPE_ORDER = { post: 0, series: 1, route: 2, lab: 3, course: 4, paper: 5, material: 6 };
 
-// 普通字段：完整串命中 > 受控别名等价串 > 多词 AND（支持每个 token 的别名）> 无命中
+// 普通字段：完整串命中 > 受控别名等价串 > 多词 AND（literal / alias）> 相关概念（只补召回）> 无命中
 function matchSearchField(obj, field, q) {
   const lower = searchLowerText(obj, field);
   if (!lower || !q.raw) return { count: 0 };
@@ -2777,14 +2801,17 @@ function matchSearchField(obj, field, q) {
     const hit = countSearchHits(lower, variants[i]);
     if (hit) return { count: hit, via: variants[i] };
   }
-  if (q.tokens.length > 1 && searchTokensPresent(lower, q)) {
-    return { count: 1 };
+  if (q.tokens.length > 1) {
+    const m = searchTokenMatch(lower, q);
+    if (m.ok && m.related) return { count: 1, related: true };
+    if (m.ok) return m.alias ? { count: 1, via: 'alias' } : { count: 1 };
   }
   return { count: 0 };
 }
 
 // 标题：完整匹配 > 前缀匹配 > 部分匹配
 // 别名只参与前缀 / 部分匹配，永远不会产生 TITLE_EXACT，精确标题契约不受影响。
+// 相关概念（AGV↔RGV、IQL↔CQL）不参与标题匹配，只能通过字段级 related 命中补充召回。
 function matchSearchTitle(obj, field, q) {
   const title = searchLowerText(obj, field).trim();
   if (!title || !q.raw) return { rank: 0, count: 0 };
@@ -2798,8 +2825,13 @@ function matchSearchTitle(obj, field, q) {
     if (title.indexOf(v) === 0) return { rank: SEARCH_RANK.TITLE_PREFIX, count: 1, via: v };
     if (title.indexOf(v) !== -1) return { rank: SEARCH_RANK.TITLE_PARTIAL, count: 1, via: v };
   }
-  if (q.tokens.length > 1 && searchTokensPresent(title, q)) {
-    return { rank: SEARCH_RANK.TITLE_PARTIAL, count: 1 };   // 中英混合多词同标题
+  if (q.tokens.length > 1) {
+    const m = searchTokenMatch(title, q);
+    if (m.ok && !m.related) {
+      return m.alias
+        ? { rank: SEARCH_RANK.TITLE_PARTIAL, count: 1, via: 'alias' }   // 中英混合多词同标题（别名命中，无字面倾斜）
+        : { rank: SEARCH_RANK.TITLE_PARTIAL, count: 1 };
+    }
   }
   return { rank: 0, count: 0 };
 }
@@ -2809,17 +2841,24 @@ function buildSearchResult(type, spec, q) {
   let rank = 0, bonus = 0;
   let literalTitle = false;      // 标题里"原样写出来的查询词"，用来压过只靠别名命中的同级结果
   const matched = [];
+  const aliasFields = [];        // 通过严格等价写法命中的字段（保留来源，不再冒充字面命中）
+  const relatedFields = [];      // 通过相关概念补充召回的字段
   const hits = Object.create(null);
   spec.fields.forEach(function (f) {
     const m = (f.level === 'title')
       ? matchSearchTitle(f.obj, f.field, q)
       : matchSearchField(f.obj, f.field, q);
-    if (!m.count) return;
+    if (!m || !m.count) return;
     matched.push(f.label);
     hits[f.label] = m.count;
+    if (m.related) relatedFields.push(f.label);
+    else if (m.via) aliasFields.push(f.label);
     if (f.level === 'title') {
       rank = Math.max(rank, m.rank);
-      if (!m.via) literalTitle = true;
+      if (!m.via && !m.related) literalTitle = true;
+    } else if (m.related) {
+      // 相关概念只补召回：无论命中哪个字段都压到 BODY 档，且不加任何字面 bonus
+      rank = Math.max(rank, SEARCH_RANK.BODY);
     } else {
       const levelRank = f.level === 'meta' ? SEARCH_RANK.META
         : f.level === 'desc' ? SEARCH_RANK.DESC : SEARCH_RANK.BODY;
@@ -2833,12 +2872,15 @@ function buildSearchResult(type, spec, q) {
     }
   });
   if (!matched.length && q.tokens.length > 1) {
-    // 关键词分散在不同字段也算命中（最低优先级）
+    // 关键词分散在不同字段也算命中（最低优先级）；别名/相关概念命中不加分
     const all = spec.fields.map(function (f) { return searchLowerText(f.obj, f.field); }).join(' ');
-    if (searchTokensPresent(all, q)) {
+    const tm = searchTokenMatch(all, q);
+    if (tm.ok) {
       rank = SEARCH_RANK.BODY;
-      bonus += SEARCH_BONUS.token.base;
-      matched.push('tokens');
+      if (tm.literal) bonus += SEARCH_BONUS.token.base;
+      matched.push(tm.related ? 'related' : 'tokens');
+      if (tm.related) relatedFields.push('tokens');
+      else if (tm.alias) aliasFields.push('tokens');
     }
   }
   if (!rank) return null;
@@ -2852,6 +2894,8 @@ function buildSearchResult(type, spec, q) {
     title: spec.title || '',
     description: spec.description || '',
     matchedFields: matched,
+    aliasFields: aliasFields,
+    relatedFields: relatedFields,
     score: rank * SEARCH_RANK_SCALE + Math.min(bonus, bonusCap),
     targetUrl: spec.targetUrl,
     snippet: (typeof spec.snippet === 'function') ? spec.snippet(q, hits) : null,
@@ -2883,6 +2927,26 @@ function techNavSearchState() {
 
 function invalidateSearchDiscovery() { _searchDiscoveryStore = null; }
 
+// 技术入口索引的缓存指纹：覆盖"入口会跟着变"的全部字段（文章集合、系列名、系列内顺序）。
+// 只用文章总数会在"同数量替换 / 系列改名"时误判缓存有效，这里用内容哈希，成本远低于重建模型。
+function searchDiscoverySignature(posts) {
+  const list = Array.isArray(posts) ? posts : [];
+  let h = 2166136261;
+  const feed = function (s) {
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+  };
+  feed('n' + list.length + ';');
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i] || {};
+    feed(String(p.id || '') + '\u0001' + String(p.series || '') + '\u0001' +
+      (p.seriesOrder == null ? '' : String(p.seriesOrder)) + '\u0002');
+  }
+  return list.length + ':' + (h >>> 0).toString(36);
+}
+
 function searchDiscoveryLabs() {
   const labs = [];
   Object.keys(STATIC_META).forEach(function (key) {
@@ -2903,13 +2967,15 @@ function searchDiscoveryStore() {
   // 旧版本缓存可能只带 renderPage、没有 buildModel：直接视为"索引不可用"，不抛错
   if (typeof TechNavigation.buildModel !== 'function') return null;
   const posts = getAllPosts();
-  const model = _techModel || null;
-  const stamp = posts.length + '|' + (model ? 'model' : 'local');
-  if (_searchDiscoveryStore && _searchDiscoveryStore.stamp === stamp &&
-      (!model || _searchDiscoveryStore.model === model)) {
+  const sig = searchDiscoverySignature(posts);
+  // 运行时技术导航模型只有在"构建时指纹 === 当前文章指纹"时才允许复用：
+  // 否则它可能来自更早的文章数据（同数量替换、系列改名后 length 不变），会覆盖真实数据。
+  const reusable = _techModel && _techModelSig && _techModelSig === sig ? _techModel : null;
+  if (_searchDiscoveryStore && _searchDiscoveryStore.sig === sig &&
+      (!reusable || _searchDiscoveryStore.model === reusable)) {
     return _searchDiscoveryStore;
   }
-  let built = model;
+  let built = reusable;
   if (!built) {
     try { built = TechNavigation.buildModel(posts, null); } catch (e) { built = null; }
   }
@@ -2921,7 +2987,7 @@ function searchDiscoveryStore() {
   (built.core || []).concat(built.extras || []).forEach(function (s) {
     if (s && s.name) bySeriesName[String(s.name)] = { slug: s.slug, code: s.code || '' };
   });
-  _searchDiscoveryStore = { stamp: stamp, model: built, entries: entries, bySeriesName: bySeriesName };
+  _searchDiscoveryStore = { sig: sig, model: built, entries: entries, bySeriesName: bySeriesName };
   return _searchDiscoveryStore;
 }
 
@@ -8874,6 +8940,7 @@ async function router() {
       const clIndex = await loadContentLinksIndex();
       if (token !== _routeToken) return;
       _techModel = TechNavigation.buildModel(getAllPosts(), clIndex);
+      _techModelSig = searchDiscoverySignature(getAllPosts());
       invalidateSearchDiscovery();   // 搜索侧的技术入口索引跟随运行时模型重建
       const page = TechNavigation.renderPage(parsed, _techModel);
       app.innerHTML = page.html;

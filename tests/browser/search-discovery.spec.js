@@ -79,8 +79,29 @@ function runModelChecks() {
   check('A2 MPC 归一化出中文规范名', mpc.indexOf('模型预测控制') !== -1, mpc.join(' | '));
 
   const offline = Discovery.expandQuery('离线 RL', ['离线', 'rl']);
-  check('A3 离线 RL 扩展到 IQL/CQL（不靠倒排索引硬凑）',
-    offline.indexOf('iql') !== -1 && offline.indexOf('cql') !== -1, offline.join(' | '));
+  check('A3 离线 RL 只把真正等价写法并入扩展（IQL/CQL 降为相关召回，不再算同义词）',
+    offline.indexOf('offline reinforcement learning') !== -1 &&
+    offline.indexOf('离线强化学习') !== -1 &&
+    offline.indexOf('iql') === -1 && offline.indexOf('cql') === -1, offline.join(' | '));
+
+  check('A3b IQL / CQL 是相关概念而不是等价写法',
+    Discovery.relatedOf('iql').indexOf('cql') !== -1 &&
+    Discovery.relatedOf('cql').indexOf('iql') !== -1 &&
+    Discovery.variantsOf('iql').indexOf('cql') === -1 &&
+    Discovery.variantsOf('cql').indexOf('iql') === -1,
+    'iql→' + Discovery.relatedOf('iql').join(',') + ' | cql→' + Discovery.relatedOf('cql').join(','));
+
+  check('A3c AGV / RGV 是相关概念而不是等价写法（ROS2/ROS 2 仍保持等价）',
+    Discovery.relatedOf('agv').indexOf('rgv') !== -1 &&
+    Discovery.variantsOf('agv').indexOf('rgv') === -1 &&
+    Discovery.variantsOf('rgv').indexOf('agv') === -1 &&
+    Discovery.variantsOf('ros2').indexOf('ros 2') !== -1,
+    'agv→' + Discovery.variantsOf('agv').join(',') + ' | rgv→' + Discovery.variantsOf('rgv').join(','));
+
+  check('A3d 全角术语与半角术语得到同一组等价写法',
+    Discovery.variantsOf('ＲＯＳ２').indexOf('ros 2') !== -1 &&
+    Discovery.expandQuery('ＲＯＳ２', ['ｒｏｓ２']).indexOf('ros 2') !== -1,
+    Discovery.expandQuery('ＲＯＳ２', ['ｒｏｓ２']).join(' | '));
 
   check('A4 两字符拉丁词不参与扩展（避免 “rl” 命中 world 之类的误召回）',
     Discovery.variantsOf('rl').length === 0 && Discovery.expandQuery('rl', ['rl']).length === 0);
@@ -381,12 +402,173 @@ async function main() {
       await s.ctx.close();
     }
 
+    // ---------------------------------------------------------- B31–B34 双概念反例（D2）
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      await search(p, 'AGV RGV');
+      const agv = await p.evaluate(() => {
+        const b = window.collectSearchResults('AGV RGV');
+        const all = [];
+        Object.keys(b.groups).forEach(k => b.groups[k].forEach(r => all.push(r)));
+        (b.discovery || []).forEach(r => all.push(r));
+        all.sort(window.compareSearchResults);
+        const idx = id => all.findIndex(r => (r.type + ':' + r.id) === id);
+        const post = all.filter(r => r.type === 'post' && r.id === 'agv-amr-factory-logistics')[0] || {};
+        return {
+          labRank: idx('lab:agv-scheduling') + 1,
+          postRank: idx('post:agv-amr-factory-logistics') + 1,
+          labScore: (all[idx('lab:agv-scheduling')] || {}).score || 0,
+          postScore: post.score || 0,
+          postFields: post.matchedFields || []
+        };
+      });
+      check('B31 查询 “AGV RGV”：同时含两概念的标题排第 1', agv.labRank === 1,
+        'labRank=' + agv.labRank + ' score=' + agv.labScore);
+      check('B32 仅含 AGV 的标题不再按标题命中计分，且明显低于双概念标题',
+        agv.postRank > 1 && agv.postFields.indexOf('title') === -1 && agv.postScore < agv.labScore,
+        'postRank=' + agv.postRank + ' score=' + agv.postScore + ' fields=' + agv.postFields.join(','));
+      check('B33 相关概念命中仍保留补充召回（不是彻底丢弃）', agv.postRank > 1, agv.postRank);
+
+      const iql = await p.evaluate(() => {
+        const b = window.collectSearchResults('IQL CQL');
+        const all = [];
+        Object.keys(b.groups).forEach(k => b.groups[k].forEach(r => all.push(r)));
+        (b.discovery || []).forEach(r => all.push(r));
+        all.sort(window.compareSearchResults);
+        const idx = id => all.findIndex(r => (r.type + ':' + r.id) === id);
+        const post = all[idx('post:iql-cql-offline-robot-rl')] || {};
+        const paperIql = all[idx('paper:pub-iql-2021')] || {};
+        const paperCql = all[idx('paper:pub-cql-2020')] || {};
+        return {
+          postRank: idx('post:iql-cql-offline-robot-rl') + 1,
+          postScore: post.score || 0,
+          iqlRank: idx('paper:pub-iql-2021') + 1,
+          cqlRank: idx('paper:pub-cql-2020') + 1,
+          iqlScore: paperIql.score || 0,
+          cqlScore: paperCql.score || 0
+        };
+      });
+      check('B34 查询 “IQL CQL”：同含两概念的文章排第 1',
+        iql.postRank === 1 && iql.postScore >= 4000, 'rank=' + iql.postRank + ' score=' + iql.postScore);
+      check('B35 单概念论文不会被当成同时满足 IQL 与 CQL 的字面命中',
+        iql.iqlRank > 1 && iql.cqlRank > 1 && iql.iqlScore < 2000 && iql.cqlScore < 2000,
+        'iql=' + iql.iqlRank + '/' + iql.iqlScore + ' cql=' + iql.cqlRank + '/' + iql.cqlScore);
+
+      const fullWidth = await p.evaluate(() => {
+        const half = window.collectSearchResults('ROS2');
+        const full = window.collectSearchResults('ＲＯＳ２');
+        const rankOf = b => b.groups.post.findIndex(r => r.id === 'ros2-dds-qos-communication') + 1;
+        return { half: rankOf(half), full: rankOf(full), total: full.total };
+      });
+      check('B36 全角 “ＲＯＳ２” 与半角 “ROS2” 召回排名完全一致',
+        fullWidth.full === fullWidth.half && fullWidth.full > 0, JSON.stringify(fullWidth));
+      check('B37 双概念反例路径无页面脚本错误', s.errors.length === 0, s.errors.slice(0, 2).join(' | '));
+      await s.ctx.close();
+    }
+
+    // ---------------------------------------------------------- B38 相关概念 vs 等价写法（纯函数）
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      const logic = await p.evaluate(() => {
+        const q = window.normalizeSearchQuery('AGV 调度');
+        const rgvTitle = window.matchSearchTitle({ title: 'RGV 动态调度实验室' }, 'title', q);
+        const rgvField = window.matchSearchField({ content: 'RGV 动态调度实验室' }, 'content', q);
+        const q2 = window.normalizeSearchQuery('ROS2 通信');
+        const rosTitle = window.matchSearchTitle({ title: 'ROS 2 通信机制：DDS 与 QoS' }, 'title', q2);
+        const exact = window.matchSearchTitle({ title: 'IQL、CQL 与离线机器人强化学习' },
+          'title', window.normalizeSearchQuery('IQL、CQL 与离线机器人强化学习'));
+        return {
+          rgvTitleRank: rgvTitle.rank,
+          rgvFieldRelated: !!rgvField.related,
+          rosRank: rosTitle.rank,
+          rosVia: rosTitle.via || '',
+          exactRank: exact.rank
+        };
+      });
+      check('B38 相关概念不产生标题分，只作为字段级 related 召回',
+        logic.rgvTitleRank === 0 && logic.rgvFieldRelated === true, JSON.stringify(logic));
+      check('B39 真正等价写法（ROS2 / ROS 2）仍按标题前缀匹配，但不冒充字面命中',
+        logic.rosRank === 5 && !!logic.rosVia, 'rank=' + logic.rosRank + ' via=' + logic.rosVia);
+      check('B40 精确标题优先保持不变', logic.exactRank === 6, logic.exactRank);
+      await s.ctx.close();
+    }
+
+    // ---------------------------------------------------------- B41–B43 缓存一致性反例（D1）
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      await search(p, '机器人');
+      const cache = await p.evaluate(async () => {
+        const before = window.collectSearchResults('机器人').discovery
+          .filter(r => r.type === 'series').map(r => r.title);
+        const posts = window.getAllPosts();
+        const learning = posts.filter(x => x.series === '机器人学习与策略训练系列');
+        const backup = learning.map(x => x.series);
+        learning.forEach(x => { x.series = '临时改名系列 Y'; });
+        const afterRename = window.collectSearchResults('机器人').discovery
+          .filter(r => r.type === 'series').map(r => r.title);
+        const renamed = window.collectSearchResults('临时改名系列 Y').discovery
+          .filter(r => r.type === 'series').map(r => r.title);
+        learning.forEach((x, i) => { x.series = backup[i]; });
+        return { beforeHasLearning: before.indexOf('机器人学习与策略训练系列') !== -1, afterRename, renamed };
+      });
+      check('B41 同数量文章改名后，旧系列入口自动消失',
+        cache.beforeHasLearning && cache.afterRename.indexOf('机器人学习与策略训练系列') === -1,
+        cache.afterRename.join(' | '));
+      check('B42 同数量改名后的新系列立即可检索（不靠手动失效）',
+        cache.renamed.indexOf('临时改名系列 Y') !== -1, cache.renamed.join(' | '));
+
+      const addDel = await p.evaluate(() => {
+        const has = name => window.collectSearchResults(name).discovery
+          .filter(r => r.type === 'series').map(r => r.title).indexOf(name) !== -1;
+        POSTS.push({ id: 'm3br-temp-post', title: '临时验证文章', date: '2026-12-11',
+          series: '临时验证系列 Z', seriesOrder: 1, tags: [], content: '临时验证' });
+        const added = has('临时验证系列 Z');
+        const idx = POSTS.findIndex(x => x.id === 'm3br-temp-post');
+        if (idx !== -1) POSTS.splice(idx, 1);
+        const removed = has('临时验证系列 Z');
+        return { added, removed };
+      });
+      check('B43 文章新增 / 删除后入口同步收敛（不残留死链）',
+        addDel.added === true && addDel.removed === false, JSON.stringify(addDel));
+      check('B44 缓存反例路径无页面脚本错误', s.errors.length === 0, s.errors.slice(0, 2).join(' | '));
+      await s.ctx.close();
+    }
+
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      // 先构建 /tech 的运行时模型（_techModel），再改文章：搜索不得复用陈旧模型
+      await p.evaluate(() => { location.hash = '#/tech'; });
+      await sleep(1600);
+      const stale = await p.evaluate(() => {
+        const navReady = !!window.TechNavigation;
+        const posts = window.getAllPosts();
+        const learning = posts.filter(x => x.series === '机器人学习与策略训练系列');
+        const backup = learning.map(x => x.series);
+        learning.forEach(x => { x.series = '临时改名系列 W'; });
+        const entries = window.collectSearchResults('临时改名系列 W').discovery
+          .filter(r => r.type === 'series').map(r => r.title);
+        const oldName = window.collectSearchResults('机器人').discovery
+          .filter(r => r.type === 'series').map(r => r.title);
+        learning.forEach((x, i) => { x.series = backup[i]; });
+        return { navReady, entries, oldName };
+      });
+      check('B45 已缓存的 /tech 模型不会覆盖当前文章：改名后搜索立即跟随',
+        stale.navReady && stale.entries.indexOf('临时改名系列 W') !== -1 &&
+        stale.oldName.indexOf('机器人学习与策略训练系列') === -1, JSON.stringify(stale).slice(0, 160));
+      check('B46 陈旧模型路径无页面脚本错误', s.errors.length === 0, s.errors.slice(0, 2).join(' | '));
+      await s.ctx.close();
+    }
+
     // ---------------------------------------------------------- B29 SW / 缓存版本契约
     {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随搜索改造递增', /^2026-12-10-3$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-1$/.test(cacheVer), cacheVer);
       check('B30 新脚本进入首屏与预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') !== -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }

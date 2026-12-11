@@ -26,3 +26,15 @@ M3B-24,SW 契约,sw-consistency 37/37 + sw-upgrade 25/25 + browser 37/37,"`CACHE
 M3B-25,评测前后对照,search-eval.js before/after,"Top-1 62.1%→89.7%；Top-3 67.2%→98.3%；Top-5 70.7%→100%；提升 19 条、下降 0 条",PASS,search-eval-before/after.json
 M3B-26,新增专项回归并注册,`scripts/run_tests.py` + search-discovery.spec.js,"40 项全 PASS；正式回归 104 → 105 套",PASS,报告第 8 节
 M3B-27,全量正式回归,代码冻结后单次 `python scripts/run_tests.py`,"105 套全 PASS（1256.5s；报告 tests/reports/m3b-full.md）",PASS,PR CI 链接
+M3BR-01,D1 缓存失效判据,search-discovery B41/B42 + 手工反例,"同数量文章系列改名后旧 series:learning 入口消失、新系列名立即可检索；缓存不再以 posts.length 为戳",PASS,报告 11.2
+M3BR-02,D1 陈旧模型/增删,search-discovery B43/B45,"文章增删自动收敛；先构建 /tech 模型再改文章，搜索跟随当前数据且无死链",PASS,报告 11.2
+M3BR-03,D1 降级保留,tech-navigation 75/75 + search-discovery B22–B24,"技术导航加载失败仍保留四类搜索与明确不可用提示",PASS,报告 11.2
+M3BR-04,D2 AGV/RGV 反例,search-discovery B31–B33,"AGV/RGV 双概念标题第 1；仅 AGV 标题无 title 分且降到第 7；相关召回仍保留",PASS,报告 11.3
+M3BR-05,D2 IQL/CQL 反例,search-discovery B34/B35,"双概念文章第 1；单概念论文不会被当成同时满足两 token，无字面 bonus",PASS,报告 11.3
+M3BR-06,D2 等价 vs 相关 与全角,search-discovery A3b/A3c/A3d/B36/B38/B39,"ROS2/ROS 2 仍等价；AGV/RGV、IQL/CQL 仅相关；全角与半角排名完全一致；精确标题仍 TITLE_EXACT",PASS,报告 11.3
+M3BR-07,D3 评测契约,tests/browser/search-eval.js,"完整结果排名；未召回/排名靠后分列；分类 Top-1/3/5；5/5 未就绪退出码 3；无结果单列；internal/ui/legacy 三口径",PASS,报告 11.4
+M3BR-08,评测重算,search-eval-before/m3b/after.json,"internal 60.7/66.1/69.6→89.3/98.2/100；UI 55.4/58.9/62.5→66.1/85.7/92.9；相对 M3B 0 退步",PASS,报告 11.5
+M3BR-09,定向套件,browser 13 套,"search-discovery 59/59、search-ux 30/30、search-interaction 56/56、tech-navigation 75/75、wikilink 17/17、perf-a11y 59/59、sw-consistency 37/37、sw-upgrade 25/25、内容 5 套全 PASS",PASS,报告 11.6
+M3BR-10,SW 契约,sw-consistency + sw-upgrade + search-ux U15,"CACHE_VERSION 2026-12-11-1；新旧版本切换与离线正常",PASS,报告 11.6
+M3BR-11,全量正式回归,代码冻结后单次 `python scripts/run_tests.py`,"PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0（1270.5s）",PASS,tests/reports/m3br-full.md
+M3BR-12,文档与 PR,报告 11 / 矩阵 / 评测 JSON / PR 正文,已更新且与最终 SHA 对齐,PASS,PR #61

@@ -1,9 +1,11 @@
 # M3B：跨类型搜索与内容发现优化报告
 
-> 日期：2026-12-10
-> 基线：PR #60 合并后的 `origin/main`（`8949888`）
+> 日期：2026-12-10（M3B） / 2026-12-11（M3B-R 整改）
+> 基线：PR #60 合并后的 `origin/main`（`8949888`）；M3B-R 基线为 PR #61 首版 `87739d9`
 > 分支：`feature/search-content-discovery`
 > 范围：在既有四类搜索（文章 / 课程 / 论文 / 学习资料）之上补技术术语归一化、受控别名与技术导航入口检索；不新增文章或论文，不改 Pages 配置，不自动合并。
+
+> **M3B-R 修订说明（2026-12-11）**：第 1–10 节保留 M3B 首版原文与旧口径数据，作为历史记录；缓存一致性、别名分档与评测契约的整改、反例与重算结果统一见第 11 节。M3B-R 不扩大搜索功能。
 
 ## 0. 结论
 
@@ -232,3 +234,111 @@ M3B 没有重建搜索：`collectSearchResults` 仍然是唯一的聚合入口�
 | `docs/maintenance/m3b-search-discovery/search-eval-before.json` / `-after.json` | 前后逐条排名 |
 | `docs/maintenance/m3b-search-discovery/evidence/*.png` | 整改后截图（桌面 / 移动 / 系列页） |
 | `docs/maintenance/M3B_SEARCH_DISCOVERY_TEST_MATRIX.csv` | 验收维度 → 测试 → 断言 → 证据 |
+
+## 11. M3B-R 整改（2026-12-11）
+
+### 11.1 整改基线
+
+- PR #61 仍为 OPEN，head `87739d911e94d5e584d7ee5f2bf3a57768527db3`，工作区干净，`origin/main` 仍为 `8949888`。
+- 本轮只修三个已证实的缺陷：D1 缓存一致性、D2 别名与评分一致性、D3 评测工具契约；不新增文章 / 论文、不引新框架、不扩大 UI 改造、不拆 PR。
+
+### 11.2 D1：搜索入口缓存一致性
+
+**缺陷（整改前实测）**：`searchDiscoveryStore()` 的缓存戳是 `posts.length + '|' + (_techModel ? 'model' : 'local')`，并且优先复用 `_techModel`。文章总数不变时：
+
+| 反例 | 整改前 | 整改后 |
+| --- | --- | --- |
+| 把 R3 的 8 篇文章系列整体改名（篇数不变），再查“机器人” | 仍返回旧 `series:learning` 入口，新系列名查不到 | 旧入口消失，新系列入口立即可检索 |
+| 文章新增 / 删除 | 依赖 length 变化才失效 | 指纹变化即收敛，无残留死链 |
+| 先进 `#/tech` 构建 `_techModel`，再改文章系列 | 搜索复用陈旧模型，入口与真实数据不一致 | 构建指纹不匹配即重建，不再覆盖真实数据 |
+
+**修复**：
+
+1. 新增 `searchDiscoverySignature(posts)`：对 `id / series / seriesOrder` 做 FNV-1a 内容指纹，不再用文章总数。
+2. `_techModel` 增加构建指纹 `_techModelSig`；只有“构建时指纹 === 当前文章指纹”才允许复用，否则用当前 `getAllPosts()` 重建。
+3. `_searchDiscoveryStore` 以指纹为键；指纹未变直接复用，只有内容变化才重建模型，避免每次输入无条件重建。
+4. 入口仍由 `buildEntries({model, labs})` 从运行时模型派生，模型里没有的系列不会生成入口；`TechNavigation` 缺失时仍返回 `null`，保留原有降级（B22–B24 继续通过）。
+5. 未新增任何持久化存储，个人数据路径未触碰。
+
+**成本**：100 次 `collectSearchResults` 平均耗时（Chromium，ms）——`机器人` 1.88→1.91、`ROS2` 2.24→2.22、系列名 0.69→0.78、`手眼标定` 1.95→1.47、无结果查询 0.56→0.64。指纹计算相对正文扫描可忽略。
+
+### 11.3 D2：别名与评分一致性
+
+**缺陷（整改前实测）**：
+
+- `AGV RGV`：仅含 AGV 的《AGV、AMR 与工厂智能物流》得分 4194 排第 1；同时含 AGV/RGV 的“AGV/RGV 动态调度实验室”4090 排第 3。原因是 `agv` 组把 `rgv` 当等价写法，单概念标题通过 token AND 同时“满足”两个 token，且返回值没有 `via`，被当成字面标题命中并拿到 90 分倾斜。
+- `IQL CQL`：单概念论文《Offline Reinforcement Learning with Implicit Q-Learning》与《Conservative Q-Learning for Offline RL》各得 4090，和真正同时讲 IQL、CQL 的文章同档；原因是 `offline-rl` 组把 `iql`、`cql` 都收作等价写法。
+
+**修复**：
+
+1. `ALIAS_GROUPS` 只保留严格等价写法（ROS2 / ROS 2、MPC / 模型预测控制等）；新增 `RELATED_PAIRS` 表达相关概念（AGV↔RGV、离线 RL↔IQL/CQL、IQL↔CQL、模仿学习↔行为克隆、手眼标定↔eye-in-hand、抓取↔抓取检测）。
+2. `tokenGroups` 同时返回 `variants`（严格等价）与 `related`（相关概念）；`expandQuery` 只使用严格等价组，相关概念不生成整串候选。
+3. 新增 `searchTokenMatch()`，返回 `{ok, literal, alias, related}`，保留每个 token 的匹配来源；`searchTokenMatch` 替代原先只返回布尔值的 `searchTokensPresent`。
+4. `matchSearchTitle`：相关概念一律不产生标题分；严格等价的 token 命中仍可到 `TITLE_PARTIAL`，但带 `via`，不再获得 90 分字面倾斜。
+5. `matchSearchField`：相关概念命中固定压到 `BODY` 档且不加分；严格等价命中带 `via: 'alias'`，同样不加分。
+6. 结果对象新增 `aliasFields` / `relatedFields`，保留来源，便于回归断言与报告核对。
+7. 查询入口把全角字母 / 数字折叠为半角（全角标点保持原样），`ＲＯＳ２` 与 `ROS2` 排序完全一致。
+
+**整改后反例结果**：
+
+- `AGV RGV`：`lab:agv-scheduling` 第 1（4090，title）；仅含 AGV 的文章降到第 7（1000，tags+excerpt+content，**无 title**），仍保留相关召回。
+- `IQL CQL`：《IQL、CQL 与离线机器人强化学习》第 1（4132）；两篇单概念论文降到第 7 / 第 8（均为 1000，无 title 分）。
+- `ROS2 通信` 对《ROS 2 通信机制》仍是标题前缀匹配（rank 5，`via: ros 2 通信`），精确标题仍是 `TITLE_EXACT`（rank 6）。
+- 全角 `ＲＯＳ２` 与半角 `ROS2` 对目标文章的排名完全一致。
+
+### 11.4 D3：评测工具整改
+
+`tests/browser/search-eval.js` 改为 `M3BR-EVAL-1` 契约：
+
+1. 排名基于**完整结果集**，不再 `slice(0, 8)`；目标不在完整结果中才记“未召回”。
+2. 新增 `unrecalled`（完整结果中没有目标）与 `ranked-low`（召回了但 Top-5 之外）两种状态，失败列表逐条给出原因。
+3. 分类 Top-1 / Top-3 / Top-5 分别输出，且同时给 `internal`（内部综合排名）与 `ui`（真实 UI 分组顺序：技术入口面板最多 4 条 → 文章 → 课程 → 论文 → 学习资料，组内按相关性）。
+4. 数据源未到 5/5 或任一查询 `incomplete=true` 时直接失败（退出码 3），不再 `.catch(() => {})` 静默继续。
+5. 无结果查询单独统计（2/2），不计入 Top-K 分母；同时保留 `legacy` 旧口径（只看前 8 项、含无结果查询），供与 M3B 首版报告对照。
+6. 基线与最终结果均用同一契约重算；58 条冻结查询文本与预期目标一字未改。
+
+### 11.5 评测对照（同一契约，n=56 有目标查询 + 2 条无结果）
+
+| 口径 | origin/main `8949888`（整改前基线） | M3B 首版 `87739d9` | M3B-R 最终 |
+| --- | ---: | ---: | ---: |
+| internal Top-1 / 3 / 5 | 60.7% / 66.1% / 69.6% | 89.3% / 98.2% / 100% | **89.3% / 98.2% / 100%** |
+| ui Top-1 / 3 / 5 | 55.4% / 58.9% / 62.5% | 66.1% / 85.7% / 92.9% | **66.1% / 85.7% / 92.9%** |
+| legacy Top-1 / 3 / 5（旧口径，n=58） | 62.1% / 67.2% / 70.7% | 89.7% / 98.3% / 100% | **89.7% / 98.3% / 100%** |
+| 召回 | 41 / 56（未召回 15，靠后 2） | 56 / 56 | **56 / 56（未召回 0，靠后 0）** |
+| 无结果查询 | 2 / 2 | 2 / 2 | **2 / 2** |
+
+- 相对 `origin/main`：19 条名次提升、0 条下降、39 条不变；相对 M3B 首版：58 条 internal / ui 排名**逐条一致，0 退步**。
+- 分类 Top-1（internal，最终）：精确标题 100%、标题片段 83.3%、中文术语 100%、英文术语 75%、缩写 75%、混合 80%、论文标题 83.3%、系列 100%、路线 100%、实验室 100%。
+- UI 口径低于 internal 的主因是分组展示顺序固定：论文目标排在文章 / 课程之后，`paper-title` 类 UI Top-1 为 0%、Top-5 为 33.3%。这是真实 UI 限制，评测工具如实暴露，不用内部综合排名掩盖。
+- M3B 首版报告第 6.3 节列出的 6 条非 Top-1 与 q26 排名问题在本轮冻结集上排名未变（q26 仍为第 4）；本轮修的是“单概念标题冒充双概念字面命中”的评分错误，不针对单条查询硬编码提分。
+
+### 11.6 测试
+
+`search-discovery` 套件由 40 项增至 **59 项**（保留原 40 项，新增 3 项模型层反例 + 16 项浏览器反例）：
+
+- 模型层：IQL/CQL、AGV/RGV 不再是等价组而是相关组；ROS2/ROS 2 仍等价；全角与半角得到同一组等价写法。
+- 浏览器层：`AGV RGV` 双概念标题第 1、单概念标题无 title 分；`IQL CQL` 双概念文章第 1、单概念论文无 title 分；全角 `ＲＯＳ２` 与半角排名一致；相关概念不产生标题分；同数量系列改名、文章增删、先构建 `/tech` 模型再改文章三种缓存反例均自动收敛。
+
+定向套件结果（代码冻结前）：
+
+| 套件 | 结果 |
+| --- | --- |
+| search-discovery | 59 / 59 PASS |
+| search-ux | 30 / 30 PASS |
+| search-interaction | 56 / 56 PASS |
+| tech-navigation | 75 / 75 PASS |
+| wikilink-version-consistency | 17 / 17 PASS |
+| performance-accessibility | 59 / 59 PASS |
+| sw-consistency | 37 / 37 PASS |
+| sw-upgrade | 25 / 25 PASS |
+| robot-learning-content | 65 / 65 PASS |
+| robot-motion-control-content | 61 / 61 PASS |
+| robot-software-simulation-content | 64 / 64 PASS |
+| industrial-robotics-manufacturing-content | 71 / 71 PASS |
+| related-content | 22 / 22 PASS |
+
+SW：`js/app.js`、`js/search-discovery.js` 变更后 `CACHE_VERSION` 已由 `2026-12-10-3` 升为 `2026-12-11-1`。
+
+### 11.7 不变项与范围
+
+90 篇文章 / 212 篇论文 / 447 个图谱节点 / 90 篇静态页 / 107 条 sitemap / 105 套正式回归均未变化；稳定 ID、旧 hash 路由、静态 SEO、个人知识记录全部保留。未执行 M3C 或 Content-R7，未引入新框架，未自动合并、未推 main、未改 Pages 配置。
