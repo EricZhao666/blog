@@ -39,3 +39,11 @@ M3BR-10,SW 契约,sw-consistency + sw-upgrade + search-ux U15,"CACHE_VERSION 202
 M3BR-11,全量正式回归,代码冻结后单次 `python scripts/run_tests.py`,"PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0（1270.5s）",PASS,tests/reports/m3br-full.log
 M3BR-12,文档与 PR,报告 11 / 矩阵 / 评测 JSON / PR 正文,已更新且与最终 SHA 对齐,PASS,PR #61
 
+M3BR2-01,D4 同档字面优先,search-discovery B47/B48 + `m3br2-probe-*.json`,"MPC 5090/5093→5500/5393；MPC 控制 4090/4093→4500/4393",PASS,报告 12.3
+M3BR2-02,D4 辅助分边界,B49,"别名前缀 5399 < 字面前缀 5599；bonus≤99 不跨 100 分层",PASS,报告 12.2/12.3
+M3BR2-03,D5 等级来源绑定,B50/B52,"别名前缀+code 字面部分 5300；仅别名 5300；字面前缀 5500",PASS,报告 12.3
+M3BR2-04,D5 字段顺序,B51/B58,"title/code 反转同分；纯 BODY 反转 1400 同分",PASS,报告 12.3
+M3BR2-05,D6 跨字段覆盖,B53/B55/B57,"双概念 1400 > 单概念 1000 < DESC 2000；单字段 1211 不冒充",PASS,报告 12.3
+M3BR2-06,D6 概念身份与等价,B54/B56,"AGV/RGV 单概念 1000；ROS2+DDS 1400；相关不合并",PASS,报告 12.3
+M3BR2-07,冻结评测,search-eval-after.json,"58 条三口径不变；internal 89.3/98.2/100；ui 66.1/85.7/92.9；legacy 89.7/98.3/100；0 退步",PASS,报告 12.5
+M3BR2-08,全量与交付,search-discovery + run_tests.py + sw-consistency,"72/72 PASS；全量 PASS 105 / FAIL 0 / SKIP 0 / BLOCKED 0（1294.4s）；SW 2026-12-11-2",PASS,报告 12.6

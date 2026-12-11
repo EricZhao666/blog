@@ -402,6 +402,14 @@ const SEARCH_BONUS = {
   token: { base: 5, step: 0 }
 };
 
+// M3B-R2：分层评分键。每个等级内部再分 10 个 100 分宽的“来源层”，
+// 辅助字段 bonus 封顶 99，永远不能跨过一层；因此排序等价于
+// (等级, 匹配来源/覆盖层, 辅助分) 的字典序，而不是靠无限加大固定 bonus。
+const SEARCH_SOURCE_BAND = 100;
+const SEARCH_AUX_CAP = SEARCH_SOURCE_BAND - 1;
+const SEARCH_TITLE_BAND = { literal: 5, alias: 3 };
+const SEARCH_BODY_BAND = { coverage: 4, literalToken: 2, aliasToken: 1, related: 0 };
+
 // 小写化缓存：以原始数据对象为键，按字段缓存 {raw, lower}。
 // 正文被修改（编辑器更新 / 用户文章合并）时 raw 变化即失效，
 // 因此不会在每次输入时重新小写化整篇 Markdown。
@@ -503,6 +511,81 @@ function searchTokenMatch(text, q) {
 
 function searchTokensPresent(text, q) {
   return searchTokenMatch(text, q).ok;
+}
+
+// 跨字段概念证据：逐 token 收集所有可命中的字段（literal / alias / related），
+// 再判断是否存在“单个字段就能覆盖全部 token”的情况。只有每个 token 都由
+// literal 或严格等价写法覆盖、且没有任何一个字段能单独覆盖全部 token 时，
+// 才算“跨字段完整覆盖”；related 不能顶替概念，避免相关概念合并身份。
+// 该判定与字段遍历顺序无关，不会因贪心选择字段而把单字段命中误判成跨字段。
+function searchTokenEvidence(texts, q) {
+  const groups = q.tokenGroups || (q.tokenGroups = searchTokenGroups(q));
+  if (!groups.length) return { ok: false, evidence: [], related: false, allLiteral: false, fields: [], coverage: false };
+  const evidence = [];
+  for (let i = 0; i < groups.length; i++) {
+    const g = groups[i];
+    const literalFields = [];
+    for (let t = 0; t < texts.length; t++) {
+      if (texts[t].indexOf(g.token) !== -1) literalFields.push(t);
+    }
+    const aliasFields = [];
+    if (!literalFields.length) {
+      const variants = g.variants || [];
+      for (let v = 1; v < variants.length; v++) {
+        for (let t = 0; t < texts.length; t++) {
+          if (texts[t].indexOf(variants[v]) !== -1 && aliasFields.indexOf(t) === -1) aliasFields.push(t);
+        }
+      }
+    }
+    const relatedFields = [];
+    if (!literalFields.length && !aliasFields.length) {
+      const rel = g.related || [];
+      for (let r = 0; r < rel.length; r++) {
+        for (let t = 0; t < texts.length; t++) {
+          if (texts[t].indexOf(rel[r]) !== -1 && relatedFields.indexOf(t) === -1) relatedFields.push(t);
+        }
+      }
+    }
+    let kind = 'literal';
+    let fields = literalFields;
+    if (!fields.length) {
+      if (aliasFields.length) {
+        kind = 'alias';
+        fields = aliasFields;
+      } else if (relatedFields.length) {
+        kind = 'related';
+        fields = relatedFields;
+      } else {
+        return { ok: false, evidence: [], related: false, allLiteral: false, fields: [], coverage: false };
+      }
+    }
+    evidence.push({ kind: kind, field: fields[0], fields: fields });
+  }
+  const related = evidence.some(function (e) { return e.kind === 'related'; });
+  const allLiteral = evidence.every(function (e) { return e.kind === 'literal'; });
+  // 每个 token 的候选字段集合；related 不参与覆盖。
+  const eligible = evidence.map(function (e) { return e.kind === 'related' ? [] : e.fields; });
+  let coverage = false;
+  if (!related && eligible.every(function (s) { return s.length > 0; })) {
+    let common = eligible[0].slice();
+    for (let i = 1; i < eligible.length && common.length; i++) {
+      common = common.filter(function (f) { return eligible[i].indexOf(f) !== -1; });
+    }
+    // 存在一个字段能单独覆盖全部 token → 属于单字段命中，不是跨字段覆盖。
+    coverage = common.length === 0;
+  }
+  const used = [];
+  evidence.forEach(function (e) {
+    if (e.kind !== 'related' && used.indexOf(e.field) === -1) used.push(e.field);
+  });
+  return {
+    ok: true,
+    evidence: evidence,
+    related: related,
+    allLiteral: allLiteral,
+    fields: used,
+    coverage: coverage
+  };
 }
 
 // 关键词高亮：先把文本转义，再把同样转义过的关键词做成正则，只插入 <mark>。
@@ -2839,12 +2922,15 @@ function matchSearchTitle(obj, field, q) {
 // spec.fields: [{obj, field, level: title|meta|desc|body, label}]
 function buildSearchResult(type, spec, q) {
   let rank = 0, bonus = 0;
-  let literalTitle = false;      // 标题里"原样写出来的查询词"，用来压过只靠别名命中的同级结果
+  let titleRank = 0, titleLiteral = false;   // 最高标题等级只与它自己的来源绑定
   const matched = [];
   const aliasFields = [];        // 通过严格等价写法命中的字段（保留来源，不再冒充字面命中）
   const relatedFields = [];      // 通过相关概念补充召回的字段
+  const fieldTexts = [];
   const hits = Object.create(null);
   spec.fields.forEach(function (f) {
+    const text = searchLowerText(f.obj, f.field);
+    fieldTexts.push(text);
     const m = (f.level === 'title')
       ? matchSearchTitle(f.obj, f.field, q)
       : matchSearchField(f.obj, f.field, q);
@@ -2854,8 +2940,14 @@ function buildSearchResult(type, spec, q) {
     if (m.related) relatedFields.push(f.label);
     else if (m.via) aliasFields.push(f.label);
     if (f.level === 'title') {
+      const literal = !m.via && !m.related;
+      // D5：等级与来源来自同一个字段。不能拿字段 A 的别名前缀，
+      // 再借字段 B 的字面部分匹配把整条结果标成“字面前缀”。
+      if (m.rank > titleRank || (m.rank === titleRank && literal && !titleLiteral)) {
+        titleRank = m.rank;
+        titleLiteral = literal;
+      }
       rank = Math.max(rank, m.rank);
-      if (!m.via && !m.related) literalTitle = true;
     } else if (m.related) {
       // 相关概念只补召回：无论命中哪个字段都压到 BODY 档，且不加任何字面 bonus
       rank = Math.max(rank, SEARCH_RANK.BODY);
@@ -2871,23 +2963,34 @@ function buildSearchResult(type, spec, q) {
       }
     }
   });
-  if (!matched.length && q.tokens.length > 1) {
+
+  // D6：跨字段概念覆盖独立于单字段命中计算，不会因为已经存在 related 命中而被跳过。
+  // 只有每个 token 都由 literal / 严格等价写法覆盖，且来自至少两个字段，才算完整覆盖。
+  const evidence = q.tokens.length > 1 ? searchTokenEvidence(fieldTexts, q) : null;
+  const coverageCross = !!(evidence && evidence.ok && evidence.coverage);
+  if (!matched.length && evidence && evidence.ok) {
     // 关键词分散在不同字段也算命中（最低优先级）；别名/相关概念命中不加分
-    const all = spec.fields.map(function (f) { return searchLowerText(f.obj, f.field); }).join(' ');
-    const tm = searchTokenMatch(all, q);
-    if (tm.ok) {
-      rank = SEARCH_RANK.BODY;
-      if (tm.literal) bonus += SEARCH_BONUS.token.base;
-      matched.push(tm.related ? 'related' : 'tokens');
-      if (tm.related) relatedFields.push('tokens');
-      else if (tm.alias) aliasFields.push('tokens');
-    }
+    rank = SEARCH_RANK.BODY;
+    matched.push(evidence.related ? 'related' : 'tokens');
+    if (evidence.related) relatedFields.push('tokens');
+    else if (!evidence.allLiteral) aliasFields.push('tokens');
   }
   if (!rank) return null;
-  // 分档严格按 rank 隔开：非精确标题把 bonus 封在 900，给"字面标题命中"留 90 的档内倾斜，
-  // 因此别名扩展再多的字段命中也不会跨档压过精确 / 前缀 / 部分匹配的真实标题。
-  const bonusCap = rank === SEARCH_RANK.TITLE_EXACT ? (SEARCH_RANK_SCALE - 1) : (SEARCH_RANK_SCALE - 100);
-  if (literalTitle && rank > 0 && rank < SEARCH_RANK.TITLE_EXACT) bonus += 90;
+
+  // 分层评分：等级 × 1000 + 来源层 × 100 + 辅助分（≤99）。
+  // 同等级内字面标题固定高于别名标题；跨字段完整覆盖固定高于单概念相关召回；
+  // 辅助分永远无法跨过一层，最多只能改变同一层内的次序。
+  let band = 0;
+  if (rank >= SEARCH_RANK.TITLE_PARTIAL && rank < SEARCH_RANK.TITLE_EXACT) {
+    band = titleLiteral ? SEARCH_TITLE_BAND.literal : SEARCH_TITLE_BAND.alias;
+  } else if (rank === SEARCH_RANK.BODY) {
+    if (coverageCross) band = SEARCH_BODY_BAND.coverage;
+    else if (evidence && evidence.ok && !evidence.related) {
+      band = evidence.allLiteral ? SEARCH_BODY_BAND.literalToken : SEARCH_BODY_BAND.aliasToken;
+    } else {
+      band = SEARCH_BODY_BAND.related;
+    }
+  }
   return {
     type: type,
     id: spec.id,
@@ -2896,7 +2999,8 @@ function buildSearchResult(type, spec, q) {
     matchedFields: matched,
     aliasFields: aliasFields,
     relatedFields: relatedFields,
-    score: rank * SEARCH_RANK_SCALE + Math.min(bonus, bonusCap),
+    crossFieldCoverage: coverageCross,
+    score: rank * SEARCH_RANK_SCALE + band * SEARCH_SOURCE_BAND + Math.min(Math.max(bonus, 0), SEARCH_AUX_CAP),
     targetUrl: spec.targetUrl,
     snippet: (typeof spec.snippet === 'function') ? spec.snippet(q, hits) : null,
     order: spec.order || 0,

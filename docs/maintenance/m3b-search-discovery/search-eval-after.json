@@ -1,7 +1,7 @@
 {
   "label": "after",
-  "root": "feature/search-content-discovery（M3B-R 整改后工作树）",
-  "generatedAt": "2026-12-11T01:24:30.552Z",
+  "root": "D:\\workfunny\\blog",
+  "generatedAt": "2026-12-11T03:07:44.841Z",
   "evalVersion": "M3B-SEARCH-EVAL-1",
   "contract": "M3BR-EVAL-1",
   "dataReady": true,
@@ -403,7 +403,7 @@
         },
         {
           "id": "post:robotics-textbook-notes",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -537,21 +537,21 @@
         },
         {
           "id": "post:smart-manufacturing-joint-simulation-case",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:production-scheduling-resource-allocation",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:nav2-behavior-tree-navigation",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -602,14 +602,14 @@
         },
         {
           "id": "post:ros2-executor-lifecycle-concurrency",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-software-engineering-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -665,28 +665,28 @@
         },
         {
           "id": "post:6d-grasp-detection-contact-graspnet-anygrasp",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-perception-manipulation-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robotics-embodied-ai-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-grasping-survey",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -815,7 +815,7 @@
       "scores": [
         {
           "id": "post:robot-lie-groups-se3-kinematics",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title"
           ]
@@ -891,7 +891,7 @@
       "scores": [
         {
           "id": "post:nav2-behavior-tree-navigation",
-          "score": 4196,
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -970,7 +970,7 @@
       "scores": [
         {
           "id": "post:industrial-ai-defect-detection-quality-prediction",
-          "score": 4165,
+          "score": 4575,
           "fields": [
             "title",
             "tags",
@@ -1048,7 +1048,7 @@
       "scores": [
         {
           "id": "post:equipment-health-fault-diagnosis-predictive-maintenance",
-          "score": 4163,
+          "score": 4573,
           "fields": [
             "title",
             "tags",
@@ -1127,7 +1127,7 @@
       "scores": [
         {
           "id": "post:digital-twin-manufacturing",
-          "score": 5135,
+          "score": 5545,
           "fields": [
             "title",
             "excerpt",
@@ -1136,7 +1136,7 @@
         },
         {
           "id": "post:industrial-digital-twin-discrete-event-simulation",
-          "score": 4196,
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -1208,7 +1208,7 @@
       "scores": [
         {
           "id": "course:香港大学|GRCNN-抓取检测",
-          "score": 4134,
+          "score": 4544,
           "fields": [
             "title",
             "description",
@@ -1217,7 +1217,7 @@
         },
         {
           "id": "post:planar-grasp-detection-ggcnn-grconvnet",
-          "score": 4101,
+          "score": 4511,
           "fields": [
             "title",
             "content"
@@ -1289,7 +1289,7 @@
       "scores": [
         {
           "id": "post:embodied-ai-notes",
-          "score": 5196,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -1299,14 +1299,14 @@
         },
         {
           "id": "route:embodied-learning",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title"
           ]
         },
         {
           "id": "post:robotics-embodied-ai-panorama",
-          "score": 4196,
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -1316,7 +1316,7 @@
         },
         {
           "id": "post:world-models-and-world-action-models",
-          "score": 4195,
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -1326,7 +1326,7 @@
         },
         {
           "id": "post:sim-to-real-gap",
-          "score": 4195,
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -1377,7 +1377,7 @@
       "scores": [
         {
           "id": "post:arm-trajectory-planning",
-          "score": 4134,
+          "score": 4544,
           "fields": [
             "title",
             "excerpt",
@@ -1386,7 +1386,7 @@
         },
         {
           "id": "lab:motion-profile",
-          "score": 4121,
+          "score": 4531,
           "fields": [
             "title",
             "summary"
@@ -1457,7 +1457,7 @@
       "scores": [
         {
           "id": "post:robot-operational-space-impedance-control",
-          "score": 4196,
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -1467,7 +1467,7 @@
         },
         {
           "id": "post:force-compliance-control",
-          "score": 4134,
+          "score": 4544,
           "fields": [
             "title",
             "excerpt",
@@ -1539,7 +1539,7 @@
       "scores": [
         {
           "id": "post:production-scheduling-resource-allocation",
-          "score": 5152,
+          "score": 5562,
           "fields": [
             "title",
             "tags"
@@ -1696,7 +1696,7 @@
       "scores": [
         {
           "id": "lab:hand-eye-calibration",
-          "score": 5121,
+          "score": 5531,
           "fields": [
             "title",
             "summary"
@@ -1704,7 +1704,7 @@
         },
         {
           "id": "post:visual-grasping-graspnet-anygrasp-hand-eye",
-          "score": 4134,
+          "score": 4544,
           "fields": [
             "title",
             "excerpt",
@@ -1779,7 +1779,7 @@
       "scores": [
         {
           "id": "post:diffusion-policy-training",
-          "score": 5102,
+          "score": 5512,
           "fields": [
             "title",
             "content"
@@ -1787,7 +1787,7 @@
         },
         {
           "id": "paper:pub-diffusion-policy-2023",
-          "score": 5101,
+          "score": 5511,
           "fields": [
             "title",
             "abstract"
@@ -1795,14 +1795,14 @@
         },
         {
           "id": "paper:pub-dppo-2024",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title"
           ]
         },
         {
           "id": "post:action-generation-act-diffusion-flow",
-          "score": 4134,
+          "score": 4544,
           "fields": [
             "title",
             "excerpt",
@@ -1811,7 +1811,7 @@
         },
         {
           "id": "post:robotics-embodied-ai-panorama",
-          "score": 1012,
+          "score": 1212,
           "fields": [
             "content"
           ]
@@ -1859,7 +1859,7 @@
       "scores": [
         {
           "id": "post:moveit2-planning-scene-execution",
-          "score": 5196,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -1884,14 +1884,14 @@
         },
         {
           "id": "post:robot-perception-manipulation-panorama",
-          "score": 1013,
+          "score": 1213,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:ros2-control-hardware-interface",
-          "score": 1012,
+          "score": 1212,
           "fields": [
             "content"
           ]
@@ -1939,7 +1939,7 @@
       "scores": [
         {
           "id": "post:nav2-behavior-tree-navigation",
-          "score": 5196,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2018,7 +2018,7 @@
       "scores": [
         {
           "id": "post:sim-to-real-gap",
-          "score": 5134,
+          "score": 5544,
           "fields": [
             "title",
             "excerpt",
@@ -2027,7 +2027,7 @@
         },
         {
           "id": "post:sim-to-real-randomization-system-identification",
-          "score": 5103,
+          "score": 5513,
           "fields": [
             "title",
             "content"
@@ -2035,7 +2035,7 @@
         },
         {
           "id": "paper:pub-dynamics-randomization-2017",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title",
             "category"
@@ -2043,7 +2043,7 @@
         },
         {
           "id": "paper:paper-60",
-          "score": 4000,
+          "score": 4300,
           "fields": [
             "title"
           ]
@@ -2098,7 +2098,7 @@
       "scores": [
         {
           "id": "post:ros2-control-hardware-interface",
-          "score": 5196,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2108,7 +2108,7 @@
         },
         {
           "id": "paper:pub-bedard-ros2tracing-2022",
-          "score": 5101,
+          "score": 5511,
           "fields": [
             "title",
             "abstract"
@@ -2116,7 +2116,7 @@
         },
         {
           "id": "post:ros2-executor-lifecycle-concurrency",
-          "score": 5013,
+          "score": 5313,
           "fields": [
             "title",
             "tags",
@@ -2125,7 +2125,7 @@
         },
         {
           "id": "post:ros2-dds-qos-communication",
-          "score": 5013,
+          "score": 5313,
           "fields": [
             "title",
             "tags",
@@ -2135,7 +2135,7 @@
         },
         {
           "id": "paper:pub-maruyama-ros2-2016",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title",
             "abstract"
@@ -2172,8 +2172,8 @@
       "discoveryCount": 3,
       "top": [
         "post:vla-evolution-rt1-to-pi07",
-        "post:vla-industrial-challenges",
         "post:vla-model-intro",
+        "post:vla-industrial-challenges",
         "post:vla-pretraining-posttraining-finetuning",
         "post:vla-architecture-vision-llm-action-head"
       ],
@@ -2182,22 +2182,12 @@
         "series:learning",
         "route:embodied-learning",
         "post:vla-evolution-rt1-to-pi07",
-        "post:vla-industrial-challenges"
+        "post:vla-model-intro"
       ],
       "scores": [
         {
           "id": "post:vla-evolution-rt1-to-pi07",
-          "score": 5198,
-          "fields": [
-            "title",
-            "tags",
-            "excerpt",
-            "content"
-          ]
-        },
-        {
-          "id": "post:vla-industrial-challenges",
-          "score": 5197,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2207,7 +2197,17 @@
         },
         {
           "id": "post:vla-model-intro",
-          "score": 5196,
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-industrial-challenges",
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2217,7 +2217,7 @@
         },
         {
           "id": "post:vla-pretraining-posttraining-finetuning",
-          "score": 5165,
+          "score": 5575,
           "fields": [
             "title",
             "tags",
@@ -2226,7 +2226,7 @@
         },
         {
           "id": "post:vla-architecture-vision-llm-action-head",
-          "score": 5165,
+          "score": 5575,
           "fields": [
             "title",
             "tags",
@@ -2277,7 +2277,7 @@
       "scores": [
         {
           "id": "paper:pub-mayne-constrained-mpc-2000",
-          "score": 4062,
+          "score": 4362,
           "fields": [
             "title",
             "category",
@@ -2286,7 +2286,7 @@
         },
         {
           "id": "post:robot-lqr-ilqr-ddp-mpc",
-          "score": 4044,
+          "score": 4344,
           "fields": [
             "title",
             "excerpt",
@@ -2345,20 +2345,20 @@
         "post:slam-overview-filtering-to-graph",
         "series:slam",
         "paper:pub-macenski-slamtoolbox-2021",
-        "post:droid-slam-to-vggt-slam-learned-3d",
-        "post:orb-slam3-vins-mono-visual-inertial"
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:droid-slam-to-vggt-slam-learned-3d"
       ],
       "uiTop": [
         "series:slam",
         "post:slam-overview-filtering-to-graph",
-        "post:droid-slam-to-vggt-slam-learned-3d",
         "post:orb-slam3-vins-mono-visual-inertial",
-        "post:deep-learning-in-slam"
+        "post:droid-slam-to-vggt-slam-learned-3d",
+        "post:visual-slam-frontend"
       ],
       "scores": [
         {
           "id": "post:slam-overview-filtering-to-graph",
-          "score": 5197,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2368,7 +2368,7 @@
         },
         {
           "id": "series:slam",
-          "score": 5121,
+          "score": 5531,
           "fields": [
             "title",
             "summary"
@@ -2376,15 +2376,15 @@
         },
         {
           "id": "paper:pub-macenski-slamtoolbox-2021",
-          "score": 5102,
+          "score": 5512,
           "fields": [
             "title",
             "abstract"
           ]
         },
         {
-          "id": "post:droid-slam-to-vggt-slam-learned-3d",
-          "score": 4198,
+          "id": "post:orb-slam3-vins-mono-visual-inertial",
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -2393,8 +2393,8 @@
           ]
         },
         {
-          "id": "post:orb-slam3-vins-mono-visual-inertial",
-          "score": 4197,
+          "id": "post:droid-slam-to-vggt-slam-learned-3d",
+          "score": 4599,
           "fields": [
             "title",
             "tags",
@@ -2446,7 +2446,7 @@
       "scores": [
         {
           "id": "post:agv-amr-factory-logistics",
-          "score": 5196,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2456,14 +2456,14 @@
         },
         {
           "id": "lab:agv-scheduling",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title"
           ]
         },
         {
           "id": "paper:pub-li-drl-agv-jsp-2025",
-          "score": 4101,
+          "score": 4511,
           "fields": [
             "title",
             "abstract"
@@ -2471,7 +2471,7 @@
         },
         {
           "id": "paper:pub-vis-agv-survey-2006",
-          "score": 4000,
+          "score": 4300,
           "fields": [
             "title",
             "abstract"
@@ -2527,7 +2527,7 @@
       "scores": [
         {
           "id": "lab:oee-analysis",
-          "score": 5121,
+          "score": 5531,
           "fields": [
             "title",
             "summary"
@@ -2535,7 +2535,7 @@
         },
         {
           "id": "post:industrial-robot-smart-manufacturing-panorama",
-          "score": 3106,
+          "score": 3099,
           "fields": [
             "tags",
             "excerpt",
@@ -2607,7 +2607,7 @@
       "scores": [
         {
           "id": "post:plc-state-machine-industrial-control",
-          "score": 5196,
+          "score": 5599,
           "fields": [
             "title",
             "tags",
@@ -2684,7 +2684,7 @@
       "scores": [
         {
           "id": "lab:agv-scheduling",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title"
           ]
@@ -2746,7 +2746,7 @@
       "scores": [
         {
           "id": "post:ros2-dds-qos-communication",
-          "score": 4011,
+          "score": 4311,
           "fields": [
             "title",
             "tags",
@@ -2756,28 +2756,28 @@
         },
         {
           "id": "post:industrial-protocols-it-ot-convergence",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-software-engineering-case",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-realtime-deployment",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:moveit2-planning-scene-execution",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -2825,7 +2825,7 @@
       "scores": [
         {
           "id": "post:vla-pretraining-posttraining-finetuning",
-          "score": 4101,
+          "score": 4511,
           "fields": [
             "title",
             "content"
@@ -2833,28 +2833,28 @@
         },
         {
           "id": "post:robot-policy-learning-roadmap",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-learning-end-to-end-case",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:open-vocabulary-robotic-manipulation",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robot-perception-manipulation-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -2890,7 +2890,7 @@
         "post:agv-amr-factory-logistics",
         "route:industrial",
         "series:industrial",
-        "post:smart-manufacturing-joint-simulation-case"
+        "paper:pub-vis-agv-survey-2006"
       ],
       "uiTop": [
         "lab:agv-scheduling",
@@ -2902,7 +2902,7 @@
       "scores": [
         {
           "id": "lab:agv-scheduling",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title"
           ]
@@ -2930,10 +2930,10 @@
           ]
         },
         {
-          "id": "post:smart-manufacturing-joint-simulation-case",
-          "score": 1011,
+          "id": "paper:pub-vis-agv-survey-2006",
+          "score": 1400,
           "fields": [
-            "content"
+            "tokens"
           ]
         }
       ]
@@ -2979,7 +2979,7 @@
       "scores": [
         {
           "id": "post:orb-slam3-vins-mono-visual-inertial",
-          "score": 4132,
+          "score": 4542,
           "fields": [
             "title",
             "excerpt",
@@ -2988,28 +2988,28 @@
         },
         {
           "id": "post:robotics-embodied-ai-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:lvi-sam-and-fast-livo2-tightly-coupled",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:slam-overview-filtering-to-graph",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:visual-slam-frontend",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -3057,14 +3057,14 @@
       "scores": [
         {
           "id": "paper:pub-iql-2021",
-          "score": 5000,
+          "score": 5300,
           "fields": [
             "title"
           ]
         },
         {
           "id": "post:iql-cql-offline-robot-rl",
-          "score": 4011,
+          "score": 4311,
           "fields": [
             "title",
             "content"
@@ -3072,7 +3072,7 @@
         },
         {
           "id": "paper:pub-cql-2020",
-          "score": 4000,
+          "score": 4300,
           "fields": [
             "title"
           ]
@@ -3134,7 +3134,7 @@
       "scores": [
         {
           "id": "post:orb-slam3-vins-mono-visual-inertial",
-          "score": 5134,
+          "score": 5544,
           "fields": [
             "title",
             "excerpt",
@@ -3143,7 +3143,7 @@
         },
         {
           "id": "paper:pub-orb-slam3-2020",
-          "score": 5101,
+          "score": 5511,
           "fields": [
             "title",
             "abstract"
@@ -3214,14 +3214,14 @@
       "scores": [
         {
           "id": "paper:paper-74",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title"
           ]
         },
         {
           "id": "post:vla-model-intro",
-          "score": 4134,
+          "score": 4544,
           "fields": [
             "title",
             "excerpt",
@@ -3293,7 +3293,7 @@
       "scores": [
         {
           "id": "paper:pub-smolvla-2025",
-          "score": 5101,
+          "score": 5511,
           "fields": [
             "title",
             "abstract"
@@ -3369,7 +3369,7 @@
       "scores": [
         {
           "id": "paper:pub-graspnet-1b-2020",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title"
           ]
@@ -3440,7 +3440,7 @@
       "scores": [
         {
           "id": "paper:pub-vggt-slam-2025",
-          "score": 5101,
+          "score": 5511,
           "fields": [
             "title",
             "abstract"
@@ -3448,7 +3448,7 @@
         },
         {
           "id": "paper:pub-vggt-slam2-2026",
-          "score": 5101,
+          "score": 5511,
           "fields": [
             "title",
             "abstract"
@@ -3456,7 +3456,7 @@
         },
         {
           "id": "post:droid-slam-to-vggt-slam-learned-3d",
-          "score": 4135,
+          "score": 4545,
           "fields": [
             "title",
             "excerpt",
@@ -3514,7 +3514,7 @@
       "scores": [
         {
           "id": "paper:pub-diffusion-policy-2023",
-          "score": 4101,
+          "score": 4511,
           "fields": [
             "title",
             "abstract"
@@ -3522,7 +3522,7 @@
         },
         {
           "id": "post:action-generation-act-diffusion-flow",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -3611,7 +3611,7 @@
         },
         {
           "id": "post:slam-overview-filtering-to-graph",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -3767,7 +3767,7 @@
         "route:industrial",
         "post:vla-model-intro",
         "post:depth-anything-metric-depth-estimation",
-        "post:production-scheduling-resource-allocation"
+        "post:robot-optimization-based-motion-planning"
       ],
       "uiTop": [
         "route:fundamentals",
@@ -3808,10 +3808,10 @@
           ]
         },
         {
-          "id": "post:production-scheduling-resource-allocation",
-          "score": 1011,
+          "id": "post:robot-optimization-based-motion-planning",
+          "score": 1400,
           "fields": [
-            "content"
+            "tokens"
           ]
         }
       ]
@@ -3937,7 +3937,7 @@
       "scores": [
         {
           "id": "lab:kalman-filter",
-          "score": 5090,
+          "score": 5500,
           "fields": [
             "title"
           ]
@@ -4014,7 +4014,7 @@
       "scores": [
         {
           "id": "lab:oee-analysis",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title"
           ]
@@ -4028,21 +4028,21 @@
         },
         {
           "id": "post:industrial-robot-smart-manufacturing-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:robotics-embodied-ai-panorama",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
         },
         {
           "id": "post:evaluating-vla-benchmarks-generalization-real-robot",
-          "score": 1011,
+          "score": 1211,
           "fields": [
             "content"
           ]
@@ -4090,7 +4090,7 @@
       "scores": [
         {
           "id": "lab:path-planning",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title"
           ]
@@ -4164,7 +4164,7 @@
       "scores": [
         {
           "id": "lab:motion-profile",
-          "score": 4090,
+          "score": 4500,
           "fields": [
             "title"
           ]

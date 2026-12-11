@@ -563,12 +563,119 @@ async function main() {
       await s.ctx.close();
     }
 
+    // ---------------------------------------------------------- B47–B56 评分拼接契约（D4/D5/D6）
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      const score = await p.evaluate(() => {
+        const build = (id, q, fields) => {
+          const r = window.buildSearchResult('post', { id, title: '', fields }, window.normalizeSearchQuery(q));
+          return r && {
+            id, score: r.score, rank: Math.floor(r.score / 1000),
+            band: Math.floor((r.score % 1000) / 100), aux: r.score % 100,
+            fields: r.matchedFields, alias: r.aliasFields, related: r.relatedFields,
+            coverage: !!r.crossFieldCoverage
+          };
+        };
+        const title = (t, label) => ({ obj: { title: t }, field: 'title', level: 'title', label: label || 'title' });
+        const code = (c) => ({ obj: { code: c }, field: 'code', level: 'title', label: 'code' });
+        const tags = (list) => ({ obj: { tags: list }, field: 'tags', level: 'meta', label: 'tags' });
+        const excerpt = (t) => ({ obj: { excerpt: t }, field: 'excerpt', level: 'desc', label: 'excerpt' });
+        const content = (t) => ({ obj: { content: t }, field: 'content', level: 'body', label: 'content' });
+
+        const d4a = [
+          build('literal-prefix', 'MPC', [title('MPC 与控制')]),
+          build('alias-prefix', 'MPC', [title('模型预测控制入门'), tags(['MPC', '控制']), excerpt('MPC 是模型预测控制的缩写。')])
+        ];
+        const d4b = [
+          build('literal-partial-words', 'MPC 控制', [title('入门 MPC 控制实践')]),
+          build('alias-partial-words', 'MPC 控制', [title('模型预测控制与运动控制'), tags(['MPC', '控制']), excerpt('MPC 控制入门。')])
+        ];
+        const maxAlias = build('alias-max-bonus', 'MPC', [
+          title('模型预测控制入门'), tags(['MPC', 'MPC', 'MPC']),
+          excerpt('MPC MPC MPC'), content('MPC MPC MPC')
+        ]);
+        const maxLiteral = build('literal-max-bonus', 'MPC', [
+          title('MPC 入门'), tags(['MPC', 'MPC', 'MPC']),
+          excerpt('MPC MPC MPC'), content('MPC MPC MPC')
+        ]);
+        const d5 = [
+          build('alias-prefix-code-partial', 'MPC', [title('模型预测控制入门'), code('入门 MPC 与控制')]),
+          build('alias-prefix-only', 'MPC', [title('模型预测控制入门')]),
+          build('alias-prefix-code-partial-reversed', 'MPC', [code('入门 MPC 与控制'), title('模型预测控制入门')]),
+          build('literal-prefix-code-alias', 'MPC', [title('MPC 与控制'), code('模型预测控制入门')])
+        ];
+        const d6 = [
+          build('cross-agv-title-rgv-tags', 'AGV RGV', [title('AGV 物流调度'), tags(['RGV'])]),
+          build('single-agv-title-agv-tags', 'AGV RGV', [title('AGV 物流调度'), tags(['AGV'])]),
+          build('single-rgv-only', 'AGV RGV', [title('物流调度'), tags(['RGV'])]),
+          build('both-title', 'AGV RGV', [title('AGV/RGV 动态调度')]),
+          build('cross-ros2-dds', 'ROS2 DDS', [title('ROS 2 入门'), tags(['DDS'])]),
+          build('cross-reversed', 'AGV RGV', [tags(['RGV']), title('AGV 物流调度')])
+        ];
+        const singleField = [
+          build('single-field-both', 'AGV RGV', [content('AGV RGV 调度'), content('AGV 概述')]),
+          build('single-field-both-reversed', 'AGV RGV', [content('AGV 概述'), content('AGV RGV 调度')])
+        ];
+        const bodyCross = [
+          build('body-cross', 'AGV RGV', [content('AGV 物流调度'), content('RGV 入库')]),
+          build('body-cross-reversed', 'AGV RGV', [content('RGV 入库'), content('AGV 物流调度')])
+        ];
+        return { d4a, d4b, maxAlias, maxLiteral, d5, d6, singleField, bodyCross };
+      });
+
+      check('B47 D4 同档字面标题优先：字面前缀分高于“别名前缀 + 标签/摘要”',
+        score.d4a[0].rank === 5 && score.d4a[1].rank === 5 && score.d4a[0].score > score.d4a[1].score,
+        score.d4a.map(x => x.id + '=' + x.score).join(' | '));
+      check('B48 D4 多词同档：字面部分匹配高于别名部分匹配的辅助分堆叠',
+        score.d4b[0].rank === 4 && score.d4b[1].rank === 4 && score.d4b[0].score > score.d4b[1].score,
+        score.d4b.map(x => x.id + '=' + x.score).join(' | '));
+      check('B49 D4 最大辅助分也不能跨过来源层（别名前缀 < 字面前缀）',
+        score.maxAlias.score < score.maxLiteral.score &&
+        score.maxAlias.score <= 5399 && score.maxLiteral.score <= 5599,
+        'alias=' + score.maxAlias.score + ' literal=' + score.maxLiteral.score);
+      check('B50 D5 标题等级与来源绑定：别名前缀 + 代码字面部分不拼成字面前缀',
+        score.d5[0].score === score.d5[1].score && score.d5[0].score === 5300,
+        'combined=' + score.d5[0].score + ' aliasOnly=' + score.d5[1].score);
+      check('B51 D5 字段遍历顺序不影响评分', score.d5[0].score === score.d5[2].score &&
+        score.d5[0].fields.join(',') !== score.d5[2].fields.join(','),
+        score.d5[0].fields.join(',') + ' vs ' + score.d5[2].fields.join(','));
+      check('B52 D5 标题字面前缀仍保持字面层（不被代码别名拉低）',
+        score.d5[3].score === 5500 && score.d5[3].alias.length === 1, score.d5[3].score);
+      check('B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分',
+        score.d6[0].score === 1400 && score.d6[0].rank === 1 && score.d6[0].coverage === true &&
+        score.d6[0].score < 2000,
+        'cross=' + score.d6[0].score + ' coverage=' + score.d6[0].coverage);
+      check('B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念',
+        score.d6[1].score === 1000 && score.d6[1].coverage === false &&
+        score.d6[2].score === 1000 && score.d6[2].coverage === false,
+        'titleAGV+tagAGV=' + score.d6[1].score + ' tagRGV=' + score.d6[2].score);
+      check('B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）',
+        score.d6[3].score >= 4500 && score.d6[3].rank === 4,
+        score.d6[3].score + ' / coverage=' + score.d6[3].coverage);
+      check('B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果',
+        score.d6[4].coverage === true && score.d6[4].score === 1400 &&
+        score.d6[5].score === score.d6[0].score,
+        'ros2dds=' + score.d6[4].score + ' reversed=' + score.d6[5].score);
+      check('B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）',
+        score.singleField[0].rank === 1 && score.singleField[0].band === 2 &&
+        score.singleField[0].coverage === false && score.singleField[0].score === score.singleField[1].score &&
+        score.singleField[0].score < 1400,
+        score.singleField.map(x => x.id + '=' + x.score + '/band' + x.band).join(' | '));
+      check('B58 纯 BODY 跨字段覆盖顺序无关且高于单字段',
+        score.bodyCross[0].coverage === true && score.bodyCross[0].score === 1400 &&
+        score.bodyCross[1].score === score.bodyCross[0].score,
+        score.bodyCross.map(x => x.id + '=' + x.score).join(' | '));
+      check('B59 评分反例路径无页面脚本错误', s.errors.length === 0, s.errors.slice(0, 2).join(' | '));
+      await s.ctx.close();
+    }
+
     // ---------------------------------------------------------- B29 SW / 缓存版本契约
     {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-1$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-2$/.test(cacheVer), cacheVer);
       check('B30 新脚本进入首屏与预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') !== -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }
