@@ -11,7 +11,7 @@
 //   - vendor / 静态资源：stale-while-revalidate（先快后新）
 //   - 第三方（giscus 等）：不拦截
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-10-2';
+const CACHE_VERSION = '2026-12-11-3';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -46,7 +46,10 @@ const OPTIONAL_CORE = [
   './manifest.json',
   './icons/icon-192.png',
   './js/user-posts.js',
-  './js/projects.js'
+  './js/projects.js',
+  // M3B：搜索技术术语别名 + 技术导航入口索引（约 9KB，首屏 <script> 引用）。
+  // 放进 install 阶段的可选集：失败不阻断安装，离线首访时搜索仍可退化为纯字面匹配。
+  './js/search-discovery.js'
 ];
 
 // 体积大的按需资源（笔记 101KB / 课程 15KB / 论文 42KB…）：

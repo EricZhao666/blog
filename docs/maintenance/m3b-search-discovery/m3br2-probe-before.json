@@ -1,0 +1,122 @@
+{
+ "d4a": [
+  {
+   "id": "literal-title",
+   "score": 5090,
+   "fields": [
+    "title"
+   ],
+   "alias": [],
+   "related": []
+  },
+  {
+   "id": "alias-title",
+   "score": 5093,
+   "fields": [
+    "title",
+    "tags",
+    "excerpt"
+   ],
+   "alias": [
+    "title"
+   ],
+   "related": []
+  }
+ ],
+ "d4b": [
+  {
+   "id": "literal-words",
+   "score": 4090,
+   "fields": [
+    "title"
+   ],
+   "alias": [],
+   "related": []
+  },
+  {
+   "id": "alias-words",
+   "score": 4093,
+   "fields": [
+    "title",
+    "tags",
+    "excerpt"
+   ],
+   "alias": [
+    "title"
+   ],
+   "related": []
+  }
+ ],
+ "d5": [
+  {
+   "id": "title-alias-code-literal",
+   "score": 5090,
+   "fields": [
+    "title",
+    "code"
+   ],
+   "alias": [
+    "title"
+   ],
+   "related": []
+  },
+  {
+   "id": "title-alias-only",
+   "score": 5000,
+   "fields": [
+    "title"
+   ],
+   "alias": [
+    "title"
+   ],
+   "related": []
+  },
+  {
+   "id": "reversed",
+   "score": 5090,
+   "fields": [
+    "code",
+    "title"
+   ],
+   "alias": [
+    "title"
+   ],
+   "related": []
+  }
+ ],
+ "d6": [
+  {
+   "id": "cross-agv-title-rgv-tags",
+   "score": 1000,
+   "fields": [
+    "tags"
+   ],
+   "alias": [],
+   "related": [
+    "tags"
+   ]
+  },
+  {
+   "id": "single-agv-title-agv-tags",
+   "score": 1000,
+   "fields": [
+    "tags"
+   ],
+   "alias": [],
+   "related": [
+    "tags"
+   ]
+  },
+  {
+   "id": "single-rgv-tags",
+   "score": 1000,
+   "fields": [
+    "tags"
+   ],
+   "alias": [],
+   "related": [
+    "tags"
+   ]
+  }
+ ]
+}
