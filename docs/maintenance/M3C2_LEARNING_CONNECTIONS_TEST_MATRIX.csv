@@ -57,7 +57,25 @@ M3C2-REG-03,regression,相关阅读,文章与课程页渲染/理由/跳转/快�
 M3C2-REG-04,regression,相关推荐,标签区分度/显式关联/系列/分类/标题/稳定排序/去重/无效链接,related-content,1,PASS,related-and-learning-final.json
 M3C2-REG-05,regression,内容索引,JS/Python 共享 fixture/安全/确定性两次构建/--check/--sync/诊断/自环去重,content-links,38,PASS,targeted-tests.json
 M3C2-REG-06,regression,性能与无障碍,可访问名称/对比度/键盘/触控目标/六视口/缩放/横屏/资源清理/passive 滚动,performance-accessibility,59,PASS,targeted-tests.json
-M3C2-REG-07,regression,新增专项,文章/论文/实验室/路线双向 55 项,learning-connections,55,PASS,learning-connections.spec.js
+M3C2-REG-07,regression,新增专项,文章/论文/实验室/路线双向（M3C-2 55 项 → M3C2-R 73 项）,learning-connections,73,PASS,learning-connections.spec.js
 M3C2-REG-08,regression,实验室布局,学习导航位于演示之后；robot-kinematics R2.1/R2.2/R7.3 拖动与触摸坐标稳定,robot-kinematics,3,PASS,lab-layout-after-fix.json
 M3C2-REG-09,regression,全站巡检,路由渲染/死链/静态页一致性/404 资源；技术导航白名单只补充 /tech 与 /tech/series|route,audit,1,PASS,audit standalone「未发现问题」
 M3C2-REG-10,regression,正式全量,107 套正式回归,full,107,PASS,full-regression.json
+M3C2R-D1-01,authority,文章目标权威,实验室理论文章必须同时存在于当前 POSTS；链接按当前稳定 ID 生成,learning-connections F1.1/F1.2/F7.1,4,PASS,before-authority.json / after-authority.json
+M3C2R-D1-02,authority,论文反向过滤,byTarget 的 post 目标按当前 POSTS 过滤并按稳定 ID 去重,learning-connections D3.3/F3.1,2,PASS,learning-connections.spec.js
+M3C2R-D1-03,authority,论文目标校验,PAPERS 已加载时校验论文 ID；未加载时不触发加载,learning-connections A1.9/F2.1,2,PASS,learning-connections.spec.js
+M3C2R-D2-01,semantics,无关联 vs 无法确认,索引缺失/未收录/缺 labs 一律降级，只有三条件同时成立才承认空态,learning-connections D5.2/F3.1/F2.1,3,PASS,before-authority.json / after-authority.json
+M3C2R-D2-02,semantics,混版零引用,索引与当前文章集不一致时零引用标为无法确认,learning-connections F2.3/F2.4,2,PASS,learning-connections.spec.js
+M3C2R-D2-03,semantics,正文权威,同 ID 正文关联变化时索引多出条目不再冒充正文显式引用,learning-connections F4.1/F4.2,2,PASS,before-authority.json / after-authority.json
+M3C2R-D2-04,semantics,正文恢复,缺 labs 时文章仍从真实正文 #/lab 链接恢复实验室入口,learning-connections D5.1/F3.2,2,PASS,learning-connections.spec.js
+M3C2R-T-01,counterexample,旧 POSTS + 新索引,R5 历史 POSTS 78 篇 + 当前索引：AGV 单条、九实验室无死链、无伪空态,learning-connections F1.1-F1.3,3,PASS,before-authority.json / after-authority.json
+M3C2R-T-02,counterexample,刷新边界,旧 POSTS 场景不安排刷新且索引请求 ≤ 4 次,learning-connections F1.4/F1.5,2,PASS,targeted-tests.json
+M3C2R-T-03,counterexample,新论文 + 旧索引,pub-astrom-pid-autotuning-1984 不再虚假零引用,learning-connections F2.1/F2.2,2,PASS,before-authority.json / after-authority.json
+M3C2R-T-04,counterexample,历史索引缺 labs,PR #62 合并提交真实索引下实验室降级且演示不受影响,learning-connections F3.1/F3.2,2,PASS,before-authority.json / after-authority.json
+M3C2R-T-05,counterexample,重取失败,索引连接中断时显式降级且无未捕获异常,learning-connections F5.1/F5.2,2,PASS,targeted-tests.json
+M3C2R-T-06,counterexample,离线,索引已缓存时离线仍可用，不伪造空态,learning-connections F6.1,1,PASS,targeted-tests.json
+M3C2R-T-07,counterexample,目标删除,文章从当前集合删除后理论入口同步消失,learning-connections F7.1,1,PASS,targeted-tests.json
+M3C2R-R-01,regression,定向套件,learning-connections/content-links/wikilink/tech-navigation/papers-deeplink/SW/搜索/相关推荐 12 套,targeted,12,PASS,targeted-tests.json
+M3C2R-R-02,regression,冻结评测,58 条查询 internal/UI/DOM 逐条 rank 变化为 0；无结果 2/2,search-eval + search-dom-eval,58,PASS,rank-invariance.json
+M3C2R-R-03,regression,缓存契约,CACHE_VERSION 递增为 2026-12-14-3 且预缓存 content-links.json,learning-connections D7.1/D7.2,2,PASS,sw.js
+M3C2R-R-04,regression,CI 全量,最终 SHA 的 push tests / PR tests / content-gate 执行 107 套,ci,107,PENDING,PR #63 checks

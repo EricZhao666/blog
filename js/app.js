@@ -1486,26 +1486,89 @@ function learningRouteItem(item) {
     '<span class="learning-resource-meta">' + escapeHtml(item.stageLabel) + '</span></li>';
 }
 
+// —— 权威性判定（M3C2-R）——
+// 索引节点只说明「构建索引时出现过」，不代表当前页面还能打开该目标：
+//   * 文章：以当前 POSTS（+ 个人文章）为唯一权威，链接用当前稳定 ID 生成；
+//   * 论文：PAPERS 已加载时才校验（不为此触发整份论文数据加载）；
+//   * 正文：当前正文里的显式链接是最新的内容投影，可用来识别过期索引条目。
+function learningPostAuthority() {
+  const map = Object.create(null);
+  const posts = (typeof POSTS !== 'undefined' && Array.isArray(POSTS)) ? POSTS : [];
+  posts.forEach(function (p) { if (p && p.id) map[p.id] = p; });
+  if (typeof USER_POSTS !== 'undefined' && Array.isArray(USER_POSTS)) {
+    USER_POSTS.forEach(function (p) { if (p && p.id && !map[p.id]) map[p.id] = p; });
+  }
+  return map;
+}
+
+function learningPaperAuthority() {
+  if (typeof PAPERS === 'undefined' || !Array.isArray(PAPERS) || !PAPERS.length) return null;
+  const ids = Object.create(null);
+  PAPERS.forEach(function (p) { if (p && p.id) ids[p.id] = true; });
+  return ids;
+}
+
+// 返回 null 表示「没有正文可比对」；返回对象（可能为空）表示当前正文的真实链接集合。
+function learningBodyPaperLinks(bodyEl) {
+  if (!bodyEl || typeof bodyEl.querySelectorAll !== 'function') return null;
+  const map = Object.create(null);
+  bodyEl.querySelectorAll('a[href^="#/papers?kind=paper&target="]').forEach(function (a) {
+    const href = a.getAttribute('href') || '';
+    const at = href.indexOf('target=');
+    if (at === -1) return;
+    let id = href.slice(at + 'target='.length).split('&')[0];
+    try { id = decodeURIComponent(id); } catch (e) { /* 保留原样 */ }
+    if (!id) return;
+    if (!map[id]) map[id] = (a.textContent || '').trim();
+  });
+  return map;
+}
+
+function learningBodyLabSlugs(bodyEl) {
+  if (!bodyEl || typeof bodyEl.querySelectorAll !== 'function') return null;
+  const map = Object.create(null);
+  bodyEl.querySelectorAll('a[href^="#/lab/"]').forEach(function (a) {
+    const href = a.getAttribute('href') || '';
+    const slug = href.slice('#/lab/'.length).split(/[?#]/)[0];
+    if (slug) map[slug] = true;
+  });
+  return map;
+}
+
+function learningIndexRelation(idx) {
+  if (!idx) return 'missing';
+  try { return contentLinksRelation(idx); } catch (e) { return 'missing'; }
+}
+
 function learningPostPapers(idx, postId, bodyEl) {
   const out = [];
   const seen = Object.create(null);
-  if (idx && idx.bySource && idx.bySource['post:' + postId]) {
-    (idx.bySource['post:' + postId] || []).forEach(function (key) {
-      if (key.indexOf('paper:') !== 0 || seen[key]) return;
-      const node = idx._byKey && idx._byKey[key];
-      if (!node || !node.href) return;       // 索引中没有的真实目标不生成入口
-      seen[key] = true;
-      out.push({ key: key, title: node.title || key, href: node.href });
+  const body = learningBodyPaperLinks(bodyEl);
+  const paperIds = learningPaperAuthority();
+  const indexed = (idx && idx.bySource && idx.bySource['post:' + postId]) || null;
+  const push = function (id, title) {
+    if (!id || seen[id]) return;
+    if (paperIds && !paperIds[id]) return;      // 论文权威数据已加载：目标必须真实存在
+    seen[id] = true;
+    out.push({
+      key: 'paper:' + id,
+      title: title || id,
+      href: '#/papers?kind=paper&target=' + encodeURIComponent(id)
     });
-    return out;
-  }
-  // 旧索引还没有 bySource 时，正文里的显式论文链接仍可用；标题取原文链接文本。
-  if (bodyEl) {
-    bodyEl.querySelectorAll('a[href^="#/papers?kind=paper&target="]').forEach(function (a) {
-      const href = a.getAttribute('href') || '';
-      if (seen[href]) return;
-      seen[href] = true;
-      out.push({ key: href, title: (a.textContent || '').trim() || '论文', href: href });
+  };
+  (indexed || []).forEach(function (key) {
+    if (key.indexOf('paper:') !== 0) return;
+    const id = key.slice('paper:'.length);
+    const node = idx._byKey && idx._byKey[key];
+    if (!node || !node.href) return;            // 索引记录不完整：不凭 key 猜链接
+    // 当前正文可见时，索引里多出来的条目属于过期关联，不能宣称「正文显式引用」。
+    if (body && !body[id]) return;
+    push(id, node.title);
+  });
+  if (body) {
+    Object.keys(body).forEach(function (id) {
+      // 正文里真实存在、索引尚未收录（同 ID 内容已更新但索引仍是旧的）
+      push(id, body[id]);
     });
   }
   return out;
@@ -1514,23 +1577,21 @@ function learningPostPapers(idx, postId, bodyEl) {
 function learningPostLabs(idx, postId, bodyEl) {
   const out = [];
   const seen = Object.create(null);
-  let slugs = [];
-  if (idx && idx.labs && idx.labs.byPost && idx.labs.byPost[postId]) {
-    slugs = idx.labs.byPost[postId] || [];
-  } else if (bodyEl) {
-    bodyEl.querySelectorAll('a[href^="#/lab/"]').forEach(function (a) {
-      const href = a.getAttribute('href') || '';
-      const slug = href.slice('#/lab/'.length).split(/[?#]/)[0];
-      if (slug) slugs.push(slug);
-    });
-  }
-  slugs.forEach(function (slug) {
+  const body = learningBodyLabSlugs(bodyEl);
+  const indexed = (idx && idx.labs && idx.labs.byPost && idx.labs.byPost[postId]) || null;
+  const push = function (slug) {
     if (seen[slug]) return;
     const def = labLearningDef(slug);
-    if (!def) return;                        // 已删除/未知实验室不生成死链
+    if (!def) return;                           // 已删除/未知实验室不生成死链
     seen[slug] = true;
     out.push({ slug: slug, title: def.title, concept: def.concept, href: '#/lab/' + slug });
-  });
+  };
+  if (body) {
+    // 正文是当前内容：它出现的实验室链接才可确认；索引多出的条目视为过期。
+    Object.keys(body).forEach(push);
+  } else if (indexed) {
+    indexed.forEach(push);
+  }
   return out;
 }
 
@@ -1589,7 +1650,7 @@ function learningPostRoutes(model, postId) {
   return out;
 }
 
-function learningResourcesPostHtml(idx, navReady, post, bodyEl) {
+function learningResourcesPostView(idx, navReady, post, bodyEl) {
   const papers = learningPostPapers(idx, post.id, bodyEl);
   const labs = learningPostLabs(idx, post.id, bodyEl);
   const series = learningPostSeries(post);
@@ -1602,7 +1663,18 @@ function learningResourcesPostHtml(idx, navReady, post, bodyEl) {
       console.warn('学习路线上下文计算失败:', e && e.message);
     }
   }
-  if (!papers.length && !labs.length && !series && !routes.length) return '';
+  // 「没有关联」与「无法确认有没有关联」必须分开：只有索引有效且与当前文章集
+  // 完全一致（relation=same）时，空的论文/实验分组才代表真实零关联。
+  const relation = learningIndexRelation(idx);
+  const notes = [];
+  if (!idx) {
+    notes.push('关联索引暂不可用，仅显示正文中可验证的入口。');
+  } else if (relation !== 'same') {
+    notes.push('关联索引与当前文章版本不一致，部分关联无法确认。');
+  } else if (!idx.labs && !labs.length) {
+    notes.push('实验室关联索引缺失，无法确认可配合学习的实验。');
+  }
+  if (!papers.length && !labs.length && !series && !routes.length && !notes.length) return null;
 
   let html = '<div class="learning-resources-head">' +
     '<h2 class="learning-resources-title">🧭 学习资源</h2>' +
@@ -1633,16 +1705,35 @@ function learningResourcesPostHtml(idx, navReady, post, bodyEl) {
   if (series || routes.length) {
     html += '<p class="learning-resources-footer"><a href="#/tech">进入技术导航总览 →</a></p>';
   }
-  return html;
+  if (notes.length) {
+    html += '<p class="learning-resources-degraded" role="status">' + escapeHtml(notes.join(' ')) + '</p>';
+  }
+  return { html: html, state: notes.length ? 'degraded' : 'ready' };
 }
 
+// 实验室 → 文章：索引里的 post id 必须同时存在于当前权威 POSTS。
+// 只有索引真的收录了该实验室（byLab 有这一项）才谈得上「确认无关联」。
 function learningLabTheory(idx, slug) {
-  if (!idx || !idx.labs || !idx.labs.byLab) return [];
-  return (idx.labs.byLab[slug] || []).map(function (postId) {
-    const node = idx._byKey && idx._byKey['post:' + postId];
-    if (!node || !node.href) return null;
-    return { id: postId, title: node.title || postId, href: node.href, series: node.series || '' };
-  }).filter(Boolean);
+  if (!idx || !idx.labs || !idx.labs.byLab) return { items: [], confirmed: false, dropped: 0 };
+  const list = idx.labs.byLab[slug];
+  if (!Array.isArray(list)) return { items: [], confirmed: false, dropped: 0 };
+  const auth = learningPostAuthority();
+  const seen = Object.create(null);
+  const items = [];
+  let dropped = 0;
+  list.forEach(function (postId) {
+    if (!postId || seen[postId]) return;
+    seen[postId] = true;
+    const post = auth[postId];
+    if (!post) { dropped++; return; }           // 当前文章集里没有：不生成死链
+    items.push({
+      id: postId,
+      title: post.title || postId,
+      href: '#/post/' + postId,
+      series: post.series || ''
+    });
+  });
+  return { items: items, confirmed: true, dropped: dropped };
 }
 
 function learningLabRoutes(model, slug) {
@@ -1662,28 +1753,42 @@ function learningLabRoutes(model, slug) {
   return out;
 }
 
-function learningLabHtml(idx, navReady, slug) {
+function learningLabView(idx, navReady, slug) {
   const def = labLearningDef(slug);
-  if (!def) return '';
+  if (!def) return null;
   const theory = learningLabTheory(idx, slug);
   let routes = [];
+  let navFailed = !navReady;
   if (navReady) {
     try {
       const model = TechNavigation.buildModel(getAllPosts(), idx || null);
       routes = learningLabRoutes(model, slug);
     } catch (e) {
       console.warn('实验室路线上下文计算失败:', e && e.message);
+      navFailed = true;
     }
   }
-  if (!theory.length && !routes.length) return '';
+  const notes = [];
+  if (!idx) {
+    notes.push('理论学习索引暂不可用，当前只显示可验证的学习路线入口。');
+  } else if (!theory.confirmed) {
+    notes.push('理论学习索引未收录该实验室，无法确认相关理论文章。');
+  } else if (!theory.items.length && learningIndexRelation(idx) !== 'same') {
+    // 索引与当前文章集不一致：过滤后为空不等于「确认没有相关理论」
+    notes.push('关联索引与当前文章版本不一致，无法确认相关理论文章。');
+  }
+  if (navFailed && !routes.length) {
+    notes.push('学习路线导航暂不可用。');
+  }
+  if (!theory.items.length && !routes.length && !notes.length) return null;
 
   let html = '<div class="learning-resources-head">' +
     '<h2 class="learning-resources-title">🧭 学习导航</h2>' +
     '<p class="learning-resources-hint">' + escapeHtml(def.concept) + '</p></div>';
-  if (theory.length) {
+  if (theory.items.length) {
     html += '<div class="learning-resource-group" data-learning-group="theory">' +
-      '<h3>📚 相关理论 <span class="learning-resource-count">' + theory.length + ' 篇</span></h3>' +
-      learningResourceListHtml(theory, function (p) {
+      '<h3>📚 相关理论 <span class="learning-resource-count">' + theory.items.length + ' 篇</span></h3>' +
+      learningResourceListHtml(theory.items, function (p) {
         return '<li class="learning-resource-item"><a href="' + escapeHtml(p.href) + '">' +
           escapeHtml(p.title) + '</a><span class="learning-resource-meta">' +
           escapeHtml(p.series || '文章') + '</span></li>';
@@ -1698,7 +1803,10 @@ function learningLabHtml(idx, navReady, slug) {
           escapeHtml(r.stageLabel) + '</span></li>';
       }).join('') + '</ul></div>';
   }
-  return html;
+  if (notes.length) {
+    html += '<p class="learning-resources-degraded" role="status">' + escapeHtml(notes.join(' ')) + '</p>';
+  }
+  return { html: html, state: notes.length ? 'degraded' : 'ready' };
 }
 
 function learningResourcesPaintPost(slot) {
@@ -1712,16 +1820,16 @@ function learningResourcesPaintPost(slot) {
     if (token !== _routeToken || !slot.isConnected) return;
     if (slot.getAttribute('data-learning-post') !== postId) return;
     const idx = res[0], navReady = !!res[1];
-    const html = learningResourcesPostHtml(idx, navReady, post, bodyEl);
-    if (!html) {
+    const view = learningResourcesPostView(idx, navReady, post, bodyEl);
+    if (!view) {
       slot.hidden = true;
       slot.innerHTML = '';
       slot.setAttribute('data-learning-state', 'empty');
       return;
     }
-    slot.innerHTML = html;
+    slot.innerHTML = view.html;
     slot.hidden = false;
-    slot.setAttribute('data-learning-state', 'ready');
+    slot.setAttribute('data-learning-state', view.state);
   }).catch(function (e) {
     console.warn('学习资源加载失败:', e && e.message);
   });
@@ -1735,30 +1843,17 @@ function learningResourcesPaintLab(slot) {
     if (token !== _routeToken || !slot.isConnected) return;
     if (slot.getAttribute('data-lab-learning') !== slug) return;
     const idx = res[0], navReady = !!res[1];
-    const html = learningLabHtml(idx, navReady, slug);
-    if (!html) {
-      // 索引/导航脚本失败且没有任何可用关联：明确降级，但不遮挡实验室本体。
-      const failed = !idx || !navReady;
-      if (failed) {
-        slot.innerHTML = '<p class="learning-resources-degraded" role="status">学习导航暂不可用，实验室演示不受影响。</p>';
-        slot.hidden = false;
-        slot.setAttribute('data-learning-state', 'degraded');
-      } else {
-        slot.hidden = true;
-        slot.innerHTML = '';
-        slot.setAttribute('data-learning-state', 'empty');
-      }
+    const view = learningLabView(idx, navReady, slug);
+    if (!view) {
+      // 索引与路线都确认不到任何关联，且数据契约有效：真实空态。
+      slot.hidden = true;
+      slot.innerHTML = '';
+      slot.setAttribute('data-learning-state', 'empty');
       return;
     }
-    let note = '';
-    if (!idx) {
-      note = '<p class="learning-resources-degraded" role="status">理论学习索引暂不可用，当前只显示可验证的学习路线入口。</p>';
-    } else if (!navReady) {
-      note = '<p class="learning-resources-degraded" role="status">学习路线导航暂不可用，当前只显示相关理论文章。</p>';
-    }
-    slot.innerHTML = html + note;
+    slot.innerHTML = view.html;
     slot.hidden = false;
-    slot.setAttribute('data-learning-state', (idx && navReady) ? 'ready' : 'degraded');
+    slot.setAttribute('data-learning-state', view.state);
   }).catch(function (e) {
     console.warn('实验室学习导航加载失败:', e && e.message);
     if (token !== _routeToken || !slot.isConnected) return;
@@ -5163,25 +5258,44 @@ function paperLearningHide(card) {
   }
 }
 
-function paperLearningHtml(idx, paperKey) {
+// 论文反向引用：post 目标必须在当前权威 POSTS 中存在，并按稳定 ID 去重。
+// 「确认零引用」需要三个条件同时成立：索引存在、索引收录了该论文、索引与当前文章集一致。
+function paperCitationView(idx, paperKey) {
   const pid = paperKey.indexOf('paper:') === 0 ? paperKey.slice('paper:'.length) : paperKey;
   const targetKey = 'paper:' + pid;
-  const items = [];
+  const auth = learningPostAuthority();
   const seen = Object.create(null);
+  const items = [];
   ((idx && idx.byTarget && idx.byTarget[targetKey]) || []).forEach(function (key) {
     if (key.indexOf('post:') !== 0 || seen[key]) return;
-    const node = idx._byKey && idx._byKey[key];
-    if (!node || !node.href) return;          // 索引里没有的真实文章：不生成死链
     seen[key] = true;
-    items.push({ key: key, title: node.title || key.slice(5), href: node.href });
+    const id = key.slice('post:'.length);
+    const post = auth[id];
+    if (!post) return;                          // 目标已删除/当前版本不存在：不生成死链
+    items.push({ key: key, title: post.title || id, href: '#/post/' + id });
   });
-  if (!items.length) {
+  const known = !!(idx && idx._byKey && idx._byKey[targetKey]);
+  const relation = learningIndexRelation(idx);
+  let status;
+  if (items.length) status = 'ready';
+  else if (!idx || !known || relation !== 'same') status = 'unconfirmed';
+  else status = 'zero';
+  return { status: status, items: items };
+}
+
+function paperLearningHtml(idx, paperKey, view) {
+  const v = view || paperCitationView(idx, paperKey);
+  if (v.status === 'unconfirmed') {
+    return '<div class="paper-learning-inner"><h3 class="paper-learning-title">🔗 站内学习入口</h3>' +
+      '<p class="paper-learning-degraded" role="status">站内引用索引尚未覆盖该论文，无法确认是否存在站内引用；论文信息不受影响。</p></div>';
+  }
+  if (!v.items.length) {
     return '<div class="paper-learning-inner"><h3 class="paper-learning-title">🔗 站内学习入口</h3>' +
       '<p class="paper-learning-empty">站内引用 0 篇 · 暂无站内文章引用该论文。</p></div>';
   }
   return '<div class="paper-learning-inner"><h3 class="paper-learning-title">' +
-    '🔗 引用该论文的站内文章 <span class="paper-learning-count">' + items.length + ' 篇</span></h3>' +
-    '<ul class="paper-learning-list">' + items.map(function (item) {
+    '🔗 引用该论文的站内文章 <span class="paper-learning-count">' + v.items.length + ' 篇</span></h3>' +
+    '<ul class="paper-learning-list">' + v.items.map(function (item) {
       return '<li><a href="' + escapeHtml(item.href) + '">' + escapeHtml(item.title) + '</a>' +
         '<span class="paper-learning-meta">正文显式引用</span></li>';
     }).join('') + '</ul></div>';
@@ -5217,9 +5331,10 @@ function paperLearningLoad(card) {
       region.removeAttribute('data-learning-loading');
       return;
     }
-    region.innerHTML = paperLearningHtml(idx, key);
+    const view = paperCitationView(idx, key);
+    region.innerHTML = paperLearningHtml(idx, key, view);
     region.setAttribute('data-learning-filled', '1');
-    region.setAttribute('data-learning-state', 'ready');
+    region.setAttribute('data-learning-state', view.status === 'unconfirmed' ? 'degraded' : 'ready');
     region.removeAttribute('data-learning-loading');
   }).catch(function (e) {
     console.warn('论文反向学习入口加载失败:', e && e.message);

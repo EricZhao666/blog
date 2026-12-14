@@ -1,0 +1,49 @@
+{
+  "label": "before",
+  "generatedAt": "2026-12-14T08:37:10.630Z",
+  "scenarios": {
+    "agvLabTheory": {
+      "state": "ready",
+      "postsCount": 78,
+      "hrefs": [
+        "#/post/agv-amr-factory-logistics",
+        "#/post/production-scheduling-resource-allocation",
+        "#/post/robotics-embodied-ai-panorama"
+      ],
+      "dangling": [
+        "#/post/agv-amr-factory-logistics",
+        "#/post/production-scheduling-resource-allocation"
+      ]
+    },
+    "paperFalseZero": {
+      "state": "ready",
+      "text": "🔗 站内学习入口 站内引用 0 篇 · 暂无站内文章引用该论文。",
+      "hrefs": []
+    },
+    "labMissingLabs": {
+      "state": "empty",
+      "hidden": true,
+      "text": "",
+      "theory": 0
+    },
+    "staleBodyLinks": {
+      "state": "ready",
+      "hrefs": [
+        "#/papers?kind=paper&target=paper-13",
+        "#/papers?kind=paper&target=paper-4",
+        "#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990",
+        "#/papers?kind=paper&target=pub-wampler-dls-1986"
+      ],
+      "metas": [
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用"
+      ],
+      "bodyHrefs": [
+        "#/papers?kind=paper&target=pub-wampler-dls-1986",
+        "#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990"
+      ]
+    }
+  }
+}

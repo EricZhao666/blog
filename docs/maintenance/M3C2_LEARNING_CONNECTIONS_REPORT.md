@@ -5,7 +5,7 @@
 - 本地项目：`D:/workfunny/blog`
 - 基线：PR #62 合并后的 `main`，`cc2908e4e60c33bd6920837b9f8c54956f1ad925`
 - 分支：`feature/content-learning-connections`
-- 交付状态：PR #63 已创建；代码提交 `5424515` 的 push tests / PR tests / content-gate 全绿，文档同步提交由同一 PR 的最终 CI 复核（`M3C2_PR_READY`）
+- 交付状态：PR #63；M3C-2 提交 `5424515` / 文档提交 `a7e176a` 的三项 CI 全绿（`M3C2_PR_READY`）；M3C2-R 整改在同一 PR 上继续，见第 13 节
 
 ## 1. 执行摘要
 
@@ -266,3 +266,58 @@
 - content-gate：run `49237746014`，success。
 - 本报告在代码验收后做状态回填；本报告所在文档提交的最终三项 CI 由同一 PR 复核。
 - 不自动合并，不直接推 `main`，不修改 Pages 配置；合并由人工完成。
+
+## 13. M3C2-R 整改：目标权威性与降级语义
+
+### 13.1 问题与反例
+
+M3C-2 把索引节点当成目标存在的证据，于是三类脏数据会被渲染成看似确定的关联：
+
+| 反例 | 复现方式 | 整改前 |
+| --- | --- | --- |
+| AGV/RGV 实验室两条失效文章链接 | 真实 Content-R5 历史 POSTS（78 篇，`225611b`）+ 当前索引 | 输出 3 条理论链接，其中 `agv-amr-factory-logistics`、`production-scheduling-resource-allocation` 在当前文章集中不存在 |
+| `pub-astrom-pid-autotuning-1984` 虚假零引用 | 真实 R5 历史索引（未收录该论文）+ 当前论文数据 | 显示「站内引用 0 篇 · 暂无站内文章引用该论文」，而当前索引实际有 2 篇引用 |
+| 历史索引缺 `labs` | PR #62 合并提交 `cc2908e` 的真实索引（无 `labs` 字段） | 实验室学习区 `hidden` + `data-learning-state="empty"`，把「无法确认」显示成「已确认无关联」 |
+| 同 ID 正文关联已变化、旧索引仍被缓存 | 当前索引的人为 `bySource` 追加 2 篇正文没有的论文 | 4 条全部标注「正文显式引用」，其中 2 条已不再存在于当前正文 |
+
+反例原始记录：`before-authority.json`（整改前）、`after-authority.json`（整改后），均由真实 Chromium 测得。
+
+### 13.2 D1：学习关联目标权威性
+
+- `learningPostAuthority()` 以当前 `POSTS`（含 `USER_POSTS`）为文章唯一权威；实验室理论文章、论文反向引用一律按当前稳定 ID 重新生成 `#/post/<id>`，索引里的 `href` 与节点存在性不再作为有效证据。
+- `learningLabTheory()` 现在返回 `{ items, confirmed, dropped }`：目标不在当前文章集时丢弃并计数，`confirmed` 只在索引真的收录该实验室时为真。
+- `paperCitationView()` 对 `byTarget` 的 `post:*` 去重并按当前 POSTS 过滤；文章的论文入口在 `PAPERS` 已加载时校验论文 ID 是否存在，未加载时不触发加载。
+- 未改动 M2C-R2 的请求上限（`_versionProbeAttempts ≤ 3`、`_onlineRecheckCount ≤ 2`）、版本复核顺序与受控刷新机制，也未改写 WikiLink 解析。
+
+整改后：AGV 实验室只保留 `#/post/robotics-embodied-ai-panorama` 一条，死链 0；旧 POSTS 场景下九个实验室均无死链。
+
+### 13.3 D2：区分无关联与无法确认
+
+判定规则收敛到同一处：
+
+- 文章的论文/实验分组以当前正文链接为准；索引里多出的条目视为过期关联，不再标注「正文显式引用」；正文有、索引缺的条目仍会补上。
+- 文章学习区、实验室学习区、论文反向区都按「索引存在 + 索引收录该目标 + 索引与当前文章集 `relation === 'same'`」三条同时成立才承认空态；任一不成立就输出明确降级提示。
+- 论文反向区新增“尚未覆盖该论文，无法确认是否存在站内引用”；实验室新增“索引未收录该实验室”“索引与当前文章版本不一致”两类提示。
+- 文章仍可从真实正文 `#/lab/...` 链接恢复实验室入口；索引缺失、旧索引缺 `labs`、重取失败、离线（索引已缓存）都有各自的确定性结果。
+
+整改后：`pub-astrom` 场景显示「无法确认」；`cc2908e` 索引下实验室显示 `degraded` 且演示不受影响；同 ID 正文变化场景只保留 2 条与正文一致的论文。
+
+### 13.4 测试与验收
+
+`learning-connections` 由 55 项扩到 **73 项**，新增 F 组全部为真实 Chromium 反例：
+
+- F1 旧 POSTS + 新索引：AGV 单条结果、九实验室无死链、不出现伪空态、不安排刷新、索引请求 ≤ 4 次；
+- F2 新论文 + 旧索引：无法确认（非 0 篇）、卡片与 PDF 外链保持、同索引下零引用也标为无法确认；F2.4 与有效索引下的真实零引用对照；
+- F3 `cc2908e` 真实历史索引缺 `labs`：实验室降级且演示在；同版本文章仍从正文恢复实验室入口；
+- F4 同 ID 正文关联变化：过期条目不再冒充正文显式引用，正文一致的 2 条全部保留；
+- F5 索引重取失败（连接中断）：显式降级、演示仍在、无未捕获异常；
+- F6 离线且索引已缓存：学习导航保持可用；
+- F7 目标从当前文章集删除后，过滤层立即不再输出该目标。
+
+D5.2 的错误断言已修正：旧索引缺 `labs` 时状态必须是 `degraded`（可见 + 明确文案），而不是 `empty`。D3 的 XSS 用例改为先登记一条当前文章，再注入恶意标题，转义强度不变并追加同键去重断言；D4.1 按新语义要求 `degraded` + 可见降级文案，正文入口仍必须存在。
+
+定向回归 12 套全部通过：`learning-connections` 73/73、`content-links` 38/38、`wikilink-version-consistency` 17/17、`tech-navigation` 75/75、`papers-deeplink` 63/63、`sw-consistency` 37/37、`sw-upgrade` 25/25、`search-best-match` 47/47、`search-discovery` 73/73、`search-interaction` 56/56、`search-ux` 30/30、`related-content` 1/1，合计 380.5 秒。
+
+冻结评测 58 条逐条 rank 变化为 0：Internal 89.3% / 98.2% / 100.0%，UI 66.1% / 85.7% / 92.9%，真实 DOM 89.3% / 92.9% / 98.2%；无结果查询 2/2 通过，重复计数 0。对比数据见 `rank-invariance.json`。
+
+`CACHE_VERSION` 由 `2026-12-14-2` 递增为 **`2026-12-14-3`**，预缓存清单不变。本轮不新增测试套件（仍 107 套），不修改评分、别名、实验室算法与个人知识记录；本地不重复执行全量，由最终 SHA 的 CI 执行完整回归。
