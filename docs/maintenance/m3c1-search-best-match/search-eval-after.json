@@ -1,0 +1,4248 @@
+{
+  "label": "m3c1-after",
+  "root": "D:\\workfunny\\blog",
+  "generatedAt": "2026-12-11T06:55:21.935Z",
+  "evalVersion": "M3B-SEARCH-EVAL-1",
+  "contract": "M3BR-EVAL-1",
+  "dataReady": true,
+  "techNavigationLoaded": true,
+  "discoverySupported": true,
+  "overall": {
+    "internal": {
+      "count": 56,
+      "top1": 0.8929,
+      "top3": 0.9821,
+      "top5": 1
+    },
+    "ui": {
+      "count": 56,
+      "top1": 0.6607,
+      "top3": 0.8571,
+      "top5": 0.9286
+    },
+    "legacy": {
+      "count": 58,
+      "top1": 0.8966,
+      "top3": 0.9828,
+      "top5": 1
+    }
+  },
+  "byCategory": {
+    "exact-post-title": {
+      "count": 9,
+      "internal": {
+        "count": 9,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 9,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 9,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "post-title-fragment": {
+      "count": 6,
+      "internal": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 6,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "zh-term": {
+      "count": 6,
+      "internal": {
+        "count": 6,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 6,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 6,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "en-term": {
+      "count": 4,
+      "internal": {
+        "count": 4,
+        "top1": 0.75,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 4,
+        "top1": 0.25,
+        "top3": 0.75,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 4,
+        "top1": 0.75,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "abbrev": {
+      "count": 8,
+      "internal": {
+        "count": 8,
+        "top1": 0.75,
+        "top3": 0.875,
+        "top5": 1
+      },
+      "ui": {
+        "count": 8,
+        "top1": 0.5,
+        "top3": 0.75,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 8,
+        "top1": 0.75,
+        "top3": 0.875,
+        "top5": 1
+      }
+    },
+    "mixed": {
+      "count": 5,
+      "internal": {
+        "count": 5,
+        "top1": 0.8,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 5,
+        "top1": 0.8,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 5,
+        "top1": 0.8,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "paper-title": {
+      "count": 6,
+      "internal": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 6,
+        "top1": 0,
+        "top3": 0.1667,
+        "top5": 0.3333
+      },
+      "legacy": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "series": {
+      "count": 5,
+      "internal": {
+        "count": 5,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 5,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 5,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "route": {
+      "count": 3,
+      "internal": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "lab": {
+      "count": 4,
+      "internal": {
+        "count": 4,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 4,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 4,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "no-result": {
+      "count": 0,
+      "internal": {
+        "count": 0,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0
+      },
+      "ui": {
+        "count": 0,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0
+      },
+      "legacy": {
+        "count": 0,
+        "top1": 0,
+        "top3": 0,
+        "top5": 0
+      }
+    }
+  },
+  "recall": {
+    "recalled": 56,
+    "unrecalled": 0,
+    "rankedLow": 0
+  },
+  "noResult": {
+    "count": 2,
+    "passed": 2,
+    "rows": [
+      {
+        "id": "q57",
+        "query": "量子退火芯片封装",
+        "status": "empty-ok",
+        "total": 0
+      },
+      {
+        "id": "q58",
+        "query": "母猪产后护理",
+        "status": "empty-ok",
+        "total": 0
+      }
+    ]
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "q01",
+      "category": "exact-post-title",
+      "query": "机器人运动规划与控制技术全景",
+      "expect": [
+        "post:robot-motion-planning-control-panorama"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 14,
+      "discoveryCount": 0,
+      "top": [
+        "post:robot-motion-planning-control-panorama",
+        "post:robot-trajectory-time-parameterization",
+        "post:robot-sampling-based-motion-planning",
+        "post:robot-rigid-body-dynamics-algorithms",
+        "post:robot-optimization-based-motion-planning"
+      ],
+      "uiTop": [
+        "post:robot-motion-planning-control-panorama",
+        "post:robot-trajectory-time-parameterization",
+        "post:robot-sampling-based-motion-planning",
+        "post:robot-rigid-body-dynamics-algorithms",
+        "post:robot-optimization-based-motion-planning"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-motion-planning-control-panorama",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:robot-trajectory-time-parameterization",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-sampling-based-motion-planning",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-rigid-body-dynamics-algorithms",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-optimization-based-motion-planning",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "exact-post-title",
+      "query": "SO(3)、SE(3)、李群李代数与机器人空间运动学",
+      "expect": [
+        "post:robot-lie-groups-se3-kinematics"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 2,
+      "discoveryCount": 0,
+      "top": [
+        "post:robot-lie-groups-se3-kinematics",
+        "post:robotics-textbook-notes"
+      ],
+      "uiTop": [
+        "post:robot-lie-groups-se3-kinematics",
+        "post:robotics-textbook-notes"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-lie-groups-se3-kinematics",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:robotics-textbook-notes",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "exact-post-title",
+      "query": "ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action",
+      "expect": [
+        "post:ros2-dds-qos-communication"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:ros2-dds-qos-communication"
+      ],
+      "uiTop": [
+        "post:ros2-dds-qos-communication"
+      ],
+      "scores": [
+        {
+          "id": "post:ros2-dds-qos-communication",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "exact-post-title",
+      "query": "IQL、CQL 与离线机器人强化学习",
+      "expect": [
+        "post:iql-cql-offline-robot-rl"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:iql-cql-offline-robot-rl"
+      ],
+      "uiTop": [
+        "post:iql-cql-offline-robot-rl"
+      ],
+      "scores": [
+        {
+          "id": "post:iql-cql-offline-robot-rl",
+          "score": 6011,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "exact-post-title",
+      "query": "AGV、AMR 与工厂智能物流",
+      "expect": [
+        "post:agv-amr-factory-logistics"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 4,
+      "discoveryCount": 0,
+      "top": [
+        "post:agv-amr-factory-logistics",
+        "post:smart-manufacturing-joint-simulation-case",
+        "post:production-scheduling-resource-allocation",
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "uiTop": [
+        "post:agv-amr-factory-logistics",
+        "post:smart-manufacturing-joint-simulation-case",
+        "post:production-scheduling-resource-allocation",
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "scores": [
+        {
+          "id": "post:agv-amr-factory-logistics",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:smart-manufacturing-joint-simulation-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:production-scheduling-resource-allocation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:nav2-behavior-tree-navigation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "exact-post-title",
+      "query": "PLC、状态机与工业控制系统",
+      "expect": [
+        "post:plc-state-machine-industrial-control"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 3,
+      "discoveryCount": 0,
+      "top": [
+        "post:plc-state-machine-industrial-control",
+        "post:ros2-executor-lifecycle-concurrency",
+        "post:robot-software-engineering-panorama"
+      ],
+      "uiTop": [
+        "post:plc-state-machine-industrial-control",
+        "post:ros2-executor-lifecycle-concurrency",
+        "post:robot-software-engineering-panorama"
+      ],
+      "scores": [
+        {
+          "id": "post:plc-state-machine-industrial-control",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:ros2-executor-lifecycle-concurrency",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-software-engineering-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "exact-post-title",
+      "query": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定",
+      "expect": [
+        "post:visual-grasping-graspnet-anygrasp-hand-eye"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 0,
+      "top": [
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:6d-grasp-detection-contact-graspnet-anygrasp",
+        "post:robot-perception-manipulation-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:robot-grasping-survey"
+      ],
+      "uiTop": [
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:6d-grasp-detection-contact-graspnet-anygrasp",
+        "post:robot-perception-manipulation-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:robot-grasping-survey"
+      ],
+      "scores": [
+        {
+          "id": "post:visual-grasping-graspnet-anygrasp-hand-eye",
+          "score": 6011,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:6d-grasp-detection-contact-graspnet-anygrasp",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-perception-manipulation-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-grasping-survey",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "exact-post-title",
+      "query": "Diffusion Policy 的数学原理与训练实现",
+      "expect": [
+        "post:diffusion-policy-training"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:diffusion-policy-training"
+      ],
+      "uiTop": [
+        "post:diffusion-policy-training"
+      ],
+      "scores": [
+        {
+          "id": "post:diffusion-policy-training",
+          "score": 6011,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "exact-post-title",
+      "query": "Nav2、行为树、移动机器人定位导航与任务执行",
+      "expect": [
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "uiTop": [
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "scores": [
+        {
+          "id": "post:nav2-behavior-tree-navigation",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "post-title-fragment",
+      "query": "李群李代数",
+      "expect": [
+        "post:robot-lie-groups-se3-kinematics"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 0,
+      "top": [
+        "post:robot-lie-groups-se3-kinematics",
+        "post:robot-motion-planning-control-panorama",
+        "post:robot-motion-planning-control-case",
+        "post:robot-inverse-kinematics-jacobian-singularity",
+        "post:robotics-textbook-notes"
+      ],
+      "uiTop": [
+        "post:robot-lie-groups-se3-kinematics",
+        "post:robot-motion-planning-control-panorama",
+        "post:robot-motion-planning-control-case",
+        "post:robot-inverse-kinematics-jacobian-singularity",
+        "post:robotics-textbook-notes"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-lie-groups-se3-kinematics",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:robot-motion-planning-control-panorama",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-motion-planning-control-case",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-inverse-kinematics-jacobian-singularity",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-textbook-notes",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "post-title-fragment",
+      "query": "行为树",
+      "expect": [
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 10,
+      "discoveryCount": 0,
+      "top": [
+        "post:nav2-behavior-tree-navigation",
+        "paper:pub-macenski-marathon2-2020",
+        "paper:pub-colledanchise-bt-2017",
+        "paper:pub-dellaert-mcl-1999",
+        "paper:pub-fox-dwa-1997"
+      ],
+      "uiTop": [
+        "post:nav2-behavior-tree-navigation",
+        "post:agv-amr-factory-logistics",
+        "post:robot-software-engineering-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:slam-overview-filtering-to-graph"
+      ],
+      "scores": [
+        {
+          "id": "post:nav2-behavior-tree-navigation",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-macenski-marathon2-2020",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-colledanchise-bt-2017",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-dellaert-mcl-1999",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-fox-dwa-1997",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "post-title-fragment",
+      "query": "缺陷检测",
+      "expect": [
+        "post:industrial-ai-defect-detection-quality-prediction"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-ai-defect-detection-quality-prediction",
+        "post:smart-manufacturing-joint-simulation-case",
+        "post:industrial-machine-vision-calibration-inspection",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:robot-perception-manipulation-panorama"
+      ],
+      "uiTop": [
+        "post:industrial-ai-defect-detection-quality-prediction",
+        "post:smart-manufacturing-joint-simulation-case",
+        "post:industrial-machine-vision-calibration-inspection",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:robot-perception-manipulation-panorama"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-ai-defect-detection-quality-prediction",
+          "score": 4575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:smart-manufacturing-joint-simulation-case",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-machine-vision-calibration-inspection",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-robot-smart-manufacturing-panorama",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-perception-manipulation-panorama",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "post-title-fragment",
+      "query": "预测性维护",
+      "expect": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 0,
+      "top": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "paper:pub-saxena-cmapss-2008",
+        "paper:pub-lee-phm-rotary-2014",
+        "paper:pub-lei-rul-review-2018",
+        "paper:pub-grieves-digital-twin-2017"
+      ],
+      "uiTop": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:robot-testing-rosbag2-diagnostics",
+        "post:digital-twin-manufacturing",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "paper:pub-saxena-cmapss-2008"
+      ],
+      "scores": [
+        {
+          "id": "post:equipment-health-fault-diagnosis-predictive-maintenance",
+          "score": 4573,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-saxena-cmapss-2008",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-lee-phm-rotary-2014",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-lei-rul-review-2018",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-grieves-digital-twin-2017",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "post-title-fragment",
+      "query": "数字孪生",
+      "expect": [
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:digital-twin-manufacturing"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 17,
+      "discoveryCount": 1,
+      "top": [
+        "post:digital-twin-manufacturing",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "paper:pub-saxena-cmapss-2008",
+        "paper:pub-lee-phm-rotary-2014",
+        "paper:pub-lei-rul-review-2018"
+      ],
+      "uiTop": [
+        "series:industrial",
+        "post:digital-twin-manufacturing",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:gazebo-mujoco-isaac-sim-comparison"
+      ],
+      "scores": [
+        {
+          "id": "post:digital-twin-manufacturing",
+          "score": 5545,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-digital-twin-discrete-event-simulation",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-saxena-cmapss-2008",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-lee-phm-rotary-2014",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-lei-rul-review-2018",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "category": "post-title-fragment",
+      "query": "抓取检测",
+      "expect": [
+        "post:planar-grasp-detection-ggcnn-grconvnet"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 10,
+      "discoveryCount": 1,
+      "top": [
+        "course:香港大学|GRCNN-抓取检测",
+        "post:planar-grasp-detection-ggcnn-grconvnet",
+        "series:vision",
+        "post:robot-perception-manipulation-panorama",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "series:vision",
+        "post:planar-grasp-detection-ggcnn-grconvnet",
+        "post:robot-perception-manipulation-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye"
+      ],
+      "scores": [
+        {
+          "id": "course:香港大学|GRCNN-抓取检测",
+          "score": 4544,
+          "fields": [
+            "title",
+            "description",
+            "notes"
+          ]
+        },
+        {
+          "id": "post:planar-grasp-detection-ggcnn-grconvnet",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "series:vision",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robot-perception-manipulation-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "zh-term",
+      "query": "具身智能",
+      "expect": [
+        "post:robotics-embodied-ai-panorama",
+        "post:embodied-ai-notes",
+        "post:world-models-and-world-action-models"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 3,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 55,
+      "discoveryCount": 2,
+      "top": [
+        "post:embodied-ai-notes",
+        "route:embodied-learning",
+        "post:robotics-embodied-ai-panorama",
+        "post:world-models-and-world-action-models",
+        "post:sim-to-real-gap"
+      ],
+      "uiTop": [
+        "route:embodied-learning",
+        "series:embodied",
+        "post:embodied-ai-notes",
+        "post:robotics-embodied-ai-panorama",
+        "post:world-models-and-world-action-models"
+      ],
+      "scores": [
+        {
+          "id": "post:embodied-ai-notes",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "route:embodied-learning",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:world-models-and-world-action-models",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:sim-to-real-gap",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "zh-term",
+      "query": "轨迹规划",
+      "expect": [
+        "post:arm-trajectory-planning"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 14,
+      "discoveryCount": 1,
+      "top": [
+        "post:arm-trajectory-planning",
+        "lab:motion-profile",
+        "course:本科课程|机器运动与传感-(EE413)",
+        "post:robot-visual-grasping-ur5-system-design",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "lab:motion-profile",
+        "post:arm-trajectory-planning",
+        "post:robot-visual-grasping-ur5-system-design",
+        "post:robotics-embodied-ai-panorama",
+        "post:action-generation-act-diffusion-flow"
+      ],
+      "scores": [
+        {
+          "id": "post:arm-trajectory-planning",
+          "score": 4544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "lab:motion-profile",
+          "score": 4531,
+          "fields": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "id": "course:本科课程|机器运动与传感-(EE413)",
+          "score": 2031,
+          "fields": [
+            "description"
+          ]
+        },
+        {
+          "id": "post:robot-visual-grasping-ur5-system-design",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "zh-term",
+      "query": "力控",
+      "expect": [
+        "post:robot-operational-space-impedance-control",
+        "post:force-compliance-control"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 19,
+      "discoveryCount": 1,
+      "top": [
+        "post:robot-operational-space-impedance-control",
+        "post:force-compliance-control",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "series:motion",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "series:motion",
+        "post:robot-operational-space-impedance-control",
+        "post:force-compliance-control",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-operational-space-impedance-control",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:force-compliance-control",
+          "score": 4544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:visual-grasping-graspnet-anygrasp-hand-eye",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:motion",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "zh-term",
+      "query": "生产调度",
+      "expect": [
+        "post:production-scheduling-resource-allocation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 0,
+      "top": [
+        "post:production-scheduling-resource-allocation",
+        "paper:pub-johnson-flowshop-1954",
+        "paper:pub-panwalkar-scheduling-rules-1977",
+        "paper:pub-graham-scheduling-survey-1979",
+        "paper:pub-vis-agv-survey-2006"
+      ],
+      "uiTop": [
+        "post:production-scheduling-resource-allocation",
+        "post:robot-policy-learning-roadmap",
+        "post:smart-manufacturing-joint-simulation-case",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "paper:pub-johnson-flowshop-1954"
+      ],
+      "scores": [
+        {
+          "id": "post:production-scheduling-resource-allocation",
+          "score": 5562,
+          "fields": [
+            "title",
+            "tags"
+          ]
+        },
+        {
+          "id": "paper:pub-johnson-flowshop-1954",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-panwalkar-scheduling-rules-1977",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-graham-scheduling-survey-1979",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-vis-agv-survey-2006",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "zh-term",
+      "query": "相机标定",
+      "expect": [
+        "post:camera-model-calibration-geometry",
+        "post:industrial-machine-vision-calibration-inspection"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 8,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-machine-vision-calibration-inspection",
+        "paper:pub-zhang-calib-2000",
+        "paper:pub-tsai-lenz-1989",
+        "post:camera-model-calibration-geometry",
+        "post:urdf-xacro-srdf-tf2-model"
+      ],
+      "uiTop": [
+        "post:industrial-machine-vision-calibration-inspection",
+        "post:camera-model-calibration-geometry",
+        "post:urdf-xacro-srdf-tf2-model",
+        "post:robot-teleoperation-demonstration-pipeline",
+        "post:3d-reconstruction-dust3r-mast3r-vggt"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-machine-vision-calibration-inspection",
+          "score": 3062,
+          "fields": [
+            "tags"
+          ]
+        },
+        {
+          "id": "paper:pub-zhang-calib-2000",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-tsai-lenz-1989",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "post:camera-model-calibration-geometry",
+          "score": 2043,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:urdf-xacro-srdf-tf2-model",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "zh-term",
+      "query": "手眼标定",
+      "expect": [
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:industrial-machine-vision-calibration-inspection",
+        "lab:hand-eye-calibration"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 17,
+      "discoveryCount": 1,
+      "top": [
+        "lab:hand-eye-calibration",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:industrial-machine-vision-calibration-inspection",
+        "post:robot-workstation-end-effector-line-integration",
+        "post:camera-model-calibration-geometry"
+      ],
+      "uiTop": [
+        "lab:hand-eye-calibration",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:industrial-machine-vision-calibration-inspection",
+        "post:robot-workstation-end-effector-line-integration",
+        "post:camera-model-calibration-geometry"
+      ],
+      "scores": [
+        {
+          "id": "lab:hand-eye-calibration",
+          "score": 5531,
+          "fields": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "id": "post:visual-grasping-graspnet-anygrasp-hand-eye",
+          "score": 4544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-machine-vision-calibration-inspection",
+          "score": 3074,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-workstation-end-effector-line-integration",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:camera-model-calibration-geometry",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "en-term",
+      "query": "Diffusion Policy",
+      "expect": [
+        "post:diffusion-policy-training",
+        "paper:pub-diffusion-policy-2023"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 18,
+      "discoveryCount": 0,
+      "top": [
+        "post:diffusion-policy-training",
+        "paper:pub-diffusion-policy-2023",
+        "paper:pub-dppo-2024",
+        "post:action-generation-act-diffusion-flow",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "post:diffusion-policy-training",
+        "post:action-generation-act-diffusion-flow",
+        "post:robotics-embodied-ai-panorama",
+        "post:robot-training-data-oxe-droid-lerobot",
+        "post:robot-grasping-survey"
+      ],
+      "scores": [
+        {
+          "id": "post:diffusion-policy-training",
+          "score": 5512,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-diffusion-policy-2023",
+          "score": 5511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-dppo-2024",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:action-generation-act-diffusion-flow",
+          "score": 4544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1212,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "en-term",
+      "query": "MoveIt 2",
+      "expect": [
+        "post:moveit2-planning-scene-execution"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 16,
+      "discoveryCount": 1,
+      "top": [
+        "post:moveit2-planning-scene-execution",
+        "post:robot-visual-grasping-ur5-system-design",
+        "series:software",
+        "post:robot-perception-manipulation-panorama",
+        "post:ros2-control-hardware-interface"
+      ],
+      "uiTop": [
+        "series:software",
+        "post:moveit2-planning-scene-execution",
+        "post:robot-visual-grasping-ur5-system-design",
+        "post:robot-perception-manipulation-panorama",
+        "post:ros2-control-hardware-interface"
+      ],
+      "scores": [
+        {
+          "id": "post:moveit2-planning-scene-execution",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-visual-grasping-ur5-system-design",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:software",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robot-perception-manipulation-panorama",
+          "score": 1213,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:ros2-control-hardware-interface",
+          "score": 1212,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "en-term",
+      "query": "Nav2",
+      "expect": [
+        "post:nav2-behavior-tree-navigation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 1,
+      "top": [
+        "post:nav2-behavior-tree-navigation",
+        "series:software",
+        "post:robot-software-engineering-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:agv-amr-factory-logistics"
+      ],
+      "uiTop": [
+        "series:software",
+        "post:nav2-behavior-tree-navigation",
+        "post:robot-software-engineering-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:agv-amr-factory-logistics"
+      ],
+      "scores": [
+        {
+          "id": "post:nav2-behavior-tree-navigation",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:software",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robot-software-engineering-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:agv-amr-factory-logistics",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "en-term",
+      "query": "Sim-to-Real",
+      "expect": [
+        "post:sim-to-real-randomization-system-identification"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 4,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 22,
+      "discoveryCount": 2,
+      "top": [
+        "post:sim-to-real-gap",
+        "post:sim-to-real-randomization-system-identification",
+        "paper:pub-dynamics-randomization-2017",
+        "paper:paper-60",
+        "paper:pub-visual-domain-randomization-2017"
+      ],
+      "uiTop": [
+        "series:learning",
+        "route:embodied-learning",
+        "post:sim-to-real-gap",
+        "post:sim-to-real-randomization-system-identification",
+        "post:gazebo-mujoco-isaac-sim-comparison"
+      ],
+      "scores": [
+        {
+          "id": "post:sim-to-real-gap",
+          "score": 5544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:sim-to-real-randomization-system-identification",
+          "score": 5513,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-dynamics-randomization-2017",
+          "score": 5500,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "paper:paper-60",
+          "score": 4300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-visual-domain-randomization-2017",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "abbrev",
+      "query": "ROS2",
+      "expect": [
+        "post:ros2-dds-qos-communication"
+      ],
+      "status": "top5",
+      "internalRank": 4,
+      "internalPresent": true,
+      "uiRank": 4,
+      "uiPresent": true,
+      "legacyRank": 4,
+      "hit1": false,
+      "hit3": false,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": false,
+      "legacyHit5": true,
+      "total": 33,
+      "discoveryCount": 1,
+      "top": [
+        "post:ros2-control-hardware-interface",
+        "paper:pub-bedard-ros2tracing-2022",
+        "post:ros2-executor-lifecycle-concurrency",
+        "post:ros2-dds-qos-communication",
+        "paper:pub-maruyama-ros2-2016"
+      ],
+      "uiTop": [
+        "series:software",
+        "post:ros2-control-hardware-interface",
+        "post:ros2-executor-lifecycle-concurrency",
+        "post:ros2-dds-qos-communication",
+        "post:moveit2-planning-scene-execution"
+      ],
+      "scores": [
+        {
+          "id": "post:ros2-control-hardware-interface",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-bedard-ros2tracing-2022",
+          "score": 5511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:ros2-executor-lifecycle-concurrency",
+          "score": 5313,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:ros2-dds-qos-communication",
+          "score": 5313,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-maruyama-ros2-2016",
+          "score": 4500,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "abbrev",
+      "query": "VLA",
+      "expect": [
+        "post:vla-evolution-rt1-to-pi07",
+        "post:vla-architecture-vision-llm-action-head",
+        "post:vla-pretraining-posttraining-finetuning",
+        "post:vla-model-intro"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 4,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 40,
+      "discoveryCount": 3,
+      "top": [
+        "post:vla-evolution-rt1-to-pi07",
+        "post:vla-model-intro",
+        "post:vla-industrial-challenges",
+        "post:vla-pretraining-posttraining-finetuning",
+        "post:vla-architecture-vision-llm-action-head"
+      ],
+      "uiTop": [
+        "series:embodied",
+        "series:learning",
+        "route:embodied-learning",
+        "post:vla-evolution-rt1-to-pi07",
+        "post:vla-model-intro"
+      ],
+      "scores": [
+        {
+          "id": "post:vla-evolution-rt1-to-pi07",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-model-intro",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-industrial-challenges",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-pretraining-posttraining-finetuning",
+          "score": 5575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-architecture-vision-llm-action-head",
+          "score": 5575,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "abbrev",
+      "query": "MPC",
+      "expect": [
+        "post:robot-lqr-ilqr-ddp-mpc"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 13,
+      "discoveryCount": 1,
+      "top": [
+        "paper:pub-mayne-constrained-mpc-2000",
+        "post:robot-lqr-ilqr-ddp-mpc",
+        "paper:pub-todorov-ilqg-2005",
+        "paper:pub-tassa-cl-ddp-2014",
+        "series:motion"
+      ],
+      "uiTop": [
+        "series:motion",
+        "post:robot-lqr-ilqr-ddp-mpc",
+        "post:robot-joint-servo-disturbance-compensation",
+        "post:world-models-and-world-action-models",
+        "post:rl-robot-control"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-mayne-constrained-mpc-2000",
+          "score": 4362,
+          "fields": [
+            "title",
+            "category",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:robot-lqr-ilqr-ddp-mpc",
+          "score": 4344,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-todorov-ilqg-2005",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-tassa-cl-ddp-2014",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "series:motion",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "abbrev",
+      "query": "SLAM",
+      "expect": [
+        "post:slam-overview-filtering-to-graph",
+        "series:slam"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 27,
+      "discoveryCount": 1,
+      "top": [
+        "post:slam-overview-filtering-to-graph",
+        "series:slam",
+        "paper:pub-macenski-slamtoolbox-2021",
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:droid-slam-to-vggt-slam-learned-3d"
+      ],
+      "uiTop": [
+        "series:slam",
+        "post:slam-overview-filtering-to-graph",
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:droid-slam-to-vggt-slam-learned-3d",
+        "post:visual-slam-frontend"
+      ],
+      "scores": [
+        {
+          "id": "post:slam-overview-filtering-to-graph",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:slam",
+          "score": 5531,
+          "fields": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "id": "paper:pub-macenski-slamtoolbox-2021",
+          "score": 5512,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:orb-slam3-vins-mono-visual-inertial",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:droid-slam-to-vggt-slam-learned-3d",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "abbrev",
+      "query": "AGV",
+      "expect": [
+        "post:agv-amr-factory-logistics",
+        "lab:agv-scheduling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 15,
+      "discoveryCount": 3,
+      "top": [
+        "post:agv-amr-factory-logistics",
+        "lab:agv-scheduling",
+        "paper:pub-li-drl-agv-jsp-2025",
+        "paper:pub-vis-agv-survey-2006",
+        "route:industrial"
+      ],
+      "uiTop": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial",
+        "post:agv-amr-factory-logistics",
+        "post:production-scheduling-resource-allocation"
+      ],
+      "scores": [
+        {
+          "id": "post:agv-amr-factory-logistics",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "lab:agv-scheduling",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-li-drl-agv-jsp-2025",
+          "score": 4511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-vis-agv-survey-2006",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "category": "abbrev",
+      "query": "OEE",
+      "expect": [
+        "lab:oee-analysis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 2,
+      "top": [
+        "lab:oee-analysis",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama",
+        "post:evaluating-vla-benchmarks-generalization-real-robot"
+      ],
+      "uiTop": [
+        "lab:oee-analysis",
+        "route:industrial",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:evaluating-vla-benchmarks-generalization-real-robot"
+      ],
+      "scores": [
+        {
+          "id": "lab:oee-analysis",
+          "score": 5531,
+          "fields": [
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "id": "post:industrial-robot-smart-manufacturing-panorama",
+          "score": 3099,
+          "fields": [
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3093,
+          "fields": [
+            "terms",
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:evaluating-vla-benchmarks-generalization-real-robot",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "category": "abbrev",
+      "query": "PLC",
+      "expect": [
+        "post:plc-state-machine-industrial-control"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 18,
+      "discoveryCount": 1,
+      "top": [
+        "post:plc-state-machine-industrial-control",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "series:industrial",
+        "post:industrial-protocols-it-ot-convergence",
+        "post:ros2-executor-lifecycle-concurrency"
+      ],
+      "uiTop": [
+        "series:industrial",
+        "post:plc-state-machine-industrial-control",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:industrial-protocols-it-ot-convergence",
+        "post:ros2-executor-lifecycle-concurrency"
+      ],
+      "scores": [
+        {
+          "id": "post:plc-state-machine-industrial-control",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-robot-smart-manufacturing-panorama",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:industrial",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:industrial-protocols-it-ot-convergence",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:ros2-executor-lifecycle-concurrency",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "category": "abbrev",
+      "query": "RGV",
+      "expect": [
+        "lab:agv-scheduling",
+        "post:agv-amr-factory-logistics"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 3,
+      "discoveryCount": 2,
+      "top": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "scores": [
+        {
+          "id": "lab:agv-scheduling",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "category": "mixed",
+      "query": "ROS2 DDS QoS",
+      "expect": [
+        "post:ros2-dds-qos-communication"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 8,
+      "discoveryCount": 0,
+      "top": [
+        "post:ros2-dds-qos-communication",
+        "post:industrial-protocols-it-ot-convergence",
+        "post:robot-software-engineering-case",
+        "post:robot-realtime-deployment",
+        "post:moveit2-planning-scene-execution"
+      ],
+      "uiTop": [
+        "post:ros2-dds-qos-communication",
+        "post:industrial-protocols-it-ot-convergence",
+        "post:robot-software-engineering-case",
+        "post:robot-realtime-deployment",
+        "post:moveit2-planning-scene-execution"
+      ],
+      "scores": [
+        {
+          "id": "post:ros2-dds-qos-communication",
+          "score": 4311,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-protocols-it-ot-convergence",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-software-engineering-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-realtime-deployment",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:moveit2-planning-scene-execution",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "category": "mixed",
+      "query": "VLA 微调",
+      "expect": [
+        "post:vla-pretraining-posttraining-finetuning"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 14,
+      "discoveryCount": 0,
+      "top": [
+        "post:vla-pretraining-posttraining-finetuning",
+        "post:robot-policy-learning-roadmap",
+        "post:robot-learning-end-to-end-case",
+        "post:open-vocabulary-robotic-manipulation",
+        "post:robot-perception-manipulation-panorama"
+      ],
+      "uiTop": [
+        "post:vla-pretraining-posttraining-finetuning",
+        "post:robot-policy-learning-roadmap",
+        "post:robot-learning-end-to-end-case",
+        "post:open-vocabulary-robotic-manipulation",
+        "post:robot-perception-manipulation-panorama"
+      ],
+      "scores": [
+        {
+          "id": "post:vla-pretraining-posttraining-finetuning",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-policy-learning-roadmap",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-learning-end-to-end-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:open-vocabulary-robotic-manipulation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-perception-manipulation-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "category": "mixed",
+      "query": "AGV 调度",
+      "expect": [
+        "lab:agv-scheduling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 11,
+      "discoveryCount": 3,
+      "top": [
+        "lab:agv-scheduling",
+        "post:agv-amr-factory-logistics",
+        "route:industrial",
+        "series:industrial",
+        "paper:pub-vis-agv-survey-2006"
+      ],
+      "uiTop": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial",
+        "post:agv-amr-factory-logistics",
+        "post:smart-manufacturing-joint-simulation-case"
+      ],
+      "scores": [
+        {
+          "id": "lab:agv-scheduling",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:agv-amr-factory-logistics",
+          "score": 3073,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        },
+        {
+          "id": "series:industrial",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "paper:pub-vis-agv-survey-2006",
+          "score": 1400,
+          "fields": [
+            "tokens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "category": "mixed",
+      "query": "SLAM 视觉惯性",
+      "expect": [
+        "post:orb-slam3-vins-mono-visual-inertial"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 7,
+      "discoveryCount": 0,
+      "top": [
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:robotics-embodied-ai-panorama",
+        "post:lvi-sam-and-fast-livo2-tightly-coupled",
+        "post:slam-overview-filtering-to-graph",
+        "post:visual-slam-frontend"
+      ],
+      "uiTop": [
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:robotics-embodied-ai-panorama",
+        "post:lvi-sam-and-fast-livo2-tightly-coupled",
+        "post:slam-overview-filtering-to-graph",
+        "post:visual-slam-frontend"
+      ],
+      "scores": [
+        {
+          "id": "post:orb-slam3-vins-mono-visual-inertial",
+          "score": 4542,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:lvi-sam-and-fast-livo2-tightly-coupled",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:slam-overview-filtering-to-graph",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:visual-slam-frontend",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "category": "mixed",
+      "query": "离线 RL",
+      "expect": [
+        "post:iql-cql-offline-robot-rl"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 3,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 12,
+      "discoveryCount": 2,
+      "top": [
+        "paper:pub-iql-2021",
+        "post:iql-cql-offline-robot-rl",
+        "paper:pub-cql-2020",
+        "series:learning",
+        "series:rl"
+      ],
+      "uiTop": [
+        "series:learning",
+        "series:rl",
+        "post:iql-cql-offline-robot-rl",
+        "post:production-scheduling-resource-allocation",
+        "post:robot-lqr-ilqr-ddp-mpc"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-iql-2021",
+          "score": 5300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:iql-cql-offline-robot-rl",
+          "score": 4311,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-cql-2020",
+          "score": 4300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "series:learning",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "series:rl",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "category": "paper-title",
+      "query": "ORB-SLAM3",
+      "expect": [
+        "paper:pub-orb-slam3-2020"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 9,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": false,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 0,
+      "top": [
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "paper:pub-orb-slam3-2020",
+        "course:香港大学|机器人大使-(Robotic-Ambassador)",
+        "post:robotics-embodied-ai-panorama",
+        "post:droid-slam-to-vggt-slam-learned-3d"
+      ],
+      "uiTop": [
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:robotics-embodied-ai-panorama",
+        "post:droid-slam-to-vggt-slam-learned-3d",
+        "post:slam-overview-filtering-to-graph",
+        "post:lvi-sam-and-fast-livo2-tightly-coupled"
+      ],
+      "scores": [
+        {
+          "id": "post:orb-slam3-vins-mono-visual-inertial",
+          "score": 5544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-orb-slam3-2020",
+          "score": 5511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "course:香港大学|机器人大使-(Robotic-Ambassador)",
+          "score": 2043,
+          "fields": [
+            "summary",
+            "notes"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:droid-slam-to-vggt-slam-learned-3d",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "category": "paper-title",
+      "query": "OpenVLA",
+      "expect": [
+        "paper:paper-74"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 12,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": false,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 13,
+      "discoveryCount": 0,
+      "top": [
+        "paper:paper-74",
+        "post:vla-model-intro",
+        "post:vla-evolution-rt1-to-pi07",
+        "post:vla-pretraining-posttraining-finetuning",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "post:vla-model-intro",
+        "post:vla-evolution-rt1-to-pi07",
+        "post:vla-pretraining-posttraining-finetuning",
+        "post:robotics-embodied-ai-panorama",
+        "post:vla-architecture-vision-llm-action-head"
+      ],
+      "scores": [
+        {
+          "id": "paper:paper-74",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:vla-model-intro",
+          "score": 4544,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-evolution-rt1-to-pi07",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-pretraining-posttraining-finetuning",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q41",
+      "category": "paper-title",
+      "query": "SmolVLA",
+      "expect": [
+        "paper:pub-smolvla-2025"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 9,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": false,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-smolvla-2025",
+        "post:vla-evolution-rt1-to-pi07",
+        "post:robotics-embodied-ai-panorama",
+        "post:action-generation-act-diffusion-flow",
+        "post:vla-architecture-vision-llm-action-head"
+      ],
+      "uiTop": [
+        "post:vla-evolution-rt1-to-pi07",
+        "post:robotics-embodied-ai-panorama",
+        "post:action-generation-act-diffusion-flow",
+        "post:vla-architecture-vision-llm-action-head",
+        "post:robot-training-data-oxe-droid-lerobot"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-smolvla-2025",
+          "score": 5511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:vla-evolution-rt1-to-pi07",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:action-generation-act-diffusion-flow",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:vla-architecture-vision-llm-action-head",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q42",
+      "category": "paper-title",
+      "query": "GraspNet-1Billion",
+      "expect": [
+        "paper:pub-graspnet-1b-2020"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 4,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 4,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-graspnet-1b-2020",
+        "post:6d-grasp-detection-contact-graspnet-anygrasp",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:robot-grasping-survey"
+      ],
+      "uiTop": [
+        "post:6d-grasp-detection-contact-graspnet-anygrasp",
+        "post:visual-grasping-graspnet-anygrasp-hand-eye",
+        "post:robot-grasping-survey",
+        "paper:pub-graspnet-1b-2020"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-graspnet-1b-2020",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:6d-grasp-detection-contact-graspnet-anygrasp",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:visual-grasping-graspnet-anygrasp-hand-eye",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-grasping-survey",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q43",
+      "category": "paper-title",
+      "query": "VGGT-SLAM",
+      "expect": [
+        "paper:pub-vggt-slam-2025"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 10,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": false,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 11,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-vggt-slam-2025",
+        "paper:pub-vggt-slam2-2026",
+        "post:droid-slam-to-vggt-slam-learned-3d",
+        "post:3d-reconstruction-dust3r-mast3r-vggt",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTop": [
+        "post:droid-slam-to-vggt-slam-learned-3d",
+        "post:3d-reconstruction-dust3r-mast3r-vggt",
+        "post:robotics-embodied-ai-panorama",
+        "post:deep-learning-in-slam",
+        "post:robot-perception-manipulation-panorama"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-vggt-slam-2025",
+          "score": 5511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-vggt-slam2-2026",
+          "score": 5511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:droid-slam-to-vggt-slam-learned-3d",
+          "score": 4545,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:3d-reconstruction-dust3r-mast3r-vggt",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q44",
+      "category": "paper-title",
+      "query": "Diffusion Policy Visuomotor",
+      "expect": [
+        "paper:pub-diffusion-policy-2023"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 2,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-diffusion-policy-2023",
+        "post:action-generation-act-diffusion-flow"
+      ],
+      "uiTop": [
+        "post:action-generation-act-diffusion-flow",
+        "paper:pub-diffusion-policy-2023"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-diffusion-policy-2023",
+          "score": 4511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:action-generation-act-diffusion-flow",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q45",
+      "category": "series",
+      "query": "机器人与具身智能系列",
+      "expect": [
+        "series:embodied"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 1,
+      "top": [
+        "series:embodied"
+      ],
+      "uiTop": [
+        "series:embodied"
+      ],
+      "scores": [
+        {
+          "id": "series:embodied",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q46",
+      "category": "series",
+      "query": "SLAM 技术系列",
+      "expect": [
+        "series:slam"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 2,
+      "discoveryCount": 1,
+      "top": [
+        "series:slam",
+        "post:slam-overview-filtering-to-graph"
+      ],
+      "uiTop": [
+        "series:slam",
+        "post:slam-overview-filtering-to-graph"
+      ],
+      "scores": [
+        {
+          "id": "series:slam",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:slam-overview-filtering-to-graph",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q47",
+      "category": "series",
+      "query": "机器人软件工程与仿真系列",
+      "expect": [
+        "series:software"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 1,
+      "top": [
+        "series:software"
+      ],
+      "uiTop": [
+        "series:software"
+      ],
+      "scores": [
+        {
+          "id": "series:software",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q48",
+      "category": "series",
+      "query": "强化学习系列",
+      "expect": [
+        "series:rl"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 1,
+      "top": [
+        "series:rl"
+      ],
+      "uiTop": [
+        "series:rl"
+      ],
+      "scores": [
+        {
+          "id": "series:rl",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q49",
+      "category": "series",
+      "query": "工业机器人与智能制造系列",
+      "expect": [
+        "series:industrial"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 1,
+      "top": [
+        "series:industrial"
+      ],
+      "uiTop": [
+        "series:industrial"
+      ],
+      "scores": [
+        {
+          "id": "series:industrial",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q50",
+      "category": "route",
+      "query": "路线 A",
+      "expect": [
+        "route:fundamentals"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 17,
+      "discoveryCount": 3,
+      "top": [
+        "route:fundamentals",
+        "route:industrial",
+        "post:vla-model-intro",
+        "post:depth-anything-metric-depth-estimation",
+        "post:robot-optimization-based-motion-planning"
+      ],
+      "uiTop": [
+        "route:fundamentals",
+        "route:industrial",
+        "route:embodied-learning",
+        "post:vla-model-intro",
+        "post:depth-anything-metric-depth-estimation"
+      ],
+      "scores": [
+        {
+          "id": "route:fundamentals",
+          "score": 6062,
+          "fields": [
+            "code",
+            "terms"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        },
+        {
+          "id": "post:vla-model-intro",
+          "score": 2042,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:depth-anything-metric-depth-estimation",
+          "score": 2031,
+          "fields": [
+            "excerpt"
+          ]
+        },
+        {
+          "id": "post:robot-optimization-based-motion-planning",
+          "score": 1400,
+          "fields": [
+            "tokens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q51",
+      "category": "route",
+      "query": "具身智能与机器人学习路线",
+      "expect": [
+        "route:embodied-learning"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 1,
+      "top": [
+        "route:embodied-learning"
+      ],
+      "uiTop": [
+        "route:embodied-learning"
+      ],
+      "scores": [
+        {
+          "id": "route:embodied-learning",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q52",
+      "category": "route",
+      "query": "工业机器人与智能制造工程路线",
+      "expect": [
+        "route:industrial"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 1,
+      "top": [
+        "route:industrial"
+      ],
+      "uiTop": [
+        "route:industrial"
+      ],
+      "scores": [
+        {
+          "id": "route:industrial",
+          "score": 6000,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q53",
+      "category": "lab",
+      "query": "卡尔曼滤波",
+      "expect": [
+        "lab:kalman-filter"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 11,
+      "discoveryCount": 1,
+      "top": [
+        "lab:kalman-filter",
+        "post:fast-lio2-vs-lio-sam-math-architecture",
+        "course:本科课程|自主移动机器人",
+        "post:slam-overview-filtering-to-graph",
+        "post:lvi-sam-and-fast-livo2-tightly-coupled"
+      ],
+      "uiTop": [
+        "lab:kalman-filter",
+        "post:fast-lio2-vs-lio-sam-math-architecture",
+        "post:slam-overview-filtering-to-graph",
+        "post:lvi-sam-and-fast-livo2-tightly-coupled",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ],
+      "scores": [
+        {
+          "id": "lab:kalman-filter",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:fast-lio2-vs-lio-sam-math-architecture",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "course:本科课程|自主移动机器人",
+          "score": 2031,
+          "fields": [
+            "description"
+          ]
+        },
+        {
+          "id": "post:slam-overview-filtering-to-graph",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:lvi-sam-and-fast-livo2-tightly-coupled",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q54",
+      "category": "lab",
+      "query": "OEE 实验室",
+      "expect": [
+        "lab:oee-analysis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 2,
+      "top": [
+        "lab:oee-analysis",
+        "route:industrial",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:evaluating-vla-benchmarks-generalization-real-robot"
+      ],
+      "uiTop": [
+        "lab:oee-analysis",
+        "route:industrial",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "post:robotics-embodied-ai-panorama",
+        "post:evaluating-vla-benchmarks-generalization-real-robot"
+      ],
+      "scores": [
+        {
+          "id": "lab:oee-analysis",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        },
+        {
+          "id": "post:industrial-robot-smart-manufacturing-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robotics-embodied-ai-panorama",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:evaluating-vla-benchmarks-generalization-real-robot",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q55",
+      "category": "lab",
+      "query": "路径规划实验室",
+      "expect": [
+        "lab:path-planning"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 7,
+      "discoveryCount": 2,
+      "top": [
+        "lab:path-planning",
+        "route:fundamentals",
+        "post:nav2-behavior-tree-navigation",
+        "post:robot-software-engineering-panorama",
+        "post:robot-sampling-based-motion-planning"
+      ],
+      "uiTop": [
+        "lab:path-planning",
+        "route:fundamentals",
+        "post:nav2-behavior-tree-navigation",
+        "post:robot-software-engineering-panorama",
+        "post:robot-sampling-based-motion-planning"
+      ],
+      "scores": [
+        {
+          "id": "lab:path-planning",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "route:fundamentals",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        },
+        {
+          "id": "post:nav2-behavior-tree-navigation",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-software-engineering-panorama",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-sampling-based-motion-planning",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q56",
+      "category": "lab",
+      "query": "运动轨迹规划实验室",
+      "expect": [
+        "lab:motion-profile"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 4,
+      "discoveryCount": 1,
+      "top": [
+        "lab:motion-profile",
+        "post:robot-trajectory-time-parameterization",
+        "post:robot-motion-planning-control-panorama",
+        "post:action-generation-act-diffusion-flow"
+      ],
+      "uiTop": [
+        "lab:motion-profile",
+        "post:robot-trajectory-time-parameterization",
+        "post:robot-motion-planning-control-panorama",
+        "post:action-generation-act-diffusion-flow"
+      ],
+      "scores": [
+        {
+          "id": "lab:motion-profile",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:robot-trajectory-time-parameterization",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-motion-planning-control-panorama",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:action-generation-act-diffusion-flow",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q57",
+      "category": "no-result",
+      "query": "量子退火芯片封装",
+      "expect": [],
+      "status": "empty-ok",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 0,
+      "discoveryCount": 0,
+      "top": [],
+      "uiTop": [],
+      "scores": []
+    },
+    {
+      "id": "q58",
+      "category": "no-result",
+      "query": "母猪产后护理",
+      "expect": [],
+      "status": "empty-ok",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 0,
+      "discoveryCount": 0,
+      "top": [],
+      "uiTop": [],
+      "scores": []
+    }
+  ]
+}

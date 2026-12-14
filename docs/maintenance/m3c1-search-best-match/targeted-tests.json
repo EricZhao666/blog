@@ -1,0 +1,1082 @@
+{
+  "started": "2026-12-11 15:11:41",
+  "verdict": "PASS",
+  "pass": 8,
+  "fail": 0,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [
+    [
+      "js\\agv-scheduling-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\agv-scheduling.js",
+      true,
+      []
+    ],
+    [
+      "js\\app.js",
+      true,
+      []
+    ],
+    [
+      "js\\codefiles.js",
+      true,
+      []
+    ],
+    [
+      "js\\content-links.js",
+      true,
+      []
+    ],
+    [
+      "js\\course-notes.js",
+      true,
+      []
+    ],
+    [
+      "js\\courses.js",
+      true,
+      []
+    ],
+    [
+      "js\\data.js",
+      true,
+      []
+    ],
+    [
+      "js\\graph-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\hand-eye-calibration-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\hand-eye-calibration.js",
+      true,
+      []
+    ],
+    [
+      "js\\kalman-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\kalman-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\knowledge-graph.js",
+      true,
+      []
+    ],
+    [
+      "js\\knowledge.js",
+      true,
+      []
+    ],
+    [
+      "js\\learning-stats.js",
+      true,
+      []
+    ],
+    [
+      "js\\motion-profile-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\motion-profile.js",
+      true,
+      []
+    ],
+    [
+      "js\\note-slugs.js",
+      true,
+      []
+    ],
+    [
+      "js\\oee-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\oee-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\papers.js",
+      true,
+      []
+    ],
+    [
+      "js\\path-planning-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\path-planning.js",
+      true,
+      []
+    ],
+    [
+      "js\\pid-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\pid-simulation.js",
+      true,
+      []
+    ],
+    [
+      "js\\post-slugs.js",
+      true,
+      []
+    ],
+    [
+      "js\\projects.js",
+      true,
+      []
+    ],
+    [
+      "js\\related.js",
+      true,
+      []
+    ],
+    [
+      "js\\robot-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\robot-kinematics.js",
+      true,
+      []
+    ],
+    [
+      "js\\search-discovery.js",
+      true,
+      []
+    ],
+    [
+      "js\\spc-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\spc-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\tech-navigation.js",
+      true,
+      []
+    ],
+    [
+      "js\\user-posts.js",
+      true,
+      []
+    ],
+    [
+      "gen_notes_pages.js",
+      true,
+      []
+    ],
+    [
+      "gen_post_pages.js",
+      true,
+      []
+    ],
+    [
+      "sw.js",
+      true,
+      []
+    ],
+    [
+      "tests\\audit.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test10.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test11.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test14.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test16.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test18.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test20_publish_search.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test24_publish_queue.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test32_editor_export.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test35_editor_update.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test36_editor_toolbar.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test37_editor_images.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test38_draft_history.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test39_search_ranking.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test40_search_sources.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test41_search_filters.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test42_search_history.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test43_reading_tools.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test44_image_lightbox.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test46_inline_handlers.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test51_knowledge_store.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test52_related_content.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test53_knowledge_management.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test54_learning_stats.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test55_personalized_home.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test56_robot_kinematics.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test57_pid_control.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test58_oee_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test59_content_links.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test6.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test60_knowledge_graph.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test61_spc_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test62_kalman_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test63_path_planning_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test64_motion_profile_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test65_agv_scheduling_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test66_hand_eye_calibration_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test7.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test8.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test9.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\add_descriptions.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\eval_graph.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\eval_related.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\sitemap.js",
+      true,
+      []
+    ],
+    [
+      "gen_feed.py",
+      true,
+      []
+    ],
+    [
+      "scan_codefiles.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test12.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test13.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test15.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test17.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test19_data_lifecycle.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test21_papers_id_registry.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test22_registry_consistency.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test23_content_build.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test25_release_pipeline.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test26_queue_processor.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test27_content_workflow.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test28_candidate_state.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test29_workflow_activation.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test30_workflow_gating.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test31_gate_contract.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test33_import_post.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test34_post_update.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test45_image_assets.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test47_runner_infrastructure.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test48_port_isolation.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test49_content_build_lock.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test50_parallel_scheduler.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\build_content.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\candidate_pr.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\check_images.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\check_static_posts.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\content_links.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\content_state.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\gate_scope.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\import_post.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\papers_id_registry.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\process_content_queue.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\public_papers.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\release_candidate.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\run_tests.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\scan_courses.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\scan_papers.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\split_posts.py",
+      true,
+      []
+    ]
+  ],
+  "results": [
+    {
+      "name": "browser",
+      "file": "tests/browser/sw.spec.js",
+      "desc": "B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 28.98885430000155,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S17 恢复网络后点“重新加载”能读到正文  (industrial-ai-closed-loop-process-optimization)\nPASS S10 运行期缓存不超过上限 120  (120)\nPASS S10 超限后淘汰最旧、保留最新  ({\"first\":false,\"last\":true})\nPASS S11 新版本安装失败时旧 SW 仍在服务  ({\"active\":true,\"waiting\":false,\"installing\":false})\nPASS S11 旧版本缓存未被删除  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS S11 安装失败的新版本缓存已清理  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS S11 回退旧版本后离线首页仍可用  (200 / Eric's Notebook)\nPASS S12 新版本在第二个标签页安装并生效  ({\"expectedCore\":\"blog-2026-12-11-4-t2\",\"elapsedMs\":2837,\"names\":[\"blog-2026-12-11-4-t2\",\"blog-rt-2026-12-11-4-t2\"],\"activeState\":\"activated\",\"waiting\":false,\"installing\":false,\"t1Controller\":true,\"controllerChanges\":1,\"t2Controller\":true})\nPASS S12 旧版本缓存被清理  ({\"oldCache\":\"blog-2026-12-11-4\",\"elapsedMs\":1,\"names\":[\"blog-2026-12-11-4-t2\",\"blog-rt-2026-12-11-4-t2\"]})\nPASS S12 旧标签页被新 SW 接管且页面未崩溃  ({\"controlled\":true,\"rendered\":true})\n\n共 37 项，PASS 37，FAIL 0",
+      "start_offset": 2.5699999241624027e-05,
+      "end_offset": 28.989073000000644
+    },
+    {
+      "name": "sw-consistency",
+      "file": "tests/browser/sw-consistency.spec.js",
+      "desc": "B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 84.95912419999877,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS T12 300ms 延迟：首屏资源没有回源（服务端命中 0）  (198ms / {\"/css/style.css\":0,\"/js/app.js\":0,\"/js/knowledge.js\":0,\"/js/related.js\":0,\"/js/data.js\":0,\"/js/user-posts.js\":0,\"/js/projects.js\":0})\nPASS T12 2000ms 延迟：不混版且拿到新版本  (html=2,css=2,js=2,data=2,user=2,projects=2 / 4052ms)\nPASS T13 无缓存 + 慢链路：首访仍能完成（没有用空白缓存顶替）  (2458ms)\nPASS T13 无缓存 + 慢链路：首访版本自洽  (html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T14 SW 换代后离线仍可打开首页  (200 / SW fixture v2)\nPASS T14 SW 换代后离线页面版本自洽  (html=2,css=2,js=2,data=2,user=2,projects=2)\nPASS T11 快链路 5xx 原样返回（不被缓存掩盖）  (status=500)\nPASS T11 慢链路 5xx 时用有效缓存兜底  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T11 5xx 未被写入缓存（恢复后仍拿到正常页面）  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\n\n共 37 项，PASS 37，FAIL 0\n证据: tests\\browser\\artifacts\\sw-consistency.json",
+      "start_offset": 28.98912709999786,
+      "end_offset": 113.94838309999977
+    },
+    {
+      "name": "sw-upgrade",
+      "file": "tests/browser/sw-upgrade.spec.js",
+      "desc": "B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 24.51657189999969,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U4 失败的新版本缓存已清理  (blog-2026-10-26-2-old,blog-rt-2026-10-26-2-old)\nPASS U4 安装失败后页面仍可正常打开  ({\"cards\":90,\"posts\":90,\"title\":\"Eric's Notebook\"})\nPASS U4 故障恢复后可以完成升级  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS U4 恢复后页面切到新数据形态  (undefined)\nPASS U6 混部时页面不崩且能识别旧结构  (string)\nPASS U6 旧结构下文章可直接渲染（无需请求正文）  (hits 1->1)\nPASS U6 混部时无脚本错误  ()\nPASS U5 升级时旧标签页未崩溃  ({\"controlled\":true,\"rendered\":true})\nPASS U5 旧标签页刷新后进入新版本  (undefined)\nPASS U5 新标签页是新版本  (undefined)\n\n共 25 项，PASS 25，FAIL 0",
+      "start_offset": 113.9484412999991,
+      "end_offset": 138.46511660000033
+    },
+    {
+      "name": "search-ux",
+      "file": "tests/browser/search-ux.spec.js",
+      "desc": "B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 18.05557520000002,
+      "counts": [
+        30,
+        30,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U10 输入框保留最新输入\nPASS U11 组合期间不重绘、输入框不被重建  ({\"same\":true,\"q\":\"%E6%9C%BA%E5%99%A8%E4%BA%BA\",\"val\":\"机器\"})\nPASS U11 组合结束后更新为最终查询  (%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6)\nPASS U12 单源失败仍有其它类别结果  (6)\nPASS U12 状态条标出失败并提供重试  (已加载 4/5 类：文章、课程、课程笔记、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ⚠ 加载失败 重试正文检索语料 ✓)\nPASS U12 重试后数据源恢复  (已加载 5/5 类：文章、课程、课程笔记、论文 / 学习资料、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ✓ 已加载正文检索语料 ✓ 已加载)\nPASS U12 无未捕获页面错误  ()\nPASS U13 移动端无横向溢出  (390 / 390)\nPASS U13 状态条与片段在窄屏正常渲染  (badges=5 snippets=13)\nPASS U15 app.js / css 修改后 CACHE_VERSION 已递增  (2026-12-11-4)\n\n共 30 项，PASS 30，FAIL 0",
+      "start_offset": 138.46516659999907,
+      "end_offset": 156.5208700999974
+    },
+    {
+      "name": "search-interaction",
+      "file": "tests/browser/search-interaction.spec.js",
+      "desc": "B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 17.6592270000001,
+      "counts": [
+        56,
+        56,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D1280 无横向溢出且控件可用  ({\"scrollWidth\":1280,\"innerWidth\":1280,\"btnH\":36,\"selH\":36,\"histPos\":\"static\",\"histTop\":333})\nPASS D1280 历史面板在文档流内不遮挡内容  (static / 333)\nPASS D-390 排序下拉框可正常使用\nPASS D-dark 深色模式下控件状态清晰  ({\"theme\":\"dark\",\"color\":\"rgb(157, 188, 255)\",\"bg\":\"rgb(231, 239, 255)\",\"activeBg\":\"rgb(231, 239, 255)\"})\nPASS D-light 浅色模式同样可用\nPASS D 无页面脚本错误  ()\nPASS E1 CACHE_VERSION 已随 app.js / css 递增  (2026-12-11-4)\nPASS E2 SW 使用当前缓存版本  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS E3 旧版本缓存已清理  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS E4 SW 生效时搜索仍可用  ()\n\n共 56 项，PASS 56，FAIL 0",
+      "start_offset": 156.52092379999885,
+      "end_offset": 174.18027589999838
+    },
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 22.389323199997307,
+      "counts": [
+        73,
+        73,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随搜索改造递增  (2026-12-11-4)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+      "start_offset": 174.18033379999906,
+      "end_offset": 196.56979649999994
+    },
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 48.58812169999874,
+      "counts": [
+        38,
+        38,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限与浏览全部入口  ({\"items\":4,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-11-4\",\"blog-rt-2026-12-11-4\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 38 项，PASS 38，FAIL 0",
+      "start_offset": 196.56985549999808,
+      "end_offset": 245.15810359999887
+    },
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 51.55057659999875,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 245.15816260000065,
+      "end_offset": 296.70884309999747
+    }
+  ],
+  "wall_seconds": 301.6550213999981,
+  "env_seconds": 0.05800730000191834,
+  "syntax_seconds": 4.888044399998762,
+  "by_kind": {
+    "browser": 296.7073740999949
+  },
+  "slowest": [
+    {
+      "name": "sw-consistency",
+      "file": "tests/browser/sw-consistency.spec.js",
+      "desc": "B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 84.95912419999877,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS T12 300ms 延迟：首屏资源没有回源（服务端命中 0）  (198ms / {\"/css/style.css\":0,\"/js/app.js\":0,\"/js/knowledge.js\":0,\"/js/related.js\":0,\"/js/data.js\":0,\"/js/user-posts.js\":0,\"/js/projects.js\":0})\nPASS T12 2000ms 延迟：不混版且拿到新版本  (html=2,css=2,js=2,data=2,user=2,projects=2 / 4052ms)\nPASS T13 无缓存 + 慢链路：首访仍能完成（没有用空白缓存顶替）  (2458ms)\nPASS T13 无缓存 + 慢链路：首访版本自洽  (html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T14 SW 换代后离线仍可打开首页  (200 / SW fixture v2)\nPASS T14 SW 换代后离线页面版本自洽  (html=2,css=2,js=2,data=2,user=2,projects=2)\nPASS T11 快链路 5xx 原样返回（不被缓存掩盖）  (status=500)\nPASS T11 慢链路 5xx 时用有效缓存兜底  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T11 5xx 未被写入缓存（恢复后仍拿到正常页面）  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\n\n共 37 项，PASS 37，FAIL 0\n证据: tests\\browser\\artifacts\\sw-consistency.json",
+      "start_offset": 28.98912709999786,
+      "end_offset": 113.94838309999977
+    },
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 51.55057659999875,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 245.15816260000065,
+      "end_offset": 296.70884309999747
+    },
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 48.58812169999874,
+      "counts": [
+        38,
+        38,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限与浏览全部入口  ({\"items\":4,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-11-4\",\"blog-rt-2026-12-11-4\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 38 项，PASS 38，FAIL 0",
+      "start_offset": 196.56985549999808,
+      "end_offset": 245.15810359999887
+    },
+    {
+      "name": "browser",
+      "file": "tests/browser/sw.spec.js",
+      "desc": "B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 28.98885430000155,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S17 恢复网络后点“重新加载”能读到正文  (industrial-ai-closed-loop-process-optimization)\nPASS S10 运行期缓存不超过上限 120  (120)\nPASS S10 超限后淘汰最旧、保留最新  ({\"first\":false,\"last\":true})\nPASS S11 新版本安装失败时旧 SW 仍在服务  ({\"active\":true,\"waiting\":false,\"installing\":false})\nPASS S11 旧版本缓存未被删除  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS S11 安装失败的新版本缓存已清理  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS S11 回退旧版本后离线首页仍可用  (200 / Eric's Notebook)\nPASS S12 新版本在第二个标签页安装并生效  ({\"expectedCore\":\"blog-2026-12-11-4-t2\",\"elapsedMs\":2837,\"names\":[\"blog-2026-12-11-4-t2\",\"blog-rt-2026-12-11-4-t2\"],\"activeState\":\"activated\",\"waiting\":false,\"installing\":false,\"t1Controller\":true,\"controllerChanges\":1,\"t2Controller\":true})\nPASS S12 旧版本缓存被清理  ({\"oldCache\":\"blog-2026-12-11-4\",\"elapsedMs\":1,\"names\":[\"blog-2026-12-11-4-t2\",\"blog-rt-2026-12-11-4-t2\"]})\nPASS S12 旧标签页被新 SW 接管且页面未崩溃  ({\"controlled\":true,\"rendered\":true})\n\n共 37 项，PASS 37，FAIL 0",
+      "start_offset": 2.5699999241624027e-05,
+      "end_offset": 28.989073000000644
+    },
+    {
+      "name": "sw-upgrade",
+      "file": "tests/browser/sw-upgrade.spec.js",
+      "desc": "B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 24.51657189999969,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U4 失败的新版本缓存已清理  (blog-2026-10-26-2-old,blog-rt-2026-10-26-2-old)\nPASS U4 安装失败后页面仍可正常打开  ({\"cards\":90,\"posts\":90,\"title\":\"Eric's Notebook\"})\nPASS U4 故障恢复后可以完成升级  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS U4 恢复后页面切到新数据形态  (undefined)\nPASS U6 混部时页面不崩且能识别旧结构  (string)\nPASS U6 旧结构下文章可直接渲染（无需请求正文）  (hits 1->1)\nPASS U6 混部时无脚本错误  ()\nPASS U5 升级时旧标签页未崩溃  ({\"controlled\":true,\"rendered\":true})\nPASS U5 旧标签页刷新后进入新版本  (undefined)\nPASS U5 新标签页是新版本  (undefined)\n\n共 25 项，PASS 25，FAIL 0",
+      "start_offset": 113.9484412999991,
+      "end_offset": 138.46511660000033
+    },
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 22.389323199997307,
+      "counts": [
+        73,
+        73,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随搜索改造递增  (2026-12-11-4)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+      "start_offset": 174.18033379999906,
+      "end_offset": 196.56979649999994
+    },
+    {
+      "name": "search-ux",
+      "file": "tests/browser/search-ux.spec.js",
+      "desc": "B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 18.05557520000002,
+      "counts": [
+        30,
+        30,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U10 输入框保留最新输入\nPASS U11 组合期间不重绘、输入框不被重建  ({\"same\":true,\"q\":\"%E6%9C%BA%E5%99%A8%E4%BA%BA\",\"val\":\"机器\"})\nPASS U11 组合结束后更新为最终查询  (%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6)\nPASS U12 单源失败仍有其它类别结果  (6)\nPASS U12 状态条标出失败并提供重试  (已加载 4/5 类：文章、课程、课程笔记、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ⚠ 加载失败 重试正文检索语料 ✓)\nPASS U12 重试后数据源恢复  (已加载 5/5 类：文章、课程、课程笔记、论文 / 学习资料、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ✓ 已加载正文检索语料 ✓ 已加载)\nPASS U12 无未捕获页面错误  ()\nPASS U13 移动端无横向溢出  (390 / 390)\nPASS U13 状态条与片段在窄屏正常渲染  (badges=5 snippets=13)\nPASS U15 app.js / css 修改后 CACHE_VERSION 已递增  (2026-12-11-4)\n\n共 30 项，PASS 30，FAIL 0",
+      "start_offset": 138.46516659999907,
+      "end_offset": 156.5208700999974
+    },
+    {
+      "name": "search-interaction",
+      "file": "tests/browser/search-interaction.spec.js",
+      "desc": "B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 17.6592270000001,
+      "counts": [
+        56,
+        56,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D1280 无横向溢出且控件可用  ({\"scrollWidth\":1280,\"innerWidth\":1280,\"btnH\":36,\"selH\":36,\"histPos\":\"static\",\"histTop\":333})\nPASS D1280 历史面板在文档流内不遮挡内容  (static / 333)\nPASS D-390 排序下拉框可正常使用\nPASS D-dark 深色模式下控件状态清晰  ({\"theme\":\"dark\",\"color\":\"rgb(157, 188, 255)\",\"bg\":\"rgb(231, 239, 255)\",\"activeBg\":\"rgb(231, 239, 255)\"})\nPASS D-light 浅色模式同样可用\nPASS D 无页面脚本错误  ()\nPASS E1 CACHE_VERSION 已随 app.js / css 递增  (2026-12-11-4)\nPASS E2 SW 使用当前缓存版本  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS E3 旧版本缓存已清理  (blog-2026-12-11-4,blog-rt-2026-12-11-4)\nPASS E4 SW 生效时搜索仍可用  ()\n\n共 56 项，PASS 56，FAIL 0",
+      "start_offset": 156.52092379999885,
+      "end_offset": 174.18027589999838
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "browser",
+    "sw-consistency",
+    "sw-upgrade",
+    "search-ux",
+    "search-interaction",
+    "search-discovery",
+    "search-best-match",
+    "performance-accessibility"
+  ],
+  "requested_workers": 1,
+  "effective_workers": 1,
+  "parallel_pairs": [],
+  "serial_suites": [
+    "browser",
+    "sw-consistency",
+    "sw-upgrade",
+    "search-ux",
+    "search-interaction",
+    "search-discovery",
+    "search-best-match",
+    "performance-accessibility"
+  ],
+  "suite_execution_order": [
+    "browser",
+    "sw-consistency",
+    "sw-upgrade",
+    "search-ux",
+    "search-interaction",
+    "search-discovery",
+    "search-best-match",
+    "performance-accessibility"
+  ],
+  "peak_active_suites": 1,
+  "serial_fallback_reasons": [
+    "browser: workers=1",
+    "sw-consistency: workers=1",
+    "sw-upgrade: workers=1",
+    "search-ux: workers=1",
+    "search-interaction: workers=1",
+    "search-discovery: workers=1",
+    "search-best-match: workers=1",
+    "performance-accessibility: workers=1"
+  ],
+  "summed_suite_seconds": 296.7073740999949,
+  "test_wall_seconds": 296.7088784999978,
+  "parallel_overlap_seconds": 0.0,
+  "parallel_intervals": [
+    {
+      "name": "browser",
+      "start": 0.0,
+      "end": 28.989,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "sw-consistency",
+      "start": 28.989,
+      "end": 113.948,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "sw-upgrade",
+      "start": 113.948,
+      "end": 138.465,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-ux",
+      "start": 138.465,
+      "end": 156.521,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-interaction",
+      "start": 156.521,
+      "end": 174.18,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-discovery",
+      "start": 174.18,
+      "end": 196.57,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-best-match",
+      "start": 196.57,
+      "end": 245.158,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "performance-accessibility",
+      "start": 245.158,
+      "end": 296.709,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}

@@ -1,0 +1,617 @@
+{
+  "contract": "M3C1-DOM-2",
+  "beforeLabel": "m3c1r-before",
+  "afterLabel": "m3c1r-after",
+  "viewport": "1280x900",
+  "metricDefinitions": {
+    "default": "默认状态已渲染 DOM 顺序（折叠组只渲染首段，不等于视口首屏）",
+    "viewport": "默认状态滚动到顶部后与 1280x900 视口相交的可见 DOM 顺序",
+    "expanded": "全部分组展开后的已渲染 DOM 顺序"
+  },
+  "before": {
+    "overall": {
+      "default": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewport": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "expanded": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewportNotVisible": [
+        "q39"
+      ]
+    },
+    "byCategory": {
+      "exact-post-title": {
+        "count": 9,
+        "default": {
+          "count": 9,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 9,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 9,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "post-title-fragment": {
+        "count": 6,
+        "default": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "zh-term": {
+        "count": 6,
+        "default": {
+          "count": 6,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 6,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 6,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "en-term": {
+        "count": 4,
+        "default": {
+          "count": 4,
+          "top1": 0.75,
+          "top3": 0.75,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 4,
+          "top1": 0.75,
+          "top3": 0.75,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 4,
+          "top1": 0.75,
+          "top3": 0.75,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "abbrev": {
+        "count": 8,
+        "default": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 0.875,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 0.875,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 0.875,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "mixed": {
+        "count": 5,
+        "default": {
+          "count": 5,
+          "top1": 0.8,
+          "top3": 0.8,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 5,
+          "top1": 0.8,
+          "top3": 0.8,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 5,
+          "top1": 0.8,
+          "top3": 0.8,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "paper-title": {
+        "count": 6,
+        "default": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 0.8333,
+          "top5": 0.8333
+        },
+        "viewport": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 0.8333,
+          "top5": 0.8333
+        },
+        "expanded": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 0.8333,
+          "top5": 0.8333
+        },
+        "viewportNotVisible": [
+          "q39"
+        ]
+      },
+      "series": {
+        "count": 5,
+        "default": {
+          "count": 5,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 5,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 5,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "route": {
+        "count": 3,
+        "default": {
+          "count": 3,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 3,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 3,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "lab": {
+        "count": 4,
+        "default": {
+          "count": 4,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 4,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 4,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "no-result": {
+        "count": 0,
+        "default": {
+          "count": 0,
+          "top1": 0,
+          "top3": 0,
+          "top5": 0
+        },
+        "viewport": {
+          "count": 0,
+          "top1": 0,
+          "top3": 0,
+          "top5": 0
+        },
+        "expanded": {
+          "count": 0,
+          "top1": 0,
+          "top3": 0,
+          "top5": 0
+        },
+        "viewportNotVisible": []
+      }
+    },
+    "noResult": {
+      "count": 2,
+      "passed": 2,
+      "rows": [
+        {
+          "id": "q57",
+          "query": "量子退火芯片封装",
+          "emptyOk": true,
+          "defaultKeys": [],
+          "viewportKeys": []
+        },
+        {
+          "id": "q58",
+          "query": "母猪产后护理",
+          "emptyOk": true,
+          "defaultKeys": [],
+          "viewportKeys": []
+        }
+      ]
+    },
+    "duplicates": {
+      "default": 0,
+      "viewport": 0,
+      "expanded": 0
+    }
+  },
+  "after": {
+    "overall": {
+      "default": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewport": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "expanded": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewportNotVisible": [
+        "q39"
+      ]
+    },
+    "byCategory": {
+      "exact-post-title": {
+        "count": 9,
+        "default": {
+          "count": 9,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 9,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 9,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "post-title-fragment": {
+        "count": 6,
+        "default": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "zh-term": {
+        "count": 6,
+        "default": {
+          "count": 6,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 6,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 6,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "en-term": {
+        "count": 4,
+        "default": {
+          "count": 4,
+          "top1": 0.75,
+          "top3": 0.75,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 4,
+          "top1": 0.75,
+          "top3": 0.75,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 4,
+          "top1": 0.75,
+          "top3": 0.75,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "abbrev": {
+        "count": 8,
+        "default": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 0.875,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 0.875,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 8,
+          "top1": 0.75,
+          "top3": 0.875,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "mixed": {
+        "count": 5,
+        "default": {
+          "count": 5,
+          "top1": 0.8,
+          "top3": 0.8,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 5,
+          "top1": 0.8,
+          "top3": 0.8,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 5,
+          "top1": 0.8,
+          "top3": 0.8,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "paper-title": {
+        "count": 6,
+        "default": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 0.8333,
+          "top5": 0.8333
+        },
+        "viewport": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 0.8333,
+          "top5": 0.8333
+        },
+        "expanded": {
+          "count": 6,
+          "top1": 0.8333,
+          "top3": 0.8333,
+          "top5": 0.8333
+        },
+        "viewportNotVisible": [
+          "q39"
+        ]
+      },
+      "series": {
+        "count": 5,
+        "default": {
+          "count": 5,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 5,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 5,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "route": {
+        "count": 3,
+        "default": {
+          "count": 3,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 3,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 3,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "lab": {
+        "count": 4,
+        "default": {
+          "count": 4,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewport": {
+          "count": 4,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "expanded": {
+          "count": 4,
+          "top1": 1,
+          "top3": 1,
+          "top5": 1
+        },
+        "viewportNotVisible": []
+      },
+      "no-result": {
+        "count": 0,
+        "default": {
+          "count": 0,
+          "top1": 0,
+          "top3": 0,
+          "top5": 0
+        },
+        "viewport": {
+          "count": 0,
+          "top1": 0,
+          "top3": 0,
+          "top5": 0
+        },
+        "expanded": {
+          "count": 0,
+          "top1": 0,
+          "top3": 0,
+          "top5": 0
+        },
+        "viewportNotVisible": []
+      }
+    },
+    "noResult": {
+      "count": 2,
+      "passed": 2,
+      "rows": [
+        {
+          "id": "q57",
+          "query": "量子退火芯片封装",
+          "emptyOk": true,
+          "defaultKeys": [],
+          "viewportKeys": []
+        },
+        {
+          "id": "q58",
+          "query": "母猪产后护理",
+          "emptyOk": true,
+          "defaultKeys": [],
+          "viewportKeys": []
+        }
+      ]
+    },
+    "duplicates": {
+      "default": 0,
+      "viewport": 0,
+      "expanded": 0
+    }
+  },
+  "rowDiffs": [],
+  "targetLostDom": [],
+  "targetNotInViewport": [
+    {
+      "id": "q39",
+      "query": "ORB-SLAM3",
+      "defaultRank": 9,
+      "viewportKeys": [
+        "post:orb-slam3-vins-mono-visual-inertial",
+        "post:robotics-embodied-ai-panorama",
+        "post:droid-slam-to-vggt-slam-learned-3d"
+      ]
+    }
+  ]
+}

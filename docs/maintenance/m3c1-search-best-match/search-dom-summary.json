@@ -1,0 +1,72 @@
+{
+  "contract": "M3C1-DOM-1",
+  "overall": {
+    "before": {
+      "count": 56,
+      "top1": 0.6607,
+      "top3": 0.8571,
+      "top5": 0.9286
+    },
+    "after": {
+      "count": 56,
+      "top1": 0.8929,
+      "top3": 0.9286,
+      "top5": 0.9821
+    }
+  },
+  "existing44": {
+    "before": {
+      "n": 44,
+      "top1": 0.5682,
+      "top3": 0.8182,
+      "top5": 0.9091
+    },
+    "after": {
+      "n": 44,
+      "top1": 0.8636,
+      "top3": 0.9091,
+      "top5": 0.9773
+    }
+  },
+  "entry12": {
+    "before": {
+      "n": 12,
+      "top1": 1.0,
+      "top3": 1.0,
+      "top5": 1.0
+    },
+    "after": {
+      "n": 12,
+      "top1": 1.0,
+      "top3": 1.0,
+      "top5": 1.0
+    }
+  },
+  "noResult": {
+    "count": 2,
+    "passed": 2,
+    "rows": [
+      {
+        "id": "q57",
+        "query": "量子退火芯片封装",
+        "emptyOk": true,
+        "defaultKeys": []
+      },
+      {
+        "id": "q58",
+        "query": "母猪产后护理",
+        "emptyOk": true,
+        "defaultKeys": []
+      }
+    ]
+  },
+  "duplicates": {
+    "default": 0,
+    "expanded": 0
+  },
+  "changes": {
+    "improved": 13,
+    "regressed": 4,
+    "same": 41
+  }
+}

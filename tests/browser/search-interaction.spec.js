@@ -123,7 +123,7 @@ async function search(page, text, waitMs) {
           ? document.querySelector('#searchFilterBar [aria-pressed="true"]').getAttribute('data-search-filter') : '',
         labels: Array.prototype.map.call(document.querySelectorAll('#searchFilterBar [data-search-filter]'), n => n.textContent),
         sections: Array.prototype.map.call(document.querySelectorAll('.search-section-title'), n => n.textContent),
-        visiblePosts: document.querySelectorAll('.article-card[data-search-result]').length,
+        visiblePosts: document.querySelectorAll('.article-list .article-card[data-search-result]').length,
         total: (document.querySelector('.search-results-count') || {}).textContent || '',
         sort: (document.getElementById('searchSortSelect') || {}).value
       }));
@@ -135,7 +135,7 @@ async function search(page, text, waitMs) {
       check('A5 文章默认折叠为 6 条并显示可见/总数',
         init.visiblePosts === 6 && /显示 6 \/ 共 \d+/.test(await p.textContent('#app')), init.visiblePosts);
       const relBefore = await p.evaluate(() => Array.prototype.map.call(
-        document.querySelectorAll('.article-card[data-search-result] .article-card-title a'),
+        document.querySelectorAll('.article-list .article-card[data-search-result] .article-card-title a'),
         n => n.getAttribute('href')));
 
       const hitsBefore = JSON.stringify(state.hits);
@@ -165,7 +165,7 @@ async function search(page, text, waitMs) {
 
       await p.selectOption('#searchSortSelect', 'title');
       const titleOrder = await p.evaluate(() => Array.prototype.map.call(
-        document.querySelectorAll('.article-card[data-search-result] .article-card-title a'),
+        document.querySelectorAll('.article-list .article-card[data-search-result] .article-card-title a'),
         n => n.getAttribute('href')));
       check('A11 标题排序改变了相关性顺序',
         titleOrder.length === 6 && titleOrder.join('|') !== relBefore.join('|'),
@@ -176,10 +176,15 @@ async function search(page, text, waitMs) {
         /只对有可靠发布日期的文章生效/.test(dateHint));
       await p.selectOption('#searchSortSelect', 'relevance');
       const relOrder = await p.evaluate(() => Array.prototype.map.call(
-        document.querySelectorAll('.article-card[data-search-result] .article-card-title a'),
+        document.querySelectorAll('.article-list .article-card[data-search-result] .article-card-title a'),
         n => n.getAttribute('href')));
-      const computed = await p.evaluate(() => window.collectSearchResults('机器人').groups.post.slice(0, 6)
-        .map(r => '#/post/' + r.id));
+      const computed = await p.evaluate(() => {
+        const b = window.collectSearchResults('机器人');
+        const best = window.selectSearchBestMatch(b);
+        const bestKey = best.state === 'ready' ? best.result.type + ':' + best.result.id : '';
+        return b.groups.post.filter(r => r.type + ':' + r.id !== bestKey).slice(0, 6)
+          .map(r => '#/post/' + r.id);
+      });
       check('A13 切回相关性完全复用 B8C-1 的 score 顺序',
         relOrder.join('|') === computed.join('|'), relOrder.slice(0, 2).join(','));
 
@@ -187,7 +192,7 @@ async function search(page, text, waitMs) {
       check('A14 超过上限显示展开更多', await expand.count() === 1);
       await expand.click();
       const expanded = await p.evaluate(() => ({
-        n: document.querySelectorAll('.article-card[data-search-result]').length,
+        n: document.querySelectorAll('.article-list .article-card[data-search-result]').length,
         label: (document.querySelector('[data-search-expand="post"]') || {}).textContent || '',
         aria: (document.querySelector('[data-search-expand="post"]') || {}).getAttribute('aria-expanded')
       }));
@@ -195,7 +200,7 @@ async function search(page, text, waitMs) {
         /收起/.test(expanded.label), expanded.n + ' / ' + expanded.label);
       await p.locator('[data-search-expand="post"]').click();
       check('A16 折叠回到 6 条',
-        (await p.locator('.article-card[data-search-result]').count()) === 6);
+        (await p.locator('.article-list .article-card[data-search-result]').count()) === 6);
 
       // 键盘导航
       await p.focus('#searchInput');

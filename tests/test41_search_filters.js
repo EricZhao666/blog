@@ -290,19 +290,24 @@ function setSort(win, doc, value) {
     }
 
     // ---------------------------------------------------------- 3. 折叠
-    const beforeExpand = doc.querySelectorAll('.article-card[data-search-result]').length;
+    const bestPost = win.eval("(function(){var b=collectSearchResults('共现标记');" +
+      "var s=selectSearchBestMatch(b);return s.state==='ready'&&s.result.type==='post'?s.result.id:'';})()");
+    const remainingPosts = 9 - (bestPost ? 1 : 0);
+    const beforeExpand = doc.querySelectorAll('.article-list .article-card[data-search-result]').length;
     check('C1 每类默认只渲染 6 条',
-      beforeExpand === 6 && /显示 6 \/ 共 9/.test(appText(doc)), beforeExpand);
+      beforeExpand === 6 && new RegExp('显示 6 \\/ 共 ' + remainingPosts).test(appText(doc)), beforeExpand);
     check('C2 显示可见数量与总命中数量', /显示 \d+ \/ 共 \d+/.test(appText(doc)));
     const expandBtn = doc.querySelector('[data-search-expand="post"]');
-    check('C3 超过上限显示展开更多', !!expandBtn && /展开更多 \(3\)/.test(expandBtn.textContent));
+    check('C3 超过上限显示展开更多', !!expandBtn &&
+      new RegExp('展开更多 \\(' + (remainingPosts - 6) + '\\)').test(expandBtn.textContent));
     click(doc, win, '[data-search-expand="post"]');
     check('C4 展开后显示全部且可折叠',
+      doc.querySelectorAll('.article-list .article-card[data-search-result]').length === remainingPosts &&
       doc.querySelectorAll('.article-card[data-search-result]').length === 9 &&
       !!doc.querySelector('[data-search-expand="post"][aria-expanded="true"]') &&
       /收起/.test(doc.querySelector('[data-search-expand="post"]').textContent));
     click(doc, win, '[data-search-expand="post"]');
-    check('C5 折叠回到 6 条', doc.querySelectorAll('.article-card[data-search-result]').length === 6);
+    check('C5 折叠回到 6 条', doc.querySelectorAll('.article-list .article-card[data-search-result]').length === 6);
     check('C6 折叠只限制渲染，不截断搜索计算',
       win.eval("collectSearchResults('共现标记').groups.post.length") === 9);
     click(doc, win, '[data-search-expand="post"]');
@@ -311,7 +316,7 @@ function setSort(win, doc, value) {
     type(win, doc, '共现标记');
     await wait(350);
     check('C7 关键词变化后重置展开状态',
-      doc.querySelectorAll('.article-card[data-search-result]').length === 6 &&
+      doc.querySelectorAll('.article-list .article-card[data-search-result]').length === 6 &&
       !win.eval('!!_searchExpanded.post'));
     const indices = Array.prototype.map.call(doc.querySelectorAll('[data-search-result]'),
       n => n.getAttribute('data-result-index'));

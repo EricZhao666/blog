@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-14T02:09:36.026Z",
+  "viewport": "1280x900",
+  "iterations": 15,
+  "queries": [
+    "机器人运动规划与控制技术全景",
+    "MPC",
+    "AGV RGV",
+    "OpenVLA",
+    "路线"
+  ],
+  "before": {
+    "机器人运动规划与控制技术全景": {
+      "collect": {
+        "avg": 1.41,
+        "median": 1.3,
+        "p95": 2.4,
+        "max": 2.4
+      },
+      "build": {
+        "avg": 1.25,
+        "median": 1.2,
+        "p95": 1.5,
+        "max": 1.5
+      }
+    },
+    "MPC": {
+      "collect": {
+        "avg": 1.49,
+        "median": 1.4,
+        "p95": 2.3,
+        "max": 2.3
+      },
+      "build": {
+        "avg": 1.46,
+        "median": 1.5,
+        "p95": 1.6,
+        "max": 1.6
+      }
+    },
+    "AGV RGV": {
+      "collect": {
+        "avg": 5.27,
+        "median": 5.2,
+        "p95": 6.4,
+        "max": 6.4
+      },
+      "build": {
+        "avg": 5.33,
+        "median": 5.3,
+        "p95": 5.6,
+        "max": 5.6
+      }
+    },
+    "OpenVLA": {
+      "collect": {
+        "avg": 1.25,
+        "median": 1.2,
+        "p95": 1.4,
+        "max": 1.4
+      },
+      "build": {
+        "avg": 1.31,
+        "median": 1.3,
+        "p95": 1.5,
+        "max": 1.5
+      }
+    },
+    "路线": {
+      "collect": {
+        "avg": 1.03,
+        "median": 1,
+        "p95": 1.3,
+        "max": 1.3
+      },
+      "build": {
+        "avg": 1.05,
+        "median": 1,
+        "p95": 1.2,
+        "max": 1.2
+      }
+    }
+  },
+  "after": {
+    "机器人运动规划与控制技术全景": {
+      "collect": {
+        "avg": 1.45,
+        "median": 1.4,
+        "p95": 2.1,
+        "max": 2.1
+      },
+      "build": {
+        "avg": 1.29,
+        "median": 1.3,
+        "p95": 1.6,
+        "max": 1.6
+      }
+    },
+    "MPC": {
+      "collect": {
+        "avg": 1.47,
+        "median": 1.4,
+        "p95": 2,
+        "max": 2
+      },
+      "build": {
+        "avg": 1.49,
+        "median": 1.5,
+        "p95": 1.6,
+        "max": 1.6
+      }
+    },
+    "AGV RGV": {
+      "collect": {
+        "avg": 5.36,
+        "median": 5.2,
+        "p95": 6.6,
+        "max": 6.6
+      },
+      "build": {
+        "avg": 5.36,
+        "median": 5.2,
+        "p95": 5.9,
+        "max": 5.9
+      }
+    },
+    "OpenVLA": {
+      "collect": {
+        "avg": 1.29,
+        "median": 1.3,
+        "p95": 1.5,
+        "max": 1.5
+      },
+      "build": {
+        "avg": 1.31,
+        "median": 1.3,
+        "p95": 1.5,
+        "max": 1.5
+      }
+    },
+    "路线": {
+      "collect": {
+        "avg": 1.03,
+        "median": 1,
+        "p95": 1.2,
+        "max": 1.2
+      },
+      "build": {
+        "avg": 1.09,
+        "median": 1.1,
+        "p95": 1.2,
+        "max": 1.2
+      }
+    }
+  }
+}
