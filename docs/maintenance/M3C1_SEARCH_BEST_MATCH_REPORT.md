@@ -10,7 +10,7 @@
 - M3C-1 文档回填：`193f56c24b32014f4bd9e0aa75e120520ee206be`
 - M3C1-R 整改提交：`15bb023c15bee426f4262a629317d5f74b50ffc3`
 - 交付状态：`M3C1_R_DOCS_READY`（代码提交 106/106 + 三项 CI 全绿；最终文档提交 CI 复核后输出 `M3C1_MERGE_READY`）
-- CI：M3C-1 push tests / PR tests / content-gate 均 success；M3C1-R 待提交
+- CI：M3C-1 三项 success；M3C1-R 代码提交 106/106 PASS + 三项 success；最终文档提交由同 PR CI 复核
 
 ## 1. 结论
 
