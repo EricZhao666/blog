@@ -1,0 +1,59 @@
+id,category,query,default_before,default_after,delta,viewport_before,viewport_after
+q01,exact-post-title,机器人运动规划与控制技术全景,1,1,0,1,1
+q02,exact-post-title,SO(3)、SE(3)、李群李代数与机器人空间运动学,1,1,0,1,1
+q03,exact-post-title,ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action,1,1,0,1,1
+q04,exact-post-title,IQL、CQL 与离线机器人强化学习,1,1,0,1,1
+q05,exact-post-title,AGV、AMR 与工厂智能物流,1,1,0,1,1
+q06,exact-post-title,PLC、状态机与工业控制系统,1,1,0,1,1
+q07,exact-post-title,从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定,1,1,0,1,1
+q08,exact-post-title,Diffusion Policy 的数学原理与训练实现,1,1,0,1,1
+q09,exact-post-title,Nav2、行为树、移动机器人定位导航与任务执行,1,1,0,1,1
+q10,post-title-fragment,李群李代数,1,1,0,1,1
+q11,post-title-fragment,行为树,1,1,0,1,1
+q12,post-title-fragment,缺陷检测,1,1,0,1,1
+q13,post-title-fragment,预测性维护,1,1,0,1,1
+q14,post-title-fragment,数字孪生,1,1,0,1,1
+q15,post-title-fragment,抓取检测,3,3,0,3,3
+q16,zh-term,具身智能,1,1,0,1,1
+q17,zh-term,轨迹规划,1,1,0,1,1
+q18,zh-term,力控,1,1,0,1,1
+q19,zh-term,生产调度,1,1,0,1,1
+q20,zh-term,相机标定,1,1,0,1,1
+q21,zh-term,手眼标定,1,1,0,1,1
+q22,en-term,Diffusion Policy,1,1,0,1,1
+q23,en-term,MoveIt 2,1,1,0,1,1
+q24,en-term,Nav2,1,1,0,1,1
+q25,en-term,Sim-to-Real,4,4,0,4,4
+q26,abbrev,ROS2,4,4,0,4,4
+q27,abbrev,VLA,1,1,0,1,1
+q28,abbrev,MPC,3,3,0,3,3
+q29,abbrev,SLAM,1,1,0,1,1
+q30,abbrev,AGV,1,1,0,1,1
+q31,abbrev,OEE,1,1,0,1,1
+q32,abbrev,PLC,1,1,0,1,1
+q33,abbrev,RGV,1,1,0,1,1
+q34,mixed,ROS2 DDS QoS,1,1,0,1,1
+q35,mixed,VLA 微调,1,1,0,1,1
+q36,mixed,AGV 调度,1,1,0,1,1
+q37,mixed,SLAM 视觉惯性,1,1,0,1,1
+q38,mixed,离线 RL,4,4,0,4,4
+q39,paper-title,ORB-SLAM3,9,9,0,0,0
+q40,paper-title,OpenVLA,1,1,0,1,1
+q41,paper-title,SmolVLA,1,1,0,1,1
+q42,paper-title,GraspNet-1Billion,1,1,0,1,1
+q43,paper-title,VGGT-SLAM,1,1,0,1,1
+q44,paper-title,Diffusion Policy Visuomotor,1,1,0,1,1
+q45,series,机器人与具身智能系列,1,1,0,1,1
+q46,series,SLAM 技术系列,1,1,0,1,1
+q47,series,机器人软件工程与仿真系列,1,1,0,1,1
+q48,series,强化学习系列,1,1,0,1,1
+q49,series,工业机器人与智能制造系列,1,1,0,1,1
+q50,route,路线 A,1,1,0,1,1
+q51,route,具身智能与机器人学习路线,1,1,0,1,1
+q52,route,工业机器人与智能制造工程路线,1,1,0,1,1
+q53,lab,卡尔曼滤波,1,1,0,1,1
+q54,lab,OEE 实验室,1,1,0,1,1
+q55,lab,路径规划实验室,1,1,0,1,1
+q56,lab,运动轨迹规划实验室,1,1,0,1,1
+q57,no-result,量子退火芯片封装,1,1,0,1,1
+q58,no-result,母猪产后护理,1,1,0,1,1
