@@ -3,9 +3,12 @@
 /**
  * M3C-1：真实 Chromium DOM 搜索评测
  *
- * 对冻结的 58 条查询逐条输入，等待 5/5 数据源就绪，读取默认状态与全部展开后的
- * 真实 DOM 顺序。目标用 type + 稳定 id 识别（无 data 属性时回退到统一 targetUrl），
- * 最佳匹配区与原分组重复出现的结果只计一次。
+ * 对冻结的 58 条查询逐条输入，等待 5/5 数据源就绪，读取三种真实 DOM 口径：
+ *   1) 默认状态“已渲染顺序”（含折叠、不含未渲染项，不代表视口首屏）；
+ *   2) 默认状态“视口首屏可见顺序”（1280×900、滚动到顶部，仅统计与视口相交的结果）；
+ *   3) 全部分组展开后的“已渲染顺序”。
+ * 目标用 type + 稳定 id 识别（无 data 属性时回退到统一 targetUrl），
+ * 最佳匹配区与原分组重复出现的结果只计一次。三种口径分开统计，不混用。
  *
  * 用法：
  *   node tests/browser/search-dom-eval.js --root <仓库根> [--out <json>] [--label before]
@@ -19,7 +22,7 @@ const { createServer, listen } = require('./helpers/server');
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..');
 const PREFIX = '/blog';
 const CHANNEL = process.env.PW_CHANNEL || 'chrome';
-const CONTRACT = 'M3C1-DOM-1';
+const CONTRACT = 'M3C1-DOM-2';
 const EVAL_FILE = path.resolve(__dirname, '..', '..',
   'docs/maintenance/m3b-search-discovery/search-eval-set.json');
 
@@ -109,8 +112,10 @@ async function main() {
     }
     await sleep(450);
 
-    const readState = () => page.evaluate(query => {
-      const bundle = window.collectSearchResults(query);
+    const readState = () => page.evaluate(() => {
+      const input = document.getElementById('searchInput');
+      const q = input ? input.value : '';
+      const bundle = window.collectSearchResults(q);
       const all = [];
       ['post', 'course', 'paper', 'material'].forEach(k => {
         ((bundle.groups || {})[k] || []).forEach(r => all.push(r));
@@ -119,34 +124,52 @@ async function main() {
       const byHref = Object.create(null);
       all.forEach(r => { if (r.targetUrl) byHref[r.targetUrl] = r.type + ':' + r.id; });
       const rootEl = document.querySelector('[data-search-root]');
-      if (!rootEl) return { keys: [], duplicates: 0, total: 0, discoveryCount: 0 };
-      const nodes = Array.prototype.slice.call(rootEl.querySelectorAll('[data-search-result]'))
-        .filter(n => n.getClientRects().length > 0);
-      const raw = [];
-      nodes.forEach(n => {
-        const type = n.getAttribute('data-result-type') || '';
-        const id = n.getAttribute('data-result-id') || '';
-        let key = (type && id) ? type + ':' + id : '';
-        if (!key) {
-          const href = n.getAttribute('data-href') ||
-            (n.querySelector('a[href]') ? n.querySelector('a[href]').getAttribute('href') : '');
-          if (href) {
-            const pathOnly = href.startsWith('http') ? new URL(href).pathname + new URL(href).hash : href;
-            key = byHref[href] || byHref[pathOnly] || '';
-          }
-        }
-        if (key) raw.push(key);
-      });
-      const keys = [];
-      raw.forEach(k => { if (keys.indexOf(k) === -1) keys.push(k); });
-      return {
-        keys: keys,
-        duplicates: raw.length - keys.length,
-        total: all.length,
-        discoveryCount: (bundle.discovery || []).length
+      if (!rootEl) return {
+        renderedKeys: [], viewportKeys: [], duplicates: 0, duplicatesViewport: 0,
+        total: 0, discoveryCount: 0
       };
-    }, q);
+      const collect = filterFn => {
+        const raw = [];
+        Array.prototype.forEach.call(rootEl.querySelectorAll('[data-search-result]'), n => {
+          if (!filterFn(n)) return;
+          const type = n.getAttribute('data-result-type') || '';
+          const id = n.getAttribute('data-result-id') || '';
+          let key = (type && id) ? type + ':' + id : '';
+          if (!key) {
+            const href = n.getAttribute('data-href') ||
+              (n.querySelector('a[href]') ? n.querySelector('a[href]').getAttribute('href') : '');
+            if (href) {
+              const pathOnly = href.startsWith('http')
+                ? new URL(href).pathname + new URL(href).hash : href;
+              key = byHref[href] || byHref[pathOnly] || '';
+            }
+          }
+          if (key) raw.push(key);
+        });
+        const keys = [];
+        raw.forEach(k => { if (keys.indexOf(k) === -1) keys.push(k); });
+        return { keys: keys, duplicates: raw.length - keys.length };
+      };
+      const rendered = collect(n => n.getClientRects().length > 0);
+      const viewport = collect(n => {
+        const r = n.getBoundingClientRect();
+        return r.bottom > 0 && r.right > 0 && r.top < window.innerHeight && r.left < window.innerWidth;
+      });
+      return {
+        renderedKeys: rendered.keys,
+        viewportKeys: viewport.keys,
+        duplicates: rendered.duplicates,
+        duplicatesViewport: viewport.duplicates,
+        total: all.length,
+        discoveryCount: (bundle.discovery || []).length,
+        viewportHeight: window.innerHeight,
+        scrollY: window.scrollY
+      };
+    });
 
+    // 视口口径必须固定在页面顶部测量，避免上一条查询的滚动位置影响“首屏”判断。
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await sleep(80);
     const def = await readState();
     await page.evaluate(() => {
       let guard = 0;
@@ -165,8 +188,9 @@ async function main() {
       for (let i = 0; i < list.length; i++) if (expect.indexOf(list[i]) !== -1) return i + 1;
       return 0;
     };
-    const defaultRank = rankIn(def.keys);
-    const expandedRank = rankIn(expanded.keys);
+    const defaultRank = rankIn(def.renderedKeys);
+    const viewportRank = rankIn(def.viewportKeys);
+    const expandedRank = rankIn(expanded.renderedKeys);
     const noResult = expect.length === 0;
 
     rows.push({
@@ -175,22 +199,30 @@ async function main() {
       query: q,
       expect,
       defaultRank,
+      viewportRank,
       expandedRank,
-      defaultPresent: expect.length ? defaultRank > 0 : def.keys.length === 0,
-      expandedPresent: expect.length ? expandedRank > 0 : expanded.keys.length === 0,
+      defaultPresent: expect.length ? defaultRank > 0 : def.renderedKeys.length === 0,
+      viewportPresent: expect.length ? viewportRank > 0 : def.viewportKeys.length === 0,
+      expandedPresent: expect.length ? expandedRank > 0 : expanded.renderedKeys.length === 0,
       defaultTop1: defaultRank === 1,
       defaultTop3: defaultRank >= 1 && defaultRank <= 3,
       defaultTop5: defaultRank >= 1 && defaultRank <= 5,
+      viewportTop1: viewportRank === 1,
+      viewportTop3: viewportRank >= 1 && viewportRank <= 3,
+      viewportTop5: viewportRank >= 1 && viewportRank <= 5,
       expandedTop1: expandedRank === 1,
       expandedTop3: expandedRank >= 1 && expandedRank <= 3,
       expandedTop5: expandedRank >= 1 && expandedRank <= 5,
-      defaultKeys: def.keys,
-      expandedKeys: expanded.keys,
+      defaultKeys: def.renderedKeys,
+      viewportKeys: def.viewportKeys,
+      expandedKeys: expanded.renderedKeys,
       duplicatesDefault: def.duplicates,
+      duplicatesViewport: def.duplicatesViewport,
       duplicatesExpanded: expanded.duplicates,
       totalCandidates: def.total,
       discoveryCount: def.discoveryCount,
-      emptyOk: noResult ? def.keys.length === 0 : null
+      viewportHeight: def.viewportHeight,
+      emptyOk: noResult ? def.renderedKeys.length === 0 : null
     });
   }
 
@@ -212,7 +244,9 @@ async function main() {
     categories[c] = {
       count: list.length,
       default: summarize(list, 'default'),
-      expanded: summarize(list, 'expanded')
+      viewport: summarize(list, 'viewport'),
+      expanded: summarize(list, 'expanded'),
+      viewportNotVisible: list.filter(r => r.viewportPresent === false).map(r => r.id)
     };
   });
 
@@ -223,18 +257,29 @@ async function main() {
     contract: CONTRACT,
     evalVersion: evalSet.version,
     viewport: '1280x900',
+    metricDefinitions: {
+      default: '默认状态已渲染 DOM 顺序（折叠组只渲染首段，不等于视口首屏）',
+      viewport: '默认状态滚动到顶部后与 1280x900 视口相交的可见 DOM 顺序',
+      expanded: '全部分组展开后的已渲染 DOM 顺序'
+    },
     overall: {
       default: summarize(targeted, 'default'),
-      expanded: summarize(targeted, 'expanded')
+      viewport: summarize(targeted, 'viewport'),
+      expanded: summarize(targeted, 'expanded'),
+      viewportNotVisible: targeted.filter(r => r.viewportPresent === false).map(r => r.id)
     },
     byCategory: categories,
     noResult: {
       count: noRows.length,
       passed: noRows.filter(r => r.emptyOk).length,
-      rows: noRows.map(r => ({ id: r.id, query: r.query, emptyOk: r.emptyOk, defaultKeys: r.defaultKeys }))
+      rows: noRows.map(r => ({
+        id: r.id, query: r.query, emptyOk: r.emptyOk,
+        defaultKeys: r.defaultKeys, viewportKeys: r.viewportKeys
+      }))
     },
     duplicates: {
       default: rows.reduce((n, r) => n + r.duplicatesDefault, 0),
+      viewport: rows.reduce((n, r) => n + r.duplicatesViewport, 0),
       expanded: rows.reduce((n, r) => n + r.duplicatesExpanded, 0)
     },
     rows
@@ -245,14 +290,18 @@ async function main() {
   console.log('契约: ' + CONTRACT + '；视口 1280x900；查询 ' + rows.length + ' 条');
   const fmt = s => 'n=' + s.count + '  Top1=' + (s.top1 * 100).toFixed(1) +
     '%  Top3=' + (s.top3 * 100).toFixed(1) + '%  Top5=' + (s.top5 * 100).toFixed(1) + '%';
-  console.log('默认状态 ' + fmt(report.overall.default));
-  console.log('全部展开 ' + fmt(report.overall.expanded));
+  console.log('默认已渲染（非视口）' + fmt(report.overall.default));
+  console.log('默认视口首屏可见   ' + fmt(report.overall.viewport) +
+    '  首屏未出现 ' + report.overall.viewportNotVisible.length + ' 条');
+  console.log('全部展开（已渲染） ' + fmt(report.overall.expanded));
   console.log('无结果查询: ' + report.noResult.passed + '/' + report.noResult.count + ' 通过');
-  console.log('重复计数: 默认 ' + report.duplicates.default + ' / 展开 ' + report.duplicates.expanded);
+  console.log('重复计数: 默认已渲染 ' + report.duplicates.default +
+    ' / 视口 ' + report.duplicates.viewport + ' / 展开 ' + report.duplicates.expanded);
   Object.keys(categories).forEach(c => {
     const e = categories[c];
     if (!e.count) return;
-    console.log('  ' + c + '  默认 ' + fmt(e.default) + ' | 展开 ' + fmt(e.expanded));
+    console.log('  ' + c + '  默认 ' + fmt(e.default) + ' | 视口 ' + fmt(e.viewport) +
+      ' | 展开 ' + fmt(e.expanded));
   });
 
   if (out) {

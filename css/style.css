@@ -3911,6 +3911,27 @@ html:not([data-theme="dark"]) .hljs-strong {
   background: var(--color-bg-soft, transparent);
 }
 
+/* 被提升入口的指路文本：不是链接、不可聚焦，只用虚线边框与弱化文字说明去处 */
+.search-discovery-promoted {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.search-discovery-promoted .search-discovery-item-title {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.search-discovery-promoted .search-discovery-go {
+  color: var(--color-text-muted);
+}
+
 .search-discovery-badge {
   flex-shrink: 0;
   padding: 2px 8px;

@@ -210,23 +210,39 @@ async function main() {
       await search(p, '机器人运动规划与控制系列');
       const series = await p.evaluate(() => {
         const panel = document.querySelector('.search-discovery');
-        const item = document.querySelector('.search-discovery-item[data-search-kind="series"]');
+        const best = document.querySelector('[data-best-match="1"] [data-result-type="series"]');
+        const item = best || document.querySelector('.search-discovery-item[data-search-kind="series"][href]');
+        const entries = [];
+        if (best) entries.push({ kind: 'series', href: best.getAttribute('data-href') });
+        Array.prototype.forEach.call(document.querySelectorAll('.search-discovery-item[href]'), n => {
+          entries.push({ kind: n.getAttribute('data-search-kind'), href: n.getAttribute('href') });
+        });
+        const note = document.querySelector('.search-discovery-promoted[data-search-promoted="1"]');
         return {
           hasPanel: !!panel,
-          count: document.querySelectorAll('.search-discovery-item').length,
-          href: item && item.getAttribute('href'),
+          href: item && (item.getAttribute('href') || item.getAttribute('data-href')),
           title: (item && item.textContent) || '',
-          badge: (item && item.querySelector('.search-discovery-badge') || {}).textContent || '',
-          resultIds: Array.prototype.map.call(document.querySelectorAll('.search-discovery-item'),
-            n => n.getAttribute('data-search-kind') + ':' + decodeURIComponent((n.getAttribute('href') || '').split('/').pop()))
+          badge: (item && ((item.querySelector('.search-discovery-badge') ||
+            document.querySelector('[data-best-match="1"] .search-best-match-type') ||
+            {}).textContent || '')).trim(),
+          entries,
+          noteKind: note ? note.getAttribute('data-search-kind') : '',
+          noteHref: note ? note.getAttribute('href') : null,
+          noteClickable: note ? note.querySelectorAll('a[href],[data-href],button,[tabindex]').length : -1,
+          countText: (panel && panel.querySelector('.search-discovery-count') || {}).textContent || ''
         };
       });
-      check('B5 系列查询出现技术入口面板且首项直达系列页',
+      check('B5 系列查询出现技术入口面板且该入口直达系列页（最佳匹配或原面板）',
         series.hasPanel && series.href === '#/tech/series/motion' && /系列/.test(series.badge),
         series.href + ' / ' + series.title.slice(0, 40));
-      check('B6 面板条目总数与类型标识有序', series.count >= 1 && series.count <= 4, series.resultIds.join(','));
+      check('B6 技术入口不超过 4 条且被提升入口不再生成第二个可点击链接',
+        series.entries.length >= 1 && series.entries.length <= 4 &&
+        series.noteKind === 'series' && series.noteHref === null && series.noteClickable === 0 &&
+        /1 个匹配/.test(series.countText),
+        JSON.stringify({ entries: series.entries, note: series.noteKind, count: series.countText }));
 
-      await p.click('.search-discovery-item[data-search-kind="series"]');
+      await p.locator('[data-best-match="1"] [data-result-type="series"], .search-discovery-item[data-search-kind="series"][href]')
+        .first().click();
       await sleep(1400);
       const seriesPage = await p.evaluate(() => ({
         hash: location.hash,
@@ -246,17 +262,23 @@ async function main() {
       const p = s.page;
       await search(p, '路线 A');
       const route = await p.evaluate(() => {
-        const item = document.querySelector('.search-discovery-item[data-search-kind="route"]');
-        return { href: item && item.getAttribute('href'), text: (item && item.textContent) || '' };
+        const best = document.querySelector('[data-best-match="1"] [data-result-type="route"]');
+        const item = best || document.querySelector('.search-discovery-item[data-search-kind="route"][href]');
+        return {
+          href: item && (item.getAttribute('href') || item.getAttribute('data-href')),
+          text: item ? item.textContent : ''
+        };
       });
       check('B9 路线查询直达学习路线页', route.href === '#/tech/route/fundamentals', route.href + ' / ' + route.text.slice(0, 30));
 
       await search(p, '手眼标定');
       const lab = await p.evaluate(() => {
-        const item = document.querySelector('.search-discovery-item[data-search-kind="lab"]');
+        const best = document.querySelector('[data-best-match="1"] [data-result-type="lab"]');
+        const panel = document.querySelectorAll('.search-discovery-item[data-search-kind="lab"][href]');
+        const item = best || panel[0];
         return {
-          href: item && item.getAttribute('href'),
-          count: document.querySelectorAll('.search-discovery-item[data-search-kind="lab"]').length
+          href: item && (item.getAttribute('href') || item.getAttribute('data-href')),
+          count: (best ? 1 : 0) + panel.length
         };
       });
       check('B10 实验室查询给出 /lab/ 真实入口', lab.href === '#/lab/hand-eye-calibration', lab.href + ' / ' + lab.count);
@@ -371,7 +393,7 @@ async function main() {
           scrollWidth: b.scrollWidth,
           clientWidth: b.clientWidth,
           innerWidth: window.innerWidth,
-          panel: document.querySelectorAll('.search-discovery-item').length
+          panel: document.querySelectorAll('.search-discovery-item[href], .search-discovery-promoted[data-search-promoted="1"]').length
         };
       });
       check('B25 390px 下技术入口面板无横向溢出',
@@ -686,7 +708,7 @@ async function main() {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随搜索改造递增', /^2026-12-11-4$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随搜索改造递增', /^2026-12-14-1$/.test(cacheVer), cacheVer);
       check('B30 新脚本进入首屏与预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') !== -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }

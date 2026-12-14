@@ -3584,18 +3584,21 @@ function searchBestMatchTypeLabel(type) {
   return SEARCH_BEST_MATCH_TYPE_LABELS[type] || '内容';
 }
 
+// 匹配原因必须绑定最终得分的等级与来源层，不能看“是否存在别名字段”：
+// 同一结果可能同时有字面命中的主标题和通过别名命中的次标题字段（如系列 code），
+// 但最终等级由最高标题等级及其自身来源决定，较低等级的别名不能改写解释。
 function searchBestMatchReason(r) {
-  const fields = (r && r.matchedFields) || [];
-  const aliases = (r && r.aliasFields) || [];
-  const titleFields = fields.filter(function (f) { return f === 'title' || f === 'code'; });
-  if (!titleFields.length) return '标题命中';
-  if (titleFields.some(function (f) { return aliases.indexOf(f) !== -1; })) {
-    return '等价术语命中标题';
-  }
-  const rank = Math.floor((r.score || 0) / SEARCH_RANK_SCALE);
+  const score = (r && r.score) || 0;
+  const rank = Math.floor(score / SEARCH_RANK_SCALE);
+  const band = Math.floor((score % SEARCH_RANK_SCALE) / SEARCH_SOURCE_BAND);
   if (rank >= SEARCH_RANK.TITLE_EXACT) return '标题完全匹配';
-  if (rank >= SEARCH_RANK.TITLE_PREFIX) return '标题前缀匹配';
-  return '标题片段匹配';
+  if (rank >= SEARCH_RANK.TITLE_PREFIX) {
+    return band === SEARCH_TITLE_BAND.alias ? '等价术语命中标题' : '标题前缀匹配';
+  }
+  if (rank >= SEARCH_RANK.TITLE_PARTIAL) {
+    return band === SEARCH_TITLE_BAND.alias ? '等价术语命中标题' : '标题片段匹配';
+  }
+  return '标题命中';
 }
 
 function isHighConfidenceSearchResult(r) {
@@ -3710,15 +3713,16 @@ function renderSearchDiscovery(bundle, query, excludeKey) {
     '<a class="search-discovery-all" href="#/tech">浏览全部技术导航 →</a></div>' +
     '<div class="search-discovery-list">';
   if (promoted) {
-    html += '<a class="search-discovery-item search-discovery-' + escapeHtml(promoted.kind) + ' is-promoted"' +
-      ' data-href="' + escapeHtml(promoted.targetUrl) +
-      '" data-search-kind="' + escapeHtml(promoted.kind) + '" data-search-promoted="1"' +
-      ' tabindex="-1" aria-hidden="true" href="' + escapeHtml(promoted.targetUrl) + '">' +
+    // 被提升入口只保留可读的指路文本：不带 href / data-href / tabindex，
+    // 不进入结果节点与键盘焦点序列。真正的入口链接只在顶部最佳匹配里出现一次。
+    html += '<div class="search-discovery-promoted" data-search-promoted="1" role="note"' +
+      ' data-search-kind="' + escapeHtml(promoted.kind) +
+      '" aria-label="该入口已在页面顶部最佳匹配中展示">' +
       '<span class="search-discovery-badge">' + escapeHtml(promoted.kindLabel || '') + '</span>' +
       '<span class="search-discovery-main">' +
       '<span class="search-discovery-item-title">' + highlightMatch(promoted.title, q) + '</span>' +
-      '<span class="search-discovery-item-sub">已在最佳匹配中展示</span>' +
-      '</span><span class="search-discovery-go">↑ 置顶</span></a>';
+      '<span class="search-discovery-item-sub">已在最佳匹配中展示 · 见页面顶部</span>' +
+      '</span><span class="search-discovery-go">↑ 置顶</span></div>';
   }
   visible.forEach(function (r) {
     html += '<a class="search-discovery-item search-discovery-' + escapeHtml(r.kind) + '"' +

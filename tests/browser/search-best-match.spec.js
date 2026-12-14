@@ -338,33 +338,209 @@ async function main() {
       check('D16 论文最佳匹配不在论文分组重复出现', !paper.bestInGroups, 'inGroups=' + paper.bestInGroups);
 
       await search(p, '机器人运动规划与控制系列', 1000);
-      const series = await p.evaluate(() => ({
-        best: document.querySelectorAll('[data-best-match="1"]').length,
-        type: (document.querySelector('[data-best-match="1"] [data-result-type]') || {}).getAttribute
-          ? document.querySelector('[data-best-match="1"] [data-result-type]').getAttribute('data-result-type') : '',
-        panel: document.querySelectorAll('.search-discovery').length,
-        promoted: document.querySelectorAll('[data-search-promoted="1"]').length,
-        tabindex: (document.querySelector('[data-search-promoted="1"]') || {}).getAttribute
-          ? document.querySelector('[data-search-promoted="1"]').getAttribute('tabindex') : ''
-      }));
-      check('D17 技术系列可成为最佳匹配，入口面板不消失且不产生第二个焦点',
+      const series = await p.evaluate(() => {
+        const best = document.querySelector('[data-best-match="1"] [data-result-type]');
+        const note = document.querySelector('.search-discovery-promoted[data-search-promoted="1"]');
+        const key = best ? best.getAttribute('data-result-type') + ':' + best.getAttribute('data-result-id') : '';
+        const root = document.querySelector('[data-search-root]');
+        const sameResult = Array.prototype.filter.call(root.querySelectorAll('[data-result-type], [data-search-promoted="1"]'),
+          n => (n.getAttribute('data-result-type') &&
+            n.getAttribute('data-result-type') + ':' + n.getAttribute('data-result-id') === key) ||
+            (n.getAttribute('data-search-promoted') === '1' && n.getAttribute('data-search-kind') === 'series'));
+        const clickable = sameResult.filter(n =>
+          (n.tagName === 'A' && n.hasAttribute('href')) || n.hasAttribute('data-href'));
+        return {
+          best: document.querySelectorAll('[data-best-match="1"]').length,
+          type: best ? best.getAttribute('data-result-type') : '',
+          panel: document.querySelectorAll('.search-discovery').length,
+          promoted: document.querySelectorAll('[data-search-promoted="1"]').length,
+          clickable: clickable.length,
+          noteTag: note ? note.tagName : '',
+          noteHref: note ? note.getAttribute('href') : null,
+          noteDataHref: note ? note.getAttribute('data-href') : null,
+          noteTabindex: note ? note.getAttribute('tabindex') : null,
+          noteAriaHidden: note ? note.getAttribute('aria-hidden') : null,
+          noteResults: note ? note.hasAttribute('data-search-result') : true,
+          noteInteractive: note ? note.querySelectorAll('a[href],[data-href],button,[tabindex]').length : -1,
+          panelEntries: document.querySelectorAll('.search-discovery-item[href]').length
+        };
+      });
+      check('D17 技术系列可成为最佳匹配，入口面板保留指路文本但不产生第二个可点击入口',
         series.best === 1 && series.type === 'series' && series.panel === 1 &&
-        series.promoted === 1 && series.tabindex === '-1', JSON.stringify(series));
+        series.promoted === 1 && series.clickable === 1 &&
+        series.noteTag === 'DIV' && series.noteHref === null && series.noteDataHref === null &&
+        series.noteTabindex === null && series.noteAriaHidden === null &&
+        series.noteResults === false && series.noteInteractive === 0, JSON.stringify(series));
 
       await search(p, '路线 A', 1000);
       const route = await p.evaluate(() => {
-        const first = document.querySelector('.search-discovery-item[data-search-kind="route"]');
+        const first = document.querySelector('.search-discovery-list > *');
         const best = document.querySelector('[data-best-match="1"] [data-result-type]');
         return {
           bestType: best && best.getAttribute('data-result-type'),
+          bestHref: best && best.getAttribute('data-href'),
+          firstClass: first && first.className,
+          firstKind: first && first.getAttribute('data-search-kind'),
           firstHref: first && first.getAttribute('href'),
-          firstPromoted: first && first.getAttribute('data-search-promoted')
+          firstText: first ? first.textContent : ''
         };
       });
-      check('D18 学习路线最佳匹配不改变原技术入口首项方向',
-        route.bestType === 'route' &&
-        route.firstHref === '#/tech/route/fundamentals' && route.firstPromoted === '1',
-        JSON.stringify(route));
+      check('D18 学习路线最佳匹配不改变原技术入口首项方向，首项为不可点击指路文本',
+        route.bestType === 'route' && route.bestHref === '#/tech/route/fundamentals' &&
+        /search-discovery-promoted/.test(route.firstClass) && route.firstKind === 'route' &&
+        route.firstHref === null && /机器人基础与运动控制路线/.test(route.firstText), JSON.stringify(route));
+      await s.ctx.close();
+    }
+
+    // ---------------------------------------------------------- D19–D22 匹配原因绑定最终等级与来源
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      await warm(p);
+      const reasons = await p.evaluate(() => {
+        const q = window.searchQueryOf('MPC');
+        const mk = (title, code) => {
+          const obj = { title: title, code: code };
+          return window.buildSearchResult('series', {
+            id: 'synthetic-reason', title: title, targetUrl: '#/tech/series/motion', order: 0,
+            fields: [
+              { obj: obj, field: 'title', level: 'title', label: 'title' },
+              { obj: obj, field: 'code', level: 'title', label: 'code' }
+            ],
+            snippet: null
+          }, q);
+        };
+        const cases = {
+          exact: mk('MPC', '模型预测控制'),
+          prefix: mk('MPC 控制入门', '模型预测控制'),
+          alias: mk('模型预测控制入门', 'robot-series')
+        };
+        const out = {};
+        Object.keys(cases).forEach(k => {
+          const r = cases[k];
+          out[k] = r ? {
+            score: r.score,
+            rank: Math.floor(r.score / 1000),
+            band: Math.floor((r.score % 1000) / 100),
+            reason: window.searchBestMatchReason(r),
+            alias: r.aliasFields.slice(),
+            fields: r.matchedFields.slice()
+          } : null;
+        });
+        return out;
+      });
+      check('D19 字面完全匹配不被其他标题字段的别名改写',
+        reasons.exact && reasons.exact.rank === 6 && reasons.exact.reason === '标题完全匹配' &&
+        reasons.exact.alias.indexOf('code') !== -1, JSON.stringify(reasons.exact));
+      check('D20 字面前缀匹配不被其他标题字段的别名改写',
+        reasons.prefix && reasons.prefix.rank === 5 && reasons.prefix.band === 5 &&
+        reasons.prefix.reason === '标题前缀匹配' && reasons.prefix.alias.indexOf('code') !== -1,
+        JSON.stringify(reasons.prefix));
+      check('D21 真正别名前缀仍解释为等价术语命中',
+        reasons.alias && reasons.alias.rank === 5 && reasons.alias.band === 3 &&
+        reasons.alias.reason === '等价术语命中标题', JSON.stringify(reasons.alias));
+
+      await search(p, 'MPC', 1000);
+      const real = await p.evaluate(() => {
+        const section = document.querySelector('[data-best-match="1"]');
+        const result = section && section.querySelector('[data-result-type]');
+        const reasonEl = document.querySelector('[data-best-match-reason]');
+        return {
+          key: result ? result.getAttribute('data-result-type') + ':' + result.getAttribute('data-result-id') : '',
+          reason: reasonEl ? reasonEl.getAttribute('data-best-match-reason') : ''
+        };
+      });
+      check('D22 真实论文最佳匹配仍按最终等级解释为等价术语',
+        /^paper:/.test(real.key) && /等价术语/.test(real.reason), JSON.stringify(real));
+      await s.ctx.close();
+    }
+
+    // ---------------------------------------------------------- D23–D27 技术入口真实去重（DOM + 键盘）
+    {
+      const s = await session(browser, base);
+      const p = s.page;
+      await warm(p);
+      const q = '路线';
+      await search(p, q, 1000);
+      const dedupe = await p.evaluate(query => {
+        const root = document.querySelector('[data-search-root]');
+        const bundle = window.collectSearchResults(query);
+        const totalDiscovery = (bundle.discovery || []).length;
+        const best = root.querySelector('[data-best-match="1"] [data-result-type]');
+        const bestKey = best ? best.getAttribute('data-result-type') + ':' + best.getAttribute('data-result-id') : '';
+        const note = root.querySelector('.search-discovery-promoted[data-search-promoted="1"]');
+        const panelEntries = root.querySelectorAll('.search-discovery-item[href]').length;
+        const countText = (root.querySelector('.search-discovery-count') || {}).textContent || '';
+        const noteKind = note ? note.getAttribute('data-search-kind') : '';
+        const sameClickable = Array.prototype.filter.call(
+          root.querySelectorAll('[data-result-type], [data-search-promoted="1"]'),
+          n => ((n.getAttribute('data-result-type') &&
+            n.getAttribute('data-result-type') + ':' + n.getAttribute('data-result-id') === bestKey) ||
+            (n.getAttribute('data-search-promoted') === '1' && noteKind &&
+              n.getAttribute('data-search-kind') === noteKind)) &&
+            ((n.tagName === 'A' && n.hasAttribute('href')) || n.hasAttribute('data-href'))
+        );
+        return {
+          totalDiscovery,
+          bestKey,
+          bestHref: best && best.getAttribute('data-href'),
+          sameClickable: sameClickable.length,
+          panelEntries,
+          countText,
+          note: note ? {
+            tag: note.tagName,
+            href: note.getAttribute('href'),
+            dataHref: note.getAttribute('data-href'),
+            tabindex: note.getAttribute('tabindex'),
+            ariaHidden: note.getAttribute('aria-hidden'),
+            results: note.hasAttribute('data-search-result'),
+            interactive: note.querySelectorAll('a[href],[data-href],button,[tabindex]').length
+          } : null
+        };
+      }, q);
+      check('D23 被提升技术入口在搜索区内只有一个可点击入口',
+        dedupe.sameClickable === 1 && /^route:/.test(dedupe.bestKey),
+        JSON.stringify({ key: dedupe.bestKey, clickable: dedupe.sameClickable, href: dedupe.bestHref }));
+      check('D24 指路文本不是链接、不可聚焦，也不靠 aria-hidden/tabindex 掩盖交互',
+        dedupe.note && dedupe.note.tag === 'DIV' && dedupe.note.href === null &&
+        dedupe.note.dataHref === null && dedupe.note.tabindex === null &&
+        dedupe.note.ariaHidden === null && dedupe.note.results === false &&
+        dedupe.note.interactive === 0, JSON.stringify(dedupe.note));
+      check('D25 技术入口数量守恒且面板仍保留上限',
+        dedupe.panelEntries + (dedupe.note ? 1 : 0) === dedupe.totalDiscovery &&
+        dedupe.panelEntries + (dedupe.note ? 1 : 0) <= 4 &&
+        new RegExp(dedupe.totalDiscovery + ' 个匹配').test(dedupe.countText),
+        JSON.stringify({ panel: dedupe.panelEntries, total: dedupe.totalDiscovery, text: dedupe.countText }));
+
+      await p.focus('#searchInput');
+      await p.keyboard.press('ArrowDown');
+      const k1 = await p.evaluate(() => {
+        const a = document.querySelector('.search-result-active');
+        const note = document.querySelector('.search-discovery-promoted');
+        return {
+          key: a ? a.getAttribute('data-result-type') + ':' + a.getAttribute('data-result-id') : '',
+          href: a ? a.getAttribute('data-href') : '',
+          n: document.querySelectorAll('.search-result-active').length,
+          noteActive: note ? note.classList.contains('search-result-active') : false,
+          noteResults: note ? note.hasAttribute('data-search-result') : true
+        };
+      });
+      check('D26 ↓ 从输入框首先选中被提升入口本身，指路文本不参与键盘序列',
+        k1.key === dedupe.bestKey && k1.n === 1 && k1.href === dedupe.bestHref &&
+        k1.noteActive === false && k1.noteResults === false, JSON.stringify(k1));
+      await p.keyboard.press('ArrowDown');
+      const k2 = await p.evaluate(first => {
+        const a = document.querySelector('.search-result-active');
+        return {
+          key: a ? a.getAttribute('data-result-type') + ':' + a.getAttribute('data-result-id') : '',
+          href: a ? a.getAttribute('data-href') : '',
+          n: document.querySelectorAll('.search-result-active').length,
+          sameAsFirst: a ? a.getAttribute('data-result-type') + ':' + a.getAttribute('data-result-id') === first : true
+        };
+      }, dedupe.bestKey);
+      check('D27 第二次 ↓ 跳过指路文本，进入下一个真实结果',
+        k2.key && k2.key !== dedupe.bestKey && k2.href && k2.n === 1 && k2.sameAsFirst === false,
+        JSON.stringify(k2));
       await s.ctx.close();
     }
 
@@ -541,10 +717,12 @@ async function main() {
       await search(p, '机器人', 1000);
       const panel = await p.evaluate(() => ({
         items: document.querySelectorAll('.search-discovery-item').length,
+        promoted: document.querySelectorAll('.search-discovery-promoted[data-search-promoted="1"]').length,
         all: document.querySelectorAll('.search-discovery-all').length
       }));
-      check('W1 技术入口面板仍保持 4 条上限与浏览全部入口',
-        panel.items >= 1 && panel.items <= 4 && panel.all === 1, JSON.stringify(panel));
+      check('W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口',
+        panel.items >= 1 && panel.items <= 4 && panel.items + panel.promoted <= 4 && panel.all === 1,
+        JSON.stringify(panel));
       await s.ctx.close();
     }
 
