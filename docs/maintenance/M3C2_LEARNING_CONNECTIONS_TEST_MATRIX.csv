@@ -1,0 +1,63 @@
+case_id,area,contract,verification,suite,cases,result,evidence
+M3C2-BASE-01,baseline,规模核验,90 篇文章 / 212 篇论文 / 447 个图谱节点 / 827 条显式边 / 380 条系列边 / 9 个实验室 / 3 条路线,baseline-coverage.json,1,PASS,baseline-coverage.json
+M3C2-BASE-02,baseline,引用基数,320 条文章→论文显式引用 / 72 篇文章 / 187 篇论文被引用 / 25 篇无引用,build stats + content-links,1,PASS,after-coverage.json
+M3C2-DATA-01,contract,实验室索引,`labs.byPost` 36 篇、`labs.byLab` 9 个、schemaVersion=1 且不新增 `lab` 节点类型,content-links D2b/D17b/D17c,3,PASS,test59_content_links.js
+M3C2-DATA-02,contract,正文派生,真实 `#/lab/<slug>` 进入 byPost/byLab；围栏代码块、行内代码、转义不解析,content-links D17b/D17c,2,PASS,test59_content_links.js
+M3C2-DATA-03,contract,反向引用,论文反向区仅读取 byTarget 的 `post:*`；零引用不虚构,learning-connections B1.3/B5.1,2,PASS,learning-connections.spec.js
+M3C2-DATA-04,contract,语义隔离,算法相关阅读不进入学习资源四分组；同系列不自动标注为直接引用,learning-connections A1.2/A1.8,2,PASS,learning-connections.spec.js
+M3C2-A-01,article,学习资源区,文章页按需渲染非隐藏学习资源区,A1.1,1,PASS,learning-connections.spec.js
+M3C2-A-02,article,四分组,论文/实验/系列/路线四个语义分组齐备且非空,A1.2/A1.7,2,PASS,learning-connections.spec.js
+M3C2-A-03,article,稳定深链,引用论文、实验室、系列、路线均使用既有稳定 ID / 路由,A1.3-A1.6,4,PASS,learning-connections.spec.js
+M3C2-A-04,article,去重,区域内链接无重复,A1.8,1,PASS,learning-connections.spec.js
+M3C2-A-05,article,目标存在,学习资源链接均可解析到真实站内目标,A1.9,1,PASS,learning-connections.spec.js
+M3C2-A-06,article,折叠,超过 5 项默认展示 5 项，展开其余 4 项且数量文案正确,A2.1/A2.2,2,PASS,learning-connections.spec.js
+M3C2-A-07,article,无关联,无显式关联时整区隐藏，正文与相关阅读保留,A3.1/A3.2,2,PASS,learning-connections.spec.js
+M3C2-A-08,article,路线上下文,路线阶段唯一；导览不与阶段重复,A1.6/A2.3,2,PASS,learning-connections.spec.js
+M3C2-B-01,paper,旧深链,深链自动展开卡片并同步 aria-expanded,B1.1,1,PASS,learning-connections.spec.js
+M3C2-B-02,paper,按需反向区,展开时按需渲染反向区，收起时隐藏,B1.2/B4.1,2,PASS,learning-connections.spec.js
+M3C2-B-03,paper,多引用,`paper-74` 显示 5 篇文章与真实深链,B1.3/B1.4,2,PASS,learning-connections.spec.js
+M3C2-B-04,paper,零引用,`paper-13` 显示站内引用 0 篇且无链接,B5.1,1,PASS,learning-connections.spec.js
+M3C2-B-05,paper,嵌套交互,反向区为卡片兄弟节点，不是 role=button 内部链接；点击文章不收起父卡片,B1.5/B2.1,2,PASS,learning-connections.spec.js
+M3C2-B-06,paper,键盘,Tab 可从卡片到达反向区文章链接,B3.1,1,PASS,learning-connections.spec.js
+M3C2-B-07,paper,重复,重新展开无反重复内容,B4.2,1,PASS,learning-connections.spec.js
+M3C2-B-08,paper,外部 PDF,PDF 链接保持 target=_blank / rel=noopener,B1.6,1,PASS,learning-connections.spec.js
+M3C2-B-09,paper,搜索/分类,搜索结果与分类切换后反向区可用；无结果时随旧卡片移除,B6.1/B6.2/B7.1,3,PASS,learning-connections.spec.js
+M3C2-C-01,lab,相关理论,实验室页展示 byLab 的真实理论文章,C1.1/C1.2,2,PASS,learning-connections.spec.js
+M3C2-C-02,lab,双向闭环,文章→实验室→文章双向可达,C1.2,1,PASS,learning-connections.spec.js
+M3C2-C-03,lab,多路线,同一实验室可属于多条真实路线,C1.3,1,PASS,learning-connections.spec.js
+M3C2-C-04,lab,无路线,无真实路线归属时不生成路线分组,C2.2,1,PASS,learning-connections.spec.js
+M3C2-C-05,lab,九实验室,九个实验室均能从正文找到相关理论,C3.1,1,PASS,learning-connections.spec.js
+M3C2-C-06,lab,去重/可访问,实验室学习区目标无重复且链接可访问,C1.4/C2.1,2,PASS,learning-connections.spec.js
+M3C2-D-01,route,动态归属,文章删除后不再生成过期路线入口,D1.1,1,PASS,learning-connections.spec.js
+M3C2-D-02,route,多阶段,同一文章可显示多条真实路线；有阶段则优先阶段,A1.6,1,PASS,learning-connections.spec.js
+M3C2-D-03,route,个人记录,学习联动不写入新的个人记录键,E3.1,1,PASS,learning-connections.spec.js
+M3C2-LOAD-01,resilience,快速路由,旧文章学习区不残留在实验室页,D2.1,1,PASS,learning-connections.spec.js
+M3C2-LOAD-02,resilience,XSS,反向论文标题转义且脚本不执行,D3.1/D3.2,2,PASS,learning-connections.spec.js
+M3C2-LOAD-03,resilience,文章索引失败,正文正常；可由正文 DOM 回退或局部降级,D4.1,1,PASS,learning-connections.spec.js
+M3C2-LOAD-04,resilience,论文索引失败,卡片仍展开并显示“站内引用索引暂不可用”,D4.2,1,PASS,learning-connections.spec.js
+M3C2-LOAD-05,resilience,旧索引,旧索引缺 labs 时文章从正文恢复实验室入口；实验室不伪造关联,D5.1/D5.2,2,PASS,learning-connections.spec.js
+M3C2-LOAD-06,resilience,实验室降级,索引失败仍保留演示并显示明确降级文案,D6.1/D6.2,2,PASS,learning-connections.spec.js
+M3C2-UI-01,ui,移动端,390px 文章/实验室学习区无横向溢出且无异常,E1.1-E1.3,3,PASS,learning-connections.spec.js
+M3C2-UI-02,ui,深色主题,深色下学习资源可见并使用主题表面色,E2.1/E2.2,2,PASS,learning-connections.spec.js
+M3C2-SW-01,sw,缓存版本,`CACHE_VERSION` 递增为 2026-12-14-2 且仍预缓存 content-links.json,D7.1/D7.2,2,PASS,learning-connections.spec.js
+M3C2-SW-02,sw,SW 回归,版本一致性/慢网/离线/HTTP 错误/SW 重启,sw-consistency,37,PASS,targeted-tests.json
+M3C2-SW-03,sw,SW 升级,旧版安装→新版部署/安装失败回退/多标签页/混部,sw-upgrade,25,PASS,targeted-tests.json
+M3C2-SEARCH-01,search,Internal 冻结,56 条有效查询 Top-1/3/5=89.3%/98.2%/100.0%，逐条 rank 无变化,search-eval.js,56,PASS,rank-invariance.json
+M3C2-SEARCH-02,search,UI 冻结,原 UI 顺序 Top-1/3/5=66.1%/85.7%/92.9%，逐条 rank 无变化,search-eval.js,56,PASS,rank-invariance.json
+M3C2-SEARCH-03,search,真实 DOM,默认/视口/展开三口径 89.3%/92.9%/98.2%，重复计数 0,search-dom-eval.js,56,PASS,search-dom-after-m3c2.json
+M3C2-SEARCH-04,search,精确标题,9 条精确文章标题 Internal 与 UI Top-1 均为 100%,search-eval.js,9,PASS,search-eval-after-m3c2.json
+M3C2-SEARCH-05,search,论文标题,6 条论文标题 Internal Top-1=83.3%，DOM Top-1=83.3%,search-eval.js + search-dom-eval.js,6,PASS,search-dom-after-m3c2.json
+M3C2-SEARCH-06,search,无结果,2 条无结果查询稳定通过,search-eval.js + search-dom-eval.js,2,PASS,search-eval-after-m3c2.json
+M3C2-SEARCH-07,search,搜索交互,筛选/排序/折叠/键盘/历史/多视口/SW 升级回归,search-interaction,56,PASS,targeted-tests.json
+M3C2-SEARCH-08,search,搜索发现,术语别名召回/精确标题/入口跳转/降级/XSS/键盘/移动端/耗时,search-discovery,73,PASS,search-discovery-after-fix.json
+M3C2-SEARCH-09,search,最佳匹配,七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW,search-best-match,47,PASS,targeted-tests.json
+M3C2-REG-01,regression,论文深链,论文/资料深链身份/焦点/滚动/历史/降级/视口/慢网 SW,papers-deeplink,63,PASS,targeted-tests.json
+M3C2-REG-02,regression,技术导航,六系列/三路线/动态增删/排序/进度只读/旧 hash/移动/SW,tech-navigation,75,PASS,targeted-tests.json
+M3C2-REG-03,regression,相关阅读,文章与课程页渲染/理由/跳转/快速切换/降级/移动/深色/离线,related-reading,22,PASS,targeted-tests.json
+M3C2-REG-04,regression,相关推荐,标签区分度/显式关联/系列/分类/标题/稳定排序/去重/无效链接,related-content,1,PASS,related-and-learning-final.json
+M3C2-REG-05,regression,内容索引,JS/Python 共享 fixture/安全/确定性两次构建/--check/--sync/诊断/自环去重,content-links,38,PASS,targeted-tests.json
+M3C2-REG-06,regression,性能与无障碍,可访问名称/对比度/键盘/触控目标/六视口/缩放/横屏/资源清理/passive 滚动,performance-accessibility,59,PASS,targeted-tests.json
+M3C2-REG-07,regression,新增专项,文章/论文/实验室/路线双向 55 项,learning-connections,55,PASS,learning-connections.spec.js
+M3C2-REG-08,regression,实验室布局,学习导航位于演示之后；robot-kinematics R2.1/R2.2/R7.3 拖动与触摸坐标稳定,robot-kinematics,3,PASS,lab-layout-after-fix.json
+M3C2-REG-09,regression,全站巡检,路由渲染/死链/静态页一致性/404 资源；技术导航白名单只补充 /tech 与 /tech/series|route,audit,1,PASS,audit standalone「未发现问题」
+M3C2-REG-10,regression,正式全量,107 套正式回归,full,107,PASS,full-regression.json

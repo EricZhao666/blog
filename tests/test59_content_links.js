@@ -142,6 +142,9 @@ print(json.dumps(out, ensure_ascii=False))
   check('D2 索引 schemaVersion=1 且含 nodes/explicit/series/bySource/byTarget/diagnostics/stats',
     idx1.schemaVersion === 1 && Array.isArray(idx1.nodes) && Array.isArray(idx1.explicit) &&
     Array.isArray(idx1.series) && idx1.bySource && idx1.byTarget && Array.isArray(idx1.diagnostics) && idx1.stats);
+  check('D2b 实验室链接索引存在且覆盖九个实验室（不新增图谱节点类型）',
+    idx1.labs && idx1.labs.schemaVersion === 1 && idx1.labs.byPost && idx1.labs.byLab &&
+    Object.keys(idx1.labs.byLab).length === 9 && !idx1.nodes.some(n => n.type === 'lab'));
   check('D3 索引无时间戳字段（确定性契约）', !('generatedAt' in idx1) && !('timestamp' in idx1) && !('buildTime' in idx1));
 
   const s2 = run(['--sync', '--now', '2026-11-24T00:00:00+08:00']);
@@ -163,7 +166,9 @@ print(json.dumps(out, ensure_ascii=False))
   });
   const bodyA = '# 夹具 A\n\n指向 [[post:zz-fixture-b]] 与 [[post:zz-fixture-b|别名]]（重复引用）。\n' +
     '自环 [[post:zz-fixture-a]] 应排除。\n失效 [[post:zz-not-exist]] 应诊断。\n' +
-    '代码围栏不解析：\n```\n[[post:zz-fixture-b]]\n```\n普通链接 [B](#/post/zz-fixture-b)。\n';
+    '代码围栏不解析：\n```\n[[post:zz-fixture-b]]\n```\n普通链接 [B](#/post/zz-fixture-b)。\n' +
+    '真实实验 [二连杆](#/lab/robot-2r)。代码围栏里的实验链接不解析：\n' +
+    '```\n[PID](#/lab/pid-control)\n```\n';
   const bodyB = '# 夹具 B\n\n回指 [[post:zz-fixture-a]]（真实循环引用）。\n';
   const fileA = path.join(tmp, 'fixture-a.json');
   const fileB = path.join(tmp, 'fixture-b.json');
@@ -195,6 +200,11 @@ print(json.dumps(out, ensure_ascii=False))
     edges.filter(e => e.source === 'post:zz-fixture-a' && e.target === 'post:zz-fixture-b').length === 2);
   check('D16 byTarget 反向索引正确（b 的来源含 a）', (idx2.byTarget['post:zz-fixture-b'] || []).indexOf('post:zz-fixture-a') !== -1);
   check('D17 bySource 正向索引正确', (idx2.bySource['post:zz-fixture-a'] || []).indexOf('post:zz-fixture-b') !== -1);
+  check('D17b 正文真实实验室链接进入 labs.byPost / byLab',
+    (idx2.labs.byPost['zz-fixture-a'] || []).indexOf('robot-2r') !== -1 &&
+    (idx2.labs.byLab['robot-2r'] || []).indexOf('zz-fixture-a') !== -1);
+  check('D17c 围栏代码块中的实验室链接不解析',
+    (idx2.labs.byPost['zz-fixture-a'] || []).indexOf('pid-control') === -1);
   const chk2 = run(['--check']);
   check('D18 导入后 --check 通过（索引纳入完整性门禁）', chk2.code === 0, chk2.out.slice(-200));
   const bytesAfterImport = fs.readFileSync(indexPath);

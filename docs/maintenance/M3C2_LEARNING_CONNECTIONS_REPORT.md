@@ -1,0 +1,264 @@
+# M3C-2 文章、论文、实验室与学习路线联动报告
+
+- 阶段：M3C-2
+- 仓库：`EricZhao666/blog`
+- 本地项目：`D:/workfunny/blog`
+- 基线：PR #62 合并后的 `main`，`cc2908e4e60c33bd6920837b9f8c54956f1ad925`
+- 分支：`feature/content-learning-connections`
+- 交付状态：开发与本地验收完成，待最终 PR CI（`M3C2_PR_READY`）
+
+## 1. 执行摘要
+
+本轮把已有的文章、论文、实验室与学习路线数据接成了双向学习导航，没有新增文章、论文、实验室，也没有建立第二套搜索或索引。
+
+- 文章详情页新增紧凑「学习资源」区：本文引用的论文、可配合学习的实验、所属技术系列、所属学习路线与实际阶段。
+- 论文卡片展开时新增「引用该论文的站内文章」反向区，只读取既有 `content-links.byTarget` 的真实文章引用。
+- 九个实验室页面新增「相关理论」与「学习路线」入口，理论文章通过同一份正文派生索引反向可达。
+- 文章、实验室页面根据 `TechNavigation.buildModel()` 派生路线、阶段与路线内实验室归属；不把同系列或主题相似自动标注成引用或验证关系。
+- 关联模块按需异步渲染，失败不阻塞正文、论文信息或实验室演示。
+
+## 2. 基线与规模核验
+
+| 项目 | 基线值 | 本轮结果 |
+| --- | ---: | ---: |
+| 文章 | 90 | 90 |
+| 论文 | 212 | 212 |
+| 图谱节点 | 447 | 447 |
+| 显式边 | 827 | 827 |
+| 系列边 | 380 | 380 |
+| 文章 → 论文显式引用 | 320 条 / 72 篇文章 / 187 篇论文 | 未变 |
+| 有站内引用的论文 / 无引用论文 | 187 / 25 | 187 / 25 |
+| 交互实验室 | 9 | 9 |
+| 学习路线 | 3 | 3 |
+| 静态文章页 | 90 | 90 |
+| sitemap URL | 107 | 107 |
+
+生产逻辑没有写死上述数量；它们只用于本轮基线核验和报告。
+
+## 3. 关联数据契约
+
+| 关系 | 数据源 | 语义 |
+| --- | --- | --- |
+| 文章 → 论文 | `content-links.bySource['post:<id>']` 中的 `paper:*` | 正文显式引用 |
+| 论文 → 文章 | `content-links.byTarget['paper:<id>']` 中的 `post:*` | 反向显式引用 |
+| 文章 → 实验室 | `content-links.labs.byPost[postId]` | 仅在正文真实存在 `#/lab/<slug>` 链接时生成 |
+| 实验室 → 文章 | `content-links.labs.byLab[slug]` | 由同一份正文索引反向汇总 |
+| 文章 / 实验室 → 系列、路线、阶段 | `TechNavigation.buildModel()` 与 `POSTS.series` | 现有编排关系，随内容增删动态变化 |
+| 算法相关阅读 | 既有 `Related` 模块 | 单独区域，不混入上述显式关联 |
+
+`labs` 是 `content-links.json` 的顶层展示索引，不新增 `lab` 图谱节点类型，也不改变 `nodes`、`explicit`、`series` 或原有拓扑契约。
+
+## 4. 实现内容
+
+### 4.1 文章学习资源区
+
+`renderPostView()` 在正文与系列导航之后插入按需加载的学习资源槽；`learningResourcesApply()` 在路由完成后并行复用既有 `loadContentLinksIndex()` 与 `loadTechNav()`。
+
+四个分组分别是「本文引用的论文」「可配合学习的实验」「所属技术系列」「学习路线」。分组只接受真实存在且带稳定深链的目标；算法推荐不会进入这些分组。内容超过 5 项时使用 `<details>` 折叠，折叠剩余数量按实际数量计算；无任何显式关联时整区保持隐藏，不生成空白栏目。
+
+### 4.2 论文反向学习入口
+
+`togglePaperCard()` 与旧深链 `locatePapersTarget()` 在卡片展开时调用 `paperLearningLoad()`，收起时隐藏。反向区是 `.paper-card` 的兄弟 `<section>`，不是 `role=button` 卡片内部的嵌套链接，因此：
+
+- 点击关联文章不会触发父卡片收起；
+- 键盘焦点可以从卡片自然进入反向区；
+- 未展开的 212 篇论文不生成反向内容，按需渲染。
+
+反向区只读取 `byTarget['paper:<id>']` 的 `post:*`：多引用论文显示实际数量与文章列表，零引用论文显示「站内引用 0 篇」且不生成虚构链接。外部论文 PDF 链接保持原有 `target="_blank"` 与 `rel="noopener"`。
+
+### 4.3 实验室与理论文章双向导航
+
+`LAB_LEARNING_DEFS` 统一维护 9 个实验室的 slug、导航短名、完整标题与教学概念。`renderLabPageHtml()` 保持实验室导航、原有演示、学习导航的次序：学习导航放在演示之后，避免异步插入把演示区域推到首屏之外，也避免拖动/触摸坐标在异步填充时发生漂移。`learningLabHtml()` 展示：
+
+- 「相关理论」：来自 `labs.byLab` 的真实文章；
+- 「学习路线」：来自 `TechNavigation` 阶段中真实包含该实验室的路线与阶段。
+
+`hand-eye-calibration`、`kalman-filter` 在当前 M3A 路线中没有阶段归属，因此不硬造路线分组；`hand-eye-calibration` 仍显示真实理论文章。九个实验室的数值计算、教学示例与实验状态均未修改。
+
+### 4.4 学习路线上下文
+
+`learningPostRoutes()` 从 `TechNavigation.buildModel()` 的 `intro / stages / cases` 派生文章归属：
+
+- 同一文章可以进入多条真实路线；
+- 同一路线已有阶段归属时优先显示阶段，避免「路线导览 + 阶段」重复；
+- 文章删除、移动或重命名后，模型不再生成过期入口；
+- 不自动标记文章、论文或实验为已完成，也不写入 Knowledge Center 个人阅读进度。
+
+## 5. 加载、缓存与兼容
+
+- 文章区与实验室区并行复用现有索引和导航加载 Promise，不新增重复网络请求。
+- 路由 token 与节点 `isConnected` 双重校验，快速切换路由时不会把旧结果写入新页面。
+- 文章索引失败时，仍可从正文 DOM 回退已渲染的论文 / 实验室链接；实验室索引失败但有路线时显示「理论学习索引暂不可用，当前只显示可验证的学习路线入口」；索引和路线都不可用时显示「学习导航暂不可用，实验室演示不受影响」。
+- 论文反向区索引失败时显示「站内引用索引暂不可用」，不阻塞论文卡片与正文。
+- `CACHE_VERSION` 按既有缓存契约由 `2026-12-14-1` 递增为 `2026-12-14-2`，SW 仍预缓存 `./data/content-links.json`。
+- 不清理 `localStorage`、IndexedDB 或个人数据；不新增个人记录键。
+
+## 6. 冻结搜索评测
+
+冻结评测集仍为 `M3B-SEARCH-EVAL-1`，58 条查询由 44 条既有有效内容查询、12 条新增入口查询和 2 条无结果查询组成。M3C-2 没有修改评分、别名、排序或搜索架构。
+
+| 口径 | 查询数 | Top-1 | Top-3 | Top-5 |
+| --- | ---: | ---: | ---: | ---: |
+| Internal（整改前后逐条不变） | 56 | 89.3% | 98.2% | 100.0% |
+| 原 UI 顺序 | 56 | 66.1% | 85.7% | 92.9% |
+| 真实 DOM 默认已渲染 | 56 | 89.3% | 92.9% | 98.2% |
+| 真实 DOM 视口首屏 | 56 | 89.3% | 92.9% | 98.2% |
+| 真实 DOM 全部展开 | 56 | 89.3% | 92.9% | 98.2% |
+| 无结果查询 | 2 | 2/2 通过 | — | — |
+
+- 逐条对比结果：`internalRankChanges = []`、`uiRankChanges = []`、`domRankChanges = []`。
+- 9 条精确文章标题 Internal 与 UI Top-1 均为 100%。
+- 6 条论文标题 Internal Top-1 为 83.3%，真实 DOM 三种口径 Top-1 均为 83.3%。
+- 真实 DOM 重复计数为 0；仅 `q39` 一条在默认视口首屏未出现，与 M3C1-R 基线相同。
+
+证据文件：
+
+- `docs/maintenance/m3c2-learning-connections/search-eval-after-m3c2.json`
+- `docs/maintenance/m3c2-learning-connections/search-dom-after-m3c2.json`
+- `docs/maintenance/m3c2-learning-connections/rank-invariance.json`
+
+## 7. 关联覆盖与代表性路径
+
+整改前覆盖基线固化在 `docs/maintenance/m3c2-learning-connections/baseline-coverage.json`，包含 16 条代表性路径（P01–P16），覆盖 R1–R6、路线 A/B/C 的不同阶段、9 个实验室、论文多引用 / 零引用、无显式关联文章等正反例。
+
+整改后覆盖：
+
+| 指标 | 结果 |
+| --- | ---: |
+| 正文含实验室链接的文章 | 36 |
+| `labs.byLab` 覆盖实验室 | 9 / 9 |
+| 有站内引用的论文 | 187 |
+| 无站内引用的论文 | 25 |
+| 代表性路径检查通过 | 16 / 16 |
+
+`labs.byLab` 反向文章数：`robot-2r` 8、`pid-control` 8、`oee-analysis` 3、`spc-analysis` 3、`kalman-filter` 8、`path-planning` 6、`motion-profile` 7、`agv-scheduling` 3、`hand-eye-calibration` 11。
+
+| 路径 | 场景 | 整改前步骤 | 整改后步骤 | 结果 |
+| --- | --- | ---: | ---: | --- |
+| P01 | 文章 → 二连杆实验室 | 1 | 1 | 通过 |
+| P02 | 文章 → 路径规划实验室 | 1 | 1 | 通过 |
+| P03 | 文章 → 轨迹实验室 | 1 | 1 | 通过 |
+| P04 | 文章 → 路线 B 上下文 + 多实验室 | 1 | 1 | 通过 |
+| P05 | 文章 → 路线 B 阶段 4 | 3 | 1 | 通过（减少 2 步） |
+| P06 | 文章 → 手眼标定实验室 | 1 | 1 | 通过 |
+| P07 | 文章 → 软件工程系列与实验室 | 1 | 1 | 通过 |
+| P08 | 文章 → SPC 实验室 | 1 | 1 | 通过 |
+| P09 | 文章 → 路线 C 阶段 5 | 1 | 1 | 通过 |
+| P10 | 文章 → AGV 调度实验室 | 1 | 1 | 通过 |
+| P11 | 卡尔曼实验室 → 滤波理论文章 | 不可直接发现 | 1 | 通过（新增入口） |
+| P12 | 手眼标定实验室 → 标定理论文章 | 不可直接发现 | 1 | 通过（新增入口） |
+| P13 | `paper-74` → 5 篇引用文章 | 不可直接发现 | 1 | 通过（新增入口） |
+| P14 | `paper-13` 无引用论文反例 | 0 | 0 | 通过（显示 0 篇，不生成链接） |
+| P15 | 无显式论文/实验室关联文章反例 | 0 | 0 | 通过（整区隐藏） |
+| P16 | 文章 → OEE 实验室与多实验室入口 | 1 | 1 | 通过 |
+
+结论：1 条路径由 3 步降为 1 步；3 条原本不可直接发现的路径变为 1 步可达；10 条保持原有 1 步可达；2 条负向反例保持无关联且不生成入口。
+
+## 8. 测试与验收
+
+新增正式专项 `learning-connections`，注册到 `scripts/run_tests.py`，正式套件数由 106 增至 107。
+
+专项 `learning-connections` 覆盖 55 项断言：
+
+- 文章四分组、稳定深链、数量守恒、区域内去重、9 个目标可解析；
+- 多实验室文章默认展示 5 项、折叠剩余 4 项、折叠数量正确；
+- 无关联文章隐藏学习区且正文、相关阅读仍存在；
+- 论文多引用、零引用、旧深链自动展开、键盘 Tab、点击文章不收起父卡片、展开/收起无重复；
+- 搜索结果、分类切换后的论文反向区；
+- 实验室相关理论、路线、双向闭环、九实验室覆盖；
+- 动态删除文章、快速路由、XSS、索引 500、旧索引缺 `labs`、实验室双重降级；
+- 390px、深色主题、个人记录不写入、SW 版本与预缓存。
+
+`content-links` 扩展了 `D2b`、`D17b`、`D17c`，验证 `labs` 存在且覆盖 9 个实验室、正文真实实验室链接进入双向索引、围栏代码块中的链接不解析。
+
+定向回归包括 `learning-connections`、`content-links`、`related-content`、`related-reading`、`search-best-match`、`search-discovery`、`search-interaction`、`tech-navigation`、`papers-deeplink`、`sw-consistency`、`sw-upgrade`、`performance-accessibility`。
+
+| 套件 | 通过 / 总数 | 结果 |
+| --- | ---: | --- |
+| `learning-connections` | 55 / 55 | PASS |
+| `content-links` | 38 / 38 | PASS |
+| `related-content` | 1 / 1 | PASS |
+| `related-reading` | 22 / 22 | PASS |
+| `search-best-match` | 47 / 47 | PASS |
+| `search-discovery` | 73 / 73 | PASS |
+| `search-interaction` | 56 / 56 | PASS |
+| `tech-navigation` | 75 / 75 | PASS |
+| `papers-deeplink` | 63 / 63 | PASS |
+| `sw-consistency` | 37 / 37 | PASS |
+| `sw-upgrade` | 25 / 25 | PASS |
+| `performance-accessibility` | 59 / 59 | PASS |
+
+### 8.1 回归中发现并修正的显示层问题
+
+1. `search-discovery` 的 B29 仍硬编码 `2026-12-14-1`。缓存版本按既有契约递增到 `2026-12-14-2` 后，断言更新为本轮版本，但继续保留「版本已递增」的契约；复跑 73/73 通过。
+2. 全站 `audit` 原先只白名单旧路由，文章学习资源区暴露了真实的 `#/tech`、`#/tech/series/*`、`#/tech/route/*` 链接后，审计将其误报为 12 条未知路由。已在审计中仅补充这三类既有技术导航路由，未放宽其他路由；`audit` 复跑输出「未发现问题」。
+3. 首次全量回归中 `robot-kinematics` 的 R2.1/R2.2/R7.3 拖动/触摸断言失败。原因是学习导航最初放在演示之前，异步渲染完成后把演示区域向下推移，测试算出的坐标不再对应演示画布。已把学习导航移到演示之后，保持九个实验室首屏布局与演示坐标不变；`robot-kinematics` 与 `learning-connections` 复跑均通过。
+
+这三项都是展示层或测试契约修正，没有修改评分、搜索排序、实验室数值计算或内容数据。
+
+完整回归由最终提交的 GitHub CI 执行 107 套；本地在代码冻结后执行一次正式全量回归，最终结果见 `docs/maintenance/m3c2-learning-connections/full-regression.json` 与本报告第 8.2 节。
+
+### 8.2 最终本地全量回归
+
+在最终代码上执行 `python scripts/run_tests.py --report ... --json ...`，结果为 **107 PASS / 0 FAIL / 0 SKIP / 0 BLOCKED**，总耗时 1393.1 秒（测试阶段 1387.4 秒）。关键套件：`audit` 22.0 秒 PASS，`robot-kinematics` 13.4 秒 PASS，`learning-connections` 12.5 秒 PASS，`search-discovery` 22.7 秒 PASS（73/73），`search-best-match` 54.5 秒 PASS（47/47），`papers-deeplink` 45.7 秒 PASS（63/63），`sw-consistency` 85.3 秒 PASS（37/37），`sw-upgrade` 24.8 秒 PASS（25/25），`performance-accessibility` 51.9 秒 PASS（59/59）。
+
+首次全量曾在修复前出现 105 PASS / 2 FAIL；该结果保存在 `full-regression-pre-fix.json` 供追踪。修复后已在同一代码状态上重跑并通过，因此交付证据采用 `full-regression.json`。
+
+## 9. 性能记录
+
+测量环境为当前 Windows 本地环境，Chrome 通道，本地 HTTP 服务。所有数值是单机样本，不代表线上 SLA。
+
+| 指标 | 基线 `cc2908e` | 整改后 | 判断 |
+| --- | ---: | ---: | --- |
+| `build_content.py --check` 中位（3 次） | 0.43 s | 0.47 s | +0.04 s，属本地噪声范围 |
+| 冻结搜索评测脚本（2 次） | 2.60 s | 2.55 s | 无回归 |
+| `data/content-links.json` | 425,389 B | 430,349 B | +4,960 B（+1.17%） |
+| `js/app.js` | 444,989 B | 465,793 B | +20,804 B（+4.67%） |
+| `css/style.css` | 196,127 B | 201,323 B | +5,196 B（+2.65%） |
+| `sw.js` | 23,987 B | 23,987 B | 仅 `CACHE_VERSION` 变更 |
+
+学习关联区 ready 延迟（导航开始到 `data-learning-state=ready`，5 次）：
+
+| 场景 | 首次访问 | 后续 4 次 | 热缓存中位 |
+| --- | ---: | ---: | ---: |
+| 文章 `P01` 学习资源区 | 448 ms | 40 / 21 / 7 / 7 ms | 21 ms |
+| `robot-2r` 实验室学习导航 | 54 ms | 7 / 8 / 7 / 7 ms | 7 ms |
+| `paper-74` 反向学习入口 | 143 ms | 8 / 6 / 8 / 10 ms | 8 ms |
+
+关联区按需异步填充，不阻塞正文、论文卡片或实验室演示首屏。复用既有 `loadContentLinksIndex()` 与 `loadTechNav()`，没有新增重复索引请求；索引加载失败时按第 5 节降级。原始数据见 `perf-build-check.json` 与 `perf-learning-ready.json`。
+
+搜索评测仍使用同一冻结评测集和同一真实 DOM 脚本；本轮未修改评分、别名、排序或索引构建，internal / UI / DOM 口径均与整改前逐条一致，结果见 `search-eval-after-m3c2.json`、`search-dom-after-m3c2.json` 与 `rank-invariance.json`。
+
+## 10. 视觉证据
+
+| 场景 | 文件 |
+| --- | --- |
+| 整改前文章页（正文/系列导航，无学习资源区） | `evidence/before-article-desktop-1280.png` |
+| 整改前文章尾部（无学习资源区） | `evidence/before-article-bottom-1280.png` |
+| 整改后文章学习资源区 1280 | `evidence/after-article-learning-1280.png` |
+| 整改后文章尾部 1280 | `evidence/after-article-bottom-1280.png` |
+| 整改后文章学习资源区 390 | `evidence/after-article-learning-390.png` |
+| 整改后文章学习资源区深色主题 1280 | `evidence/after-article-learning-dark-1280.png` |
+| 整改前论文展开（无反向区） | `evidence/before-paper-open-1280.png` |
+| 整改后论文反向学习入口 1280 | `evidence/after-paper-reverse-1280.png` |
+| 整改前手眼标定实验室（无学习导航） | `evidence/before-lab-hand-eye-1280.png` |
+| 整改后二连杆实验室学习导航 | `evidence/after-lab-robot-2r-1280.png` |
+| 整改后手眼标定实验室学习导航 | `evidence/after-lab-hand-eye-1280.png` |
+| 整改前 / 后工业路线页 | `evidence/before-route-industrial-1280.png` / `evidence/after-route-industrial-1280.png` |
+
+所有截图均在真实 Chromium 中生成；文章、实验室、论文与路线截图使用本地站点与真实 DOM，不经过静态拼图。
+
+## 11. 范围与限制
+
+- 未新增文章、论文或实验室；未修改知识图谱节点类型或拓扑。
+- 未修改搜索评分、别名、排序、最佳匹配逻辑。
+- 未执行 M3C-3、M4、Content-R7；未引入新框架、后端、向量搜索或大模型搜索。
+- 实验室数值计算、教学示例、实验状态和既有路线进度均未改变。
+- 模型 token / 积分消耗无法从当前执行环境取得，未虚构数值；本报告不把无法取得的计量写成 0。
+- 不自动合并、不直接推 `main`、不修改 Pages 配置。
+
+## 12. 交付状态
+
+- 待创建 M3C-2 PR。
+- 待最终 SHA 的 push tests、PR tests、content-gate 全部成功后输出 `M3C2_PR_READY`。
+- 合并由人工完成。

@@ -1,0 +1,30 @@
+[
+  {
+    "label": "baseline",
+    "run": 1,
+    "seconds": 2.655,
+    "exit": 0,
+    "out": true
+  },
+  {
+    "label": "baseline",
+    "run": 2,
+    "seconds": 2.547,
+    "exit": 0,
+    "out": true
+  },
+  {
+    "label": "current",
+    "run": 1,
+    "seconds": 2.548,
+    "exit": 0,
+    "out": true
+  },
+  {
+    "label": "current",
+    "run": 2,
+    "seconds": 2.549,
+    "exit": 0,
+    "out": true
+  }
+]

@@ -1,0 +1,1205 @@
+{
+  "started": "2026-12-14 14:04:58",
+  "verdict": "FAIL",
+  "pass": 10,
+  "fail": 1,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [
+    [
+      "js\\agv-scheduling-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\agv-scheduling.js",
+      true,
+      []
+    ],
+    [
+      "js\\app.js",
+      true,
+      []
+    ],
+    [
+      "js\\codefiles.js",
+      true,
+      []
+    ],
+    [
+      "js\\content-links.js",
+      true,
+      []
+    ],
+    [
+      "js\\course-notes.js",
+      true,
+      []
+    ],
+    [
+      "js\\courses.js",
+      true,
+      []
+    ],
+    [
+      "js\\data.js",
+      true,
+      []
+    ],
+    [
+      "js\\graph-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\hand-eye-calibration-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\hand-eye-calibration.js",
+      true,
+      []
+    ],
+    [
+      "js\\kalman-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\kalman-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\knowledge-graph.js",
+      true,
+      []
+    ],
+    [
+      "js\\knowledge.js",
+      true,
+      []
+    ],
+    [
+      "js\\learning-stats.js",
+      true,
+      []
+    ],
+    [
+      "js\\motion-profile-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\motion-profile.js",
+      true,
+      []
+    ],
+    [
+      "js\\note-slugs.js",
+      true,
+      []
+    ],
+    [
+      "js\\oee-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\oee-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\papers.js",
+      true,
+      []
+    ],
+    [
+      "js\\path-planning-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\path-planning.js",
+      true,
+      []
+    ],
+    [
+      "js\\pid-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\pid-simulation.js",
+      true,
+      []
+    ],
+    [
+      "js\\post-slugs.js",
+      true,
+      []
+    ],
+    [
+      "js\\projects.js",
+      true,
+      []
+    ],
+    [
+      "js\\related.js",
+      true,
+      []
+    ],
+    [
+      "js\\robot-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\robot-kinematics.js",
+      true,
+      []
+    ],
+    [
+      "js\\search-discovery.js",
+      true,
+      []
+    ],
+    [
+      "js\\spc-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\spc-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\tech-navigation.js",
+      true,
+      []
+    ],
+    [
+      "js\\user-posts.js",
+      true,
+      []
+    ],
+    [
+      "gen_notes_pages.js",
+      true,
+      []
+    ],
+    [
+      "gen_post_pages.js",
+      true,
+      []
+    ],
+    [
+      "sw.js",
+      true,
+      []
+    ],
+    [
+      "tests\\audit.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test10.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test11.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test14.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test16.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test18.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test20_publish_search.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test24_publish_queue.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test32_editor_export.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test35_editor_update.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test36_editor_toolbar.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test37_editor_images.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test38_draft_history.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test39_search_ranking.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test40_search_sources.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test41_search_filters.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test42_search_history.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test43_reading_tools.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test44_image_lightbox.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test46_inline_handlers.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test51_knowledge_store.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test52_related_content.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test53_knowledge_management.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test54_learning_stats.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test55_personalized_home.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test56_robot_kinematics.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test57_pid_control.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test58_oee_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test59_content_links.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test6.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test60_knowledge_graph.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test61_spc_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test62_kalman_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test63_path_planning_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test64_motion_profile_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test65_agv_scheduling_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test66_hand_eye_calibration_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test7.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test8.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test9.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\add_descriptions.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\eval_graph.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\eval_related.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\sitemap.js",
+      true,
+      []
+    ],
+    [
+      "gen_feed.py",
+      true,
+      []
+    ],
+    [
+      "scan_codefiles.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test12.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test13.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test15.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test17.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test19_data_lifecycle.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test21_papers_id_registry.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test22_registry_consistency.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test23_content_build.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test25_release_pipeline.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test26_queue_processor.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test27_content_workflow.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test28_candidate_state.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test29_workflow_activation.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test30_workflow_gating.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test31_gate_contract.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test33_import_post.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test34_post_update.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test45_image_assets.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test47_runner_infrastructure.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test48_port_isolation.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test49_content_build_lock.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test50_parallel_scheduler.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\build_content.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\candidate_pr.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\check_images.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\check_static_posts.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\content_links.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\content_state.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\gate_scope.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\import_post.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\papers_id_registry.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\process_content_queue.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\public_papers.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\release_candidate.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\run_tests.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\scan_courses.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\scan_papers.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\split_posts.py",
+      true,
+      []
+    ]
+  ],
+  "results": [
+    {
+      "name": "sw-consistency",
+      "file": "tests/browser/sw-consistency.spec.js",
+      "desc": "B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 85.03693999996176,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS T12 300ms 延迟：首屏资源没有回源（服务端命中 0）  (200ms / {\"/css/style.css\":0,\"/js/app.js\":0,\"/js/knowledge.js\":0,\"/js/related.js\":0,\"/js/data.js\":0,\"/js/user-posts.js\":0,\"/js/projects.js\":0})\nPASS T12 2000ms 延迟：不混版且拿到新版本  (html=2,css=2,js=2,data=2,user=2,projects=2 / 4040ms)\nPASS T13 无缓存 + 慢链路：首访仍能完成（没有用空白缓存顶替）  (2457ms)\nPASS T13 无缓存 + 慢链路：首访版本自洽  (html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T14 SW 换代后离线仍可打开首页  (200 / SW fixture v2)\nPASS T14 SW 换代后离线页面版本自洽  (html=2,css=2,js=2,data=2,user=2,projects=2)\nPASS T11 快链路 5xx 原样返回（不被缓存掩盖）  (status=500)\nPASS T11 慢链路 5xx 时用有效缓存兜底  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T11 5xx 未被写入缓存（恢复后仍拿到正常页面）  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\n\n共 37 项，PASS 37，FAIL 0\n证据: tests\\browser\\artifacts\\sw-consistency.json",
+      "start_offset": 2.3100001271814108e-05,
+      "end_offset": 85.03710390004562
+    },
+    {
+      "name": "sw-upgrade",
+      "file": "tests/browser/sw-upgrade.spec.js",
+      "desc": "B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 24.824495000008028,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U4 失败的新版本缓存已清理  (blog-2026-10-26-2-old,blog-rt-2026-10-26-2-old)\nPASS U4 安装失败后页面仍可正常打开  ({\"cards\":90,\"posts\":90,\"title\":\"Eric's Notebook\"})\nPASS U4 故障恢复后可以完成升级  (blog-2026-12-14-2,blog-rt-2026-12-14-2)\nPASS U4 恢复后页面切到新数据形态  (undefined)\nPASS U6 混部时页面不崩且能识别旧结构  (string)\nPASS U6 旧结构下文章可直接渲染（无需请求正文）  (hits 1->1)\nPASS U6 混部时无脚本错误  ()\nPASS U5 升级时旧标签页未崩溃  ({\"controlled\":true,\"rendered\":true})\nPASS U5 旧标签页刷新后进入新版本  (undefined)\nPASS U5 新标签页是新版本  (undefined)\n\n共 25 项，PASS 25，FAIL 0",
+      "start_offset": 85.03716090001399,
+      "end_offset": 109.86178000003565
+    },
+    {
+      "name": "papers-deeplink",
+      "file": "tests/browser/papers-deeplink.spec.js",
+      "desc": "B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 45.39279890002217,
+      "counts": [
+        63,
+        63,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS W4 SW 场景无脚本异常  ()\nPASS G1 真实数据 74 条且资料页签键唯一  ({\"data\":74,\"nodes\":74,\"unique\":74})\nPASS G2 真实数据键全部是不透明 lm- ID  ({\"data\":true,\"dom\":true})\nPASS G3 真实 ID 深链首/中/尾三条都精确命中  (3/3)\nPASS G4 迁移前的 lgx: 旧链接仍指向同一条  ({\"matched\":1,\"marked\":\"lm-000036\"})\nPASS G5 失效 ID 不串项（无选中 + 有提示）  ({\"marked\":0,\"notices\":1,\"total\":74})\nPASS G6 真实论文 ID 深链精确命中并自动展开  ({\"matched\":1,\"marked\":\"paper-74\",\"expanded\":true})\nPASS G7 真实页面不含私人路径  ()\nPASS G8 真实数据流程无脚本异常  ()\n\n共 63 项，PASS 63，FAIL 0\n证据: tests\\browser\\artifacts\\papers-deeplink.json",
+      "start_offset": 109.861832900031,
+      "end_offset": 155.25678049999988
+    },
+    {
+      "name": "search-interaction",
+      "file": "tests/browser/search-interaction.spec.js",
+      "desc": "B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 17.92935639998177,
+      "counts": [
+        56,
+        56,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D1280 无横向溢出且控件可用  ({\"scrollWidth\":1280,\"innerWidth\":1280,\"btnH\":36,\"selH\":36,\"histPos\":\"static\",\"histTop\":333})\nPASS D1280 历史面板在文档流内不遮挡内容  (static / 333)\nPASS D-390 排序下拉框可正常使用\nPASS D-dark 深色模式下控件状态清晰  ({\"theme\":\"dark\",\"color\":\"rgb(157, 188, 255)\",\"bg\":\"rgb(231, 239, 255)\",\"activeBg\":\"rgb(231, 239, 255)\"})\nPASS D-light 浅色模式同样可用\nPASS D 无页面脚本错误  ()\nPASS E1 CACHE_VERSION 已随 app.js / css 递增  (2026-12-14-2)\nPASS E2 SW 使用当前缓存版本  (blog-2026-12-14-2,blog-rt-2026-12-14-2)\nPASS E3 旧版本缓存已清理  (blog-2026-12-14-2,blog-rt-2026-12-14-2)\nPASS E4 SW 生效时搜索仍可用  ()\n\n共 56 项，PASS 56，FAIL 0",
+      "start_offset": 155.25682740000775,
+      "end_offset": 173.1872361000278
+    },
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+      "kind": "browser",
+      "ok": false,
+      "blocked": false,
+      "exit": 1,
+      "dur": 22.666598599986173,
+      "counts": [
+        73,
+        72,
+        1
+      ],
+      "fails": [
+        "B29 SW 版本已随搜索改造递增  (2026-12-14-2)"
+      ],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nFAIL B29 SW 版本已随搜索改造递增  (2026-12-14-2)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 72，FAIL 1（B29 SW 版本已随搜索改造递增）",
+      "start_offset": 173.18731150001986,
+      "end_offset": 195.85409100004472
+    },
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 54.729483200004324,
+      "counts": [
+        47,
+        47,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-14-2\",\"blog-rt-2026-12-14-2\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+      "start_offset": 195.8541322000092,
+      "end_offset": 250.58379170001717
+    },
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 12.149191199976485,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D6.2 降级文案明确说明缺失范围\nPASS D7.1 CACHE_VERSION 递增到本轮版本\nPASS D7.2 SW 仍预缓存 content-links.json\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 55 passed, 0 failed",
+      "start_offset": 250.5838664000039,
+      "end_offset": 262.73323180002626
+    },
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 52.228789400018286,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 262.73329210001975,
+      "end_offset": 314.96221290004905
+    },
+    {
+      "name": "related-reading",
+      "file": "tests/browser/related-content.spec.js",
+      "desc": "B9B1：相关阅读（文章与课程页渲染/理由/跳转/知识管理按钮/快速切换/降级/移动端/深色/离线）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 6.668667399964761,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS R3.3 不残留上一篇的推荐标题  ()\nPASS R4.1 课程详情页渲染相关阅读  ({\"count\":5,\"src\":\"course:本科课程|机器人与自动化-(CS422)\"})\nPASS R4.2 课程页推荐使用真实路由且包含同分类理由  (同分类：机器人与自动化 · 标题主题相近：机器、器人 | 同分类：机器人与自动化 · 标题主题相近：机器、器人 | 同分类：机器人与自动化 · 标题主题相近：机器、器人 | 同分类：机器人与自动化 · 标题主题相近：机器、器人 | 同分类：)\nPASS R4.3 全流程无未处理运行时异常  (none)\nPASS R5.1 课程元数据加载失败时仍渲染文章间推荐  ({\"count\":5})\nPASS R5.2 加载失败不产生未捕获异常  (none)\nPASS R5.3 正文与操作条不受影响  ()\nPASS R6.1 手机视口无横向溢出  ({\"width\":358,\"overflow\":0,\"color\":\"rgb(230, 232, 235)\",\"bg\":\"rgb(15, 17, 21)\",\"count\":5})\nPASS R6.2 深色主题下区块可见且文字有对比  ({\"c\":\"rgb(230, 232, 235)\",\"bg\":\"rgb(15, 17, 21)\"})\nPASS R7.1 离线打开文章仍渲染相关阅读  ({\"swReady\":true,\"offlineOk\":true,\"count\":5})\n\n合计 22 项，PASS 22，FAIL 0",
+      "start_offset": 314.9624883000506,
+      "end_offset": 321.63126080000075
+    },
+    {
+      "name": "content-links",
+      "file": "tests/test59_content_links.js",
+      "desc": "B9B2：引用契约与构建索引（JS/Python 共享 fixture/marked 扩展安全/确定性两次构建/--check/--dry-run/--sync/诊断/自环循环去重）",
+      "kind": "jsdom",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 8.752206800039858,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D17 bySource 正向索引正确\nPASS D17b 正文真实实验室链接进入 labs.byPost / byLab\nPASS D17c 围栏代码块中的实验室链接不解析\nPASS D18 导入后 --check 通过（索引纳入完整性门禁）  (校验对象: 文章 92 篇（内置 92 + 旧编辑器 0），正文 367005 字符\nOK: 元数据 / 正文 / 搜索语料 / 完整性清单 / feed 一致，且可由当前输入重新生成\n)\n[BUSY] 另一个构建进程正在工作（锁文件 C:\\Users\\13392\\AppData\\Local\\Temp\\b9b2-links-F4LEgX\\.content-build.lock）\nPASS D19 锁占用时 --sync 退出码 3（LockBusy，不写产物）  (code=3)\nPASS D19b 锁占用期间索引未被改动\nPASS D20 释放锁后 --sync 恢复且索引字节不变\n\n合计 100 项，PASS 100，FAIL 0",
+      "start_offset": 321.63130530004855,
+      "end_offset": 330.38363700004993
+    },
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 8.362894500023685,
+      "counts": [
+        75,
+        75,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+      "start_offset": 330.38368300005095,
+      "end_offset": 338.7466849000193
+    }
+  ],
+  "wall_seconds": 344.300278300012,
+  "env_seconds": 0.15996999997878447,
+  "syntax_seconds": 5.393496399978176,
+  "by_kind": {
+    "browser": 329.98921459994745,
+    "jsdom": 8.752206800039858
+  },
+  "slowest": [
+    {
+      "name": "sw-consistency",
+      "file": "tests/browser/sw-consistency.spec.js",
+      "desc": "B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 85.03693999996176,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS T12 300ms 延迟：首屏资源没有回源（服务端命中 0）  (200ms / {\"/css/style.css\":0,\"/js/app.js\":0,\"/js/knowledge.js\":0,\"/js/related.js\":0,\"/js/data.js\":0,\"/js/user-posts.js\":0,\"/js/projects.js\":0})\nPASS T12 2000ms 延迟：不混版且拿到新版本  (html=2,css=2,js=2,data=2,user=2,projects=2 / 4040ms)\nPASS T13 无缓存 + 慢链路：首访仍能完成（没有用空白缓存顶替）  (2457ms)\nPASS T13 无缓存 + 慢链路：首访版本自洽  (html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T14 SW 换代后离线仍可打开首页  (200 / SW fixture v2)\nPASS T14 SW 换代后离线页面版本自洽  (html=2,css=2,js=2,data=2,user=2,projects=2)\nPASS T11 快链路 5xx 原样返回（不被缓存掩盖）  (status=500)\nPASS T11 慢链路 5xx 时用有效缓存兜底  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\nPASS T11 5xx 未被写入缓存（恢复后仍拿到正常页面）  (200 / html=1,css=1,js=1,data=1,user=1,projects=1)\n\n共 37 项，PASS 37，FAIL 0\n证据: tests\\browser\\artifacts\\sw-consistency.json",
+      "start_offset": 2.3100001271814108e-05,
+      "end_offset": 85.03710390004562
+    },
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 54.729483200004324,
+      "counts": [
+        47,
+        47,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-14-2\",\"blog-rt-2026-12-14-2\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+      "start_offset": 195.8541322000092,
+      "end_offset": 250.58379170001717
+    },
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 52.228789400018286,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 262.73329210001975,
+      "end_offset": 314.96221290004905
+    },
+    {
+      "name": "papers-deeplink",
+      "file": "tests/browser/papers-deeplink.spec.js",
+      "desc": "B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 45.39279890002217,
+      "counts": [
+        63,
+        63,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS W4 SW 场景无脚本异常  ()\nPASS G1 真实数据 74 条且资料页签键唯一  ({\"data\":74,\"nodes\":74,\"unique\":74})\nPASS G2 真实数据键全部是不透明 lm- ID  ({\"data\":true,\"dom\":true})\nPASS G3 真实 ID 深链首/中/尾三条都精确命中  (3/3)\nPASS G4 迁移前的 lgx: 旧链接仍指向同一条  ({\"matched\":1,\"marked\":\"lm-000036\"})\nPASS G5 失效 ID 不串项（无选中 + 有提示）  ({\"marked\":0,\"notices\":1,\"total\":74})\nPASS G6 真实论文 ID 深链精确命中并自动展开  ({\"matched\":1,\"marked\":\"paper-74\",\"expanded\":true})\nPASS G7 真实页面不含私人路径  ()\nPASS G8 真实数据流程无脚本异常  ()\n\n共 63 项，PASS 63，FAIL 0\n证据: tests\\browser\\artifacts\\papers-deeplink.json",
+      "start_offset": 109.861832900031,
+      "end_offset": 155.25678049999988
+    },
+    {
+      "name": "sw-upgrade",
+      "file": "tests/browser/sw-upgrade.spec.js",
+      "desc": "B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 24.824495000008028,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U4 失败的新版本缓存已清理  (blog-2026-10-26-2-old,blog-rt-2026-10-26-2-old)\nPASS U4 安装失败后页面仍可正常打开  ({\"cards\":90,\"posts\":90,\"title\":\"Eric's Notebook\"})\nPASS U4 故障恢复后可以完成升级  (blog-2026-12-14-2,blog-rt-2026-12-14-2)\nPASS U4 恢复后页面切到新数据形态  (undefined)\nPASS U6 混部时页面不崩且能识别旧结构  (string)\nPASS U6 旧结构下文章可直接渲染（无需请求正文）  (hits 1->1)\nPASS U6 混部时无脚本错误  ()\nPASS U5 升级时旧标签页未崩溃  ({\"controlled\":true,\"rendered\":true})\nPASS U5 旧标签页刷新后进入新版本  (undefined)\nPASS U5 新标签页是新版本  (undefined)\n\n共 25 项，PASS 25，FAIL 0",
+      "start_offset": 85.03716090001399,
+      "end_offset": 109.86178000003565
+    },
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+      "kind": "browser",
+      "ok": false,
+      "blocked": false,
+      "exit": 1,
+      "dur": 22.666598599986173,
+      "counts": [
+        73,
+        72,
+        1
+      ],
+      "fails": [
+        "B29 SW 版本已随搜索改造递增  (2026-12-14-2)"
+      ],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nFAIL B29 SW 版本已随搜索改造递增  (2026-12-14-2)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 72，FAIL 1（B29 SW 版本已随搜索改造递增）",
+      "start_offset": 173.18731150001986,
+      "end_offset": 195.85409100004472
+    },
+    {
+      "name": "search-interaction",
+      "file": "tests/browser/search-interaction.spec.js",
+      "desc": "B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 17.92935639998177,
+      "counts": [
+        56,
+        56,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D1280 无横向溢出且控件可用  ({\"scrollWidth\":1280,\"innerWidth\":1280,\"btnH\":36,\"selH\":36,\"histPos\":\"static\",\"histTop\":333})\nPASS D1280 历史面板在文档流内不遮挡内容  (static / 333)\nPASS D-390 排序下拉框可正常使用\nPASS D-dark 深色模式下控件状态清晰  ({\"theme\":\"dark\",\"color\":\"rgb(157, 188, 255)\",\"bg\":\"rgb(231, 239, 255)\",\"activeBg\":\"rgb(231, 239, 255)\"})\nPASS D-light 浅色模式同样可用\nPASS D 无页面脚本错误  ()\nPASS E1 CACHE_VERSION 已随 app.js / css 递增  (2026-12-14-2)\nPASS E2 SW 使用当前缓存版本  (blog-2026-12-14-2,blog-rt-2026-12-14-2)\nPASS E3 旧版本缓存已清理  (blog-2026-12-14-2,blog-rt-2026-12-14-2)\nPASS E4 SW 生效时搜索仍可用  ()\n\n共 56 项，PASS 56，FAIL 0",
+      "start_offset": 155.25682740000775,
+      "end_offset": 173.1872361000278
+    },
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 12.149191199976485,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D6.2 降级文案明确说明缺失范围\nPASS D7.1 CACHE_VERSION 递增到本轮版本\nPASS D7.2 SW 仍预缓存 content-links.json\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 55 passed, 0 failed",
+      "start_offset": 250.5838664000039,
+      "end_offset": 262.73323180002626
+    },
+    {
+      "name": "content-links",
+      "file": "tests/test59_content_links.js",
+      "desc": "B9B2：引用契约与构建索引（JS/Python 共享 fixture/marked 扩展安全/确定性两次构建/--check/--dry-run/--sync/诊断/自环循环去重）",
+      "kind": "jsdom",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 8.752206800039858,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS D17 bySource 正向索引正确\nPASS D17b 正文真实实验室链接进入 labs.byPost / byLab\nPASS D17c 围栏代码块中的实验室链接不解析\nPASS D18 导入后 --check 通过（索引纳入完整性门禁）  (校验对象: 文章 92 篇（内置 92 + 旧编辑器 0），正文 367005 字符\nOK: 元数据 / 正文 / 搜索语料 / 完整性清单 / feed 一致，且可由当前输入重新生成\n)\n[BUSY] 另一个构建进程正在工作（锁文件 C:\\Users\\13392\\AppData\\Local\\Temp\\b9b2-links-F4LEgX\\.content-build.lock）\nPASS D19 锁占用时 --sync 退出码 3（LockBusy，不写产物）  (code=3)\nPASS D19b 锁占用期间索引未被改动\nPASS D20 释放锁后 --sync 恢复且索引字节不变\n\n合计 100 项，PASS 100，FAIL 0",
+      "start_offset": 321.63130530004855,
+      "end_offset": 330.38363700004993
+    },
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 8.362894500023685,
+      "counts": [
+        75,
+        75,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+      "start_offset": 330.38368300005095,
+      "end_offset": 338.7466849000193
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "sw-consistency",
+    "sw-upgrade",
+    "papers-deeplink",
+    "search-interaction",
+    "search-discovery",
+    "search-best-match",
+    "learning-connections",
+    "performance-accessibility",
+    "related-reading",
+    "content-links",
+    "tech-navigation"
+  ],
+  "requested_workers": 2,
+  "effective_workers": 1,
+  "parallel_pairs": [],
+  "serial_suites": [
+    "sw-consistency",
+    "sw-upgrade",
+    "papers-deeplink",
+    "search-interaction",
+    "search-discovery",
+    "search-best-match",
+    "learning-connections",
+    "performance-accessibility",
+    "related-reading",
+    "content-links",
+    "tech-navigation"
+  ],
+  "suite_execution_order": [
+    "sw-consistency",
+    "sw-upgrade",
+    "papers-deeplink",
+    "search-interaction",
+    "search-discovery",
+    "search-best-match",
+    "learning-connections",
+    "performance-accessibility",
+    "related-reading",
+    "content-links",
+    "tech-navigation"
+  ],
+  "peak_active_suites": 1,
+  "serial_fallback_reasons": [
+    "sw-consistency: browser_exclusive",
+    "sw-upgrade: browser_exclusive",
+    "papers-deeplink: browser_exclusive",
+    "search-interaction: browser_exclusive",
+    "search-discovery: browser_exclusive",
+    "search-best-match: browser_exclusive",
+    "learning-connections: browser_exclusive",
+    "performance-accessibility: browser_exclusive",
+    "related-reading: browser_exclusive",
+    "content-links: no_verified_adjacent_pair",
+    "tech-navigation: browser_exclusive"
+  ],
+  "summed_suite_seconds": 338.7414213999873,
+  "test_wall_seconds": 338.7467162000248,
+  "parallel_overlap_seconds": 0.0,
+  "parallel_intervals": [
+    {
+      "name": "sw-consistency",
+      "start": 0.0,
+      "end": 85.037,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "sw-upgrade",
+      "start": 85.037,
+      "end": 109.862,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "papers-deeplink",
+      "start": 109.862,
+      "end": 155.257,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-interaction",
+      "start": 155.257,
+      "end": 173.187,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-discovery",
+      "start": 173.187,
+      "end": 195.854,
+      "ok": false,
+      "exit": 1
+    },
+    {
+      "name": "search-best-match",
+      "start": 195.854,
+      "end": 250.584,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "learning-connections",
+      "start": 250.584,
+      "end": 262.733,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "performance-accessibility",
+      "start": 262.733,
+      "end": 314.962,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "related-reading",
+      "start": 314.962,
+      "end": 321.631,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "content-links",
+      "start": 321.631,
+      "end": 330.384,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "tech-navigation",
+      "start": 330.384,
+      "end": 338.747,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}
