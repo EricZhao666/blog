@@ -90,4 +90,4 @@ M3C2R2-D5-03,consistency,索引来源,未核对正文的引用标注索引记录
 M3C2R2-D5-04,consistency,记录覆盖,同一文章重新加载后正文记录覆盖旧值,learning-connections H4.1,1,PASS,learning-connections.spec.js
 M3C2R2-D5-05,consistency,零记录与不可用,索引记录 0 篇与索引不可用无法确认明确区分,learning-connections H5.1,1,PASS,after-partial.json
 M3C2R2-R-01,regression,定向套件,learning-connections/content-links/wikilink/papers-deeplink/SW/搜索发现 7 套,targeted,7,PASS,targeted-tests-r2.json
-M3C2R2-R-02,regression,CI 全量,最终 SHA 的 push tests / PR tests / content-gate 执行 107 套,ci,107,PENDING,PR #63 checks
+M3C2R2-R-02,regression,CI 全量,最终 SHA 的 push tests / PR tests / content-gate 执行 107 套（PASS 107 / FAIL 0）,ci,107,PASS,push 49433112081 / PR 49433119736 / gate 49433119725

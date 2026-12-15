@@ -383,3 +383,12 @@ D5.2 的错误断言已修正：旧索引缺 `labs` 时状态必须是 `degraded
 - 定向回归 7 套全通过（287.2s）：`learning-connections` 88、`content-links` 38、`wikilink-version-consistency` 17、`papers-deeplink` 63、`sw-consistency` 37、`sw-upgrade` 25、`search-discovery` 73。
 - `CACHE_VERSION` 递增为 `2026-12-15-1`；套件数仍 107，不新增测试套件；搜索评分、正文、图谱拓扑、实验室算法与个人知识记录均未改动。
 - 本地不重复执行全量回归，由最终 SHA 的 CI 完成 107 套验收。
+
+### 14.6 交付状态
+
+- 分支 `feature/content-learning-connections`，PR **#63**（OPEN，base `main`），未新建 PR、未合并。
+- M3C2-R2 提交 `9c811a11d61074e14e8b42ec8ed352b76b7c53c0`：代码（`js/app.js`、`css/style.css`、`sw.js`）、两个 spec、报告、矩阵与证据。
+- push tests：run `49433112081`，success（107 套 `PASS 107 / FAIL 0 / SKIP 0 / BLOCKED 0`）。
+- PR tests：run `49433119736`，success。
+- content-gate：run `49433119725`，success。
+- 本条状态回填仅修改报告与矩阵，其三项 CI 由同一 PR 复核；三项全绿后交付 `M3C2_MERGE_READY`，等待人工合并。
