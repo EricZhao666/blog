@@ -1,0 +1,94 @@
+{
+  "label": "before",
+  "root": "C:\\Users\\13392\\AppData\\Local\\Temp\\blog-r2-before",
+  "generatedAt": "2026-12-15T00:46:17.169Z",
+  "scenarios": {
+    "agvPartial": {
+      "state": "ready",
+      "hrefs": [
+        "#/post/robotics-embodied-ai-panorama"
+      ],
+      "text": "🧭 学习导航 有限载具池、站台互斥与调度策略对照 📚 相关理论 1 篇 机器人技术全景：从传统控制到具身智能 机器人与具身智能系列 🧭 学习路线 1 个阶段 路线 C · 工业机器人与智能制造工程路线 阶段 4 · 物流、调度与数字孪生"
+    },
+    "agvDroppedOnly": {
+      "state": "ready",
+      "hrefs": [
+        "#/post/agv-amr-factory-logistics",
+        "#/post/production-scheduling-resource-allocation",
+        "#/post/robotics-embodied-ai-panorama"
+      ],
+      "text": "🧭 学习导航 有限载具池、站台互斥与调度策略对照 📚 相关理论 3 篇 AGV、AMR 与工厂智能物流 工业机器人与智能制造系列 生产调度、资源分配与组合优化 工业机器人与智能制造系列 机器人技术全景：从传统控制到具身智能 机器人与具身智能系列 🧭 学习路线 1 个阶段 路线 C · 工业机器人与智能制造工程路线 阶段 4 · 物流、调度与数字孪生"
+    },
+    "paperNoByTarget": {
+      "state": "ready",
+      "hrefs": [],
+      "metas": [],
+      "text": "🔗 站内学习入口 站内引用 0 篇 · 暂无站内文章引用该论文。"
+    },
+    "paperBadByTarget": {
+      "state": "degraded",
+      "hrefs": [],
+      "metas": [],
+      "text": "站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。"
+    },
+    "paperPartial": {
+      "state": "ready",
+      "hrefs": [
+        "#/post/evaluating-vla-benchmarks-generalization-real-robot",
+        "#/post/robotics-embodied-ai-panorama",
+        "#/post/vla-architecture-vision-llm-action-head",
+        "#/post/vla-evolution-rt1-to-pi07",
+        "#/post/vla-model-intro"
+      ],
+      "metas": [
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用"
+      ],
+      "text": "🔗 引用该论文的站内文章 5 篇 如何正确评价VLA：Benchmark、泛化与真实机器人验证 正文显式引用 机器人技术全景：从传统控制到具身智能 正文显式引用 VLA架构解析：视觉编码器、语言骨干与Action Head 正文显式引用 VLA模型技术演进：从RT-1到π₀.₇ 正文显式引用 VLA模型入门：从RT-1到OpenVLA 正文显式引用"
+    },
+    "paperComplete": {
+      "state": "ready",
+      "hrefs": [
+        "#/post/evaluating-vla-benchmarks-generalization-real-robot",
+        "#/post/robotics-embodied-ai-panorama",
+        "#/post/vla-architecture-vision-llm-action-head",
+        "#/post/vla-evolution-rt1-to-pi07",
+        "#/post/vla-model-intro"
+      ],
+      "metas": [
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用",
+        "正文显式引用"
+      ],
+      "text": "🔗 引用该论文的站内文章 5 篇 如何正确评价VLA：Benchmark、泛化与真实机器人验证 正文显式引用 机器人技术全景：从传统控制到具身智能 正文显式引用 VLA架构解析：视觉编码器、语言骨干与Action Head 正文显式引用 VLA模型技术演进：从RT-1到π₀.₇ 正文显式引用 VLA模型入门：从RT-1到OpenVLA 正文显式引用"
+    },
+    "bodyRecord": {
+      "before": [
+        "#/papers?kind=paper&target=pub-wampler-dls-1986",
+        "#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990"
+      ],
+      "recorded": null
+    },
+    "paperAfterBodyDrop": {
+      "state": "ready",
+      "hrefs": [
+        "#/post/robot-inverse-kinematics-jacobian-singularity"
+      ],
+      "metas": [
+        "正文显式引用"
+      ],
+      "text": "🔗 引用该论文的站内文章 1 篇 机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制 正文显式引用"
+    },
+    "paperAfterBodyAdd": {
+      "state": "ready",
+      "hrefs": [],
+      "metas": [],
+      "text": "🔗 站内学习入口 站内引用 0 篇 · 暂无站内文章引用该论文。"
+    }
+  }
+}

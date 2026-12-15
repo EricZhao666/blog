@@ -16,12 +16,17 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `before-authority.json` | 整改前四个反例的真实 DOM 观测结果 |
-| `after-authority.json` | 整改后同一批反例的真实 DOM 观测结果 |
-| `targeted-tests.json` / `.md` | 12 套定向回归（380.5s，全部 PASS） |
+| `before-authority.json` | M3C2-R 整改前四个反例的真实 DOM 观测结果 |
+| `after-authority.json` | M3C2-R 整改后同一批反例的真实 DOM 观测结果 |
+| `before-partial.json` | M3C2-R2 整改前（`01d60fa`）：部分关联仍标 ready、失效引用仍标「正文显式引用」、缺 `byTarget` 被当成 0 篇 |
+| `after-partial.json` | M3C2-R2 整改后同一批场景：部分关联降级、来源分为「索引记录 / 正文显式引用」、结构损坏返回无法确认 |
+| `targeted-tests.json` / `.md` | M3C2-R 的 12 套定向回归（380.5s，全部 PASS） |
+| `targeted-tests-r2.json` / `.md` | M3C2-R2 的 6 套定向回归（263.7s，全部 PASS） |
 | `search-eval-after-m3c2r.json` | 冻结 58 条查询的 internal / UI 口径 |
 | `search-dom-after-m3c2r.json` | 同一评测集的真实 DOM 三口径 |
 | `rank-invariance.json` | 与 M3C-2 结果逐条对比：internal / UI / DOM rank 变化均为 0 |
+
+`before-partial.json` 由 `01d60fa` 的独立 worktree 测得（`--root` 指向该基线，主工作区不受影响），`after-partial.json` 由当前代码测得；两边跑的是同一份探针场景。
 
 ## 复现命令
 

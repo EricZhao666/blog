@@ -2002,6 +2002,14 @@ html.lightbox-open { overflow: hidden; }
 
 .paper-learning-degraded { color: var(--color-warning); }
 
+/* M3C2-R2 D5：索引来源说明（不是正文已验证的引用） */
+.paper-learning-note {
+  margin: 6px 0 0;
+  font-size: .7rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
 /* M3C-2：文章学习资源区（正文显式引用 / 实验室 / 系列 / 路线） */
 .learning-resources {
   margin-top: 34px;

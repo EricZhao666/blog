@@ -57,7 +57,7 @@ M3C2-REG-03,regression,相关阅读,文章与课程页渲染/理由/跳转/快�
 M3C2-REG-04,regression,相关推荐,标签区分度/显式关联/系列/分类/标题/稳定排序/去重/无效链接,related-content,1,PASS,related-and-learning-final.json
 M3C2-REG-05,regression,内容索引,JS/Python 共享 fixture/安全/确定性两次构建/--check/--sync/诊断/自环去重,content-links,38,PASS,targeted-tests.json
 M3C2-REG-06,regression,性能与无障碍,可访问名称/对比度/键盘/触控目标/六视口/缩放/横屏/资源清理/passive 滚动,performance-accessibility,59,PASS,targeted-tests.json
-M3C2-REG-07,regression,新增专项,文章/论文/实验室/路线双向（M3C-2 55 项 → M3C2-R 73 项）,learning-connections,73,PASS,learning-connections.spec.js
+M3C2-REG-07,regression,新增专项,文章/论文/实验室/路线双向（M3C-2 55 → M3C2-R 73 → M3C2-R2 88 项）,learning-connections,88,PASS,learning-connections.spec.js
 M3C2-REG-08,regression,实验室布局,学习导航位于演示之后；robot-kinematics R2.1/R2.2/R7.3 拖动与触摸坐标稳定,robot-kinematics,3,PASS,lab-layout-after-fix.json
 M3C2-REG-09,regression,全站巡检,路由渲染/死链/静态页一致性/404 资源；技术导航白名单只补充 /tech 与 /tech/series|route,audit,1,PASS,audit standalone「未发现问题」
 M3C2-REG-10,regression,正式全量,107 套正式回归,full,107,PASS,full-regression.json
@@ -79,3 +79,15 @@ M3C2R-R-01,regression,定向套件,learning-connections/content-links/wikilink/t
 M3C2R-R-02,regression,冻结评测,58 条查询 internal/UI/DOM 逐条 rank 变化为 0；无结果 2/2,search-eval + search-dom-eval,58,PASS,rank-invariance.json
 M3C2R-R-03,regression,缓存契约,CACHE_VERSION 递增为 2026-12-14-3 且预缓存 content-links.json,learning-connections D7.1/D7.2,2,PASS,sw.js
 M3C2R-R-04,regression,CI 全量,最终 SHA 的 push tests / PR tests / content-gate 执行 107 套,ci,107,PASS,push 49248288444 / PR 49248295941 / gate 49248296244
+M3C2R2-D3-01,partial,实验室部分关联,R5 POSTS+当前索引：保留 1 条有效文章、2 条失效过滤并降级,learning-connections G1.1/G1.2,2,PASS,before-partial.json / after-partial.json
+M3C2R2-D3-02,partial,被过滤目标,版本一致但索引含未知文章 ID 时同样降级且有效链接全保留,learning-connections G2.1,1,PASS,after-partial.json
+M3C2R2-D4-01,structure,byTarget 缺失,结构无效返回无法确认而不是零引用,learning-connections G3.1,1,PASS,after-partial.json
+M3C2R2-D4-02,structure,byTarget 损坏,键存在但非数组返回无法确认,learning-connections G4.1,1,PASS,after-partial.json
+M3C2R2-D4-03,structure,正向对照,有效索引下真实零引用与完整引用仍正常显示,learning-connections G6.1 + B5.1 + F2.4,3,PASS,after-partial.json
+M3C2R2-D5-01,consistency,正文删除引用,同 ID 正文删除后论文反向区移除旧索引关系并说明,learning-connections H0.1/H1.1/H1.2,3,PASS,before-partial.json / after-partial.json
+M3C2R2-D5-02,consistency,正文新增引用,同 ID 正文新增后论文页可找到该文章且标正文显式引用,learning-connections H2.1/H2.2,2,PASS,before-partial.json / after-partial.json
+M3C2R2-D5-03,consistency,索引来源,未核对正文的引用标注索引记录并给出说明,learning-connections H3.1,1,PASS,after-partial.json
+M3C2R2-D5-04,consistency,记录覆盖,同一文章重新加载后正文记录覆盖旧值,learning-connections H4.1,1,PASS,learning-connections.spec.js
+M3C2R2-D5-05,consistency,零记录与不可用,索引记录 0 篇与索引不可用无法确认明确区分,learning-connections H5.1,1,PASS,after-partial.json
+M3C2R2-R-01,regression,定向套件,learning-connections/content-links/wikilink/papers-deeplink/SW/搜索发现 7 套,targeted,7,PASS,targeted-tests-r2.json
+M3C2R2-R-02,regression,CI 全量,最终 SHA 的 push tests / PR tests / content-gate 执行 107 套,ci,107,PENDING,PR #63 checks

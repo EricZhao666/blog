@@ -266,7 +266,7 @@ async function assertNoBlankGroups(page) {
     // B5：零引用论文
     await openPaperTarget(s1.page, 'paper-13');
     const b5 = await readPaperLearning(s1.page);
-    check('B5.1 零引用论文显示 0 篇而非虚构关联', b5.state === 'ready' && /站内引用 0 篇/.test(b5.text) && b5.hrefs.length === 0, b5.text.slice(0, 80));
+    check('B5.1 零引用论文显示索引记录 0 篇而非虚构关联', b5.state === 'ready' && /索引记录 0 篇/.test(b5.text) && b5.hrefs.length === 0, b5.text.slice(0, 80));
 
     // B6：搜索与分类切换后按需重建
     await s1.page.evaluate(() => { location.hash = '#/papers'; });
@@ -466,7 +466,7 @@ async function assertNoBlankGroups(page) {
 
     // D7：CACHE_VERSION 按契约递增且仍预缓存索引
     const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    check('D7.1 CACHE_VERSION 递增到本轮版本', /const CACHE_VERSION = '2026-12-14-3'/.test(swText));
+    check('D7.1 CACHE_VERSION 递增到本轮版本', /const CACHE_VERSION = '2026-12-15-1'/.test(swText));
     check('D7.2 SW 仍预缓存 content-links.json', swText.indexOf("'./data/content-links.json'") !== -1);
 
     // ===== F：M3C2-R 目标权威性与降级语义反例 =====
@@ -550,7 +550,7 @@ async function assertNoBlankGroups(page) {
     await openPaperTarget(s1.page, 'paper-13');
     const f2c = await readPaperLearning(s1.page);
     check('F2.4 有效索引下零引用仍为确认的真实零关联',
-      f2c.state === 'ready' && /站内引用 0 篇/.test(f2c.text), f2c.text.slice(0, 80));
+      f2c.state === 'ready' && /索引记录 0 篇/.test(f2c.text), f2c.text.slice(0, 80));
 
     // F3：PR #62 合并提交真实索引（无 labs）
     state.overrides['/data/content-links.json'] = cc62IndexSrc;
@@ -645,6 +645,183 @@ async function assertNoBlankGroups(page) {
     });
     check('F7.1 删除当前文章后实验室理论入口同步消失且无残留死链',
       f7.before.indexOf(f7.victim) !== -1 && f7.after.indexOf(f7.victim) === -1, JSON.stringify(f7));
+
+    // ===== G：M3C2-R2 部分关联降级（D3）与反向索引结构检查（D4） =====
+    // G1：真实 R5 POSTS + 当前索引 —— 仍有 1 条有效文章，但必须降级说明关联不完整
+    state.overrides['/js/data.js'] = r5PostsSrc;
+    const s13 = await newSession(browser, base, {});
+    await openLab(s13.page, 'agv-scheduling');
+    const g1 = await s13.page.evaluate(() => {
+      const sec = document.querySelector('[data-lab-learning]');
+      return {
+        state: sec.getAttribute('data-learning-state'),
+        hidden: sec.hidden,
+        hrefs: Array.from(sec.querySelectorAll('[data-learning-group="theory"] a')).map(a => a.getAttribute('href')),
+        text: sec.innerText.replace(/\s+/g, ' ').trim()
+      };
+    });
+    check('G1.1 部分关联：AGV 保留 1 条有效链接且不隐藏',
+      g1.state === 'degraded' && g1.hidden === false && g1.hrefs.length === 1 &&
+      g1.hrefs[0] === '#/post/robotics-embodied-ai-panorama', JSON.stringify(g1.hrefs));
+    check('G1.2 部分关联：明确说明被过滤的 2 条失效关联',
+      /2 条理论关联/.test(g1.text) && /已过滤/.test(g1.text), g1.text.slice(0, 160));
+    await s13.ctx.close();
+    delete state.overrides['/js/data.js'];
+
+    // G2：版本一致的索引里仍有指向不存在文章的关系 —— 被过滤目标同样触发降级
+    const dropIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content-links.json'), 'utf8'));
+    dropIdx.labs.byLab['agv-scheduling'] = ['post:zzz-removed-article']
+      .concat(dropIdx.labs.byLab['agv-scheduling'] || []);
+    state.overrides['/data/content-links.json'] = JSON.stringify(dropIdx);
+    const s14 = await newSession(browser, base, {});
+    await openLab(s14.page, 'agv-scheduling');
+    const g2 = await s14.page.evaluate(() => {
+      const sec = document.querySelector('[data-lab-learning]');
+      const hrefs = Array.from(sec.querySelectorAll('[data-learning-group="theory"] a')).map(a => a.getAttribute('href'));
+      const ids = new Set(POSTS.map(p => p.id));
+      return {
+        state: sec.getAttribute('data-learning-state'),
+        hrefs,
+        dangling: hrefs.filter(h => !ids.has(h.slice('#/post/'.length))),
+        text: sec.innerText.replace(/\s+/g, ' ').trim()
+      };
+    });
+    check('G2.1 版本一致但存在被过滤目标时同样降级，有效链接全部保留',
+      g2.state === 'degraded' && g2.hrefs.length === 3 && g2.dangling.length === 0 &&
+      /1 条理论关联/.test(g2.text), JSON.stringify(g2.hrefs));
+    await s14.ctx.close();
+    delete state.overrides['/data/content-links.json'];
+
+    // G3：byTarget 整体缺失 —— 有引用的论文也不得降格成「0 篇」
+    const noTargetIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content-links.json'), 'utf8'));
+    delete noTargetIdx.byTarget;
+    state.overrides['/data/content-links.json'] = JSON.stringify(noTargetIdx);
+    const s15 = await newSession(browser, base, {});
+    await openPaperTarget(s15.page, 'paper-74');
+    const g3 = await readPaperLearning(s15.page);
+    check('G3.1 byTarget 缺失时返回无法确认而不是零引用',
+      g3.state === 'degraded' && /无法确认/.test(g3.text) && !/0 篇/.test(g3.text), g3.text.slice(0, 120));
+    await s15.ctx.close();
+    delete state.overrides['/data/content-links.json'];
+
+    // G4：byTarget 键存在但不是数组 —— 结构损坏同样不得当作 0
+    const badTargetIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content-links.json'), 'utf8'));
+    badTargetIdx.byTarget['paper:paper-74'] = 'oops';
+    state.overrides['/data/content-links.json'] = JSON.stringify(badTargetIdx);
+    const s16 = await newSession(browser, base, {});
+    await openPaperTarget(s16.page, 'paper-74');
+    const g4 = await readPaperLearning(s16.page);
+    check('G4.1 byTarget 结构损坏时返回无法确认而不是零引用',
+      g4.state === 'degraded' && /无法确认/.test(g4.text) && !/0 篇/.test(g4.text), g4.text.slice(0, 120));
+    await s16.ctx.close();
+    delete state.overrides['/data/content-links.json'];
+
+    // G5：部分引用失效 —— 保留有效链接并降级说明
+    const partialIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content-links.json'), 'utf8'));
+    partialIdx.byTarget['paper:paper-74'] = ['post:zzz-removed-article']
+      .concat(partialIdx.byTarget['paper:paper-74']);
+    state.overrides['/data/content-links.json'] = JSON.stringify(partialIdx);
+    const s17 = await newSession(browser, base, {});
+    await openPaperTarget(s17.page, 'paper-74');
+    const g5 = await readPaperLearning(s17.page);
+    check('G5.1 部分引用失效时保留 5 条有效链接并标记降级',
+      g5.state === 'degraded' && g5.hrefs.length === 5 &&
+      /1 条引用/.test(g5.text) && /已过滤/.test(g5.text), g5.text.slice(0, 140));
+    await s17.ctx.close();
+    delete state.overrides['/data/content-links.json'];
+
+    // G6：结构有效、版本一致时的正向对照 —— 关联完整就是 ready
+    const s18 = await newSession(browser, base, {});
+    await openPaperTarget(s18.page, 'paper-74');
+    const g6 = await readPaperLearning(s18.page);
+    check('G6.1 有效索引下引用完整时保持 ready 且无降级文案',
+      g6.state === 'ready' && g6.hrefs.length === 5 && !/已过滤/.test(g6.text), g6.text.slice(0, 120));
+    await s18.ctx.close();
+
+    // ===== H：M3C2-R2 D5 论文反向引用与当前正文一致 =====
+    const MUTATE_POST = 'robot-inverse-kinematics-jacobian-singularity';
+    const mutateBody = (page, mode) => page.evaluate(({ id, mode }) => {
+      const body = document.querySelector('.article-detail-body');
+      const sel = 'a[href^="#/papers?kind=paper&target="]';
+      if (mode === 'drop-gosselin') {
+        body.querySelectorAll(sel).forEach(a => {
+          if (a.getAttribute('href').indexOf('pub-gosselin-angeles-singularity-1990') !== -1) a.remove();
+        });
+      } else if (mode === 'add-13') {
+        const p = document.createElement('p');
+        const a = document.createElement('a');
+        a.setAttribute('href', '#/papers?kind=paper&target=paper-13');
+        a.textContent = '新增引用 paper-13';
+        p.appendChild(a);
+        body.appendChild(p);
+      }
+      const rec = recordBodyReferences(id, body);
+      return { papers: Object.keys(rec.papers) };
+    }, { id: MUTATE_POST, mode });
+
+    const s19 = await newSession(browser, base, {});
+    await openPost(s19.page, MUTATE_POST);
+    // H0：正文已核对 —— 索引里唯一的引用文章被标为正文显式引用
+    await openPaperTarget(s19.page, 'pub-gosselin-angeles-singularity-1990');
+    const h0 = await readPaperLearning(s19.page);
+    check('H0.1 正文已核对的引用标记为正文显式引用',
+      h0.state === 'ready' && h0.hrefs.length === 1 &&
+      h0.hrefs[0] === '#/post/' + MUTATE_POST && /正文显式引用/.test(h0.text), h0.text.slice(0, 120));
+
+    // H1：同 ID 正文删除引用 —— 论文反向区同步移除旧索引关系
+    await openPost(s19.page, MUTATE_POST);
+    const h1rec = await mutateBody(s19.page, 'drop-gosselin');
+    await openPaperTarget(s19.page, 'pub-gosselin-angeles-singularity-1990');
+    const h1 = await readPaperLearning(s19.page);
+    check('H1.1 正文删除引用后论文反向区不再输出该文章',
+      h1rec.papers.indexOf('pub-gosselin-angeles-singularity-1990') === -1 &&
+      h1.hrefs.length === 0 && h1.state === 'degraded', JSON.stringify(h1rec));
+    check('H1.2 删除后明确说明按正文移除且不谎称 0 篇',
+      /已按正文移除/.test(h1.text) && !/索引记录 0 篇/.test(h1.text), h1.text.slice(0, 120));
+
+    // H2：同 ID 正文新增引用 —— 论文页可以找到该文章
+    await openPost(s19.page, MUTATE_POST);
+    const h2rec = await mutateBody(s19.page, 'add-13');
+    await openPaperTarget(s19.page, 'paper-13');
+    const h2 = await readPaperLearning(s19.page);
+    check('H2.1 正文新增引用后论文页能找到该文章',
+      h2rec.papers.indexOf('paper-13') !== -1 && h2.hrefs.length === 1 &&
+      h2.hrefs[0] === '#/post/' + MUTATE_POST, JSON.stringify(h2.hrefs));
+    check('H2.2 新增引用标记正文显式引用并说明已按正文补充',
+      /正文显式引用/.test(h2.text) && /补充 1 条引用/.test(h2.text), h2.text.slice(0, 140));
+
+    // H4：同一文章重新加载后记录覆盖旧值（新增引用随原正文恢复而消失）
+    await openPost(s19.page, MUTATE_POST);
+    const h4rec = await s19.page.evaluate(id => ({
+      papers: Object.keys(_bodyRefRecords[id].papers || {})
+    }), MUTATE_POST);
+    await openPaperTarget(s19.page, 'paper-13');
+    const h4 = await readPaperLearning(s19.page);
+    check('H4.1 重新核对正文后旧新增引用被覆盖移除',
+      h4rec.papers.indexOf('paper-13') === -1 && h4rec.papers.length === 2 &&
+      h4.hrefs.length === 0 && /索引记录 0 篇/.test(h4.text), JSON.stringify(h4rec.papers));
+    await s19.ctx.close();
+
+    // H3：未核对正文的关联只能标为索引记录
+    const s20 = await newSession(browser, base, {});
+    await openPaperTarget(s20.page, 'paper-74');
+    const h3 = await readPaperLearning(s20.page);
+    const h3metas = await s20.page.evaluate(() =>
+      Array.from(document.querySelectorAll('.paper-learning-links .paper-learning-meta')).map(x => x.textContent.trim()));
+    check('H3.1 未核对正文的引用标注为索引记录',
+      h3metas.length === 5 && h3metas.every(m => m === '索引记录') &&
+      /尚未核对正文/.test(h3.text) && h3.state === 'ready', h3metas.join(','));
+    await s20.ctx.close();
+
+    // H5：索引不可用时与真实零记录可明确区分
+    state.faults['/data/content-links.json'] = 'abort';
+    const s21 = await newSession(browser, base, {});
+    await openPaperTarget(s21.page, 'paper-13');
+    const h5 = await readPaperLearning(s21.page);
+    check('H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇',
+      h5.state === 'degraded' && /无法确认/.test(h5.text) && !/索引记录 0 篇/.test(h5.text), h5.text.slice(0, 120));
+    await s21.ctx.close();
+    delete state.faults['/data/content-links.json'];
 
     // E1：移动端 390px 无横向溢出
     const s2 = await newSession(browser, base, { viewport: { width: 390, height: 844 } });
