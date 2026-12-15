@@ -1,0 +1,82 @@
+{
+  "stage": "M3C-2",
+  "baseline": "docs/maintenance/m3c1-search-best-match/search-eval-after-m3c1r.json",
+  "after": "docs/maintenance/m3c2-learning-connections/search-eval-after-m3c2.json",
+  "queries": 58,
+  "internalRankChanges": [],
+  "uiRankChanges": [],
+  "domRankChanges": [],
+  "internalOverall": {
+    "count": 56,
+    "top1": 0.8929,
+    "top3": 0.9821,
+    "top5": 1
+  },
+  "uiOverall": {
+    "count": 56,
+    "top1": 0.6607,
+    "top3": 0.8571,
+    "top5": 0.9286
+  },
+  "domOverall": {
+    "default": {
+      "count": 56,
+      "top1": 0.8929,
+      "top3": 0.9286,
+      "top5": 0.9821
+    },
+    "viewport": {
+      "count": 56,
+      "top1": 0.8929,
+      "top3": 0.9286,
+      "top5": 0.9821
+    },
+    "expanded": {
+      "count": 56,
+      "top1": 0.8929,
+      "top3": 0.9286,
+      "top5": 0.9821
+    },
+    "viewportNotVisible": [
+      "q39"
+    ]
+  },
+  "noResult": {
+    "before": {
+      "count": 2,
+      "passed": 2,
+      "rows": [
+        {
+          "id": "q57",
+          "query": "量子退火芯片封装",
+          "status": "empty-ok",
+          "total": 0
+        },
+        {
+          "id": "q58",
+          "query": "母猪产后护理",
+          "status": "empty-ok",
+          "total": 0
+        }
+      ]
+    },
+    "after": {
+      "count": 2,
+      "passed": 2,
+      "rows": [
+        {
+          "id": "q57",
+          "query": "量子退火芯片封装",
+          "status": "empty-ok",
+          "total": 0
+        },
+        {
+          "id": "q58",
+          "query": "母猪产后护理",
+          "status": "empty-ok",
+          "total": 0
+        }
+      ]
+    }
+  }
+}

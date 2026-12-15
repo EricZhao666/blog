@@ -1926,6 +1926,227 @@ html.lightbox-open { overflow: hidden; }
   overflow-y: auto;
 }
 
+/* M3C-2：论文反向学习入口。区域是卡片的兄弟节点，视觉上仍与展开卡片连成一体；
+   默认隐藏，只有展开时才按需创建/填充。 */
+.paper-learning-links {
+  margin: -8px 0 12px;
+  padding: 12px 20px 14px;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--color-bg-soft);
+}
+
+.paper-learning-links[hidden] { display: none; }
+
+.paper-learning-inner { display: grid; gap: 8px; }
+
+.paper-learning-title {
+  margin: 0;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.paper-learning-count {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: .68rem;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.paper-learning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.paper-learning-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.paper-learning-list a {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.paper-learning-list a:hover { color: var(--color-primary); text-decoration: underline; }
+.paper-learning-list a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 3px; }
+
+.paper-learning-meta,
+.learning-resource-meta {
+  font-size: .7rem;
+  color: var(--color-text-muted);
+}
+
+.paper-learning-empty,
+.paper-learning-loading,
+.paper-learning-degraded {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.paper-learning-degraded { color: var(--color-warning); }
+
+/* M3C2-R2 D5：索引来源说明（不是正文已验证的引用） */
+.paper-learning-note {
+  margin: 6px 0 0;
+  font-size: .7rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* M3C-2：文章学习资源区（正文显式引用 / 实验室 / 系列 / 路线） */
+.learning-resources {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.learning-resources[hidden] { display: none; }
+
+.learning-resources-head { margin-bottom: 12px; }
+
+.learning-resources-title {
+  margin: 0 0 5px;
+  font-size: .98rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.learning-resources-hint {
+  margin: 0;
+  font-size: .74rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.learning-resource-group { margin-top: 16px; }
+.learning-resource-group:first-of-type { margin-top: 0; }
+
+.learning-resource-group h3 {
+  margin: 0 0 8px;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.learning-resource-count {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: .66rem;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+.learning-resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.learning-resource-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.learning-resource-item a,
+.learning-resource-single a {
+  font-size: .81rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.learning-resource-item a:hover,
+.learning-resource-single a:hover { color: var(--color-primary); text-decoration: underline; }
+
+.learning-resource-item a:focus-visible,
+.learning-resource-single a:focus-visible,
+.learning-resources-footer a:focus-visible,
+.learning-resource-more summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.learning-resource-single {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.learning-resource-more { margin-top: 6px; }
+.learning-resource-more summary {
+  cursor: pointer;
+  font-size: .74rem;
+  color: var(--color-text-secondary);
+  padding: 2px 0;
+}
+.learning-resource-more summary:hover { color: var(--color-primary); }
+
+.learning-resources-footer { margin: 14px 0 0; font-size: .76rem; }
+.learning-resources-footer a { color: var(--color-text-secondary); text-decoration: none; }
+.learning-resources-footer a:hover { color: var(--color-primary); text-decoration: underline; }
+
+/* M3C-2：实验室页顶部学习导航；不改变演示本体与数值计算。 */
+.lab-learning {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-soft);
+}
+.lab-learning[hidden] { display: none; }
+.lab-learning .learning-resources-head { margin-bottom: 8px; }
+.lab-learning .learning-resources-title { font-size: .9rem; }
+.learning-resources-degraded {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--color-warning);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .paper-learning-links { padding: 10px 12px 12px; }
+  .learning-resource-item,
+  .learning-resource-single { padding: 7px 8px; }
+  .lab-learning { padding: 12px; }
+}
+
 /* ============================================
    深链目标（Batch 7B-2）
    ============================================

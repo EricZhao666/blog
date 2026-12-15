@@ -132,7 +132,7 @@ GROUPS = {
     'browser': [
         'browser', 'sw-consistency', 'sw-upgrade', 'mobile-notes', 'course-seo',
         'papers-deeplink', 'editor-ux', 'editor-history', 'search-ux',
-        'search-interaction', 'search-discovery', 'search-best-match', 'reading-experience', 'image-lightbox',
+        'search-interaction', 'search-discovery', 'search-best-match', 'learning-connections', 'reading-experience', 'image-lightbox',
         'ui-refresh', 'performance-accessibility', 'robot-kinematics', 'pid-control',
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
         'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
@@ -280,6 +280,8 @@ TESTS = [
      'desc': 'M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时'},
     {'name': 'search-best-match', 'file': 'tests/browser/search-best-match.spec.js', 'kind': 'browser',
      'desc': 'M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）'},
+    {'name': 'learning-connections', 'file': 'tests/browser/learning-connections.spec.js', 'kind': 'browser',
+     'desc': 'M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）'},
     {'name': 'reading-experience', 'file': 'tests/browser/reading-experience.spec.js', 'kind': 'browser',
      'desc': 'B8D1：真实 Chromium 下目录/进度/复制/移动端/动态高度/深链与 SW'},
     {'name': 'image-lightbox', 'file': 'tests/browser/image-lightbox.spec.js', 'kind': 'browser',

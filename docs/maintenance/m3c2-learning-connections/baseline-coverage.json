@@ -1,0 +1,1472 @@
+{
+  "schemaVersion": 1,
+  "stage": "M3C-2",
+  "baselineSha": "cc2908e4e60c33bd6920837b9f8c54956f1ad925",
+  "generatedAt": "2026-12-14T05:32:10.345Z",
+  "sources": [
+    "js/data.js",
+    "data/posts/*.md",
+    "data/content-links.json",
+    "js/tech-navigation.js"
+  ],
+  "counts": {
+    "posts": 90,
+    "papers": 212,
+    "labLinks": 36,
+    "labDefinitions": 9,
+    "routes": 3
+  },
+  "labs": {
+    "robot-2r": {
+      "slug": "robot-2r",
+      "title": "二连杆机器人运动学",
+      "concept": "平面 2R 机械臂正逆运动学、肘上/肘下分支与工作空间",
+      "href": "#/lab/robot-2r",
+      "articles": [
+        {
+          "id": "robot-software-engineering-panorama",
+          "title": "机器人软件工程技术全景与系统架构"
+        },
+        {
+          "id": "robot-motion-planning-control-panorama",
+          "title": "机器人运动规划与控制技术全景"
+        },
+        {
+          "id": "robot-motion-planning-control-case",
+          "title": "从目标位姿到机器人执行的端到端规划控制案例"
+        },
+        {
+          "id": "robot-inverse-kinematics-jacobian-singularity",
+          "title": "机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制"
+        },
+        {
+          "id": "robot-policy-learning-roadmap",
+          "title": "机器人策略学习技术全景与学习路线"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "visual-grasping-graspnet-anygrasp-hand-eye",
+          "title": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "title": "机器人基础与运动控制路线",
+          "stage": 1,
+          "stageTitle": "空间描述与运动学"
+        },
+        {
+          "route": "industrial",
+          "title": "工业机器人与智能制造工程路线",
+          "stage": 1,
+          "stageTitle": "工作站与产线集成"
+        }
+      ]
+    },
+    "pid-control": {
+      "slug": "pid-control",
+      "title": "PID 控制系统",
+      "concept": "P/PI/PID 阶跃响应、饱和与积分抗饱和、时域指标",
+      "href": "#/lab/pid-control",
+      "articles": [
+        {
+          "id": "industrial-ai-closed-loop-process-optimization",
+          "title": "工业 AI 生产闭环控制与优化"
+        },
+        {
+          "id": "plc-state-machine-industrial-control",
+          "title": "PLC、状态机与工业控制系统"
+        },
+        {
+          "id": "robot-motion-planning-control-panorama",
+          "title": "机器人运动规划与控制技术全景"
+        },
+        {
+          "id": "robot-motion-planning-control-case",
+          "title": "从目标位姿到机器人执行的端到端规划控制案例"
+        },
+        {
+          "id": "robot-joint-servo-disturbance-compensation",
+          "title": "机器人关节伺服、PID、前馈、计算力矩控制与扰动补偿"
+        },
+        {
+          "id": "ppo-sac-robot-reinforcement-learning",
+          "title": "PPO、SAC 与机器人强化学习"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "title": "机器人基础与运动控制路线",
+          "stage": 3,
+          "stageTitle": "轨迹生成与跟踪控制"
+        },
+        {
+          "route": "industrial",
+          "title": "工业机器人与智能制造工程路线",
+          "stage": 2,
+          "stageTitle": "控制、通信与视觉"
+        }
+      ]
+    },
+    "oee-analysis": {
+      "slug": "oee-analysis",
+      "title": "OEE 生产效率分析",
+      "concept": "A/P/Q 统一口径、时间损失分解与改善情景",
+      "href": "#/lab/oee-analysis",
+      "articles": [
+        {
+          "id": "industrial-robot-smart-manufacturing-panorama",
+          "title": "工业机器人与智能制造技术全景"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "evaluating-vla-benchmarks-generalization-real-robot",
+          "title": "如何正确评价VLA：Benchmark、泛化与真实机器人验证"
+        }
+      ],
+      "routes": [
+        {
+          "route": "industrial",
+          "title": "工业机器人与智能制造工程路线",
+          "stage": 5,
+          "stageTitle": "闭环优化与综合案例"
+        }
+      ]
+    },
+    "spc-analysis": {
+      "slug": "spc-analysis",
+      "title": "SPC 统计过程控制",
+      "concept": "I-MR 控制图、异常规则、Cp/Cpk/Pp/Ppk",
+      "href": "#/lab/spc-analysis",
+      "articles": [
+        {
+          "id": "industrial-ai-defect-detection-quality-prediction",
+          "title": "工业 AI 缺陷检测、异常检测与质量预测"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "evaluating-vla-benchmarks-generalization-real-robot",
+          "title": "如何正确评价VLA：Benchmark、泛化与真实机器人验证"
+        }
+      ],
+      "routes": [
+        {
+          "route": "industrial",
+          "title": "工业机器人与智能制造工程路线",
+          "stage": 3,
+          "stageTitle": "质量与设备健康"
+        }
+      ]
+    },
+    "kalman-filter": {
+      "slug": "kalman-filter",
+      "title": "卡尔曼滤波与传感器融合",
+      "concept": "预测/更新、增益与协方差、位置/速度融合",
+      "href": "#/lab/kalman-filter",
+      "articles": [
+        {
+          "id": "equipment-health-fault-diagnosis-predictive-maintenance",
+          "title": "设备健康管理、故障诊断与预测性维护"
+        },
+        {
+          "id": "sim-to-real-randomization-system-identification",
+          "title": "Sim-to-Real 的域随机化与系统辨识"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "orb-slam3-vins-mono-visual-inertial",
+          "title": "ORB-SLAM3、VINS-Mono与视觉惯性定位"
+        },
+        {
+          "id": "fast-lio2-vs-lio-sam-math-architecture",
+          "title": "FAST-LIO2与LIO-SAM的数学及系统架构对比"
+        },
+        {
+          "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+          "title": "LVI-SAM与FAST-LIVO2：多传感器紧耦合"
+        },
+        {
+          "id": "slam-overview-filtering-to-graph",
+          "title": "SLAM技术全景：从滤波到图优化"
+        }
+      ],
+      "routes": []
+    },
+    "path-planning": {
+      "slug": "path-planning",
+      "title": "A* 与 Dijkstra 路径规划",
+      "concept": "栅格地图、四/八邻域、搜索过程与算法对比",
+      "href": "#/lab/path-planning",
+      "articles": [
+        {
+          "id": "nav2-behavior-tree-navigation",
+          "title": "Nav2、行为树、移动机器人定位导航与任务执行"
+        },
+        {
+          "id": "robot-software-engineering-panorama",
+          "title": "机器人软件工程技术全景与系统架构"
+        },
+        {
+          "id": "robot-sampling-based-motion-planning",
+          "title": "PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法"
+        },
+        {
+          "id": "robot-motion-planning-control-panorama",
+          "title": "机器人运动规划与控制技术全景"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "title": "机器人基础与运动控制路线",
+          "stage": 2,
+          "stageTitle": "刚体动力学与运动规划"
+        }
+      ]
+    },
+    "motion-profile": {
+      "slug": "motion-profile",
+      "title": "梯形与 S 曲线运动轨迹规划",
+      "concept": "三段梯形、七段 S 曲线、jerk 约束与终点残差",
+      "href": "#/lab/motion-profile",
+      "articles": [
+        {
+          "id": "robot-trajectory-time-parameterization",
+          "title": "机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束"
+        },
+        {
+          "id": "robot-motion-planning-control-panorama",
+          "title": "机器人运动规划与控制技术全景"
+        },
+        {
+          "id": "act-cvae-action-chunking",
+          "title": "ACT 的 CVAE、动作分块与时序集成"
+        },
+        {
+          "id": "robot-policy-inference-deployment",
+          "title": "机器人策略实时推理、部署与失效检测"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "action-generation-act-diffusion-flow",
+          "title": "ACT、Diffusion Policy与Flow Matching动作生成原理"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "title": "机器人基础与运动控制路线",
+          "stage": 3,
+          "stageTitle": "轨迹生成与跟踪控制"
+        }
+      ]
+    },
+    "agv-scheduling": {
+      "slug": "agv-scheduling",
+      "title": "AGV/RGV 动态调度",
+      "concept": "有限载具池、站台互斥与调度策略对照",
+      "href": "#/lab/agv-scheduling",
+      "articles": [
+        {
+          "id": "production-scheduling-resource-allocation",
+          "title": "生产调度、资源分配与组合优化"
+        },
+        {
+          "id": "agv-amr-factory-logistics",
+          "title": "AGV、AMR 与工厂智能物流"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        }
+      ],
+      "routes": [
+        {
+          "route": "industrial",
+          "title": "工业机器人与智能制造工程路线",
+          "stage": 4,
+          "stageTitle": "物流、调度与数字孪生"
+        }
+      ]
+    },
+    "hand-eye-calibration": {
+      "slug": "hand-eye-calibration",
+      "title": "手眼标定与三维坐标变换",
+      "concept": "Eye-in-Hand / Eye-to-Hand、AX=XB 与可观测性",
+      "href": "#/lab/hand-eye-calibration",
+      "articles": [
+        {
+          "id": "industrial-machine-vision-calibration-inspection",
+          "title": "工业机器视觉、标定与精密检测"
+        },
+        {
+          "id": "robot-workstation-end-effector-line-integration",
+          "title": "工业机器人工作站、末端执行器与产线集成"
+        },
+        {
+          "id": "robot-lie-groups-se3-kinematics",
+          "title": "SO(3)、SE(3)、李群李代数与机器人空间运动学"
+        },
+        {
+          "id": "robot-teleoperation-demonstration-pipeline",
+          "title": "机器人遥操作、示教数据采集与数据处理"
+        },
+        {
+          "id": "robot-visual-grasping-ur5-system-design",
+          "title": "视觉抓取系统工程实践：UR5、固定相机与闭环执行"
+        },
+        {
+          "id": "camera-model-calibration-geometry",
+          "title": "相机模型、畸变与标定的数学原理"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+          "title": "LVI-SAM与FAST-LIVO2：多传感器紧耦合"
+        },
+        {
+          "id": "visual-grasping-graspnet-anygrasp-hand-eye",
+          "title": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定"
+        },
+        {
+          "id": "robot-grasping-survey",
+          "title": "机械臂抓取技术：从解析法到学习方法"
+        }
+      ],
+      "routes": []
+    }
+  },
+  "routes": [
+    {
+      "slug": "fundamentals",
+      "code": "路线 A",
+      "title": "机器人基础与运动控制路线",
+      "intro": [
+        "robot-motion-planning-control-panorama"
+      ],
+      "stages": [
+        {
+          "index": 1,
+          "title": "空间描述与运动学",
+          "articles": [
+            "robot-lie-groups-se3-kinematics",
+            "robot-inverse-kinematics-jacobian-singularity"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/robot-2r",
+              "label": "二连杆运动学实验室"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "刚体动力学与运动规划",
+          "articles": [
+            "robot-rigid-body-dynamics-algorithms",
+            "robot-sampling-based-motion-planning",
+            "robot-optimization-based-motion-planning",
+            "robot-collision-detection-realtime-planning"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/path-planning",
+              "label": "A*/Dijkstra 路径规划实验室"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "轨迹生成与跟踪控制",
+          "articles": [
+            "robot-trajectory-time-parameterization",
+            "robot-joint-servo-disturbance-compensation",
+            "robot-lqr-ilqr-ddp-mpc",
+            "robot-operational-space-impedance-control"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/motion-profile",
+              "label": "梯形/S 曲线轨迹实验室"
+            },
+            {
+              "href": "#/lab/pid-control",
+              "label": "PID 控制实验室"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "端到端规划控制案例",
+          "articles": [
+            "robot-motion-planning-control-case"
+          ],
+          "labs": []
+        }
+      ],
+      "cases": [
+        "robot-motion-planning-control-case"
+      ]
+    },
+    {
+      "slug": "embodied-learning",
+      "code": "路线 B",
+      "title": "具身智能与机器人学习路线",
+      "intro": [
+        "robot-policy-learning-roadmap"
+      ],
+      "stages": [
+        {
+          "index": 1,
+          "title": "具身智能全景与 VLA 架构",
+          "articles": [
+            "robotics-embodied-ai-panorama",
+            "vla-evolution-rt1-to-pi07",
+            "vla-architecture-vision-llm-action-head",
+            "world-models-and-world-action-models"
+          ],
+          "labs": []
+        },
+        {
+          "index": 2,
+          "title": "示教数据管线",
+          "articles": [
+            "robot-training-data-oxe-droid-lerobot",
+            "robot-teleoperation-demonstration-pipeline"
+          ],
+          "labs": []
+        },
+        {
+          "index": 3,
+          "title": "模仿学习与动作生成",
+          "articles": [
+            "action-generation-act-diffusion-flow",
+            "behavior-cloning-dagger-imitation",
+            "act-cvae-action-chunking",
+            "diffusion-policy-training",
+            "flow-matching-robot-actions"
+          ],
+          "labs": []
+        },
+        {
+          "index": 4,
+          "title": "强化学习与离线 RL",
+          "articles": [
+            "rl-from-mdp-to-ppo",
+            "ppo-sac-robot-reinforcement-learning",
+            "iql-cql-offline-robot-rl",
+            "rl-robot-control"
+          ],
+          "labs": []
+        },
+        {
+          "index": 5,
+          "title": "VLA 训练、Sim-to-Real 与部署",
+          "articles": [
+            "vla-pretraining-posttraining-finetuning",
+            "sim-to-real-randomization-system-identification",
+            "robot-policy-inference-deployment",
+            "evaluating-vla-benchmarks-generalization-real-robot"
+          ],
+          "labs": []
+        },
+        {
+          "index": 6,
+          "title": "端到端学习案例",
+          "articles": [
+            "robot-learning-end-to-end-case"
+          ],
+          "labs": []
+        }
+      ],
+      "cases": [
+        "robot-learning-end-to-end-case"
+      ]
+    },
+    {
+      "slug": "industrial",
+      "code": "路线 C",
+      "title": "工业机器人与智能制造工程路线",
+      "intro": [
+        "industrial-robot-smart-manufacturing-panorama"
+      ],
+      "stages": [
+        {
+          "index": 1,
+          "title": "工作站与产线集成",
+          "articles": [
+            "industrial-robot-smart-manufacturing-panorama",
+            "robot-workstation-end-effector-line-integration",
+            "robot-visual-grasping-ur5-system-design"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/robot-2r",
+              "label": "二连杆运动学实验室"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "title": "控制、通信与视觉",
+          "articles": [
+            "plc-state-machine-industrial-control",
+            "industrial-protocols-it-ot-convergence",
+            "industrial-machine-vision-calibration-inspection",
+            "ros2-dds-qos-communication"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/pid-control",
+              "label": "PID 控制实验室"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "title": "质量与设备健康",
+          "articles": [
+            "industrial-ai-defect-detection-quality-prediction",
+            "equipment-health-fault-diagnosis-predictive-maintenance",
+            "object-detection-yolo-to-grounding-dino"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/spc-analysis",
+              "label": "SPC 过程控制实验室"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "title": "物流、调度与数字孪生",
+          "articles": [
+            "agv-amr-factory-logistics",
+            "production-scheduling-resource-allocation",
+            "industrial-digital-twin-discrete-event-simulation"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/agv-scheduling",
+              "label": "AGV/RGV 调度实验室"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "title": "闭环优化与综合案例",
+          "articles": [
+            "industrial-ai-closed-loop-process-optimization",
+            "smart-manufacturing-joint-simulation-case"
+          ],
+          "labs": [
+            {
+              "href": "#/lab/oee-analysis",
+              "label": "OEE 生产效率实验室"
+            }
+          ]
+        }
+      ],
+      "cases": [
+        "smart-manufacturing-joint-simulation-case"
+      ]
+    }
+  ],
+  "representativePaths": [
+    {
+      "id": "P01",
+      "kind": "article",
+      "target": "robot-inverse-kinematics-jacobian-singularity",
+      "focus": "文章 → 二连杆实验室",
+      "expected": "article_lab",
+      "title": "机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制",
+      "series": "机器人运动规划与控制系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-gosselin-angeles-singularity-1990",
+          "title": "Singularity analysis of closed-loop kinematic chains"
+        },
+        {
+          "key": "paper:pub-wampler-dls-1986",
+          "title": "Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "robot-2r",
+          "title": "二连杆机器人运动学",
+          "href": "#/lab/robot-2r"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "code": "路线 A",
+          "title": "机器人基础与运动控制路线",
+          "label": "阶段 1 · 空间描述与运动学",
+          "stage": 1
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P02",
+      "kind": "article",
+      "target": "robot-sampling-based-motion-planning",
+      "focus": "文章 → 路径规划实验室",
+      "expected": "article_lab",
+      "title": "PRM、RRT、RRT* 与 BIT* 等采样式运动规划算法",
+      "series": "机器人运动规划与控制系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-gammell-bit-star-2015",
+          "title": "Batch Informed Trees (BIT*): Sampling-based optimal planning via the heuristically guided search of implicit random geometric graphs"
+        },
+        {
+          "key": "paper:pub-gammell-informed-rrt-star-2014",
+          "title": "Informed RRT*: Optimal Sampling-based Path Planning Focused via Direct Sampling of an Admissible Ellipsoidal Heuristic"
+        },
+        {
+          "key": "paper:pub-janson-fmt-star-2015",
+          "title": "Fast marching tree: A fast marching sampling-based method for optimal motion planning in many dimensions"
+        },
+        {
+          "key": "paper:pub-kavraki-prm-1996",
+          "title": "Probabilistic roadmaps for path planning in high-dimensional configuration spaces"
+        },
+        {
+          "key": "paper:pub-kuffner-rrt-connect-2000",
+          "title": "RRT-connect: An efficient approach to single-query path planning"
+        },
+        {
+          "key": "paper:pub-lavalle-kuffner-rrt-1999",
+          "title": "Randomized kinodynamic planning"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "path-planning",
+          "title": "A* 与 Dijkstra 路径规划",
+          "href": "#/lab/path-planning"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "code": "路线 A",
+          "title": "机器人基础与运动控制路线",
+          "label": "阶段 2 · 刚体动力学与运动规划",
+          "stage": 2
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P03",
+      "kind": "article",
+      "target": "robot-trajectory-time-parameterization",
+      "focus": "文章 → 轨迹实验室",
+      "expected": "article_lab",
+      "title": "机器人轨迹时间参数化、TOPP-RA、Ruckig 与速度、加速度、Jerk 约束",
+      "series": "机器人运动规划与控制系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-berscheid-ruckig-2021",
+          "title": "Jerk-limited Real-time Trajectory Generation with Arbitrary Target States"
+        },
+        {
+          "key": "paper:pub-bobrow-topp-1985",
+          "title": "Time-Optimal Control of Robotic Manipulators Along Specified Paths"
+        },
+        {
+          "key": "paper:pub-pham-toppra-2014",
+          "title": "A General, Fast, and Robust Implementation of the Time-Optimal Path Parameterization Algorithm"
+        },
+        {
+          "key": "paper:pub-pham-toppra-reachability-2018",
+          "title": "A New Approach to Time-Optimal Path Parameterization Based on Reachability Analysis"
+        },
+        {
+          "key": "paper:pub-shin-mckay-topp-1985",
+          "title": "Minimum-time control of robotic manipulators with geometric path constraints"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "motion-profile",
+          "title": "梯形与 S 曲线运动轨迹规划",
+          "href": "#/lab/motion-profile"
+        }
+      ],
+      "routes": [
+        {
+          "route": "fundamentals",
+          "code": "路线 A",
+          "title": "机器人基础与运动控制路线",
+          "label": "阶段 3 · 轨迹生成与跟踪控制",
+          "stage": 3
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P04",
+      "kind": "article",
+      "target": "robotics-embodied-ai-panorama",
+      "focus": "文章 → 路线 B 上下文",
+      "expected": "article_route",
+      "title": "机器人技术全景：从传统控制到具身智能",
+      "series": "机器人与具身智能系列",
+      "citedPapers": [
+        {
+          "key": "paper:paper-38",
+          "title": "FAST-LIO2: Fast Direct LiDAR-inertial Odometry"
+        },
+        {
+          "key": "paper:paper-74",
+          "title": "OpenVLA: An Open-Source Vision-Language-Action Model"
+        },
+        {
+          "key": "paper:pub-act-aloha-2023",
+          "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware"
+        },
+        {
+          "key": "paper:pub-anygrasp-2023",
+          "title": "AnyGrasp: Robust and Efficient Grasp Perception in Spatial and Temporal Domains"
+        },
+        {
+          "key": "paper:pub-diffusion-policy-2023",
+          "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+        },
+        {
+          "key": "paper:pub-droid-2024",
+          "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset"
+        },
+        {
+          "key": "paper:pub-droid-slam-2021",
+          "title": "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras"
+        },
+        {
+          "key": "paper:pub-fast-livo2-2024",
+          "title": "FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry"
+        },
+        {
+          "key": "paper:pub-graspnet-1b-2020",
+          "title": "GraspNet-1Billion: A Large-Scale Benchmark for General Object Grasping"
+        },
+        {
+          "key": "paper:pub-groot-n1-2025",
+          "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots"
+        },
+        {
+          "key": "paper:pub-libero-2023",
+          "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning"
+        },
+        {
+          "key": "paper:pub-lio-sam-2020",
+          "title": "LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping"
+        },
+        {
+          "key": "paper:pub-lvi-sam-2021",
+          "title": "LVI-SAM: Tightly-coupled Lidar-Visual-Inertial Odometry via Smoothing and Mapping"
+        },
+        {
+          "key": "paper:pub-mast3r-slam-2024",
+          "title": "MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors"
+        },
+        {
+          "key": "paper:pub-octo-2024",
+          "title": "Octo: An Open-Source Generalist Robot Policy"
+        },
+        {
+          "key": "paper:pub-open-x-embodiment-2023",
+          "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models"
+        },
+        {
+          "key": "paper:pub-openvla-oft-2025",
+          "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success"
+        },
+        {
+          "key": "paper:pub-orb-slam3-2020",
+          "title": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM"
+        },
+        {
+          "key": "paper:pub-pi0-2024",
+          "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control"
+        },
+        {
+          "key": "paper:pub-pi05-2025",
+          "title": "π₀.₅: a Vision-Language-Action Model with Open-World Generalization"
+        },
+        {
+          "key": "paper:pub-rdt1b-2024",
+          "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation"
+        },
+        {
+          "key": "paper:pub-smolvla-2025",
+          "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics"
+        },
+        {
+          "key": "paper:pub-vggt-slam-2025",
+          "title": "VGGT-SLAM: Dense RGB SLAM Optimized on the SL(4) Manifold"
+        },
+        {
+          "key": "paper:pub-vggt-slam2-2026",
+          "title": "VGGT-SLAM 2.0: Real-time Dense Feed-forward Scene Reconstruction"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "kalman-filter",
+          "title": "卡尔曼滤波与传感器融合",
+          "href": "#/lab/kalman-filter"
+        },
+        {
+          "slug": "hand-eye-calibration",
+          "title": "手眼标定与三维坐标变换",
+          "href": "#/lab/hand-eye-calibration"
+        },
+        {
+          "slug": "robot-2r",
+          "title": "二连杆机器人运动学",
+          "href": "#/lab/robot-2r"
+        },
+        {
+          "slug": "pid-control",
+          "title": "PID 控制系统",
+          "href": "#/lab/pid-control"
+        },
+        {
+          "slug": "path-planning",
+          "title": "A* 与 Dijkstra 路径规划",
+          "href": "#/lab/path-planning"
+        },
+        {
+          "slug": "motion-profile",
+          "title": "梯形与 S 曲线运动轨迹规划",
+          "href": "#/lab/motion-profile"
+        },
+        {
+          "slug": "oee-analysis",
+          "title": "OEE 生产效率分析",
+          "href": "#/lab/oee-analysis"
+        },
+        {
+          "slug": "spc-analysis",
+          "title": "SPC 统计过程控制",
+          "href": "#/lab/spc-analysis"
+        },
+        {
+          "slug": "agv-scheduling",
+          "title": "AGV/RGV 动态调度",
+          "href": "#/lab/agv-scheduling"
+        }
+      ],
+      "routes": [
+        {
+          "route": "embodied-learning",
+          "code": "路线 B",
+          "title": "具身智能与机器人学习路线",
+          "label": "阶段 1 · 具身智能全景与 VLA 架构",
+          "stage": 1
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P05",
+      "kind": "article",
+      "target": "rl-from-mdp-to-ppo",
+      "focus": "文章 → 路线 B 阶段4",
+      "expected": "article_route",
+      "title": "强化学习入门：从MDP到PPO",
+      "series": "强化学习系列",
+      "citedPapers": [],
+      "labs": [],
+      "routes": [
+        {
+          "route": "embodied-learning",
+          "code": "路线 B",
+          "title": "具身智能与机器人学习路线",
+          "label": "阶段 4 · 强化学习与离线 RL",
+          "stage": 4
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": false,
+        "labDiscoverable": false,
+        "routeContextDiscoverable": false,
+        "paperSteps": 0,
+        "labSteps": 0,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P06",
+      "kind": "article",
+      "target": "camera-model-calibration-geometry",
+      "focus": "文章 → 手眼标定实验室",
+      "expected": "article_lab",
+      "title": "相机模型、畸变与标定的数学原理",
+      "series": "机器人视觉与操作系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-tsai-lenz-1989",
+          "title": "A new technique for fully autonomous and efficient 3D robotics hand/eye calibration"
+        },
+        {
+          "key": "paper:pub-zhang-calib-2000",
+          "title": "A Flexible New Technique for Camera Calibration"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "hand-eye-calibration",
+          "title": "手眼标定与三维坐标变换",
+          "href": "#/lab/hand-eye-calibration"
+        }
+      ],
+      "routes": [],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 0
+      }
+    },
+    {
+      "id": "P07",
+      "kind": "article",
+      "target": "robot-software-engineering-panorama",
+      "focus": "文章 → 软件工程系列与实验室",
+      "expected": "article_series",
+      "title": "机器人软件工程技术全景与系统架构",
+      "series": "机器人软件工程与仿真系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-ahmad-robot-arch-2016",
+          "title": "Software architectures for robotic systems: A systematic mapping study"
+        },
+        {
+          "key": "paper:pub-ando-rtm-2005",
+          "title": "RT-middleware: distributed component middleware for RT (robot technology)"
+        },
+        {
+          "key": "paper:pub-bruyninckx-brics-2013",
+          "title": "The BRICS component model: a model-based development paradigm for complex robotics software systems"
+        },
+        {
+          "key": "paper:pub-bruyninckx-orocos-2001",
+          "title": "Open robot control software: the OROCOS project"
+        },
+        {
+          "key": "paper:pub-fleury-genom-1997",
+          "title": "GenoM: a tool for the specification and the implementation of operating modules in a distributed robot architecture"
+        },
+        {
+          "key": "paper:pub-metta-yarp-2006",
+          "title": "YARP: Yet Another Robot Platform"
+        },
+        {
+          "key": "paper:pub-ros2-design-2022",
+          "title": "Robot Operating System 2: Design, architecture, and uses in the wild"
+        },
+        {
+          "key": "paper:pub-schlegel-smartsoft-2006",
+          "title": "Communication Patterns as Key towards Component-Based Robotics"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "robot-2r",
+          "title": "二连杆机器人运动学",
+          "href": "#/lab/robot-2r"
+        },
+        {
+          "slug": "path-planning",
+          "title": "A* 与 Dijkstra 路径规划",
+          "href": "#/lab/path-planning"
+        }
+      ],
+      "routes": [],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 0
+      }
+    },
+    {
+      "id": "P08",
+      "kind": "article",
+      "target": "industrial-ai-defect-detection-quality-prediction",
+      "focus": "文章 → SPC 实验室",
+      "expected": "article_lab",
+      "title": "工业 AI 缺陷检测、异常检测与质量预测",
+      "series": "工业机器人与智能制造系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-macgregor-spc-multivariate-1995",
+          "title": "Statistical process control of multivariate processes"
+        },
+        {
+          "key": "paper:pub-roth-patchcore-2022",
+          "title": "Towards Total Recall in Industrial Anomaly Detection"
+        },
+        {
+          "key": "paper:pub-scholkopf-ocsvm-2001",
+          "title": "Estimating the Support of a High-Dimensional Distribution"
+        },
+        {
+          "key": "paper:pub-tabernik-segmentation-defect-2020",
+          "title": "Segmentation-based deep-learning approach for surface-defect detection"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "spc-analysis",
+          "title": "SPC 统计过程控制",
+          "href": "#/lab/spc-analysis"
+        }
+      ],
+      "routes": [
+        {
+          "route": "industrial",
+          "code": "路线 C",
+          "title": "工业机器人与智能制造工程路线",
+          "label": "阶段 3 · 质量与设备健康",
+          "stage": 3
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P09",
+      "kind": "article",
+      "target": "smart-manufacturing-joint-simulation-case",
+      "focus": "文章 → 路线 C 阶段5",
+      "expected": "article_route",
+      "title": "智能制造综合工程实践：生产、物流、质量与调度联合仿真",
+      "series": "工业机器人与智能制造系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-grieves-digital-twin-2017",
+          "title": "Digital Twin: Mitigating Unpredictable, Undesirable Emergent Behavior in Complex Systems"
+        },
+        {
+          "key": "paper:pub-panwalkar-scheduling-rules-1977",
+          "title": "A Survey of Scheduling Rules"
+        }
+      ],
+      "labs": [],
+      "routes": [
+        {
+          "route": "industrial",
+          "code": "路线 C",
+          "title": "工业机器人与智能制造工程路线",
+          "label": "阶段 5 · 闭环优化与综合案例",
+          "stage": 5
+        },
+        {
+          "route": "industrial",
+          "code": "路线 C",
+          "title": "工业机器人与智能制造工程路线",
+          "label": "路线案例",
+          "stage": null
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": false,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 0,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P16",
+      "kind": "article",
+      "target": "industrial-robot-smart-manufacturing-panorama",
+      "title": "工业机器人与智能制造技术全景",
+      "focus": "文章 → OEE 实验室与多实验室入口",
+      "expected": "article_lab",
+      "series": "工业机器人与智能制造系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-brogardh-robot-control-2007",
+          "title": "Present and future robot control development—An industrial perspective"
+        },
+        {
+          "key": "paper:pub-monostori-ai-manufacturing-2003",
+          "title": "AI and machine learning techniques for managing complexity, changes and uncertainties in manufacturing"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "oee-analysis",
+          "title": "OEE 生产效率分析",
+          "href": "#/lab/oee-analysis"
+        }
+      ],
+      "routes": [
+        {
+          "route": "industrial",
+          "code": "路线 C",
+          "title": "工业机器人与智能制造工程路线",
+          "label": "路线导览",
+          "stage": 0
+        },
+        {
+          "route": "industrial",
+          "code": "路线 C",
+          "title": "工业机器人与智能制造工程路线",
+          "label": "阶段 1 · 工作站与产线集成",
+          "stage": 1
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P10",
+      "kind": "article",
+      "target": "agv-amr-factory-logistics",
+      "focus": "文章 → AGV 调度实验室",
+      "expected": "article_lab",
+      "title": "AGV、AMR 与工厂智能物流",
+      "series": "工业机器人与智能制造系列",
+      "citedPapers": [
+        {
+          "key": "paper:pub-li-drl-agv-jsp-2025",
+          "title": "Evolutionary experience-guided deep reinforcement learning for job shop scheduling with AGV transportation"
+        },
+        {
+          "key": "paper:pub-vis-agv-survey-2006",
+          "title": "Survey of research in the design and control of automated guided vehicle systems"
+        }
+      ],
+      "labs": [
+        {
+          "slug": "agv-scheduling",
+          "title": "AGV/RGV 动态调度",
+          "href": "#/lab/agv-scheduling"
+        }
+      ],
+      "routes": [
+        {
+          "route": "industrial",
+          "code": "路线 C",
+          "title": "工业机器人与智能制造工程路线",
+          "label": "阶段 4 · 物流、调度与数字孪生",
+          "stage": 4
+        }
+      ],
+      "baseline": {
+        "citedPaperDiscoverable": true,
+        "labDiscoverable": true,
+        "routeContextDiscoverable": false,
+        "paperSteps": 1,
+        "labSteps": 1,
+        "routeSteps": 3
+      }
+    },
+    {
+      "id": "P11",
+      "kind": "lab",
+      "target": "kalman-filter",
+      "focus": "实验室 → 滤波理论文章",
+      "expected": "lab_article",
+      "title": "卡尔曼滤波与传感器融合",
+      "articles": [
+        {
+          "id": "equipment-health-fault-diagnosis-predictive-maintenance",
+          "title": "设备健康管理、故障诊断与预测性维护"
+        },
+        {
+          "id": "sim-to-real-randomization-system-identification",
+          "title": "Sim-to-Real 的域随机化与系统辨识"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "orb-slam3-vins-mono-visual-inertial",
+          "title": "ORB-SLAM3、VINS-Mono与视觉惯性定位"
+        },
+        {
+          "id": "fast-lio2-vs-lio-sam-math-architecture",
+          "title": "FAST-LIO2与LIO-SAM的数学及系统架构对比"
+        },
+        {
+          "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+          "title": "LVI-SAM与FAST-LIVO2：多传感器紧耦合"
+        },
+        {
+          "id": "slam-overview-filtering-to-graph",
+          "title": "SLAM技术全景：从滤波到图优化"
+        }
+      ],
+      "routes": [],
+      "baseline": {
+        "theoryDiscoverable": false,
+        "theorySteps": 0,
+        "routeDiscoverable": false,
+        "routeSteps": 0
+      }
+    },
+    {
+      "id": "P12",
+      "kind": "lab",
+      "target": "hand-eye-calibration",
+      "focus": "实验室 → 标定理论文章",
+      "expected": "lab_article",
+      "title": "手眼标定与三维坐标变换",
+      "articles": [
+        {
+          "id": "industrial-machine-vision-calibration-inspection",
+          "title": "工业机器视觉、标定与精密检测"
+        },
+        {
+          "id": "robot-workstation-end-effector-line-integration",
+          "title": "工业机器人工作站、末端执行器与产线集成"
+        },
+        {
+          "id": "robot-lie-groups-se3-kinematics",
+          "title": "SO(3)、SE(3)、李群李代数与机器人空间运动学"
+        },
+        {
+          "id": "robot-teleoperation-demonstration-pipeline",
+          "title": "机器人遥操作、示教数据采集与数据处理"
+        },
+        {
+          "id": "robot-visual-grasping-ur5-system-design",
+          "title": "视觉抓取系统工程实践：UR5、固定相机与闭环执行"
+        },
+        {
+          "id": "camera-model-calibration-geometry",
+          "title": "相机模型、畸变与标定的数学原理"
+        },
+        {
+          "id": "robot-perception-manipulation-panorama",
+          "title": "机器人视觉感知系统全景：从图像到物理动作"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能"
+        },
+        {
+          "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+          "title": "LVI-SAM与FAST-LIVO2：多传感器紧耦合"
+        },
+        {
+          "id": "visual-grasping-graspnet-anygrasp-hand-eye",
+          "title": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定"
+        },
+        {
+          "id": "robot-grasping-survey",
+          "title": "机械臂抓取技术：从解析法到学习方法"
+        }
+      ],
+      "routes": [],
+      "baseline": {
+        "theoryDiscoverable": false,
+        "theorySteps": 0,
+        "routeDiscoverable": false,
+        "routeSteps": 0
+      }
+    },
+    {
+      "id": "P13",
+      "kind": "paper",
+      "target": "paper:paper-74",
+      "focus": "论文 → 多篇引用文章",
+      "expected": "paper_articles",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "citingArticles": [
+        {
+          "id": "evaluating-vla-benchmarks-generalization-real-robot",
+          "title": "如何正确评价VLA：Benchmark、泛化与真实机器人验证",
+          "href": "#/post/evaluating-vla-benchmarks-generalization-real-robot"
+        },
+        {
+          "id": "robotics-embodied-ai-panorama",
+          "title": "机器人技术全景：从传统控制到具身智能",
+          "href": "#/post/robotics-embodied-ai-panorama"
+        },
+        {
+          "id": "vla-architecture-vision-llm-action-head",
+          "title": "VLA架构解析：视觉编码器、语言骨干与Action Head",
+          "href": "#/post/vla-architecture-vision-llm-action-head"
+        },
+        {
+          "id": "vla-evolution-rt1-to-pi07",
+          "title": "VLA模型技术演进：从RT-1到π₀.₇",
+          "href": "#/post/vla-evolution-rt1-to-pi07"
+        },
+        {
+          "id": "vla-model-intro",
+          "title": "VLA模型入门：从RT-1到OpenVLA",
+          "href": "#/post/vla-model-intro"
+        }
+      ],
+      "baseline": {
+        "reverseDiscoverable": false,
+        "reverseSteps": 0,
+        "fromPaperToArticle": 0
+      }
+    },
+    {
+      "id": "P14",
+      "kind": "paper",
+      "target": "paper:paper-13",
+      "focus": "无引用论文反例",
+      "expected": "paper_empty",
+      "title": "FT-Net: Learning Failure Recovery and Fault-Tolerant Locomotion for Quadruped Robots",
+      "citingArticles": [],
+      "baseline": {
+        "reverseDiscoverable": false,
+        "reverseSteps": 0,
+        "fromPaperToArticle": 0
+      }
+    },
+    {
+      "id": "P15",
+      "kind": "article",
+      "target": "arm-trajectory-planning",
+      "focus": "无显式论文/实验室关联反例",
+      "expected": "article_empty",
+      "title": "机械臂轨迹规划简述：从多项式到优化方法",
+      "series": "",
+      "citedPapers": [],
+      "labs": [],
+      "routes": [],
+      "baseline": {
+        "citedPaperDiscoverable": false,
+        "labDiscoverable": false,
+        "routeContextDiscoverable": false,
+        "paperSteps": 0,
+        "labSteps": 0,
+        "routeSteps": 0
+      }
+    }
+  ],
+  "coverage": {
+    "articleToLabExplicit": 36,
+    "labToTheory": {
+      "robot-2r": 8,
+      "pid-control": 8,
+      "oee-analysis": 3,
+      "spc-analysis": 3,
+      "kalman-filter": 8,
+      "path-planning": 6,
+      "motion-profile": 7,
+      "agv-scheduling": 3,
+      "hand-eye-calibration": 11
+    },
+    "paperWithCitingArticles": 187,
+    "paperWithoutCitingArticles": 25
+  }
+}

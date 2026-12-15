@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-14T07:42:10.362Z",
+  "metric": "warm HTTP cache, local Chromium, from navigation start to section data-learning-state=ready",
+  "article": {
+    "label": "article",
+    "url": "http://127.0.0.1:62057/blog/index.html#/post/robot-inverse-kinematics-jacobian-singularity",
+    "selector": "[data-learning-post]",
+    "runs": [
+      {
+        "run": 1,
+        "load_ms": 199,
+        "ready_ms": 448
+      },
+      {
+        "run": 2,
+        "load_ms": 3,
+        "ready_ms": 40
+      },
+      {
+        "run": 3,
+        "load_ms": 2,
+        "ready_ms": 21
+      },
+      {
+        "run": 4,
+        "load_ms": 2,
+        "ready_ms": 7
+      },
+      {
+        "run": 5,
+        "load_ms": 2,
+        "ready_ms": 7
+      }
+    ],
+    "median_ready_ms": 21,
+    "median_load_ms": 2
+  },
+  "lab": {
+    "label": "lab",
+    "url": "http://127.0.0.1:62057/blog/index.html#/lab/robot-2r",
+    "selector": "[data-lab-learning]",
+    "runs": [
+      {
+        "run": 1,
+        "load_ms": 2,
+        "ready_ms": 54
+      },
+      {
+        "run": 2,
+        "load_ms": 3,
+        "ready_ms": 7
+      },
+      {
+        "run": 3,
+        "load_ms": 3,
+        "ready_ms": 8
+      },
+      {
+        "run": 4,
+        "load_ms": 3,
+        "ready_ms": 7
+      },
+      {
+        "run": 5,
+        "load_ms": 3,
+        "ready_ms": 7
+      }
+    ],
+    "median_ready_ms": 7,
+    "median_load_ms": 3
+  },
+  "paper": {
+    "label": "paper",
+    "url": "http://127.0.0.1:62057/blog/index.html#/papers?kind=paper&target=paper-74",
+    "selector": ".paper-learning-links",
+    "runs": [
+      {
+        "run": 1,
+        "load_ms": 2,
+        "ready_ms": 143
+      },
+      {
+        "run": 2,
+        "load_ms": 3,
+        "ready_ms": 8
+      },
+      {
+        "run": 3,
+        "load_ms": 2,
+        "ready_ms": 6
+      },
+      {
+        "run": 4,
+        "load_ms": 3,
+        "ready_ms": 8
+      },
+      {
+        "run": 5,
+        "load_ms": 2,
+        "ready_ms": 10
+      }
+    ],
+    "median_ready_ms": 8,
+    "median_load_ms": 2
+  }
+}

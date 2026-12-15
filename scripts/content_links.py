@@ -49,6 +49,7 @@ LINK_PATTERNS = [
     ('project', re.compile(r'^#/project/([^?#\s"\'<>]+)')),
 ]
 PAPERS_LINK_RE = re.compile(r'^#/papers\?([^#\s"\'<>]+)')
+LAB_LINK_RE = re.compile(r'^#/lab/([a-z0-9][a-z0-9-]*)(?:[?#].*)?$')
 MD_LINK_RE = re.compile(r'\]\(((?:[^\s()]|\([^\s()]*\))+)\)|href="([^"]+)"')
 HTML_TAG_RE = re.compile(r'<[A-Za-z/!][^<>]*>')
 ESCAPABLE = set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
@@ -313,6 +314,52 @@ def build_nodes(p, state):
     return nodes
 
 
+def extract_lab_links(text):
+    """正文中真实存在的实验室链接（`#/lab/<slug>`）。
+
+    与显式引用共用保护语义：围栏代码块、行内代码、转义、HTML 标签内不解析。
+    实验室不是 content-links 图谱节点（不新增节点类型/拓扑），所以这里只输出
+    `post -> lab` 的展示层映射，供学习资源区与实验室页双向导航使用。
+    """
+    if not isinstance(text, str) or not text:
+        return []
+    masked = _mask_spans(text, protected_spans(text, include_html=False))
+    out, seen = [], set()
+    for m in MD_LINK_RE.finditer(masked):
+        url = m.group(1) or m.group(2) or ''
+        mm = LAB_LINK_RE.match(url)
+        if not mm:
+            continue
+        slug = mm.group(1)
+        if slug in seen:
+            continue
+        seen.add(slug)
+        out.append(slug)
+    return out
+
+
+def build_lab_index(state):
+    """从权威正文派生实验室链接索引；不新增图谱节点，也不改写 explicit/series。
+
+    输出确定性：byPost 按文章 id 排序，每篇文章内的 slug 按字母序；byLab 由
+    byPost 反向汇总，因此值同样是稳定有序的。
+    """
+    by_post = {}
+    for post in sorted(state['all'], key=lambda x: x['id']):
+        slugs = extract_lab_links(post.get('content', ''))
+        if slugs:
+            by_post[post['id']] = sorted(set(slugs))
+    by_lab = {}
+    for post_id in sorted(by_post):
+        for slug in by_post[post_id]:
+            by_lab.setdefault(slug, []).append(post_id)
+    return {
+        'schemaVersion': 1,
+        'byPost': by_post,
+        'byLab': by_lab,
+    }
+
+
 def build_index(p, state):
     """确定性引用索引：显式引用（正文内链 + WikiLink）+ 同系列 + 诊断。"""
     nodes = build_nodes(p, state)
@@ -420,6 +467,7 @@ def build_index(p, state):
         'series': series_edges,
         'bySource': by_source,
         'byTarget': by_target,
+        'labs': build_lab_index(state),
         'diagnostics': diagnostics,
         'stats': {
             'nodes': len(node_list),

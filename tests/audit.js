@@ -149,7 +149,8 @@ server.listen(PORT, '127.0.0.1', async () => {
     } else if (bare.startsWith('/lab/')) {
       const labSlugs = new Set(['robot-2r', 'pid-control', 'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling', 'hand-eye-calibration']);
       if (!labSlugs.has(bare.slice(5))) note(`死链: #${h}`);
-    } else if (!/^\/(courses|papers|code|tags|projects|archive|about|links|editor|knowledge|graph|lab)?$/.test(bare) && !bare.startsWith('/tags/')) {
+    } else if (!/^\/(courses|papers|code|tags|projects|archive|about|links|editor|knowledge|graph|lab|tech)?$/.test(bare) &&
+      !bare.startsWith('/tags/') && !bare.startsWith('/tech/series/') && !bare.startsWith('/tech/route/')) {
       note(`未知路由链接: #${h}`);
     }
   });

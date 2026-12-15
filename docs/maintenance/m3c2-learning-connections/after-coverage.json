@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "stage": "M3C-2",
+  "baselineSha": "cc2908e4e60c33bd6920837b9f8c54956f1ad925",
+  "sources": [
+    "js/data.js",
+    "data/content-links.json",
+    "js/tech-navigation.js"
+  ],
+  "generatedAt": "2026-12-14T06:01:49.704Z",
+  "representativePaths": [
+    {
+      "id": "P01",
+      "kind": "article",
+      "target": "robot-inverse-kinematics-jacobian-singularity",
+      "focus": "文章 → 二连杆实验室",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 2,
+        "labs": 1,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "kind": "article",
+      "target": "robot-sampling-based-motion-planning",
+      "focus": "文章 → 路径规划实验室",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 6,
+        "labs": 1,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "kind": "article",
+      "target": "robot-trajectory-time-parameterization",
+      "focus": "文章 → 轨迹实验室",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 5,
+        "labs": 1,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "kind": "article",
+      "target": "robotics-embodied-ai-panorama",
+      "focus": "文章 → 路线 B 上下文",
+      "expected": "article_route",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 24,
+        "labs": 9,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedRoute": true
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "kind": "article",
+      "target": "rl-from-mdp-to-ppo",
+      "focus": "文章 → 路线 B 阶段4",
+      "expected": "article_route",
+      "before": {
+        "steps": 3,
+        "discoverable": false
+      },
+      "after": {
+        "citedPapers": 0,
+        "labs": 0,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedRoute": true
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "kind": "article",
+      "target": "camera-model-calibration-geometry",
+      "focus": "文章 → 手眼标定实验室",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 2,
+        "labs": 1,
+        "routes": 0,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "kind": "article",
+      "target": "robot-software-engineering-panorama",
+      "focus": "文章 → 软件工程系列与实验室",
+      "expected": "article_series",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 8,
+        "labs": 2,
+        "routes": 0,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedSeries": true
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "kind": "article",
+      "target": "industrial-ai-defect-detection-quality-prediction",
+      "focus": "文章 → SPC 实验室",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 4,
+        "labs": 1,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "kind": "article",
+      "target": "smart-manufacturing-joint-simulation-case",
+      "focus": "文章 → 路线 C 阶段5",
+      "expected": "article_route",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 2,
+        "labs": 0,
+        "routes": 2,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedRoute": true
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "kind": "article",
+      "target": "industrial-robot-smart-manufacturing-panorama",
+      "focus": "文章 → OEE 实验室与多实验室入口",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 2,
+        "labs": 1,
+        "routes": 2,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "kind": "article",
+      "target": "agv-amr-factory-logistics",
+      "focus": "文章 → AGV 调度实验室",
+      "expected": "article_lab",
+      "before": {
+        "steps": 1,
+        "discoverable": true
+      },
+      "after": {
+        "citedPapers": 2,
+        "labs": 1,
+        "routes": 1,
+        "series": true,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedLab": true
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "kind": "lab",
+      "target": "kalman-filter",
+      "focus": "实验室 → 滤波理论文章",
+      "expected": "lab_article",
+      "before": {
+        "steps": 0,
+        "discoverable": false
+      },
+      "after": {
+        "theory": 8,
+        "routes": 0,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "expectedTheory": true
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "kind": "lab",
+      "target": "hand-eye-calibration",
+      "focus": "实验室 → 标定理论文章",
+      "expected": "lab_article",
+      "before": {
+        "steps": 0,
+        "discoverable": false
+      },
+      "after": {
+        "theory": 11,
+        "routes": 0,
+        "steps": 1,
+        "discoverable": true
+      },
+      "checks": [
+        {
+          "expectedTheory": true
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "kind": "paper",
+      "target": "paper:paper-74",
+      "focus": "论文 → 多篇引用文章",
+      "expected": "paper_articles",
+      "before": {
+        "steps": 0,
+        "discoverable": false
+      },
+      "after": {
+        "citingArticles": 5,
+        "steps": 1,
+        "discoverable": true,
+        "citingArticlesList": [
+          {
+            "id": "evaluating-vla-benchmarks-generalization-real-robot",
+            "title": "如何正确评价VLA：Benchmark、泛化与真实机器人验证",
+            "href": "#/post/evaluating-vla-benchmarks-generalization-real-robot"
+          },
+          {
+            "id": "robotics-embodied-ai-panorama",
+            "title": "机器人技术全景：从传统控制到具身智能",
+            "href": "#/post/robotics-embodied-ai-panorama"
+          },
+          {
+            "id": "vla-architecture-vision-llm-action-head",
+            "title": "VLA架构解析：视觉编码器、语言骨干与Action Head",
+            "href": "#/post/vla-architecture-vision-llm-action-head"
+          },
+          {
+            "id": "vla-evolution-rt1-to-pi07",
+            "title": "VLA模型技术演进：从RT-1到π₀.₇",
+            "href": "#/post/vla-evolution-rt1-to-pi07"
+          },
+          {
+            "id": "vla-model-intro",
+            "title": "VLA模型入门：从RT-1到OpenVLA",
+            "href": "#/post/vla-model-intro"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "expectedCount": true,
+          "expectedEmpty": false
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "kind": "paper",
+      "target": "paper:paper-13",
+      "focus": "无引用论文反例",
+      "expected": "paper_empty",
+      "before": {
+        "steps": 0,
+        "discoverable": false
+      },
+      "after": {
+        "citingArticles": 0,
+        "steps": 0,
+        "discoverable": true,
+        "citingArticlesList": []
+      },
+      "checks": [
+        {
+          "expectedCount": true,
+          "expectedEmpty": true
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "kind": "article",
+      "target": "arm-trajectory-planning",
+      "focus": "无显式论文/实验室关联反例",
+      "expected": "article_empty",
+      "before": {
+        "steps": 0,
+        "discoverable": false
+      },
+      "after": {
+        "citedPapers": 0,
+        "labs": 0,
+        "routes": 0,
+        "series": false,
+        "steps": 0,
+        "discoverable": false
+      },
+      "checks": [
+        {
+          "citedPapersConsistent": true,
+          "labsConsistent": true
+        },
+        {
+          "expectedEmpty": true
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "articleToLabExplicit": 36,
+    "labToTheory": {
+      "agv-scheduling": 3,
+      "hand-eye-calibration": 11,
+      "kalman-filter": 8,
+      "motion-profile": 7,
+      "oee-analysis": 3,
+      "path-planning": 6,
+      "pid-control": 8,
+      "robot-2r": 8,
+      "spc-analysis": 3
+    },
+    "paperWithCitingArticles": 187,
+    "paperWithoutCitingArticles": 25
+  },
+  "allChecksPass": true
+}
