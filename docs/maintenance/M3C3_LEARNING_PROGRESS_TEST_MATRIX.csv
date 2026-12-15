@@ -1,0 +1,52 @@
+﻿case_id,area,contract,verification,suite,cases,result,evidence
+M3C3-BASE-01,baseline,基线核验,origin/main 88c88d0；90 篇文章 / 212 篇论文 / 447 图谱节点 / 827 显式边 / 380 系列边 / 9 实验室 / 3 路线；新增文章/论文/实验室/路线 0,baseline-coverage.json,1,PASS,docs/maintenance/m3c3-learning-progress/evidence/before-ui-observations.json
+M3C3-BASE-02,baseline,搜索基线,58 条冻结评测 internal / UI / DOM 整改前基线占位固定,before/after search eval,58,PASS,search-eval-before.json / search-dom-before.json
+M3C3-CONTRACT-01,contract,知识快照完整性,只使用 Knowledge.snapshot()；complete===true 才确认统计；缺失 complete 视为不完整；不读 Knowledge.list 推断,browser + pure,2,PASS,learning-progress.spec.js A6/C5
+M3C3-CONTRACT-02,contract,持久化边界,IndexedDB DB_VERSION=1 / SCHEMA_VERSION=2 / 无新增 object store / 无导入导出格式变更；knowledge.js 未修改,code review + regression,1,PASS,git diff / knowledge-store / knowledge-import
+M3C3-CONTRACT-03,contract,只读边界,查看路线/阶段/知识中心/统计不调用 recordView/setReadState/flushProgress；快照 token 前后一致,browser,2,PASS,learning-progress.spec.js C1.1-C1.2
+M3C3-CONTRACT-04,contract,人工状态优先级,不改人工阅读状态优先级/节流/历史裁剪契约；人工 done/none 直接反映人工状态,code review + regression,1,PASS,learning-progress.spec.js A5/C3; knowledge-management
+M3C3-CONTRACT-05,contract,SW 契约,CACHE_VERSION 2026-12-15-1 -> 2026-12-15-2；OPTIONAL_ASSETS 预热 learning-progress.js；首屏 7 项与 REQUIRED 不变,code review + browser,1,PASS,learning-progress.spec.js D4.3; sw-consistency / sw-upgrade
+M3C3-A-01,A,进度计算与去重,学习序列 intro -> stages.articles -> cases 去重且顺序稳定,learning-progress A1.1,1,PASS,learning-progress.spec.js
+M3C3-A-02,A,进度计算与去重,空记录：uniqueIds 去重分母、done/reading=0、状态未开始、README 下一篇为导览且不伪造续读,learning-progress A1.2-A1.3,2,PASS,learning-progress.spec.js
+M3C3-A-03,A,阶段进度,阶段分母为该阶段 articles 唯一有效 ID；空阶段暂不可用而非已完成,learning-progress A1.4,1,PASS,learning-progress.spec.js
+M3C3-A-04,A,阅读状态,readState=done 才计已读；reading 计阅读中及已有进度；fav/later/访问不能冒充已读或阅读中,learning-progress A2.1/A2.4/C1.3,3,PASS,learning-progress.spec.js
+M3C3-A-05,A,全部已读,全部核心文章 done：complete、无虚假下一篇、空阶段仍暂不可用,learning-progress A3.1/A7.1,2,PASS,learning-progress.spec.js
+M3C3-A-06,A,跨路线共享,同一文章跨路线复用同一阅读状态；阶段内重复文章不重复计数,learning-progress A4.1,1,PASS,learning-progress.spec.js
+M3C3-A-07,A,缺失目标,不存在的目标不进入分母/序列；空路线暂不可用不自动完成,learning-progress A4.2-A4.3,2,PASS,learning-progress.spec.js
+M3C3-A-08,A,人工状态与边界,人工 done/none 优先；续读边界 5%/94% 可恢复、2%/95% 不可恢复,learning-progress A5.1-A5.2,2,PASS,learning-progress.spec.js
+M3C3-A-09,A,快照完整性,complete=false/缺少 complete/不可用时返回不完整或暂不可用且 next=null；不把缺记录当未读,learning-progress A6.1-A6.3,3,PASS,learning-progress.spec.js
+M3C3-A-10,A,确定性,同一输入重复计算结果完全一致,learning-progress A7.2,1,PASS,learning-progress.spec.js
+M3C3-B-01,B,开始学习,三条路线卡片显示开始学习入口与未开始进度；目标为路线导览且均为有效文章,learning-progress B1.1-B1.5,5,PASS,learning-progress.spec.js
+M3C3-B-02,B,正常进入,点击开始学习正常进入文章；不伪造阅读进度或 sessionStorage 续读键,learning-progress B1.6,1,PASS,learning-progress.spec.js
+M3C3-B-03,B,路线详情,路线详情显示入口与逐阶段紧凑进度；导览不属于阶段时不伪造当前阶段；提示下一学习目标,learning-progress B1.7-B1.8,2,PASS,learning-progress.spec.js
+M3C3-B-04,B,键盘可达,学习入口可聚焦并用 Enter 进入目标文章,learning-progress B1.9-B1.10,2,PASS,learning-progress.spec.js
+M3C3-B-05,B,继续学习,跳过已完成并选择最早未完成核心文章；路线/阶段计数与阅读进度正确,learning-progress B2.1-B2.3,3,PASS,learning-progress.spec.js
+M3C3-B-06,B,续读恢复,有效续读位置复用 data-km-resume；点击恢复滚动并提示；无异常,learning-progress B2.4-B2.6,3,PASS,learning-progress.spec.js
+M3C3-B-07,B,无效续读,进度 2% 不伪造可恢复入口；96% 不标记可恢复,learning-progress B3.1/B3.3,2,PASS,learning-progress.spec.js
+M3C3-B-08,B,完成跳过,已完成记录（含旧 progress=0.5）跳过且不生成续读入口；阶段仍准确计数,learning-progress B3.2,1,PASS,learning-progress.spec.js
+M3C3-B-09,B,过期续读,已完成/其他文章的 sessionStorage 残留续读键不恢复位置,learning-progress B3.4-B3.5,2,PASS,learning-progress.spec.js
+M3C3-B-10,B,快速切换,续读后立即切换路由不错误恢复、不写入已离开页面,learning-progress B3.6,1,PASS,learning-progress.spec.js
+M3C3-B-11,B,完成态,全部核心已读显示路线核心阅读已完成、无虚假下一篇、保留回顾路线/延伸入口且不宣称掌握,learning-progress B3.7-B3.9,3,PASS,learning-progress.spec.js
+M3C3-C-01,C,记录一致性,查看路线/阶段/知识中心/学习统计前后个人记录快照逐字节一致且不新增个人键,learning-progress C1.1-C1.2,2,PASS,learning-progress.spec.js
+M3C3-C-02,C,跨路线同步,同一文章属于多条路线时分别展示真实归属并复用同一状态实时更新,learning-progress C2.1-C2.4,4,PASS,learning-progress.spec.js
+M3C3-C-03,C,人工/删除/导入,人工标记已读/未读、删除记录、导入记录后技术导航进度实时同步,learning-progress C3.1-C3.4,4,PASS,learning-progress.spec.js
+M3C3-C-04,C,多标签与重进,其他标签页更新状态同步；离开页面后重新进入读取最新状态,learning-progress C3.5-C3.6,2,PASS,learning-progress.spec.js
+M3C3-C-05,C,异步竞态,乱序快照旧结果不覆盖新状态；快速切换路由后旧请求不写入新页面,learning-progress C4.1-C4.2,2,PASS,learning-progress.spec.js
+M3C3-C-06,C,不完整快照,complete=false 技术导航/知识中心显示数据不完整提示；不出现未开始误判与无效入口,learning-progress C5.1-C5.2,2,PASS,learning-progress.spec.js
+M3C3-C-07,C,存储失败,snapshot reject 显示暂不可用且无无效入口；不清除已有记录并可恢复,learning-progress C5.3,1,PASS,learning-progress.spec.js
+M3C3-C-08,C,存储降级,indexedDB 不可用时提示不完整、无无效入口且文章链接可用,learning-progress C5.4,1,PASS,learning-progress.spec.js
+M3C3-C-09,C,Knowledge 不可用,阻止 knowledge.js 加载时路线正常渲染、进度暂不可用、文章链接可打开、无异常,learning-progress C5.5-C5.7,3,PASS,learning-progress.spec.js
+M3C3-D-01,D,语义与入口,进度有明确文本语义（未开始/学习中/已完成）；续学入口目标有效无死链,learning-progress D1.1-D1.2,2,PASS,learning-progress.spec.js
+M3C3-D-02,D,移动端深色,390px 与深色主题路线卡片/详情/知识中心/文章路线上下文无横向溢出且可读,learning-progress D2.1-D2.5,5,PASS,learning-progress.spec.js
+M3C3-D-03,D,知识中心联动,全部未开始时展示技术导航入口并可一键进入；已开始/已完成路线优先展示并保持原顺序；继续下一篇正确；完成态显示回顾,learning-progress D3.1-D3.5,5,PASS,learning-progress.spec.js
+M3C3-D-04,D,按需加载,展示路线进度不加载 papers.js、文章正文或实验室脚本（仅请求既有首屏/导航/进度模块）,learning-progress D4.1,1,PASS,learning-progress.spec.js
+M3C3-D-05,D,无重复刷新,刷新不重复插节点、空闲不轮询、每轮每个刷新只读一份快照（3 次调用恰好 3 次 snapshot）,learning-progress D4.2,1,PASS,learning-progress.spec.js
+M3C3-D-06,D,离线,SW 预热后离线重载路线页仍从本地快照只读显示进度且无异常,learning-progress D5.1-D5.2,2,PASS,learning-progress.spec.js
+M3C3-SEARCH-01,search,Internal 冻结,58 条查询 Internal Top-1/3/5 89.3%/98.2%/100.0%，逐条 internalRank 变化 0,search-eval.js,58,PASS,rank-invariance.json
+M3C3-SEARCH-02,search,UI 冻结,58 条查询 UI Top-1/3/5 66.1%/85.7%/92.9%，逐条 uiRank 变化 0,search-eval.js,58,PASS,rank-invariance.json
+M3C3-SEARCH-03,search,真实 DOM 冻结,默认/视口/展开 Top-1/3/5 89.3%/92.9%/98.2%，逐条 rank 变化 0，重复计数 0，无结果 2/2,search-dom-eval.js,58,PASS,rank-invariance.json
+M3C3-REG-01,regression,核心定向回归,learning-progress / learning-connections / knowledge-center / tech-navigation 4/4 PASS,run_tests.py --only,4,PASS,targeted-core.json
+M3C3-REG-02,regression,知识库定向回归,knowledge 分组 15/15 PASS（含个人知识库、统计、导入、首页、图谱）,run_tests.py --group knowledge,15,PASS,targeted-knowledge.json
+M3C3-REG-03,regression,搜索定向回归,search 分组 10/10 PASS（含冻结搜索评测相关套件）,run_tests.py --group search,10,PASS,targeted-search.json
+M3C3-REG-04,regression,SW/性能无障碍定向回归,audit/test7/test18/test43/browser/sw-consistency/sw-upgrade/ui-refresh/performance-accessibility 9/9 PASS,run_tests.py --only,9,PASS,targeted-sw-perf.json
+M3C3-REG-05,regression,正式全量回归,108 套全量本地回归结果见 full-regression 报告（代码冻结后仅执行一次）,run_tests.py,108,PASS,full-regression.json / full-regression.md

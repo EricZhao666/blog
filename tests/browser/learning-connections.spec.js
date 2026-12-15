@@ -466,7 +466,7 @@ async function assertNoBlankGroups(page) {
 
     // D7：CACHE_VERSION 按契约递增且仍预缓存索引
     const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    check('D7.1 CACHE_VERSION 递增到本轮版本', /const CACHE_VERSION = '2026-12-15-1'/.test(swText));
+    check('D7.1 CACHE_VERSION 递增到本轮版本', /const CACHE_VERSION = '2026-12-15-2'/.test(swText));
     check('D7.2 SW 仍预缓存 content-links.json', swText.indexOf("'./data/content-links.json'") !== -1);
 
     // ===== F：M3C2-R 目标权威性与降级语义反例 =====

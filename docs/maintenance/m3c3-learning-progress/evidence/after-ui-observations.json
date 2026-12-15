@@ -1,0 +1,77 @@
+{
+  "tag": "after",
+  "producedAt": "2026-12-15T08:12:41.351Z",
+  "views": {
+    "routes": {
+      "routeCards": 3,
+      "continueSlots": 3,
+      "continueLinks": 3,
+      "routeProgressTexts": [
+        "已读 1 / 12 · 在读 1（40%） · 学习中",
+        "已读 1 / 21 · 学习中",
+        "已读 0 / 15 · 未开始"
+      ],
+      "continueTexts": [
+        "继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学下一学习目标：阶段 1 · 空间描述与运动学 · 阅读中 40% · 可恢复上次阅读位置",
+        "继续学习：机器人技术全景：从传统控制到具身智能下一学习目标：阶段 1 · 具身智能全景与 VLA 架构",
+        "开始学习：工业机器人与智能制造技术全景下一学习目标：路线导览"
+      ]
+    },
+    "routeDetail": {
+      "continueSlots": 1,
+      "continueLinks": [
+        {
+          "text": "继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学",
+          "href": "#/post/robot-lie-groups-se3-kinematics",
+          "resume": "post:robot-lie-groups-se3-kinematics"
+        }
+      ],
+      "stageProgress": [
+        {
+          "text": "阶段进度：已读 0 / 2 · 在读 1（40%） · 学习中 · 当前阶段",
+          "state": "ready"
+        },
+        {
+          "text": "阶段进度：已读 0 / 4 · 未开始",
+          "state": "ready"
+        },
+        {
+          "text": "阶段进度：已读 0 / 4 · 未开始",
+          "state": "ready"
+        },
+        {
+          "text": "阶段进度：已读 0 / 1 · 未开始",
+          "state": "ready"
+        }
+      ],
+      "currentStage": 1
+    },
+    "knowledge": {
+      "routeSection": true,
+      "routeItems": 3,
+      "routeText": "🧭 学习路线进度\n\n三条现有学习路线的核心文章阅读情况；只读自本地知识库，不重复堆叠继续阅读、收藏或待读列表。\n\n只读统计三条学习路线的核心文章阅读情况（仅 readState=done 计为已读，不含浏览、收藏与待读）。\n\n路线 A · 机器人基础与运动控制路线\n学习中\n\n已读 1 / 12 · 在读 1（40%） · 学习中\n\n继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学\n下一学习目标：阶段 1 · 空间描述与运动学 · 阅读中 40% · 可恢复上次阅读位置\n路线 B · 具身智能与机器人学习路线\n学习中\n\n已读 1 / 21 · 学习中\n\n继续学习：机器人技术全景：从传统控制到具身智能\n下一学习目标：阶段 1 · 具身智能全景与 VLA 架构\n路线 C · 工业机器人与智能制造工程路线\n未开始\n\n已读 0 / 15 · 未开始\n\n开始学习：工业机器人与智能制造技术全景\n下一学习目标：路线导览",
+      "allIdleEntry": false
+    },
+    "article": {
+      "state": "ready",
+      "routeGroupText": "🧭 学习路线 1 个阶段\n路线 A · 机器人基础与运动控制路线\n路线导览\n路线进度：已读 1 / 12 · 在读 1（40%） · 学习中",
+      "routeProgressSpans": 1,
+      "routeLinks": [
+        "#/tech/route/fundamentals"
+      ]
+    }
+  },
+  "sizes": {},
+  "errors": [],
+  "files": {
+    "js/app.js": 497330,
+    "js/tech-navigation.js": 63453,
+    "js/learning-progress.js": 10853,
+    "css/style.css": 208018,
+    "sw.js": 24189
+  },
+  "mobileDark": {
+    "overflowRoutes": false,
+    "theme": "dark"
+  }
+}

@@ -835,6 +835,23 @@ function loadTechNavForSearch() {
   });
 }
 
+// M3C-3：学习进度纯计算模块按需加载（不读写数据库，不访问 DOM）。
+let _learningProgressPromise = null;
+function loadLearningProgress() {
+  if (typeof window !== 'undefined' && window.LearningProgress) return Promise.resolve(window.LearningProgress);
+  if (_learningProgressPromise) return _learningProgressPromise;
+  _learningProgressPromise = loadScriptOnce('js/learning-progress.js').then(function () {
+    const lp = (typeof window !== 'undefined' && window.LearningProgress) ? window.LearningProgress : null;
+    if (!lp) _learningProgressPromise = null;
+    return lp;
+  }).catch(function (err) {
+    console.warn('学习进度脚本加载失败:', err && err.message);
+    _learningProgressPromise = null;
+    return null;
+  });
+  return _learningProgressPromise;
+}
+
 // Batch 9C-1C：OEE 实验室脚本按需加载（数学模块 → UI 模块，顺序注入）。
 // 与 loadRobotLab/loadPidLab 相同契约：缓存 Promise；失败清除以便重试，不阻塞首屏。
 let _oeeLabPromise = null;
@@ -1481,9 +1498,12 @@ function learningLabItem(item) {
 }
 
 function learningRouteItem(item) {
+  const stageKey = item.stageIndex == null ? '' : String(item.stageIndex);
   return '<li class="learning-resource-item">' +
     '<a href="' + escapeHtml(item.href) + '">' + escapeHtml(item.label) + '</a>' +
-    '<span class="learning-resource-meta">' + escapeHtml(item.stageLabel) + '</span></li>';
+    '<span class="learning-resource-meta">' + escapeHtml(item.stageLabel) + '</span>' +
+    '<span class="learning-route-progress" data-learning-route-progress="' +
+    escapeHtml(String(item.routeSlug || '') + '|' + stageKey) + '" data-learning-progress-state="loading">正在读取进度…</span></li>';
 }
 
 // —— 权威性判定（M3C2-R）——
@@ -1643,7 +1663,11 @@ function learningPostRoutes(model, postId) {
         out.push({
           href: '#/tech/route/' + route.slug,
           label: route.code + ' · ' + route.title,
-          stageLabel: '阶段 ' + stage.index + ' · ' + stage.title
+          stageLabel: '阶段 ' + stage.index + ' · ' + stage.title,
+          routeSlug: route.slug,
+          stageIndex: stage.index,
+          stageTitle: stage.title,
+          kind: 'stage'
         });
       });
       return;
@@ -1652,7 +1676,15 @@ function learningPostRoutes(model, postId) {
       const key = route.slug + '|intro';
       if (!seen[key]) {
         seen[key] = true;
-        out.push({ href: '#/tech/route/' + route.slug, label: route.code + ' · ' + route.title, stageLabel: '路线导览' });
+        out.push({
+          href: '#/tech/route/' + route.slug,
+          label: route.code + ' · ' + route.title,
+          stageLabel: '路线导览',
+          routeSlug: route.slug,
+          stageIndex: null,
+          stageTitle: '',
+          kind: 'intro'
+        });
       }
       return;
     }
@@ -1660,7 +1692,15 @@ function learningPostRoutes(model, postId) {
       const key = route.slug + '|case';
       if (!seen[key]) {
         seen[key] = true;
-        out.push({ href: '#/tech/route/' + route.slug, label: route.code + ' · ' + route.title, stageLabel: '路线案例' });
+        out.push({
+          href: '#/tech/route/' + route.slug,
+          label: route.code + ' · ' + route.title,
+          stageLabel: '路线案例',
+          routeSlug: route.slug,
+          stageIndex: null,
+          stageTitle: '',
+          kind: 'case'
+        });
       }
     }
   });
@@ -1856,6 +1896,7 @@ function learningResourcesPaintPost(slot) {
     slot.innerHTML = view.html;
     slot.hidden = false;
     slot.setAttribute('data-learning-state', view.state);
+    if (slot.querySelector('[data-learning-route-progress]')) lpRefreshSurfaces();
   }).catch(function (e) {
     console.warn('学习资源加载失败:', e && e.message);
   });
@@ -8221,6 +8262,8 @@ function kmScheduleDataRefresh() {
     _kmDataTimer = 0;
     kmScheduleEnhance();
     kmRefreshAll();
+    // M3C-3：阅读状态/删除/导入/跨标签页变更后，同一份快照同步刷新路线与阶段进度
+    lpRefreshSurfaces();
     kmRerenderIfKnowledge();
     // Batch 9F：首页个人模块跟随同一份数据变更（含其他标签页通知）
     if (typeof homeRefreshPersonal === 'function') homeRefreshPersonal();
@@ -8322,78 +8365,449 @@ function tnStatusText(rec) {
   return '未读';
 }
 
-function fillTechProgress() {
+// ============================================
+// M3C-3：个人学习进度与继续学习闭环
+// ============================================
+// 边界：
+//   - 只读 Knowledge.snapshot()，不调用 recordView / setReadState / flushProgress；
+//   - 同一轮刷新只读一份快照，统一更新技术导航 / 知识中心 / 文章路线上下文；
+//   - 请求代次 + 路由 token + 元素连接状态三重校验，旧结果不得覆盖新状态。
+let _lpRefreshGen = 0;
+
+function lpNormalizeSnapshot(snapshot, LP) {
+  if (LP && typeof LP.normalizeSnapshot === 'function') return LP.normalizeSnapshot(snapshot);
+  if (snapshot && typeof snapshot === 'object' && Array.isArray(snapshot.rows)) {
+    if (snapshot.complete === true) return { status: 'ready', rows: snapshot.rows, complete: true, warning: '' };
+    return { status: 'incomplete', rows: snapshot.rows, complete: false, warning: String(snapshot.warning || '本地阅读进度数据不完整') };
+  }
+  return { status: 'unavailable', rows: [], complete: false, warning: '本地阅读进度暂不可用' };
+}
+
+function lpSnapshotRead() {
+  if (typeof Knowledge === 'undefined' || !Knowledge) return Promise.resolve(null);
+  try {
+    if (typeof Knowledge.snapshot === 'function') {
+      return Promise.resolve(Knowledge.snapshot()).catch(function () { return null; });
+    }
+    return Promise.resolve({ rows: [], complete: false, source: 'unknown', warning: '本地知识库暂不支持完整性快照' });
+  } catch (e) {
+    return Promise.resolve(null);
+  }
+}
+
+function lpBuildModel() {
+  if (typeof TechNavigation === 'undefined' || !TechNavigation) return null;
+  try {
+    return TechNavigation.buildModel(getAllPosts(), null);
+  } catch (e) {
+    console.warn('学习路线进度模型计算失败:', e && e.message);
+    return null;
+  }
+}
+
+function lpSeriesEvaluation(series, norm, LP) {
+  const ids = [];
+  const seen = Object.create(null);
+  ((series && series.articles) || []).forEach(function (a) {
+    if (!a || !a.id) return;
+    const id = String(a.id);
+    if (seen[id]) return;
+    seen[id] = true;
+    ids.push(id);
+  });
+  const total = ids.length;
+  if (norm.status !== 'ready' || !LP) {
+    return { status: norm.status, total: total, done: 0, reading: 0, readingProgress: 0, percent: 0, state: norm.status === 'incomplete' ? 'incomplete' : 'unavailable', stateLabel: norm.status === 'incomplete' ? '数据不完整' : '暂不可用' };
+  }
+  const map = new Map();
+  norm.rows.forEach(function (r) {
+    if (r && r.type === 'post' && r.refId) map.set(String(r.refId), r);
+  });
+  let done = 0, reading = 0, rp = 0;
+  ids.forEach(function (id) {
+    const cls = LP.classifyRecord(map.get(id));
+    if (cls.state === 'done') done++;
+    else if (cls.state === 'reading') { reading++; rp += cls.progress; }
+  });
+  let state = 'not_started', stateLabel = '未开始';
+  if (!total) { state = 'unavailable'; stateLabel = '暂不可用'; }
+  else if (done >= total) { state = 'completed'; stateLabel = '已完成'; }
+  else if (done > 0 || reading > 0) { state = 'learning'; stateLabel = '学习中'; }
+  return {
+    status: 'ready', total: total, done: done, reading: reading,
+    readingProgress: reading ? Math.round((rp / reading) * 100) : 0,
+    percent: total ? Math.round((done / total) * 100) : 0,
+    state: state, stateLabel: stateLabel
+  };
+}
+
+function lpRouteProgressText(ev) {
+  if (!ev) return '本地阅读进度暂不可用';
+  if (ev.status === 'incomplete') return '本地阅读进度数据不完整，暂无法确认完成情况';
+  if (ev.status === 'unavailable') return '本地阅读进度暂不可用';
+  if (!ev.total) return '暂不可用';
+  let text = '已读 ' + ev.done + ' / ' + ev.total;
+  if (ev.reading) {
+    text += ' · 在读 ' + ev.reading;
+    if (ev.readingProgress) text += '（' + ev.readingProgress + '%）';
+  }
+  return text + ' · ' + ev.stateLabel;
+}
+
+function lpStageProgressText(stage, snapshotStatus) {
+  if (snapshotStatus === 'incomplete') return '阶段进度：数据不完整，暂无法确认';
+  if (snapshotStatus === 'unavailable') return '阶段进度：暂不可用';
+  if (!stage || !stage.available) return '阶段进度：暂不可用';
+  let text = '阶段进度：已读 ' + stage.done + ' / ' + stage.total;
+  if (stage.reading) {
+    text += ' · 在读 ' + stage.reading;
+    if (stage.readingProgress) text += '（' + stage.readingProgress + '%）';
+  }
+  text += ' · ' + stage.stateLabel;
+  if (stage.current) text += ' · 当前阶段';
+  return text;
+}
+
+function lpNextTargetHint(target) {
+  if (!target) return '';
+  let hint = '下一学习目标：';
+  if (target.kind === 'intro') hint += '路线导览';
+  else if (target.kind === 'case') hint += '路线终点案例';
+  else hint += '阶段 ' + target.stageIndex + (target.stageTitle ? ' · ' + target.stageTitle : '');
+  if (target.reading && target.progress > 0) hint += ' · 阅读中 ' + Math.round(target.progress * 100) + '%';
+  if (target.resumable) hint += ' · 可恢复上次阅读位置';
+  return hint;
+}
+
+function lpContinueView(ev, slug) {
+  if (!ev) {
+    return { state: 'unavailable', html: '<p class="tn-continue-degraded" role="status">学习进度暂不可用，仍可浏览路线与打开文章。</p>' };
+  }
+  if (ev.status === 'incomplete') {
+    return { state: 'incomplete', html: '<p class="tn-continue-degraded" role="status">本地阅读进度数据不完整，暂无法确认下一步（缓存回退数据不可靠）。</p>' };
+  }
+  if (ev.status === 'unavailable') {
+    return { state: 'unavailable', html: '<p class="tn-continue-degraded" role="status">本地阅读进度暂不可用，仍可浏览路线与打开文章。</p>' };
+  }
+  if (!ev.total) {
+    return { state: 'unavailable', html: '<p class="tn-continue-degraded" role="status">路线核心文章暂不可用。</p>' };
+  }
+  if (ev.complete || !ev.next) {
+    return {
+      state: 'complete',
+      html: '<div class="tn-continue-done">' +
+        '<p class="tn-continue-done-title"><strong>路线核心阅读已完成</strong>（已读 ' + ev.done + ' / ' + ev.total + '）</p>' +
+        '<p class="tn-continue-note">完成核心文章阅读不代表已掌握技术、完成实验或具备实际工程能力。</p>' +
+        '<p class="tn-continue-actions"><a href="#/tech/route/' + encodeURIComponent(slug) + '">回顾路线</a></p>' +
+        '</div>'
+    };
+  }
+  const started = ev.done > 0 || ev.reading > 0 || ev.state === 'learning';
+  const label = started ? '继续学习' : '开始学习';
+  const t = ev.next;
+  const resume = t.resumable
+    ? ' data-km-resume="' + escapeHtml('post:' + t.id) + '" data-km-progress="' + escapeHtml(String(t.progress)) + '"'
+    : '';
+  const html = '<a class="tn-continue-link" href="#/post/' + encodeURIComponent(t.id) + '"' +
+    ' data-tn-continue="' + escapeHtml(slug) + '"' + resume + '>' +
+    escapeHtml(label + '：' + t.title) + '</a>' +
+    '<span class="tn-continue-hint">' + escapeHtml(lpNextTargetHint(t)) + '</span>';
+  return { state: 'ready', action: started ? 'continue' : 'start', html: html };
+}
+
+function lpSetProgressBlock(el, ev) {
+  if (!el) return;
+  const txt = el.querySelector('.tn-progress-text');
+  const track = el.querySelector('.tn-progress-track');
+  const bar = el.querySelector('.tn-progress-bar');
+  const attrTotal = Number(el.getAttribute('data-tn-route-total') || el.getAttribute('data-tn-series-total') || 0);
+  let text, state, done = 0, pct = 0;
+  if (!ev || ev.status === 'unavailable') {
+    text = '本地阅读进度暂不可用';
+    state = 'unavailable';
+  } else if (ev.status === 'incomplete') {
+    text = '本地阅读进度数据不完整，暂无法确认完成情况';
+    state = 'incomplete';
+  } else if (!ev.total) {
+    text = '暂不可用';
+    state = 'unavailable';
+  } else {
+    text = lpRouteProgressText(ev);
+    state = 'ready';
+    done = ev.done;
+    pct = ev.percent;
+    el.setAttribute('data-tn-progress-state-detail', ev.state);
+  }
+  if (state !== 'ready') el.removeAttribute('data-tn-progress-state-detail');
+  if (txt) txt.textContent = text;
+  if (track) {
+    track.setAttribute('aria-valuenow', String(done));
+    if (ev && ev.total) track.setAttribute('aria-valuemax', String(ev.total));
+    else if (attrTotal) track.setAttribute('aria-valuemax', String(attrTotal));
+    track.setAttribute('aria-valuetext', text);
+  }
+  if (bar) bar.style.width = pct + '%';
+  el.setAttribute('data-tn-progress-state', state);
+}
+
+function lpApplyTechProgress(ctx) {
   const page = document.querySelector('.tn-page');
-  if (!page) return;
-  const token = _routeToken;
-  techProgressRecords().then(function (rows) {
-    if (token !== _routeToken) return;
-    if (!page.isConnected) return;
-    if (rows === null) {
-      page.querySelectorAll('[data-tn-series-progress], [data-tn-route-progress]').forEach(function (el) {
-        const txt = el.querySelector('.tn-progress-text');
-        if (txt) txt.textContent = '本地阅读进度暂不可用';
-        el.setAttribute('data-tn-progress-state', 'unavailable');
-      });
-      page.querySelectorAll('[data-tn-post]').forEach(function (el) {
-        const st = el.querySelector('[data-tn-status]');
-        if (st) {
-          st.textContent = '—';
-          st.className = 'tn-status';
-          st.title = '本地阅读进度暂不可用';
-        }
-      });
+  if (!page || !page.isConnected) return;
+  const LP = ctx.LP;
+  const model = ctx.LP ? ctx.model : null;
+  let norm = lpNormalizeSnapshot(ctx.snapshot, LP);
+  if (!LP) norm = { status: 'unavailable', rows: [], complete: false, warning: '学习进度模块暂不可用' };
+  const evals = (LP && model) ? LP.evaluateRoutes(model, ctx.snapshot) : [];
+  const evalBySlug = Object.create(null);
+  evals.forEach(function (ev) { evalBySlug[ev.slug] = ev; });
+
+  page.setAttribute('data-tn-progress-snapshot', norm.status);
+
+  page.querySelectorAll('[data-tn-series-progress]').forEach(function (el) {
+    const slug = el.getAttribute('data-tn-series-progress');
+    const s = model && model.bySlug ? model.bySlug[slug] : null;
+    if (!s) {
+      lpSetProgressBlock(el, { status: norm.status === 'ready' ? 'unavailable' : norm.status, total: 0, done: 0, reading: 0 });
       return;
     }
-
-    const map = new Map();
-    rows.forEach(function (r) {
-      if (r && r.type === 'post' && r.refId) map.set(String(r.refId), r);
-    });
-
-    function setBlock(el, ids) {
-      const total = Number(el.getAttribute('data-tn-series-total') || el.getAttribute('data-tn-route-total') || 0);
-      let done = 0, reading = 0;
-      ids.forEach(function (id) {
-        const rec = map.get(String(id));
-        if (!rec) return;
-        if (rec.readState === 'done') done++;
-        else if (rec.readState === 'reading') reading++;
-      });
-      const txt = el.querySelector('.tn-progress-text');
-      if (txt) {
-        txt.textContent = '已读 ' + done + ' / ' + total + (reading ? ' · 在读 ' + reading : '') + (total && done >= total ? ' · 已完成' : '');
-      }
-      const track = el.querySelector('.tn-progress-track');
-      const bar = el.querySelector('.tn-progress-bar');
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      if (track) track.setAttribute('aria-valuenow', String(done));
-      if (bar) bar.style.width = pct + '%';
-      el.setAttribute('data-tn-progress-state', 'ready');
-    }
-
-    page.querySelectorAll('[data-tn-series-progress]').forEach(function (el) {
-      const slug = el.getAttribute('data-tn-series-progress');
-      const s = _techModel && _techModel.bySlug[slug];
-      if (s) setBlock(el, s.articles.map(function (a) { return a.id; }));
-    });
-    page.querySelectorAll('[data-tn-route-progress]').forEach(function (el) {
-      const slug = el.getAttribute('data-tn-route-progress');
-      const r = _techModel && _techModel.routeBySlug[slug];
-      if (r) setBlock(el, r.uniqueIds || []);
-    });
-
-    page.querySelectorAll('[data-tn-post]').forEach(function (el) {
-      const id = el.getAttribute('data-tn-post');
-      const rec = map.get(String(id));
-      const st = el.querySelector('[data-tn-status]');
-      if (!st) return;
-      const label = tnStatusText(rec);
-      st.textContent = label;
-      st.className = 'tn-status ' + (rec && rec.readState === 'done' ? 'tn-status-done' : rec && rec.readState === 'reading' ? 'tn-status-reading' : 'tn-status-none');
-      st.setAttribute('aria-label', '阅读状态：' + label);
-    });
+    lpSetProgressBlock(el, lpSeriesEvaluation(s, norm, LP));
   });
+
+  page.querySelectorAll('[data-tn-route-progress]').forEach(function (el) {
+    const slug = el.getAttribute('data-tn-route-progress');
+    let ev = evalBySlug[slug];
+    if (!ev) {
+      ev = { status: norm.status, total: 0, done: 0, reading: 0 };
+    }
+    lpSetProgressBlock(el, ev);
+  });
+
+  page.querySelectorAll('[data-tn-route-continue]').forEach(function (el) {
+    const slug = el.getAttribute('data-tn-route-continue');
+    const ev = LP ? evalBySlug[slug] : null;
+    const view = LP ? lpContinueView(ev, slug) : { state: 'unavailable', html: '<p class="tn-continue-degraded" role="status">学习进度模块暂不可用，仍可浏览路线与打开文章。</p>' };
+    el.innerHTML = view.html;
+    el.setAttribute('data-tn-continue-state', view.state);
+    if (view.action) el.setAttribute('data-tn-continue-action', view.action);
+    else el.removeAttribute('data-tn-continue-action');
+    if (ev && ev.next && !ev.complete) el.setAttribute('data-tn-continue-target', ev.next.id);
+    else el.removeAttribute('data-tn-continue-target');
+  });
+
+  page.querySelectorAll('[data-tn-stage-progress]').forEach(function (el) {
+    const key = el.getAttribute('data-tn-stage-progress') || '';
+    const sep = key.lastIndexOf(':');
+    const slug = sep >= 0 ? key.slice(0, sep) : key;
+    const num = sep >= 0 ? Number(key.slice(sep + 1)) : NaN;
+    const ev = evalBySlug[slug];
+    let text, state;
+    if (!LP || !ev || ev.status === 'unavailable') {
+      text = '阶段进度：暂不可用';
+      state = 'unavailable';
+    } else if (ev.status === 'incomplete') {
+      text = '阶段进度：数据不完整，暂无法确认';
+      state = 'incomplete';
+    } else {
+      const stage = (ev.stages || []).filter(function (s) { return s.index === num; })[0] || null;
+      text = lpStageProgressText(stage, 'ready');
+      state = (stage && stage.available) ? 'ready' : 'unavailable';
+    }
+    el.textContent = text;
+    el.setAttribute('data-tn-stage-state', state);
+    const stageEl = el.closest ? el.closest('.tn-stage') : null;
+    if (stageEl) {
+      const stage = ev && ev.status === 'ready' ? (ev.stages || []).filter(function (s) { return s.index === num; })[0] : null;
+      if (stage && stage.current) stageEl.setAttribute('data-tn-stage-current', '1');
+      else stageEl.removeAttribute('data-tn-stage-current');
+    }
+  });
+
+  const postMap = new Map();
+  if (norm.status === 'ready') {
+    norm.rows.forEach(function (r) {
+      if (r && r.type === 'post' && r.refId) postMap.set(String(r.refId), r);
+    });
+  }
+  page.querySelectorAll('[data-tn-post]').forEach(function (el) {
+    const id = el.getAttribute('data-tn-post');
+    const st = el.querySelector('[data-tn-status]');
+    if (!st) return;
+    if (norm.status !== 'ready' || !LP) {
+      st.textContent = '—';
+      st.className = 'tn-status tn-status-unavailable';
+      const msg = norm.status === 'incomplete' ? '本地阅读进度数据不完整，暂无法确认阅读状态' : '本地阅读进度暂不可用';
+      st.title = msg;
+      st.setAttribute('aria-label', '阅读状态：' + (norm.status === 'incomplete' ? '数据不完整' : '暂不可用'));
+      return;
+    }
+    const rec = postMap.get(String(id));
+    const label = tnStatusText(rec);
+    st.textContent = label;
+    st.className = 'tn-status ' + (rec && rec.readState === 'done' ? 'tn-status-done' : rec && rec.readState === 'reading' ? 'tn-status-reading' : 'tn-status-none');
+    st.setAttribute('aria-label', '阅读状态：' + label);
+    st.removeAttribute('title');
+  });
+}
+
+function lpKmContinueAction(ev, started) {
+  if (!ev || ev.status !== 'ready' || !ev.total) return '';
+  if (ev.complete || !ev.next) {
+    return '<p class="km-lp-done"><strong>路线核心阅读已完成</strong><span>阅读完成不等于掌握技术或完成实验</span>' +
+      '<a href="#/tech/route/' + encodeURIComponent(ev.slug) + '">回顾路线</a></p>';
+  }
+  const label = started ? '继续学习' : '开始学习';
+  const t = ev.next;
+  const resume = t.resumable
+    ? ' data-km-resume="' + escapeHtml('post:' + t.id) + '" data-km-progress="' + escapeHtml(String(t.progress)) + '"'
+    : '';
+  return '<a class="km-lp-continue" href="#/post/' + encodeURIComponent(t.id) + '"' +
+    ' data-km-continue="' + escapeHtml(ev.slug) + '"' + resume + '>' +
+    escapeHtml(label + '：' + t.title) + '</a>' +
+    '<span class="km-lp-next-hint">' + escapeHtml(lpNextTargetHint(t)) + '</span>';
+}
+
+function lpKmRouteRowHtml(ev) {
+  if (!ev) return '';
+  const started = ev.done > 0 || ev.reading > 0 || ev.state === 'learning' || ev.state === 'completed';
+  let stateLabel, detail;
+  if (ev.status === 'ready') {
+    stateLabel = ev.stateLabel;
+    detail = lpRouteProgressText(ev);
+  } else if (ev.status === 'incomplete') {
+    stateLabel = '数据不完整';
+    detail = '完成情况暂无法确认（本地阅读进度不完整）';
+  } else {
+    stateLabel = '暂不可用';
+    detail = '本地阅读进度暂不可用';
+  }
+  const track = ev.status === 'ready' && ev.total
+    ? '<div class="km-lp-track" role="progressbar" aria-label="' + escapeHtml((ev.code || '') + ' 核心文章阅读进度') +
+      '" aria-valuemin="0" aria-valuemax="' + ev.total + '" aria-valuenow="' + ev.done + '">' +
+      '<span class="km-lp-bar" style="width:' + ev.percent + '%"></span></div>'
+    : '';
+  const action = lpKmContinueAction(ev, started);
+  return '<li class="km-lp-item" data-km-route="' + escapeHtml(ev.slug) + '" data-km-route-state="' +
+    escapeHtml(ev.status === 'ready' ? ev.state : ev.status) + '">' +
+    '<div class="km-lp-top"><a class="km-lp-title" href="#/tech/route/' + encodeURIComponent(ev.slug) + '">' +
+    escapeHtml((ev.code ? ev.code + ' · ' : '') + ev.title) + '</a>' +
+    '<span class="km-lp-state">' + escapeHtml(stateLabel) + '</span></div>' +
+    '<p class="km-lp-progress" data-km-route-progress-text="' + escapeHtml(ev.slug) + '">' + escapeHtml(detail) + '</p>' +
+    track +
+    (action ? '<div class="km-lp-actions">' + action + '</div>' : '') +
+    '</li>';
+}
+
+function lpApplyKmRouteProgress(ctx) {
+  const host = document.getElementById('kmRouteProgressList');
+  const section = document.getElementById('kmRouteProgress');
+  if (!host || !host.isConnected) return;
+  const LP = ctx.LP;
+  const model = ctx.LP ? ctx.model : null;
+  if (!LP || !ctx.navReady || !model) {
+    host.innerHTML = '<p class="km-lp-degraded" role="status">学习路线进度暂不可用，仍可前往 ' +
+      '<a href="#/tech?tab=routes">技术导航</a> 浏览路线。</p>';
+    host.setAttribute('data-km-route-progress-state', 'unavailable');
+    if (section) section.setAttribute('data-km-route-progress-state', 'unavailable');
+    return;
+  }
+  const evals = LP.evaluateRoutes(model, ctx.snapshot);
+  const norm = LP.normalizeSnapshot(ctx.snapshot);
+  host.setAttribute('data-km-route-progress-state', norm.status);
+  if (section) section.setAttribute('data-km-route-progress-state', norm.status);
+
+  if (norm.status !== 'ready') {
+    const note = norm.status === 'incomplete'
+      ? '本地阅读进度数据不完整（缓存回退），以下路线暂无法确认完成情况；缺少的记录不会被当作未读。'
+      : '本地阅读进度暂不可用，暂无法显示路线完成情况；路线浏览与文章链接不受影响。';
+    host.innerHTML = '<p class="km-lp-degraded" role="status">' + escapeHtml(note) +
+      (norm.warning ? ' ' + escapeHtml(norm.warning) : '') + '</p>' +
+      '<ul class="km-lp-list">' + evals.map(lpKmRouteRowHtml).join('') + '</ul>';
+    return;
+  }
+
+  // 优先展示已经开始（有完成或阅读中记录）的路线；其余保持既有路线顺序。
+  const ordered = evals.map(function (ev, i) { return { ev: ev, i: i }; })
+    .sort(function (a, b) {
+      const sa = (a.ev.done > 0 || a.ev.reading > 0 || a.ev.state === 'learning' || a.ev.state === 'completed') ? 0 : 1;
+      const sb = (b.ev.done > 0 || b.ev.reading > 0 || b.ev.state === 'learning' || b.ev.state === 'completed') ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return a.i - b.i;
+    }).map(function (x) { return x.ev; });
+  const anyStarted = ordered.some(function (ev) { return ev.done > 0 || ev.reading > 0; });
+  let html = '<p class="km-lp-note">只读统计三条学习路线的核心文章阅读情况（仅 readState=done 计为已读，不含浏览、收藏与待读）。</p>' +
+    '<ul class="km-lp-list" data-km-route-order="' + escapeHtml(ordered.map(function (ev) { return ev.slug; }).join(',')) + '">' +
+    ordered.map(lpKmRouteRowHtml).join('') + '</ul>';
+  if (!anyStarted) {
+    html += '<p class="km-lp-all-idle" data-km-route-all-idle="1"><a class="km-lp-nav-link" href="#/tech?tab=routes">进入技术导航选择学习路线 →</a></p>';
+  }
+  host.innerHTML = html;
+}
+
+function lpApplyArticleRouteProgress(ctx) {
+  const slot = document.querySelector('[data-learning-post]');
+  if (!slot || !slot.isConnected) return;
+  const spans = slot.querySelectorAll('[data-learning-route-progress]');
+  if (!spans.length) return;
+  const LP = ctx.LP;
+  const model = ctx.LP ? ctx.model : null;
+  const evals = (LP && model) ? LP.evaluateRoutes(model, ctx.snapshot) : [];
+  const bySlug = Object.create(null);
+  evals.forEach(function (ev) { bySlug[ev.slug] = ev; });
+  spans.forEach(function (span) {
+    const key = span.getAttribute('data-learning-route-progress') || '';
+    const sep = key.indexOf('|');
+    const slug = sep >= 0 ? key.slice(0, sep) : key;
+    const stageKey = sep >= 0 ? key.slice(sep + 1) : '';
+    const ev = LP ? bySlug[slug] : null;
+    let text, state;
+    if (!LP || !ev || ev.status === 'unavailable') {
+      text = '本地阅读进度暂不可用';
+      state = 'unavailable';
+    } else if (ev.status === 'incomplete') {
+      text = '进度数据不完整，暂无法确认';
+      state = 'incomplete';
+    } else if (stageKey !== '') {
+      const stage = (ev.stages || []).filter(function (s) { return String(s.index) === stageKey; })[0] || null;
+      text = lpStageProgressText(stage, 'ready');
+      state = (stage && stage.available) ? 'ready' : 'unavailable';
+      if (stage) span.setAttribute('data-learning-stage-state', stage.state);
+    } else {
+      text = '路线进度：' + lpRouteProgressText(ev);
+      state = ev.total ? 'ready' : 'unavailable';
+      span.setAttribute('data-learning-route-state', ev.state);
+    }
+    span.textContent = text;
+    span.setAttribute('data-learning-progress-state', state);
+  });
+}
+
+function lpRefreshSurfaces() {
+  const token = _routeToken;
+  const hasTech = !!document.querySelector('.tn-page');
+  const hasKm = !!document.getElementById('kmRouteProgressList');
+  const hasArticle = !!document.querySelector('[data-learning-route-progress]');
+  if (!hasTech && !hasKm && !hasArticle) return;
+  const gen = ++_lpRefreshGen;
+  Promise.all([loadTechNav(), loadLearningProgress(), lpSnapshotRead()]).then(function (res) {
+    if (gen !== _lpRefreshGen) return;
+    if (token !== _routeToken) return;
+    const ctx = { navReady: !!res[0], LP: res[1] || null, snapshot: res[2], token: token, model: res[0] ? lpBuildModel() : null };
+    if (hasTech) lpApplyTechProgress(ctx);
+    if (hasKm) lpApplyKmRouteProgress(ctx);
+    if (hasArticle) lpApplyArticleRouteProgress(ctx);
+  }).catch(function (e) {
+    console.warn('学习进度刷新失败:', e && e.message);
+    if (gen !== _lpRefreshGen || token !== _routeToken) return;
+    const ctx = { navReady: false, LP: null, snapshot: null, token: token, model: null };
+    if (hasTech) lpApplyTechProgress(ctx);
+    if (hasKm) lpApplyKmRouteProgress(ctx);
+    if (hasArticle) lpApplyArticleRouteProgress(ctx);
+  });
+}
+
+// M3A 既有入口保留：只读进度填充统一走 M3C-3 的一份快照刷新。
+function fillTechProgress() {
+  lpRefreshSurfaces();
 }
 
 function kmTabFromHash(hash) {
@@ -8443,6 +8857,13 @@ function renderKnowledgeShell(tab) {
     '  <div class="km-stats" id="kmStats" aria-live="polite">' +
     (statsView ? '正在计算本地统计…' : '正在读取本地数据…') + '</div>' +
     kmBannerHtml() +
+    '  <section class="km-route-progress" id="kmRouteProgress" data-km-route-progress-state="loading" aria-labelledby="kmRouteProgressTitle">' +
+    '    <div class="km-lp-head">' +
+    '      <h2 class="km-lp-heading" id="kmRouteProgressTitle">🧭 学习路线进度</h2>' +
+    '      <p class="km-lp-sub">三条现有学习路线的核心文章阅读情况；只读自本地知识库，不重复堆叠继续阅读、收藏或待读列表。</p>' +
+    '    </div>' +
+    '    <div id="kmRouteProgressList" class="km-lp-list-wrap" role="status" aria-live="polite">正在读取学习路线进度…</div>' +
+    '  </section>' +
     '  <div class="km-tabs" role="tablist" aria-label="知识库视图">' + tabs + statsTab + '</div>' +
     (statsView ? '' : '  <div class="km-catbar" id="kmCatBar" aria-label="收藏分类"></div>') +
     (statsView ? '' : '  <div class="km-bulkbar" id="kmBulkBar" hidden></div>') +
@@ -9066,9 +9487,14 @@ function kmHandleRowAction(btn) {
   }
   if (btn.hasAttribute('data-km-resume')) {
     const rec = Knowledge.state(parsed.type, parsed.refId) || {};
+    const recProgress = Number(rec.progress) || 0;
+    const attrProgress = btn.hasAttribute('data-km-progress') ? Number(btn.getAttribute('data-km-progress')) : NaN;
+    const progress = (rec.readState === 'reading' && recProgress >= 0.05 && recProgress < 0.95)
+      ? recProgress
+      : (Number.isFinite(attrProgress) ? attrProgress : recProgress);
     try {
       sessionStorage.setItem('blog.km.resume', JSON.stringify({
-        key: key, progress: rec.progress || 0
+        key: key, progress: progress
       }));
     } catch (e) { /* 隐私模式忽略 */ }
     location.hash = kmHrefFor(parsed.type, parsed.refId);
@@ -9081,8 +9507,18 @@ function kmMaybeResume(type, refId) {
   try { pending = JSON.parse(sessionStorage.getItem('blog.km.resume') || 'null'); } catch (e) { pending = null; }
   if (!pending || pending.key !== 'post:' + refId) return;
   try { sessionStorage.removeItem('blog.km.resume'); } catch (e) { /* 忽略 */ }
-  const p = Number(pending.progress) || 0;
+  let p = Number(pending.progress) || 0;
   if (p < 0.05 || p >= 0.95) return;
+  // M3C-3：续读位置必须对应当前仍可恢复的阅读状态；已完成、已标未读或进度越界时不再恢复。
+  const current = kmState('post', refId);
+  if (current) {
+    if (current.readState === 'done' || current.readState === 'none') return;
+    if (current.readState === 'reading') {
+      const cp = Number(current.progress) || 0;
+      if (cp < 0.05 || cp >= 0.95) return;
+      p = cp;
+    }
+  }
   // 绑定本次路由生命周期与目标文章：路由切走 / 换成另一篇时立即放弃，
   // 用"内容挂载完成"的状态条件轮询代替固定 sleep。
   const token = _routeToken;
@@ -9883,6 +10319,8 @@ async function router() {
       app.innerHTML = renderKnowledgeShell(tab);
       if (tab === 'stats') fillKnowledgeStats();
       else fillKnowledgeTab(tab);
+      // M3C-3：学习路线进度与当前页共用路由 token；只读快照，不阻塞列表。
+      fillTechProgress();
       // 进入知识页前先把节流中的阅读进度落盘，避免"刚读完却不在继续阅读里"
       if (kmAvailable()) {
         try {

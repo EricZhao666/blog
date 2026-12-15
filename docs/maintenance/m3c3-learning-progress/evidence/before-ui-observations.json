@@ -1,0 +1,46 @@
+{
+  "tag": "before",
+  "producedAt": "2026-12-15T07:52:49.509Z",
+  "views": {
+    "routes": {
+      "routeCards": 3,
+      "continueSlots": 0,
+      "continueLinks": 0,
+      "routeProgressTexts": [
+        "已读 1 / 12 · 在读 1",
+        "已读 1 / 21",
+        "已读 0 / 15"
+      ],
+      "continueTexts": []
+    },
+    "routeDetail": {
+      "continueSlots": 0,
+      "continueLinks": [],
+      "stageProgress": [],
+      "currentStage": 0
+    },
+    "knowledge": {
+      "routeSection": false,
+      "routeItems": 0,
+      "routeText": "",
+      "allIdleEntry": false
+    },
+    "article": {
+      "state": "ready",
+      "routeGroupText": "🧭 学习路线 1 个阶段\n路线 A · 机器人基础与运动控制路线\n路线导览",
+      "routeProgressSpans": 0,
+      "routeLinks": [
+        "#/tech/route/fundamentals"
+      ]
+    }
+  },
+  "sizes": {},
+  "errors": [],
+  "files": {
+    "js/app.js": 475827,
+    "js/tech-navigation.js": 62562,
+    "js/learning-progress.js": null,
+    "css/style.css": 201516,
+    "sw.js": 23987
+  }
+}
