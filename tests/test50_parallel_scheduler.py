@@ -144,6 +144,7 @@ def make_fakes(mod, tmp):
         {'name': 'fake-d', 'file': d, 'kind': 'python', 'desc': 'unverified d'},
         {'name': 'fake-browser', 'file': a, 'kind': 'browser', 'desc': 'exclusive browser-like'},
         {'name': 'fake-browser2', 'file': a, 'kind': 'browser', 'desc': 'second browser-like'},
+        {'name': 'fake-exclusive', 'file': a, 'kind': 'python', 'desc': 'explicit serial barrier'},
     ]
     return tests
 
@@ -377,6 +378,76 @@ def main():
         except SystemExit as e:
             bad_exit = e.code
         check('P18 非法 workers=%s 被拒绝' % value, bad_exit == 2, bad_exit)
+
+    # 显式串行屏障：即使与已许可套件相邻且存在许可，也必须独占、不得重叠
+    mod.EXPLICIT_SERIAL.add('fake-exclusive')
+    mod.PAIR_LICENSES[frozenset(('fake-exclusive', 'fake-b'))] = {
+        'evidence': 'test50 synthetic recurred pair to verify explicit serial barrier',
+    }
+    selected_ex, _ = mod.select_tests(['fake-exclusive', 'fake-b'], 'full')
+    jobs_ex, pairs_ex, _, reasons_ex = mod.plan_execution(selected_ex, 2)
+    check('P19 显式串行屏障不被配对许可绕过',
+          [j['mode'] for j in jobs_ex] == ['serial', 'serial'] and pairs_ex == []
+          and any('explicit_serial' in x for x in reasons_ex), reasons_ex)
+    code, out = run_main(mod, ['--only', 'fake-exclusive', 'fake-b', '--workers', '2',
+                               '--skip-syntax', '--report', rep, '--json', js])
+    payload = json.load(open(js, encoding='utf-8'))
+    iv = {x['name']: x for x in payload['parallel_intervals']}
+    overlap_ex = (min(iv['fake-exclusive']['end'], iv['fake-b']['end'])
+                  - max(iv['fake-exclusive']['start'], iv['fake-b']['start']))
+    check('P20 显式串行套件实际执行不与其他任务时间重叠',
+          code == 0 and payload['parallel_pairs'] == []
+          and payload['effective_workers'] == 1 and overlap_ex <= 1e-9,
+          'overlap=%.2f' % overlap_ex)
+
+    # 显式端口环境变量：计划与真实执行都必须安全回退串行
+    old_test_port = os.environ.get('TEST_PORT')
+    os.environ['TEST_PORT'] = '65531'
+    try:
+        code, out = run_main(mod, ['--only', 'fake-a', 'fake-b', '--workers', '2',
+                                   '--skip-syntax', '--report', rep, '--json', js])
+        payload = json.load(open(js, encoding='utf-8'))
+        check('P21 显式 TEST_PORT 时真实执行回退串行',
+              code == 0 and payload['parallel_pairs'] == []
+              and payload['effective_workers'] == 1
+              and payload['suite_execution_order'] == ['fake-a', 'fake-b'],
+              payload.get('serial_fallback_reasons'))
+    finally:
+        if old_test_port is None:
+            os.environ.pop('TEST_PORT', None)
+        else:
+            os.environ['TEST_PORT'] = old_test_port
+
+    # PASS / FAIL / BLOCKED / SKIP 汇总与退出码契约（并行 + 串行混合）
+    code, out = run_main(mod, ['--only', 'fake-a', 'fake-b', 'fake-fail', 'fake-blocked',
+                               '--workers', '2', '--skip-syntax',
+                               '--report', rep, '--json', js])
+    payload = json.load(open(js, encoding='utf-8'))
+    check('P22 混合 PASS/FAIL/BLOCKED 汇总准确且 exit=2 优先于 1',
+          code == 2 and payload['verdict'] == 'BLOCKED'
+          and payload['pass'] == 2 and payload['fail'] == 1
+          and payload['blocked_total'] == 1 and payload['skip'] == 0,
+          {k: payload.get(k) for k in ('verdict', 'pass', 'fail', 'skip', 'blocked_total')})
+
+    # 报告输出相互隔离：并行运行写入各自的 --report/--json，互不覆盖
+    rep_a = os.path.join(tmp, 'report-a.md')
+    js_a = os.path.join(tmp, 'result-a.json')
+    rep_b = os.path.join(tmp, 'report-b.md')
+    js_b = os.path.join(tmp, 'result-b.json')
+    code_a, _ = run_main(mod, ['--only', 'fake-a', 'fake-b', '--workers', '2',
+                               '--skip-syntax', '--report', rep_a, '--json', js_a])
+    code_b, _ = run_main(mod, ['--only', 'fake-c', 'fake-d', '--workers', '2',
+                               '--skip-syntax', '--report', rep_b, '--json', js_b])
+    md_a = open(rep_a, encoding='utf-8').read()
+    md_b = open(rep_b, encoding='utf-8').read()
+    ja = json.load(open(js_a, encoding='utf-8'))
+    jb = json.load(open(js_b, encoding='utf-8'))
+    check('P23 并行/串行报告与 JSON 互不覆盖且内容各自完整',
+          code_a == 0 and code_b == 0
+          and '`fake-a`' in md_a and '`fake-b`' in md_a and '`fake-c`' not in md_a
+          and '`fake-c`' in md_b and '`fake-d`' in md_b and '`fake-a`' not in md_b
+          and [r['name'] for r in ja['results']] == ['fake-a', 'fake-b']
+          and [r['name'] for r in jb['results']] == ['fake-c', 'fake-d'])
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

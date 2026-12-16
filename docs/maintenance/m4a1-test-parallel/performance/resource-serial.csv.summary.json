@@ -1,0 +1,9 @@
+{
+  "samples": 690,
+  "interval_s": 2,
+  "peak_cpu_pct": 24.4,
+  "mean_cpu_pct": 6.2,
+  "min_avail_mb": 2912.5,
+  "max_mem_load_pct": 81,
+  "csv": "docs/maintenance/m4a1-test-parallel/performance/resource-serial.csv"
+}

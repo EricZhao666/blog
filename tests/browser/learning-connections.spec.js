@@ -14,6 +14,7 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 const { createServer, listen } = require('./helpers/server');
+const { requestedPort } = require('../helpers/port');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const PREFIX = '/blog';
@@ -138,7 +139,7 @@ async function assertNoBlankGroups(page) {
 
 (async () => {
   const { server, state } = createServer(ROOT, PREFIX);
-  const port = await listen(server);
+  const port = await listen(server, requestedPort());
   const base = 'http://127.0.0.1:' + port;
   const browser = await chromium.launch({ channel: CHANNEL, headless: true });
   const s1 = await newSession(browser, base, {});

@@ -1,0 +1,1766 @@
+{
+  "search-discovery+search-best-match": {
+    "serial": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 10:56:59",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "search-discovery",
+            "file": "tests/browser/search-discovery.spec.js",
+            "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 22.640999999995984,
+            "counts": [
+              73,
+              73,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 22.640999999995984
+          },
+          {
+            "name": "search-best-match",
+            "file": "tests/browser/search-best-match.spec.js",
+            "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 54.359000000004016,
+            "counts": [
+              47,
+              47,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+            "start_offset": 22.640999999995984,
+            "end_offset": 77.0
+          }
+        ],
+        "wall_seconds": 77.04699999999866,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 77.0
+        },
+        "slowest": [
+          {
+            "name": "search-best-match",
+            "file": "tests/browser/search-best-match.spec.js",
+            "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 54.359000000004016,
+            "counts": [
+              47,
+              47,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+            "start_offset": 22.640999999995984,
+            "end_offset": 77.0
+          },
+          {
+            "name": "search-discovery",
+            "file": "tests/browser/search-discovery.spec.js",
+            "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 22.640999999995984,
+            "counts": [
+              73,
+              73,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 22.640999999995984
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "parallel_pairs": [],
+        "serial_suites": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "suite_execution_order": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "peak_active_suites": 1,
+        "serial_fallback_reasons": [
+          "search-discovery: workers=1",
+          "search-best-match: workers=1"
+        ],
+        "summed_suite_seconds": 77.0,
+        "test_wall_seconds": 77.0,
+        "parallel_overlap_seconds": 0.0,
+        "parallel_intervals": [
+          {
+            "name": "search-discovery",
+            "start": 0.0,
+            "end": 22.641,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "search-best-match",
+            "start": 22.641,
+            "end": 77.0,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run1": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 10:58:17",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "search-discovery",
+            "file": "tests/browser/search-discovery.spec.js",
+            "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 22.781999999999243,
+            "counts": [
+              73,
+              73,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 22.781999999999243
+          },
+          {
+            "name": "search-best-match",
+            "file": "tests/browser/search-best-match.spec.js",
+            "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 54.78199999999924,
+            "counts": [
+              47,
+              47,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 54.78199999999924
+          }
+        ],
+        "wall_seconds": 54.828999999997905,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 77.56399999999849
+        },
+        "slowest": [
+          {
+            "name": "search-best-match",
+            "file": "tests/browser/search-best-match.spec.js",
+            "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 54.78199999999924,
+            "counts": [
+              47,
+              47,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 54.78199999999924
+          },
+          {
+            "name": "search-discovery",
+            "file": "tests/browser/search-discovery.spec.js",
+            "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 22.781999999999243,
+            "counts": [
+              73,
+              73,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 22.781999999999243
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "search-discovery+search-best-match"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 77.56399999999849,
+        "test_wall_seconds": 54.78199999999924,
+        "parallel_overlap_seconds": 22.781999999999243,
+        "parallel_intervals": [
+          {
+            "name": "search-discovery",
+            "start": 0.0,
+            "end": 22.782,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "search-best-match",
+            "start": 0.0,
+            "end": 54.782,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run2": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 10:59:12",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "search-discovery",
+            "file": "tests/browser/search-discovery.spec.js",
+            "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 22.796000000002095,
+            "counts": [
+              73,
+              73,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 22.796000000002095
+          },
+          {
+            "name": "search-best-match",
+            "file": "tests/browser/search-best-match.spec.js",
+            "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 54.875,
+            "counts": [
+              47,
+              47,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 54.875
+          }
+        ],
+        "wall_seconds": 54.92199999999866,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 77.6710000000021
+        },
+        "slowest": [
+          {
+            "name": "search-best-match",
+            "file": "tests/browser/search-best-match.spec.js",
+            "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 54.875,
+            "counts": [
+              47,
+              47,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 54.875
+          },
+          {
+            "name": "search-discovery",
+            "file": "tests/browser/search-discovery.spec.js",
+            "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 22.796000000002095,
+            "counts": [
+              73,
+              73,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 22.796000000002095
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "search-discovery+search-best-match"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "search-discovery",
+          "search-best-match"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 77.6710000000021,
+        "test_wall_seconds": 54.875,
+        "parallel_overlap_seconds": 22.796000000002095,
+        "parallel_intervals": [
+          {
+            "name": "search-discovery",
+            "start": 0.0,
+            "end": 22.796,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "search-best-match",
+            "start": 0.0,
+            "end": 54.875,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    }
+  },
+  "learning-connections+learning-progress": {
+    "serial": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:00:07",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "learning-connections",
+            "file": "tests/browser/learning-connections.spec.js",
+            "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 27.781000000002678,
+            "counts": null,
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+            "start_offset": 0.0,
+            "end_offset": 27.781000000002678
+          },
+          {
+            "name": "learning-progress",
+            "file": "tests/browser/learning-progress.spec.js",
+            "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 29.60899999999674,
+            "counts": [
+              96,
+              96,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390059228},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390059228},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390060707},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390061480},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390062245}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390063986},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+            "start_offset": 27.781000000002678,
+            "end_offset": 57.38999999999942
+          }
+        ],
+        "wall_seconds": 57.43699999999808,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 57.38999999999942
+        },
+        "slowest": [
+          {
+            "name": "learning-progress",
+            "file": "tests/browser/learning-progress.spec.js",
+            "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 29.60899999999674,
+            "counts": [
+              96,
+              96,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390059228},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390059228},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390060707},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390061480},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390062245}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390063986},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+            "start_offset": 27.781000000002678,
+            "end_offset": 57.38999999999942
+          },
+          {
+            "name": "learning-connections",
+            "file": "tests/browser/learning-connections.spec.js",
+            "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 27.781000000002678,
+            "counts": null,
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+            "start_offset": 0.0,
+            "end_offset": 27.781000000002678
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "parallel_pairs": [],
+        "serial_suites": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "suite_execution_order": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "peak_active_suites": 1,
+        "serial_fallback_reasons": [
+          "learning-connections: workers=1",
+          "learning-progress: workers=1"
+        ],
+        "summed_suite_seconds": 57.38999999999942,
+        "test_wall_seconds": 57.38999999999942,
+        "parallel_overlap_seconds": 0.0,
+        "parallel_intervals": [
+          {
+            "name": "learning-connections",
+            "start": 0.0,
+            "end": 27.781,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "learning-progress",
+            "start": 27.781,
+            "end": 57.39,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run1": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:01:04",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "learning-connections",
+            "file": "tests/browser/learning-connections.spec.js",
+            "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 27.859000000004016,
+            "counts": null,
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+            "start_offset": 0.0,
+            "end_offset": 27.859000000004016
+          },
+          {
+            "name": "learning-progress",
+            "file": "tests/browser/learning-progress.spec.js",
+            "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 30.51600000000326,
+            "counts": [
+              96,
+              96,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390089689},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390089689},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390091249},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390092128},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390092928}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390094690},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 30.51600000000326
+          }
+        ],
+        "wall_seconds": 30.57800000000134,
+        "env_seconds": 0.06199999999807915,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 58.375000000007276
+        },
+        "slowest": [
+          {
+            "name": "learning-progress",
+            "file": "tests/browser/learning-progress.spec.js",
+            "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 30.51600000000326,
+            "counts": [
+              96,
+              96,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390089689},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390089689},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390091249},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390092128},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390092928}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390094690},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 30.51600000000326
+          },
+          {
+            "name": "learning-connections",
+            "file": "tests/browser/learning-connections.spec.js",
+            "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 27.859000000004016,
+            "counts": null,
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+            "start_offset": 0.0,
+            "end_offset": 27.859000000004016
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "learning-connections+learning-progress"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 58.375000000007276,
+        "test_wall_seconds": 30.51600000000326,
+        "parallel_overlap_seconds": 27.859000000004016,
+        "parallel_intervals": [
+          {
+            "name": "learning-connections",
+            "start": 0.0,
+            "end": 27.859,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "learning-progress",
+            "start": 0.0,
+            "end": 30.516,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run2": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:01:35",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "learning-connections",
+            "file": "tests/browser/learning-connections.spec.js",
+            "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 27.67199999999866,
+            "counts": null,
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+            "start_offset": 0.0,
+            "end_offset": 27.67199999999866
+          },
+          {
+            "name": "learning-progress",
+            "file": "tests/browser/learning-progress.spec.js",
+            "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 30.57800000000134,
+            "counts": [
+              96,
+              96,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390121857},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390122706},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390123518}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390125345},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 30.57800000000134
+          }
+        ],
+        "wall_seconds": 30.625,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 58.25
+        },
+        "slowest": [
+          {
+            "name": "learning-progress",
+            "file": "tests/browser/learning-progress.spec.js",
+            "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 30.57800000000134,
+            "counts": [
+              96,
+              96,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390121857},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390122706},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390123518}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390125345},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 30.57800000000134
+          },
+          {
+            "name": "learning-connections",
+            "file": "tests/browser/learning-connections.spec.js",
+            "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 27.67199999999866,
+            "counts": null,
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+            "start_offset": 0.0,
+            "end_offset": 27.67199999999866
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "learning-connections+learning-progress"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "learning-connections",
+          "learning-progress"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 58.25,
+        "test_wall_seconds": 30.57800000000134,
+        "parallel_overlap_seconds": 27.67199999999866,
+        "parallel_intervals": [
+          {
+            "name": "learning-connections",
+            "start": 0.0,
+            "end": 27.672,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "learning-progress",
+            "start": 0.0,
+            "end": 30.578,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    }
+  },
+  "ui-refresh+performance-accessibility": {
+    "serial": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:02:05",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "ui-refresh",
+            "file": "tests/browser/ui-refresh.spec.js",
+            "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 32.437999999994645,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 32.437999999994645
+          },
+          {
+            "name": "performance-accessibility",
+            "file": "tests/browser/performance-accessibility.spec.js",
+            "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 52.65600000000268,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 32.437999999994645,
+            "end_offset": 85.09399999999732
+          }
+        ],
+        "wall_seconds": 85.13999999999942,
+        "env_seconds": 0.046000000002095476,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 85.09399999999732
+        },
+        "slowest": [
+          {
+            "name": "performance-accessibility",
+            "file": "tests/browser/performance-accessibility.spec.js",
+            "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 52.65600000000268,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 32.437999999994645,
+            "end_offset": 85.09399999999732
+          },
+          {
+            "name": "ui-refresh",
+            "file": "tests/browser/ui-refresh.spec.js",
+            "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 32.437999999994645,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 32.437999999994645
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "parallel_pairs": [],
+        "serial_suites": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "suite_execution_order": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "peak_active_suites": 1,
+        "serial_fallback_reasons": [
+          "ui-refresh: workers=1",
+          "performance-accessibility: workers=1"
+        ],
+        "summed_suite_seconds": 85.09399999999732,
+        "test_wall_seconds": 85.09399999999732,
+        "parallel_overlap_seconds": 0.0,
+        "parallel_intervals": [
+          {
+            "name": "ui-refresh",
+            "start": 0.0,
+            "end": 32.438,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "performance-accessibility",
+            "start": 32.438,
+            "end": 85.094,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run1": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:03:31",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "ui-refresh",
+            "file": "tests/browser/ui-refresh.spec.js",
+            "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 32.15600000000268,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 32.15600000000268
+          },
+          {
+            "name": "performance-accessibility",
+            "file": "tests/browser/performance-accessibility.spec.js",
+            "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 52.76600000000326,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 52.76600000000326
+          }
+        ],
+        "wall_seconds": 52.81300000000192,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 84.92200000000594
+        },
+        "slowest": [
+          {
+            "name": "performance-accessibility",
+            "file": "tests/browser/performance-accessibility.spec.js",
+            "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 52.76600000000326,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 52.76600000000326
+          },
+          {
+            "name": "ui-refresh",
+            "file": "tests/browser/ui-refresh.spec.js",
+            "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 32.15600000000268,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 32.15600000000268
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "ui-refresh+performance-accessibility"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 84.92200000000594,
+        "test_wall_seconds": 52.76600000000326,
+        "parallel_overlap_seconds": 32.15600000000268,
+        "parallel_intervals": [
+          {
+            "name": "ui-refresh",
+            "start": 0.0,
+            "end": 32.156,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "performance-accessibility",
+            "start": 0.0,
+            "end": 52.766,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run2": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:04:24",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "ui-refresh",
+            "file": "tests/browser/ui-refresh.spec.js",
+            "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 32.26499999999942,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 32.26499999999942
+          },
+          {
+            "name": "performance-accessibility",
+            "file": "tests/browser/performance-accessibility.spec.js",
+            "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 52.70299999999406,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 52.70299999999406
+          }
+        ],
+        "wall_seconds": 52.75,
+        "env_seconds": 0.04700000000593718,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 84.96799999999348
+        },
+        "slowest": [
+          {
+            "name": "performance-accessibility",
+            "file": "tests/browser/performance-accessibility.spec.js",
+            "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 52.70299999999406,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 52.70299999999406
+          },
+          {
+            "name": "ui-refresh",
+            "file": "tests/browser/ui-refresh.spec.js",
+            "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 32.26499999999942,
+            "counts": [
+              59,
+              59,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+            "start_offset": 0.0,
+            "end_offset": 32.26499999999942
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "ui-refresh+performance-accessibility"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "ui-refresh",
+          "performance-accessibility"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 84.96799999999348,
+        "test_wall_seconds": 52.70299999999406,
+        "parallel_overlap_seconds": 32.26499999999942,
+        "parallel_intervals": [
+          {
+            "name": "ui-refresh",
+            "start": 0.0,
+            "end": 32.265,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "performance-accessibility",
+            "start": 0.0,
+            "end": 52.703,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    }
+  },
+  "tech-navigation+static-posts-seo": {
+    "serial": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:05:16",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "tech-navigation",
+            "file": "tests/browser/tech-navigation.spec.js",
+            "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 7.219000000004598,
+            "counts": [
+              75,
+              75,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 7.219000000004598
+          },
+          {
+            "name": "static-posts-seo",
+            "file": "tests/browser/static-posts-seo.spec.js",
+            "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 90.5,
+            "counts": [
+              60,
+              60,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":159,\"layoutMs\":11609,\"hashRouteMs\":2443,\"coldSyncMs\":1796,\"generatedBytes\":1596055,\"totalMs\":88557,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+            "start_offset": 7.219000000004598,
+            "end_offset": 97.7190000000046
+          }
+        ],
+        "wall_seconds": 97.76600000000326,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 97.7190000000046
+        },
+        "slowest": [
+          {
+            "name": "static-posts-seo",
+            "file": "tests/browser/static-posts-seo.spec.js",
+            "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 90.5,
+            "counts": [
+              60,
+              60,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":159,\"layoutMs\":11609,\"hashRouteMs\":2443,\"coldSyncMs\":1796,\"generatedBytes\":1596055,\"totalMs\":88557,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+            "start_offset": 7.219000000004598,
+            "end_offset": 97.7190000000046
+          },
+          {
+            "name": "tech-navigation",
+            "file": "tests/browser/tech-navigation.spec.js",
+            "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 7.219000000004598,
+            "counts": [
+              75,
+              75,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 7.219000000004598
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "requested_workers": 1,
+        "effective_workers": 1,
+        "parallel_pairs": [],
+        "serial_suites": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "suite_execution_order": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "peak_active_suites": 1,
+        "serial_fallback_reasons": [
+          "tech-navigation: workers=1",
+          "static-posts-seo: workers=1"
+        ],
+        "summed_suite_seconds": 97.7190000000046,
+        "test_wall_seconds": 97.7190000000046,
+        "parallel_overlap_seconds": 0.0,
+        "parallel_intervals": [
+          {
+            "name": "tech-navigation",
+            "start": 0.0,
+            "end": 7.219,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "static-posts-seo",
+            "start": 7.219,
+            "end": 97.719,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run1": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:06:54",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "tech-navigation",
+            "file": "tests/browser/tech-navigation.spec.js",
+            "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 7.594000000004598,
+            "counts": [
+              75,
+              75,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 7.594000000004598
+          },
+          {
+            "name": "static-posts-seo",
+            "file": "tests/browser/static-posts-seo.spec.js",
+            "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 90.39100000000326,
+            "counts": [
+              60,
+              60,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":247,\"layoutMs\":11743,\"hashRouteMs\":2365,\"coldSyncMs\":1768,\"generatedBytes\":1596055,\"totalMs\":88348,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 90.39100000000326
+          }
+        ],
+        "wall_seconds": 90.43800000000192,
+        "env_seconds": 0.046999999998661224,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 97.98500000000786
+        },
+        "slowest": [
+          {
+            "name": "static-posts-seo",
+            "file": "tests/browser/static-posts-seo.spec.js",
+            "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 90.39100000000326,
+            "counts": [
+              60,
+              60,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":247,\"layoutMs\":11743,\"hashRouteMs\":2365,\"coldSyncMs\":1768,\"generatedBytes\":1596055,\"totalMs\":88348,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 90.39100000000326
+          },
+          {
+            "name": "tech-navigation",
+            "file": "tests/browser/tech-navigation.spec.js",
+            "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 7.594000000004598,
+            "counts": [
+              75,
+              75,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 7.594000000004598
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "tech-navigation+static-posts-seo"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 97.98500000000786,
+        "test_wall_seconds": 90.39100000000326,
+        "parallel_overlap_seconds": 7.594000000004598,
+        "parallel_intervals": [
+          {
+            "name": "tech-navigation",
+            "start": 0.0,
+            "end": 7.594,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "static-posts-seo",
+            "start": 0.0,
+            "end": 90.391,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    },
+    "parallel_run2": {
+      "rc": 0,
+      "payload": {
+        "started": "2026-12-16 11:08:25",
+        "verdict": "PASS",
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "blocked": [],
+        "blocked_total": 0,
+        "blocked_tests": [],
+        "syntax": [],
+        "results": [
+          {
+            "name": "tech-navigation",
+            "file": "tests/browser/tech-navigation.spec.js",
+            "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 7.73399999999674,
+            "counts": [
+              75,
+              75,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 7.73399999999674
+          },
+          {
+            "name": "static-posts-seo",
+            "file": "tests/browser/static-posts-seo.spec.js",
+            "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 96.31199999999808,
+            "counts": [
+              60,
+              60,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":212,\"layoutMs\":11121,\"hashRouteMs\":2460,\"coldSyncMs\":1859,\"generatedBytes\":1596055,\"totalMs\":93195,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 96.31199999999808
+          }
+        ],
+        "wall_seconds": 96.36000000000058,
+        "env_seconds": 0.0319999999992433,
+        "syntax_seconds": 0.0,
+        "by_kind": {
+          "browser": 104.04599999999482
+        },
+        "slowest": [
+          {
+            "name": "static-posts-seo",
+            "file": "tests/browser/static-posts-seo.spec.js",
+            "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 96.31199999999808,
+            "counts": [
+              60,
+              60,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":212,\"layoutMs\":11121,\"hashRouteMs\":2460,\"coldSyncMs\":1859,\"generatedBytes\":1596055,\"totalMs\":93195,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 96.31199999999808
+          },
+          {
+            "name": "tech-navigation",
+            "file": "tests/browser/tech-navigation.spec.js",
+            "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+            "kind": "browser",
+            "ok": true,
+            "blocked": false,
+            "exit": 0,
+            "dur": 7.73399999999674,
+            "counts": [
+              75,
+              75,
+              0
+            ],
+            "fails": [],
+            "timeout": false,
+            "reason": "",
+            "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+            "start_offset": 0.0,
+            "end_offset": 7.73399999999674
+          }
+        ],
+        "timeouts": [],
+        "group": "full",
+        "selection": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "requested_workers": 2,
+        "effective_workers": 2,
+        "parallel_pairs": [
+          "tech-navigation+static-posts-seo"
+        ],
+        "serial_suites": [],
+        "suite_execution_order": [
+          "tech-navigation",
+          "static-posts-seo"
+        ],
+        "peak_active_suites": 2,
+        "serial_fallback_reasons": [],
+        "summed_suite_seconds": 104.04599999999482,
+        "test_wall_seconds": 96.32800000000134,
+        "parallel_overlap_seconds": 7.717999999993481,
+        "parallel_intervals": [
+          {
+            "name": "tech-navigation",
+            "start": 0.0,
+            "end": 7.734,
+            "ok": true,
+            "exit": 0
+          },
+          {
+            "name": "static-posts-seo",
+            "start": 0.0,
+            "end": 96.312,
+            "ok": true,
+            "exit": 0
+          }
+        ],
+        "interrupted": false,
+        "interrupted_count": 0
+      }
+    }
+  }
+}

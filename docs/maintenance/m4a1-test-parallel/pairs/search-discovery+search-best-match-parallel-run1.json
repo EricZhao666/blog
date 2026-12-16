@@ -1,0 +1,144 @@
+{
+  "started": "2026-12-16 10:58:17",
+  "verdict": "PASS",
+  "pass": 2,
+  "fail": 0,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [],
+  "results": [
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 22.781999999999243,
+      "counts": [
+        73,
+        73,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 22.781999999999243
+    },
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 54.78199999999924,
+      "counts": [
+        47,
+        47,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 54.78199999999924
+    }
+  ],
+  "wall_seconds": 54.828999999997905,
+  "env_seconds": 0.046999999998661224,
+  "syntax_seconds": 0.0,
+  "by_kind": {
+    "browser": 77.56399999999849
+  },
+  "slowest": [
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "desc": "M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 54.78199999999924,
+      "counts": [
+        47,
+        47,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS S1 数据源加载中不展示局部最优，并给出明确降级提示  (最佳匹配已降级：仍有数据源正在加载，最佳匹配暂不展示，避免用局部结果冒充全局最优。)\nPASS S2 数据源就绪后最佳匹配补全\nPASS S3 数据源失败时明确降级，不阻塞其余结果  (posts=6 msg=最佳匹配已降级：部分数据源加载失败，最佳匹配暂不展示，避免用局部结果冒充全局最优；可先重试失败的数据)\nPASS V1 390px 移动端最佳匹配可见且不横向溢出  ({\"best\":true,\"width\":358,\"overflow\":0,\"headWrap\":\"wrap\"})\nPASS V2 深色主题沿用现有变量且最佳匹配可见  (light=rgb(255, 255, 255) dark={\"bg\":\"rgb(26, 29, 35)\",\"color\":\"rgb(230, 232, 235)\"})\nPASS V3 最佳匹配路径不执行恶意查询，文本保持转义  (nodes=0 xss=false)\nPASS V4 XSS 路径无页面脚本错误  ()\nPASS W1 技术入口面板仍保持 4 条上限（含被提升指路文本）与浏览全部入口  ({\"items\":4,\"promoted\":0,\"all\":1})\nPASS W2 SW 缓存版本已随 M3C-1 更新并预缓存首屏脚本/样式  ({\"names\":[\"blog-2026-12-15-3\",\"blog-rt-2026-12-15-3\"],\"versionHit\":true,\"app\":true,\"css\":true})\nPASS W3 真实离线状态下已加载搜索数据仍可展示最佳匹配  ({\"best\":1,\"title\":\"机器人运动规划与控制技术全景\"})\n\n共 47 项，PASS 47，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 54.78199999999924
+    },
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 22.781999999999243,
+      "counts": [
+        73,
+        73,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随个人学习进度整改递增  (2026-12-15-3)\nPASS B30 新脚本进入首屏与预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 22.781999999999243
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "search-discovery",
+    "search-best-match"
+  ],
+  "requested_workers": 2,
+  "effective_workers": 2,
+  "parallel_pairs": [
+    "search-discovery+search-best-match"
+  ],
+  "serial_suites": [],
+  "suite_execution_order": [
+    "search-discovery",
+    "search-best-match"
+  ],
+  "peak_active_suites": 2,
+  "serial_fallback_reasons": [],
+  "summed_suite_seconds": 77.56399999999849,
+  "test_wall_seconds": 54.78199999999924,
+  "parallel_overlap_seconds": 22.781999999999243,
+  "parallel_intervals": [
+    {
+      "name": "search-discovery",
+      "start": 0.0,
+      "end": 22.782,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "search-best-match",
+      "start": 0.0,
+      "end": 54.782,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}

@@ -1,0 +1,1947 @@
+{
+  "generated_at": "2026-12-16 12:53:20",
+  "code_commit": "3cfefe8c2053457f8781161b1123a7c20cac3c9f",
+  "environment": {
+    "platform": "win32",
+    "python": "3.12.7",
+    "node": "v22.23.5",
+    "pw_channel": "chromium",
+    "device": "same host, sequential local runs"
+  },
+  "serial": {
+    "verdict": "PASS",
+    "pass": 108,
+    "fail": 0,
+    "skip": 0,
+    "blocked_total": 0,
+    "total_suites": 108,
+    "wall_seconds": 1388.469,
+    "test_wall_seconds": 1384.812,
+    "summed_suite_seconds": 1384.796,
+    "parallel_overlap_seconds": 0.0,
+    "env_seconds": 0.094,
+    "syntax_seconds": 3.563,
+    "requested_workers": 1,
+    "effective_workers": 1,
+    "peak_active_suites": 1,
+    "parallel_pairs": [],
+    "parallel_pair_count": 0,
+    "serial_suites_count": 108,
+    "serial_fallback_reasons": [
+      "audit: workers=1",
+      "test6: workers=1",
+      "test7: workers=1",
+      "test8: workers=1",
+      "test9: workers=1",
+      "test10: workers=1",
+      "test11: workers=1",
+      "test12: workers=1",
+      "test13: workers=1",
+      "test14: workers=1",
+      "test15: workers=1",
+      "test16: workers=1",
+      "test17: workers=1",
+      "test18: workers=1",
+      "split-check: workers=1",
+      "test19: workers=1",
+      "test20: workers=1",
+      "test21: workers=1",
+      "test22: workers=1",
+      "test23: workers=1",
+      "test24: workers=1",
+      "test25: workers=1",
+      "test26: workers=1",
+      "test27: workers=1",
+      "test28: workers=1",
+      "test29: workers=1",
+      "test30: workers=1",
+      "test31: workers=1",
+      "test32: workers=1",
+      "test33: workers=1",
+      "test34: workers=1",
+      "test35: workers=1",
+      "test36: workers=1",
+      "test37: workers=1",
+      "test38: workers=1",
+      "test39: workers=1",
+      "test40: workers=1",
+      "test41: workers=1",
+      "test42: workers=1",
+      "test43: workers=1",
+      "test44: workers=1",
+      "test45: workers=1",
+      "inline-handlers: workers=1",
+      "runner-infrastructure: workers=1",
+      "port-isolation: workers=1",
+      "build-lock: workers=1",
+      "parallel-scheduler: workers=1",
+      "knowledge-store: workers=1",
+      "image-check: workers=1",
+      "content-check: workers=1",
+      "feed-check: workers=1",
+      "static-posts-check: workers=1",
+      "browser: workers=1",
+      "sw-consistency: workers=1",
+      "sw-upgrade: workers=1",
+      "mobile-notes: workers=1",
+      "course-seo: workers=1",
+      "papers-deeplink: workers=1",
+      "editor-ux: workers=1",
+      "editor-history: workers=1",
+      "search-ux: workers=1",
+      "search-interaction: workers=1",
+      "search-discovery: workers=1",
+      "search-best-match: workers=1",
+      "learning-connections: workers=1",
+      "learning-progress: workers=1",
+      "reading-experience: workers=1",
+      "image-lightbox: workers=1",
+      "ui-refresh: workers=1",
+      "performance-accessibility: workers=1",
+      "knowledge-center: workers=1",
+      "related-content: workers=1",
+      "related-reading: workers=1",
+      "project-detail: workers=1",
+      "knowledge-import: workers=1",
+      "knowledge-management: workers=1",
+      "learning-stats: workers=1",
+      "learning-analytics: workers=1",
+      "personalized-home: workers=1",
+      "home-experience: workers=1",
+      "robot-math: workers=1",
+      "robot-kinematics: workers=1",
+      "pid-math: workers=1",
+      "pid-control: workers=1",
+      "oee-math: workers=1",
+      "oee-analysis: workers=1",
+      "spc-math: workers=1",
+      "spc-analysis: workers=1",
+      "kalman-math: workers=1",
+      "kalman-filter: workers=1",
+      "path-planning-math: workers=1",
+      "path-planning: workers=1",
+      "motion-profile-math: workers=1",
+      "motion-profile: workers=1",
+      "agv-scheduling-math: workers=1",
+      "agv-scheduling: workers=1",
+      "hand-eye-calibration-math: workers=1",
+      "hand-eye-calibration: workers=1",
+      "content-links: workers=1",
+      "knowledge-graph: workers=1",
+      "graph-experience: workers=1",
+      "robot-learning-content: workers=1",
+      "robot-motion-control-content: workers=1",
+      "robot-software-simulation-content: workers=1",
+      "industrial-robotics-manufacturing-content: workers=1",
+      "wikilink-version-consistency: workers=1",
+      "tech-navigation: workers=1",
+      "static-posts-seo: workers=1"
+    ],
+    "serial_fallback_reason_counts": {},
+    "by_kind": {
+      "jsdom": 211.8599999999933,
+      "python": 169.37499999999272,
+      "browser": 1003.5610000000088
+    },
+    "assertion_counts": {
+      "audit": null,
+      "test6": null,
+      "test7": null,
+      "test8": null,
+      "test9": null,
+      "test10": null,
+      "test11": null,
+      "test12": [
+        25,
+        25,
+        0
+      ],
+      "test13": [
+        40,
+        40,
+        0
+      ],
+      "test14": null,
+      "test15": [
+        32,
+        32,
+        0
+      ],
+      "test16": [
+        20,
+        20,
+        0
+      ],
+      "test17": [
+        11,
+        11,
+        0
+      ],
+      "test18": [
+        18,
+        18,
+        0
+      ],
+      "split-check": null,
+      "test19": [
+        36,
+        36,
+        0
+      ],
+      "test20": [
+        24,
+        24,
+        0
+      ],
+      "test21": [
+        42,
+        42,
+        0
+      ],
+      "test22": [
+        22,
+        22,
+        0
+      ],
+      "test23": [
+        48,
+        48,
+        0
+      ],
+      "test24": [
+        22,
+        22,
+        0
+      ],
+      "test25": [
+        17,
+        17,
+        0
+      ],
+      "test26": [
+        32,
+        32,
+        0
+      ],
+      "test27": [
+        23,
+        23,
+        0
+      ],
+      "test28": [
+        19,
+        19,
+        0
+      ],
+      "test29": [
+        18,
+        18,
+        0
+      ],
+      "test30": [
+        16,
+        16,
+        0
+      ],
+      "test31": [
+        56,
+        56,
+        0
+      ],
+      "test32": [
+        42,
+        42,
+        0
+      ],
+      "test33": [
+        95,
+        95,
+        0
+      ],
+      "test34": [
+        82,
+        82,
+        0
+      ],
+      "test35": [
+        78,
+        78,
+        0
+      ],
+      "test36": [
+        87,
+        87,
+        0
+      ],
+      "test37": [
+        66,
+        66,
+        0
+      ],
+      "test38": [
+        59,
+        59,
+        0
+      ],
+      "test39": [
+        37,
+        37,
+        0
+      ],
+      "test40": [
+        35,
+        35,
+        0
+      ],
+      "test41": [
+        44,
+        44,
+        0
+      ],
+      "test42": [
+        29,
+        29,
+        0
+      ],
+      "test43": [
+        40,
+        40,
+        0
+      ],
+      "test44": [
+        29,
+        29,
+        0
+      ],
+      "test45": [
+        73,
+        73,
+        0
+      ],
+      "inline-handlers": [
+        17,
+        17,
+        0
+      ],
+      "runner-infrastructure": [
+        18,
+        18,
+        0
+      ],
+      "port-isolation": [
+        12,
+        12,
+        0
+      ],
+      "build-lock": [
+        25,
+        25,
+        0
+      ],
+      "parallel-scheduler": [
+        27,
+        27,
+        0
+      ],
+      "knowledge-store": null,
+      "image-check": null,
+      "content-check": null,
+      "feed-check": null,
+      "static-posts-check": null,
+      "browser": [
+        37,
+        37,
+        0
+      ],
+      "sw-consistency": [
+        37,
+        37,
+        0
+      ],
+      "sw-upgrade": [
+        25,
+        25,
+        0
+      ],
+      "mobile-notes": [
+        224,
+        224,
+        0
+      ],
+      "course-seo": [
+        45,
+        45,
+        0
+      ],
+      "papers-deeplink": [
+        63,
+        63,
+        0
+      ],
+      "editor-ux": [
+        66,
+        66,
+        0
+      ],
+      "editor-history": [
+        39,
+        39,
+        0
+      ],
+      "search-ux": [
+        30,
+        30,
+        0
+      ],
+      "search-interaction": [
+        56,
+        56,
+        0
+      ],
+      "search-discovery": [
+        73,
+        73,
+        0
+      ],
+      "search-best-match": [
+        47,
+        47,
+        0
+      ],
+      "learning-connections": null,
+      "learning-progress": [
+        96,
+        96,
+        0
+      ],
+      "reading-experience": [
+        47,
+        47,
+        0
+      ],
+      "image-lightbox": [
+        34,
+        34,
+        0
+      ],
+      "ui-refresh": [
+        59,
+        59,
+        0
+      ],
+      "performance-accessibility": [
+        59,
+        59,
+        0
+      ],
+      "knowledge-center": null,
+      "related-content": null,
+      "related-reading": null,
+      "project-detail": null,
+      "knowledge-import": null,
+      "knowledge-management": null,
+      "learning-stats": null,
+      "learning-analytics": null,
+      "personalized-home": null,
+      "home-experience": null,
+      "robot-math": [
+        50,
+        50,
+        0
+      ],
+      "robot-kinematics": null,
+      "pid-math": null,
+      "pid-control": null,
+      "oee-math": null,
+      "oee-analysis": null,
+      "spc-math": null,
+      "spc-analysis": null,
+      "kalman-math": null,
+      "kalman-filter": null,
+      "path-planning-math": null,
+      "path-planning": null,
+      "motion-profile-math": null,
+      "motion-profile": null,
+      "agv-scheduling-math": null,
+      "agv-scheduling": null,
+      "hand-eye-calibration-math": [
+        64,
+        64,
+        0
+      ],
+      "hand-eye-calibration": null,
+      "content-links": null,
+      "knowledge-graph": null,
+      "graph-experience": null,
+      "robot-learning-content": [
+        65,
+        65,
+        0
+      ],
+      "robot-motion-control-content": [
+        61,
+        61,
+        0
+      ],
+      "robot-software-simulation-content": [
+        64,
+        64,
+        0
+      ],
+      "industrial-robotics-manufacturing-content": [
+        71,
+        71,
+        0
+      ],
+      "wikilink-version-consistency": [
+        17,
+        17,
+        0
+      ],
+      "tech-navigation": [
+        75,
+        75,
+        0
+      ],
+      "static-posts-seo": [
+        60,
+        60,
+        0
+      ]
+    },
+    "suite_execution_order": [
+      "audit",
+      "test6",
+      "test7",
+      "test8",
+      "test9",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "split-check",
+      "test19",
+      "test20",
+      "test21",
+      "test22",
+      "test23",
+      "test24",
+      "test25",
+      "test26",
+      "test27",
+      "test28",
+      "test29",
+      "test30",
+      "test31",
+      "test32",
+      "test33",
+      "test34",
+      "test35",
+      "test36",
+      "test37",
+      "test38",
+      "test39",
+      "test40",
+      "test41",
+      "test42",
+      "test43",
+      "test44",
+      "test45",
+      "inline-handlers",
+      "runner-infrastructure",
+      "port-isolation",
+      "build-lock",
+      "parallel-scheduler",
+      "knowledge-store",
+      "image-check",
+      "content-check",
+      "feed-check",
+      "static-posts-check",
+      "browser",
+      "sw-consistency",
+      "sw-upgrade",
+      "mobile-notes",
+      "course-seo",
+      "papers-deeplink",
+      "editor-ux",
+      "editor-history",
+      "search-ux",
+      "search-interaction",
+      "search-discovery",
+      "search-best-match",
+      "learning-connections",
+      "learning-progress",
+      "reading-experience",
+      "image-lightbox",
+      "ui-refresh",
+      "performance-accessibility",
+      "knowledge-center",
+      "related-content",
+      "related-reading",
+      "project-detail",
+      "knowledge-import",
+      "knowledge-management",
+      "learning-stats",
+      "learning-analytics",
+      "personalized-home",
+      "home-experience",
+      "robot-math",
+      "robot-kinematics",
+      "pid-math",
+      "pid-control",
+      "oee-math",
+      "oee-analysis",
+      "spc-math",
+      "spc-analysis",
+      "kalman-math",
+      "kalman-filter",
+      "path-planning-math",
+      "path-planning",
+      "motion-profile-math",
+      "motion-profile",
+      "agv-scheduling-math",
+      "agv-scheduling",
+      "hand-eye-calibration-math",
+      "hand-eye-calibration",
+      "content-links",
+      "knowledge-graph",
+      "graph-experience",
+      "robot-learning-content",
+      "robot-motion-control-content",
+      "robot-software-simulation-content",
+      "industrial-robotics-manufacturing-content",
+      "wikilink-version-consistency",
+      "tech-navigation",
+      "static-posts-seo"
+    ],
+    "interrupted": false
+  },
+  "parallel": {
+    "verdict": "PASS",
+    "pass": 108,
+    "fail": 0,
+    "skip": 0,
+    "blocked_total": 0,
+    "total_suites": 108,
+    "wall_seconds": 1203.64,
+    "test_wall_seconds": 1199.718,
+    "summed_suite_seconds": 1391.467,
+    "parallel_overlap_seconds": 191.749,
+    "env_seconds": 0.125,
+    "syntax_seconds": 3.797,
+    "requested_workers": 2,
+    "effective_workers": 2,
+    "peak_active_suites": 2,
+    "parallel_pairs": [
+      "audit+test6",
+      "test8+test9",
+      "test10+test11",
+      "test14+test15",
+      "test16+test17",
+      "test25+test26",
+      "test32+test33",
+      "test34+test35",
+      "test37+test38",
+      "test40+test41",
+      "test42+test43",
+      "editor-ux+editor-history",
+      "search-discovery+search-best-match",
+      "learning-connections+learning-progress",
+      "reading-experience+image-lightbox",
+      "ui-refresh+performance-accessibility",
+      "tech-navigation+static-posts-seo"
+    ],
+    "parallel_pair_count": 17,
+    "serial_suites_count": 74,
+    "serial_fallback_reasons": [
+      "test7: no_verified_adjacent_pair",
+      "test12: no_verified_adjacent_pair",
+      "test13: no_verified_adjacent_pair",
+      "test18: no_verified_adjacent_pair",
+      "split-check: no_verified_adjacent_pair",
+      "test19: no_verified_adjacent_pair",
+      "test20: no_verified_adjacent_pair",
+      "test21: no_verified_adjacent_pair",
+      "test22: no_verified_adjacent_pair",
+      "test23: explicit_serial",
+      "test24: no_verified_adjacent_pair",
+      "test27: no_verified_adjacent_pair",
+      "test28: no_verified_adjacent_pair",
+      "test29: no_verified_adjacent_pair",
+      "test30: no_verified_adjacent_pair",
+      "test31: no_verified_adjacent_pair",
+      "test36: no_verified_adjacent_pair",
+      "test39: no_verified_adjacent_pair",
+      "test44: no_verified_adjacent_pair",
+      "test45: no_verified_adjacent_pair",
+      "inline-handlers: no_verified_adjacent_pair",
+      "runner-infrastructure: explicit_serial",
+      "port-isolation: no_verified_adjacent_pair",
+      "build-lock: explicit_serial",
+      "parallel-scheduler: explicit_serial",
+      "knowledge-store: no_verified_adjacent_pair",
+      "image-check: explicit_serial",
+      "content-check: explicit_serial",
+      "feed-check: explicit_serial",
+      "static-posts-check: explicit_serial",
+      "browser: browser_exclusive",
+      "sw-consistency: browser_exclusive",
+      "sw-upgrade: browser_exclusive",
+      "mobile-notes: browser_exclusive",
+      "course-seo: browser_exclusive",
+      "papers-deeplink: browser_exclusive",
+      "search-ux: browser_exclusive",
+      "search-interaction: browser_exclusive",
+      "knowledge-center: browser_exclusive",
+      "related-content: no_verified_adjacent_pair",
+      "related-reading: browser_exclusive",
+      "project-detail: browser_exclusive",
+      "knowledge-import: no_verified_adjacent_pair",
+      "knowledge-management: browser_exclusive",
+      "learning-stats: no_verified_adjacent_pair",
+      "learning-analytics: browser_exclusive",
+      "personalized-home: no_verified_adjacent_pair",
+      "home-experience: browser_exclusive",
+      "robot-math: no_verified_adjacent_pair",
+      "robot-kinematics: browser_exclusive",
+      "pid-math: no_verified_adjacent_pair",
+      "pid-control: browser_exclusive",
+      "oee-math: no_verified_adjacent_pair",
+      "oee-analysis: browser_exclusive",
+      "spc-math: no_verified_adjacent_pair",
+      "spc-analysis: browser_exclusive",
+      "kalman-math: no_verified_adjacent_pair",
+      "kalman-filter: browser_exclusive",
+      "path-planning-math: no_verified_adjacent_pair",
+      "path-planning: browser_exclusive",
+      "motion-profile-math: no_verified_adjacent_pair",
+      "motion-profile: browser_exclusive",
+      "agv-scheduling-math: no_verified_adjacent_pair",
+      "agv-scheduling: browser_exclusive",
+      "hand-eye-calibration-math: no_verified_adjacent_pair",
+      "hand-eye-calibration: browser_exclusive",
+      "content-links: no_verified_adjacent_pair",
+      "knowledge-graph: no_verified_adjacent_pair",
+      "graph-experience: browser_exclusive",
+      "robot-learning-content: browser_exclusive",
+      "robot-motion-control-content: browser_exclusive",
+      "robot-software-simulation-content: browser_exclusive",
+      "industrial-robotics-manufacturing-content: browser_exclusive",
+      "wikilink-version-consistency: browser_exclusive"
+    ],
+    "serial_fallback_reason_counts": {
+      "no_verified_adjacent_pair": 37,
+      "explicit_serial": 8,
+      "browser_exclusive": 29
+    },
+    "by_kind": {
+      "jsdom": 211.74700000000303,
+      "python": 172.8449999999939,
+      "browser": 1006.8749999999854
+    },
+    "assertion_counts": {
+      "audit": null,
+      "test6": null,
+      "test7": null,
+      "test8": null,
+      "test9": null,
+      "test10": null,
+      "test11": null,
+      "test12": [
+        25,
+        25,
+        0
+      ],
+      "test13": [
+        40,
+        40,
+        0
+      ],
+      "test14": null,
+      "test15": [
+        32,
+        32,
+        0
+      ],
+      "test16": [
+        20,
+        20,
+        0
+      ],
+      "test17": [
+        11,
+        11,
+        0
+      ],
+      "test18": [
+        18,
+        18,
+        0
+      ],
+      "split-check": null,
+      "test19": [
+        36,
+        36,
+        0
+      ],
+      "test20": [
+        24,
+        24,
+        0
+      ],
+      "test21": [
+        42,
+        42,
+        0
+      ],
+      "test22": [
+        22,
+        22,
+        0
+      ],
+      "test23": [
+        48,
+        48,
+        0
+      ],
+      "test24": [
+        22,
+        22,
+        0
+      ],
+      "test25": [
+        17,
+        17,
+        0
+      ],
+      "test26": [
+        32,
+        32,
+        0
+      ],
+      "test27": [
+        23,
+        23,
+        0
+      ],
+      "test28": [
+        19,
+        19,
+        0
+      ],
+      "test29": [
+        18,
+        18,
+        0
+      ],
+      "test30": [
+        16,
+        16,
+        0
+      ],
+      "test31": [
+        56,
+        56,
+        0
+      ],
+      "test32": [
+        42,
+        42,
+        0
+      ],
+      "test33": [
+        95,
+        95,
+        0
+      ],
+      "test34": [
+        82,
+        82,
+        0
+      ],
+      "test35": [
+        78,
+        78,
+        0
+      ],
+      "test36": [
+        87,
+        87,
+        0
+      ],
+      "test37": [
+        66,
+        66,
+        0
+      ],
+      "test38": [
+        59,
+        59,
+        0
+      ],
+      "test39": [
+        37,
+        37,
+        0
+      ],
+      "test40": [
+        35,
+        35,
+        0
+      ],
+      "test41": [
+        44,
+        44,
+        0
+      ],
+      "test42": [
+        29,
+        29,
+        0
+      ],
+      "test43": [
+        40,
+        40,
+        0
+      ],
+      "test44": [
+        29,
+        29,
+        0
+      ],
+      "test45": [
+        73,
+        73,
+        0
+      ],
+      "inline-handlers": [
+        17,
+        17,
+        0
+      ],
+      "runner-infrastructure": [
+        18,
+        18,
+        0
+      ],
+      "port-isolation": [
+        12,
+        12,
+        0
+      ],
+      "build-lock": [
+        25,
+        25,
+        0
+      ],
+      "parallel-scheduler": [
+        27,
+        27,
+        0
+      ],
+      "knowledge-store": null,
+      "image-check": null,
+      "content-check": null,
+      "feed-check": null,
+      "static-posts-check": null,
+      "browser": [
+        37,
+        37,
+        0
+      ],
+      "sw-consistency": [
+        37,
+        37,
+        0
+      ],
+      "sw-upgrade": [
+        25,
+        25,
+        0
+      ],
+      "mobile-notes": [
+        224,
+        224,
+        0
+      ],
+      "course-seo": [
+        45,
+        45,
+        0
+      ],
+      "papers-deeplink": [
+        63,
+        63,
+        0
+      ],
+      "editor-ux": [
+        66,
+        66,
+        0
+      ],
+      "editor-history": [
+        39,
+        39,
+        0
+      ],
+      "search-ux": [
+        30,
+        30,
+        0
+      ],
+      "search-interaction": [
+        56,
+        56,
+        0
+      ],
+      "search-discovery": [
+        73,
+        73,
+        0
+      ],
+      "search-best-match": [
+        47,
+        47,
+        0
+      ],
+      "learning-connections": null,
+      "learning-progress": [
+        96,
+        96,
+        0
+      ],
+      "reading-experience": [
+        47,
+        47,
+        0
+      ],
+      "image-lightbox": [
+        34,
+        34,
+        0
+      ],
+      "ui-refresh": [
+        59,
+        59,
+        0
+      ],
+      "performance-accessibility": [
+        59,
+        59,
+        0
+      ],
+      "knowledge-center": null,
+      "related-content": null,
+      "related-reading": null,
+      "project-detail": null,
+      "knowledge-import": null,
+      "knowledge-management": null,
+      "learning-stats": null,
+      "learning-analytics": null,
+      "personalized-home": null,
+      "home-experience": null,
+      "robot-math": [
+        50,
+        50,
+        0
+      ],
+      "robot-kinematics": null,
+      "pid-math": null,
+      "pid-control": null,
+      "oee-math": null,
+      "oee-analysis": null,
+      "spc-math": null,
+      "spc-analysis": null,
+      "kalman-math": null,
+      "kalman-filter": null,
+      "path-planning-math": null,
+      "path-planning": null,
+      "motion-profile-math": null,
+      "motion-profile": null,
+      "agv-scheduling-math": null,
+      "agv-scheduling": null,
+      "hand-eye-calibration-math": [
+        64,
+        64,
+        0
+      ],
+      "hand-eye-calibration": null,
+      "content-links": null,
+      "knowledge-graph": null,
+      "graph-experience": null,
+      "robot-learning-content": [
+        65,
+        65,
+        0
+      ],
+      "robot-motion-control-content": [
+        61,
+        61,
+        0
+      ],
+      "robot-software-simulation-content": [
+        64,
+        64,
+        0
+      ],
+      "industrial-robotics-manufacturing-content": [
+        71,
+        71,
+        0
+      ],
+      "wikilink-version-consistency": [
+        17,
+        17,
+        0
+      ],
+      "tech-navigation": [
+        75,
+        75,
+        0
+      ],
+      "static-posts-seo": [
+        60,
+        60,
+        0
+      ]
+    },
+    "suite_execution_order": [
+      "audit",
+      "test6",
+      "test7",
+      "test8",
+      "test9",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "split-check",
+      "test19",
+      "test20",
+      "test21",
+      "test22",
+      "test23",
+      "test24",
+      "test25",
+      "test26",
+      "test27",
+      "test28",
+      "test29",
+      "test30",
+      "test31",
+      "test32",
+      "test33",
+      "test34",
+      "test35",
+      "test36",
+      "test37",
+      "test38",
+      "test39",
+      "test40",
+      "test41",
+      "test42",
+      "test43",
+      "test44",
+      "test45",
+      "inline-handlers",
+      "runner-infrastructure",
+      "port-isolation",
+      "build-lock",
+      "parallel-scheduler",
+      "knowledge-store",
+      "image-check",
+      "content-check",
+      "feed-check",
+      "static-posts-check",
+      "browser",
+      "sw-consistency",
+      "sw-upgrade",
+      "mobile-notes",
+      "course-seo",
+      "papers-deeplink",
+      "editor-ux",
+      "editor-history",
+      "search-ux",
+      "search-interaction",
+      "search-discovery",
+      "search-best-match",
+      "learning-connections",
+      "learning-progress",
+      "reading-experience",
+      "image-lightbox",
+      "ui-refresh",
+      "performance-accessibility",
+      "knowledge-center",
+      "related-content",
+      "related-reading",
+      "project-detail",
+      "knowledge-import",
+      "knowledge-management",
+      "learning-stats",
+      "learning-analytics",
+      "personalized-home",
+      "home-experience",
+      "robot-math",
+      "robot-kinematics",
+      "pid-math",
+      "pid-control",
+      "oee-math",
+      "oee-analysis",
+      "spc-math",
+      "spc-analysis",
+      "kalman-math",
+      "kalman-filter",
+      "path-planning-math",
+      "path-planning",
+      "motion-profile-math",
+      "motion-profile",
+      "agv-scheduling-math",
+      "agv-scheduling",
+      "hand-eye-calibration-math",
+      "hand-eye-calibration",
+      "content-links",
+      "knowledge-graph",
+      "graph-experience",
+      "robot-learning-content",
+      "robot-motion-control-content",
+      "robot-software-simulation-content",
+      "industrial-robotics-manufacturing-content",
+      "wikilink-version-consistency",
+      "tech-navigation",
+      "static-posts-seo"
+    ],
+    "interrupted": false
+  },
+  "comparison": {
+    "wall_saved_seconds": 184.829,
+    "wall_reduction_pct": 13.31,
+    "test_wall_saved_seconds": 185.094,
+    "test_wall_reduction_pct": 13.37,
+    "coverage_same": true,
+    "missing_suites": [],
+    "extra_suites": [],
+    "assertion_differences": {},
+    "target_20_30_pct": {
+      "target_seconds": 971.9,
+      "achieved": false
+    }
+  },
+  "slowest_15_serial": [
+    {
+      "name": "static-posts-seo",
+      "kind": "browser",
+      "dur": 93.7,
+      "counts": [
+        60,
+        60,
+        0
+      ]
+    },
+    {
+      "name": "sw-consistency",
+      "kind": "browser",
+      "dur": 85.8,
+      "counts": [
+        37,
+        37,
+        0
+      ]
+    },
+    {
+      "name": "wikilink-version-consistency",
+      "kind": "browser",
+      "dur": 70.39,
+      "counts": [
+        17,
+        17,
+        0
+      ]
+    },
+    {
+      "name": "performance-accessibility",
+      "kind": "browser",
+      "dur": 52.92,
+      "counts": [
+        59,
+        59,
+        0
+      ]
+    },
+    {
+      "name": "search-best-match",
+      "kind": "browser",
+      "dur": 52.89,
+      "counts": [
+        47,
+        47,
+        0
+      ]
+    },
+    {
+      "name": "industrial-robotics-manufacturing-content",
+      "kind": "browser",
+      "dur": 45.38,
+      "counts": [
+        71,
+        71,
+        0
+      ]
+    },
+    {
+      "name": "papers-deeplink",
+      "kind": "browser",
+      "dur": 43.91,
+      "counts": [
+        63,
+        63,
+        0
+      ]
+    },
+    {
+      "name": "test34",
+      "kind": "python",
+      "dur": 37.47,
+      "counts": [
+        82,
+        82,
+        0
+      ]
+    },
+    {
+      "name": "test33",
+      "kind": "python",
+      "dur": 33.23,
+      "counts": [
+        95,
+        95,
+        0
+      ]
+    },
+    {
+      "name": "ui-refresh",
+      "kind": "browser",
+      "dur": 32.42,
+      "counts": [
+        59,
+        59,
+        0
+      ]
+    },
+    {
+      "name": "learning-progress",
+      "kind": "browser",
+      "dur": 29.99,
+      "counts": [
+        96,
+        96,
+        0
+      ]
+    },
+    {
+      "name": "learning-connections",
+      "kind": "browser",
+      "dur": 29.72,
+      "counts": null
+    },
+    {
+      "name": "knowledge-center",
+      "kind": "browser",
+      "dur": 29.52,
+      "counts": null
+    },
+    {
+      "name": "browser",
+      "kind": "browser",
+      "dur": 26.72,
+      "counts": [
+        37,
+        37,
+        0
+      ]
+    },
+    {
+      "name": "audit",
+      "kind": "jsdom",
+      "dur": 23.01,
+      "counts": null
+    }
+  ],
+  "parallel_pair_actual_overlaps": {
+    "audit+test6": {
+      "a": {
+        "start": 0.0,
+        "end": 22.718000000000757,
+        "dur": 22.72,
+        "ok": true
+      },
+      "b": {
+        "start": 0.0,
+        "end": 6.139999999999418,
+        "dur": 6.14,
+        "ok": true
+      },
+      "actual_overlap_s": 6.14
+    },
+    "test8+test9": {
+      "a": {
+        "start": 29.5,
+        "end": 32.73399999999674,
+        "dur": 3.23,
+        "ok": true
+      },
+      "b": {
+        "start": 29.5,
+        "end": 39.95300000000134,
+        "dur": 10.45,
+        "ok": true
+      },
+      "actual_overlap_s": 3.23
+    },
+    "test10+test11": {
+      "a": {
+        "start": 39.95300000000134,
+        "end": 45.25,
+        "dur": 5.3,
+        "ok": true
+      },
+      "b": {
+        "start": 39.95300000000134,
+        "end": 49.18699999999808,
+        "dur": 9.23,
+        "ok": true
+      },
+      "actual_overlap_s": 5.3
+    },
+    "test14+test15": {
+      "a": {
+        "start": 50.421000000002095,
+        "end": 55.46800000000076,
+        "dur": 5.05,
+        "ok": true
+      },
+      "b": {
+        "start": 50.421000000002095,
+        "end": 54.625,
+        "dur": 4.2,
+        "ok": true
+      },
+      "actual_overlap_s": 4.2
+    },
+    "test16+test17": {
+      "a": {
+        "start": 55.46800000000076,
+        "end": 56.85899999999674,
+        "dur": 1.39,
+        "ok": true
+      },
+      "b": {
+        "start": 55.46800000000076,
+        "end": 58.25,
+        "dur": 2.78,
+        "ok": true
+      },
+      "actual_overlap_s": 1.39
+    },
+    "test25+test26": {
+      "a": {
+        "start": 83.7960000000021,
+        "end": 97.84300000000076,
+        "dur": 14.05,
+        "ok": true
+      },
+      "b": {
+        "start": 83.7960000000021,
+        "end": 104.9210000000021,
+        "dur": 21.12,
+        "ok": true
+      },
+      "actual_overlap_s": 14.05
+    },
+    "test32+test33": {
+      "a": {
+        "start": 119.875,
+        "end": 124.13999999999942,
+        "dur": 4.26,
+        "ok": true
+      },
+      "b": {
+        "start": 119.875,
+        "end": 153.06199999999808,
+        "dur": 33.19,
+        "ok": true
+      },
+      "actual_overlap_s": 4.26
+    },
+    "test34+test35": {
+      "a": {
+        "start": 153.06199999999808,
+        "end": 192.4210000000021,
+        "dur": 39.36,
+        "ok": true
+      },
+      "b": {
+        "start": 153.06199999999808,
+        "end": 163.76499999999942,
+        "dur": 10.7,
+        "ok": true
+      },
+      "actual_overlap_s": 10.7
+    },
+    "test37+test38": {
+      "a": {
+        "start": 201.43699999999808,
+        "end": 207.35899999999674,
+        "dur": 5.92,
+        "ok": true
+      },
+      "b": {
+        "start": 201.43699999999808,
+        "end": 211.65600000000268,
+        "dur": 10.22,
+        "ok": true
+      },
+      "actual_overlap_s": 5.92
+    },
+    "test40+test41": {
+      "a": {
+        "start": 214.23399999999674,
+        "end": 233.03100000000268,
+        "dur": 18.8,
+        "ok": true
+      },
+      "b": {
+        "start": 214.25,
+        "end": 221.5460000000021,
+        "dur": 7.3,
+        "ok": true
+      },
+      "actual_overlap_s": 7.3
+    },
+    "test42+test43": {
+      "a": {
+        "start": 233.03100000000268,
+        "end": 246.1710000000021,
+        "dur": 13.14,
+        "ok": true
+      },
+      "b": {
+        "start": 233.03100000000268,
+        "end": 244.18699999999808,
+        "dur": 11.16,
+        "ok": true
+      },
+      "actual_overlap_s": 11.16
+    },
+    "editor-ux+editor-history": {
+      "a": {
+        "start": 504.625,
+        "end": 516.875,
+        "dur": 12.25,
+        "ok": true
+      },
+      "b": {
+        "start": 504.6399999999994,
+        "end": 518.4060000000027,
+        "dur": 13.77,
+        "ok": true
+      },
+      "actual_overlap_s": 12.24
+    },
+    "search-discovery+search-best-match": {
+      "a": {
+        "start": 552.8899999999994,
+        "end": 574.3430000000008,
+        "dur": 21.44,
+        "ok": true
+      },
+      "b": {
+        "start": 552.8899999999994,
+        "end": 605.9060000000027,
+        "dur": 53.02,
+        "ok": true
+      },
+      "actual_overlap_s": 21.45
+    },
+    "learning-connections+learning-progress": {
+      "a": {
+        "start": 605.9060000000027,
+        "end": 635.5930000000008,
+        "dur": 29.69,
+        "ok": true
+      },
+      "b": {
+        "start": 605.9060000000027,
+        "end": 636.3899999999994,
+        "dur": 30.48,
+        "ok": true
+      },
+      "actual_overlap_s": 29.69
+    },
+    "reading-experience+image-lightbox": {
+      "a": {
+        "start": 636.3899999999994,
+        "end": 657.1399999999994,
+        "dur": 20.75,
+        "ok": true
+      },
+      "b": {
+        "start": 636.3899999999994,
+        "end": 650.9210000000021,
+        "dur": 14.53,
+        "ok": true
+      },
+      "actual_overlap_s": 14.53
+    },
+    "ui-refresh+performance-accessibility": {
+      "a": {
+        "start": 657.1399999999994,
+        "end": 689.625,
+        "dur": 32.49,
+        "ok": true
+      },
+      "b": {
+        "start": 657.1399999999994,
+        "end": 710.3589999999967,
+        "dur": 53.22,
+        "ok": true
+      },
+      "actual_overlap_s": 32.49
+    },
+    "tech-navigation+static-posts-seo": {
+      "a": {
+        "start": 1105.9060000000027,
+        "end": 1113.6399999999994,
+        "dur": 7.73,
+        "ok": true
+      },
+      "b": {
+        "start": 1105.9060000000027,
+        "end": 1199.7180000000008,
+        "dur": 93.81,
+        "ok": true
+      },
+      "actual_overlap_s": 7.73
+    }
+  },
+  "resource_usage": {
+    "serial": {
+      "samples": 690,
+      "interval_s": 2,
+      "peak_cpu_pct": 24.4,
+      "mean_cpu_pct": 6.2,
+      "min_avail_mb": 2912.5,
+      "max_mem_load_pct": 81,
+      "csv": "docs/maintenance/m4a1-test-parallel/performance/resource-serial.csv"
+    },
+    "parallel": {
+      "samples": 598,
+      "interval_s": 2,
+      "peak_cpu_pct": 24.2,
+      "mean_cpu_pct": 7.1,
+      "min_avail_mb": 2767.2,
+      "max_mem_load_pct": 82,
+      "csv": "docs/maintenance/m4a1-test-parallel/performance/resource-parallel.csv"
+    },
+    "method": "2s sampling of Windows system CPU (GetSystemTimes delta) and available physical memory (GlobalMemoryStatusEx) during full local runs"
+  },
+  "m4a2_shard_proposal": {
+    "status": "proposal_only_not_implemented_in_M4A1",
+    "basis": "greedy longest-processing-time balancing on M4A-1 serial full durations",
+    "shards_3": [
+      {
+        "shard": 1,
+        "suites": [
+          "static-posts-seo",
+          "industrial-robotics-manufacturing-content",
+          "test33",
+          "learning-progress",
+          "browser",
+          "sw-upgrade",
+          "test26",
+          "learning-analytics",
+          "test40",
+          "search-interaction",
+          "course-seo",
+          "image-lightbox",
+          "test25",
+          "editor-ux",
+          "test35",
+          "test11",
+          "test36",
+          "tech-navigation",
+          "hand-eye-calibration",
+          "test6",
+          "related-reading",
+          "test10",
+          "test15",
+          "robot-learning-content",
+          "test27",
+          "knowledge-store",
+          "test24",
+          "test45",
+          "knowledge-graph",
+          "agv-scheduling-math",
+          "pid-math",
+          "image-check",
+          "oee-math",
+          "motion-profile-math"
+        ],
+        "estimated_suite_seconds": 461.6,
+        "browser_seconds": 320.1,
+        "suite_count": 34,
+        "estimated_wall_s_including_10s_overhead": 471.6
+      },
+      {
+        "shard": 2,
+        "suites": [
+          "sw-consistency",
+          "search-best-match",
+          "test34",
+          "learning-connections",
+          "audit",
+          "home-experience",
+          "path-planning",
+          "parallel-scheduler",
+          "graph-experience",
+          "mobile-notes",
+          "project-detail",
+          "pid-control",
+          "test42",
+          "robot-kinematics",
+          "test9",
+          "inline-handlers",
+          "motion-profile",
+          "test41",
+          "personalized-home",
+          "robot-motion-control-content",
+          "runner-infrastructure",
+          "agv-scheduling",
+          "test32",
+          "test19",
+          "test8",
+          "test17",
+          "test21",
+          "test16",
+          "test13",
+          "content-check",
+          "test29",
+          "split-check",
+          "test18",
+          "kalman-math",
+          "robot-math"
+        ],
+        "estimated_suite_seconds": 461.6,
+        "browser_seconds": 308.9,
+        "suite_count": 35,
+        "estimated_wall_s_including_10s_overhead": 471.6
+      },
+      {
+        "shard": 3,
+        "suites": [
+          "wikilink-version-consistency",
+          "performance-accessibility",
+          "papers-deeplink",
+          "ui-refresh",
+          "knowledge-center",
+          "search-discovery",
+          "reading-experience",
+          "knowledge-management",
+          "spc-analysis",
+          "search-ux",
+          "kalman-filter",
+          "editor-history",
+          "oee-analysis",
+          "test20",
+          "test43",
+          "test38",
+          "content-links",
+          "test28",
+          "test7",
+          "test44",
+          "test37",
+          "test14",
+          "test23",
+          "robot-software-simulation-content",
+          "test31",
+          "test39",
+          "build-lock",
+          "test22",
+          "port-isolation",
+          "test12",
+          "hand-eye-calibration-math",
+          "knowledge-import",
+          "spc-math",
+          "path-planning-math",
+          "static-posts-check",
+          "feed-check",
+          "test30",
+          "related-content",
+          "learning-stats"
+        ],
+        "estimated_suite_seconds": 461.5,
+        "browser_seconds": 374.6,
+        "suite_count": 39,
+        "estimated_wall_s_including_10s_overhead": 471.5
+      }
+    ],
+    "shards_4": [
+      {
+        "shard": 1,
+        "suites": [
+          "static-posts-seo",
+          "test34",
+          "learning-connections",
+          "home-experience",
+          "reading-experience",
+          "parallel-scheduler",
+          "mobile-notes",
+          "kalman-filter",
+          "editor-history",
+          "robot-kinematics",
+          "test35",
+          "test11",
+          "content-links",
+          "personalized-home",
+          "robot-motion-control-content",
+          "agv-scheduling",
+          "test23",
+          "test27",
+          "test8",
+          "test21",
+          "test22",
+          "content-check",
+          "test29",
+          "split-check",
+          "test18",
+          "feed-check"
+        ],
+        "estimated_suite_seconds": 346.2,
+        "browser_seconds": 239.4,
+        "suite_count": 26,
+        "estimated_wall_s_including_10s_overhead": 356.2
+      },
+      {
+        "shard": 2,
+        "suites": [
+          "sw-consistency",
+          "papers-deeplink",
+          "learning-progress",
+          "audit",
+          "test26",
+          "learning-analytics",
+          "graph-experience",
+          "course-seo",
+          "pid-control",
+          "oee-analysis",
+          "test43",
+          "inline-handlers",
+          "test28",
+          "test7",
+          "test6",
+          "runner-infrastructure",
+          "test15",
+          "robot-software-simulation-content",
+          "test17",
+          "build-lock",
+          "knowledge-graph",
+          "test12",
+          "knowledge-import",
+          "spc-math",
+          "path-planning-math",
+          "static-posts-check",
+          "motion-profile-math"
+        ],
+        "estimated_suite_seconds": 346.2,
+        "browser_seconds": 244.3,
+        "suite_count": 27,
+        "estimated_wall_s_including_10s_overhead": 356.2
+      },
+      {
+        "shard": 3,
+        "suites": [
+          "wikilink-version-consistency",
+          "industrial-robotics-manufacturing-content",
+          "ui-refresh",
+          "browser",
+          "search-discovery",
+          "knowledge-management",
+          "test40",
+          "search-ux",
+          "image-lightbox",
+          "test25",
+          "test20",
+          "test38",
+          "motion-profile",
+          "tech-navigation",
+          "test44",
+          "related-reading",
+          "test14",
+          "test19",
+          "test31",
+          "knowledge-store",
+          "test45",
+          "test13",
+          "agv-scheduling-math",
+          "oee-math",
+          "robot-math"
+        ],
+        "estimated_suite_seconds": 346.2,
+        "browser_seconds": 269.0,
+        "suite_count": 25,
+        "estimated_wall_s_including_10s_overhead": 356.2
+      },
+      {
+        "shard": 4,
+        "suites": [
+          "performance-accessibility",
+          "search-best-match",
+          "test33",
+          "knowledge-center",
+          "sw-upgrade",
+          "path-planning",
+          "spc-analysis",
+          "search-interaction",
+          "project-detail",
+          "test42",
+          "editor-ux",
+          "test9",
+          "test36",
+          "test41",
+          "hand-eye-calibration",
+          "test37",
+          "test10",
+          "test32",
+          "robot-learning-content",
+          "test39",
+          "test24",
+          "test16",
+          "port-isolation",
+          "hand-eye-calibration-math",
+          "pid-math",
+          "image-check",
+          "kalman-math",
+          "test30",
+          "related-content",
+          "learning-stats"
+        ],
+        "estimated_suite_seconds": 346.1,
+        "browser_seconds": 250.9,
+        "suite_count": 30,
+        "estimated_wall_s_including_10s_overhead": 356.1
+      }
+    ],
+    "expected_max_shard_s_3": 461.6,
+    "expected_max_shard_s_4": 346.2,
+    "notes": "Each shard still defaults to serial inside; shard jobs run in parallel in a future M4A-2 CI matrix, not in M4A-1."
+  }
+}
