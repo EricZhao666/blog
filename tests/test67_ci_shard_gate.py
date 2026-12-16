@@ -54,6 +54,23 @@ def make_registry(names, kinds=None):
     return out
 
 
+_SYNTAX_CACHE = None
+
+
+def expected_syntax_snapshot():
+    """按 runner 的文件发现契约构造合法语法检查清单（不硬编码文件数）。"""
+    global _SYNTAX_CACHE
+    if _SYNTAX_CACHE is None:
+        runner = gate_mod._runner()
+        entries = []
+        for f in runner.collect_files(['js', '', 'tests', 'scripts'], '.js'):
+            entries.append([os.path.relpath(f, runner.ROOT), True, []])
+        for f in runner.collect_files(['', 'tests', 'scripts'], '.py'):
+            entries.append([os.path.relpath(f, runner.ROOT), True, []])
+        _SYNTAX_CACHE = entries
+    return copy.deepcopy(_SYNTAX_CACHE)
+
+
 def make_raw(reg, plan, shard, run_id='100', attempt='1', sha='a' * 40,
              results_override=None):
     by_name = {t['name']: t for t in reg}
@@ -73,7 +90,7 @@ def make_raw(reg, plan, shard, run_id='100', attempt='1', sha='a' * 40,
         'started': '2026-12-16 00:00:00', 'verdict': 'PASS',
         'pass': sum(1 for r in results if r.get('ok') and not r.get('blocked')),
         'fail': 0, 'skip': 0, 'blocked': [], 'blocked_total': 0,
-        'blocked_tests': [], 'syntax': [['js/a.js', True, []]],
+        'blocked_tests': [], 'syntax': expected_syntax_snapshot(),
         'results': results, 'wall_seconds': 10.0, 'env_seconds': 0.1,
         'syntax_seconds': 0.2, 'by_kind': {}, 'slowest': results[:10],
         'timeouts': [], 'group': 'full', 'selection': names,
@@ -87,7 +104,7 @@ def make_raw(reg, plan, shard, run_id='100', attempt='1', sha='a' * 40,
 
 
 def write_reports(tmp, plan, reg, run_id='100', attempt='1', sha='a' * 40,
-                  mutate_raw=None):
+                  mutate_raw=None, mutate_report=None):
     reports_dir = os.path.join(tmp, 'reports')
     os.makedirs(reports_dir, exist_ok=True)
     for shard in plan['shards']:
@@ -96,6 +113,8 @@ def write_reports(tmp, plan, reg, run_id='100', attempt='1', sha='a' * 40,
             mutate_raw(shard, raw)
         rep = gate_mod.seal_shard(raw, plan, shard['id'], run_id, attempt, sha,
                                   runner_exit_code=0, registry=reg)
+        if mutate_report:
+            mutate_report(shard, rep)
         sub = os.path.join(reports_dir, 'test-shard-%d-%s-%s' % (shard['id'], run_id, attempt))
         os.makedirs(sub, exist_ok=True)
         with open(os.path.join(sub, 'shard-report.json'), 'w', encoding='utf-8') as f:
@@ -501,6 +520,373 @@ def main():
           'ci_shard_gate.py run-shard' in wf
           and 'continue-on-error: true' not in shard_part
           and 'continue-on-error: true' not in agg_part)
+
+    # ================= M4A2-R：D1-D4 整改负向回归 =================
+    def fail_case(name, tag, builder, keyword):
+        d = os.path.join(tmp, tag)
+        os.makedirs(d, exist_ok=True)
+        code, errs, payload, _oj, _om = builder(d)
+        ok = (code != 0 and payload is not None and payload['verdict'] != 'PASS'
+              and any(keyword in e for e in errs))
+        check(name, ok, (code, [e[:120] for e in errs[:2]]))
+        return payload
+
+    # D1-1 runner_exit_code 非零
+    p_rc = fail_case(
+        'D1-1 runner_exit_code 非零直接失败（不依赖 GitHub job 状态）', 'd1_rc_nonzero',
+        lambda d: run_aggregate(d, p1, reg, write_reports(
+            d, p1, reg,
+            mutate_report=lambda sh, rep: rep.update({'runner_exit_code': 1})
+            if sh['id'] == 0 else None), tag='x'),
+        'runner_exit_code')
+    check('D1-2 非零 runner_exit_code 使 runner_exit_codes_zero 检查为 FAIL',
+          p_rc is not None and p_rc['m4a2_gate']['checks'].get('runner_exit_codes_zero') is False,
+          p_rc and p_rc['m4a2_gate']['checks'].get('runner_exit_codes_zero'))
+
+    # D1-3 runner_exit_code 缺失
+    def case_missing_rc(d):
+        def mut_rep(sh, rep):
+            if sh['id'] == 0:
+                rep.pop('runner_exit_code', None)
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_report=mut_rep), tag='x')
+    fail_case('D1-3 runner_exit_code 缺失直接失败', 'd1_rc_missing', case_missing_rc, 'runner_exit_code')
+
+    # D1-4 封签阶段拒绝缺失/非整数 runner 退出码
+    seal_reject_ok = True
+    for bad_rc in (None, True, '0', 0.0):
+        try:
+            gate_mod.seal_shard(make_raw(reg, p1, p1['shards'][0]), p1, 0, '100', '1',
+                                'a' * 40, runner_exit_code=bad_rc, registry=reg)
+            seal_reject_ok = False
+        except gate_mod.GateError:
+            pass
+    check('D1-4 封签拒绝缺失/布尔/字符串/浮点 runner_exit_code', seal_reject_ok)
+
+    # D1-5 PASS 与失败断言计数矛盾（total 自洽但 failed>0）
+    def case_counts_failed(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['counts'] = [3, 2, 1]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-5 PASS 套件断言计数失败数非 0 直接失败', 'd1_counts_failed',
+              case_counts_failed, '断言计数')
+
+    # D1-6 断言计数总数不自洽
+    def case_counts_inconsistent(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['counts'] = [5, 3, 0]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-6 断言计数不自洽（total != passed+failed）直接失败',
+              'd1_counts_inconsistent', case_counts_inconsistent, '断言计数')
+
+    # D1-7 PASS 套件退出码/阻塞/超时/中断状态矛盾
+    def case_pass_exit_mismatch(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['exit'] = 1
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-7 PASS 套件退出码非 0 状态矛盾直接失败', 'd1_pass_exit',
+              case_pass_exit_mismatch, '退出码')
+
+    def case_pass_blocked_mismatch(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['blocked'] = True
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-8 PASS 套件 blocked=True 状态矛盾直接失败', 'd1_pass_blocked',
+              case_pass_blocked_mismatch, 'blocked')
+
+    def case_pass_timeout_mismatch(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['timeout'] = True
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-9 PASS 套件 timeout=True 状态矛盾直接失败', 'd1_pass_timeout',
+              case_pass_timeout_mismatch, '超时')
+
+    def case_pass_reason_mismatch(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['reason'] = 'timeout after 1s'
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-10 PASS 套件 reason 为 timeout/interrupted 矛盾直接失败', 'd1_pass_reason',
+              case_pass_reason_mismatch, 'reason')
+
+    # D1-11 关键计数/状态字段类型非法（bool/null/字符串/负数冒充 0）
+    def case_raw_count_bool(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['pass'] = True
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-11 报告 pass=True（bool 冒充整数）直接失败', 'd1_pass_bool',
+              case_raw_count_bool, '计数类型非法')
+
+    def case_raw_skip_null(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['skip'] = None
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-12 报告 skip=null（异常数据冒充 0）直接失败', 'd1_skip_null',
+              case_raw_skip_null, '计数类型非法')
+
+    def case_raw_neg_count(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['fail'] = -1
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-13 报告 fail=-1（负整数）直接失败', 'd1_neg_count',
+              case_raw_neg_count, '计数类型非法')
+
+    def case_row_counts_bool(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['counts'] = [True, True, False]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-14 行断言计数含 bool 直接失败', 'd1_row_counts_bool',
+              case_row_counts_bool, '断言计数')
+
+    def case_row_exit_bool(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['exit'] = False
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-15 行 exit=False（bool 冒充 0）直接失败', 'd1_row_exit_bool',
+              case_row_exit_bool, 'exit')
+
+    def case_row_ok_int(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['ok'] = 1
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-16 行 ok=1（非布尔状态）直接失败', 'd1_row_ok_int',
+              case_row_ok_int, '状态类型非法')
+
+    def case_row_timeout_null(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['timeout'] = None
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D1-17 行 timeout=null（非布尔状态）直接失败', 'd1_row_timeout_null',
+              case_row_timeout_null, 'timeout')
+
+    # D2 语法检查完整性
+    def case_syntax_empty(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['syntax'] = []
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    p_syn = fail_case('D2-1 语法检查清单为空直接失败', 'd2_syntax_empty',
+                      case_syntax_empty, '语法检查')
+    check('D2-2 空语法检查使 syntax_checks_valid 检查为 FAIL',
+          p_syn is not None and p_syn['m4a2_gate']['checks'].get('syntax_checks_valid') is False,
+          p_syn and p_syn['m4a2_gate']['checks'].get('syntax_checks_valid'))
+
+    def case_syntax_missing(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['syntax'] = raw['syntax'][:-1]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D2-3 语法检查缺失文件直接失败', 'd2_syntax_missing',
+              case_syntax_missing, '语法检查缺失文件')
+
+    def case_syntax_skip(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['syntax'][0] = [raw['syntax'][0][0], None, ['SKIP: 未找到 node']]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D2-4 语法检查存在 SKIP 直接失败', 'd2_syntax_skip',
+              case_syntax_skip, 'SKIP')
+
+    def case_syntax_fail(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['syntax'][0] = [raw['syntax'][0][0], False, ['SyntaxError']]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D2-5 语法检查存在 FAIL 直接失败', 'd2_syntax_fail',
+              case_syntax_fail, '语法检查失败')
+
+    def case_syntax_bad_status(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['syntax'][0] = [raw['syntax'][0][0], 'yes', []]
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D2-6 语法检查结果状态非法直接失败', 'd2_syntax_bad_status',
+              case_syntax_bad_status, '语法检查结果状态非法')
+
+    def case_syntax_bad_item(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['syntax'][0] = ['only-rel-path']
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D2-7 语法检查条目结构非法直接失败', 'd2_syntax_bad_item',
+              case_syntax_bad_item, '语法检查')
+
+    # D3 封签计划与注册表一致性
+    def case_plan_shard_mismatch(d):
+        def mut_rep(sh, rep):
+            if sh['id'] == 0:
+                rep['plan_shard']['estimated_seconds'] = 9999.0
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_report=mut_rep), tag='x')
+    p_ps = fail_case('D3-1 plan_shard 封签与权威计划不一致直接失败', 'd3_plan_shard',
+                     case_plan_shard_mismatch, 'plan_shard')
+    check('D3-2 plan_shard 不一致使 plan_shard_matches 检查为 FAIL',
+          p_ps is not None and p_ps['m4a2_gate']['checks'].get('plan_shard_matches') is False,
+          p_ps and p_ps['m4a2_gate']['checks'].get('plan_shard_matches'))
+
+    def case_plan_shard_missing(d):
+        def mut_rep(sh, rep):
+            if sh['id'] == 0:
+                rep.pop('plan_shard', None)
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_report=mut_rep), tag='x')
+    fail_case('D3-3 plan_shard 缺失直接失败', 'd3_plan_shard_missing',
+              case_plan_shard_missing, 'plan_shard')
+
+    def case_wrong_file(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['file'] = 'tests/wrong_file.py'
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D3-4 套件 ID 正确但 file 与正式注册表不一致直接失败', 'd3_wrong_file',
+              case_wrong_file, 'file 与正式注册表不一致')
+
+    def case_wrong_kind(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['kind'] = 'bogus-kind'
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D3-5 套件 ID 正确但 kind 与正式注册表不一致直接失败', 'd3_wrong_kind',
+              case_wrong_kind, 'kind 与正式注册表不一致')
+
+    multi_shard_id = next(s['id'] for s in p1['shards'] if len(s['suites']) >= 2)
+
+    def case_selection_mismatch(d):
+        def mut_rep(sh, rep):
+            if sh['id'] == multi_shard_id:
+                rep['runner']['selection'] = list(reversed(rep['runner']['selection']))
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_report=mut_rep), tag='x')
+    fail_case('D3-6 selection 与计划不一致直接失败', 'd3_selection',
+              case_selection_mismatch, 'selection')
+
+    def case_selection_missing(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw.pop('selection', None)
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D3-7 selection 缺失直接失败', 'd3_selection_missing',
+              case_selection_missing, 'selection')
+
+    def case_order_mismatch(d):
+        def mut(sh, raw):
+            if sh['id'] == multi_shard_id:
+                raw['suite_execution_order'] = list(reversed(raw['suite_execution_order']))
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    fail_case('D3-8 suite_execution_order 与计划执行顺序不一致直接失败', 'd3_order',
+              case_order_mismatch, 'suite_execution_order')
+
+    # D1-18 不可解析断言计数 None 继续合法保留
+    def case_counts_none_ok(d):
+        def mut(sh, raw):
+            if sh['id'] == 0:
+                raw['results'][0]['counts'] = None
+        return run_aggregate(d, p1, reg, write_reports(d, p1, reg, mutate_raw=mut), tag='x')
+    code_n, errs_n, payload_n, _ojn, _omn = case_counts_none_ok(os.path.join(tmp, 'd1_none_counts'))
+    n_counts = next((r.get('counts') for r in payload_n['results']
+                     if r['name'] == p1['shards'][0]['suites'][0]), 'MISSING') \
+        if payload_n else 'NO_PAYLOAD'
+    check('D1-18 不可解析断言计数 counts=None 继续合法保留且不虚构数量',
+          code_n == 0 and payload_n is not None and payload_n['verdict'] == 'PASS'
+          and n_counts is None and not errs_n, (code_n, n_counts, errs_n[:2]))
+
+    # D4 报告新鲜度（隔离目录 + 模拟 runner，不启动真实测试）
+    reg_f = make_registry(['f1', 'f2'])
+    plan_f = plan_mod.generate_plan(reg_f, {'f1': 10.0, 'f2': 5.0}, mode='serial')
+    fresh_root = os.path.join(tmp, 'freshness')
+    os.makedirs(fresh_root, exist_ok=True)
+    plan_f_path = os.path.join(fresh_root, 'plan.json')
+    with open(plan_f_path, 'w', encoding='utf-8') as f:
+        json.dump(plan_f, f, ensure_ascii=False)
+    orig_registry = gate_mod._registry
+    orig_subprocess_run = gate_mod.subprocess.run
+
+    class _Proc(object):
+        def __init__(self, rc):
+            self.returncode = rc
+
+    try:
+        gate_mod._registry = lambda: reg_f
+        d_stale = os.path.join(fresh_root, 'stale')
+        out_stale = os.path.join(d_stale, 'shard-0')
+        raw_stale_json = os.path.join(d_stale, 'shard-0.raw.json')
+        raw_stale_md = os.path.join(d_stale, 'shard-0.raw.md')
+        os.makedirs(out_stale, exist_ok=True)
+        old_raw = make_raw(reg_f, plan_f, plan_f['shards'][0])
+        with open(raw_stale_json, 'w', encoding='utf-8') as f:
+            json.dump(old_raw, f, ensure_ascii=False)
+        stale_report_path = os.path.join(out_stale, 'shard-report.json')
+        with open(stale_report_path, 'w', encoding='utf-8') as f:
+            json.dump({'stale': 'old-success-report'}, f)
+        keep_user = os.path.join(out_stale, 'user-keep.txt')
+        with open(keep_user, 'w', encoding='utf-8') as f:
+            f.write('keep-me')
+        other_shard = os.path.join(d_stale, 'shard-1')
+        os.makedirs(other_shard, exist_ok=True)
+        other_report = os.path.join(other_shard, 'shard-report.json')
+        with open(other_report, 'w', encoding='utf-8') as f:
+            f.write('{"other":"shard"}')
+
+        gate_mod.subprocess.run = lambda cmd, cwd=None, **kw: _Proc(0)
+        rc_stale = gate_mod.run_shard(plan_f_path, 0, raw_stale_json, raw_stale_md,
+                                      out_stale, run_id='200', run_attempt='2',
+                                      head_sha='c' * 40)
+        check('D4-1 旧报告已存在且本轮 runner 返回 0 但未生成新报告 → 失败且不重新封签',
+              rc_stale == 125 and not os.path.exists(stale_report_path)
+              and not os.path.exists(raw_stale_json)
+              and open(keep_user, encoding='utf-8').read() == 'keep-me'
+              and open(other_report, encoding='utf-8').read() == '{"other":"shard"}',
+              (rc_stale, os.path.exists(stale_report_path)))
+
+        d_new = os.path.join(fresh_root, 'fresh')
+        out_new = os.path.join(d_new, 'shard-0')
+        raw_new_json = os.path.join(d_new, 'shard-0.raw.json')
+        raw_new_md = os.path.join(d_new, 'shard-0.raw.md')
+        os.makedirs(out_new, exist_ok=True)
+        with open(os.path.join(out_new, 'shard-report.json'), 'w', encoding='utf-8') as f:
+            json.dump({'stale': 'old'}, f)
+
+        def _fake_write(cmd, cwd=None, **kw):
+            i_json = cmd.index('--json') + 1
+            i_md = cmd.index('--report') + 1
+            raw = make_raw(reg_f, plan_f, plan_f['shards'][0])
+            with open(cmd[i_json], 'w', encoding='utf-8') as f:
+                json.dump(raw, f, ensure_ascii=False)
+            with open(cmd[i_md], 'w', encoding='utf-8') as f:
+                f.write('# fresh report\n')
+            return _Proc(0)
+
+        gate_mod.subprocess.run = _fake_write
+        rc_new = gate_mod.run_shard(plan_f_path, 0, raw_new_json, raw_new_md, out_new,
+                                    run_id='200', run_attempt='2', head_sha='c' * 40)
+        rep_new_path = os.path.join(out_new, 'shard-report.json')
+        rep_new = json.load(open(rep_new_path, encoding='utf-8')) \
+            if os.path.isfile(rep_new_path) else {}
+        check('D4-2 本轮生成新报告 → 正常封签为当前 run_id/attempt/SHA 且证据写入',
+              rc_new == 0 and rep_new.get('identity', {}).get('run_id') == '200'
+              and rep_new.get('identity', {}).get('run_attempt') == '2'
+              and rep_new.get('identity', {}).get('head_sha') == 'c' * 40
+              and rep_new.get('runner_exit_code') == 0
+              and os.path.isfile(raw_new_json)
+              and os.path.isfile(os.path.join(out_new, 'shard-summary.md')),
+              (rc_new, rep_new.get('identity')))
+        code_f, errs_f, payload_f, _ojf, _omf = run_aggregate(
+            d_new, plan_f, reg_f, out_new, tag='fresh', run_id='200',
+            attempt='2', sha='c' * 40)
+        check('D4-3 本轮新报告经统一汇总门禁仍正常 PASS（串行回退口径）',
+              code_f == 0 and payload_f is not None and payload_f['verdict'] == 'PASS'
+              and payload_f['pass'] == 2 and not errs_f, (code_f, errs_f[:2]))
+    finally:
+        gate_mod._registry = orig_registry
+        gate_mod.subprocess.run = orig_subprocess_run
 
     # 清理临时目录
     shutil.rmtree(tmp, ignore_errors=True)

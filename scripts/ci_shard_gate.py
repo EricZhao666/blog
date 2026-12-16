@@ -49,6 +49,82 @@ def _registry():
     return plan_mod.load_registry()
 
 
+def _is_int(value):
+    """严格整数：排除 bool（Python 中 True/False 是 int 子类）。"""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_nonneg_int(value):
+    return _is_int(value) and value >= 0
+
+
+def _expected_syntax_files():
+    """与 runner 的 syntax_checks() 使用同一文件发现契约，不硬编码文件数量。"""
+    runner = _runner()
+    files = []
+    for f in runner.collect_files(['js', '', 'tests', 'scripts'], '.js'):
+        files.append(os.path.relpath(f, runner.ROOT))
+    for f in runner.collect_files(['', 'tests', 'scripts'], '.py'):
+        files.append(os.path.relpath(f, runner.ROOT))
+    return files
+
+
+def _validate_counts_value(counts):
+    """counts 允许 None（不可解析口径），否则必须是自洽的三元非负整数。"""
+    if counts is None:
+        return None
+    if not isinstance(counts, (list, tuple)) or len(counts) != 3:
+        return '断言计数结构非法（必须为长度 3 的非负整数列表或 null）: %r' % (counts,)
+    if not all(_is_nonneg_int(x) for x in counts):
+        return '断言计数类型非法（必须为非负整数，禁止 bool/null/负数）: %r' % (counts,)
+    total, passed, failed = counts
+    if total != passed + failed:
+        return '断言计数不自洽: total=%d passed=%d failed=%d' % (total, passed, failed)
+    return None
+
+
+def _validate_syntax_block(syntax, shard_id, expected_files):
+    """D2：校验语法检查清单真实完成、结构合法、覆盖 runner 发现契约且全成功。"""
+    errors = []
+    if not isinstance(syntax, list):
+        return ['分片 %s 语法检查清单不是列表' % shard_id]
+    if not syntax:
+        return ['分片 %s 语法检查清单为空（必须真实完成语法检查）' % shard_id]
+    seen = []
+    seen_set = set()
+    for idx, item in enumerate(syntax):
+        if not isinstance(item, (list, tuple)) or len(item) < 3:
+            errors.append('分片 %s 语法检查第 %d 项结构非法' % (shard_id, idx + 1))
+            continue
+        rel, ok, errs = item[0], item[1], item[2]
+        if not isinstance(rel, str) or not rel:
+            errors.append('分片 %s 语法检查第 %d 项路径非法: %r' % (shard_id, idx + 1, rel))
+            continue
+        if rel in seen_set:
+            errors.append('分片 %s 语法检查存在重复文件项: %s' % (shard_id, rel))
+        seen.append(rel)
+        seen_set.add(rel)
+        if not isinstance(errs, list):
+            errors.append('分片 %s 语法检查 %s 错误列表结构非法' % (shard_id, rel))
+        if ok is True:
+            continue
+        if ok is False:
+            errors.append('分片 %s 语法检查失败: %s' % (shard_id, rel))
+        elif ok is None:
+            errors.append('分片 %s 语法检查存在 SKIP: %s' % (shard_id, rel))
+        else:
+            errors.append('分片 %s 语法检查结果状态非法: %s (%r)' % (shard_id, rel, ok))
+    expected_list = list(expected_files or [])
+    expected_set = set(expected_list)
+    missing = [f for f in expected_list if f not in seen_set]
+    extra = [f for f in seen if f not in expected_set]
+    if missing:
+        errors.append('分片 %s 语法检查缺失文件: %s' % (shard_id, ', '.join(missing[:5])))
+    if extra:
+        errors.append('分片 %s 语法检查包含未知/多余文件: %s' % (shard_id, ', '.join(extra[:5])))
+    return errors
+
+
 def find_shard(plan, shard_id):
     for shard in plan.get('shards') or []:
         if shard.get('id') == shard_id:
@@ -82,6 +158,8 @@ def seal_shard(raw, plan, shard_id, run_id, run_attempt, head_sha,
                           ('head_sha', head_sha)):
         if expected is None or str(expected) == '':
             raise GateError('封签缺少身份字段 %s' % key)
+    if not _is_int(runner_exit_code):
+        raise GateError('封签 runner_exit_code 必须是整数，实际: %r' % (runner_exit_code,))
     report = {
         'schema_version': REPORT_SCHEMA_VERSION,
         'kind': REPORT_KIND,
@@ -120,97 +198,188 @@ def _validate_report_structure(report):
                     'shard_id', 'shard_name'):
             if key not in ident:
                 errors.append('identity 缺少 %s' % key)
-        if not isinstance(ident.get('shard_id'), int) or isinstance(ident.get('shard_id'), bool):
+        for key in ('workflow', 'run_id', 'run_attempt', 'head_sha',
+                    'plan_digest', 'registry_digest', 'mode', 'shard_name'):
+            if key in ident and (not isinstance(ident.get(key), str) or not ident.get(key)):
+                errors.append('identity.%s 必须是非空字符串' % key)
+        if not _is_int(ident.get('shard_id')):
             errors.append('identity.shard_id 非整数')
+    if 'runner_exit_code' not in report:
+        errors.append('缺少 runner_exit_code')
+    elif not _is_int(report.get('runner_exit_code')):
+        errors.append('runner_exit_code 非整数')
     runner = report.get('runner')
     if not isinstance(runner, dict):
         errors.append('缺少 runner 对象')
     else:
         if not isinstance(runner.get('results'), list):
             errors.append('runner.results 非列表')
+        if not isinstance(runner.get('syntax'), list):
+            errors.append('runner.syntax 非列表')
         for key in ('verdict', 'pass', 'fail', 'skip', 'blocked_total',
-                    'blocked', 'blocked_tests', 'timeouts', 'syntax'):
+                    'blocked', 'blocked_tests', 'timeouts', 'syntax',
+                    'interrupted', 'interrupted_count', 'selection',
+                    'suite_execution_order'):
             if key not in runner:
                 errors.append('runner 缺少字段 %s' % key)
     return errors
 
 
-def _validate_runner_payload(runner, shard, expected_suites):
+def _validate_runner_payload(runner, shard, expected_suites, registry=None):
+    sid = shard['id']
     errors = []
     if not isinstance(runner, dict):
         return ['runner 不是对象']
     results = runner.get('results')
     if not isinstance(results, list):
         return ['runner.results 非列表']
+
+    # D1：汇总计数必须是合法非负整数（禁止 bool/null 等异常数据冒充 0）
+    for key in ('pass', 'fail', 'skip', 'blocked_total', 'interrupted_count'):
+        val = runner.get(key)
+        if not _is_nonneg_int(val):
+            errors.append('分片 %s runner.%s 计数类型非法（必须为非负整数，禁止 bool/null）: %r' % (
+                sid, key, val))
+    for key in ('blocked', 'blocked_tests', 'timeouts'):
+        if not isinstance(runner.get(key), list):
+            errors.append('分片 %s runner.%s 必须是列表: %r' % (sid, key, runner.get(key)))
+    if not isinstance(runner.get('interrupted'), bool):
+        errors.append('分片 %s runner.interrupted 状态类型非法（必须为布尔）: %r' % (
+            sid, runner.get('interrupted')))
+
+    # D3：selection 与执行顺序必须存在且与权威计划一致
+    sel = runner.get('selection')
+    if not isinstance(sel, list) or not all(isinstance(x, str) for x in sel):
+        errors.append('分片 %s selection 缺失或结构非法' % sid)
+    elif sel != expected_suites:
+        errors.append('分片 %s selection 与计划不一致' % sid)
+    order = runner.get('suite_execution_order')
+    if not isinstance(order, list) or not all(isinstance(x, str) for x in order):
+        errors.append('分片 %s suite_execution_order 缺失或结构非法' % sid)
+    elif order != expected_suites:
+        errors.append('分片 %s suite_execution_order 与计划执行顺序不一致' % sid)
+
+    reg_by_name = {t['name']: t for t in registry} if registry is not None else {}
     names = []
     for row in results:
         if not isinstance(row, dict) or not isinstance(row.get('name'), str):
-            errors.append('runner.results 项结构非法')
+            errors.append('分片 %s runner.results 项结构非法' % sid)
             continue
         names.append(row['name'])
     if names != expected_suites:
         if len(names) != len(set(names)):
-            errors.append('分片 %s 实际执行套件 ID 重复: %s' % (shard['id'], names))
+            errors.append('分片 %s 实际执行套件 ID 重复: %s' % (sid, names))
         if sorted(names) == sorted(expected_suites):
-            errors.append('分片 %s 套件顺序与计划不一致' % shard['id'])
+            errors.append('分片 %s 套件顺序与计划不一致' % sid)
         else:
             errors.append('分片 %s 实际套件集合与计划不一致: 计划=%s 实际=%s' % (
-                shard['id'], expected_suites, names))
-    if runner.get('selection') is not None and runner.get('selection') != expected_suites:
-        errors.append('分片 %s selection 与计划不一致' % shard['id'])
-    if runner.get('verdict') != 'PASS':
-        errors.append('分片 %s runner 结论非 PASS: %r' % (shard['id'], runner.get('verdict')))
-    if runner.get('interrupted') or runner.get('interrupted_count', 0):
-        errors.append('分片 %s 存在中断' % shard['id'])
+                sid, expected_suites, names))
+    if not isinstance(runner.get('verdict'), str) or runner.get('verdict') != 'PASS':
+        errors.append('分片 %s runner 结论非 PASS: %r' % (sid, runner.get('verdict')))
+    if runner.get('interrupted') is not False:
+        errors.append('分片 %s 存在中断: interrupted=%r' % (sid, runner.get('interrupted')))
     if runner.get('timeouts'):
-        errors.append('分片 %s 存在超时: %s' % (shard['id'], runner.get('timeouts')))
+        errors.append('分片 %s 存在超时: %s' % (sid, runner.get('timeouts')))
     if runner.get('blocked_tests') or runner.get('blocked') or runner.get('blocked_total'):
-        errors.append('分片 %s 存在 BLOCKED' % shard['id'])
+        errors.append('分片 %s 存在 BLOCKED' % sid)
     if runner.get('fail') or runner.get('skip'):
         errors.append('分片 %s 存在 FAIL/SKIP: fail=%s skip=%s' % (
-            shard['id'], runner.get('fail'), runner.get('skip')))
+            sid, runner.get('fail'), runner.get('skip')))
     if runner.get('pass') != len(expected_suites):
         errors.append('分片 %s PASS 数量不等于分片套件数: %s/%d' % (
-            shard['id'], runner.get('pass'), len(expected_suites)))
-    for rel, ok, _errs in runner.get('syntax') or []:
-        if ok is False:
-            errors.append('分片 %s 语法检查失败: %s' % (shard['id'], rel))
+            sid, runner.get('pass'), len(expected_suites)))
+
     actual_pass = 0
     actual_fail = 0
     actual_skip = 0
     actual_blocked = 0
     for row in results:
-        if not isinstance(row, dict):
+        if not isinstance(row, dict) or not isinstance(row.get('name'), str):
             continue
-        if row.get('ok') is True and not row.get('blocked'):
-            actual_pass += 1
-        if row.get('blocked') or row.get('exit') == 2:
+        name = row['name']
+        reg_entry = reg_by_name.get(name)
+        if registry is not None:
+            if reg_entry is None:
+                errors.append('分片 %s 套件 %s 不在当前正式注册表' % (sid, name))
+            else:
+                if row.get('file') != reg_entry.get('file'):
+                    errors.append('分片 %s 套件 %s file 与正式注册表不一致: %r != %r' % (
+                        sid, name, row.get('file'), reg_entry.get('file')))
+                if row.get('kind') != reg_entry.get('kind'):
+                    errors.append('分片 %s 套件 %s kind 与正式注册表不一致: %r != %r' % (
+                        sid, name, row.get('kind'), reg_entry.get('kind')))
+        # 逐字段严格类型校验
+        row_ok = row.get('ok')
+        row_blocked = row.get('blocked')
+        row_exit = row.get('exit')
+        row_timeout = row.get('timeout')
+        if not isinstance(row_ok, bool):
+            errors.append('分片 %s 套件 %s ok 状态类型非法: %r' % (sid, name, row_ok))
+        if not isinstance(row_blocked, bool):
+            errors.append('分片 %s 套件 %s blocked 状态类型非法: %r' % (sid, name, row_blocked))
+        if not _is_int(row_exit):
+            errors.append('分片 %s 套件 %s exit 退出码类型非法: %r' % (sid, name, row_exit))
+        if not isinstance(row_timeout, bool):
+            errors.append('分片 %s 套件 %s timeout 状态类型非法: %r' % (sid, name, row_timeout))
+        counts_err = _validate_counts_value(row.get('counts'))
+        if counts_err:
+            errors.append('分片 %s 套件 %s %s' % (sid, name, counts_err))
+        else:
+            counts = row.get('counts')
+            if row_ok is True and counts is not None:
+                total, passed, failed = counts
+                if failed != 0 or passed != total:
+                    errors.append('分片 %s 套件 %s PASS 与断言计数矛盾（失败数必须为 0 且通过数等于总数）: %r' % (
+                        sid, name, counts))
+
+        # D1：PASS 套件的退出码/阻塞/中断/超时/FAIL 状态必须一致
+        if row_ok is True:
+            if row_blocked is not False:
+                errors.append('分片 %s 套件 %s PASS 与 blocked 状态矛盾: %r' % (
+                    sid, name, row_blocked))
+            if not _is_int(row_exit) or row_exit != 0:
+                errors.append('分片 %s 套件 %s PASS 与退出码矛盾: exit=%r' % (
+                    sid, name, row_exit))
+            if row_timeout is not False:
+                errors.append('分片 %s 套件 %s PASS 与超时状态矛盾: timeout=%r' % (
+                    sid, name, row_timeout))
+            reason_text = str(row.get('reason') or '')
+            if reason_text.startswith('timeout') or reason_text == 'interrupted':
+                errors.append('分片 %s 套件 %s PASS 与中断/超时 reason 矛盾: %s' % (
+                    sid, name, reason_text))
+        else:
+            if row_ok is False and row_blocked is False and row_exit == 0:
+                errors.append('分片 %s 套件 %s 非 PASS 状态与退出码 0 矛盾' % (sid, name))
+
+        if row_blocked is True or row_exit == 2:
             actual_blocked += 1
-        elif row.get('exit') == 130:
+        elif row_exit == 130:
             actual_skip += 1
-            errors.append('分片 %s 套件被中断/跳过: %s' % (shard['id'], row.get('name')))
-        elif row.get('ok') is not True:
+            errors.append('分片 %s 套件被中断/跳过: %s' % (sid, name))
+        elif row_ok is not True:
             actual_fail += 1
-        if row.get('ok') is not True:
-            errors.append('分片 %s 套件未通过: %s (exit=%s)' % (
-                shard['id'], row.get('name'), row.get('exit')))
-        if row.get('exit') != 0:
-            errors.append('分片 %s 套件退出码非 0: %s (exit=%s)' % (
-                shard['id'], row.get('name'), row.get('exit')))
-        if row.get('timeout'):
-            errors.append('分片 %s 套件超时: %s' % (shard['id'], row.get('name')))
+        if row_ok is True and not row_blocked:
+            actual_pass += 1
+        if row_ok is not True:
+            errors.append('分片 %s 套件未通过: %s (exit=%s)' % (sid, name, row_exit))
+        if not _is_int(row_exit) or row_exit != 0:
+            errors.append('分片 %s 套件退出码非 0: %s (exit=%s)' % (sid, name, row_exit))
+        if row_timeout:
+            errors.append('分片 %s 套件超时: %s' % (sid, name))
         reason = str(row.get('reason') or '')
         if reason.startswith('timeout') or reason == 'interrupted':
-            errors.append('分片 %s 套件 reason 异常: %s (%s)' % (
-                shard['id'], row.get('name'), reason))
-    if runner.get('pass') is not None and runner.get('pass') != actual_pass:
-        errors.append('分片 %s 报告 PASS 数与实际结果不符' % shard['id'])
-    if runner.get('fail') is not None and runner.get('fail') != actual_fail:
-        errors.append('分片 %s 报告 FAIL 数与实际结果不符' % shard['id'])
-    if runner.get('skip') is not None and runner.get('skip') != actual_skip:
-        errors.append('分片 %s 报告 SKIP 数与实际结果不符' % shard['id'])
-    if runner.get('blocked_total') is not None and runner.get('blocked_total') != actual_blocked:
-        errors.append('分片 %s 报告 BLOCKED 数与实际结果不符' % shard['id'])
+            errors.append('分片 %s 套件 reason 异常: %s (%s)' % (sid, name, reason))
+
+    if _is_nonneg_int(runner.get('pass')) and runner.get('pass') != actual_pass:
+        errors.append('分片 %s 报告 PASS 数与实际结果不符' % sid)
+    if _is_nonneg_int(runner.get('fail')) and runner.get('fail') != actual_fail:
+        errors.append('分片 %s 报告 FAIL 数与实际结果不符' % sid)
+    if _is_nonneg_int(runner.get('skip')) and runner.get('skip') != actual_skip:
+        errors.append('分片 %s 报告 SKIP 数与实际结果不符' % sid)
+    if _is_nonneg_int(runner.get('blocked_total')) and runner.get('blocked_total') != actual_blocked:
+        errors.append('分片 %s 报告 BLOCKED 数与实际结果不符' % sid)
+    if _is_nonneg_int(runner.get('interrupted_count')) and runner.get('interrupted_count') != actual_skip:
+        errors.append('分片 %s 报告中断计数与实际结果不符' % sid)
     return errors
 
 
@@ -417,6 +586,18 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
     combined_by_name = {}
     merged_syntax = []
     valid_results = True
+    plan_shard_ok = True
+    runner_exit_ok = True
+    syntax_ok = True
+    try:
+        expected_syntax = _expected_syntax_files()
+    except Exception as e:
+        expected_syntax = []
+        errors.append('无法按 runner 契约计算语法检查文件清单: %s' % e)
+        syntax_ok = False
+    if not expected_syntax:
+        errors.append('语法检查期望文件清单为空（文件发现契约异常）')
+        syntax_ok = False
     for sid in sorted(expected_shards):
         shard = expected_shards[sid]
         rep = reports.get(sid)
@@ -448,13 +629,31 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
                 'wall_seconds': None, 'status': 'INVALID_IDENTITY',
             })
             continue
+        # D1：runner 退出码必须显式存在且为整数 0，不能仅依赖 GitHub job 状态
+        rc = rep.get('runner_exit_code')
+        if not _is_int(rc) or rc != 0:
+            errors.append('分片 %s runner_exit_code 必须为整数 0，实际: %r' % (sid, rc))
+            runner_exit_ok = False
+            valid_results = False
+        # D3：封签的 plan_shard 必须与当前权威计划中的分片完全一致
+        if not isinstance(rep.get('plan_shard'), dict) or rep.get('plan_shard') != shard:
+            errors.append('分片 %s plan_shard 封签与当前权威计划不一致' % sid)
+            plan_shard_ok = False
+            valid_results = False
         runner = rep.get('runner') or {}
-        rerr = _validate_runner_payload(runner, shard, shard['suites'])
+        # D2：语法检查清单必须真实完成、结构合法、覆盖完整且全部成功
+        synerr = _validate_syntax_block(runner.get('syntax'), sid, expected_syntax)
+        if synerr:
+            errors.extend(synerr)
+            syntax_ok = False
+            valid_results = False
+        rerr = _validate_runner_payload(runner, shard, shard['suites'], registry=registry)
         if rerr:
             errors.extend(rerr)
             valid_results = False
         _merge_syntax(merged_syntax, runner.get('syntax'))
-        shard_ok = not rerr
+        shard_ok = not rerr and not synerr and rep.get('runner_exit_code') == 0 \
+            and isinstance(rep.get('plan_shard'), dict) and rep.get('plan_shard') == shard
         shard_summaries.append({
             'shard_id': sid, 'shard_name': shard['name'],
             'suite_count': shard['suite_count'],
@@ -502,6 +701,9 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
         sid in reports for sid in expected_shards)
     checks['reports_identity_match'] = all_identity and bool(reports)
     checks['no_duplicate_suite_ids'] = checks['each_suite_once']
+    checks['runner_exit_codes_zero'] = runner_exit_ok
+    checks['plan_shard_matches'] = plan_shard_ok
+    checks['syntax_checks_valid'] = syntax_ok
     checks['all_suites_pass'] = bool(valid_results) and not errors
 
     combined_results = [combined_by_name[n] for n in reg_names if n in combined_by_name]
@@ -517,6 +719,8 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
         and checks.get('all_shards_present') and checks.get('reports_structurally_valid')
         and checks.get('reports_identity_match') and checks.get('suite_set_matches_registry')
         and checks.get('each_suite_once') and valid_results
+        and checks.get('runner_exit_codes_zero') and checks.get('plan_shard_matches')
+        and checks.get('syntax_checks_valid')
         and n_pass == len(reg_names) and n_fail == 0 and n_skip == 0 and n_blocked == 0
         and len(combined_results) == len(reg_names)
     )
@@ -591,6 +795,17 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
     return (0 if gate_ok else 1), errors
 
 
+def _remove_target_file(path):
+    """只清理本次明确目标路径上的旧文件；不递归、不触碰其他分片或用户文件。"""
+    try:
+        if os.path.isfile(path) or os.path.islink(path):
+            os.remove(path)
+            return True
+    except OSError:
+        pass
+    return False
+
+
 def run_shard(plan_path, shard_id, raw_json, raw_md, out_dir,
               run_id=None, run_attempt=None, head_sha=None, workflow='tests'):
     registry = _registry()
@@ -611,6 +826,12 @@ def run_shard(plan_path, shard_id, raw_json, raw_md, out_dir,
     run_id = run_id or os.environ.get('GITHUB_RUN_ID') or 'local'
     run_attempt = run_attempt or os.environ.get('GITHUB_RUN_ATTEMPT') or '1'
     head_sha = head_sha or os.environ.get('GITHUB_SHA') or 'local'
+    report_path = os.path.join(out_dir, 'shard-report.json')
+    summary_path = os.path.join(out_dir, 'shard-summary.md')
+    # D4：运行 runner 前先清理本次目标路径上的旧报告，确保本次结果只来自本轮执行，
+    # 不会把历史成功 JSON 重新封签为当前 run_id/run_attempt/head_sha。
+    for stale in (raw_json, raw_md, report_path, summary_path):
+        _remove_target_file(stale)
     os.makedirs(os.path.dirname(os.path.abspath(raw_json)) or '.', exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(raw_md)) or '.', exist_ok=True)
     os.makedirs(out_dir, exist_ok=True)
@@ -622,21 +843,20 @@ def run_shard(plan_path, shard_id, raw_json, raw_md, out_dir,
         shard['suite_count'], shard['estimated_seconds'], plan['plan_digest'][:12]), flush=True)
     proc = subprocess.run(cmd, cwd=ROOT)
     runner_rc = proc.returncode
-    if not os.path.isfile(raw_json):
-        print('SHARD_RUN_FAILED: runner 未生成原始 JSON（exit=%s）' % runner_rc)
+    if not os.path.isfile(raw_json) or os.path.getsize(raw_json) == 0:
+        print('SHARD_RUN_FAILED: runner 未生成本次新的原始 JSON（exit=%s；旧报告已清理）' % runner_rc)
         return 125
     try:
         raw = json.load(open(raw_json, encoding='utf-8'))
         report = seal_shard(raw, plan, shard_id, run_id, run_attempt, head_sha,
                             workflow=workflow, runner_exit_code=runner_rc, registry=registry)
     except Exception as e:
-        print('SHARD_RUN_FAILED: 封签失败: %s' % e)
+        print('SHARD_RUN_FAILED: 封签失败（原始证据保留用于诊断）: %s' % e)
         return 125
-    report_path = os.path.join(out_dir, 'shard-report.json')
     with open(report_path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     if os.path.isfile(raw_md):
-        shutil.copyfile(raw_md, os.path.join(out_dir, 'shard-summary.md'))
+        shutil.copyfile(raw_md, summary_path)
     print('  封签: %s（runner exit=%s）' % (report_path, runner_rc), flush=True)
     return runner_rc
 
