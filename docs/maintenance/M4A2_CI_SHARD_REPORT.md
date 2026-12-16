@@ -80,7 +80,13 @@
   6. runner 结论 PASS、分片 PASS 数等于分片套件数；逐结果 `ok=true`、`exit=0`、无 blocked、
      无 timeout、无 interrupted；FAIL/SKIP/BLOCKED 均为 0；语法检查全部 OK；
      汇总前校验 runner 报告的 pass/fail/skip/blocked 计数与逐结果实际一致；
-  7. 无中断、无超时、无未完成分片；`interrupted_count=0`。
+  7. 无中断、无超时、无未完成分片；`interrupted_count=0`；
+  8. M4A2-R 新增（见 §9）：`runner_exit_code` 必须显式为整数 0；汇总/行计数必须是非负整数
+     （拒绝 bool/null/负数冒充）；PASS 套件退出码/阻塞/超时/中断状态一致；断言计数存在时
+     自洽且 PASS 要求失败数 0、通过数等于总数（`counts=None` 合法保留）；语法检查清单非空、
+     结构合法、覆盖 runner 文件发现契约且全部为 True；`plan_shard` 与权威计划完全一致；
+     结果的 `name/file/kind` 与正式注册表一致；`selection`/`suite_execution_order` 校验；
+     `run_shard` 运行前清理本次目标旧报告，本轮未生成新报告直接失败（不复用旧 JSON 封签）。
 - 输出：`tests/reports/last-run.json` 与 `last-run.md`，复用现有 `run_tests.write_report`
   生成兼容既有消费者的字段（`started/verdict/pass/fail/skip/blocked/results/syntax/wall_seconds/
   by_kind/slowest/timeouts` 等）与 Markdown 表格，并追加 CI 分片验收/身份/检查/失败原因章节；
@@ -92,12 +98,14 @@
   - GitHub 上只重跑部分分片时，未重跑分片在当前 `run_attempt` 下没有报告，汇总会保守失败并
     提示全量重跑；完整重跑全部 job 后四份当前代次报告齐全方可放行。
 
-## 5. 新增负向回归专项（`ci-shard-gate`，41 项）
+## 5. 负向回归专项（`ci-shard-gate`，原 41 项 + M4A2-R 新增 36 项 = 77 项）
 
 新增独立套件 `tests/test67_ci_shard_gate.py` 并正式注册为第 109 套（未删除原有 108 套）。
-完整原始输出：[negative-tests-result.txt](m4a2-ci-shards/negative-tests-result.txt)（41/41 PASS）。
+- 整改前原始输出：[negative-tests-result.txt](m4a2-ci-shards/negative-tests-result.txt)（41/41 PASS）；
+- 整改后原始输出：[negative-tests-result-r1.txt](m4a2-ci-shards/negative-tests-result-r1.txt)（77/77 PASS）；
+- 原有 41 项断言全部保留，未删除或改写。
 
-覆盖矩阵：
+覆盖矩阵（原有 41 项）：
 
 | 类别 | 覆盖点 | 用例 |
 |---|---|---|
@@ -108,8 +116,24 @@
 | 汇总负向 | 报告缺失/损坏/结构非法/重复；错误提交；旧 run_attempt；错误 run_id；报告 PASS 但分片 job 失败；FAIL/SKIP/中断/BLOCKED/超时；数量正确但 ID 重复/遗漏；计划 job 失败；计划缺失；计划与当前注册表不一致 | A6–A21 |
 | 工作流静态契约 | push/PR/dispatch、只读权限、四矩阵 fail-fast=false、`--workers 1`/run-shard、`node-22 / python3.12` 汇总名称、唯一产物命名、串行回退输入、Node22/Python3.12/Ubuntu24.04/npm ci/Chromium、测试与门禁步骤无 continue-on-error | A22–A28 |
 
-定向运行结果（本地）：`ci-shard-gate` 41/41、`parallel-scheduler` 27/27、
-`port-isolation` 12/12、`runner-infrastructure` 18/18 全部 PASS。
+覆盖矩阵（M4A2-R 新增 36 项，D1–D4）：
+
+| 类别 | 覆盖点 | 用例 |
+|---|---|---|
+| D1 状态/退出码/计数 | runner_exit_code 非零/缺失直接失败（不依赖 job 状态）；封签拒绝 None/bool/str/float 退出码；PASS 与失败断言计数矛盾、计数不自洽；PASS 套件 exit 非 0/blocked/timeout/reason 矛盾；报告 pass=True、skip=null、fail=-1 类型非法；行 counts 含 bool、exit=False、ok=1、timeout=null 类型非法；counts=None 合法保留 | D1-1–D1-18 |
+| D2 语法检查覆盖 | 空语法检查清单失败且 `syntax_checks_valid=false`；缺失文件；SKIP；FAIL；结果状态非法；条目结构非法（按 runner 文件发现契约动态计算覆盖，不硬编码 127 个文件） | D2-1–D2-7 |
+| D3 封签计划/注册表一致 | `plan_shard` 被篡改或缺失失败且 `plan_shard_matches=false`；套件 ID 正确但 file/kind 与正式注册表不一致；`selection` 不一致/缺失；`suite_execution_order` 不一致 | D3-1–D3-8 |
+| D4 报告新鲜度 | 隔离目录模拟 runner：已有旧成功报告且本轮 runner 返回 0 但未生成新报告 → 返回 125、不重新封签、旧 raw 清理、不误删同目录用户文件与其他分片；本轮生成新报告 → 正常封签当前 run_id/attempt/SHA 并通过统一门禁 | D4-1–D4-3 |
+
+定向运行结果（本地，M4A2-R 整改后）：
+- `python scripts/run_tests.py --only ci-shard-gate --workers 1`：`PASS 1 / FAIL 0`，
+  `ci-shard-gate` 77/77，测试阶段 2.5s，总耗时 6.1s；
+- 整改前独立审查确认 41/41 PASS 但额外反例存在错误放行；新增 36 项针对 D1–D4 的负向反例
+  整改后全部按预期失败/通过（输出见 `negative-tests-result-r1.txt`）；
+- 使用整改后门禁对既有真实串行回退证据（109 套、`run_id=local-serial`）重跑 `aggregate`：
+  `PASS 109 / FAIL 0 / SKIP 0 / BLOCKED 0`，16 项门禁检查（含新增 `runner_exit_codes_zero`、
+  `plan_shard_matches`、`syntax_checks_valid`）全 true，确认未误伤真实全量报告；
+- 未重复执行本地 109 套全量；正式 109 套回归仍由 CI 全量分片/串行完成。
 
 ## 6. 本地回退路径兼容与串行回退验证
 
@@ -207,21 +231,96 @@
   “20/20 PASS”仅存在于当时控制台输出，未落盘为独立原始日志文件，此处明确说明该份原始输出
   无法取得，不补造历史证据。
 
-## 9. 交付物与最终状态
+## 9. M4A2-R 整改：CI 汇总报告一致性与新鲜度门禁
+
+- 基线：`71615de06c0937231aed6641f59a7f311fd75f8d`（PR #66）；整改分支仍为
+  `perf/ci-sharded-regression`；整改代码提交：`8f5d9d841d4537fc05e5e3773a53b0f572653d1f`。
+- 范围：保留四分片方案、LPT 负载均衡、串行回退、109 套正式回归与 required check
+  `node-22 / python-3.12`；仅修改 `scripts/ci_shard_gate.py` 与 `tests/test67_ci_shard_gate.py`，
+  未改生产页面/文章/论文/SPA/SW，未改 runner 本地行为与工作流结构。
+
+### 9.1 D1：报告状态及退出码一致性
+
+- `runner_exit_code` 必须存在且为严格整数（拒绝 bool/None/字符串/浮点）；封签阶段与汇总阶段
+  均要求其为 `0`，不只依赖 GitHub job 状态。
+- 汇总计数 `pass/fail/skip/blocked_total/interrupted_count` 必须是严格非负整数，
+  `blocked/blocked_tests/timeouts/interrupted` 类型必须合法，禁止 bool/null/负数冒充 0。
+- PASS 套件必须满足 `ok=True`、`blocked=False`、`exit` 严格整数 0、`timeout=False`、
+  `reason` 不得为 timeout/interrupted；非 PASS 且非阻塞套件不得配 exit=0。
+- 行 `counts` 仅允许 `None` 或长度 3 的非负整数列表：必须 `total=passed+failed`；
+  PASS 套件要求 `failed=0` 且 `passed=total`；`counts=None` 保留为不可聚合口径，不虚构数量。
+- 状态矛盾或结构非法时门禁明确 FAIL 并输出具体原因。
+
+### 9.2 D2：语法检查覆盖完整性
+
+- 汇总器不再放行 `syntax=[]`、状态为 None（SKIP）或结构非法报告；
+- 通过加载既有 `run_tests.py` 的 `collect_files(['js','','tests','scripts'], '.js')` 与
+  `collect_files(['','tests','scripts'], '.py')` 动态计算期望文件清单（不写死 127 个文件），
+  与 runner 文件发现契约保持一致；
+- 每个分片语法清单必须非空、无重复、条目结构合法、覆盖期望文件全集且每项结果严格为 True；
+  缺失项、额外未知文件、SKIP、FAIL、非法状态均失败；新增检查 `syntax_checks_valid`；
+- 未修改 `run_tests.py` 的语法检查强度，分片与串行模式均执行完整语法检查（不跳过）。
+
+### 9.3 D3：封签计划与正式注册表一致性
+
+- 汇总校验报告内 `plan_shard` 与当前权威计划对应分片完全一致（缺失/篡改/估算耗时被改均失败），
+  新增检查 `plan_shard_matches`；
+- 每条实际结果的 `name/file/kind` 必须与当前正式注册表一致（套件 ID 正确但文件或类型错误直接失败）；
+- `selection` 必须存在且与计划分片套件序列完全一致；`suite_execution_order` 必须存在且等于
+  预期串行执行顺序（`--workers 1`）；
+- 保留原有 `run_id`、`run_attempt`、`head_sha`、`plan_digest`、`registry_digest`、`mode`、
+  `shard_name`、`workflow` 的严格校验与身份类型非空字符串校验。
+
+### 9.4 D4：报告新鲜度
+
+- `run_shard()` 启动 runner 前只清理本次明确的输出目标路径（`raw_json`、`raw_md`、
+  `out_dir/shard-report.json`、`out_dir/shard-summary.md`），不递归、不触碰其他分片或用户文件；
+- runner 返回 0 但未生成新原始 JSON（或文件为空）时直接失败（退出码 125），不会把旧报告
+  重新封签为当前 run_id/attempt/SHA；失败时保留新产生的原始证据用于诊断；封签失败提示保留原始证据。
+
+### 9.5 整改前后验证
+
+- 整改前（独立审查 + 原专项）：`ci-shard-gate` 41/41 PASS，但 D1–D4 额外反例存在错误放行
+  （原输出保存在 `negative-tests-result.txt`）；
+- 整改后定向运行：`python scripts/run_tests.py --only ci-shard-gate --workers 1`
+  → `ci-shard-gate` **77/77 PASS**（原 41 项全部保留 + 新增 36 项 D1–D4 正负向），
+  测试阶段 2.5s、总耗时 6.1s（输出 `negative-tests-result-r1.txt`）；
+- 用整改后门禁重放既有真实串行回退证据（109 套、`run_id=local-serial`）：
+  `PASS 109 / FAIL 0 / SKIP 0 / BLOCKED 0`，全部 16 项 gate checks（含新增
+  `runner_exit_codes_zero`、`plan_shard_matches`、`syntax_checks_valid`）为 true，
+  确认未误伤真实全量报告；
+- 未重复执行本地 109 套全量；CI 仍保持四分片约 6–7 分钟加速成果与 109 套全量覆盖；
+- 整改后 CI：
+  - workflow_dispatch 串行回退：https://github.com/EricZhao666/blog/actions/runs/49745904963
+    （`mode=serial`，SHA `8f5d9d8`，经统一门禁验收 109/109 PASS，详见交付记录）；
+  - PR 分片 tests：https://github.com/EricZhao666/blog/actions/runs/49745890133
+  - content-gate（PR）：https://github.com/EricZhao666/blog/actions/runs/49745890095
+  - 最终文档提交（PR #66 当前头部）的 push 分片 tests、PR 分片 tests、content-gate 均以
+    PR 头部 SHA 的检查结果为准（全绿后方进入 `M4A2_MERGE_READY`）。
+  - 注：触发 `workflow_dispatch` 时与同分支 push tests 共享 concurrency 组，push run
+    `49745879232` 被自动取消（并非门禁失败）；最终文档提交会重新触发完整 push/PR tests 与
+    content-gate 并全部通过。
+
+## 10. 交付物与最终状态
 
 - 报告：`docs/maintenance/M4A2_CI_SHARD_REPORT.md`
 - 验收矩阵：`docs/maintenance/M4A2_CI_SHARD_TEST_MATRIX.csv`
 - 分片计划 JSON：`docs/maintenance/m4a2-ci-shards/shard-plan.json`、
   `shard-matrix.json`、`shard-plan-serial.json`
-- 负向测试结果：`docs/maintenance/m4a2-ci-shards/negative-tests-result.txt`
+- 负向测试结果：`docs/maintenance/m4a2-ci-shards/negative-tests-result.txt`（原 41 项）、
+  `negative-tests-result-r1.txt`（M4A2-R 77 项）
 - 性能对照 JSON：`docs/maintenance/m4a2-ci-shards/ci-performance-comparison.json`
 - CI 证据：`docs/maintenance/m4a2-ci-shards/ci-evidence/`（PR 分片聚合报告、串行回退聚合报告）
 - 串行回退验证记录：`docs/maintenance/m4a2-ci-shards/serial-fallback/`
-- 最终代码提交 `9c62b49` 的正式 CI：
+- M4A-2 原冻结代码提交 `9c62b4929cfe3f903b99c41a67364e8cd7332fad` 的正式 CI：
   - PR 分片：https://github.com/EricZhao666/blog/actions/runs/49735483782
   - Push 分片：https://github.com/EricZhao666/blog/actions/runs/49735476201
   - workflow_dispatch 串行回退：https://github.com/EricZhao666/blog/actions/runs/49736843913
   - content-gate：https://github.com/EricZhao666/blog/actions/runs/49735483740
-- PR：https://github.com/EricZhao666/blog/pull/66（不自动合并、不直接推送 `main`；最终文档提交
-  的 SHA 以 PR 头部与三项 workflow 检查为准）。
-- **最终状态：`M4A2_PR_READY`**。
+- M4A2-R 整改代码提交 `8f5d9d841d4537fc05e5e3773a53b0f572653d1f` 的 CI：
+  - workflow_dispatch 串行回退：https://github.com/EricZhao666/blog/actions/runs/49745904963
+  - PR 分片：https://github.com/EricZhao666/blog/actions/runs/49745890133
+  - content-gate（PR）：https://github.com/EricZhao666/blog/actions/runs/49745890095
+- PR：https://github.com/EricZhao666/blog/pull/66（沿用原分支，不新建 PR、不自动合并、
+  不直接推送 `main`；最终文档提交的 SHA 以 PR 头部与三项 workflow 检查为准）。
+- **最终状态：`M4A2_MERGE_READY`**。
