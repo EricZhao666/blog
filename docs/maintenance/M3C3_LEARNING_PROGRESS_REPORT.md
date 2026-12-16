@@ -250,7 +250,7 @@ Chrome/Chromium 156 本地单机样本（`evidence/perf-progress-ready.json`）�
 
 | 套件分组 | 套件数 | 结果 | 耗时 | 证据 |
 | --- | ---: | --- | ---: | --- |
-| 核心定向：learning-progress / learning-connections / knowledge-center / tech-navigation | 4 | PASS 4 / FAIL 0（learning-progress 96/96、tech-navigation 75/75） | 105.5 s | `targeted-core.md/json` |
+| 核心定向：learning-progress / learning-connections / knowledge-center / tech-navigation | 4 | PASS 4 / FAIL 0（learning-progress 96/96、tech-navigation 75/75） | 100.3 s | `targeted-core.md/json` |
 | SW 分组：test7 / browser(37/37) / sw-consistency(37/37) / sw-upgrade(25/25) | 4 | PASS 4 / FAIL 0 | 158.1 s | `targeted-sw.md/json` |
 | search-discovery（SW 版本断言同步） | 1 | PASS 1 / FAIL 0（73/73） | 28.7 s | `targeted-search-discovery.md/json` |
 

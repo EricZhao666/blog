@@ -1,4 +1,4 @@
-﻿case_id,area,contract,verification,suite,cases,result,evidence
+case_id,area,contract,verification,suite,cases,result,evidence
 M3C3-BASE-01,baseline,基线核验,origin/main 88c88d0；90 篇文章 / 212 篇论文 / 447 图谱节点 / 827 显式边 / 380 系列边 / 9 实验室 / 3 路线；新增文章/论文/实验室/路线 0,baseline-coverage.json,1,PASS,docs/maintenance/m3c3-learning-progress/evidence/before-ui-observations.json
 M3C3-BASE-02,baseline,搜索基线,58 条冻结评测 internal / UI / DOM 整改前基线占位固定,before/after search eval,58,PASS,search-eval-before.json / search-dom-before.json
 M3C3-CONTRACT-01,contract,知识快照完整性,只使用 Knowledge.snapshot()；complete===true 才确认统计；缺失 complete 视为不完整；不读 Knowledge.list 推断,browser + pure,2,PASS,learning-progress.spec.js A6/C5
@@ -61,7 +61,7 @@ M3C3R-E-03,E,等待挂载期间失效,可控挂载时序下等待期间删除记
 M3C3R-E-04,E,等待挂载期间进度更新,可控挂载时序下等待期间进度有效更新为 0.8 时恢复到最新有效位置并正常提示,learning-progress E3.4-E3.5,2,PASS,learning-progress.spec.js
 M3C3R-E-05,E,等待挂载期间切路由,可控挂载时序下等待期间快速切换路由不产生错误滚动与成功提示,learning-progress E3.6,1,PASS,learning-progress.spec.js
 M3C3R-E-06,E,旧 DOM 属性,旧 DOM data-km-progress 与过期进度不覆盖已删除记录状态；无续读写入/恢复/提示且保留历史,learning-progress E4.1-E4.2,2,PASS,learning-progress.spec.js
-M3C3R-REG-01,regression,核心定向回归,learning-progress / learning-connections / knowledge-center / tech-navigation 4/4 PASS（105.5s）,run_tests.py --only,4,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-core.json
+M3C3R-REG-01,regression,核心定向回归,learning-progress / learning-connections / knowledge-center / tech-navigation 4/4 PASS（100.3s）,run_tests.py --only,4,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-core.json
 M3C3R-REG-02,regression,SW 定向回归,test7 / browser / sw-consistency / sw-upgrade 4/4 PASS（158.1s）,run_tests.py --group sw,4,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-sw.json
 M3C3R-REG-03,regression,搜索版本断言回归,search-discovery 73/73 PASS（28.7s）,run_tests.py --only search-discovery,1,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-search-discovery.json
 M3C3R-REG-04,regression,正式套件注册,保持 108 套正式回归注册；原 84 项断言全部保留并新增 12 项至 96 项,run_tests.py --list-groups + learning-progress,108,PASS,learning-progress-output.txt / run_tests.py --list-groups

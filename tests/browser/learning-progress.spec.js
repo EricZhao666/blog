@@ -1481,6 +1481,7 @@ function resumeTargetMatches(res, progress) {
       btn.setAttribute('data-km-resume', 'post:' + id);
       btn.setAttribute('data-km-progress', '0.4');
       btn.textContent = '继续阅读';
+      btn.style.cssText = 'position:fixed;top:8px;left:8px;z-index:100000;';
       document.body.appendChild(btn);
       await Knowledge.remove('post:' + id);
     }, RESUME_ID);

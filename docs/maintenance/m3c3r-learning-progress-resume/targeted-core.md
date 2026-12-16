@@ -1,13 +1,13 @@
 # 测试报告
 
-- 时间：2026-12-16 08:58:06
+- 时间：2026-12-16 09:34:38
 - 仓库：D:\workfunny\blog
 - 结论：**PASS**
 - 汇总：PASS 4 / FAIL 0 / SKIP 0 / BLOCKED 0
 - 分组：full（开发辅助分组不代表发布验收）
-- 总耗时：105.5 s（单调时钟）
-- 环境准备：0.1 s；语法检查：7.6 s
-- 分类耗时：browser 97.9 s
+- 总耗时：100.3 s（单调时钟）
+- 环境准备：0.1 s；语法检查：5.6 s
+- 分类耗时：browser 94.6 s
 
 ## 并行调度
 
@@ -15,7 +15,7 @@
 - 并行配对：无
 - 串行套件：4 套
 - 串行原因：workers=1 4
-- 实测 wall：97.9s；套件累计：97.9s；重叠：0.0s
+- 实测 wall：94.7s；套件累计：94.6s；重叠：0.0s
 - 实际开始顺序：learning-connections → learning-progress → knowledge-center → tech-navigation
 
 ## 语法检查
@@ -151,17 +151,17 @@
 
 | 用例 | 说明 | 结果 | 项数 | 耗时 |
 | --- | --- | --- | --- | --- |
-| `learning-connections` | M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW） | PASS | — | 30.7s |
-| `learning-progress` | M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动） | PASS | 96/96 PASS, 0 FAIL | 30.7s |
-| `knowledge-center` | B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘） | PASS | — | 29.0s |
-| `tech-navigation` | M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级） | PASS | 75/75 PASS, 0 FAIL | 7.6s |
+| `learning-connections` | M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW） | PASS | — | 29.0s |
+| `learning-progress` | M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动） | PASS | 96/96 PASS, 0 FAIL | 29.8s |
+| `knowledge-center` | B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘） | PASS | — | 28.6s |
+| `tech-navigation` | M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级） | PASS | 75/75 PASS, 0 FAIL | 7.3s |
 
 ## Top 10 最慢套件
 
 | # | 用例 | 类型 | 耗时 |
 | --- | --- | --- | --- |
-| 1 | `learning-connections` | browser | 30.7s |
-| 2 | `learning-progress` | browser | 30.7s |
-| 3 | `knowledge-center` | browser | 29.0s |
-| 4 | `tech-navigation` | browser | 7.6s |
+| 1 | `learning-progress` | browser | 29.8s |
+| 2 | `learning-connections` | browser | 29.0s |
+| 3 | `knowledge-center` | browser | 28.6s |
+| 4 | `tech-navigation` | browser | 7.3s |
 
