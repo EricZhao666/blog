@@ -1,0 +1,17 @@
+{
+  "sha": "16cae47904cd3e034e418e4ac890bb2fb4abbe42",
+  "mode": "serial-fallback",
+  "run_id": "local-serial",
+  "run_attempt": "1",
+  "run_shard_exit_code": 0,
+  "run_shard_elapsed_seconds": 1464.843,
+  "aggregate_exit_code": 0,
+  "aggregate_elapsed_seconds": 0.105,
+  "runner_wall_seconds": 1464.562,
+  "verdict": "PASS",
+  "pass": 109,
+  "fail": 0,
+  "skip": 0,
+  "blocked_total": 0,
+  "gate": true
+}

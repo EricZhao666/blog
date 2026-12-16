@@ -1,0 +1,385 @@
+== M4A-2 shard 0 (shard-0) ==
+  套件数: 109；预计: 1414.8s；计划摘要: 636e1add33ee
+== 运行器 ==
+  分组: full；套件: 109；workers: 1（请求）
+== 环境 ==
+  Python 3.12.7 (C:\Users\13392\AppData\Local\Programs\Python\Python312\python.exe)
+  Node 22.23.5 (C:\Program Files\nodejs\node.EXE)
+  jsdom 已就绪
+  playwright 已就绪（浏览器通道: chromium）
+
+== 语法检查 ==
+  js\agv-scheduling-demo.js    OK
+  js\agv-scheduling.js         OK
+  js\app.js                    OK
+  js\codefiles.js              OK
+  js\content-links.js          OK
+  js\course-notes.js           OK
+  js\courses.js                OK
+  js\data.js                   OK
+  js\graph-demo.js             OK
+  js\hand-eye-calibration-demo.js OK
+  js\hand-eye-calibration.js   OK
+  js\kalman-calculation.js     OK
+  js\kalman-demo.js            OK
+  js\knowledge-graph.js        OK
+  js\knowledge.js              OK
+  js\learning-progress.js      OK
+  js\learning-stats.js         OK
+  js\motion-profile-demo.js    OK
+  js\motion-profile.js         OK
+  js\note-slugs.js             OK
+  js\oee-calculation.js        OK
+  js\oee-demo.js               OK
+  js\papers.js                 OK
+  js\path-planning-demo.js     OK
+  js\path-planning.js          OK
+  js\pid-demo.js               OK
+  js\pid-simulation.js         OK
+  js\post-slugs.js             OK
+  js\projects.js               OK
+  js\related.js                OK
+  js\robot-demo.js             OK
+  js\robot-kinematics.js       OK
+  js\search-discovery.js       OK
+  js\spc-calculation.js        OK
+  js\spc-demo.js               OK
+  js\tech-navigation.js        OK
+  js\user-posts.js             OK
+  gen_notes_pages.js           OK
+  gen_post_pages.js            OK
+  sw.js                        OK
+  tests\audit.js               OK
+  tests\test10.js              OK
+  tests\test11.js              OK
+  tests\test14.js              OK
+  tests\test16.js              OK
+  tests\test18.js              OK
+  tests\test20_publish_search.js OK
+  tests\test24_publish_queue.js OK
+  tests\test32_editor_export.js OK
+  tests\test35_editor_update.js OK
+  tests\test36_editor_toolbar.js OK
+  tests\test37_editor_images.js OK
+  tests\test38_draft_history.js OK
+  tests\test39_search_ranking.js OK
+  tests\test40_search_sources.js OK
+  tests\test41_search_filters.js OK
+  tests\test42_search_history.js OK
+  tests\test43_reading_tools.js OK
+  tests\test44_image_lightbox.js OK
+  tests\test46_inline_handlers.js OK
+  tests\test51_knowledge_store.js OK
+  tests\test52_related_content.js OK
+  tests\test53_knowledge_management.js OK
+  tests\test54_learning_stats.js OK
+  tests\test55_personalized_home.js OK
+  tests\test56_robot_kinematics.js OK
+  tests\test57_pid_control.js  OK
+  tests\test58_oee_math.js     OK
+  tests\test59_content_links.js OK
+  tests\test6.js               OK
+  tests\test60_knowledge_graph.js OK
+  tests\test61_spc_math.js     OK
+  tests\test62_kalman_math.js  OK
+  tests\test63_path_planning_math.js OK
+  tests\test64_motion_profile_math.js OK
+  tests\test65_agv_scheduling_math.js OK
+  tests\test66_hand_eye_calibration_math.js OK
+  tests\test7.js               OK
+  tests\test8.js               OK
+  tests\test9.js               OK
+  scripts\add_descriptions.js  OK
+  scripts\eval_graph.js        OK
+  scripts\eval_related.js      OK
+  scripts\sitemap.js           OK
+  gen_feed.py                  OK
+  scan_codefiles.py            OK
+  tests\test12.py              OK
+  tests\test13.py              OK
+  tests\test15.py              OK
+  tests\test17.py              OK
+  tests\test19_data_lifecycle.py OK
+  tests\test21_papers_id_registry.py OK
+  tests\test22_registry_consistency.py OK
+  tests\test23_content_build.py OK
+  tests\test25_release_pipeline.py OK
+  tests\test26_queue_processor.py OK
+  tests\test27_content_workflow.py OK
+  tests\test28_candidate_state.py OK
+  tests\test29_workflow_activation.py OK
+  tests\test30_workflow_gating.py OK
+  tests\test31_gate_contract.py OK
+  tests\test33_import_post.py  OK
+  tests\test34_post_update.py  OK
+  tests\test45_image_assets.py OK
+  tests\test47_runner_infrastructure.py OK
+  tests\test48_port_isolation.py OK
+  tests\test49_content_build_lock.py OK
+  tests\test50_parallel_scheduler.py OK
+  tests\test67_ci_shard_gate.py OK
+  scripts\build_content.py     OK
+  scripts\candidate_pr.py      OK
+  scripts\check_images.py      OK
+  scripts\check_static_posts.py OK
+  scripts\ci_shard_gate.py     OK
+  scripts\ci_shard_plan.py     OK
+  scripts\content_links.py     OK
+  scripts\content_state.py     OK
+  scripts\gate_scope.py        OK
+  scripts\import_post.py       OK
+  scripts\papers_id_registry.py OK
+  scripts\process_content_queue.py OK
+  scripts\public_papers.py     OK
+  scripts\release_candidate.py OK
+  scripts\run_tests.py         OK
+  scripts\scan_courses.py      OK
+  scripts\scan_papers.py       OK
+  scripts\split_posts.py       OK
+
+== 测试 == 共 109 套
+  [1/109] audit (jsdom) 开始 14:00:05
+  [1/109] audit      PASS    23.0s  剩余 108  全站巡检：路由渲染、死链、静态页一致性、404 资源
+  [2/109] test6 (jsdom) 开始 14:00:28
+  [2/109] test6      PASS     6.7s  剩余 107  课程区：笔记视图、分类切换、搜索
+  [3/109] test7 (jsdom) 开始 14:00:35
+  [3/109] test7      PASS     7.4s  剩余 106  搜索/主题/静态页/SW/RSS
+  [4/109] test8 (jsdom) 开始 14:00:42
+  [4/109] test8      PASS     3.7s  剩余 105  B8A：编辑器不再收藏 Token（旧 Token 可一键清除）
+  [5/109] test9 (jsdom) 开始 14:00:46
+  [5/109] test9      PASS    11.1s  剩余 104  Batch 1：路由/搜索/懒加载
+  [6/109] test10 (jsdom) 开始 14:00:57
+  [6/109] test10     PASS     6.1s  剩余 103  B8A：导出不联网/不写历史，失败保留草稿
+  [7/109] test11 (jsdom) 开始 14:01:03
+  [7/109] test11     PASS    10.1s  剩余 102  Batch 2：草稿自动保存竞态
+  [8/109] test12 (python) 开始 14:01:13
+  [8/109] test12     PASS     0.6s (25/25)  剩余 101  Batch 2：代码库描述保护
+  [9/109] test13 (python) 开始 14:01:14
+  [9/109] test13     PASS     0.9s (40/40)  剩余 100  Batch 3：RSS 结构化解析与产物安全
+  [10/109] test14 (jsdom) 开始 14:01:15
+  [10/109] test14     PASS     7.2s  剩余 99  Batch 3：排序一致性 + 日期时区
+  [11/109] test15 (python) 开始 14:01:22
+  [11/109] test15     PASS     7.2s (32/32)  剩余 98  Batch 3.5：生成器合成 Fixture 可复现性
+  [12/109] test16 (jsdom) 开始 14:01:29
+  [12/109] test16     PASS     1.9s (20/20)  剩余 97  B5：Markdown 净化与动态事件编码
+  [13/109] test17 (python) 开始 14:01:31
+  [13/109] test17     PASS     4.5s (11/11)  剩余 96  B5：静态笔记页 JSON-LD 与正文安全
+  [14/109] test18 (jsdom) 开始 14:01:35
+  [14/109] test18     PASS     0.1s (18/18)  剩余 95  B6B2：文章数据拆分完整性（元数据/正文/搜索语料/哈希）
+  [15/109] split-check (python) 开始 14:01:35
+  [15/109] split-check PASS     0.2s  剩余 94  B6B2：文章数据产物校验（--check）
+  [16/109] test19 (python) 开始 14:01:35
+  [16/109] test19     PASS     5.0s (36/36)  剩余 93  B6C：文章数据生命周期（改/增/删/改 id/损坏）
+  [17/109] test20 (jsdom) 开始 14:01:40
+  [17/109] test20     PASS    11.6s (24/24)  剩余 92  B6C：发布与搜索一致性（含按需加载与快速切换）
+  [18/109] test21 (python) 开始 14:01:52
+  [18/109] test21     PASS     2.3s (42/42)  剩余 91  B7B2：学习资料持久 ID Registry 生命周期（重排/删除/改名/迁移/损坏/冲突）
+  [19/109] test22 (python) 开始 14:01:54
+  [19/109] test22     PASS     1.6s (22/22)  剩余 90  B7B2.1：真实 Registry 与 js/papers.js 一致性（74 条 / 无私人路径）
+  [20/109] test23 (python) 开始 14:01:56
+  [20/109] test23     PASS     5.3s (48/48)  剩余 89  B7C2：统一内容构建生命周期（增删改/重复 ID/并发/原子性/兼容）
+  [21/109] test24 (jsdom) 开始 14:02:01
+  [21/109] test24     PASS     2.5s (22/22)  剩余 88  B8A：发布队列入口下线（编辑器零网络/零队列/零 Token）
+  [22/109] test25 (python) 开始 14:02:04
+  [22/109] test25     PASS    15.1s (17/17)  剩余 87  B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）
+  [23/109] test26 (python) 开始 14:02:19
+  [23/109] test26     PASS    23.8s (32/32)  剩余 86  B7C3B：内容队列消费（schema/幂等/增删改/陈旧/失败恢复）
+  [24/109] test27 (python) 开始 14:02:43
+  [24/109] test27     PASS     4.2s (23/23)  剩余 85  B7C3B：候选 PR 与工作流契约（权限/复用/过期/完整性）
+  [25/109] test28 (python) 开始 14:02:47
+  [25/109] test28     PASS     8.5s (19/19)  剩余 84  B7C3B.1：候选状态机（candidate/merge/deploy 分离、幂等、过期、失败恢复）
+  [26/109] test29 (python) 开始 14:02:55
+  [26/109] test29     PASS     0.2s (18/18)  剩余 83  B7C4A：发布工作流启用契约（默认只读/最小权限/不合并/队列缺失降级）
+  [27/109] test30 (python) 开始 14:02:55
+  [27/109] test30     PASS     0.0s (16/16)  剩余 82  B7C4A.1：写入门控组合（dry_run×allow_write×仓库变量）+ 候选目录回归
+  [28/109] test31 (python) 开始 14:02:56
+  [28/109] test31     PASS     3.8s (56/56)  剩余 81  B7C4B：门禁触发契约（无 paths 过滤/内部判定/候选 commit status/最小权限）
+  [29/109] test32 (jsdom) 开始 14:02:59
+  [29/109] test32     PASS     5.0s (42/42)  剩余 80  B8A：编辑器导出契约（UTF-8/代码块/特殊字符/空正文/重复 ID）
+  [30/109] test33 (python) 开始 14:03:04
+[heartbeat] test33 仍在运行 30s
+  [30/109] test33     PASS    42.9s (95/95)  剩余 79  B8A：本地导入器（冲突/恶意路径/中断回滚/一致性/RSS/搜索索引）
+  [31/109] test34 (python) 开始 14:03:47
+[heartbeat] test34 仍在运行 30s
+  [31/109] test34     PASS    45.7s (82/82)  剩余 78  B8B1：已有文章更新（版本校验/锁定/回滚/id 不变/其他文章不变）
+  [32/109] test35 (jsdom) 开始 14:04:33
+  [32/109] test35     PASS    11.6s (78/78)  剩余 77  B8B1：编辑器编辑模式（回填/固定 id/更新稿/草稿隔离/前进后退）
+  [33/109] test36 (jsdom) 开始 14:04:45
+  [33/109] test36     PASS    10.2s (87/87)  剩余 76  B8B2：Markdown 工具栏 / 快捷键 / 原生撤销 / 状态栏
+  [34/109] test37 (jsdom) 开始 14:04:55
+  [34/109] test37     PASS     6.7s (66/66)  剩余 75  B8B2：图片插入与预览（协议白名单/本地文件/仅预览提示/净化）
+  [35/109] test38 (jsdom) 开始 14:05:01
+  [35/109] test38     PASS    11.3s (59/59)  剩余 74  B8B3：草稿历史（快照/去重/节流/隔离/配额/损坏/安全恢复）
+  [36/109] test39 (jsdom) 开始 14:05:13
+  [36/109] test39     PASS     3.1s (37/37)  剩余 73  B8C1：统一结果模型 / 相关性评分 / 中文混合 / XSS / 稳定深链
+  [37/109] test40 (jsdom) 开始 14:05:16
+  [37/109] test40     PASS    19.8s (35/35)  剩余 72  B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复
+  [38/109] test41 (jsdom) 开始 14:05:36
+  [38/109] test41     PASS     7.9s (44/44)  剩余 71  B8C2：分类筛选 / 排序 / 折叠 / 键盘导航 / 安全与稳定深链
+  [39/109] test42 (jsdom) 开始 14:05:44
+  [39/109] test42     PASS    13.6s (29/29)  剩余 70  B8C2：最近搜索历史 / localStorage 降级 / 竞态 / 部分失败
+  [40/109] test43 (jsdom) 开始 14:05:57
+  [40/109] test43     PASS    12.0s (40/40)  剩余 69  B8D1：目录 / 正文阅读进度 / 代码复制降级 / 表格局部滚动
+  [41/109] test44 (jsdom) 开始 14:06:09
+  [41/109] test44     PASS     6.7s (29/29)  剩余 68  B8D2A：图片放大 / 说明 / 焦点恢复 / 安全协议 / 路由清理
+  [42/109] test45 (python) 开始 14:06:16
+  [42/109] test45     PASS     1.7s (73/73)  剩余 67  B8D2B：图片资源存在性 / 路径安全 / 大小写 / Pages 子路径
+  [43/109] inline-handlers (jsdom) 开始 14:06:18
+  [43/109] inline-handlers PASS    10.5s (17/17)  剩余 66  B8E2：inline 事件编码（单引号/双引号/百分号/空格标签 chip 导航与还原、卡片导航不变、handler 可编译）
+  [44/109] runner-infrastructure (python) 开始 14:06:28
+  [44/109] runner-infrastructure PASS     6.2s (18/18)  剩余 65  B8E3A：测试运行器（选择/BLOCKED 汇总/超时进程树/中断清理/耗时报告）
+  [45/109] port-isolation (python) 开始 14:06:34
+  [45/109] port-isolation PASS     0.7s (12/12)  剩余 64  B8E3B1：动态端口分配 / TEST_PORT 覆盖 / 端口释放与启动失败
+  [46/109] build-lock (python) 开始 14:06:35
+  [46/109] build-lock PASS     2.1s (25/25)  剩余 63  B8E3BR：构建锁覆盖完整 sync 临界区 / replace 失败临时文件清理 / 只读契约 / 锁超时
+  [47/109] parallel-scheduler (python) 开始 14:06:37
+  [47/109] parallel-scheduler PASS    20.8s (27/27)  剩余 62  B8E3B2：可选 2-worker 安全调度 / 配对许可 / 中断与进程树清理
+  [48/109] knowledge-store (jsdom) 开始 14:06:58
+  [48/109] knowledge-store PASS     2.1s  剩余 61  B9A1：知识库数据层（稳定键/字段级并发/历史裁剪/降级/导出）
+  [49/109] image-check (python) 开始 14:07:00
+  [49/109] image-check PASS     0.1s  剩余 60  B8D2B：发布前图片资源门禁（缺失图片必须失败，不允许降级为 SKIP/WARNING）
+  [50/109] content-check (python) 开始 14:07:00
+  [50/109] content-check PASS     0.5s  剩余 59  B7C2：发布前内容一致性门禁（元数据/正文/搜索语料/清单/RSS）
+  [51/109] feed-check (python) 开始 14:07:01
+  [51/109] feed-check PASS     0.1s  剩余 58  B6C：RSS 产物与数据一致（--check）
+  [52/109] static-posts-check (python) 开始 14:07:01
+  [52/109] static-posts-check PASS     5.3s  剩余 57  M2B：静态文章页一致性（正文/元数据/HTML 三重哈希 + 过期入口 + SPA 映射 + sitemap）
+  [53/109] browser (browser) 开始 14:07:06
+  [53/109] browser    PASS    27.6s (37/37)  剩余 56  B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量
+  [54/109] sw-consistency (browser) 开始 14:07:34
+[heartbeat] sw-consistency 仍在运行 30s
+[heartbeat] sw-consistency 仍在运行 60s
+  [54/109] sw-consistency PASS    85.9s (37/37)  剩余 55  B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启
+  [55/109] sw-upgrade (browser) 开始 14:09:00
+  [55/109] sw-upgrade PASS    21.4s (25/25)  剩余 54  B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部
+  [56/109] mobile-notes (browser) 开始 14:09:21
+  [56/109] mobile-notes PASS    19.3s (224/224)  剩余 53  B7A：静态笔记移动端菜单 / 键盘 / 断点 / 深色 / 无溢出
+  [57/109] course-seo (browser) 开始 14:09:40
+  [57/109] course-seo PASS    16.8s (45/45)  剩余 52  B7A：课程 canonical / og:url / 异步竞态 / 静态 HTML SEO
+  [58/109] papers-deeplink (browser) 开始 14:09:57
+[heartbeat] papers-deeplink 仍在运行 30s
+  [58/109] papers-deeplink PASS    44.8s (63/63)  剩余 51  B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）
+  [59/109] editor-ux (browser) 开始 14:10:42
+  [59/109] editor-ux  PASS    13.0s (66/66)  剩余 50  B8B2：真实 Chromium 下的工具栏/快捷键/原生撤销/移动端切换/无溢出/SW 升级
+  [60/109] editor-history (browser) 开始 14:10:55
+  [60/109] editor-history PASS    14.4s (39/39)  剩余 49  B8B3：真实 IndexedDB 历史/恢复备份/刷新持久/多标签页/移动端/SW 升级
+  [61/109] search-ux (browser) 开始 14:11:09
+  [61/109] search-ux  PASS    18.1s (30/30)  剩余 48  B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能
+  [62/109] search-interaction (browser) 开始 14:11:27
+  [62/109] search-interaction PASS    18.7s (56/56)  剩余 47  B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级
+  [63/109] search-discovery (browser) 开始 14:11:46
+  [63/109] search-discovery PASS    24.0s (73/73)  剩余 46  M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时
+  [64/109] search-best-match (browser) 开始 14:12:10
+[heartbeat] search-best-match 仍在运行 30s
+  [64/109] search-best-match PASS    55.2s (47/47)  剩余 45  M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）
+  [65/109] learning-connections (browser) 开始 14:13:05
+[heartbeat] learning-connections 仍在运行 30s
+  [65/109] learning-connections PASS    30.8s  剩余 44  M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）
+  [66/109] learning-progress (browser) 开始 14:13:36
+  [66/109] learning-progress PASS    29.8s (96/96)  剩余 43  M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）
+  [67/109] reading-experience (browser) 开始 14:14:06
+  [67/109] reading-experience PASS    20.6s (47/47)  剩余 42  B8D1：真实 Chromium 下目录/进度/复制/移动端/动态高度/深链与 SW
+  [68/109] image-lightbox (browser) 开始 14:14:27
+  [68/109] image-lightbox PASS    14.5s (34/34)  剩余 41  B8D2A：真实 Chromium 下图片放大 / 焦点 / 滚动锁定 / 移动端 / SW
+  [69/109] ui-refresh (browser) 开始 14:14:41
+[heartbeat] ui-refresh 仍在运行 30s
+  [69/109] ui-refresh PASS    31.9s (59/59)  剩余 40  B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）
+  [70/109] performance-accessibility (browser) 开始 14:15:13
+[heartbeat] performance-accessibility 仍在运行 30s
+  [70/109] performance-accessibility PASS    51.6s (59/59)  剩余 39  B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）
+  [71/109] knowledge-center (browser) 开始 14:16:05
+  [71/109] knowledge-center PASS    28.4s  剩余 38  B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘）
+  [72/109] related-content (jsdom) 开始 14:16:33
+  [72/109] related-content PASS     0.1s  剩余 37  B9B1：相关推荐算法（标签区分度/显式关联/系列/分类/技术栈/标题/稳定排序/去重/无效链接）
+  [73/109] related-reading (browser) 开始 14:16:33
+  [73/109] related-reading PASS     5.7s  剩余 36  B9B1：相关阅读（文章与课程页渲染/理由/跳转/知识管理按钮/快速切换/降级/移动端/深色/离线）
+  [74/109] project-detail (browser) 开始 14:16:39
+  [74/109] project-detail PASS    14.1s  剩余 35  B9D：项目作品集（6 个详情/列表跳转/刷新前进后退/无效 ID/可选字段/示例标记/外链过滤/转义/视口/知识库联动/推荐联动/离线）
+  [75/109] knowledge-import (jsdom) 开始 14:16:53
+  [75/109] knowledge-import PASS     0.1s  剩余 34  B9A2：分类/批量事务/显式已读未读/导出完整性/安全导入与替换（55 项，无浏览器）
+  [76/109] knowledge-management (browser) 开始 14:16:53
+  [76/109] knowledge-management PASS    19.4s  剩余 33  B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线
+  [77/109] learning-stats (jsdom) 开始 14:17:12
+  [77/109] learning-stats PASS     0.1s  剩余 32  B9E：学习统计口径（去重/已浏览/完成率分母/多方向/分类/规模/输入不可变/不支持项）
+  [78/109] learning-analytics (browser) 开始 14:17:13
+  [78/109] learning-analytics PASS    20.1s  剩余 31  B9E：统计页（空库/指标一致/分布与方向/指标跳转/自动刷新/多标签/导入/三档视口/降级/未来版本/离线）
+  [79/109] personalized-home (jsdom) 开始 14:17:33
+  [79/109] personalized-home PASS     6.9s  剩余 30  B9F：首页个人模块（无数据/组合顺序/偏好读写与损坏/隐藏恢复/失效内容/失败降级/搜索交替）
+  [80/109] home-experience (browser) 开始 14:17:40
+  [80/109] home-experience PASS    22.4s  剩余 29  B9F：首页验收（模块顺序/继续阅读恢复/搜索交替/键盘焦点/多标签/快速路由/视口主题/降级/离线/三引擎）
+  [81/109] robot-math (jsdom) 开始 14:18:02
+  [81/109] robot-math PASS     0.1s (50/50)  剩余 28  B9C1A：2R 运动学数学（FK/IK 回代/双分支/内外边界/奇异/非法输入/精度/连续性）
+  [82/109] robot-kinematics (browser) 开始 14:18:02
+  [82/109] robot-kinematics PASS    12.5s  剩余 27  B9C1A：机器人演示验收（数值一致/拖动/分支/边界奇异/390px 触摸/深色/键盘无障碍/离线/三引擎）
+  [83/109] pid-math (jsdom) 开始 14:18:15
+  [83/109] pid-math   PASS     0.1s  剩余 26  B9C1B：PID 离散仿真数学（对象解析对照/零输入/P/PI/PID/饱和与抗饱和/dt 收敛/指标定义/非法输入/确定性）
+  [84/109] pid-control (browser) 开始 14:18:15
+  [84/109] pid-control PASS    14.1s  剩余 25  B9C1B：PID 实验室验收（数值一致/参数与模式/饱和可视化/抗饱和对比/390px/深色/键盘无障碍/离线/三引擎）
+  [85/109] oee-math (jsdom) 开始 14:18:29
+  [85/109] oee-math   PASS     0.0s  剩余 24  B9C1C：OEE 数学与数据口径（统一口径/多穴/单位换算/损失守恒/边界与异常/Performance>100%/A-B 对比与假设投影/确定性）
+  [86/109] oee-analysis (browser) 开始 14:18:29
+  [86/109] oee-analysis PASS    12.7s  剩余 23  B9C1C：OEE 实验室验收（数值一致/示例切换/多穴/A-B 对比/异常提示/390px/深色/键盘无障碍/离线/三引擎）
+  [87/109] spc-math (jsdom) 开始 14:18:41
+  [87/109] spc-math   PASS     0.1s  剩余 22  B9C2A：SPC 数学与统计口径（解析定位/描述统计/移动极差/I-MR 界限/四条规则边界/冻结基线/能力指数/负 Cpk/零波动/顺序影响/抽样分离/数值稳定/5000 样本）
+  [88/109] spc-analysis (browser) 开始 14:18:42
+  [88/109] spc-analysis PASS    18.9s  剩余 21  B9C2A：SPC 实验室验收（数值一致/粘贴与校验/示例切换/理论模式/基线冻结/异常定位/390-768-1440/深色/键盘无障碍/离线/降级/快速路由/三引擎）
+  [89/109] kalman-math (jsdom) 开始 14:19:00
+  [89/109] kalman-math PASS     0.1s  剩余 20  B9C2B：卡尔曼数学（标量首步手算/多步/Q=0/R 有效性/无测量传播/矩阵预测/Joseph/PSD/联合与顺序一致/噪声与失配/初始协方差/缺失/确定性/非法输入/RMSE 口径）
+  [90/109] kalman-filter (browser) 开始 14:19:01
+  [90/109] kalman-filter PASS    16.5s  剩余 19  B9C2B：卡尔曼实验室验收（数值一致/预测更新分离/播放暂停重置/参数与场景/传感器开关/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）
+  [91/109] path-planning-math (jsdom) 开始 14:19:17
+  [91/109] path-planning-math PASS     0.1s  剩余 18  B9C2C：路径规划数学（代价定义/穿角规则/四八邻域/Dijkstra 手算/A* 启发适用性/可采纳与一致/过期条目/回放自洽/BFS 与 Bellman-Ford 独立验证/浮点比较）
+  [92/109] path-planning (browser) 开始 14:19:17
+  [92/109] path-planning PASS    20.5s  剩余 17  B9C2C：路径规划实验室验收（路由互链/地图编辑/起终点/权重/算法切换/结果更新/单步与播放/失效/不可达/非法参数/快速路由/脚本降级/390-768-1440/深色/键盘/离线/三引擎）
+  [93/109] motion-profile-math (jsdom) 开始 14:19:38
+  [93/109] motion-profile-math PASS     0.1s  剩余 16  B9C2D：梯形与七段 S 曲线数学（三段/二段/七段/六段/五段/四段/零位移退化、边界连续性、约束满足、反向位移、未修正终点残差、非法输入）
+  [94/109] motion-profile (browser) 开始 14:19:38
+  [94/109] motion-profile PASS     8.5s  剩余 15  B9C2D：运动轨迹规划实验室验收（路由互链/五类工况/参数计算/显示切换/播放单步归零与时间游标/非法输入/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）
+  [95/109] agv-scheduling-math (jsdom) 开始 14:19:46
+  [95/109] agv-scheduling-math PASS     0.4s  剩余 14  B9C2E：AGV/RGV 离散事件仿真数学（独立手算/资源守恒/故障恢复/事件边界/三策略/公平对照/统计守恒/50组随机/长期回收）
+  [96/109] agv-scheduling (browser) 开始 14:19:47
+  [96/109] agv-scheduling PASS     5.6s  剩余 13  B9C2E：AGV/RGV 调度实验室验收（路由互链/5场景/3策略/参数重算/非法失效/故障与站台等待/回放控制/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）
+  [97/109] hand-eye-calibration-math (jsdom) 开始 14:19:52
+  [97/109] hand-eye-calibration-math PASS     0.2s (64/64)  剩余 12  B9C2F：手眼标定数学（独立手算刚体变换/Eye-in-Hand/Eye-to-Hand 输出方向/退化与病态/数值边界/噪声性质/独立验证/200次随机）
+  [98/109] hand-eye-calibration (browser) 开始 14:19:52
+  [98/109] hand-eye-calibration PASS     6.5s  剩余 11  B9C2F：手眼标定实验室验收（路由互链/两种配置/6场景/参数与非法失效/矩阵与误差/逐位姿/三维视角/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）
+  [99/109] content-links (jsdom) 开始 14:19:59
+  [99/109] content-links PASS     7.6s  剩余 10  B9B2：引用契约与构建索引（JS/Python 共享 fixture/marked 扩展安全/确定性两次构建/--check/--dry-run/--sync/诊断/自环循环去重）
+  [100/109] knowledge-graph (jsdom) 开始 14:20:06
+  [100/109] knowledge-graph PASS     1.2s  剩余 9  B9B2：图谱纯计算（节点去重/有向显式边/三类关系区分/孤立/筛选搜索/一跳/示例标记/确定性/合成500与1000节点扩展）
+  [101/109] graph-experience (browser) 开始 14:20:08
+  [101/109] graph-experience PASS    18.4s  剩余 8  B9B2：图谱与反向链接浏览器验收（WikiLink 渲染/未解析/反向链接/筛选搜索/缩放平移/键盘列表/390px/深色/离线/降级/快速路由/三引擎）
+  [102/109] robot-learning-content (browser) 开始 14:20:26
+  [102/109] robot-learning-content PASS     3.9s (65/65)  剩余 7  Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索
+  [103/109] robot-motion-control-content (browser) 开始 14:20:30
+  [103/109] robot-motion-control-content PASS     6.1s (61/61)  剩余 6  Content-R4：系列正文、30 篇新增论文深链、案例实际运行与复现、桌面/移动渲染、推荐和搜索
+  [104/109] robot-software-simulation-content (browser) 开始 14:20:36
+  [104/109] robot-software-simulation-content PASS     4.1s (64/64)  剩余 5  Content-R5：系列正文、30 篇新增论文深链、六场景案例实际运行与复现、桌面/移动渲染、推荐和搜索
+  [105/109] industrial-robotics-manufacturing-content (browser) 开始 14:20:40
+[heartbeat] industrial-robotics-manufacturing-content 仍在运行 30s
+  [105/109] industrial-robotics-manufacturing-content PASS    42.7s (71/71)  剩余 4  Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索
+  [106/109] wikilink-version-consistency (browser) 开始 14:21:23
+[heartbeat] wikilink-version-consistency 仍在运行 30s
+[heartbeat] wikilink-version-consistency 仍在运行 60s
+  [106/109] wikilink-version-consistency PASS    71.7s (17/17)  剩余 3  M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计
+  [107/109] tech-navigation (browser) 开始 14:22:35
+  [107/109] tech-navigation PASS     7.3s (75/75)  剩余 2  M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）
+  [108/109] static-posts-seo (browser) 开始 14:22:42
+[heartbeat] static-posts-seo 仍在运行 30s
+[heartbeat] static-posts-seo 仍在运行 60s
+[heartbeat] static-posts-seo 仍在运行 90s
+  [108/109] static-posts-seo PASS   102.4s (60/60)  剩余 1  M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）
+  [109/109] ci-shard-gate (python) 开始 14:24:24
+  [109/109] ci-shard-gate PASS     0.6s (41/41)  剩余 0  M4A-2：CI 四分片计划/LPT 均衡/封签身份契约/统一汇总门禁与负向回归
+
+== 汇总 ==
+  PASS 109 / FAIL 0 / SKIP 0 / BLOCKED 0
+  结论: PASS
+  总耗时: 1464.6s（环境 0.1s / 语法 4.4s）
+  测试阶段 wall: 1460.0s；套件累计: 1460.0s；并行重叠: 0.0s
+  workers: 请求 1 / 实际峰值 1；并行配对: 无
+  分类耗时: browser 1021.1s / jsdom 229.1s / python 209.8s
+  Top 5 最慢: static-posts-seo 102.4s, sw-consistency 85.9s, wikilink-version-consistency 71.7s, search-best-match 55.2s, performance-accessibility 51.6s
+  报告: docs\maintenance\m4a2-ci-shards\serial-fallback\raw.md
+  JSON: docs\maintenance\m4a2-ci-shards\serial-fallback\raw.json
+  封签: D:/workfunny/blog\docs\maintenance\m4a2-ci-shards\serial-fallback\shard-0\shard-report.json（runner exit=0）

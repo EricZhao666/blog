@@ -1,0 +1,1 @@
+M4A2_GATE_PASS: report=D:/workfunny/blog\docs\maintenance\m4a2-ci-shards\serial-fallback\last-run.md
