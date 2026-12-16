@@ -40,6 +40,8 @@ server.listen(PORT, '127.0.0.1', async () => {
     const { window } = dom;
     await new Promise(r => window.addEventListener('load', r));
     await wait(300);
+    // M4B-1：marked/purify 改为正文按需加载；直接测试 renderMarkdown 前先加载解析/净化库。
+    await window.eval('loadMarkdownLibs()');
 
     const html = (md) => window.eval('renderMarkdown(' + JSON.stringify(md) + ')');
 

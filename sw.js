@@ -11,7 +11,7 @@
 //   - vendor / 静态资源：stale-while-revalidate（先快后新）
 //   - 第三方（giscus 等）：不拦截
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-15-3';
+const CACHE_VERSION = '2026-12-16-1';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -127,26 +127,36 @@ const FIRST_SCREEN_ASSETS = [
   'js/projects.js'
 ];
 
+// M4B-1：首次安装不立刻抢占带宽。
+// 冷启动首页的 load 事件触发 SW 注册后，用户可能在几百毫秒内就点进文章或开始搜索；
+// 这里先让出一小段窗口（不改变安装内容、失败策略与离线契约），再下载约 1MB 的必需/核心资源，
+// 避免新访客的首次交互资源排在后台安装下载后面。安装被延迟期间浏览器保持旧 SW 服务。
+// 已有 active SW 时属于版本更新/升级，不延迟安装，保证旧 SW 更新机制及时生效。
+const INSTALL_DEFER_MS = 800;
 self.addEventListener('install', function (e) {
+  const isFirstInstall = !(self.registration && self.registration.active);
+  const deferMs = isFirstInstall ? INSTALL_DEFER_MS : 0;
   e.waitUntil(
-    caches.open(CACHE).then(function (cache) {
-      // 1) 必需资源：任一失败 → 整个 install 失败 → 浏览器保留旧 SW 继续服务
-      return Promise.all(REQUIRED_ASSETS.map(function (url) {
-        return cache.add(url).catch(function (err) {
-          throw new Error('required asset failed: ' + url + ' (' + (err && err.message) + ')');
-        });
-      })).then(function () {
-        // 2) 可选资源：失败只告警，不阻断安装
-        return Promise.all(OPTIONAL_CORE.map(function (url) {
-          return cache.add(url).catch(function () {
-            console.warn('[SW] optional precache skipped:', url);
+    new Promise(function (resolve) { setTimeout(resolve, deferMs); }).then(function () {
+      return caches.open(CACHE).then(function (cache) {
+        // 1) 必需资源：任一失败 → 整个 install 失败 → 浏览器保留旧 SW 继续服务
+        return Promise.all(REQUIRED_ASSETS.map(function (url) {
+          return cache.add(url).catch(function (err) {
+            throw new Error('required asset failed: ' + url + ' (' + (err && err.message) + ')');
           });
-        }));
+        })).then(function () {
+          // 2) 可选资源：失败只告警，不阻断安装
+          return Promise.all(OPTIONAL_CORE.map(function (url) {
+            return cache.add(url).catch(function () {
+              console.warn('[SW] optional precache skipped:', url);
+            });
+          }));
+        });
+      }).catch(function (err) {
+        // 半成品缓存直接丢掉，避免下次复用时出现"有缓存但缺关键文件"的假象
+        console.error('[SW] install failed, keep previous version:', err && err.message);
+        return caches.delete(CACHE).then(function () { throw err; });
       });
-    }).catch(function (err) {
-      // 半成品缓存直接丢掉，避免下次复用时出现"有缓存但缺关键文件"的假象
-      console.error('[SW] install failed, keep previous version:', err && err.message);
-      return caches.delete(CACHE).then(function () { throw err; });
     }).then(function () {
       return self.skipWaiting();
     })
@@ -195,18 +205,84 @@ function _putRuntime(req, response) {
   }).catch(function () {});
 }
 
-// 首次导航后预取可选数据脚本，补齐离线可用性（不在 install 阶段做）
-// 返回 Promise，由调用方用 e.waitUntil 跟踪，避免 SW 被提前终止导致预取半途而废。
-// 已有副本就跳过：SW 频繁重启时不会反复下载同一批文件。
+// M4B-1：可选资源预热改为「单飞 + 有界并发队列 + 优先级 + 已缓存跳过」。
+//   - 同一时刻只允许一个预热批次（activate 与导航 fetch 同时触发时共享同一个 Promise）；
+//   - 最多 WARM_CONCURRENCY 个并发，避免首访时 30+ 请求同时抢占带宽/连接；
+//   - 公共学习数据优先于实验室脚本；页面主动请求同一可选资源时共享同一在途请求；
+//   - 单条失败不影响其它条目，批次结束后释放 Promise，下次导航可继续补齐失败项。
+const WARM_CONCURRENCY = 3;
+const WARM_PRIORITY = [
+  './js/courses.js',
+  './js/course-notes.js',
+  './js/papers.js',
+  './js/note-slugs.js',
+  './js/post-slugs.js',
+  './js/tech-navigation.js',
+  './js/learning-progress.js',
+  './js/content-links.js',
+  './data/content-links.json',
+  './vendor/highlight.min.js'
+];
+const OPTIONAL_ASSET_URLS = new Set(OPTIONAL_ASSETS.map(function (url) {
+  return new URL(url, self.location.href).href;
+}));
+let _warmPromise = null;
+const _optionalInflight = Object.create(null);
+
+function cloneResponse(resp) {
+  try { return resp.clone(); } catch (e) { return resp; }
+}
+
+// 页面与后台预热共享的可选资源请求：同一 URL 只发一次网络请求，结果写入 CACHE_RT。
+function fetchOptionalAsset(url) {
+  const key = new URL(url, self.location.href).href;
+  if (_optionalInflight[key]) {
+    return _optionalInflight[key].then(function (resp) { return cloneResponse(resp); });
+  }
+  const task = fetch(url).then(function (resp) {
+    if (!resp || !resp.ok) return resp;
+    return caches.open(CACHE_RT).then(function (cache) {
+      return cache.put(url, resp.clone());
+    }).catch(function () {}).then(function () { return resp; });
+  });
+  _optionalInflight[key] = task;
+  const cleanup = function () {
+    if (_optionalInflight[key] === task) delete _optionalInflight[key];
+  };
+  task.then(cleanup, cleanup);
+  return task.then(function (resp) { return cloneResponse(resp); });
+}
+
+function optionalWarmOrder() {
+  const rank = function (url) {
+    const i = WARM_PRIORITY.indexOf(url);
+    return i === -1 ? WARM_PRIORITY.length + OPTIONAL_ASSETS.indexOf(url) : i;
+  };
+  return OPTIONAL_ASSETS.slice().sort(function (a, b) { return rank(a) - rank(b); });
+}
+
 function warmOptionalAssets() {
-  return caches.open(CACHE_RT).then(function (cache) {
-    return Promise.all(OPTIONAL_ASSETS.map(function (url) {
-      return cache.match(url).then(function (hit) {
-        if (hit) return null;
-        return cache.add(url).catch(function () { return null; });
-      });
-    }));
-  }).catch(function () { return null; });
+  if (_warmPromise) return _warmPromise;
+  const pending = optionalWarmOrder();
+  const run = Promise.resolve().then(function () {
+    let idx = 0;
+    const worker = function () {
+      if (idx >= pending.length) return Promise.resolve();
+      const url = pending[idx++];
+      return matchAny(url).then(function (hit) {
+        if (hit) return null;                       // 已缓存（含 install 阶段）不重复下载
+        return fetchOptionalAsset(url).then(function (resp) {
+          if (!resp || !resp.ok) throw new Error('HTTP ' + (resp && resp.status));
+        }).catch(function () { return null; });
+      }).catch(function () { return null; }).then(worker);
+    };
+    const workers = [];
+    for (let i = 0; i < Math.min(WARM_CONCURRENCY, pending.length); i++) workers.push(worker());
+    return Promise.all(workers);
+  });
+  _warmPromise = run.then(function () { _warmPromise = null; },
+    function () { _warmPromise = null; });
+  return _warmPromise;
 }
 
 // 统一的缓存查找顺序：运行期缓存（较新）优先，其次安装期缓存，
@@ -533,6 +609,19 @@ self.addEventListener('fetch', function (e) {
           return resp;
         }).catch(function () { return cached; });
         return cached || network;
+      })
+    );
+    return;
+  }
+
+  // 3.8) 可选预热资源被页面按需请求：与后台预热共享同一在途请求，避免重复下载。
+  if (OPTIONAL_ASSET_URLS.has(url.href)) {
+    e.respondWith(
+      fetchOptionalAsset(req.url).then(function (resp) {
+        if (resp && resp.ok) return resp;
+        return matchAny(req).then(function (cached) { return cached || resp; });
+      }).catch(function () {
+        return matchAny(req).then(function (cached) { return cached || Response.error(); });
       })
     );
     return;

@@ -1,0 +1,85 @@
+id,area,suite,kind,case_or_assertion,result,evidence
+ILP-A1,首屏资源集合/预算/离线清单契约,initial-load-performance,browser,"index.html 首屏脚本收敛为 data/user-posts/knowledge/app 四项  (js/data.js,js/user-posts.js,js/knowledge.js,js/app.js)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-A2,首屏资源集合/预算/离线清单契约,initial-load-performance,browser,"非必要脚本（marked/purify/projects/related/post-slugs/search-discovery）已移出首屏  (js/data.js,js/user-posts.js,js/knowledge.js,js/app.js)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-A3,首屏资源集合/预算/离线清单契约,initial-load-performance,browser,sw.js CACHE_VERSION 已按契约递增到 2026-12-16-1  (2026-12-16-1),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-A4,首屏资源集合/预算/离线清单契约,initial-load-performance,browser,sw.js 保留 REQUIRED/OPTIONAL_CORE/OPTIONAL 离线预缓存契约（未删减可选资源）  (required=8 core=7 optional=30),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-A5,首屏资源集合/预算/离线清单契约,initial-load-performance,browser,sw.js 启用有界并发预热队列（2–4）与单飞/优先级/跳过已缓存  (3),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-A6,首屏资源集合/预算/离线清单契约,initial-load-performance,browser,移出首屏的非必要 JS 原始体积达到 20%–30% 目标量级（≥100KB）  (111467),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-B1,冷启动首页（卡片/无懒加载请求/Knowledge/无错误）,initial-load-performance,browser,冷启动首页直接渲染正式文章卡片且可点击（未等待 SW）  (90 cards / 智能制造综合工程实践：生产、物流、质量与调度联合仿真,PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-B2,冷启动首页（卡片/无懒加载请求/Knowledge/无错误）,initial-load-performance,browser,"冷启动首页未在页面侧请求任何非必要脚本（6 项均未出现）  (/js/data.js,/js/user-posts.js,/js/knowledge.js,/js/app.js)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-B3,冷启动首页（卡片/无懒加载请求/Knowledge/无错误）,initial-load-performance,browser,"冷启动首页首屏 JS 请求为 data/user-posts/knowledge/app 四项集合  (/js/data.js,/js/user-posts.js,/js/knowledge.js,/js/app.js)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-B4,冷启动首页（卡片/无懒加载请求/Knowledge/无错误）,initial-load-performance,browser,冷启动首页首屏 JS 解码前体积 ≤ 640KB 预算  (631125),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-B5,冷启动首页（卡片/无懒加载请求/Knowledge/无错误）,initial-load-performance,browser,首页个人学习概览（Knowledge）仍首屏可用，未因按需化丢失,PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-B6,冷启动首页（卡片/无懒加载请求/Knowledge/无错误）,initial-load-performance,browser,冷启动首页无未捕获脚本错误  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-C1,首次直接打开文章深链（正文/按需脚本/canonical/相关）,initial-load-performance,browser,首次直接打开文章深链正文完整渲染且链接可点击  (8449 chars),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-C2,首次直接打开文章深链（正文/按需脚本/canonical/相关）,initial-load-performance,browser,"文章深链按需加载 marked/purify/content-links/post-slugs/related  (/js/user-posts.js,/js/data.js,/js/knowledge.js,/js/app.js,/vendor/marked.min.js,/vendor/purify.min.js,/js/content-links.js,/js/post-slugs.js,https://giscus.app/)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-C3,首次直接打开文章深链（正文/按需脚本/canonical/相关）,initial-load-performance,browser,文章 canonical 在 post-slugs 按需加载后仍指向静态文章页  (https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-C4,首次直接打开文章深链（正文/按需脚本/canonical/相关）,initial-load-performance,browser,文章相关推荐模块异步就绪（related+projects 按需加载后填充且无脚本错误）  (links=5 text=418 err=),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-D1,项目/技术导航/图谱/实验室按需路由与模块复用,initial-load-performance,browser,首页未提前加载技术导航/图谱/实验室/项目脚本  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-D2,项目/技术导航/图谱/实验室按需路由与模块复用,initial-load-performance,browser,"首次进入项目路由按需加载 projects.js 并渲染项目卡片  ({""tags"":1,""cards"":6})",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-D3,项目/技术导航/图谱/实验室按需路由与模块复用,initial-load-performance,browser,路由重复进入时复用已加载模块（projects.js script 标签仅 1 个、请求不重复注入）  (1),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-D4,项目/技术导航/图谱/实验室按需路由与模块复用,initial-load-performance,browser,首次进入技术导航按需加载 tech-navigation.js 并渲染  (tags=1),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-D5,项目/技术导航/图谱/实验室按需路由与模块复用,initial-load-performance,browser,"首次进入知识图谱按需加载 related 并渲染节点  ({""nodes"":447,""tags"":1})",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-D6,项目/技术导航/图谱/实验室按需路由与模块复用,initial-load-performance,browser,首次进入实验室按需加载并渲染实验舞台  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-E1,首次搜索立即输入/搜索发现按需/历史与本地存储,initial-load-performance,browser,首页未预加载 search-discovery.js 搜索发现脚本,PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-E2,首次搜索立即输入/搜索发现按需/历史与本地存储,initial-load-performance,browser,首次搜索按需加载 search-discovery 并返回结果（别名召回不丢）  (找到 26 条与 “SLAM” 相关的结果 · 技术入口 1 个 results=17),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-E3,首次搜索立即输入/搜索发现按需/历史与本地存储,initial-load-performance,browser,连续搜索复用同一发现索引（script 标签不重复、结果继续可用）  (找到 26 条与 “SLAM” 相关的结果 · 技术入口 1 个),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-E4,首次搜索立即输入/搜索发现按需/历史与本地存储,initial-load-performance,browser,首次搜索未破坏 localStorage 读写能力（无异常）,PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-F1,并发单飞 Promise/全局对象/脚本失败降级与有界重试恢复,initial-load-performance,browser,"并发调用同一资源加载器复用同一 Promise（每个脚本仅注入 1 次）  ({""results"":[true,true,true,true,true,true,true,true],""related"":1,""projects"":1,""marked"":1,""purify"":1,""postPages"":1,""globals"":[true,true,true,true,true]})",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-F2,并发单飞 Promise/全局对象/脚本失败降级与有界重试恢复,initial-load-performance,browser,"按需模块全局对象全部就绪  (true,true,true,true,true)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-F3,并发单飞 Promise/全局对象/脚本失败降级与有界重试恢复,initial-load-performance,browser,"动态脚本加载失败时安全降级（不抛未捕获错误、Promise 已清理可重试）  ({""ok"":false,""hasGlobal"":false,""tags"":1})",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-F4,并发单飞 Promise/全局对象/脚本失败降级与有界重试恢复,initial-load-performance,browser,"同一资源下一次调用实现有界重试并恢复成功（不重复成功加载）  ({""ok"":true,""hasGlobal"":true,""tags"":2} err=)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-G1,快速路由切换防串页/前进后退/无未捕获错误,initial-load-performance,browser,"快速切换路由时旧异步文章结果不覆盖新项目页面  ({""hash"":""#/projects"",""projects"":6,""articleBody"":false})",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-G2,快速路由切换防串页/前进后退/无未捕获错误,initial-load-performance,browser,浏览器前进后退保持文章路由与正文稳定（不串页、不空白）  (back=#/projects same=true),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-G3,快速路由切换防串页/前进后退/无未捕获错误,initial-load-performance,browser,路由切换期间无未捕获脚本错误  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H1,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,冷启动 SW 完成可选资源预热（30 项全部进入 CACHE_RT）  (30/30),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H2,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,后台预热并发峰值受有界队列限制（≤ WARM_CONCURRENCY）  (peak=3 limit=3),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H3,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,预热请求无重复下载（每个可选资源仅 1 次真实 HTTP 请求）  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H4,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,预热期首页无脚本错误且前台已可用  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H4b,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,页面按需请求与后台预热同一可选资源共享在途请求（仅 1 次 HTTP）  (status=200 hits=4->5),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H5,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,离线重载首页仍可渲染文章卡片（SW 离线壳与缓存保持）  (90),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H6,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,离线访问已预热课程数据可正常渲染  (http://127.0.0.1:50526/blog/#/courses),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H7,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,预热失败项不会缓存残缺响应且不影响其它资源预热  (before=true present=29/29),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H8,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,预热失败后在下一次导航有界补齐（失败项重试并最终进入缓存）  (present=30/30 hits=5->6),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-H9,SW 有界预热/去重/共享在途/离线/失败补齐/并发上限,initial-load-performance,browser,预热失败与补齐过程无未捕获脚本错误  (),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-I1,学习记录保留/390px 首页无溢出/首次安装与旧缓存升级,initial-load-performance,browser,"按需加载文章后收藏/待读/阅读进度/继续学习记录仍保留  ({""marker"":""keep"",""hasSnapshot"":true,""favOrLater"":true,""overflow"":396})",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-I2,学习记录保留/390px 首页无溢出/首次安装与旧缓存升级,initial-load-performance,browser,390px 移动端首页无横向溢出、文章深链正文可见且无脚本错误  (homeOverflow=0 err=),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-I3,学习记录保留/390px 首页无溢出/首次安装与旧缓存升级,initial-load-performance,browser,"首次安装生成当前版本 core/rt 缓存  (blog-2026-12-16-1,blog-rt-2026-12-16-1)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-I4,学习记录保留/390px 首页无溢出/首次安装与旧缓存升级,initial-load-performance,browser,"历史版本 SW 升级后旧缓存被清理且新版本缓存已建立  (blog-2026-12-16-1-t2,blog-rt-2026-12-16-1-t2)",PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-J1,内容规模与静态页 SEO/canonical/RSS 不退化,initial-load-performance,browser,内容规模保持（文章/静态页/sitemap 基数不减少）  (html=90 sitemap=107 posts=90),PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+ILP-J2,内容规模与静态页 SEO/canonical/RSS 不退化,initial-load-performance,browser,静态文章页 canonical、description、RSS 不退化,PASS,docs/maintenance/m4b1-initial-load/initial-load-performance.log
+LOCAL-01,受影响既有回归/冻结基线,browser,browser,B4 SW 安装/离线/更新/容量（sw.spec.js）,37/37,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-02,受影响既有回归/冻结基线,sw-consistency,browser,B6B1.1 版本一致性/慢网/离线/HTTP错误/SW重启,37/37,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-03,受影响既有回归/冻结基线,sw-upgrade,browser,B6C 旧版安装→新版部署/安装失败回退/多标签页/混部,25/25,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-04,受影响既有回归/冻结基线,search-discovery,browser,M3B 搜索发现/别名召回/索引失败降级/XSS/移动端,73/73,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-05,受影响既有回归/冻结基线,search-interaction,browser,B8C2 搜索交互/筛选/排序/键盘/历史/SW升级,56/56,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-06,受影响既有回归/冻结基线,search-ux,browser,搜索体验/前端筛选/历史/多视口,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-07,受影响既有回归/冻结基线,search-best-match,browser,M3C-1 最佳匹配展示与排名,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-08,受影响既有回归/冻结基线,performance-accessibility,browser,B8D4 性能与无障碍（六档视口/缩放/横屏/路由资源清理/触控/对比度）,59/59（既有断言未降低）,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-09,受影响既有回归/冻结基线,learning-connections,browser,M3C2 学习连接/相关/图谱/离线/版本号契约,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-10,受影响既有回归/冻结基线,learning-progress,browser,M3C3 学习进度/继续学习/收藏/阅读进度,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-11,受影响既有回归/冻结基线,knowledge-center,browser,知识中心浏览/搜索/图谱/学习,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-12,受影响既有回归/冻结基线,knowledge-management,browser,知识导入/管理/清理,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-13,受影响既有回归/冻结基线,home-experience,browser,首页体验/个人学习概览/搜索/导航,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-14,受影响既有回归/冻结基线,project-detail,browser,项目列表与详情按需加载,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-15,受影响既有回归/冻结基线,related-content,browser,相关阅读/反馈/隐藏/离线,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-16,受影响既有回归/冻结基线,related-reading,browser,相关阅读按需与空状态,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-17,受影响既有回归/冻结基线,graph-experience,browser,知识图谱/实验/离线；WikiLink 用例在并行改造修复后复测通过,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-18,受影响既有回归/冻结基线,tech-navigation,browser,技术导航按需加载/搜索入口/深链/离线,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-19,受影响既有回归/冻结基线,editor-ux,browser,编辑器 Markdown 预览按需加载/导入导出,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-20,受影响既有回归/冻结基线,editor-history,browser,编辑器草稿自动保存/历史,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-21,受影响既有回归/冻结基线,static-posts-seo,browser,静态文章页 SEO/canonical/description/RSS/sitemap,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-22,受影响既有回归/冻结基线,wikilink-version-consistency,browser,WikiLink 版本一致性,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-23,受影响既有回归/冻结基线,papers-deeplink,browser,论文深链按需数据加载,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-24,受影响既有回归/冻结基线,mobile-notes,browser,移动端课程笔记/布局/交互,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-25,受影响既有回归/冻结基线,reading-experience,browser,阅读体验/主题/字号/目录/进度,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-26,受影响既有回归/冻结基线,content-links,jsdom/python,内容链接数据与静态渲染一致性,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-27,受影响既有回归/冻结基线,test16,jsdom,Markdown 净化与动态事件编码（按需加载 marked/purify 后复测通过）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-28,受影响既有回归/冻结基线,test7,jsdom,搜索/主题/静态页/SW/RSS,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-29,受影响既有回归/冻结基线,test9,jsdom,路由/搜索/懒加载,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-30,受影响既有回归/冻结基线,test20,jsdom,发布与搜索一致性（含按需加载与快速切换）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-31,受影响既有回归/冻结基线,audit,jsdom,全站巡检：路由渲染/死链/静态页一致性/404资源,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-32,受影响既有回归/冻结基线,test6,jsdom,课程区：笔记视图/分类/搜索,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-33,受影响既有回归/冻结基线,search-eval-58,browser,冻结 58 条搜索评测 internal/UI/DOM 排名对照,PASS（58/58 保留，internal/UI/legacy 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
+LOCAL-34,受影响既有回归/冻结基线,search-dom-58,browser,冻结 58 条真实 DOM 搜索评测排名对照,PASS（58/58 保留，default/viewport/expanded 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
+LOCAL-35,受影响既有回归/冻结基线,content-baseline,内容/SW,内容规模与稳定 ID 未变化，不新增文章/论文,PASS（90 篇 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap）,本地定向执行记录；最终以对应 SHA 四分片 CI 为准

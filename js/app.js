@@ -87,7 +87,10 @@ const SANITIZE_CONFIG = {
   FORBID_ATTR: ['style', 'srcset', 'formaction']
 };
 
-if (typeof DOMPurify !== 'undefined') {
+let _purifyHooksInstalled = false;
+function installPurifyHooks() {
+  if (_purifyHooksInstalled || typeof DOMPurify === 'undefined') return;
+  _purifyHooksInstalled = true;
   DOMPurify.addHook('afterSanitizeAttributes', function (node) {
     if (node.tagName === 'A' && node.getAttribute('href')) {
       var href = node.getAttribute('href');
@@ -99,6 +102,7 @@ if (typeof DOMPurify !== 'undefined') {
     }
   });
 }
+if (typeof DOMPurify !== 'undefined') installPurifyHooks();
 
 // Batch 8D-4：renderMarkdown 结果缓存（marked.parse + DOMPurify.sanitize 是路由切换
 // 中最贵的同步 CPU 工作；同一正文在返回/刷新/往返路由时内容不变，直接复用净化后的 HTML）。
@@ -126,14 +130,19 @@ function renderMarkdown(src) {
   const cached = _renderMarkdownCache.get(cacheKey);
   if (cached !== undefined) return cached;
 
-  const raw = marked.parse(escapeWikiLinkPipesInTables(source));
   let html;
-  if (typeof DOMPurify === 'undefined') {
-    // 净化库没加载时不冒险渲染原始 HTML（宁可显示转义文本）
-    console.warn('[security] DOMPurify 未加载，Markdown 输出已降级为纯文本');
+  if (typeof marked === 'undefined') {
+    // M4B-1：marked 改为按需加载；若路由尚未等到脚本就绪，先按转义纯文本降级，绝不抛错
     html = '<pre class="markdown-fallback">' + escapeHtml(source) + '</pre>';
   } else {
-    html = DOMPurify.sanitize(raw, SANITIZE_CONFIG);
+    const raw = marked.parse(escapeWikiLinkPipesInTables(source));
+    if (typeof DOMPurify === 'undefined') {
+      // 净化库没加载时不冒险渲染原始 HTML（宁可显示转义文本）
+      console.warn('[security] DOMPurify 未加载，Markdown 输出已降级为纯文本');
+      html = '<pre class="markdown-fallback">' + escapeHtml(source) + '</pre>';
+    } else {
+      html = DOMPurify.sanitize(raw, SANITIZE_CONFIG);
+    }
   }
 
   if (_renderMarkdownCache.size >= RENDER_MARKDOWN_CACHE_MAX) {
@@ -743,7 +752,7 @@ function dataReady(key) {
   }
 }
 
-function loadScriptOnce(src) {
+function injectScriptTag(src) {
   return new Promise(function (resolve, reject) {
     const s = document.createElement('script');
     s.src = src;
@@ -752,6 +761,126 @@ function loadScriptOnce(src) {
     s.onerror = function () { reject(new Error('加载失败: ' + src)); };
     document.head.appendChild(s);
   });
+}
+
+function loadScriptOnce(src) {
+  // M4B-1：index.html 的路由感知早期加载可能已经在拉取同一脚本，直接复用其 Promise。
+  const earlyMap = typeof window !== 'undefined' ? window.__m4b1EarlyScripts : null;
+  const early = earlyMap && earlyMap[src];
+  if (early) {
+    return early.then(function () {}, function () {
+      if (earlyMap[src] === early) delete earlyMap[src];
+      return injectScriptTag(src);   // 早期加载失败：按需调用做一次有界重试
+    });
+  }
+  return injectScriptTag(src);
+}
+
+// M4B-1：按需资源装载（同一资源并发加载复用同一个 Promise；失败清除 Promise 允许有界重试）
+let _markdownLibsPromise = null;
+function loadMarkdownLibs() {
+  if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+    installPurifyHooks();
+    return Promise.resolve(true);
+  }
+  if (_markdownLibsPromise) return _markdownLibsPromise;
+  const jobs = [];
+  if (typeof marked === 'undefined') {
+    jobs.push(loadScriptOnce('vendor/marked.min.js').catch(function (err) {
+      console.warn('Markdown 解析库加载失败:', err && err.message);
+      return null;
+    }));
+  }
+  if (typeof DOMPurify === 'undefined') {
+    jobs.push(loadScriptOnce('vendor/purify.min.js').catch(function (err) {
+      console.warn('净化库加载失败:', err && err.message);
+      return null;
+    }));
+  }
+  _markdownLibsPromise = Promise.all(jobs).then(function () {
+    const ok = typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined';
+    if (ok) installPurifyHooks();
+    else _markdownLibsPromise = null;
+    return ok;
+  });
+  return _markdownLibsPromise;
+}
+
+let _postPagesPromise = null;
+function loadPostPages() {
+  if (typeof POST_PAGES !== 'undefined') return Promise.resolve(true);
+  if (_postPagesPromise) return _postPagesPromise;
+  _postPagesPromise = loadScriptOnce('js/post-slugs.js').then(function () {
+    const ok = typeof POST_PAGES !== 'undefined';
+    if (!ok) _postPagesPromise = null;
+    return ok;
+  }).catch(function (err) {
+    console.warn('静态文章映射加载失败（canonical 回退站点根）:', err && err.message);
+    _postPagesPromise = null;
+    return false;
+  });
+  return _postPagesPromise;
+}
+
+let _projectsPromise = null;
+function loadProjects() {
+  if (typeof PROJECTS !== 'undefined') return Promise.resolve(true);
+  if (_projectsPromise) return _projectsPromise;
+  _projectsPromise = loadScriptOnce('js/projects.js').then(function () {
+    const ok = typeof PROJECTS !== 'undefined';
+    if (!ok) _projectsPromise = null;
+    return ok;
+  }).catch(function (err) {
+    console.warn('项目数据加载失败:', err && err.message);
+    _projectsPromise = null;
+    return false;
+  });
+  return _projectsPromise;
+}
+
+let _relatedPromise = null;
+function loadRelated() {
+  if (typeof Related !== 'undefined') return Promise.resolve(true);
+  if (_relatedPromise) return _relatedPromise;
+  _relatedPromise = loadScriptOnce('js/related.js').then(function () {
+    const ok = typeof Related !== 'undefined';
+    if (!ok) _relatedPromise = null;
+    return ok;
+  }).catch(function (err) {
+    console.warn('相关推荐模块加载失败:', err && err.message);
+    _relatedPromise = null;
+    return false;
+  });
+  return _relatedPromise;
+}
+
+let _searchDiscoveryPromise = null;
+let _searchDiscoveryState = 'idle';   // idle | loading | ready | error
+let _searchDiscoveryAttempts = 0;
+const SEARCH_DISCOVERY_MAX_ATTEMPTS = 2;
+function loadSearchDiscovery() {
+  if (searchDiscoveryApi()) {
+    _searchDiscoveryState = 'ready';
+    return Promise.resolve(true);
+  }
+  if (_searchDiscoveryState === 'loading' && _searchDiscoveryPromise) return _searchDiscoveryPromise;
+  if (_searchDiscoveryState === 'error' || _searchDiscoveryAttempts >= SEARCH_DISCOVERY_MAX_ATTEMPTS) {
+    return Promise.resolve(false);
+  }
+  _searchDiscoveryAttempts++;
+  _searchDiscoveryState = 'loading';
+  _searchDiscoveryPromise = loadScriptOnce('js/search-discovery.js').then(function () {
+    const ok = !!searchDiscoveryApi();
+    _searchDiscoveryState = ok ? 'ready' : 'error';
+    if (!ok) _searchDiscoveryPromise = null;
+    return ok;
+  }).catch(function (err) {
+    console.warn('搜索发现索引脚本加载失败（可重试）:', err && err.message);
+    _searchDiscoveryState = _searchDiscoveryAttempts < SEARCH_DISCOVERY_MAX_ATTEMPTS ? 'idle' : 'error';
+    _searchDiscoveryPromise = null;
+    return false;
+  });
+  return _searchDiscoveryPromise;
 }
 
 // Batch 9C-1A：机器人演示脚本按需加载（数学模块 → UI 模块，顺序注入）。
@@ -1216,21 +1345,30 @@ function resolveWikiLinkTarget(key) {
 function ensureContentLinks() {
   if (_contentLinksRegistered) return Promise.resolve(true);
   if (_contentLinksPromise) return _contentLinksPromise;
-  _contentLinksPromise = loadScriptOnce('js/content-links.js')
-    .then(function () {
-      if (!window.ContentLinks || typeof marked === 'undefined') return false;
-      marked.use(window.ContentLinks.markedExtension(resolveWikiLinkTarget));
-      _contentLinksRegistered = true;
-      // 注册前渲染的缓存可能把 WikiLink 当普通文本，失效重算（有界 FIFO，代价很小）
-      _renderEpoch++;
-      _renderMarkdownCache.clear();
-      return true;
-    })
-    .catch(function (err) {
+  // M4B-1：marked/purify 与 content-links 并行拉取，避免慢网络下串行等待多一个 RTT
+  const libsJob = loadMarkdownLibs();
+  const linksJob = (typeof window.ContentLinks !== 'undefined')
+    ? Promise.resolve(true)
+    : loadScriptOnce('js/content-links.js').then(function () { return true; }).catch(function (err) {
       console.warn('WikiLink 契约脚本加载失败（正文按原文降级显示）:', err && err.message);
-      _contentLinksPromise = null;
       return false;
     });
+  _contentLinksPromise = Promise.all([libsJob, linksJob]).then(function (res) {
+    if (!res[0] || !res[1] || !window.ContentLinks || typeof marked === 'undefined') {
+      _contentLinksPromise = null;
+      return false;
+    }
+    marked.use(window.ContentLinks.markedExtension(resolveWikiLinkTarget));
+    _contentLinksRegistered = true;
+    // 注册前渲染的缓存可能把 WikiLink 当普通文本，失效重算（有界 FIFO，代价很小）
+    _renderEpoch++;
+    _renderMarkdownCache.clear();
+    return true;
+  }).catch(function (err) {
+    console.warn('WikiLink 契约脚本加载失败（正文按原文降级显示）:', err && err.message);
+    _contentLinksPromise = null;
+    return false;
+  });
   return _contentLinksPromise;
 }
 
@@ -1365,13 +1503,13 @@ function renderGraphShell() {
 
 function initGraphPage(token) {
   const loadStart = performance.now();
-  Promise.all([loadKnowledgeGraph(), loadContentLinksIndex()]).then(function (res) {
+  Promise.all([loadKnowledgeGraph(), loadContentLinksIndex(), loadRelated()]).then(function (res) {
     if (token !== _routeToken) return;
     const root = document.getElementById('graphRoot');
     if (!root || !root.isConnected) return;
     root.setAttribute('aria-busy', 'false');
-    const ok = res[0], idx = res[1];
-    if (!ok || !idx || typeof Related === 'undefined') {
+    const ok = res[0], idx = res[1], relatedOk = res[2] && typeof Related !== 'undefined';
+    if (!ok || !idx || !relatedOk) {
       root.innerHTML = '<div class="graph-degraded" role="alert">' +
         escapeHtml(!ok ? '图谱脚本加载失败。' : (!idx ? '内容引用索引缺失或加载失败。' : '推荐算法模块未就绪。')) +
         ' 图谱暂不可用，站点其他功能不受影响。</div>';
@@ -2114,6 +2252,8 @@ function loadSearchSources() {
   // 技术导航索引单独一条任务：不计入 SEARCH_SOURCE_KEYS（状态条仍是 5 类），
   // 失败只影响"技术入口"面板，四类搜索照常出结果。
   jobs.push(loadTechNavForSearch());
+  // M4B-1：搜索技术术语别名 + 发现索引改为首次搜索按需加载（与其余搜索源并行）
+  jobs.push(loadSearchDiscovery());
   _searchLoadPromise = Promise.all(jobs).then(function (results) {
     _searchLoadPromise = null;
     return results;
@@ -7270,6 +7410,11 @@ function updateEditorPreview() {
   var preview = document.getElementById('editorPreview');
   if (!content || !preview) return;
   var text = content.value || '';
+  if (typeof marked === 'undefined' || typeof DOMPurify === 'undefined') {
+    loadMarkdownLibs().then(function (ok) {
+      if (ok && preview.isConnected) updateEditorPreview();
+    });
+  }
   // Batch 9B-2：预览与正式文章共用同一 marked WikiLink 扩展（同一语法契约）。
   // 契约脚本未就绪时先按原文渲染，就绪后补一次重绘；预览绝不写入正式索引。
   if (!_contentLinksRegistered && !_clPreviewPending) {
@@ -9741,9 +9886,26 @@ function relatedPaint(slot, key, token, explicit) {
 }
 
 function relatedApply(hash) {
+  const slot = document.querySelector('[data-related]');
+  if (!slot) return;                                        // 首页等无挂载点：不触发按需模块
+  // 模块已就绪时保持原来的同步填充；首次访问按需加载 related/projects，失败不影响阅读
+  if (typeof Related !== 'undefined' && typeof PROJECTS !== 'undefined') {
+    relatedApplyReady(hash);
+    return;
+  }
+  const token = _routeToken;
+  Promise.all([loadRelated(), loadProjects()]).then(function (res) {
+    if (token !== _routeToken) return;
+    if (!res[0] || typeof Related === 'undefined') return;
+    relatedApplyReady(hash, token);
+  });
+}
+
+function relatedApplyReady(hash, expectedToken) {
   if (typeof Related === 'undefined') return;              // 模块缺失：不影响阅读
   const slot = document.querySelector('[data-related]');
   if (!slot) return;
+  if (expectedToken != null && expectedToken !== _routeToken) return;
   const key = slot.getAttribute('data-related');
   const parsed = Related.splitId(key);
   if (!parsed) { slot.remove(); return; }
@@ -10282,8 +10444,9 @@ async function router() {
       const post = getAllPosts().find(p => p.id === id);
       // Batch 9B-2：WikiLink 契约脚本与正文并行按需加载（失败降级为原文，不阻塞正文）
       const clReady = ensureContentLinks();
+      const postPagesReady = loadPostPages();
       if (!post || cachedPostContent(post) != null) {
-        await clReady;
+        await Promise.all([clReady, postPagesReady]);
         if (token !== _routeToken) return;
         app.innerHTML = renderPost(id);
       } else {
@@ -10291,7 +10454,7 @@ async function router() {
         app.innerHTML = renderPostLoading(post);
         let bodyFailed = false;
         try {
-          await Promise.all([loadPostBody(id), clReady]);
+          await Promise.all([loadPostBody(id), clReady, postPagesReady]);
         } catch (err) {
           bodyFailed = true;
           console.warn('文章正文加载失败:', err && err.message);
@@ -10308,14 +10471,17 @@ async function router() {
       // M3A：技术导航。脚本与引用索引按需加载；索引缺失时仍渲染系列与路线，
       // 只把论文入口降级为说明，不阻塞阅读。
       app.innerHTML = renderLoading('技术导航');
-      const navReady = await loadTechNav();
+      // M4B-1：导航脚本与引用索引并行拉取，避免慢网络下串行多等一个完整 RTT
+      const navJob = loadTechNav();
+      const clJob = loadContentLinksIndex();
+      const navReady = await navJob;
       if (token !== _routeToken) return;
       if (!navReady) {
         app.innerHTML = renderLoadError('技术导航');
         return;
       }
       const parsed = TechNavigation.parseHash(hash);
-      const clIndex = await loadContentLinksIndex();
+      const clIndex = await clJob;
       if (token !== _routeToken) return;
       _techModel = TechNavigation.buildModel(getAllPosts(), clIndex);
       _techModelSig = searchDiscoverySignature(getAllPosts());
@@ -10329,6 +10495,10 @@ async function router() {
       }
     } else if (isKnowledgeRoute(hash)) {
       const tab = kmTabFromHash(hash);
+      if (typeof PROJECTS === 'undefined') {
+        await loadProjects();
+        if (token !== _routeToken) return;
+      }
       app.innerHTML = renderKnowledgeShell(tab);
       if (tab === 'stats') fillKnowledgeStats();
       else fillKnowledgeTab(tab);
@@ -10435,11 +10605,25 @@ async function router() {
     } else if (hash === '/about') {
       app.innerHTML = renderAbout();
     } else if (hash === '/projects') {
+      app.innerHTML = renderLoading('项目作品集');
+      const projectsReady = await loadProjects();
+      if (token !== _routeToken) return;
+      if (!projectsReady) {
+        app.innerHTML = renderLoadError('项目作品集');
+        return;
+      }
       app.innerHTML = renderProjects();
     } else if (hash.startsWith('/project/')) {
       // 项目详情：无效 ID 有独立友好页，非法编码退化为"未找到"而不是抛错
       let pid = hash.slice('/project/'.length);
       try { pid = decodeURIComponent(pid); } catch (e) { pid = ''; }
+      app.innerHTML = renderLoading('项目详情');
+      const projectReady = await loadProjects();
+      if (token !== _routeToken) return;
+      if (!projectReady) {
+        app.innerHTML = renderLoadError('项目详情');
+        return;
+      }
       app.innerHTML = renderProjectDetail(pid);
     } else if (hash === '/archive') {
       app.innerHTML = renderArchive();
@@ -10469,6 +10653,8 @@ async function router() {
           return;
         }
       }
+      await loadMarkdownLibs();
+      if (token !== _routeToken) return;
       app.innerHTML = renderCodeDetail(id);
     } else if (hash === '/links') {
       app.innerHTML = renderLinks();
@@ -10575,6 +10761,8 @@ async function router() {
       app.innerHTML = renderLabPageHtml('hand-eye-calibration', window.HandEyeCalibrationDemo.renderPage());
       window.HandEyeCalibrationDemo.mount(document.getElementById('hyeDemoRoot'));
     } else if (hash === '/editor') {
+      await loadMarkdownLibs();
+      if (token !== _routeToken) return;
       app.innerHTML = renderEditor(null);
       setupEditorListeners();
     } else if (hash.indexOf('/editor/') === 0) {
@@ -10582,6 +10770,8 @@ async function router() {
       const editId = decodeURIComponent(hash.slice('/editor/'.length));
       const prepared = await prepareEditorEdit(editId);
       if (token !== _routeToken) return;        // 快速切换路由：丢弃过期结果
+      await loadMarkdownLibs();
+      if (token !== _routeToken) return;
       if (!prepared.ok) {
         app.innerHTML = renderEditorBlocked(editId, prepared);
       } else {
@@ -10780,7 +10970,8 @@ function applyGlobalSearch(val) {
   const missing = ['courses', 'notes', 'papers', 'docs'].filter(function (k) {
     return status[k] !== 'ready' && status[k] !== 'error';
   });
-  const discoveryPending = _techNavState === 'idle' || _techNavState === 'loading';
+  const discoveryPending = (_techNavState === 'idle' || _techNavState === 'loading') ||
+    (!searchDiscoveryApi() && (_searchDiscoveryState === 'idle' || _searchDiscoveryState === 'loading'));
   if (!missing.length && !discoveryPending) { paintSearchResults(target); return; }
   // 先发起加载（状态转为 loading）再渲染，状态条如实反映进度
   searchResultsReady();
