@@ -93,10 +93,33 @@ PAIR_LICENSES = {
         'evidence': 'BATCH8E3B3_PARALLEL_RESULTS.csv / browser run1+run2: 47/47、34/34；两次并发通过',
         'browser_pair': True,
     },
+    # M4A-1：以下组合为待验证的候选许可，只有取得串行对照 + 两次真实并行证据
+    # 且无冲突/无扩散后才保留在正式许可表中。
+    frozenset(('search-discovery', 'search-best-match')): {
+        'evidence': 'M4A1_PAIR_EVIDENCE.csv / pairs/search-discovery+search-best-match-*: 串行 77.0s → 并发 54.8/54.9s；73/73、47/47；overlap 22.8s×2',
+        'browser_pair': True,
+    },
+    frozenset(('learning-connections', 'learning-progress')): {
+        'evidence': 'M4A1_PAIR_EVIDENCE.csv / pairs/learning-connections+learning-progress-*: 串行 57.4s → 并发 30.6/30.6s；88、96/96；overlap 27.9/27.7s',
+        'browser_pair': True,
+    },
+    frozenset(('ui-refresh', 'performance-accessibility')): {
+        'evidence': 'M4A1_PAIR_EVIDENCE.csv / pairs/ui-refresh+performance-accessibility-*: 串行 85.1s → 并发 52.8/52.8s；59/59、59/59；overlap 32.2/32.3s',
+        'browser_pair': True,
+    },
+    frozenset(('tech-navigation', 'static-posts-seo')): {
+        'evidence': 'M4A1_PAIR_EVIDENCE.csv / pairs/tech-navigation+static-posts-seo-*: 串行 97.8s → 并发 90.4/96.4s；75/75、60/60；overlap 7.6/7.7s',
+        'browser_pair': True,
+    },
 }
 
 # 这些套件即使出现在配对清单旁边，也必须独占串行；浏览器套件一律独占。
-EXPLICIT_SERIAL = {'test23', 'build-lock', 'runner-infrastructure'}
+# 构建/内容门禁/静态页生成/调度器自身专项可能写共享产物或改写进程级状态，
+# 继续作为显式串行屏障，不参与任何配对。
+EXPLICIT_SERIAL = {
+    'test23', 'build-lock', 'runner-infrastructure', 'parallel-scheduler',
+    'content-check', 'feed-check', 'image-check', 'static-posts-check',
+}
 PORT_ENV_NAMES = ('TEST_PORT', 'B3_PORT')
 
 _ACTIVE_LOCK = threading.Lock()

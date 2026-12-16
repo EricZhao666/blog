@@ -378,10 +378,33 @@ async function inspectProgressReadOnly(browser, base) {
   const page = await context.newPage();
   const articleId = 'robot-lie-groups-se3-kinematics';
   await gotoRoute(page, base, '#/post/' + articleId, '.article-detail-body');
+  // 就绪条件：等文章页阅读进度测量真正完成（会 scheduleProgress），
+  // 再由测试显式 flushProgress 把文章页自身的异步进度写入落盘并等待完成，
+  // 之后才建立“进入技术导航前”的基线。否则文章页 5s 进度定时器 / 路由切换
+  // 触发的 flushProgress 可能在基线快照之后提交，形成偶发的只读快照竞态。
+  await page.waitForSelector('#readingProgress', { timeout: 10000 });
+  await page.evaluate(() => new Promise(resolve => {
+    const original = Knowledge.scheduleProgress;
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (Knowledge.scheduleProgress === wrapped) Knowledge.scheduleProgress = original;
+      resolve();
+    };
+    function wrapped() {
+      let result;
+      try { result = original.apply(this, arguments); } finally { finish(); }
+      return result;
+    }
+    Knowledge.scheduleProgress = wrapped;
+    window.dispatchEvent(new Event('resize'));
+  }));
   const setup = await page.evaluate(async id => {
     const rec = await Knowledge.recordView('post', id, { title: '李群与 SE(3)' });
     await Knowledge.setReadState('post', id, 'done', 1);
     await Knowledge.setFlag('post', id, 'fav', true, { title: '李群与 SE(3)' });
+    await Knowledge.flushProgress();
     const snap = await Knowledge.snapshot();
     return { rows: JSON.stringify(snap.rows), complete: snap.complete, rec: rec && rec.refId };
   }, articleId);
@@ -402,6 +425,7 @@ async function inspectProgressReadOnly(browser, base) {
   assert.ok(/已读 1 \/ 12/.test(await page.locator('[data-tn-route-progress="fundamentals"] .tn-progress-text').innerText()),
     '路线进度应复用同一条已读记录');
   const after = await page.evaluate(async () => {
+    await Knowledge.flushProgress();
     const snap = await Knowledge.snapshot();
     const fav = (await Knowledge.list({ type: 'post' })).find(row => row.refId === 'robot-lie-groups-se3-kinematics');
     return { rows: JSON.stringify(snap.rows), fav: !!(fav && fav.fav), state: fav && fav.readState };

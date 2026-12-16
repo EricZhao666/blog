@@ -1,0 +1,148 @@
+{
+  "started": "2026-12-16 11:02:05",
+  "verdict": "PASS",
+  "pass": 2,
+  "fail": 0,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [],
+  "results": [
+    {
+      "name": "ui-refresh",
+      "file": "tests/browser/ui-refresh.spec.js",
+      "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 32.437999999994645,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 0.0,
+      "end_offset": 32.437999999994645
+    },
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 52.65600000000268,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 32.437999999994645,
+      "end_offset": 85.09399999999732
+    }
+  ],
+  "wall_seconds": 85.13999999999942,
+  "env_seconds": 0.046000000002095476,
+  "syntax_seconds": 0.0,
+  "by_kind": {
+    "browser": 85.09399999999732
+  },
+  "slowest": [
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "desc": "B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 52.65600000000268,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS F1.1 返回顶部按钮阈值行为正常（>300 出现 / 回顶消失）\nPASS F1.2 返回顶部滚动监听使用 { passive: true }（新增行为）\nPASS F1.3 返回顶部滚动处理经 requestAnimationFrame 节流（新增行为）\nPASS O1.1 全局搜索结果渲染正常\nPASS O2.1 文章目录仍正常生成\nPASS O2.2 正文仍完整渲染\nPASS O3.1 主题切换正常\nPASS O4.1 Service Worker 仍可注册激活\nPASS X1.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 32.437999999994645,
+      "end_offset": 85.09399999999732
+    },
+    {
+      "name": "ui-refresh",
+      "file": "tests/browser/ui-refresh.spec.js",
+      "desc": "B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 32.437999999994645,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS U9.1 1440 编辑区与预览区并排\nPASS U9.2 390 编辑器不出现横向溢出\nPASS U10.1 静态笔记页继承深色主题与卡片样式\nPASS U10.2 静态笔记页移动菜单仍可用（Batch 7A 不回归）\nPASS U10.3 静态笔记页 1440 导航单行且无溢出\nPASS U11.1 SW 缓存版本格式合法且相对上一版递增\nPASS U11.2 设计令牌层为单一主题系统（含强调色/表面色/边框色）\nPASS U12.1 减少动效时过渡被压缩且滚动即时\nPASS U13.1 全流程无新增 Console Error / PageError\n\n共 59 项，PASS 59，FAIL 0\nALL PASS",
+      "start_offset": 0.0,
+      "end_offset": 32.437999999994645
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "ui-refresh",
+    "performance-accessibility"
+  ],
+  "requested_workers": 1,
+  "effective_workers": 1,
+  "parallel_pairs": [],
+  "serial_suites": [
+    "ui-refresh",
+    "performance-accessibility"
+  ],
+  "suite_execution_order": [
+    "ui-refresh",
+    "performance-accessibility"
+  ],
+  "peak_active_suites": 1,
+  "serial_fallback_reasons": [
+    "ui-refresh: workers=1",
+    "performance-accessibility: workers=1"
+  ],
+  "summed_suite_seconds": 85.09399999999732,
+  "test_wall_seconds": 85.09399999999732,
+  "parallel_overlap_seconds": 0.0,
+  "parallel_intervals": [
+    {
+      "name": "ui-refresh",
+      "start": 0.0,
+      "end": 32.438,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "performance-accessibility",
+      "start": 32.438,
+      "end": 85.094,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}

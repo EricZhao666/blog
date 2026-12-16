@@ -1,0 +1,136 @@
+{
+  "started": "2026-12-16 11:01:35",
+  "verdict": "PASS",
+  "pass": 2,
+  "fail": 0,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [],
+  "results": [
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 27.67199999999866,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+      "start_offset": 0.0,
+      "end_offset": 27.67199999999866
+    },
+    {
+      "name": "learning-progress",
+      "file": "tests/browser/learning-progress.spec.js",
+      "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 30.57800000000134,
+      "counts": [
+        96,
+        96,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390121857},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390122706},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390123518}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390125345},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 30.57800000000134
+    }
+  ],
+  "wall_seconds": 30.625,
+  "env_seconds": 0.046999999998661224,
+  "syntax_seconds": 0.0,
+  "by_kind": {
+    "browser": 58.25
+  },
+  "slowest": [
+    {
+      "name": "learning-progress",
+      "file": "tests/browser/learning-progress.spec.js",
+      "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 30.57800000000134,
+      "counts": [
+        96,
+        96,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390120358},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390121857},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797390122706},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797390123518}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797390125345},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 30.57800000000134
+    },
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 27.67199999999866,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+      "start_offset": 0.0,
+      "end_offset": 27.67199999999866
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "learning-connections",
+    "learning-progress"
+  ],
+  "requested_workers": 2,
+  "effective_workers": 2,
+  "parallel_pairs": [
+    "learning-connections+learning-progress"
+  ],
+  "serial_suites": [],
+  "suite_execution_order": [
+    "learning-connections",
+    "learning-progress"
+  ],
+  "peak_active_suites": 2,
+  "serial_fallback_reasons": [],
+  "summed_suite_seconds": 58.25,
+  "test_wall_seconds": 30.57800000000134,
+  "parallel_overlap_seconds": 27.67199999999866,
+  "parallel_intervals": [
+    {
+      "name": "learning-connections",
+      "start": 0.0,
+      "end": 27.672,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "learning-progress",
+      "start": 0.0,
+      "end": 30.578,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}

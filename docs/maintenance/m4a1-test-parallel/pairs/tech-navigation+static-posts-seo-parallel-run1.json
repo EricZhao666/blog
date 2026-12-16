@@ -1,0 +1,144 @@
+{
+  "started": "2026-12-16 11:06:54",
+  "verdict": "PASS",
+  "pass": 2,
+  "fail": 0,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [],
+  "results": [
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 7.594000000004598,
+      "counts": [
+        75,
+        75,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 7.594000000004598
+    },
+    {
+      "name": "static-posts-seo",
+      "file": "tests/browser/static-posts-seo.spec.js",
+      "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 90.39100000000326,
+      "counts": [
+        60,
+        60,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":247,\"layoutMs\":11743,\"hashRouteMs\":2365,\"coldSyncMs\":1768,\"generatedBytes\":1596055,\"totalMs\":88348,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 90.39100000000326
+    }
+  ],
+  "wall_seconds": 90.43800000000192,
+  "env_seconds": 0.046999999998661224,
+  "syntax_seconds": 0.0,
+  "by_kind": {
+    "browser": 97.98500000000786
+  },
+  "slowest": [
+    {
+      "name": "static-posts-seo",
+      "file": "tests/browser/static-posts-seo.spec.js",
+      "desc": "M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 90.39100000000326,
+      "counts": [
+        60,
+        60,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": ")\nPASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 90 篇（应生成 90 篇）\n)\nPASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)\nPASS S9.20 全部反例只在临时目录：仓库产物零改动  (93)\nPASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-15-3)\nPASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页\nPASS S10.3 访问过的静态页离线可读  (2341/2341)\n指标: {\"httpFetchMs\":247,\"layoutMs\":11743,\"hashRouteMs\":2365,\"coldSyncMs\":1768,\"generatedBytes\":1596055,\"totalMs\":88348,\"posts\":90,\"sitemap\":107,\"htmlKB\":1559}\nPASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (90 篇 / sitemap 107 / 图谱 447)\n\n共 60 项，PASS 60，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 90.39100000000326
+    },
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 7.594000000004598,
+      "counts": [
+        75,
+        75,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+      "start_offset": 0.0,
+      "end_offset": 7.594000000004598
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "tech-navigation",
+    "static-posts-seo"
+  ],
+  "requested_workers": 2,
+  "effective_workers": 2,
+  "parallel_pairs": [
+    "tech-navigation+static-posts-seo"
+  ],
+  "serial_suites": [],
+  "suite_execution_order": [
+    "tech-navigation",
+    "static-posts-seo"
+  ],
+  "peak_active_suites": 2,
+  "serial_fallback_reasons": [],
+  "summed_suite_seconds": 97.98500000000786,
+  "test_wall_seconds": 90.39100000000326,
+  "parallel_overlap_seconds": 7.594000000004598,
+  "parallel_intervals": [
+    {
+      "name": "tech-navigation",
+      "start": 0.0,
+      "end": 7.594,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "static-posts-seo",
+      "start": 0.0,
+      "end": 90.391,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}
