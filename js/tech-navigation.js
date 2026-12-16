@@ -745,6 +745,14 @@
     '</div>';
   }
 
+  // M3C-3：路线卡片 / 路线详情的「开始学习 / 继续学习」槽位。
+  // 只读进度由 app.js 在同一份知识快照上计算后填充；这里不读写个人数据。
+  function continueBlock(place, slug) {
+    return '<div class="tn-route-continue tn-route-continue-' + esc(place) + '"' +
+      ' data-tn-route-continue="' + esc(slug) + '" data-tn-continue-state="loading" role="status">' +
+      '正在读取学习进度…</div>';
+  }
+
   // 案例文案按识别档位分派：只有显式案例/显式工程实践可以称为案例；
   // 标题推断与“推荐收官阅读”必须明确说明没有标注案例，避免把末篇伪装成可复现案例。
   const CASE_COPY = {
@@ -796,6 +804,7 @@
       '<p class="tn-positioning">' + esc(r.goal) + '</p>' +
       '<div class="tn-chiprow">' + r.prereq.slice(0, 3).map(function (p) { return '<span class="tn-chip">' + esc(p) + '</span>'; }).join('') + '</div>' +
       progressBlock('route', r.slug, r.articleCount) +
+      continueBlock('card', r.slug) +
       '<div class="tn-card-links"><a class="tn-primary-link" href="' + esc(routeHref(r.slug)) + '">进入路线 →</a><span class="tn-muted">' + esc(r.short) + '</span></div>' +
     '</article>';
   }
@@ -946,7 +955,7 @@
     '</div>';
   }
 
-  function stageCard(stage) {
+  function stageCard(stage, routeSlug) {
     const articles = stage.articles.length
       ? '<ol class="tn-article-list tn-stage-articles">' + stage.articles.map(function (a, i) { return articleRow(a, pad2(i + 1)); }).join('') + '</ol>'
       : '<p class="tn-empty">本阶段文章暂不可用。</p>';
@@ -956,8 +965,11 @@
     const cases = stage.cases.length
       ? '<p class="tn-stage-case">阶段案例：' + stage.cases.map(function (c) { return '<a href="' + esc(postHref(c.id)) + '">' + esc(c.title) + '</a>'; }).join('、') + '</p>'
       : '';
-    return '<li class="tn-stage">' +
+    const stageProgress = '<div class="tn-stage-progress" data-tn-stage-progress="' +
+      esc(routeSlug + ':' + stage.index) + '" data-tn-stage-state="loading" role="status">正在读取阶段进度…</div>';
+    return '<li class="tn-stage" data-tn-stage="' + esc(routeSlug + ':' + stage.index) + '">' +
       '<div class="tn-stage-head"><span class="tn-stage-num">阶段 ' + esc(stage.index) + '</span><h3>' + esc(stage.title) + '</h3></div>' +
+      stageProgress +
       '<p class="tn-stage-goal"><strong>阶段目标：</strong>' + esc(stage.goal) + '</p>' +
       '<p class="tn-stage-prereq"><strong>先修：</strong>' + esc(stage.prereq) + '</p>' +
       (stage.note ? '<p class="tn-stage-note">为什么这样排：' + esc(stage.note) + '</p>' : '') +
@@ -997,6 +1009,7 @@
         '<div class="tn-facts"><span><strong>' + esc(r.stages.length) + '</strong> 个阶段</span><span><strong>' + esc(r.articleCount) + '</strong> 篇核心文章</span><span>约 ' + esc(r.minutes) + ' 分钟</span><span><strong>' + esc(r.cases.length) + '</strong> 个案例</span></div>' +
         '<p class="tn-muted">适合：' + esc(r.audience) + '</p>' +
         progressBlock('route', r.slug, r.articleCount) +
+        continueBlock('detail', r.slug) +
         '<p class="tn-muted tn-progress-note">阅读进度只读自本地知识库；进入本页不会写入、修改或清空你的阅读记录。</p>' +
       '</header>' +
       '<div class="tn-detail-grid">' +
@@ -1005,7 +1018,7 @@
       '</div>' +
       intro +
       '<section class="tn-section" aria-labelledby="tnStagesTitle"><div class="tn-section-head"><h2 id="tnStagesTitle">阶段路线</h2><p>每个阶段只放该目标必需的文章；读完再进入下一阶段。</p></div>' +
-        '<ol class="tn-stages">' + r.stages.map(stageCard).join('') + '</ol>' +
+        '<ol class="tn-stages">' + r.stages.map(function (stage) { return stageCard(stage, r.slug); }).join('') + '</ol>' +
       '</section>' +
       cases + extension +
       seriesLinks +
