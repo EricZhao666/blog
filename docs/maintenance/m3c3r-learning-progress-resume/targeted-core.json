@@ -1,0 +1,859 @@
+{
+  "started": "2026-12-16 08:58:06",
+  "verdict": "PASS",
+  "pass": 4,
+  "fail": 0,
+  "skip": 0,
+  "blocked": [],
+  "blocked_total": 0,
+  "blocked_tests": [],
+  "syntax": [
+    [
+      "js\\agv-scheduling-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\agv-scheduling.js",
+      true,
+      []
+    ],
+    [
+      "js\\app.js",
+      true,
+      []
+    ],
+    [
+      "js\\codefiles.js",
+      true,
+      []
+    ],
+    [
+      "js\\content-links.js",
+      true,
+      []
+    ],
+    [
+      "js\\course-notes.js",
+      true,
+      []
+    ],
+    [
+      "js\\courses.js",
+      true,
+      []
+    ],
+    [
+      "js\\data.js",
+      true,
+      []
+    ],
+    [
+      "js\\graph-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\hand-eye-calibration-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\hand-eye-calibration.js",
+      true,
+      []
+    ],
+    [
+      "js\\kalman-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\kalman-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\knowledge-graph.js",
+      true,
+      []
+    ],
+    [
+      "js\\knowledge.js",
+      true,
+      []
+    ],
+    [
+      "js\\learning-progress.js",
+      true,
+      []
+    ],
+    [
+      "js\\learning-stats.js",
+      true,
+      []
+    ],
+    [
+      "js\\motion-profile-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\motion-profile.js",
+      true,
+      []
+    ],
+    [
+      "js\\note-slugs.js",
+      true,
+      []
+    ],
+    [
+      "js\\oee-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\oee-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\papers.js",
+      true,
+      []
+    ],
+    [
+      "js\\path-planning-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\path-planning.js",
+      true,
+      []
+    ],
+    [
+      "js\\pid-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\pid-simulation.js",
+      true,
+      []
+    ],
+    [
+      "js\\post-slugs.js",
+      true,
+      []
+    ],
+    [
+      "js\\projects.js",
+      true,
+      []
+    ],
+    [
+      "js\\related.js",
+      true,
+      []
+    ],
+    [
+      "js\\robot-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\robot-kinematics.js",
+      true,
+      []
+    ],
+    [
+      "js\\search-discovery.js",
+      true,
+      []
+    ],
+    [
+      "js\\spc-calculation.js",
+      true,
+      []
+    ],
+    [
+      "js\\spc-demo.js",
+      true,
+      []
+    ],
+    [
+      "js\\tech-navigation.js",
+      true,
+      []
+    ],
+    [
+      "js\\user-posts.js",
+      true,
+      []
+    ],
+    [
+      "gen_notes_pages.js",
+      true,
+      []
+    ],
+    [
+      "gen_post_pages.js",
+      true,
+      []
+    ],
+    [
+      "sw.js",
+      true,
+      []
+    ],
+    [
+      "tests\\audit.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test10.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test11.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test14.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test16.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test18.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test20_publish_search.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test24_publish_queue.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test32_editor_export.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test35_editor_update.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test36_editor_toolbar.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test37_editor_images.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test38_draft_history.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test39_search_ranking.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test40_search_sources.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test41_search_filters.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test42_search_history.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test43_reading_tools.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test44_image_lightbox.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test46_inline_handlers.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test51_knowledge_store.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test52_related_content.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test53_knowledge_management.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test54_learning_stats.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test55_personalized_home.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test56_robot_kinematics.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test57_pid_control.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test58_oee_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test59_content_links.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test6.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test60_knowledge_graph.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test61_spc_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test62_kalman_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test63_path_planning_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test64_motion_profile_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test65_agv_scheduling_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test66_hand_eye_calibration_math.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test7.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test8.js",
+      true,
+      []
+    ],
+    [
+      "tests\\test9.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\add_descriptions.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\eval_graph.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\eval_related.js",
+      true,
+      []
+    ],
+    [
+      "scripts\\sitemap.js",
+      true,
+      []
+    ],
+    [
+      "gen_feed.py",
+      true,
+      []
+    ],
+    [
+      "scan_codefiles.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test12.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test13.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test15.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test17.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test19_data_lifecycle.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test21_papers_id_registry.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test22_registry_consistency.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test23_content_build.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test25_release_pipeline.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test26_queue_processor.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test27_content_workflow.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test28_candidate_state.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test29_workflow_activation.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test30_workflow_gating.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test31_gate_contract.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test33_import_post.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test34_post_update.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test45_image_assets.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test47_runner_infrastructure.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test48_port_isolation.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test49_content_build_lock.py",
+      true,
+      []
+    ],
+    [
+      "tests\\test50_parallel_scheduler.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\build_content.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\candidate_pr.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\check_images.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\check_static_posts.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\content_links.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\content_state.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\gate_scope.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\import_post.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\papers_id_registry.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\process_content_queue.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\public_papers.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\release_candidate.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\run_tests.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\scan_courses.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\scan_papers.py",
+      true,
+      []
+    ],
+    [
+      "scripts\\split_posts.py",
+      true,
+      []
+    ]
+  ],
+  "results": [
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 30.688670399998955,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+      "start_offset": 6.229999780771323e-05,
+      "end_offset": 30.6896971999995
+    },
+    {
+      "name": "learning-progress",
+      "file": "tests/browser/learning-progress.spec.js",
+      "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 30.653486799998063,
+      "counts": [
+        96,
+        96,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382749694},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382749694},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382751186},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797382751995},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797382752820}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382754657},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+      "start_offset": 30.68977090000044,
+      "end_offset": 61.344351600000664
+    },
+    {
+      "name": "knowledge-center",
+      "file": "tests/browser/knowledge-center.spec.js",
+      "desc": "B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 28.960565999997925,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS K13 离线可读取已保存的个人记录  (items=1)\nPASS K15.1 A 收藏后 B 已有按钮同步为已收藏\nPASS K15.2 B 取消收藏后 A 按钮恢复\nPASS K15.3 双标签并发更新保留收藏与进度  ({\"fav\":1,\"progress\":0.13})\nPASS K16.1 失效记录显示提示且不可打开  (missing=true links=0)\nPASS K16.2 失效记录可移除\nPASS K17 继续阅读后立即切路由不会误恢复  (hash=#/ scrollY=0)\nPASS K18.1 删除记录后另一标签页列表同步  (1/1 synced=true)\nPASS K18.2 删除不存在记录返回无变化而非成功删除  ({\"ok\":true,\"deleted\":false,\"changed\":false})\nPASS K14 全流程无未处理运行时异常  (none)\n\n合计 29 项，PASS 29，FAIL 0",
+      "start_offset": 61.344409299999825,
+      "end_offset": 90.30516749999879
+    },
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 7.599643399997149,
+      "counts": [
+        75,
+        75,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+      "start_offset": 90.30522539999947,
+      "end_offset": 97.90498630000002
+    }
+  ],
+  "wall_seconds": 105.54907380000077,
+  "env_seconds": 0.0750490999998874,
+  "syntax_seconds": 7.5689215999991575,
+  "by_kind": {
+    "browser": 97.90236659999209
+  },
+  "slowest": [
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "desc": "M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 30.688670399998955,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS H4.1 重新核对正文后旧新增引用被覆盖移除  ([\"pub-wampler-dls-1986\",\"pub-gosselin-angeles-singularity-1990\"])\nPASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)\nPASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)\nPASS E1.1 390px 文章学习区无横向溢出\nPASS E1.2 390px 实验室学习区无横向溢出\nPASS E1.3 移动端无运行时异常  ()\nPASS E2.1 深色主题学习资源可见且使用主题表面色  ({\"theme\":\"dark\",\"itemBg\":\"rgb(26, 29, 35)\",\"itemBorder\":\"rgb(42, 46, 54)\",\"visible\":true})\nPASS E2.2 深色主题无运行时异常  ()\nPASS E3.1 学习关联不写入新的个人记录键  ({\"keys\":0,\"km\":0})\nPASS E4.1 全程无未捕获页面异常  ()\n\nPASS learning-connections: 88 passed, 0 failed",
+      "start_offset": 6.229999780771323e-05,
+      "end_offset": 30.6896971999995
+    },
+    {
+      "name": "learning-progress",
+      "file": "tests/browser/learning-progress.spec.js",
+      "desc": "M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 30.653486799998063,
+      "counts": [
+        96,
+        96,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382749694},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382749694},\"errors\":[]})\nPASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":null,\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382751186},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"scrollY\":0,\"toast\":\"\",\"pending\":null,\"record\":{\"readState\":\"done\",\"progress\":0.5,\"lastSeenAt\":1797382751995},\"resumeCalls\":0,\"resumeArg\":null,\"callTop\":null,\"callHeight\":null,\"callInnerHeight\":null,\"resumeWrites\":[]})\nPASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({\"arg\":3235.4187500000003,\"top\":421.53125,\"height\":4417.359375,\"inner\":900,\"record\":{\"readState\":\"reading\",\"progress\":0.8,\"lastSeenAt\":1797382752820}})\nPASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({\"toast\":\"已恢复到上次阅读位置\",\"errors\":[]})\nPASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({\"hash\":\"#/tech?tab=routes\",\"scrollY\":0,\"resumeCalls\":0,\"toast\":\"\",\"dom\":{\"hasArticle\":false},\"errors\":[]})\nPASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({\"writes\":[],\"calls\":0,\"scrollY\":0,\"toast\":\"\"})\nPASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({\"hash\":\"#/post/robot-lie-groups-se3-kinematics\",\"record\":{\"readState\":\"none\",\"progress\":0,\"lastSeenAt\":1797382754657},\"errors\":[]})\n\n共 96 项，PASS 96，FAIL 0",
+      "start_offset": 30.68977090000044,
+      "end_offset": 61.344351600000664
+    },
+    {
+      "name": "knowledge-center",
+      "file": "tests/browser/knowledge-center.spec.js",
+      "desc": "B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 28.960565999997925,
+      "counts": null,
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS K13 离线可读取已保存的个人记录  (items=1)\nPASS K15.1 A 收藏后 B 已有按钮同步为已收藏\nPASS K15.2 B 取消收藏后 A 按钮恢复\nPASS K15.3 双标签并发更新保留收藏与进度  ({\"fav\":1,\"progress\":0.13})\nPASS K16.1 失效记录显示提示且不可打开  (missing=true links=0)\nPASS K16.2 失效记录可移除\nPASS K17 继续阅读后立即切路由不会误恢复  (hash=#/ scrollY=0)\nPASS K18.1 删除记录后另一标签页列表同步  (1/1 synced=true)\nPASS K18.2 删除不存在记录返回无变化而非成功删除  ({\"ok\":true,\"deleted\":false,\"changed\":false})\nPASS K14 全流程无未处理运行时异常  (none)\n\n合计 29 项，PASS 29，FAIL 0",
+      "start_offset": 61.344409299999825,
+      "end_offset": 90.30516749999879
+    },
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "desc": "M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）",
+      "kind": "browser",
+      "ok": true,
+      "blocked": false,
+      "exit": 0,
+      "dur": 7.599643399997149,
+      "counts": [
+        75,
+        75,
+        0
+      ],
+      "fails": [],
+      "timeout": false,
+      "reason": "",
+      "tail": "PASS 路线 路线 B 可访问，阶段/目标/案例/进度完整（390px）\nPASS 路线 路线 C 可访问，阶段/目标/案例/进度完整（390px）\nPASS 键盘可切换学习路线标签（390px）\nPASS 深色主题下技术导航可用（390px）\nPASS 阅读进度只读展示（已读 1/12）且个人记录逐字节不变\nPASS 既有契约：WikiLink 与相关阅读仍工作\nPASS 既有契约：站内搜索仍可定位系列全景文章\nPASS 既有契约：静态文章页 200 且 canonical 不变\nPASS 既有契约：SW 资源清单与版本已更新\nPASS 降级：技术导航脚本加载失败显示兜底而非白屏\nPASS 降级：引用索引失败时系列仍可读，论文入口明确说明\n共 75 项，PASS 75，FAIL 0",
+      "start_offset": 90.30522539999947,
+      "end_offset": 97.90498630000002
+    }
+  ],
+  "timeouts": [],
+  "group": "full",
+  "selection": [
+    "learning-connections",
+    "learning-progress",
+    "knowledge-center",
+    "tech-navigation"
+  ],
+  "requested_workers": 1,
+  "effective_workers": 1,
+  "parallel_pairs": [],
+  "serial_suites": [
+    "learning-connections",
+    "learning-progress",
+    "knowledge-center",
+    "tech-navigation"
+  ],
+  "suite_execution_order": [
+    "learning-connections",
+    "learning-progress",
+    "knowledge-center",
+    "tech-navigation"
+  ],
+  "peak_active_suites": 1,
+  "serial_fallback_reasons": [
+    "learning-connections: workers=1",
+    "learning-progress: workers=1",
+    "knowledge-center: workers=1",
+    "tech-navigation: workers=1"
+  ],
+  "summed_suite_seconds": 97.90236659999209,
+  "test_wall_seconds": 97.90501429999858,
+  "parallel_overlap_seconds": 0.0,
+  "parallel_intervals": [
+    {
+      "name": "learning-connections",
+      "start": 0.0,
+      "end": 30.69,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "learning-progress",
+      "start": 30.69,
+      "end": 61.344,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "knowledge-center",
+      "start": 61.344,
+      "end": 90.305,
+      "ok": true,
+      "exit": 0
+    },
+    {
+      "name": "tech-navigation",
+      "start": 90.305,
+      "end": 97.905,
+      "ok": true,
+      "exit": 0
+    }
+  ],
+  "interrupted": false,
+  "interrupted_count": 0
+}

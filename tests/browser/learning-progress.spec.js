@@ -389,6 +389,99 @@ async function readArticleRouteGroup(page) {
   });
 }
 
+async function seedReadingProgress(page, id, progress) {
+  await page.evaluate(async ({ id, progress }) => {
+    await Knowledge.init();
+    await Knowledge.recordView('post', id, { title: id });
+    await Knowledge.setReadState('post', id, 'reading', progress);
+  }, { id, progress });
+}
+
+async function setResumePending(page, id, progress) {
+  await page.evaluate(({ id, progress }) => {
+    try {
+      sessionStorage.setItem('blog.km.resume', JSON.stringify({ key: 'post:' + id, progress: progress }));
+    } catch (e) { /* ignore */ }
+  }, { id, progress });
+}
+
+async function holdBodyMount(page) {
+  await page.evaluate(() => {
+    window.__lpRafQueue = [];
+    window.__lpOrigRaf = window.requestAnimationFrame;
+    window.requestAnimationFrame = function (cb) {
+      window.__lpRafQueue.push(cb);
+      return window.__lpRafQueue.length;
+    };
+  });
+}
+
+async function releaseBodyMount(page) {
+  await page.evaluate(() => {
+    const q = (window.__lpRafQueue || []).splice(0);
+    q.forEach(cb => { try { cb(performance.now()); } catch (e) { /* ignore */ } });
+  });
+}
+
+async function installResumeObservers(page) {
+  await page.evaluate(() => {
+    window.__lpScrollCalls = [];
+    window.__lpResumeWrites = [];
+    const origScroll = window.scrollTo.bind(window);
+    window.scrollTo = function () {
+      const rec = { args: Array.prototype.slice.call(arguments) };
+      try {
+        if (typeof _readingState !== 'undefined' && _readingState) {
+          rec.top = _readingState.bodyTop;
+          rec.height = _readingState.bodyHeight;
+          rec.innerHeight = window.innerHeight;
+        }
+      } catch (e) { /* ignore */ }
+      window.__lpScrollCalls.push(rec);
+      return origScroll.apply(window, arguments);
+    };
+    const origSet = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (k === 'blog.km.resume') window.__lpResumeWrites.push(String(v));
+      return origSet.apply(this, arguments);
+    };
+  });
+}
+
+async function navigateHeldPost(page, id) {
+  await page.evaluate(x => { location.hash = '#/post/' + encodeURIComponent(x); }, id);
+  await page.waitForSelector('.article-detail-body', { timeout: 20000 });
+  await page.waitForFunction(() => (window.__lpRafQueue || []).length > 0, null, { timeout: 5000 });
+}
+
+async function readResumeResult(page) {
+  return page.evaluate(() => {
+    const state = Knowledge.state('post', decodeURIComponent(location.hash.replace('#/post/', '')));
+    const pending = sessionStorage.getItem('blog.km.resume');
+    const calls = (window.__lpScrollCalls || []).filter(c => Number(c.args[1]) > 0);
+    const call = calls.length ? calls[calls.length - 1] : null;
+    return {
+      hash: location.hash,
+      scrollY: window.scrollY,
+      toast: document.getElementById('kmToast') ? document.getElementById('kmToast').textContent : '',
+      pending: pending,
+      record: state ? { readState: state.readState, progress: state.progress, lastSeenAt: state.lastSeenAt || 0 } : null,
+      resumeCalls: calls.length,
+      resumeArg: call ? Number(call.args[1]) : null,
+      callTop: call && typeof call.top === 'number' ? call.top : null,
+      callHeight: call && typeof call.height === 'number' ? call.height : null,
+      callInnerHeight: call && typeof call.innerHeight === 'number' ? call.innerHeight : null,
+      resumeWrites: (window.__lpResumeWrites || []).slice()
+    };
+  });
+}
+
+function resumeTargetMatches(res, progress) {
+  if (!res || res.resumeArg == null || res.callTop == null || res.callHeight == null || res.callInnerHeight == null) return false;
+  const expected = Math.max(0, res.callTop + Math.max(0, res.callHeight - res.callInnerHeight) * progress);
+  return Math.abs(res.resumeArg - expected) <= 2;
+}
+
 // ---------------------------------------------------------------- 主流程
 (async () => {
   assertPure();
@@ -1189,7 +1282,7 @@ async function readArticleRouteGroup(page) {
 
     const swText = read('sw.js');
     check('D4.3 SW 版本递增并预热学习进度模块',
-      /const CACHE_VERSION = '2026-12-15-2'/.test(swText) && swText.indexOf("'./js/learning-progress.js'") !== -1);
+      /const CACHE_VERSION = '2026-12-15-3'/.test(swText) && swText.indexOf("'./js/learning-progress.js'") !== -1);
     check('D4.4 按需加载与客户端交互全程无未捕获异常',
       s17.errors.length === 0, s17.errors.join(';'));
     await s17.ctx.close();
@@ -1242,6 +1335,177 @@ async function readArticleRouteGroup(page) {
       try { await sOff.ctx.setOffline(false); } catch (e) { /* ignore */ }
       await sOff.ctx.close();
     }
+
+    // ===== E：M3C3-R 续读状态有效性与异步生命周期（可控挂载时序） =====
+    const RESUME_ID = 'robot-lie-groups-se3-kinematics';
+    async function beginWaitingResume() {
+      const s = await newSession(browser, base);
+      await seedReadingProgress(s.page, RESUME_ID, 0.4);
+      await setResumePending(s.page, RESUME_ID, 0.4);
+      await installResumeObservers(s.page);
+      await holdBodyMount(s.page);
+      await navigateHeldPost(s.page, RESUME_ID);
+      return s;
+    }
+
+    // E1：有效阅读状态正常恢复，位置取当前记录而非过期 sessionStorage 进度
+    const sE1 = await newSession(browser, base);
+    await seedReadingProgress(sE1.page, RESUME_ID, 0.45);
+    await setResumePending(sE1.page, RESUME_ID, 0.2);
+    await installResumeObservers(sE1.page);
+    await holdBodyMount(sE1.page);
+    await navigateHeldPost(sE1.page, RESUME_ID);
+    await releaseBodyMount(sE1.page);
+    await sE1.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sE1.page.waitForFunction(() => (window.__lpScrollCalls || []).some(c => Number(c.args[1]) > 0), null, { timeout: 3000 }).catch(() => {});
+    await sE1.page.waitForFunction(() => window.scrollY > 100, null, { timeout: 5000 }).catch(() => {});
+    await sleep(80);
+    const e1 = await readResumeResult(sE1.page);
+    check('E1.1 有效阅读状态正常恢复并提示',
+      e1.hash.indexOf('#/post/' + RESUME_ID) === 0 && e1.scrollY > 100 && e1.resumeCalls === 1 &&
+      /已恢复到上次阅读位置/.test(e1.toast) && e1.pending === null,
+      JSON.stringify(e1));
+    check('E1.2 恢复位置取当前有效记录进度而非过期 sessionStorage 进度',
+      resumeTargetMatches(e1, 0.45) && !resumeTargetMatches(e1, 0.2),
+      JSON.stringify({ arg: e1.resumeArg, top: e1.callTop, height: e1.callHeight, inner: e1.callInnerHeight }));
+    await sE1.ctx.close();
+
+    // E2：当前阅读记录不存在时，过期 sessionStorage 不得触发恢复
+    const sE2 = await newSession(browser, base);
+    await setResumePending(sE2.page, RESUME_ID, 0.4);
+    await installResumeObservers(sE2.page);
+    await holdBodyMount(sE2.page);
+    await navigateHeldPost(sE2.page, RESUME_ID);
+    await releaseBodyMount(sE2.page);
+    await sE2.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sE2.page.waitForFunction(id => {
+      const r = Knowledge.state('post', id);
+      return !!(r && r.lastSeenAt > 0);
+    }, RESUME_ID, { timeout: 5000 }).catch(() => {});
+    await sleep(220);
+    const e2 = await readResumeResult(sE2.page);
+    check('E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示',
+      e2.hash.indexOf('#/post/' + RESUME_ID) === 0 && e2.scrollY < 100 && e2.resumeCalls === 0 &&
+      !/已恢复到上次阅读位置/.test(e2.toast) && e2.pending === null,
+      JSON.stringify(e2));
+    check('E2.2 取消续读后仍正常进入文章并保留浏览历史记录',
+      e2.record && e2.record.readState === 'none' && e2.record.progress === 0 &&
+      e2.record.lastSeenAt > 0 && sE2.errors.length === 0,
+      JSON.stringify({ record: e2.record, errors: sE2.errors }));
+    await sE2.ctx.close();
+
+    // E3.1：等待正文挂载期间删除记录
+    const sE3a = await beginWaitingResume();
+    await sE3a.page.evaluate(id => Knowledge.remove('post:' + id), RESUME_ID);
+    await releaseBodyMount(sE3a.page);
+    await sE3a.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sleep(220);
+    const e3a = await readResumeResult(sE3a.page);
+    check('E3.1 等待正文挂载期间删除记录：不恢复位置且不提示',
+      e3a.scrollY < 100 && e3a.resumeCalls === 0 &&
+      !/已恢复到上次阅读位置/.test(e3a.toast) && e3a.record === null && sE3a.errors.length === 0,
+      JSON.stringify(e3a));
+    await sE3a.ctx.close();
+
+    // E3.2：等待正文挂载期间标记未读
+    const sE3b = await beginWaitingResume();
+    await sE3b.page.evaluate(id => Knowledge.setReadState('post', id, 'none'), RESUME_ID);
+    await releaseBodyMount(sE3b.page);
+    await sE3b.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sleep(220);
+    const e3b = await readResumeResult(sE3b.page);
+    check('E3.2 等待正文挂载期间标记未读：不恢复位置且不提示',
+      e3b.scrollY < 100 && e3b.resumeCalls === 0 &&
+      !/已恢复到上次阅读位置/.test(e3b.toast) &&
+      e3b.record && e3b.record.readState === 'none' && sE3b.errors.length === 0,
+      JSON.stringify(e3b));
+    await sE3b.ctx.close();
+
+    // E3.3：等待正文挂载期间标记已完成
+    const sE3c = await beginWaitingResume();
+    await sE3c.page.evaluate(id => Knowledge.setReadState('post', id, 'done', 0.5), RESUME_ID);
+    await releaseBodyMount(sE3c.page);
+    await sE3c.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sleep(220);
+    const e3c = await readResumeResult(sE3c.page);
+    check('E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示',
+      e3c.scrollY < 100 && e3c.resumeCalls === 0 &&
+      !/已恢复到上次阅读位置/.test(e3c.toast) &&
+      e3c.record && e3c.record.readState === 'done' && e3c.record.progress === 0.5 &&
+      sE3c.errors.length === 0,
+      JSON.stringify(e3c));
+    await sE3c.ctx.close();
+
+    // E3.4 / E3.5：等待正文挂载期间进度有效更新，滚动前使用最新有效进度
+    const sE3d = await beginWaitingResume();
+    const e3dUpdate = await sE3d.page.evaluate(id => Knowledge.saveProgress('post', id, 0.8), RESUME_ID);
+    await releaseBodyMount(sE3d.page);
+    await sE3d.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sE3d.page.waitForFunction(() => (window.__lpScrollCalls || []).some(c => Number(c.args[1]) > 0), null, { timeout: 3000 }).catch(() => {});
+    await sE3d.page.waitForFunction(() => window.scrollY > 100, null, { timeout: 5000 }).catch(() => {});
+    await sleep(80);
+    const e3d = await readResumeResult(sE3d.page);
+    check('E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置',
+      e3dUpdate && e3dUpdate.progress === 0.8 && e3d.resumeCalls === 1 &&
+      resumeTargetMatches(e3d, 0.8) && !resumeTargetMatches(e3d, 0.4) &&
+      e3d.record && e3d.record.readState === 'reading' && e3d.record.progress === 0.8,
+      JSON.stringify({ arg: e3d.resumeArg, top: e3d.callTop, height: e3d.callHeight, inner: e3d.callInnerHeight, record: e3d.record }));
+    check('E3.5 进度更新后恢复成功正常提示且无运行时异常',
+      /已恢复到上次阅读位置/.test(e3d.toast) && sE3d.errors.length === 0,
+      JSON.stringify({ toast: e3d.toast, errors: sE3d.errors }));
+    await sE3d.ctx.close();
+
+    // E3.6：等待正文挂载期间快速切换路由
+    const sE3e = await beginWaitingResume();
+    await sE3e.page.evaluate(() => { location.hash = '#/tech?tab=routes'; });
+    await sE3e.page.waitForSelector('.tn-page[data-tn-view="hub"]', { timeout: 15000 });
+    await releaseBodyMount(sE3e.page);
+    await sleep(220);
+    const e3e = await readResumeResult(sE3e.page);
+    const e3eDom = await sE3e.page.evaluate(() => ({
+      hasArticle: !!document.querySelector('.article-detail-body')
+    }));
+    check('E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示',
+      e3e.hash.indexOf('#/tech') === 0 && e3e.scrollY < 100 && e3e.resumeCalls === 0 &&
+      !/已恢复到上次阅读位置/.test(e3e.toast) && !e3eDom.hasArticle && sE3e.errors.length === 0,
+      JSON.stringify({ hash: e3e.hash, scrollY: e3e.scrollY, resumeCalls: e3e.resumeCalls, toast: e3e.toast, dom: e3eDom, errors: sE3e.errors }));
+    await sE3e.ctx.close();
+
+    // E4：旧 DOM 属性（data-km-progress）与过期进度不得覆盖已删除记录状态
+    const sE4 = await newSession(browser, base);
+    await seedReadingProgress(sE4.page, RESUME_ID, 0.4);
+    await installResumeObservers(sE4.page);
+    await sE4.page.evaluate(async id => {
+      const btn = document.createElement('button');
+      btn.id = 'lpStaleResumeBtn';
+      btn.setAttribute('data-km-resume', 'post:' + id);
+      btn.setAttribute('data-km-progress', '0.4');
+      btn.textContent = '继续阅读';
+      document.body.appendChild(btn);
+      await Knowledge.remove('post:' + id);
+    }, RESUME_ID);
+    await holdBodyMount(sE4.page);
+    await sE4.page.locator('#lpStaleResumeBtn').click();
+    await sE4.page.waitForSelector('.article-detail-body', { timeout: 20000 });
+    await sE4.page.waitForFunction(() => (window.__lpRafQueue || []).length > 0, null, { timeout: 5000 });
+    await releaseBodyMount(sE4.page);
+    await sE4.page.waitForSelector('#readingProgress', { timeout: 10000 });
+    await sE4.page.waitForFunction(id => {
+      const r = Knowledge.state('post', id);
+      return !!(r && r.lastSeenAt > 0);
+    }, RESUME_ID, { timeout: 5000 }).catch(() => {});
+    await sleep(220);
+    const e4 = await readResumeResult(sE4.page);
+    check('E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态',
+      e4.resumeWrites.length === 0 && e4.resumeCalls === 0 && e4.scrollY < 100 &&
+      !/已恢复到上次阅读位置/.test(e4.toast),
+      JSON.stringify({ writes: e4.resumeWrites, calls: e4.resumeCalls, scrollY: e4.scrollY, toast: e4.toast }));
+    check('E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常',
+      e4.hash.indexOf('#/post/' + RESUME_ID) === 0 && e4.record &&
+      e4.record.readState === 'none' && e4.record.progress === 0 &&
+      e4.record.lastSeenAt > 0 && sE4.errors.length === 0,
+      JSON.stringify({ hash: e4.hash, record: e4.record, errors: sE4.errors }));
+    await sE4.ctx.close();
   } catch (err) {
     console.error('SPEC ERROR:', err && err.stack || err);
     failed++;

@@ -1,0 +1,364 @@
+{
+  "label": "before",
+  "generatedAt": "2026-12-16T00:54:08.279Z",
+  "baseSha": "0e845c7ce106813c6c48eb64c5833bf3dca263e1",
+  "postId": "robot-lie-groups-se3-kinematics",
+  "scenarios": {
+    "validReading": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 948,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": {
+        "readState": "reading",
+        "progress": 0.4,
+        "lastSeenAt": 1797382441666
+      },
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.2}"
+      ]
+    },
+    "absentRecord": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 1254,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": {
+        "readState": "none",
+        "progress": 0,
+        "lastSeenAt": 1797382442597
+      },
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ]
+    },
+    "deletedDuringWait": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 1070,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": null,
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ],
+      "removeResult": {
+        "ok": true,
+        "deleted": true,
+        "changed": true
+      },
+      "stateAfterRemove": null
+    },
+    "unreadDuringWait": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 1254,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": {
+        "readState": "none",
+        "progress": 0,
+        "lastSeenAt": 1797382444156
+      },
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ]
+    },
+    "doneDuringWait": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 1254,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": {
+        "readState": "done",
+        "progress": 0.5,
+        "lastSeenAt": 1797382444996
+      },
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ]
+    },
+    "progressUpdatedDuringWait": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 948,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": {
+        "readState": "reading",
+        "progress": 0.8,
+        "lastSeenAt": 1797382445862
+      },
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ],
+      "updatedProgress": 0.8,
+      "updatedState": "reading"
+    },
+    "fastSwitchDuringWait": {
+      "errors": [],
+      "hash": "#/tech?tab=routes",
+      "scrollY": 0,
+      "toast": "",
+      "pending": null,
+      "record": {
+        "readState": "reading",
+        "progress": 0.4,
+        "lastSeenAt": 1797382446656
+      },
+      "geom": null,
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ]
+    },
+    "staleDomAttribute": {
+      "errors": [],
+      "hash": "#/post/robot-lie-groups-se3-kinematics",
+      "scrollY": 1324,
+      "toast": "已恢复到上次阅读位置",
+      "pending": null,
+      "record": {
+        "readState": "none",
+        "progress": 0,
+        "lastSeenAt": 1797382447714
+      },
+      "geom": {
+        "top": 422,
+        "height": 4399,
+        "span": 3499,
+        "expected04": 1821,
+        "expected08": 3221
+      },
+      "scrollCalls": [
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            0
+          ]
+        },
+        {
+          "args": [
+            0,
+            1828.4750000000001
+          ],
+          "top": 422,
+          "height": 4417,
+          "innerHeight": 900
+        }
+      ],
+      "resumeWrites": [
+        "{\"key\":\"post:robot-lie-groups-se3-kinematics\",\"progress\":0.4}"
+      ],
+      "pendingAfterClick": null
+    }
+  }
+}

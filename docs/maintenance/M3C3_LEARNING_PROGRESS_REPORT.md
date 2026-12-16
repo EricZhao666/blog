@@ -3,11 +3,11 @@
 - 阶段：M3C-3
 - 仓库：`EricZhao666/blog`
 - 本地项目：`D:/workfunny/blog`
-- 基线：PR #63 合并后的 `main`，`88c88d0b3068a8ff2d00666698220995e396295e`
+- 基线：PR #63 合并后的 `main`，`88c88d0b3068a8ff2d00666698220995e396295e`；M3C3-R 整改基线为 `0e845c7ce106813c6c48eb64c5833bf3dca263e1`
 - 分支：`feature/personal-learning-progress`
 - PR：#64（base `main`，OPEN，等待独立审查与人工合并）
-- 代码提交：`20cc26ef4a6f61c45c69a830c0a049167384ee35`
-- 交付状态：`M3C3_PR_READY`（代码提交的三项 CI 全绿；本报告回填提交由同一 PR 复核，详见第 12 节）
+- 代码提交：`20cc26ef4a6f61c45c69a830c0a049167384ee35`；M3C3-R 整改见第 13 节
+- 交付状态：`M3C3_MERGE_READY`（M3C3-R 整改完成，三项 CI 以最终 SHA 为准；等待人工合并，详见第 13 节）
 
 ## 1. 执行摘要
 
@@ -216,3 +216,48 @@ Chrome/Chromium 156 本地单机样本（`evidence/perf-progress-ready.json`）�
 - 本报告在代码验收后做状态回填；本报告所在文档提交的最终三项 CI 由同一 PR 复核。
 - 本地全量回归结果：`docs/maintenance/m3c3-learning-progress/evidence/full-regression.json` / `full-regression.md`（PASS 108 / FAIL 0 / SKIP 0 / BLOCKED 0，1454.3 s）。
 - 不自动合并，不直接推 `main`，不修改 Pages 配置；合并由人工完成。交付状态：`M3C3_PR_READY`，等待独立审查与人工合并。
+
+## 13. M3C3-R 续读状态有效性与异步生命周期整改
+
+- 基线：`0e845c7ce106813c6c48eb64c5833bf3dca263e1`；沿用 PR #64 与分支 `feature/personal-learning-progress`，不新建 PR、不自动合并、不直接推 `main`。
+- 缺陷复现（真实 Chromium 调用实际 `kmMaybeResume()`，挂起 `requestAnimationFrame` 延迟 `scheduleAfterPaint` 正文工具挂载，证据 `docs/maintenance/m3c3r-learning-progress-resume/before-resume-state.json`）：
+  - 当前阅读记录不存在：过期 sessionStorage 进度 0.4 仍触发滚动（最终 scrollY=1254）并显示「已恢复到上次阅读位置」。
+  - 等待正文挂载期间：删除记录（scrollY=1070）、标记未读（1254）、标记已完成（1254）均仍按旧位置滚动并显示成功提示。
+  - 等待期间进度由 0.4 有效更新为 0.8：仍使用此前捕获的 0.4 滚动（`scrollTo` 目标 1828.48，而非 0.8 对应位置）。
+  - 旧 DOM `data-km-progress="0.4"` + 当前已删除记录：点击仍写入过期 sessionStorage 并按 0.4 恢复滚动（scrollY=1324 + 提示）。
+
+### 13.1 修复
+
+- `js/app.js` 新增 `kmResumeProgress()` 统一判定：仅 `type === 'post'`、Knowledge 可用、当前记录存在、`readState === 'reading'` 且 `0.05 <= progress < 0.95` 才返回有效进度；记录不存在、状态不可用、非 `reading` 或进度越界一律取消续读。
+- `kmMaybeResume()` 仅以当前有效阅读记录作为进度来源，不再信任 pending/sessionStorage 中携带的旧进度；轮询期间每次按当前记录重新确认，并在正文挂载完成、真正执行滚动之前再次校验 route token、当前文章 ID（`_kmActiveKey` 与 hash）、`_readingState.body` 是否为当前 `.article-detail-body`、阅读状态与最新有效进度；等待期间进度有效更新时使用最新值；取消时不滚动、不出现成功提示。
+- `kmHandleRowAction()` 的 `data-km-resume` 分支移除旧 `data-km-progress` 属性兜底，只按当前有效 `reading` 记录写入续读意图；当前状态无效时清理过期续读键并正常导航。
+- 不修改 `js/knowledge.js`、DB/Schema、object store 或导入导出格式，不新增持久化存储；正常进入文章仍通过既有 `Knowledge.recordView()` 保留浏览历史；既有知识中心与学习路线行为保持。
+- `CACHE_VERSION` 由 `2026-12-15-2` 递增为 `2026-12-15-3`；相关硬编码契约断言（`learning-progress` D4.3、`learning-connections` D7.1、`search-discovery` B29）仅同步期望版本，断言强度未降低。
+
+### 13.2 回归测试
+
+- 在既有 `learning-progress` 专项新增 E 组 12 项真实 Chromium 回归，异步场景通过可控挂载时序触发（挂起 `requestAnimationFrame` 延迟正文工具挂载，等待 `.article-detail-body` 与挂起队列标记后再修改记录/释放），不依赖随机等待：
+  - E1.1–E1.2：有效阅读状态正常恢复，位置取当前有效记录进度（0.45）而非过期 sessionStorage 进度（0.2）；
+  - E2.1–E2.2：当前阅读记录不存在时不恢复、不提示，正常进入文章并保留浏览历史记录；
+  - E3.1–E3.3：等待正文挂载期间删除记录 / 标记未读 / 标记已完成，均不恢复位置且不提示；
+  - E3.4–E3.5：等待正文挂载期间进度有效更新为 0.8，滚动前使用最新有效进度（目标 3235.42）并正常提示；
+  - E3.6：等待正文挂载期间快速切换路由，不产生错误滚动与成功提示；
+  - E4.1–E4.2：旧 DOM 属性与过期进度不覆盖已删除记录状态（无续读写入、无恢复、无提示），正常进入文章并保留历史记录。
+- 原 84 项断言全部保留（逐条标签核对 84/84 一致）；专项由 84 项增至 **96 项**：`96/96 PASS`，输出证据 `docs/maintenance/m3c3r-learning-progress-resume/learning-progress-output.txt`。
+- 整改后对照（`after-resume-state.json`）：记录不存在、等待期间删除/未读/完成均 `scrollY=0`、无成功提示；等待期间进度更新为 0.8 时 `scrollTo` 目标 3235.42 且正常提示；旧 DOM 入口 `resumeWrites=[]`、`scrollY=0`。
+
+### 13.3 定向验证与范围
+
+| 套件分组 | 套件数 | 结果 | 耗时 | 证据 |
+| --- | ---: | --- | ---: | --- |
+| 核心定向：learning-progress / learning-connections / knowledge-center / tech-navigation | 4 | PASS 4 / FAIL 0（learning-progress 96/96、tech-navigation 75/75） | 105.5 s | `targeted-core.md/json` |
+| SW 分组：test7 / browser(37/37) / sw-consistency(37/37) / sw-upgrade(25/25) | 4 | PASS 4 / FAIL 0 | 158.1 s | `targeted-sw.md/json` |
+| search-discovery（SW 版本断言同步） | 1 | PASS 1 / FAIL 0（73/73） | 28.7 s | `targeted-search-discovery.md/json` |
+
+- 正式回归注册保持 **108 套**，不新增套件、不执行 M4、不新增文章/论文或其他功能；本地不重复执行全量回归，由最终 SHA 的 CI 完成 108 套正式全量验收。
+- 证据目录：`docs/maintenance/m3c3r-learning-progress-resume/`（含整改前后探针结果、learning-progress 输出与三组定向报告）。
+
+### 13.4 交付状态
+
+- 分支：`feature/personal-learning-progress`，PR #64（OPEN，base `main`），未新建 PR、未自动合并、未直接推 `main`。
+- 最终状态：`M3C3_MERGE_READY`，等待人工合并；最终 SHA 的 push tests / PR tests / content-gate 由同一 PR 复核。

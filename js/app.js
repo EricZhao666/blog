@@ -8137,6 +8137,25 @@ function kmState(type, refId) {
   try { return kmAvailable() ? Knowledge.state(type, refId) : null; } catch (e) { return null; }
 }
 
+// M3C3-R：续读进度只取当前仍然有效的 reading 记录。
+// 记录不存在、状态不可用、非 reading 或进度越界时一律不可恢复，旧 DOM 属性 / sessionStorage 都不能覆盖。
+function kmResumeProgress(type, refId) {
+  if (type !== 'post' || !kmAvailable()) return null;
+  const rec = kmState(type, refId);
+  if (!rec || rec.readState !== 'reading') return null;
+  const p = Number(rec.progress);
+  if (!Number.isFinite(p) || p < 0.05 || p >= 0.95) return null;
+  return p;
+}
+
+function kmPostIdFromHash() {
+  const hash = location.hash.slice(1) || '/';
+  if (hash.indexOf('/post/') !== 0) return '';
+  let id = hash.slice('/post/'.length);
+  try { id = decodeURIComponent(id); } catch (e) { /* 保持原值 */ }
+  return id;
+}
+
 function kmHrefFor(type, refId) {
   if (type === 'post') return '#/post/' + encodeURIComponent(refId);
   if (type === 'course') return '#/course/' + encodeURIComponent(refId);
@@ -9486,16 +9505,12 @@ function kmHandleRowAction(btn) {
     return;
   }
   if (btn.hasAttribute('data-km-resume')) {
-    const rec = Knowledge.state(parsed.type, parsed.refId) || {};
-    const recProgress = Number(rec.progress) || 0;
-    const attrProgress = btn.hasAttribute('data-km-progress') ? Number(btn.getAttribute('data-km-progress')) : NaN;
-    const progress = (rec.readState === 'reading' && recProgress >= 0.05 && recProgress < 0.95)
-      ? recProgress
-      : (Number.isFinite(attrProgress) ? attrProgress : recProgress);
+    // M3C3-R：不使用旧 DOM 上的 data-km-progress 兜底；只按当前有效 reading 记录写入续读位置，
+    // 当前状态无效时清理过期续读意图并正常进入文章。
+    const progress = kmResumeProgress(parsed.type, parsed.refId);
     try {
-      sessionStorage.setItem('blog.km.resume', JSON.stringify({
-        key: key, progress: progress
-      }));
+      if (progress == null) sessionStorage.removeItem('blog.km.resume');
+      else sessionStorage.setItem('blog.km.resume', JSON.stringify({ key: key, progress: progress }));
     } catch (e) { /* 隐私模式忽略 */ }
     location.hash = kmHrefFor(parsed.type, parsed.refId);
   }
@@ -9507,18 +9522,8 @@ function kmMaybeResume(type, refId) {
   try { pending = JSON.parse(sessionStorage.getItem('blog.km.resume') || 'null'); } catch (e) { pending = null; }
   if (!pending || pending.key !== 'post:' + refId) return;
   try { sessionStorage.removeItem('blog.km.resume'); } catch (e) { /* 忽略 */ }
-  let p = Number(pending.progress) || 0;
-  if (p < 0.05 || p >= 0.95) return;
-  // M3C-3：续读位置必须对应当前仍可恢复的阅读状态；已完成、已标未读或进度越界时不再恢复。
-  const current = kmState('post', refId);
-  if (current) {
-    if (current.readState === 'done' || current.readState === 'none') return;
-    if (current.readState === 'reading') {
-      const cp = Number(current.progress) || 0;
-      if (cp < 0.05 || cp >= 0.95) return;
-      p = cp;
-    }
-  }
+  // M3C3-R：续读必须以当前有效阅读记录为依据；记录不存在/状态不可用/非 reading/进度越界时取消。
+  if (kmResumeProgress('post', refId) == null) return;
   // 绑定本次路由生命周期与目标文章：路由切走 / 换成另一篇时立即放弃，
   // 用"内容挂载完成"的状态条件轮询代替固定 sleep。
   const token = _routeToken;
@@ -9526,14 +9531,22 @@ function kmMaybeResume(type, refId) {
   let tries = 0;
   (function attempt() {
     if (tries++ > 24) return;
-    if (_routeToken !== token || _kmActiveKey !== target) return;
+    if (_routeToken !== token || _kmActiveKey !== target || kmPostIdFromHash() !== refId) return;
+    // 等待期间记录可能被删除、标记未读/已完成或更新进度：每次轮询都按当前记录重新确认。
+    // 取消续读时不滚动，也不出现成功提示。
+    const progress = kmResumeProgress('post', refId);
+    if (progress == null) return;
     const s = _readingState;
-    if (!s || !s.body || !s.body.isConnected || !s.bodyHeight) {
+    if (!s || !s.body || !s.body.isConnected || s.body !== document.querySelector('.article-detail-body') || !s.bodyHeight) {
       setTimeout(attempt, 50);
       return;
     }
+    // 正文挂载完成、真正滚动之前再次校验 route token / 文章 ID / 阅读状态与最新有效进度。
+    if (_routeToken !== token || _kmActiveKey !== target || kmPostIdFromHash() !== refId) return;
+    const latest = kmResumeProgress('post', refId);
+    if (latest == null) return;
     const span = Math.max(0, s.bodyHeight - window.innerHeight);
-    window.scrollTo(0, Math.max(0, s.bodyTop + span * p));
+    window.scrollTo(0, Math.max(0, s.bodyTop + span * latest));
     Knowledge.toast('已恢复到上次阅读位置', 'info');
   })();
 }

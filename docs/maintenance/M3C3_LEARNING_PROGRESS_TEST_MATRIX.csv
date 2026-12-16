@@ -50,3 +50,18 @@ M3C3-REG-02,regression,知识库定向回归,knowledge 分组 15/15 PASS（含�
 M3C3-REG-03,regression,搜索定向回归,search 分组 10/10 PASS（含冻结搜索评测相关套件）,run_tests.py --group search,10,PASS,targeted-search.json
 M3C3-REG-04,regression,SW/性能无障碍定向回归,audit/test7/test18/test43/browser/sw-consistency/sw-upgrade/ui-refresh/performance-accessibility 9/9 PASS,run_tests.py --only,9,PASS,targeted-sw-perf.json
 M3C3-REG-05,regression,正式全量回归,108 套全量本地回归结果见 full-regression 报告（代码冻结后仅执行一次）,run_tests.py,108,PASS,full-regression.json / full-regression.md
+M3C3R-DEFECT-01,bugfix,整改前复现,真实 Chromium 调用实际 kmMaybeResume() 复现记录不存在仍恢复、等待挂载期间删除/未读/完成仍恢复、等待期间进度更新仍用旧位置、旧 DOM 属性写过期进度,before-resume-state.json,4,PASS,docs/maintenance/m3c3r-learning-progress-resume/before-resume-state.json
+M3C3R-CONTRACT-01,contract,续读状态权威性,仅当前有效 reading 记录可恢复；记录不存在/状态不可用/非 reading/进度越界取消续读；不信任旧 DOM 或 sessionStorage 进度,code review + browser,1,PASS,js/app.js kmResumeProgress/kmMaybeResume/kmHandleRowAction; learning-progress E1-E4
+M3C3R-CONTRACT-02,contract,异步挂载前复核,正文挂载完成真正滚动前再次校验 route token/文章 ID/阅读状态/最新有效进度；等待期间进度更新使用最新值,code review + browser,1,PASS,js/app.js; learning-progress E3.4-E3.6
+M3C3R-CONTRACT-03,contract,取消提示与兼容,取消续读不滚动且不出现成功提示；保留正常进入文章/浏览历史/知识中心行为；不新增持久化、不改知识库/Schema/导入导出,code review + regression,1,PASS,learning-progress E2-E4; knowledge-center
+M3C3R-CONTRACT-04,contract,SW 契约,CACHE_VERSION 2026-12-15-2 -> 2026-12-15-3；相关版本期望断言同步；正式回归保持 108 套,code review + browser,1,PASS,sw.js; learning-progress D4.3 / learning-connections D7.1 / search-discovery B29
+M3C3R-E-01,E,有效恢复,有效 reading 记录正常恢复并提示；位置取当前记录进度而非过期 sessionStorage 进度,learning-progress E1.1-E1.2,2,PASS,learning-progress.spec.js
+M3C3R-E-02,E,记录不存在,当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示；正常进入并保留浏览历史记录,learning-progress E2.1-E2.2,2,PASS,learning-progress.spec.js
+M3C3R-E-03,E,等待挂载期间失效,可控挂载时序下等待期间删除记录/标记未读/标记已完成均不恢复且不提示,learning-progress E3.1-E3.3,3,PASS,learning-progress.spec.js
+M3C3R-E-04,E,等待挂载期间进度更新,可控挂载时序下等待期间进度有效更新为 0.8 时恢复到最新有效位置并正常提示,learning-progress E3.4-E3.5,2,PASS,learning-progress.spec.js
+M3C3R-E-05,E,等待挂载期间切路由,可控挂载时序下等待期间快速切换路由不产生错误滚动与成功提示,learning-progress E3.6,1,PASS,learning-progress.spec.js
+M3C3R-E-06,E,旧 DOM 属性,旧 DOM data-km-progress 与过期进度不覆盖已删除记录状态；无续读写入/恢复/提示且保留历史,learning-progress E4.1-E4.2,2,PASS,learning-progress.spec.js
+M3C3R-REG-01,regression,核心定向回归,learning-progress / learning-connections / knowledge-center / tech-navigation 4/4 PASS（105.5s）,run_tests.py --only,4,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-core.json
+M3C3R-REG-02,regression,SW 定向回归,test7 / browser / sw-consistency / sw-upgrade 4/4 PASS（158.1s）,run_tests.py --group sw,4,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-sw.json
+M3C3R-REG-03,regression,搜索版本断言回归,search-discovery 73/73 PASS（28.7s）,run_tests.py --only search-discovery,1,PASS,docs/maintenance/m3c3r-learning-progress-resume/targeted-search-discovery.json
+M3C3R-REG-04,regression,正式套件注册,保持 108 套正式回归注册；原 84 项断言全部保留并新增 12 项至 96 项,run_tests.py --list-groups + learning-progress,108,PASS,learning-progress-output.txt / run_tests.py --list-groups
