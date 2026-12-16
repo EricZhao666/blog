@@ -4,6 +4,7 @@
 // 断言全部由权威数据推导，不冻结全站数量。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
@@ -19,6 +20,7 @@ const searchPostId = 'robot-sampling-based-motion-planning';
 const searchPaperId = 'pub-karaman-frazzoli-rrt-star-2011';
 const caseScript = 'docs/content/robotics-r4/case/r4_planar_arm_case.py';
 const caseJson = 'docs/content/robotics-r4/case/r4_case_results.json';
+const caseCsv = 'docs/content/robotics-r4/case/r4_case_results.csv';
 let passed = 0;
 
 function read(relative) {
@@ -83,9 +85,22 @@ function loadCoverage() {
 }
 
 function runCase() {
-  const out = execFileSync(process.execPath === undefined ? 'python' : 'python',
-    [path.join(root, caseScript)], { cwd: root, encoding: 'utf8' });
-  const result = JSON.parse(read(caseJson));
+  // 在独立临时目录执行案例（--out-dir），避免覆盖仓库中的 R4 结果产物；
+  // 同时断言运行前后仓库 JSON/CSV 字节不变（零污染）。
+  const committedJson = fs.readFileSync(path.join(root, caseJson));
+  const committedCsv = fs.readFileSync(path.join(root, caseCsv));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'r4r-case-'));
+  let out, result;
+  try {
+    out = execFileSync('python', [path.join(root, caseScript), '--out-dir', tmp],
+      { cwd: root, encoding: 'utf8' });
+    result = JSON.parse(fs.readFileSync(path.join(tmp, 'r4_case_results.json'), 'utf8'));
+    assert.ok(fs.existsSync(path.join(tmp, 'r4_case_results.csv')), '隔离案例必须生成 CSV');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  assert.ok(fs.readFileSync(path.join(root, caseJson)).equals(committedJson), '案例运行污染了仓库 JSON');
+  assert.ok(fs.readFileSync(path.join(root, caseCsv)).equals(committedCsv), '案例运行污染了仓库 CSV');
   assert.ok(result.rows.length > 0, '案例结果为空');
   const rejected = result.rows.filter(row => row.status === 'REJECTED');
   const planFailed = result.rows.filter(row => row.status === 'PLAN_FAILED');
