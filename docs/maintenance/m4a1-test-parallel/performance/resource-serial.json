@@ -1,0 +1,16 @@
+{
+  "mode": "serial",
+  "workers": 1,
+  "command": "C:\\Users\\13392\\AppData\\Local\\Programs\\Python\\Python312\\python.exe scripts/run_tests.py --workers 1 --report D:/workfunny/blog\\docs\\maintenance\\m4a1-test-parallel\\performance\\full-serial.md --json D:/workfunny/blog\\docs\\maintenance\\m4a1-test-parallel\\performance\\full-serial.json",
+  "exit_code": 0,
+  "elapsed_s": 1388.5,
+  "resource": {
+    "samples": 690,
+    "interval_s": 2,
+    "peak_cpu_pct": 24.4,
+    "mean_cpu_pct": 6.2,
+    "min_avail_mb": 2912.5,
+    "max_mem_load_pct": 81,
+    "csv": "docs/maintenance/m4a1-test-parallel/performance/resource-serial.csv"
+  }
+}

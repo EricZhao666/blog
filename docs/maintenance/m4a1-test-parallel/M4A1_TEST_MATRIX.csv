@@ -1,0 +1,29 @@
+case_id,area,contract,verification,suite,cases,result,evidence
+M4A1-BASE-01,baseline,基线 39ce073（PR #64 已合并）；新分支 perf/test-runner-safe-parallel；开发前核对工作树,git fetch / gh pr view 64 / git status,git,1,PASS,PR #64 MERGED at 39ce073; branch created from baseline
+M4A1-AUDIT-01,audit,完整 108 套资源清单：类型/耗时/端口/临时目录/产物/浏览器上下文/写文件/环境与顺序依赖/并发状态,M4A1_TEST_RESOURCE_MATRIX.csv 逐套核对；来源代码扫描 + 正式串行全量 JSON,resource-matrix,108,PASS,docs/maintenance/m4a1-test-parallel/M4A1_TEST_RESOURCE_MATRIX.csv
+M4A1-ISO-01,isolation,测试服务器使用安全独立动态端口，显式 TEST_PORT/B3_PORT 冲突安全回退,port-isolation 12/12；所有 browser/jsdom 服务器套件 listen(0)/requestedPort()；learning-connections 补齐 requestedPort(),port-isolation + 全量清单,1,PASS,performance/full-serial.json；test48
+M4A1-ISO-02,isolation,临时目录与产物目录互相隔离，不共享可变文件,Python/JS 每套 tempfile.mkdtemp；浏览器 artifacts 文件名按套件前缀区分；配对实验无文件覆盖,resource-matrix + pairs,8,PASS,M4A1_TEST_RESOURCE_MATRIX.csv；M4A1_PAIR_EVIDENCE.csv
+M4A1-ISO-03,isolation,浏览器上下文/SW/IndexedDB/localStorage 不互相污染,每套独立 chromium.launch + BrowserContext；origin=127.0.0.1:<ephemeral> 隔离持久化域；配对证据断言一致,browser suites,8,PASS,pairs/*.json
+M4A1-ISO-04,isolation,构建/静态页/案例重跑等写文件测试保持独占或在独立临时工作树运行,R4 案例重跑改为 --out-dir 临时目录并断言仓库 JSON/CSV 零污染；R5/R6 已同构；write/gate 套件加入 EXPLICIT_SERIAL,robot-motion-control-content + test50 P19-P20,3,PASS,robot-motion-control-content.spec.js；test50
+M4A1-ISO-05,isolation,超时/异常退出/Ctrl+C 与进程树清理机制保留,test47 18/18、test50 P13-P16/P19-P20 仍通过；并行/串行全量 timeouts 空、interrupted=false,runner-infrastructure + parallel-scheduler,45,PASS,performance/full-serial.json；performance/full-parallel.json
+M4A1-ISO-06,isolation,完成后无未关闭服务器/浏览器/孤儿进程，无生产文件变化,全量后测试残留进程 0；git status 干净；R4 产物零变化；未修改页面/文章/论文/SPA/Pages/SW,post-run check,3,PASS,git status；tasklist/CimInstance 检查；报告第 6 节
+M4A1-PAIR-01,parallel_pairs,精确配对 search-discovery+search-best-match：串行对照 + 两次真实并行；断言一致/无冲突/重叠/正收益,python scripts/run_tests.py --only <pair> --workers 1/2 --skip-syntax ×3,search-discovery+search-best-match,3,PASS,M4A1_PAIR_EVIDENCE.csv；pairs/search-discovery+search-best-match-*
+M4A1-PAIR-02,parallel_pairs,精确配对 learning-connections+learning-progress：串行对照 + 两次真实并行；断言一致/无冲突/重叠/正收益,python scripts/run_tests.py --only <pair> --workers 1/2 --skip-syntax ×3,learning-connections+learning-progress,3,PASS,M4A1_PAIR_EVIDENCE.csv；pairs/learning-connections+learning-progress-*
+M4A1-PAIR-03,parallel_pairs,精确配对 ui-refresh+performance-accessibility：串行对照 + 两次真实并行；断言一致/无冲突/重叠/正收益,python scripts/run_tests.py --only <pair> --workers 1/2 --skip-syntax ×3,ui-refresh+performance-accessibility,3,PASS,M4A1_PAIR_EVIDENCE.csv；pairs/ui-refresh+performance-accessibility-*
+M4A1-PAIR-04,parallel_pairs,精确配对 tech-navigation+static-posts-seo：串行对照 + 两次真实并行；断言一致/无冲突/重叠/正收益,python scripts/run_tests.py --only <pair> --workers 1/2 --skip-syntax ×3,tech-navigation+static-posts-seo,3,PASS,M4A1_PAIR_EVIDENCE.csv；pairs/tech-navigation+static-posts-seo-*
+M4A1-FLAKY-01,flaky,复现 PR #64 的 tech-navigation 只读快照断言竞态,整改前测试文件顺序抽样首轮 5 次第 4 次失败（progress/updatedAt 在基线后写入）,tech-navigation,1,PASS,flaky/README.md
+M4A1-FLAKY-02,flaky,明确就绪条件/异步完成信号消除竞态，保留逐字节一致核心断言,等待 #readingProgress + 等待 scheduleProgress 完成信号 + 显式 await flushProgress；未删改断言、未加随机等待/重试,tech-navigation,1,PASS,tests/browser/tech-navigation.spec.js diff
+M4A1-FLAKY-03,flaky,整改后稳定性验证,串行 20/20 + 10/10 PASS，均为 75/75；配对串行/并行 3 次均 75/75,tech-navigation,30,PASS,flaky/post-fix-stress.log；pairs/tech-navigation+static-posts-seo-*
+M4A1-SCHED-01,scheduler,所有选中套件恰好执行一次；未许可套件不发生并行；--only/--group 不退化,test50 P1-P10（原有）+ 全量 108 套覆盖无重复缺失,parallel-scheduler,10,PASS,tests/test50_parallel_scheduler.py；full-parallel.json
+M4A1-SCHED-02,scheduler,独占串行屏障不被配对许可绕过且实际不重叠,test50 新增 P19/P20：fake-exclusive 即使存在相邻许可仍串行、计划/实际 overlap=0,parallel-scheduler,2,PASS,test50 27/27
+M4A1-SCHED-03,scheduler,显式端口冲突安全回退串行；失败/超时/中断清理与报告正确,test50 P11-P18 原有 + 新增 P21 真实 TEST_PORT 执行串行；P22 汇总/退出码；P23 报告互不覆盖,parallel-scheduler,13,PASS,test50 27/27
+M4A1-SCHED-04,scheduler,PASS/FAIL/SKIP/BLOCKED 汇总准确、退出码契约保持、并行报告互不覆盖,test47 既有契约 + test50 P4/P11/P12/P16/P22/P23,runner-infrastructure + parallel-scheduler,27,PASS,test50 27/27；test47 18/18
+M4A1-PERF-01,performance,同代码/同设备/同依赖：默认全量串行 --workers 1,"PASS 108/108 PASS, 0 FAIL, 0 SKIP, 0 BLOCKED; wall 1388.5s",full-serial,108,PASS,performance/full-serial.json
+M4A1-PERF-02,performance,同代码/同设备/同依赖：安全并行全量 --workers 2,"PASS 108/108 PASS, 0 FAIL, 0 SKIP, 0 BLOCKED; wall 1203.6s, 17 pairs, overlap 191.7s",full-parallel,108,PASS,performance/full-parallel.json
+M4A1-PERF-03,performance,性能对照指标：wall/累计/重叠/最慢15/峰值workers/配对数/回退原因/资源占用,wall 1388.5s→1203.6s（降低 13.3%）；累计 1384.8s→1391.5s；测试重叠 191.7s；峰值 workers=2；配对 17 组,perf-comparison,1,PASS,M4A1_PERF_COMPARISON.json
+M4A1-PERF-04,performance,两种模式套件覆盖与断言差异为零,coverage_same=True; missing=0; extra=0; assertion_differences=0,coverage/assertions,108,PASS,M4A1_PERF_COMPARISON.json comparison
+M4A1-PERF-05,performance,20%–30% 目标评估：不牺牲可靠性强行达标，如实分析瓶颈,实际降低 13.31%；20% 目标 未达成；详见报告瓶颈分析（浏览器独占/相邻精确配对约束/长套件无法跨屏障配对）,target-analysis,1,PASS,报告第 8 节；M4A1_PERF_COMPARISON.json
+M4A1-M4A2-01,sharding,后续 M4A-2 分片候选方案与各分片预计耗时（仅提案，不实施）,"LPT 平衡 3/4 分片；expected max shard 3=461.6s, 4=346.2s",shard-proposal,4,PASS,M4A1_PERF_COMPARISON.json m4a2_shard_proposal；报告第 10 节
+M4A1-CI-01,ci,不修改 CI 为分片/矩阵；保留 push tests、PR tests、content-gate 三项正式门禁,git diff main...HEAD 不包含 .github/workflows；tests.yml/content-gate.yml 未改,workflows,3,PASS,git diff --name-only 39ce073..HEAD
+M4A1-CI-02,ci,不减少正式回归覆盖、不取消必要检查、不递增 SW 版本、不改页面/文章/论文/SPA/Pages,正式套件保持 108；仅测试基础设施与文档变更；sw.js/CACHE_VERSION 未变,scope-boundary,108,PASS,git diff --name-only 39ce073..HEAD
+M4A1-CI-03,ci,最终 SHA 由 CI 完成默认全量回归并等待三项检查完成；PR 自动创建且不自动合并,gh pr create；gh pr checks 等待三项成功；本地=远程且工作树干净,github-actions / pr,3,PASS,PR checks on final SHA（M4A1_PR_READY）
