@@ -86,7 +86,9 @@ jobs:
     name: test shard ${{ matrix.shard_id }}
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # 四分片单片段约 5-6 分钟；workflow_dispatch serial 回退模式该 job 跑完整
+    # 109 套（PR #65 基线 CI 约 20-23 分钟），因此保留 35 分钟上限避免误杀。
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
