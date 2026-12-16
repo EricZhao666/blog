@@ -1,12 +1,30 @@
 name: tests
 
-# Action 版本均为 Node.js 24 运行时（消除 "Node.js 20 is deprecated" 警告）。
-# 注意：这里升级的是 **Action 自身的运行时**，测试运行时仍是 Node.js 22 + Python 3.12。
-# 推送与 PR 都跑；也可在 Actions 页面手动触发
+# M4A-2：CI 四分片并行 + 统一汇总验收门禁。
+# 保留 push / pull_request / workflow_dispatch 触发方式与最小只读权限。
+# 保留既有总门禁检查名称 `node-22 / python-3.12`，由汇总 job 承担，
+# 避免无意破坏分支保护；分片 job 单独命名且 fail-fast 关闭以保留诊断结果。
+#
+# 身份/部分重跑契约：
+# - plan 生成权威分片计划并上传 `shard-plan-<run_id>-<run_attempt>`；
+# - 每个分片上传 `test-shard-<shard_id>-<run_id>-<run_attempt>`，报告内封签
+#   run_id / run_attempt / head_sha / plan_digest / registry_digest；
+# - 汇总只下载当前 run_id+run_attempt 的分片产物，并校验所有身份/覆盖/状态。
+#   旧执行代次的成功报告不会被本次失败覆盖，也不会被混用；若只重跑部分分片，
+#   当前代次会缺少未重跑分片的报告，汇总保守失败并要求全量重跑。
 on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: '回归模式：parallel=四分片（默认） / serial=完整串行回退'
+        required: false
+        default: 'parallel'
+        type: choice
+        options:
+          - parallel
+          - serial
 
 # 最小权限：只需要读仓库内容（不发布、不写 PR、用不到任何 Secrets）
 permissions:
@@ -18,13 +36,62 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: node-22 / python-3.12
-    # 固定 ubuntu-24.04：ubuntu-latest 已切至 26.04 (resolute)，其 packages.microsoft.com 源返回 403 Forbidden
+  plan:
+    name: shard plan
     runs-on: ubuntu-24.04
-    # 103 套全量（含真实 Chromium）在 GitHub 托管机上接近 20 分钟；
-    # 原 20 分钟上限会在最后 1–2 套被平台取消，留出稳定余量。
-    timeout-minutes: 25
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+      shard_count: ${{ steps.plan.outputs.shard_count }}
+      plan_digest: ${{ steps.plan.outputs.plan_digest }}
+      registry_count: ${{ steps.plan.outputs.registry_count }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 生成并校验分片计划
+        id: plan
+        env:
+          REQUESTED_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          MODE="${REQUESTED_MODE:-parallel}"
+          if [ "$MODE" != "parallel" ] && [ "$MODE" != "serial" ]; then
+            echo "非法回归模式: $MODE" >&2
+            exit 2
+          fi
+          python scripts/ci_shard_plan.py --mode "$MODE" --shards 4 \
+            --out shard-plan.json --matrix-out matrix.json
+          python scripts/ci_shard_gate.py verify-plan --plan shard-plan.json --expected-mode "$MODE"
+          echo "matrix=$(python -c "import json; print(json.dumps(json.load(open('matrix.json')), separators=(',', ':')))")" >> "$GITHUB_OUTPUT"
+          python -c "import json; p=json.load(open('shard-plan.json')); print('mode=' + p['mode']); print('shard_count=' + str(p['shard_count'])); print('plan_digest=' + p['plan_digest']); print('registry_count=' + str(p['registry_count']))" >> "$GITHUB_OUTPUT"
+
+      - name: 上传分片计划
+        uses: actions/upload-artifact@v6
+        with:
+          name: shard-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            shard-plan.json
+            matrix.json
+          retention-days: 14
+          if-no-files-found: error
+
+  shard:
+    name: test shard ${{ matrix.shard_id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    # 四分片单片段约 5-6 分钟；workflow_dispatch serial 回退模式该 job 跑完整
+    # 109 套（PR #65 基线 CI 约 20-23 分钟），因此保留 35 分钟上限避免误杀。
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
 
     steps:
       - name: 检出代码
@@ -58,20 +125,97 @@ jobs:
           python --version
           echo "TZ=$(date +%Z)  $(date -Iseconds)"
 
-      # 统一入口默认运行全部已注册套件，包含 R3 浏览器专项。
-      # 退出码 0=通过 1=失败 2=环境阻塞，非 0 都会让 job 失败
-      - name: 运行测试
+      - name: 下载分片计划
+        uses: actions/download-artifact@v6
+        with:
+          name: shard-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-artifacts
+
+      # 复用既有 runner，初始只用 --workers 1（不叠加未在 CI 实测的单机并行）；
+      # 退出码 0=通过 1=失败 2=环境阻塞；非 0 使分片 job 失败，但仍执行后续封签/上传。
+      - name: 运行分片测试
         env:
           PW_CHANNEL: chromium
-        run: python scripts/run_tests.py --report tests/reports/last-run.md --json tests/reports/last-run.json
+        run: |
+          python scripts/ci_shard_gate.py run-shard \
+            --plan ci-artifacts/shard-plan.json \
+            --shard-id ${{ matrix.shard_id }} \
+            --raw-json tests/reports/shard-${{ matrix.shard_id }}.raw.json \
+            --raw-md tests/reports/shard-${{ matrix.shard_id }}.raw.md \
+            --out-dir ci-artifacts/shard-${{ matrix.shard_id }} \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --head-sha "$GITHUB_SHA"
 
-      - name: 上传测试报告
+      - name: 上传分片产物
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: test-report
+          name: test-shard-${{ matrix.shard_id }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            ci-artifacts/shard-${{ matrix.shard_id }}/
             tests/reports/
             tests/browser/artifacts/
+          retention-days: 14
+          if-no-files-found: warn
+
+  summary:
+    name: node-22 / python-3.12
+    needs: [plan, shard]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 下载分片计划
+        if: needs.plan.result == 'success'
+        uses: actions/download-artifact@v6
+        with:
+          name: shard-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-artifacts
+        # 仅让汇总仍能执行并输出失败原因；是否放行完全由 aggregate 门禁决定。
+        continue-on-error: true
+
+      - name: 下载当前执行代次的分片报告
+        if: needs.plan.result == 'success'
+        uses: actions/download-artifact@v6
+        with:
+          pattern: test-shard-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: downloaded-shards
+          merge-multiple: false
+        # 缺失分片报告时仍运行 aggregate，由门禁显式失败并输出原因。
+        continue-on-error: true
+
+      - name: 统一汇总验收
+        env:
+          PW_CHANNEL: chromium
+        run: |
+          python scripts/ci_shard_gate.py aggregate \
+            --plan ci-artifacts/shard-plan.json \
+            --reports-dir downloaded-shards \
+            --out-json tests/reports/last-run.json \
+            --out-md tests/reports/last-run.md \
+            --expected-run-id "$GITHUB_RUN_ID" \
+            --expected-run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --expected-sha "$GITHUB_SHA" \
+            --shard-jobs-status "${{ needs.shard.result }}" \
+            --plan-job-status "${{ needs.plan.result }}"
+
+      - name: 上传汇总测试报告
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            tests/reports/last-run.md
+            tests/reports/last-run.json
           retention-days: 14
           if-no-files-found: warn

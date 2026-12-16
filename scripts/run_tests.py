@@ -391,6 +391,8 @@ TESTS = [
      'desc': 'M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）'},
     {'name': 'static-posts-seo', 'file': 'tests/browser/static-posts-seo.spec.js', 'kind': 'browser',
      'desc': 'M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）'},
+    {'name': 'ci-shard-gate', 'file': 'tests/test67_ci_shard_gate.py', 'kind': 'python',
+     'desc': 'M4A-2：CI 四分片计划/LPT 均衡/封签身份契约/统一汇总门禁与负向回归'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

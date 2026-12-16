@@ -1,0 +1,43 @@
+﻿PASS P1 四分片计划校验通过且覆盖全集每套一次 ([])
+PASS P2 计划完全确定（重复生成字节/摘要一致）
+PASS P3 分片内保持注册顺序
+PASS P4 LPT 负载均衡：最大最小差 <= 最大单套耗时 ([50.0, 50.0, 50.0, 50.0])
+PASS P5 缺失历史耗时的套件使用明确保守估计并标注来源 (conservative_python_30s)
+PASS P6 新增套件自动纳入计划且每套恰好一次 (9)
+PASS P7 删除/重命名套件自动收敛：旧耗时忽略、新套件保守估计 (['old_name'])
+PASS P8 serial 回退计划为单分片且保持全集注册顺序
+PASS P9 计划生成拒绝注册表重复套件
+PASS P10 计划遗漏套件直接失败 (['计划遗漏套件: a'])
+PASS P11 计划未知套件直接失败 (['计划包含未知套件: ghost'])
+PASS P12 计划跨分片重复套件直接失败 (['套件跨分片重复: b（shard 0 与 shard 1）'])
+PASS P13 计划摘要/顺序被篡改直接失败 (['分片 1 未按注册顺序排序', 'plan_digest 校验失败'])
+PASS A1 正常四分片完整汇总 PASS 且退出码 0 ([])
+PASS A2 汇总输出兼容既有 JSON/Markdown 消费者字段
+PASS A3 汇总报告不覆盖各分片原始证据（文件哈希不变且写到独立输出）
+PASS A4 汇总保留各分片元数据与跨分片 wall 统计
+PASS A5 串行与分片套件覆盖、可核实断言计数一致且 None 不被伪造 (({'c1': [3, 3, 0], 'c2': None, 'c3': [3, 3, 0], 'c4': [3, 3, 0]}, {'c1': [3, 3, 0], 'c2': None, 'c3': [3, 3, 0], 'c4': [3, 3, 0]}))
+PASS A6 分片报告缺失直接失败 ((1, ['缺少分片 0 的报告（当前 run_attempt 可能为部分重跑；请全量重跑）', '实际执行套件遗漏: a']))
+PASS A7 分片报告损坏 JSON 直接失败 ((1, ['分片报告损坏/非法 JSON: C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4jt6xua\\corrupt\\reports\\test-shard-0-100-1\\shard-report.json (Expecting property name enclosed in double quotes: line 1 column 2 (char 1))', '缺)
+PASS A8 分片报告结构不合法直接失败 ((1, ['分片报告结构不合法 C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4jt6xua\\badstruct\\reports\\test-shard-0-100-1\\shard-report.json: schema_version 不匹配', '分片报告结构不合法 C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4j)
+PASS A9 同一分片重复报告直接失败 ((1, ['分片报告重复（同一分片多个报告）: shard 0 @ C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4jt6xua\\dupreport\\reports\\dup\\shard-report.json 与 C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4jt6xua\\dupreport\\reports\\t)
+PASS A10 分片报告来自错误提交直接失败 ((1, ['分片 0 报告提交不一致: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb != aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '分片 1 报告提交不一致: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb != aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '分片 2 报告提交不)
+PASS A11 旧 run_attempt 成功报告被拒绝（部分重跑保守失败） ((1, ['分片 0 报告 run_attempt 过期/不兼容: 1 != 2（如为部分重跑请执行全量重跑）', '分片 1 报告 run_attempt 过期/不兼容: 1 != 2（如为部分重跑请执行全量重跑）', '分片 2 报告 run_attempt 过期/不兼容: 1 != 2（如为部分重跑请执行全量重跑）']))
+PASS A12 错误 run_id 报告被拒绝 ((1, ['分片 0 报告 run_id 与当前工作流不一致: 99 != 100', '分片 1 报告 run_id 与当前工作流不一致: 99 != 100', '分片 2 报告 run_id 与当前工作流不一致: 99 != 100']))
+PASS A13 报告声称全部 PASS 但分片 job 失败仍失败 ((1, ['分片 job 未全部成功: failure']))
+PASS A14 分片返回 FAIL 汇总失败 ((1, ["分片 0 runner 结论非 PASS: 'FAIL'", '分片 0 存在 FAIL/SKIP: fail=1 skip=0', '分片 0 PASS 数量不等于分片套件数: 0/1']))
+PASS A15 分片返回 SKIP/中断汇总失败 ((1, ["分片 0 runner 结论非 PASS: 'INTERRUPTED'", '分片 0 存在中断', '分片 0 存在 FAIL/SKIP: fail=0 skip=1']))
+PASS A16 分片返回 BLOCKED 汇总失败 ((1, ["分片 0 runner 结论非 PASS: 'BLOCKED'", '分片 0 存在 BLOCKED', '分片 0 PASS 数量不等于分片套件数: 0/1']))
+PASS A17 分片超时汇总失败 ((1, ["分片 0 runner 结论非 PASS: 'FAIL'", "分片 0 存在超时: [{'name': 'a', 'reason': 'timeout'}]", '分片 0 存在 FAIL/SKIP: fail=1 skip=0']))
+PASS A18 数量正确但实际套件 ID 重复/遗漏仍失败 ((1, ["分片 0 实际执行套件 ID 重复: ['a', 'a']", "分片 0 实际套件集合与计划不一致: 计划=['a', 'c'] 实际=['a', 'a']", '分片 0 selection 与计划不一致']))
+PASS A19 计划 job 失败仍输出失败汇总报告 (['计划 job 未成功: failure', '分片报告目录缺失: C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4jt6xua\\planfail\\none（部分重跑会缺少当前执行代次报告；请执行全量重跑）', '缺少分片 0 的报告（当前 run_attempt 可能为部分重跑；请全量重跑）'])
+PASS A20 计划文件缺失时安全失败且不崩溃 (['分片计划不可读取: 分片计划文件缺失: C:\\Users\\13392\\AppData\\Local\\Temp\\m4a2_gate_x4jt6xua\\planfail\\does-not-exist.json'])
+PASS A21 计划与当前注册表不一致时汇总失败（新增套件未纳入） (['分片计划无效: 计划遗漏套件: extra', '分片计划无效: registry_digest 与当前正式注册表不一致', '分片计划无效: registry_count 与当前注册表数量不一致'])
+PASS A22 workflow 保留 push/pull_request/workflow_dispatch 与只读权限
+PASS A23 workflow 四分片矩阵 fail-fast=false 且复用 runner --workers 1
+PASS A24 workflow 保留 node-22 / python-3.12 总门禁名称且由汇总 job 承担
+PASS A25 分片产物名称唯一（含 shard_id/run_id/run_attempt）且独立上传
+PASS A26 workflow 提供 workflow_dispatch 串行回退模式且使用同一汇总门禁
+PASS A27 workflow 保持 Node22/Python3.12/Ubuntu24.04/npm ci/Playwright Chromium 锁定
+PASS A28 workflow 不掩盖测试失败（测试/门禁步骤无 continue-on-error）
+
+共 41 项，PASS 41，FAIL 0

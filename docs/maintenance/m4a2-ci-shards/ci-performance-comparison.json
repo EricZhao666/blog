@@ -1,0 +1,2528 @@
+{
+  "generated_at": "2026-12-16 15:05:37",
+  "code_commit": "9c62b4929cfe3f903b99c41a67364e8cd7332fad",
+  "deliverable_scope": "M4A-2 CI four-shard parallelization and unified gate",
+  "baseline": {
+    "source": "PR #65 merged baseline fce28a1 + M4A-1 local performance",
+    "m4a1_local_serial_wall_s": 1388.469,
+    "m4a1_local_parallel_2workers_wall_s": 1203.64,
+    "pr65_pr_run": {
+      "run_id": 49722010682,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49722010682",
+      "event": "pull_request",
+      "head_branch": "perf/test-runner-safe-parallel",
+      "head_sha": "fce28a1e87ffb0a7fd0dce2373e85cae6600109f",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T04:54:34Z",
+      "updated_at": "2026-12-16T05:14:44Z",
+      "workflow_wall_seconds": 1210.0,
+      "first_job_queue_seconds": 3.0,
+      "total_job_seconds": 1206.0,
+      "total_runner_minutes": 20.1,
+      "jobs": [
+        {
+          "name": "node-22 / python-3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T04:54:35Z",
+          "started_at": "2026-12-16T04:54:37Z",
+          "completed_at": "2026-12-16T05:14:43Z",
+          "queue_seconds": 2.0,
+          "duration_s": 1206.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:38Z",
+              "completed_at": "2026-12-16T04:54:40Z"
+            },
+            "检出代码": {
+              "duration_s": 7.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:40Z",
+              "completed_at": "2026-12-16T04:54:47Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 4.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:47Z",
+              "completed_at": "2026-12-16T04:54:51Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:51Z",
+              "completed_at": "2026-12-16T04:54:51Z"
+            },
+            "安装依赖": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:51Z",
+              "completed_at": "2026-12-16T04:54:54Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 42.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:54Z",
+              "completed_at": "2026-12-16T04:55:36Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:55:36Z",
+              "completed_at": "2026-12-16T04:55:36Z"
+            },
+            "运行测试": {
+              "duration_s": 1144.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:55:36Z",
+              "completed_at": "2026-12-16T05:14:40Z"
+            },
+            "上传测试报告": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:14:40Z",
+              "completed_at": "2026-12-16T05:14:41Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:14:41Z",
+              "completed_at": "2026-12-16T05:14:42Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:14:42Z",
+              "completed_at": "2026-12-16T05:14:42Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:14:42Z",
+              "completed_at": "2026-12-16T05:14:42Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:14:42Z",
+              "completed_at": "2026-12-16T05:14:42Z"
+            }
+          }
+        }
+      ]
+    },
+    "pr65_push_run": {
+      "run_id": 49721988626,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49721988626",
+      "event": "push",
+      "head_branch": "perf/test-runner-safe-parallel",
+      "head_sha": "fce28a1e87ffb0a7fd0dce2373e85cae6600109f",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T04:54:24Z",
+      "updated_at": "2026-12-16T05:17:06Z",
+      "workflow_wall_seconds": 1362.0,
+      "first_job_queue_seconds": 3.0,
+      "total_job_seconds": 1358.0,
+      "total_runner_minutes": 22.63,
+      "jobs": [
+        {
+          "name": "node-22 / python-3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T04:54:25Z",
+          "started_at": "2026-12-16T04:54:27Z",
+          "completed_at": "2026-12-16T05:17:05Z",
+          "queue_seconds": 2.0,
+          "duration_s": 1358.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:28Z",
+              "completed_at": "2026-12-16T04:54:29Z"
+            },
+            "检出代码": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:29Z",
+              "completed_at": "2026-12-16T04:54:31Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 4.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:31Z",
+              "completed_at": "2026-12-16T04:54:35Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:35Z",
+              "completed_at": "2026-12-16T04:54:35Z"
+            },
+            "安装依赖": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:35Z",
+              "completed_at": "2026-12-16T04:54:37Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 24.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:54:37Z",
+              "completed_at": "2026-12-16T04:55:01Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:55:01Z",
+              "completed_at": "2026-12-16T04:55:01Z"
+            },
+            "运行测试": {
+              "duration_s": 1321.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T04:55:01Z",
+              "completed_at": "2026-12-16T05:17:02Z"
+            },
+            "上传测试报告": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:17:02Z",
+              "completed_at": "2026-12-16T05:17:03Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:17:03Z",
+              "completed_at": "2026-12-16T05:17:04Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:17:04Z",
+              "completed_at": "2026-12-16T05:17:04Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:17:04Z",
+              "completed_at": "2026-12-16T05:17:04Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T05:17:04Z",
+              "completed_at": "2026-12-16T05:17:04Z"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "new_ci": {
+    "pr_run_49735483782": {
+      "run_id": 49735483782,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49735483782",
+      "event": "pull_request",
+      "head_branch": "perf/ci-sharded-regression",
+      "head_sha": "9c62b4929cfe3f903b99c41a67364e8cd7332fad",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T06:30:45Z",
+      "updated_at": "2026-12-16T06:37:26Z",
+      "workflow_wall_seconds": 401.0,
+      "first_job_queue_seconds": 2.0,
+      "total_job_seconds": 1394.0,
+      "total_runner_minutes": 23.23,
+      "jobs": [
+        {
+          "name": "shard plan",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:45Z",
+          "started_at": "2026-12-16T06:30:47Z",
+          "completed_at": "2026-12-16T06:30:53Z",
+          "queue_seconds": 2.0,
+          "duration_s": 6.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:48Z",
+              "completed_at": "2026-12-16T06:30:48Z"
+            },
+            "检出代码": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:48Z",
+              "completed_at": "2026-12-16T06:30:51Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:51Z",
+              "completed_at": "2026-12-16T06:30:51Z"
+            },
+            "生成并校验分片计划": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:51Z",
+              "completed_at": "2026-12-16T06:30:51Z"
+            },
+            "上传分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:51Z",
+              "completed_at": "2026-12-16T06:30:52Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:52Z",
+              "completed_at": "2026-12-16T06:30:52Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:52Z",
+              "completed_at": "2026-12-16T06:30:52Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:52Z",
+              "completed_at": "2026-12-16T06:30:52Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:54Z",
+          "started_at": "2026-12-16T06:30:55Z",
+          "completed_at": "2026-12-16T06:36:37Z",
+          "queue_seconds": 1.0,
+          "duration_s": 342.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:56Z",
+              "completed_at": "2026-12-16T06:30:59Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:59Z",
+              "completed_at": "2026-12-16T06:31:04Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 6.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:04Z",
+              "completed_at": "2026-12-16T06:31:10Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:10Z",
+              "completed_at": "2026-12-16T06:31:11Z"
+            },
+            "安装依赖": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:11Z",
+              "completed_at": "2026-12-16T06:31:14Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 37.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:14Z",
+              "completed_at": "2026-12-16T06:31:51Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:51Z",
+              "completed_at": "2026-12-16T06:31:51Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:51Z",
+              "completed_at": "2026-12-16T06:31:52Z"
+            },
+            "运行分片测试": {
+              "duration_s": 282.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:52Z",
+              "completed_at": "2026-12-16T06:36:34Z"
+            },
+            "上传分片产物": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:34Z",
+              "completed_at": "2026-12-16T06:36:35Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:35Z",
+              "completed_at": "2026-12-16T06:36:35Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:35Z",
+              "completed_at": "2026-12-16T06:36:36Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:36Z",
+              "completed_at": "2026-12-16T06:36:36Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:36Z",
+              "completed_at": "2026-12-16T06:36:36Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:54Z",
+          "started_at": "2026-12-16T06:30:56Z",
+          "completed_at": "2026-12-16T06:36:06Z",
+          "queue_seconds": 2.0,
+          "duration_s": 310.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:56Z",
+              "completed_at": "2026-12-16T06:30:58Z"
+            },
+            "检出代码": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:58Z",
+              "completed_at": "2026-12-16T06:31:00Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:00Z",
+              "completed_at": "2026-12-16T06:31:01Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:01Z",
+              "completed_at": "2026-12-16T06:31:01Z"
+            },
+            "安装依赖": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:01Z",
+              "completed_at": "2026-12-16T06:31:02Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 17.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:02Z",
+              "completed_at": "2026-12-16T06:31:19Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:19Z",
+              "completed_at": "2026-12-16T06:31:19Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:19Z",
+              "completed_at": "2026-12-16T06:31:20Z"
+            },
+            "运行分片测试": {
+              "duration_s": 282.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:20Z",
+              "completed_at": "2026-12-16T06:36:02Z"
+            },
+            "上传分片产物": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:02Z",
+              "completed_at": "2026-12-16T06:36:03Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:03Z",
+              "completed_at": "2026-12-16T06:36:03Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:03Z",
+              "completed_at": "2026-12-16T06:36:04Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:04Z",
+              "completed_at": "2026-12-16T06:36:04Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:04Z",
+              "completed_at": "2026-12-16T06:36:04Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:54Z",
+          "started_at": "2026-12-16T06:30:56Z",
+          "completed_at": "2026-12-16T06:37:06Z",
+          "queue_seconds": 2.0,
+          "duration_s": 370.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:57Z",
+              "completed_at": "2026-12-16T06:31:00Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:00Z",
+              "completed_at": "2026-12-16T06:31:05Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 7.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:05Z",
+              "completed_at": "2026-12-16T06:31:12Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:12Z",
+              "completed_at": "2026-12-16T06:31:13Z"
+            },
+            "安装依赖": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:13Z",
+              "completed_at": "2026-12-16T06:31:15Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 44.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:15Z",
+              "completed_at": "2026-12-16T06:31:59Z"
+            },
+            "运行时版本": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:59Z",
+              "completed_at": "2026-12-16T06:32:00Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:32:00Z",
+              "completed_at": "2026-12-16T06:32:01Z"
+            },
+            "运行分片测试": {
+              "duration_s": 300.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:32:01Z",
+              "completed_at": "2026-12-16T06:37:01Z"
+            },
+            "上传分片产物": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:01Z",
+              "completed_at": "2026-12-16T06:37:02Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:02Z",
+              "completed_at": "2026-12-16T06:37:02Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:02Z",
+              "completed_at": "2026-12-16T06:37:03Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:03Z",
+              "completed_at": "2026-12-16T06:37:03Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:03Z",
+              "completed_at": "2026-12-16T06:37:03Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:54Z",
+          "started_at": "2026-12-16T06:30:57Z",
+          "completed_at": "2026-12-16T06:36:45Z",
+          "queue_seconds": 3.0,
+          "duration_s": 348.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:58Z",
+              "completed_at": "2026-12-16T06:31:00Z"
+            },
+            "检出代码": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:00Z",
+              "completed_at": "2026-12-16T06:31:03Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:03Z",
+              "completed_at": "2026-12-16T06:31:08Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:08Z",
+              "completed_at": "2026-12-16T06:31:09Z"
+            },
+            "安装依赖": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:09Z",
+              "completed_at": "2026-12-16T06:31:11Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 33.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:11Z",
+              "completed_at": "2026-12-16T06:31:44Z"
+            },
+            "运行时版本": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:44Z",
+              "completed_at": "2026-12-16T06:31:45Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:45Z",
+              "completed_at": "2026-12-16T06:31:46Z"
+            },
+            "运行分片测试": {
+              "duration_s": 293.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:46Z",
+              "completed_at": "2026-12-16T06:36:39Z"
+            },
+            "上传分片产物": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:39Z",
+              "completed_at": "2026-12-16T06:36:41Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:41Z",
+              "completed_at": "2026-12-16T06:36:41Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:41Z",
+              "completed_at": "2026-12-16T06:36:41Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:41Z",
+              "completed_at": "2026-12-16T06:36:41Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:41Z",
+              "completed_at": "2026-12-16T06:36:41Z"
+            }
+          }
+        },
+        {
+          "name": "node-22 / python-3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:37:06Z",
+          "started_at": "2026-12-16T06:37:08Z",
+          "completed_at": "2026-12-16T06:37:26Z",
+          "queue_seconds": 2.0,
+          "duration_s": 18.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:09Z",
+              "completed_at": "2026-12-16T06:37:11Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:11Z",
+              "completed_at": "2026-12-16T06:37:16Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:16Z",
+              "completed_at": "2026-12-16T06:37:16Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:16Z",
+              "completed_at": "2026-12-16T06:37:17Z"
+            },
+            "下载当前执行代次的分片报告": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:17Z",
+              "completed_at": "2026-12-16T06:37:19Z"
+            },
+            "统一汇总验收": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:19Z",
+              "completed_at": "2026-12-16T06:37:20Z"
+            },
+            "上传汇总测试报告": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:20Z",
+              "completed_at": "2026-12-16T06:37:22Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:22Z",
+              "completed_at": "2026-12-16T06:37:22Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:22Z",
+              "completed_at": "2026-12-16T06:37:22Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:22Z",
+              "completed_at": "2026-12-16T06:37:22Z"
+            }
+          }
+        }
+      ],
+      "plan_job": {
+        "name": "shard plan",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T06:30:45Z",
+        "started_at": "2026-12-16T06:30:47Z",
+        "completed_at": "2026-12-16T06:30:53Z",
+        "queue_seconds": 2.0,
+        "duration_s": 6.0,
+        "steps": {
+          "Set up job": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:48Z",
+            "completed_at": "2026-12-16T06:30:48Z"
+          },
+          "检出代码": {
+            "duration_s": 3.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:48Z",
+            "completed_at": "2026-12-16T06:30:51Z"
+          },
+          "安装 Python 3.12": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:51Z",
+            "completed_at": "2026-12-16T06:30:51Z"
+          },
+          "生成并校验分片计划": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:51Z",
+            "completed_at": "2026-12-16T06:30:51Z"
+          },
+          "上传分片计划": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:51Z",
+            "completed_at": "2026-12-16T06:30:52Z"
+          },
+          "Post 安装 Python 3.12": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:52Z",
+            "completed_at": "2026-12-16T06:30:52Z"
+          },
+          "Post 检出代码": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:52Z",
+            "completed_at": "2026-12-16T06:30:52Z"
+          },
+          "Complete job": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:52Z",
+            "completed_at": "2026-12-16T06:30:52Z"
+          }
+        }
+      },
+      "summary_job": {
+        "name": "node-22 / python-3.12",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T06:37:06Z",
+        "started_at": "2026-12-16T06:37:08Z",
+        "completed_at": "2026-12-16T06:37:26Z",
+        "queue_seconds": 2.0,
+        "duration_s": 18.0,
+        "steps": {
+          "Set up job": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:09Z",
+            "completed_at": "2026-12-16T06:37:11Z"
+          },
+          "检出代码": {
+            "duration_s": 5.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:11Z",
+            "completed_at": "2026-12-16T06:37:16Z"
+          },
+          "安装 Python 3.12": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:16Z",
+            "completed_at": "2026-12-16T06:37:16Z"
+          },
+          "下载分片计划": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:16Z",
+            "completed_at": "2026-12-16T06:37:17Z"
+          },
+          "下载当前执行代次的分片报告": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:17Z",
+            "completed_at": "2026-12-16T06:37:19Z"
+          },
+          "统一汇总验收": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:19Z",
+            "completed_at": "2026-12-16T06:37:20Z"
+          },
+          "上传汇总测试报告": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:20Z",
+            "completed_at": "2026-12-16T06:37:22Z"
+          },
+          "Post 安装 Python 3.12": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:22Z",
+            "completed_at": "2026-12-16T06:37:22Z"
+          },
+          "Post 检出代码": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:22Z",
+            "completed_at": "2026-12-16T06:37:22Z"
+          },
+          "Complete job": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:22Z",
+            "completed_at": "2026-12-16T06:37:22Z"
+          }
+        }
+      },
+      "shards": [
+        {
+          "shard_id": 0,
+          "job_duration_s": 310.0,
+          "queue_s": 2.0,
+          "steps": {
+            "检出代码": 2.0,
+            "安装 Node.js 22": 1.0,
+            "安装 Python 3.12": 0.0,
+            "安装依赖": 1.0,
+            "安装 Chromium": 17.0,
+            "运行时版本": 0.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 282.0,
+            "上传分片产物": 1.0
+          },
+          "runner_test_wall_s": 281.803,
+          "result": "success",
+          "suite_count": 27,
+          "planned_estimated_s": 353.686
+        },
+        {
+          "shard_id": 1,
+          "job_duration_s": 342.0,
+          "queue_s": 1.0,
+          "steps": {
+            "检出代码": 5.0,
+            "安装 Node.js 22": 6.0,
+            "安装 Python 3.12": 1.0,
+            "安装依赖": 3.0,
+            "安装 Chromium": 37.0,
+            "运行时版本": 0.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 282.0,
+            "上传分片产物": 1.0
+          },
+          "runner_test_wall_s": 280.755,
+          "result": "success",
+          "suite_count": 26,
+          "planned_estimated_s": 353.706
+        },
+        {
+          "shard_id": 2,
+          "job_duration_s": 370.0,
+          "queue_s": 2.0,
+          "steps": {
+            "检出代码": 5.0,
+            "安装 Node.js 22": 7.0,
+            "安装 Python 3.12": 1.0,
+            "安装依赖": 2.0,
+            "安装 Chromium": 44.0,
+            "运行时版本": 1.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 300.0,
+            "上传分片产物": 1.0
+          },
+          "runner_test_wall_s": 298.256,
+          "result": "success",
+          "suite_count": 28,
+          "planned_estimated_s": 353.72
+        },
+        {
+          "shard_id": 3,
+          "job_duration_s": 348.0,
+          "queue_s": 3.0,
+          "steps": {
+            "检出代码": 3.0,
+            "安装 Node.js 22": 5.0,
+            "安装 Python 3.12": 1.0,
+            "安装依赖": 2.0,
+            "安装 Chromium": 33.0,
+            "运行时版本": 1.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 293.0,
+            "上传分片产物": 2.0
+          },
+          "runner_test_wall_s": 292.638,
+          "result": "success",
+          "suite_count": 28,
+          "planned_estimated_s": 353.684
+        }
+      ],
+      "shard_balance": {
+        "min_s": 280.8,
+        "max_s": 298.3,
+        "avg_s": 288.4,
+        "spread_s": 17.5,
+        "spread_pct_of_avg": 6.1,
+        "max_minus_avg_pct": 3.4,
+        "max_min_ratio": 1.062
+      },
+      "aggregate_report": {
+        "verdict": "PASS",
+        "pass": 109,
+        "fail": 0,
+        "skip": 0,
+        "blocked_total": 0,
+        "total_suites": 109,
+        "suite_count": 109,
+        "shard_count": 4,
+        "execution_mode": "sharded",
+        "summed_suite_seconds": 1146.614,
+        "test_wall_seconds": 1146.64,
+        "shard_wall_sum_seconds": 1153.452,
+        "shard_wall_max_seconds": 298.256,
+        "shard_wall_avg_seconds": 288.363,
+        "gate_ok": true,
+        "gate_checks": {
+          "plan_job_success": true,
+          "all_shard_jobs_success": true,
+          "workflow_identity_present": true,
+          "plan_valid": true,
+          "shard_job_status_success": true,
+          "reports_structurally_valid": true,
+          "report_identity_valid": true,
+          "suite_set_matches_registry": true,
+          "each_suite_once": true,
+          "all_shards_present": true,
+          "reports_identity_match": true,
+          "no_duplicate_suite_ids": true,
+          "all_suites_pass": true
+        },
+        "assertion_counts": {
+          "audit": null,
+          "test6": null,
+          "test7": null,
+          "test8": null,
+          "test9": null,
+          "test10": null,
+          "test11": null,
+          "test12": [
+            25,
+            25,
+            0
+          ],
+          "test13": [
+            40,
+            40,
+            0
+          ],
+          "test14": null,
+          "test15": [
+            32,
+            32,
+            0
+          ],
+          "test16": [
+            20,
+            20,
+            0
+          ],
+          "test17": [
+            11,
+            11,
+            0
+          ],
+          "test18": [
+            18,
+            18,
+            0
+          ],
+          "split-check": null,
+          "test19": [
+            36,
+            36,
+            0
+          ],
+          "test20": [
+            24,
+            24,
+            0
+          ],
+          "test21": [
+            42,
+            42,
+            0
+          ],
+          "test22": [
+            22,
+            22,
+            0
+          ],
+          "test23": [
+            48,
+            48,
+            0
+          ],
+          "test24": [
+            22,
+            22,
+            0
+          ],
+          "test25": [
+            17,
+            17,
+            0
+          ],
+          "test26": [
+            32,
+            32,
+            0
+          ],
+          "test27": [
+            23,
+            23,
+            0
+          ],
+          "test28": [
+            19,
+            19,
+            0
+          ],
+          "test29": [
+            18,
+            18,
+            0
+          ],
+          "test30": [
+            16,
+            16,
+            0
+          ],
+          "test31": [
+            56,
+            56,
+            0
+          ],
+          "test32": [
+            42,
+            42,
+            0
+          ],
+          "test33": [
+            95,
+            95,
+            0
+          ],
+          "test34": [
+            82,
+            82,
+            0
+          ],
+          "test35": [
+            78,
+            78,
+            0
+          ],
+          "test36": [
+            87,
+            87,
+            0
+          ],
+          "test37": [
+            66,
+            66,
+            0
+          ],
+          "test38": [
+            59,
+            59,
+            0
+          ],
+          "test39": [
+            37,
+            37,
+            0
+          ],
+          "test40": [
+            35,
+            35,
+            0
+          ],
+          "test41": [
+            44,
+            44,
+            0
+          ],
+          "test42": [
+            29,
+            29,
+            0
+          ],
+          "test43": [
+            40,
+            40,
+            0
+          ],
+          "test44": [
+            29,
+            29,
+            0
+          ],
+          "test45": [
+            74,
+            74,
+            0
+          ],
+          "inline-handlers": [
+            17,
+            17,
+            0
+          ],
+          "runner-infrastructure": [
+            18,
+            18,
+            0
+          ],
+          "port-isolation": [
+            12,
+            12,
+            0
+          ],
+          "build-lock": [
+            25,
+            25,
+            0
+          ],
+          "parallel-scheduler": [
+            27,
+            27,
+            0
+          ],
+          "knowledge-store": null,
+          "image-check": null,
+          "content-check": null,
+          "feed-check": null,
+          "static-posts-check": null,
+          "browser": [
+            37,
+            37,
+            0
+          ],
+          "sw-consistency": [
+            37,
+            37,
+            0
+          ],
+          "sw-upgrade": [
+            25,
+            25,
+            0
+          ],
+          "mobile-notes": [
+            224,
+            224,
+            0
+          ],
+          "course-seo": [
+            45,
+            45,
+            0
+          ],
+          "papers-deeplink": [
+            63,
+            63,
+            0
+          ],
+          "editor-ux": [
+            66,
+            66,
+            0
+          ],
+          "editor-history": [
+            39,
+            39,
+            0
+          ],
+          "search-ux": [
+            30,
+            30,
+            0
+          ],
+          "search-interaction": [
+            56,
+            56,
+            0
+          ],
+          "search-discovery": [
+            73,
+            73,
+            0
+          ],
+          "search-best-match": [
+            47,
+            47,
+            0
+          ],
+          "learning-connections": null,
+          "learning-progress": [
+            96,
+            96,
+            0
+          ],
+          "reading-experience": [
+            47,
+            47,
+            0
+          ],
+          "image-lightbox": [
+            34,
+            34,
+            0
+          ],
+          "ui-refresh": [
+            59,
+            59,
+            0
+          ],
+          "performance-accessibility": [
+            59,
+            59,
+            0
+          ],
+          "knowledge-center": null,
+          "related-content": null,
+          "related-reading": null,
+          "project-detail": null,
+          "knowledge-import": null,
+          "knowledge-management": null,
+          "learning-stats": null,
+          "learning-analytics": null,
+          "personalized-home": null,
+          "home-experience": null,
+          "robot-math": [
+            50,
+            50,
+            0
+          ],
+          "robot-kinematics": null,
+          "pid-math": null,
+          "pid-control": null,
+          "oee-math": null,
+          "oee-analysis": null,
+          "spc-math": null,
+          "spc-analysis": null,
+          "kalman-math": null,
+          "kalman-filter": null,
+          "path-planning-math": null,
+          "path-planning": null,
+          "motion-profile-math": null,
+          "motion-profile": null,
+          "agv-scheduling-math": null,
+          "agv-scheduling": null,
+          "hand-eye-calibration-math": [
+            64,
+            64,
+            0
+          ],
+          "hand-eye-calibration": null,
+          "content-links": null,
+          "knowledge-graph": null,
+          "graph-experience": null,
+          "robot-learning-content": [
+            65,
+            65,
+            0
+          ],
+          "robot-motion-control-content": [
+            61,
+            61,
+            0
+          ],
+          "robot-software-simulation-content": [
+            64,
+            64,
+            0
+          ],
+          "industrial-robotics-manufacturing-content": [
+            71,
+            71,
+            0
+          ],
+          "wikilink-version-consistency": [
+            17,
+            17,
+            0
+          ],
+          "tech-navigation": [
+            75,
+            75,
+            0
+          ],
+          "static-posts-seo": [
+            60,
+            60,
+            0
+          ],
+          "ci-shard-gate": [
+            41,
+            41,
+            0
+          ]
+        }
+      }
+    },
+    "push_run_49735476201": {
+      "run_id": 49735476201,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49735476201",
+      "event": "push",
+      "head_branch": "perf/ci-sharded-regression",
+      "head_sha": "9c62b4929cfe3f903b99c41a67364e8cd7332fad",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T06:30:42Z",
+      "updated_at": "2026-12-16T06:37:25Z",
+      "workflow_wall_seconds": 403.0,
+      "first_job_queue_seconds": 3.0,
+      "total_job_seconds": 1433.0,
+      "total_runner_minutes": 23.88,
+      "jobs": [
+        {
+          "name": "shard plan",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:43Z",
+          "started_at": "2026-12-16T06:30:45Z",
+          "completed_at": "2026-12-16T06:30:59Z",
+          "queue_seconds": 2.0,
+          "duration_s": 14.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:45Z",
+              "completed_at": "2026-12-16T06:30:48Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:48Z",
+              "completed_at": "2026-12-16T06:30:53Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:53Z",
+              "completed_at": "2026-12-16T06:30:54Z"
+            },
+            "生成并校验分片计划": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:54Z",
+              "completed_at": "2026-12-16T06:30:56Z"
+            },
+            "上传分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:56Z",
+              "completed_at": "2026-12-16T06:30:57Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:57Z",
+              "completed_at": "2026-12-16T06:30:57Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:57Z",
+              "completed_at": "2026-12-16T06:30:57Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:30:57Z",
+              "completed_at": "2026-12-16T06:30:57Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:59Z",
+          "started_at": "2026-12-16T06:31:01Z",
+          "completed_at": "2026-12-16T06:36:45Z",
+          "queue_seconds": 2.0,
+          "duration_s": 344.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:02Z",
+              "completed_at": "2026-12-16T06:31:04Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:04Z",
+              "completed_at": "2026-12-16T06:31:09Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:09Z",
+              "completed_at": "2026-12-16T06:31:12Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:12Z",
+              "completed_at": "2026-12-16T06:31:13Z"
+            },
+            "安装依赖": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:13Z",
+              "completed_at": "2026-12-16T06:31:15Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 38.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:15Z",
+              "completed_at": "2026-12-16T06:31:53Z"
+            },
+            "运行时版本": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:53Z",
+              "completed_at": "2026-12-16T06:31:54Z"
+            },
+            "下载分片计划": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:54Z",
+              "completed_at": "2026-12-16T06:31:54Z"
+            },
+            "运行分片测试": {
+              "duration_s": 287.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:54Z",
+              "completed_at": "2026-12-16T06:36:41Z"
+            },
+            "上传分片产物": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:41Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:43Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:43Z",
+              "completed_at": "2026-12-16T06:36:43Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 1",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:59Z",
+          "started_at": "2026-12-16T06:31:01Z",
+          "completed_at": "2026-12-16T06:36:44Z",
+          "queue_seconds": 2.0,
+          "duration_s": 343.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:02Z",
+              "completed_at": "2026-12-16T06:31:04Z"
+            },
+            "检出代码": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:04Z",
+              "completed_at": "2026-12-16T06:31:06Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:06Z",
+              "completed_at": "2026-12-16T06:31:08Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:08Z",
+              "completed_at": "2026-12-16T06:31:09Z"
+            },
+            "安装依赖": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:09Z",
+              "completed_at": "2026-12-16T06:31:10Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 22.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:10Z",
+              "completed_at": "2026-12-16T06:31:32Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:32Z",
+              "completed_at": "2026-12-16T06:31:32Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:32Z",
+              "completed_at": "2026-12-16T06:31:33Z"
+            },
+            "运行分片测试": {
+              "duration_s": 307.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:33Z",
+              "completed_at": "2026-12-16T06:36:40Z"
+            },
+            "上传分片产物": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:40Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:42Z",
+              "completed_at": "2026-12-16T06:36:42Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 2",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:59Z",
+          "started_at": "2026-12-16T06:31:01Z",
+          "completed_at": "2026-12-16T06:37:02Z",
+          "queue_seconds": 2.0,
+          "duration_s": 361.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:02Z",
+              "completed_at": "2026-12-16T06:31:05Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:05Z",
+              "completed_at": "2026-12-16T06:31:10Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 4.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:10Z",
+              "completed_at": "2026-12-16T06:31:14Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:14Z",
+              "completed_at": "2026-12-16T06:31:14Z"
+            },
+            "安装依赖": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:14Z",
+              "completed_at": "2026-12-16T06:31:17Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 42.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:17Z",
+              "completed_at": "2026-12-16T06:31:59Z"
+            },
+            "运行时版本": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:59Z",
+              "completed_at": "2026-12-16T06:32:00Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:32:00Z",
+              "completed_at": "2026-12-16T06:32:01Z"
+            },
+            "运行分片测试": {
+              "duration_s": 298.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:32:01Z",
+              "completed_at": "2026-12-16T06:36:59Z"
+            },
+            "上传分片产物": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:59Z",
+              "completed_at": "2026-12-16T06:37:00Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:00Z",
+              "completed_at": "2026-12-16T06:37:00Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:00Z",
+              "completed_at": "2026-12-16T06:37:00Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:00Z",
+              "completed_at": "2026-12-16T06:37:00Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:00Z",
+              "completed_at": "2026-12-16T06:37:00Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 3",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:30:59Z",
+          "started_at": "2026-12-16T06:31:01Z",
+          "completed_at": "2026-12-16T06:36:51Z",
+          "queue_seconds": 2.0,
+          "duration_s": 350.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:02Z",
+              "completed_at": "2026-12-16T06:31:03Z"
+            },
+            "检出代码": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:03Z",
+              "completed_at": "2026-12-16T06:31:05Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:05Z",
+              "completed_at": "2026-12-16T06:31:06Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:06Z",
+              "completed_at": "2026-12-16T06:31:06Z"
+            },
+            "安装依赖": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:06Z",
+              "completed_at": "2026-12-16T06:31:07Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 22.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:07Z",
+              "completed_at": "2026-12-16T06:31:29Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:29Z",
+              "completed_at": "2026-12-16T06:31:29Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:29Z",
+              "completed_at": "2026-12-16T06:31:30Z"
+            },
+            "运行分片测试": {
+              "duration_s": 318.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:31:30Z",
+              "completed_at": "2026-12-16T06:36:48Z"
+            },
+            "上传分片产物": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:48Z",
+              "completed_at": "2026-12-16T06:36:49Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:49Z",
+              "completed_at": "2026-12-16T06:36:49Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:49Z",
+              "completed_at": "2026-12-16T06:36:49Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:49Z",
+              "completed_at": "2026-12-16T06:36:49Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:36:49Z",
+              "completed_at": "2026-12-16T06:36:49Z"
+            }
+          }
+        },
+        {
+          "name": "node-22 / python-3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:37:02Z",
+          "started_at": "2026-12-16T06:37:04Z",
+          "completed_at": "2026-12-16T06:37:25Z",
+          "queue_seconds": 2.0,
+          "duration_s": 21.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:05Z",
+              "completed_at": "2026-12-16T06:37:08Z"
+            },
+            "检出代码": {
+              "duration_s": 5.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:08Z",
+              "completed_at": "2026-12-16T06:37:13Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:13Z",
+              "completed_at": "2026-12-16T06:37:14Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:14Z",
+              "completed_at": "2026-12-16T06:37:15Z"
+            },
+            "下载当前执行代次的分片报告": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:15Z",
+              "completed_at": "2026-12-16T06:37:17Z"
+            },
+            "统一汇总验收": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:17Z",
+              "completed_at": "2026-12-16T06:37:19Z"
+            },
+            "上传汇总测试报告": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:19Z",
+              "completed_at": "2026-12-16T06:37:21Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:21Z",
+              "completed_at": "2026-12-16T06:37:21Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:21Z",
+              "completed_at": "2026-12-16T06:37:21Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:37:21Z",
+              "completed_at": "2026-12-16T06:37:21Z"
+            }
+          }
+        }
+      ],
+      "plan_job": {
+        "name": "shard plan",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T06:30:43Z",
+        "started_at": "2026-12-16T06:30:45Z",
+        "completed_at": "2026-12-16T06:30:59Z",
+        "queue_seconds": 2.0,
+        "duration_s": 14.0,
+        "steps": {
+          "Set up job": {
+            "duration_s": 3.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:45Z",
+            "completed_at": "2026-12-16T06:30:48Z"
+          },
+          "检出代码": {
+            "duration_s": 5.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:48Z",
+            "completed_at": "2026-12-16T06:30:53Z"
+          },
+          "安装 Python 3.12": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:53Z",
+            "completed_at": "2026-12-16T06:30:54Z"
+          },
+          "生成并校验分片计划": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:54Z",
+            "completed_at": "2026-12-16T06:30:56Z"
+          },
+          "上传分片计划": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:56Z",
+            "completed_at": "2026-12-16T06:30:57Z"
+          },
+          "Post 安装 Python 3.12": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:57Z",
+            "completed_at": "2026-12-16T06:30:57Z"
+          },
+          "Post 检出代码": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:57Z",
+            "completed_at": "2026-12-16T06:30:57Z"
+          },
+          "Complete job": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:30:57Z",
+            "completed_at": "2026-12-16T06:30:57Z"
+          }
+        }
+      },
+      "summary_job": {
+        "name": "node-22 / python-3.12",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T06:37:02Z",
+        "started_at": "2026-12-16T06:37:04Z",
+        "completed_at": "2026-12-16T06:37:25Z",
+        "queue_seconds": 2.0,
+        "duration_s": 21.0,
+        "steps": {
+          "Set up job": {
+            "duration_s": 3.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:05Z",
+            "completed_at": "2026-12-16T06:37:08Z"
+          },
+          "检出代码": {
+            "duration_s": 5.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:08Z",
+            "completed_at": "2026-12-16T06:37:13Z"
+          },
+          "安装 Python 3.12": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:13Z",
+            "completed_at": "2026-12-16T06:37:14Z"
+          },
+          "下载分片计划": {
+            "duration_s": 1.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:14Z",
+            "completed_at": "2026-12-16T06:37:15Z"
+          },
+          "下载当前执行代次的分片报告": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:15Z",
+            "completed_at": "2026-12-16T06:37:17Z"
+          },
+          "统一汇总验收": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:17Z",
+            "completed_at": "2026-12-16T06:37:19Z"
+          },
+          "上传汇总测试报告": {
+            "duration_s": 2.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:19Z",
+            "completed_at": "2026-12-16T06:37:21Z"
+          },
+          "Post 安装 Python 3.12": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:21Z",
+            "completed_at": "2026-12-16T06:37:21Z"
+          },
+          "Post 检出代码": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:21Z",
+            "completed_at": "2026-12-16T06:37:21Z"
+          },
+          "Complete job": {
+            "duration_s": 0.0,
+            "conclusion": "success",
+            "started_at": "2026-12-16T06:37:21Z",
+            "completed_at": "2026-12-16T06:37:21Z"
+          }
+        }
+      },
+      "shards": [
+        {
+          "shard_id": 0,
+          "job_duration_s": 344.0,
+          "queue_s": 2.0,
+          "steps": {
+            "检出代码": 5.0,
+            "安装 Node.js 22": 3.0,
+            "安装 Python 3.12": 1.0,
+            "安装依赖": 2.0,
+            "安装 Chromium": 38.0,
+            "运行时版本": 1.0,
+            "下载分片计划": 0.0,
+            "运行分片测试": 287.0,
+            "上传分片产物": 1.0
+          },
+          "runner_test_wall_s": 287.0,
+          "result": "success",
+          "suite_count": 27,
+          "planned_estimated_s": 353.686
+        },
+        {
+          "shard_id": 1,
+          "job_duration_s": 343.0,
+          "queue_s": 2.0,
+          "steps": {
+            "检出代码": 2.0,
+            "安装 Node.js 22": 2.0,
+            "安装 Python 3.12": 1.0,
+            "安装依赖": 1.0,
+            "安装 Chromium": 22.0,
+            "运行时版本": 0.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 307.0,
+            "上传分片产物": 2.0
+          },
+          "runner_test_wall_s": 307.0,
+          "result": "success",
+          "suite_count": 26,
+          "planned_estimated_s": 353.706
+        },
+        {
+          "shard_id": 2,
+          "job_duration_s": 361.0,
+          "queue_s": 2.0,
+          "steps": {
+            "检出代码": 5.0,
+            "安装 Node.js 22": 4.0,
+            "安装 Python 3.12": 0.0,
+            "安装依赖": 3.0,
+            "安装 Chromium": 42.0,
+            "运行时版本": 1.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 298.0,
+            "上传分片产物": 1.0
+          },
+          "runner_test_wall_s": 298.0,
+          "result": "success",
+          "suite_count": 28,
+          "planned_estimated_s": 353.72
+        },
+        {
+          "shard_id": 3,
+          "job_duration_s": 350.0,
+          "queue_s": 2.0,
+          "steps": {
+            "检出代码": 2.0,
+            "安装 Node.js 22": 1.0,
+            "安装 Python 3.12": 0.0,
+            "安装依赖": 1.0,
+            "安装 Chromium": 22.0,
+            "运行时版本": 0.0,
+            "下载分片计划": 1.0,
+            "运行分片测试": 318.0,
+            "上传分片产物": 1.0
+          },
+          "runner_test_wall_s": 318.0,
+          "result": "success",
+          "suite_count": 28,
+          "planned_estimated_s": 353.684
+        }
+      ],
+      "shard_balance": {
+        "min_s": 287.0,
+        "max_s": 318.0,
+        "avg_s": 302.5,
+        "spread_s": 31.0,
+        "spread_pct_of_avg": 10.2,
+        "max_minus_avg_pct": 5.1,
+        "max_min_ratio": 1.108
+      }
+    },
+    "serial_fallback_ci_run_49736843913": {
+      "run_id": 49736843913,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49736843913",
+      "event": "workflow_dispatch",
+      "head_branch": "perf/ci-sharded-regression",
+      "head_sha": "9c62b4929cfe3f903b99c41a67364e8cd7332fad",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T06:40:04Z",
+      "updated_at": "2026-12-16T07:02:13Z",
+      "workflow_wall_seconds": 1329.0,
+      "first_job_queue_seconds": 4.0,
+      "total_job_seconds": 1319.0,
+      "total_runner_minutes": 21.98,
+      "jobs": [
+        {
+          "name": "shard plan",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:40:06Z",
+          "started_at": "2026-12-16T06:40:08Z",
+          "completed_at": "2026-12-16T06:40:15Z",
+          "queue_seconds": 2.0,
+          "duration_s": 7.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:08Z",
+              "completed_at": "2026-12-16T06:40:09Z"
+            },
+            "检出代码": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:09Z",
+              "completed_at": "2026-12-16T06:40:12Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:12Z",
+              "completed_at": "2026-12-16T06:40:12Z"
+            },
+            "生成并校验分片计划": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:12Z",
+              "completed_at": "2026-12-16T06:40:12Z"
+            },
+            "上传分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:12Z",
+              "completed_at": "2026-12-16T06:40:13Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:13Z",
+              "completed_at": "2026-12-16T06:40:13Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:13Z",
+              "completed_at": "2026-12-16T06:40:13Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:13Z",
+              "completed_at": "2026-12-16T06:40:13Z"
+            }
+          }
+        },
+        {
+          "name": "test shard 0",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T06:40:15Z",
+          "started_at": "2026-12-16T06:40:18Z",
+          "completed_at": "2026-12-16T07:02:02Z",
+          "queue_seconds": 3.0,
+          "duration_s": 1304.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:18Z",
+              "completed_at": "2026-12-16T06:40:20Z"
+            },
+            "检出代码": {
+              "duration_s": 3.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:20Z",
+              "completed_at": "2026-12-16T06:40:23Z"
+            },
+            "安装 Node.js 22": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:23Z",
+              "completed_at": "2026-12-16T06:40:25Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:25Z",
+              "completed_at": "2026-12-16T06:40:25Z"
+            },
+            "安装依赖": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:25Z",
+              "completed_at": "2026-12-16T06:40:26Z"
+            },
+            "安装 Chromium": {
+              "duration_s": 22.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:26Z",
+              "completed_at": "2026-12-16T06:40:48Z"
+            },
+            "运行时版本": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:48Z",
+              "completed_at": "2026-12-16T06:40:48Z"
+            },
+            "下载分片计划": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:48Z",
+              "completed_at": "2026-12-16T06:40:49Z"
+            },
+            "运行分片测试": {
+              "duration_s": 1267.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T06:40:49Z",
+              "completed_at": "2026-12-16T07:01:56Z"
+            },
+            "上传分片产物": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:01:56Z",
+              "completed_at": "2026-12-16T07:01:58Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:01:58Z",
+              "completed_at": "2026-12-16T07:01:58Z"
+            },
+            "Post 安装 Node.js 22": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:01:58Z",
+              "completed_at": "2026-12-16T07:01:58Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:01:58Z",
+              "completed_at": "2026-12-16T07:01:59Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:01:59Z",
+              "completed_at": "2026-12-16T07:01:59Z"
+            }
+          }
+        },
+        {
+          "name": "node-22 / python-3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T07:02:02Z",
+          "started_at": "2026-12-16T07:02:04Z",
+          "completed_at": "2026-12-16T07:02:12Z",
+          "queue_seconds": 2.0,
+          "duration_s": 8.0,
+          "steps": {
+            "Set up job": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:05Z",
+              "completed_at": "2026-12-16T07:02:06Z"
+            },
+            "检出代码": {
+              "duration_s": 2.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:06Z",
+              "completed_at": "2026-12-16T07:02:08Z"
+            },
+            "安装 Python 3.12": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:08Z",
+              "completed_at": "2026-12-16T07:02:09Z"
+            },
+            "下载分片计划": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:09Z",
+              "completed_at": "2026-12-16T07:02:09Z"
+            },
+            "下载当前执行代次的分片报告": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:09Z",
+              "completed_at": "2026-12-16T07:02:10Z"
+            },
+            "统一汇总验收": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:10Z",
+              "completed_at": "2026-12-16T07:02:10Z"
+            },
+            "上传汇总测试报告": {
+              "duration_s": 1.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:10Z",
+              "completed_at": "2026-12-16T07:02:11Z"
+            },
+            "Post 安装 Python 3.12": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:11Z",
+              "completed_at": "2026-12-16T07:02:11Z"
+            },
+            "Post 检出代码": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:11Z",
+              "completed_at": "2026-12-16T07:02:11Z"
+            },
+            "Complete job": {
+              "duration_s": 0.0,
+              "conclusion": "success",
+              "started_at": "2026-12-16T07:02:11Z",
+              "completed_at": "2026-12-16T07:02:11Z"
+            }
+          }
+        }
+      ]
+    },
+    "serial_fallback_local_run": {
+      "sha": "16cae47904cd3e034e418e4ac890bb2fb4abbe42",
+      "mode": "serial-fallback",
+      "run_id": "local-serial",
+      "run_attempt": "1",
+      "run_shard_exit_code": 0,
+      "run_shard_elapsed_seconds": 1464.843,
+      "aggregate_exit_code": 0,
+      "aggregate_elapsed_seconds": 0.105,
+      "runner_wall_seconds": 1464.562,
+      "verdict": "PASS",
+      "pass": 109,
+      "fail": 0,
+      "skip": 0,
+      "blocked_total": 0,
+      "gate": true
+    }
+  },
+  "plan": {
+    "file": "docs/maintenance/m4a2-ci-shards/shard-plan.json",
+    "mode": "parallel",
+    "shard_count": 4,
+    "registry_count": 109,
+    "total_estimated_seconds": 1414.796,
+    "max_shard_estimated_seconds": 353.72,
+    "min_shard_estimated_seconds": 353.684,
+    "load_spread_seconds": 0.036,
+    "imbalance_ratio": 1.0,
+    "plan_digest": "57480942ccf0ee7c987181f59760af8e08049cd8b99090bea51a751422fc9fd8",
+    "registry_digest": "c02aac00922c4bec376ca8928044f7bd5ec27d545cc5b3e284aad28fab2c76aa",
+    "shards": [
+      {
+        "id": 0,
+        "name": "shard-0",
+        "suite_count": 27,
+        "estimated_seconds": 353.686,
+        "kinds": {
+          "jsdom": 11,
+          "python": 6,
+          "browser": 10
+        }
+      },
+      {
+        "id": 1,
+        "name": "shard-1",
+        "suite_count": 26,
+        "estimated_seconds": 353.706,
+        "kinds": {
+          "jsdom": 11,
+          "python": 6,
+          "browser": 9
+        }
+      },
+      {
+        "id": 2,
+        "name": "shard-2",
+        "suite_count": 28,
+        "estimated_seconds": 353.72,
+        "kinds": {
+          "jsdom": 11,
+          "python": 6,
+          "browser": 11
+        }
+      },
+      {
+        "id": 3,
+        "name": "shard-3",
+        "suite_count": 28,
+        "estimated_seconds": 353.684,
+        "kinds": {
+          "jsdom": 7,
+          "python": 10,
+          "browser": 11
+        }
+      }
+    ],
+    "new_suite_estimate": {
+      "ci-shard-gate": "conservative_python_30s"
+    }
+  },
+  "comparison": {
+    "pr_vs_pr65": {
+      "baseline_wall_s": 1210.0,
+      "new_wall_s": 401.0,
+      "wall_saved_s": 809.0,
+      "wall_reduction_pct": 66.86,
+      "baseline_runner_minutes": 20.1,
+      "new_runner_minutes": 23.23,
+      "runner_minutes_delta": 3.13,
+      "runner_minutes_delta_pct": 15.57
+    },
+    "push_vs_push65": {
+      "baseline_wall_s": 1362.0,
+      "new_wall_s": 403.0,
+      "wall_saved_s": 959.0,
+      "wall_reduction_pct": 70.41,
+      "baseline_runner_minutes": 22.63,
+      "new_runner_minutes": 23.88,
+      "runner_minutes_delta": 1.25,
+      "runner_minutes_delta_pct": 5.52
+    },
+    "target_8_to_10_minutes": {
+      "target_wall_s_range": [
+        480,
+        600
+      ],
+      "pr_wall_s": 401.0,
+      "push_wall_s": 403.0,
+      "achieved": true
+    },
+    "tradeoff_summary": "PR event wall 1210s -> 401.0s (66.9% reduction), runner minutes 20.10 -> 23.23 (+3.13, +15.6%); push event wall 1362s -> 403.0s (70.4% reduction), runner minutes 22.63 -> 23.88 (+1.25, +5.5%). Runner-minute increment comes from 4x checkout/npm/Chromium/upload setup jobs and 4x syntax/env checks, in exchange for ~809.0s wall reduction."
+  },
+  "coverage": {
+    "registry_count": 109,
+    "original_108_preserved": true,
+    "new_suite": "ci-shard-gate",
+    "pr_aggregate_results": 109,
+    "pass": 109,
+    "fail": 0,
+    "skip": 0,
+    "blocked_total": 0,
+    "gate_checks": {
+      "plan_job_success": true,
+      "all_shard_jobs_success": true,
+      "workflow_identity_present": true,
+      "plan_valid": true,
+      "shard_job_status_success": true,
+      "reports_structurally_valid": true,
+      "report_identity_valid": true,
+      "suite_set_matches_registry": true,
+      "each_suite_once": true,
+      "all_shards_present": true,
+      "reports_identity_match": true,
+      "no_duplicate_suite_ids": true,
+      "all_suites_pass": true
+    },
+    "assertion_counts_semantics": "Suites with COUNT_RE aggregate counts keep tuples; audit/learning-connections/knowledge-center report no aggregate tuple and stay null (no fabrication)."
+  }
+}
