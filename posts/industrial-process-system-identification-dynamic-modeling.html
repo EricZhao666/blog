@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。">
+  <title>工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-process-system-identification-dynamic-modeling.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型 · Eric's Notebook">
+  <meta property="og:description" content="围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-process-system-identification-dynamic-modeling.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型 · Eric's Notebook">
+  <meta name="twitter:description" content="围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型","description":"围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"系统辨识, 过程建模, 阶跃响应, 递推最小二乘, FOPDT, 工业闭环控制","articleSection":"工业闭环控制与过程优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-process-system-identification-dynamic-modeling.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 工业闭环控制与过程优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%B3%BB%E7%BB%9F%E8%BE%A8%E8%AF%86">系统辨识</a><a class="tag" href="../#/tags/%E8%BF%87%E7%A8%8B%E5%BB%BA%E6%A8%A1">过程建模</a><a class="tag" href="../#/tags/%E9%98%B6%E8%B7%83%E5%93%8D%E5%BA%94">阶跃响应</a><a class="tag" href="../#/tags/%E9%80%92%E6%8E%A8%E6%9C%80%E5%B0%8F%E4%BA%8C%E4%B9%98">递推最小二乘</a><a class="tag" href="../#/tags/FOPDT">FOPDT</a><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E9%97%AD%E7%8E%AF%E6%8E%A7%E5%88%B6">工业闭环控制</a></div>
+        </div>
+        <p class="course-notes-summary">围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>模型是控制器整定、MPC 预测和性能评估的共同前提。工业现场最常见的误区是把“拟合出一条响应曲线”当作模型已经可用：曲线可以拟合噪声，却未必能预测另一组工况，更未必能支撑带约束的控制器。本文从阶跃试验、FOPDT 模型和递推最小二乘三条路径说明如何得到可验证的动态模型，并强调试验边界与模型适用范围。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>典型需求包括：</p>
+<ul>
+<li>为 PID 整定提供过程增益 <code>K</code>、时间常数 <code>tau</code>、纯滞后 <code>theta</code>；</li>
+<li>为 MPC 提供状态空间或阶跃响应系数矩阵；</li>
+<li>判断工况切换后旧模型是否仍有效，决定是否重新辨识；</li>
+<li>在不能长时间偏离安全的装置上做短时、小幅、可回退的激励试验。</li>
+</ul>
+<p>系统辨识不是离线数学作业。试验前必须确认：可接受的输出波动范围、执行器速率与幅值限制、操作员和联锁授权、回退到手动或原控制器的条件、数据时间戳与单位。没有安全边界的“大开大合”阶跃试验不能用于生产装置。</p>
+<h2>2. 数学模型与假设</h2>
+<h3>2.1 常用低阶模型</h3>
+<p>一阶加纯滞后（FOPDT）是最常见的工程近似：</p>
+<pre><code class="language-text">tau * dy(t)/dt + y(t) = K * u(t - theta)
+</code></pre>
+<p>对阶跃输入幅值 <code>Δu</code>，输出达到稳态变化量 <code>Δy = K Δu</code>；达到 63.2% 稳态变化的时间近似为 <code>theta + tau</code>，达到 90% 约需 <code>theta + 2.3 tau</code>。积分过程可写成 IPDT：</p>
+<pre><code class="language-text">dy(t)/dt = K_i * u(t - theta)
+</code></pre>
+<p>二阶或振荡过程需要 SOPDT；若现场存在明显多容惯性或回路互扰，单用 FOPDT 会在相位上低估滞后，进入 MPC 前要检查预测误差。</p>
+<h3>2.2 离散 ARX 模型</h3>
+<p>设采样周期为 <code>Ts</code>，用 <code>y[k]</code>、<code>u[k]</code> 表示过程输出与输入，一阶离散模型可写为：</p>
+<pre><code class="language-text">y[k] = a*y[k-1] + b*u[k-1] + e[k]
+</code></pre>
+<p>其中 <code>a = exp(-Ts/tau)</code>，<code>b = K*(1-a)</code>，<code>e[k]</code> 包含噪声与未建模动态。带遗忘因子的递推最小二乘（RLS）为：</p>
+<pre><code class="language-text">phi[k] = [y[k-1], u[k-1]]^T
+K[k] = P[k-1] phi[k] / (lambda + phi[k]^T P[k-1] phi[k])
+theta_hat[k] = theta_hat[k-1] + K[k] (y[k] - phi[k]^T theta_hat[k-1])
+P[k] = (P[k-1] - K[k] phi[k]^T P[k-1]) / lambda
+</code></pre>
+<p><code>lambda</code> 越接近 1，历史权重越大；越小于 1，越能跟踪时变参数，但对噪声更敏感。<strong>必要条件</strong>是 <code>phi</code> 持续激励，且 <code>P</code> 不能因无激励而无限膨胀。工程实现应加参数边界、协方差上限、数据有效性检查和“激励不足时冻结更新”的逻辑。</p>
+<h2>3. 从阶跃数据估计 FOPDT 参数</h2>
+<p>工程上可按以下步骤得到初值：</p>
+<ol>
+<li>取激励前后的稳态均值，计算 <code>K = (y_ss2 - y_ss1) / (u_ss2 - u_ss1)</code>。</li>
+<li>找到输出开始变化超过噪声带的时刻，减去输入变化时刻得到 <code>theta</code> 初值。</li>
+<li>找到达到 63.2% 稳态变化的时刻，减去 <code>theta</code> 得到 <code>tau</code> 初值。</li>
+<li>以 <code>K, tau, theta</code> 为初值，在完整数据上做一步预测误差最小化，必要时再用模型验证集检查。</li>
+</ol>
+<p>对于示例中的真实参数 <code>K=0.8, tau=6.17 s, theta≈0</code>（离散模型 <code>a=0.85, b=0.12</code>），若只做一次阶跃，噪声会让拐点判断偏差较大；使用多段激励配合 RLS，可得到更稳定的估计。</p>
+<h2>4. 可复现示例：带噪声数据的递推最小二乘</h2>
+<p>下面代码为<strong>合成仿真示例</strong>（不是工厂实测）：生成带 0.015 标准差噪声的一阶过程，输入在 <code>k=30..89</code> 为 <code>+1</code>、<code>k=150..209</code> 为 <code>-0.5</code>，运行 300 个采样点。RLS 使用 <code>lambda=0.995</code>。</p>
+<pre><code class="language-python">import math, random
+
+def rls_fit(y, u, lam=0.995):
+    theta = [0.0, 0.0]
+    P = [[10.0, 0.0], [0.0, 10.0]]
+    for k in range(1, len(y)):
+        phi = [y[k-1], u[k-1]]
+        err = y[k] - (theta[0]*phi[0] + theta[1]*phi[1])
+        Pphi = [P[0][0]*phi[0] + P[0][1]*phi[1],
+                P[1][0]*phi[0] + P[1][1]*phi[1]]
+        den = lam + phi[0]*Pphi[0] + phi[1]*Pphi[1]
+        K = [Pphi[0]/den, Pphi[1]/den]
+        theta[0] += K[0]*err; theta[1] += K[1]*err
+        P = [
+            [(P[0][0] - K[0]*(phi[0]*P[0][0]+phi[1]*P[1][0]))/lam,
+             (P[0][1] - K[0]*(phi[0]*P[0][1]+phi[1]*P[1][1]))/lam],
+            [(P[1][0] - K[1]*(phi[0]*P[0][0]+phi[1]*P[1][0]))/lam,
+             (P[1][1] - K[1]*(phi[0]*P[0][1]+phi[1]*P[1][1]))/lam]
+        ]
+    return theta, P
+
+rng = random.Random(7)
+a, b = 0.85, 0.12
+N = 300
+u = [0.0] + [(1.0 if 30 &lt;= k &lt; 90 else (-0.5 if 150 &lt;= k &lt; 210 else 0.0))
+             for k in range(1, N)]
+y = [0.0] * N
+for k in range(1, N):
+    y[k] = a*y[k-1] + b*u[k-1] + rng.gauss(0.0, 0.015)
+theta, P = rls_fit(y, u, 0.995)
+a_hat, b_hat = theta
+K_hat = b_hat / (1 - a_hat)
+tau_hat = -1.0 / math.log(a_hat)
+errs = [y[k] - (a_hat*y[k-1] + b_hat*u[k-1]) for k in range(1, N)]
+rmse = math.sqrt(sum(e*e for e in errs) / len(errs))
+ybar = sum(y) / N
+r2 = 1 - sum(e*e for e in errs) / sum((v - ybar)**2 for v in y)
+print(round(a_hat, 4), round(b_hat, 4), round(K_hat, 3),
+      round(tau_hat, 2), round(rmse, 4), round(r2, 4),
+      round(P[0][0] + P[1][1], 4))
+</code></pre>
+<p>示例输出（合成数据）：</p>
+<pre><code class="language-text">0.8379 0.1272 0.784 5.65 0.0152 0.9983 0.7869
+</code></pre>
+<p>真实 <code>K=0.8</code>、<code>tau=6.17 s</code>，估计得到 <code>K_hat=0.784</code>（低约 2%）、<code>tau_hat=5.65 s</code>（低约 8%），一步预测 RMSE 为 0.0152、<code>R²=0.9983</code>。注意：<strong>高 R² 只说明拟合了这批数据，不等于模型能外推到其他工况</strong>；还要看参数置信区间、残差自相关、独立验证集误差和闭环预测误差。</p>
+<h2>5. 模型验证与参数选择</h2>
+<p>建议至少保留以下验证项：</p>
+<ul>
+<li><strong>时间切分验证</strong>：用前一段数据训练，后一段数据测试，避免随机切分泄漏时间信息。</li>
+<li><strong>残差检查</strong>：一步预测残差应接近零均值、无明显自相关；残差有持续结构通常意味着阶次、延迟或非线性未覆盖。</li>
+<li><strong>延迟扫描</strong>：对候选 <code>d</code> 逐一计算预测误差；延迟错一个采样点就可能使 MPC 提前或滞后动作。</li>
+<li><strong>激励检查</strong>：回归矩阵条件数、参数标准差、协方差迹；条件数过大或参数标准差超过工程允许值时，不应把估计直接送入控制器。</li>
+<li><strong>闭环验证</strong>：在仿真或受控小回路中比较模型预测与实际响应，观察增益和相位误差。</li>
+</ul>
+<p>FOPDT 初值可用于 PID 整定，但进入 MPC 前应检查纯滞后和采样时间是否匹配；<code>Ts</code> 过大时，离散化会丢失相位信息，<code>Ts</code> 过小则会让 <code>a</code> 接近 1，参数估计变病态。通常先统一单位、去均值、剔除坏值，再评估结构化模型与 ARX 模型哪个更适合当前目的。</p>
+<h2>6. 稳定性、安全性与异常处理</h2>
+<ul>
+<li>辨识试验的输入幅值和速率必须在允许范围内；先做小阶跃，确认输出安全后再逐步增加激励。</li>
+<li>对闭环下的辨识，注意反馈会使输入与噪声相关；普通 RLS 可能产生偏差，应结合闭环辨识方法或独立扰动通道，并用验证集检查。</li>
+<li>当工况切换、原料变化或阀门维修后，模型可能失效；应结合残差监测触发重新辨识，而不是周期性无条件覆盖参数。</li>
+<li>在线参数更新必须有边界、速率限制和回退版本；安全联锁不能使用在线估计参数。</li>
+<li>数据缺失、时间戳跳变、单位混用和量程变化都要在辨识前处理；否则模型会把数据故障学成过程动态。</li>
+</ul>
+<h2>7. 常见工程错误</h2>
+<ol>
+<li>用一次阶跃曲线的视觉拐点代替参数估计，没有检查纯滞后和噪声。</li>
+<li>把训练集 R² 当作模型泛化能力；用另一段工况或闭环仿真验证。</li>
+<li>在持续闭环反馈且缺乏独立激励的数据上直接跑 RLS，把相关性误认为因果。</li>
+<li>忽略执行器饱和，导致输入实际值与记录值不一致。</li>
+<li>用一阶模型描述明显二阶/积分过程，或在纯滞后变化后仍沿用旧模型。</li>
+<li>参数突变后没有无扰更新，控制器增益或前馈一下子跳变。</li>
+</ol>
+<h2>8. 方法对比与适用边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阶跃响应图解法</td>
+<td>直观、现场易执行</td>
+<td>对噪声、延迟和二阶动态敏感，需人工判断</td>
+</tr>
+<tr>
+<td>频域/相关辨识</td>
+<td>可设计激励和频带</td>
+<td>需要较长试验与信号处理能力</td>
+</tr>
+<tr>
+<td>批处理最小二乘/ARX</td>
+<td>计算简单、易复现</td>
+<td>需要激励，受噪声与模型阶次影响</td>
+</tr>
+<tr>
+<td>带遗忘因子 RLS</td>
+<td>可跟踪缓变参数</td>
+<td>需处理激励不足、协方差膨胀与参数漂移</td>
+</tr>
+<tr>
+<td>数据驱动直接控制</td>
+<td>不显式依赖完整模型</td>
+<td>适用域、稳定性和约束处理需要额外保障</td>
+</tr>
+</tbody></table></div>
+<h2>9. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-astrom-selftuning-regulators-1973">Åström 与 Wittenmark，1973：自校正调节器</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ljung-recursive-stochastic-1977">Ljung，1977：递推随机算法分析</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-vahidi-rls-forgetting-2005">Vahidi 等，2005：带遗忘因子 RLS 的在线估计</a></li>
+<li>既有文章：<a href="../posts/industrial-ai-closed-loop-process-optimization.html" class="wikilink" data-wikilink="post:industrial-ai-closed-loop-process-optimization">工业 AI 生产闭环控制与优化</a>、<a href="../posts/sim-to-real-randomization-system-identification.html" class="wikilink" data-wikilink="post:sim-to-real-randomization-system-identification">Sim-to-Real 随机化与系统辨识</a>、<a href="../posts/robot-lqr-ilqr-ddp-mpc.html" class="wikilink" data-wikilink="post:robot-lqr-ilqr-ddp-mpc">LQR、iLQR、DDP 与 MPC</a>。</li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/pid-anti-windup-bumpless-transfer-engineering.html" class="wikilink" data-wikilink="post:pid-anti-windup-bumpless-transfer-engineering">PID 抗积分饱和、执行器约束与无扰切换的工程整定</a></li>
+<li><a href="../posts/adaptive-control-online-parameter-estimation.html" class="wikilink" data-wikilink="post:adaptive-control-online-parameter-estimation">自适应控制与在线参数估计</a></li>
+<li><a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业模型预测控制：多约束优化、可行性恢复与在线实施</a></li>
+<li>在 <a href="../#/lab/pid-control">PID 控制实验室</a> 中改变对象增益和延迟，比较不同模型误差下的闭环响应。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-process-drift-detection-online-compensation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿</span></a>
+      <a class="post-nav-item post-nav-next" href="iterative-learning-run-to-run-control.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">迭代学习控制与 Run-to-Run Control：从批次迭代到逐件质量收敛</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-process-system-identification-dynamic-modeling">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

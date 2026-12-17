@@ -152,6 +152,13 @@ print('EI', expected_improvement(mu=1.2, sigma=0.5, f_best=1.0))   # 约 0.39
 </ul>
 <h2>小结</h2>
 <p>工业 AI 的闭环控制必须分两层看：底层回路保证稳定与可预测，上层优化在安全包络内选择设定值。两层之间的时间尺度与约束是任何"自学习工厂"方案的前提。</p>
+<h2>R7 延伸：过程闭环控制</h2>
+<ul>
+<li><a href="../posts/industrial-closed-loop-control-architecture-engineering.html" class="wikilink" data-wikilink="post:industrial-closed-loop-control-architecture-engineering">工业闭环控制系统工程架构</a>：把测量链、执行器约束、模式状态机与质量确认放在同一个闭环架构下。</li>
+<li><a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业模型预测控制：多约束优化与可行性恢复</a>：从过程模型到输入/输出约束和无静差扰动模型。</li>
+<li><a href="../posts/data-driven-control-local-gain-estimation.html" class="wikilink" data-wikilink="post:data-driven-control-local-gain-estimation">数据驱动控制与局部过程增益估计</a>：当模型不完整时如何用数据设计并验证控制器。</li>
+<li><a href="../posts/long-term-autonomous-industrial-control-architecture.html" class="wikilink" data-wikilink="post:long-term-autonomous-industrial-control-architecture">长期自主工业控制系统架构</a>：把辨识、监督、逐件质量与恢复流程接入可审计的长期运行架构。</li>
+</ul>
 
       </div>
     </article>

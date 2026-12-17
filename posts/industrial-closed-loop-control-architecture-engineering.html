@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。">
+  <title>工业闭环控制系统工程架构：从测量链到执行器与安全接管 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-closed-loop-control-architecture-engineering.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业闭环控制系统工程架构：从测量链到执行器与安全接管 · Eric's Notebook">
+  <meta property="og:description" content="工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-closed-loop-control-architecture-engineering.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业闭环控制系统工程架构：从测量链到执行器与安全接管 · Eric's Notebook">
+  <meta name="twitter:description" content="工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业闭环控制系统工程架构：从测量链到执行器与安全接管","description":"工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"工业闭环控制, 工业控制, 控制系统架构, 测量与执行器, 安全接管, 过程控制","articleSection":"工业闭环控制与过程优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-closed-loop-control-architecture-engineering.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业闭环控制系统工程架构：从测量链到执行器与安全接管</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 工业闭环控制与过程优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E9%97%AD%E7%8E%AF%E6%8E%A7%E5%88%B6">工业闭环控制</a><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%8E%A7%E5%88%B6">工业控制</a><a class="tag" href="../#/tags/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">控制系统架构</a><a class="tag" href="../#/tags/%E6%B5%8B%E9%87%8F%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8">测量与执行器</a><a class="tag" href="../#/tags/%E5%AE%89%E5%85%A8%E6%8E%A5%E7%AE%A1">安全接管</a><a class="tag" href="../#/tags/%E8%BF%87%E7%A8%8B%E6%8E%A7%E5%88%B6">过程控制</a></div>
+        </div>
+        <p class="course-notes-summary">工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>工业闭环控制不是把 PID 公式接上执行器就结束了。一个可长期运行的回路至少同时处理四件事：测量是否可信、控制周期是否满足相位裕度、执行器是否受限，以及控制权在自动、人工、降级和安全状态之间如何交接。本文给出一个面向工程实现的闭环架构框架，并用合成仿真说明测量延迟如何吞掉整定裕度。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>典型场景是连续生产或批式过程改造：现场变送器通过总线或 4–20 mA 进入控制器，控制器输出经定位器驱动调节阀，质量结果由实验室或在线分析仪延后返回。最容易被忽略的不是控制器公式，而是链路中的时间与状态：</p>
+<ul>
+<li>测量链路：采样、滤波、量程检查、通信周期、时间戳对齐。</li>
+<li>控制链路：扫描周期、任务抖动、控制器模式、限幅与速率约束。</li>
+<li>执行链路：定位器死区、阀门行程时间、机械限位、手自动切换。</li>
+<li>质量链路：分析延迟、取样偏差、结果回写；控制“动作已执行”不等于“质量已确认”。</li>
+</ul>
+<p>本文适用于单回路、串级回路以及作为 MPC/监督控制底层执行器的 PID 回路。安全联锁（SIS）必须在架构上独立于基本过程控制（BPCS），不能依赖普通控制器的软件判断来替代独立保护层。</p>
+<h2>2. 分层架构与数学模型</h2>
+<p>建议把闭环拆成五个明确层次：</p>
+<ol>
+<li><strong>现场层</strong>：变送器、执行器、定位器反馈；输出原始值、时间戳、有效性位和诊断码。</li>
+<li><strong>数据有效性层</strong>：量程、变化率、死值检测、时间戳新鲜度检查；输出 <code>ok / suspect / bad</code>。</li>
+<li><strong>实时控制层</strong>：确定周期任务，执行 PID、串级、选择器或 MPC；只接受经过有效性检查的测量。</li>
+<li><strong>监督层</strong>：模式管理、约束协调、无扰切换、重启恢复、报警和审计；不直接绕过实时层写执行器。</li>
+<li><strong>质量与优化层</strong>：R2R、软测量、RTO 或自适应参数更新；以慢时间尺度运行，并受实时层边界约束。</li>
+</ol>
+<p>被控对象可用一阶加纯滞后（FOPDT）离散模型描述：</p>
+<pre><code class="language-text">x[k+1] = a*x[k] + b*u[k-d]
+a = exp(-Ts/tau),  b = K*(1-a)
+</code></pre>
+<p>其中 <code>K</code> 为过程增益，<code>tau</code> 为时间常数，<code>theta = d*Ts</code> 为纯滞后，<code>Ts</code> 为控制周期。采样周期通常应满足 <code>Ts &lt;= tau/10</code>，且应显式把测量延迟 <code>theta_m</code>、网络延迟和阀门行程时间计入总滞后；不能用“控制器算得很快”掩盖现场链路延迟。</p>
+<p>对 PI 控制器：</p>
+<pre><code class="language-text">u_unsat[k] = Kc * (e[k] + I[k])
+e[k] = sp[k] - y_meas[k]
+I[k+1] = I[k] + Ts * e[k] / Ti + aw_term
+u[k] = sat(u_unsat[k], u_min, u_max)
+</code></pre>
+<p>工程实现必须在积分更新前处理执行器饱和，并保留输出速率限制。抗积分饱和的具体方案见文末关联文章，本文重点讨论架构层面的时间预算与状态管理。</p>
+<h2>3. 关键设计：时间预算、模式状态机与命令确认</h2>
+<h3>3.1 时间预算</h3>
+<p>对每个回路记录以下预算，并在调试阶段实测：</p>
+<pre><code class="language-text">T_loop_total ≈ T_sensor + T_filter + T_scan + T_network
+             + T_controller + T_valve_stroke
+</code></pre>
+<p>控制周期不是越小越好。周期缩小会增加通信负载和抖动敏感性，却不能消除传感器滤波或阀门行程带来的滞后。应优先保证时间戳一致、扫描任务可预测和延迟可观测。</p>
+<h3>3.2 模式状态机</h3>
+<p>控制器不应只有“自动/手动”两个布尔状态。建议至少区分：</p>
+<ul>
+<li><code>INIT</code>：参数加载、量程核对，输出保持安全值。</li>
+<li><code>AUTO</code>：正常闭环。</li>
+<li><code>HOLD</code>：测量可疑或通信中断，保持最后有效输出并限速。</li>
+<li><code>MANUAL</code>：操作员或外部逻辑持有输出，控制器积分器跟踪当前输出。</li>
+<li><code>DEGRADED</code>：受限控制策略（例如定值或手动斜坡）运行。</li>
+<li><code>TRIP</code>：安全联锁动作，普通控制器只能读取状态。</li>
+<li><code>RESTART</code>：核对执行器反馈、清除未决命令，按斜坡恢复自动。</li>
+</ul>
+<p>每次模式切换必须记录“谁发起、为什么、切换前输出、切换后输出、是否允许恢复”。从 <code>MANUAL/HOLD</code> 回到 <code>AUTO</code> 时，积分器或 MPC 内部状态必须无扰初始化，而不是简单清零。</p>
+<h3>3.3 命令确认与质量确认</h3>
+<p>控制命令至少需要三层确认：</p>
+<ol>
+<li><strong>通信确认</strong>：命令已到达控制器；</li>
+<li><strong>控制响应确认</strong>：执行器反馈或过程测量按预期变化；</li>
+<li><strong>质量结果确认</strong>：实验室或在线质量结果在允许时间内达到规格。</li>
+</ol>
+<p>三者不可混用。执行器已动作但过程未响应，可能是阀门粘滞、卡涩或测量故障；过程响应正常但质量未达标，可能是工况漂移、取样延迟或模型失效。监督层必须分别记录时标和状态。</p>
+<h2>4. 可复现示例：测量延迟对 PI 回路的影响</h2>
+<p>下面代码是<strong>合成仿真示例</strong>，不对应任何真实装置。对象为 <code>K=1.5, tau=8 s, theta=1 s</code>，控制周期 <code>Ts=0.5 s</code>，PI 取保守整定 <code>Kc=1.5, Ti=8 s</code>，比较测量延迟 0、1.0、1.5、2.0 s 时的超调与整定时间。代码同时演示了带条件积分的简单输出限幅。</p>
+<pre><code class="language-python">import math
+
+def sim(meas_delay_s=0.0, T=50.0, dt=0.5, K=1.5, tau=8.0,
+        theta=1.0, Kc=1.5, Ti=8.0, sp=1.0):
+    n = int(T / dt)
+    d = max(1, int(round(theta / dt)))
+    md = int(round(meas_delay_s / dt))
+    a = math.exp(-dt / tau); b = K * (1 - a)
+    ubuf = [0.0] * d
+    ybuf = [0.0] * md
+    x = y = integ = 0.0
+    rows = []
+    for k in range(n):
+        t = k * dt
+        y_meas = y if md == 0 else ybuf[0]
+        e = (sp if t &gt;= 2.0 else 0.0) - y_meas
+        u_raw = Kc * (e + integ)
+        u = max(-100.0, min(100.0, u_raw))
+        u_d = ubuf[0]; ubuf = ubuf[1:] + [u]
+        x = a * x + b * u_d
+        y = x
+        if md &gt; 0:
+            ybuf = ybuf[1:] + [y]
+        if abs(u - u_raw) &lt; 1e-12:
+            integ += dt * e / Ti
+        rows.append((t, sp if t &gt;= 2.0 else 0.0, y, u))
+    iae = sum(abs(r[1] - r[2]) for r in rows) * dt
+    outside = [r[0] for r in rows if abs(r[1] - r[2]) &gt; 0.02]
+    settle = outside[-1] if outside else 0.0
+    overshoot = (max(r[2] for r in rows) - 1.0) * 100
+    return round(iae, 3), round(settle, 2), round(overshoot, 2)
+
+for d in (0.0, 1.0, 1.5, 2.0):
+    print(d, sim(d))
+</code></pre>
+<p>示例运行结果（合成数据）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>测量延迟</th>
+<th>IAE</th>
+<th>整定时间 / s</th>
+<th>超调 / %</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.0 s</td>
+<td>3.148</td>
+<td>10.0</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>1.0 s</td>
+<td>2.941</td>
+<td>12.0</td>
+<td>3.59</td>
+</tr>
+<tr>
+<td>1.5 s</td>
+<td>3.296</td>
+<td>13.0</td>
+<td>13.95</td>
+</tr>
+<tr>
+<td>2.0 s</td>
+<td>4.208</td>
+<td>20.0</td>
+<td>26.71</td>
+</tr>
+</tbody></table></div>
+<p>可以看到，延迟增加时 IAE 并不一定单调变差，但超调和整定时间明显恶化；因此验收不能只看单一 IAE，还要看超调、执行器动作、扰动响应和约束违反率。</p>
+<h2>5. 稳定性、安全性与异常处理</h2>
+<ul>
+<li><strong>饱和与速率限制</strong>：实时层必须限制执行器输出与变化率，积分或 MPC 内部状态要和实际受限输出一致。</li>
+<li><strong>传感器异常</strong>：坏值、冻结值、超量程、时间戳过期必须触发明确降级；不要用“最后值”无限期参与闭环。</li>
+<li><strong>通信中断</strong>：定义心跳超时、看门狗动作和保持时间；恢复后先对时、再核对外反馈、最后斜坡恢复。</li>
+<li><strong>重启恢复</strong>：重启后禁止重放未确认的旧命令；先读取执行器实际位置，确认与保持值一致后才允许进入 <code>RESTART</code>。</li>
+<li><strong>控制权交接</strong>：人工接管时控制器应跟踪人工输出；切回自动前检查设定值、积分器、输出限幅和过程偏差。</li>
+<li><strong>独立保护层</strong>：超压、超温、联锁停车由独立安全系统完成，不能把软约束或算法报警当作最后屏障。</li>
+</ul>
+<h2>6. 常见工程错误</h2>
+<ol>
+<li>只按标称时间常数选扫描周期，忽略测量滤波、总线和阀门行程。</li>
+<li>手动/自动切换时清零积分器，产生输出跳变；正确做法是初始化积分器使输出连续。</li>
+<li>在自动模式下允许操作员直接改输出而不切换模式，导致控制器与执行器“抢输出”。</li>
+<li>把“命令已下发”当作“控制已响应”，又把“控制已响应”当作“质量已确认”。</li>
+<li>重启后自动重发故障前的队列命令，或未核对阀门实际位置就恢复闭环。</li>
+<li>取消限幅只在上位机显示层做，现场执行器仍可能被驱动到危险开度。</li>
+</ol>
+<h2>7. 方法对比与适用边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>架构手段</th>
+<th>主要解决</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单回路 PID + 限幅</td>
+<td>快速、可预测的局部调节</td>
+<td>多约束、强耦合、纯滞后大时能力有限</td>
+</tr>
+<tr>
+<td>串级/前馈</td>
+<td>内外环扰动与可测扰动</td>
+<td>依赖可靠测量和正确前馈增益</td>
+</tr>
+<tr>
+<td>MPC/监督优化</td>
+<td>多变量、多约束协调</td>
+<td>需要模型、求解器、可行性回退与状态估计</td>
+</tr>
+<tr>
+<td>模式管理 + 独立 SIS</td>
+<td>异常、接管、重启与安全降级</td>
+<td>不能提升底层回路本身的动态性能</td>
+</tr>
+</tbody></table></div>
+<h2>8. 工程案例与参考论文</h2>
+<p>在合成综合案例中，每 0.5 s 扫描一次并加入 2 个采样周期纯滞后，当传感器出现 +0.6 的偏置且持续 8 s 时，直接信任测量的控制器会把真实输出最低拉到 0.57；加入残差检查和 <code>HOLD → RAMP → AUTO</code> 模式管理后，真实输出最低为 0.682，恢复后最大为 1.102，执行器速率始终不超过 0.2/步，约束违反为 0。完整脚本与结果见 <code>docs/content/robotics-r7/case/r7_control_case.py</code> 和 <code>r7_case_results.json</code>；这是<strong>合成仿真示例</strong>，不代表真实工厂实测。</p>
+<p>参考论文：</p>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-seto-simplex-1998">Seto 等，1998：Simplex 架构</a>：用经过验证的安全控制器兜底，允许高性能控制器在线升级。</li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zhang-jiang-ftc-review-2008">Zhang 与 Jiang，2008：可重构容错控制综述</a>：控制重构、检测与稳定性权衡。</li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-jelali-cpa-2006">Jelali，2006：控制性能评估综述</a>：回路性能、振荡与工程评估指标。</li>
+<li>既有文章：<a href="../posts/industrial-ai-closed-loop-process-optimization.html" class="wikilink" data-wikilink="post:industrial-ai-closed-loop-process-optimization">工业 AI 生产闭环控制与优化</a>、<a href="../posts/plc-state-machine-industrial-control.html" class="wikilink" data-wikilink="post:plc-state-machine-industrial-control">PLC 状态机</a>、<a href="../posts/industrial-protocols-it-ot-convergence.html" class="wikilink" data-wikilink="post:industrial-protocols-it-ot-convergence">工业以太网与 OT/IT 融合</a>。</li>
+</ul>
+<h2>9. 关联文章与后续学习</h2>
+<ul>
+<li>继续阅读：<a href="../posts/industrial-process-system-identification-dynamic-modeling.html" class="wikilink" data-wikilink="post:industrial-process-system-identification-dynamic-modeling">工业过程系统辨识与动态响应建模</a>、<a href="../posts/pid-anti-windup-bumpless-transfer-engineering.html" class="wikilink" data-wikilink="post:pid-anti-windup-bumpless-transfer-engineering">PID 抗积分饱和与无扰切换</a>、<a href="../posts/safety-supervisory-control-fault-degradation.html" class="wikilink" data-wikilink="post:safety-supervisory-control-fault-degradation">安全约束、监督控制与故障降级</a>。</li>
+<li>实验练习：<a href="../#/lab/pid-control">PID 控制实验室</a> 增加扫描延迟与模式切换测试，观察超调和积分器初始化的影响。</li>
+<li>下一步：先建立可验证对象模型，再讨论 MPC 与数据驱动控制；否则约束优化只是在错误模型上做更复杂的计算。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="data-driven-control-local-gain-estimation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">数据驱动控制与局部过程增益估计：从阶跃扰动到 VRFT 与 IFT</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-mpc-multi-constraint-optimization.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业模型预测控制：多约束优化、可行性恢复与在线实施</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-closed-loop-control-architecture-engineering">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

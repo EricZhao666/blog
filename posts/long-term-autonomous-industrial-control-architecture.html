@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。">
+  <title>长期自主工业控制系统架构：运行边界、自恢复与综合案例 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/long-term-autonomous-industrial-control-architecture.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="长期自主工业控制系统架构：运行边界、自恢复与综合案例 · Eric's Notebook">
+  <meta property="og:description" content="综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/long-term-autonomous-industrial-control-architecture.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="长期自主工业控制系统架构：运行边界、自恢复与综合案例 · Eric's Notebook">
+  <meta name="twitter:description" content="综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"长期自主工业控制系统架构：运行边界、自恢复与综合案例","description":"综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"自主控制, 长期运行, 系统架构, 综合案例, 工程实践, 工业闭环控制","articleSection":"工业闭环控制与过程优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/long-term-autonomous-industrial-control-architecture.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">长期自主工业控制系统架构：运行边界、自恢复与综合案例</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 工业闭环控制与过程优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%87%AA%E4%B8%BB%E6%8E%A7%E5%88%B6">自主控制</a><a class="tag" href="../#/tags/%E9%95%BF%E6%9C%9F%E8%BF%90%E8%A1%8C">长期运行</a><a class="tag" href="../#/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">系统架构</a><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5">工程实践</a><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E9%97%AD%E7%8E%AF%E6%8E%A7%E5%88%B6">工业闭环控制</a></div>
+        </div>
+        <p class="course-notes-summary">综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>前面几篇分别讨论了辨识、PID 抗饱和、自适应、MPC、解耦、漂移检测、安全监督、Run-to-Run 与软测量。真实工业系统的挑战不是单独使用其中某一项，而是让它们在数月乃至数年的运行中协同工作：模型会老化、传感器会偏、阀门会卡、操作员会介入、控制器会升级。长期自主控制架构要回答的核心问题是：<strong>在明确的安全边界内，系统可以自主决定什么；超过边界时如何降级、如何恢复、如何留下可审计的证据。</strong></p>
+<h2>1. 工程问题与自主等级</h2>
+<p>“自主”不等于无人值守，也不等于让算法绕过安全保护。可把过程控制自主性分为几个工程等级：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>等级</th>
+<th>系统行为</th>
+<th>人机职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L0</td>
+<td>固定回路 + 人工操作</td>
+<td>人设定、整定、处理异常</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>自动整定/参数建议</td>
+<td>人审批参数变更</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>监督优化 + 自动降级</td>
+<td>人处理超出边界的告警</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>在批准包络内自适应/在线补偿</td>
+<td>人设定边界、审计与接管</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>跨工况自主协调与恢复</td>
+<td>人负责安全目标与例外管理</td>
+</tr>
+</tbody></table></div>
+<p>多数工业过程在相当长时间内会停留在 L1–L3，而不是追求“完全无人”。自主等级越高，越需要独立安全层、可解释的运行时决策、模型/参数版本管理和可回退机制。</p>
+<h2>2. 分层架构与时间尺度</h2>
+<p>建议将长期自主系统分为五个协同层：</p>
+<ol>
+<li><strong>安全层（毫秒–秒）</strong>：独立联锁、硬限位、看门狗与安全仪表系统；不依赖上层优化器。</li>
+<li><strong>实时控制层（0.1–1 s）</strong>：PID/串级/选择器/约束 MPC；处理执行器限幅、速率、抗饱和。</li>
+<li><strong>监督与诊断层（秒–分钟）</strong>：数据有效性、模式管理、漂移检测、残差监控、故障降级与接管。</li>
+<li><strong>优化与质量层（分钟–小时/批次）</strong>：R2R、软测量、设定值优化、模型更新建议。</li>
+<li><strong>生命周期治理层（天–月）</strong>：模型版本、参数审批、审计、回归验证、变更回滚与知识归档。</li>
+</ol>
+<p>不同层的时间尺度必须分离。若让快速回路每一步都跟着慢层参数跳动，会把优化噪声放大成执行器振荡；反之，若慢层不检查实时层约束，可能给出不可行的设定值。</p>
+<h2>3. 自主决策的边界与模型生命周期</h2>
+<p>一个可审计的自主控制架构至少包含以下对象：</p>
+<ul>
+<li><strong>安全包络</strong>：温度、压力、流量、阀位、速率等硬约束，独立于优化目标；</li>
+<li><strong>运行包络</strong>：控制器允许的工况范围、模型适用域与置信度阈值；</li>
+<li><strong>权限表</strong>：哪些模块可以写设定值、哪些只能建议、哪些必须人工审批；</li>
+<li><strong>模型注册表</strong>：每个模型的训练数据版本、验证结果、适用工况、批准人和回退版本；</li>
+<li><strong>审计日志</strong>：模式变化、参数更新、补偿量、人工接管、故障与恢复时间线。</li>
+</ul>
+<p>自主决策函数可以概念化表示为：</p>
+<pre><code class="language-text">action = policy(health, confidence, constraint_margin, model_residual, mode)
+</code></pre>
+<p>其中任何关键健康指标恶化、置信度下降、约束裕度不足或残差持续超限，都应降低自主等级或进入安全状态，而不是继续“优化”。</p>
+<h2>4. 综合案例：传感器偏置下的监督与恢复</h2>
+<p>本节使用仓库中的<strong>合成仿真脚本</strong> <code>docs/content/robotics-r7/case/r7_control_case.py</code>（不是任何真实工厂数据）。对象为 FOPDT：<code>K=1.2, tau=8 s, theta=1 s, Ts=0.5 s</code>，PI 参数 <code>Kc=1.0, Ti=8 s</code>，带反算法抗饱和 <code>Tt=4 s</code>，输出约束 <code>[0, 1.5]</code>、速率约束 <code>0.2/步</code>。在 40–48 s 注入 +0.6 的传感器偏置，比较：</p>
+<ul>
+<li><strong>直接信任测量</strong>：PI 继续按错误测量调节；</li>
+<li><strong>监督架构</strong>：用标称模型一步预测与测量残差判断异常，连续 3 步超阈值进入 <code>HOLD</code>，测量恢复并持续 3 步正常后进入 <code>RAMP</code>，斜坡 8 步后回 <code>AUTO</code>。</li>
+</ul>
+<p>核心监督逻辑可简化为：</p>
+<pre><code class="language-python"># 每个采样周期：
+residual = abs(y_meas - x_model)
+if mode == 'AUTO':
+    suspect = suspect + 1 if residual &gt; 0.25 else 0
+    if suspect &gt;= 3:
+        mode = 'HOLD'; held_u = u; suspect = 0
+elif mode == 'HOLD':
+    u = held_u
+    if residual &lt; 0.12:
+        good += 1
+        if good &gt;= 3:
+            mode = 'RAMP'; good = 0
+</code></pre>
+<p>运行脚本（Python，标准库即可）得到的结果：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>指标（40–70 s 窗口）</th>
+<th>直接信任测量</th>
+<th>监督架构</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>真实输出 IAE</td>
+<td>4.751</td>
+<td>4.318</td>
+</tr>
+<tr>
+<td>真实输出最低值</td>
+<td>0.570</td>
+<td>0.682</td>
+</tr>
+<tr>
+<td>真实输出最高值</td>
+<td>0.999</td>
+<td>1.102</td>
+</tr>
+<tr>
+<td>最大执行器变化率</td>
+<td>0.200</td>
+<td>0.200</td>
+</tr>
+<tr>
+<td>约束违反次数</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>模式事件</td>
+<td>无</td>
+<td><code>HOLD@41.0s</code>、<code>RAMP@49.0s</code>、<code>AUTO@52.5s</code></td>
+</tr>
+</tbody></table></div>
+<p>这个案例的数值并不夸张，但它揭示了长期自主架构的关键价值：监督层在传感器偏置时阻止控制器追逐坏值，使真实输出最低点从 0.570 提高到 0.682，并在测量恢复后经过确认与斜坡自动回到闭环；同时没有引入新的执行器速率违反。需要强调，示例中的“模型状态”与对象完全匹配，真实装置存在模型失配、噪声、多个故障叠加和执行器卡涩，阈值与确认时间必须通过现场试验与风险评估确定。</p>
+<h2>5. 长期稳定性与异常处理</h2>
+<ul>
+<li><strong>模型老化</strong>：定期用验证集检查残差、增益与延迟；残差持续超限时降级到固定保守参数，安排重新辨识。</li>
+<li><strong>多故障叠加</strong>：传感器坏 + 执行器饱和 + 通信延迟同时出现时，监督器优先级必须明确：安全层 &gt; 实时限幅 &gt; 保持/降级 &gt; 优化。</li>
+<li><strong>人工接管</strong>：操作员接管应是一等状态，后台优化器停止写执行器；恢复自动前核对反馈、清除队列、无扰初始化。</li>
+<li><strong>重启恢复</strong>：先加载已批准参数和模型版本，核对执行器反馈，禁止重放故障前的未决动作；恢复后从低速斜坡开始。</li>
+<li><strong>漂移与自适应交互</strong>：漂移补偿、R2R、自适应参数、MPC 扰动模型都可能修偏差，必须设权限与速率，防止重复补偿。</li>
+<li><strong>质量确认延迟</strong>：控制响应确认与质量结果确认分开记录；在质量结果返回前不得宣称闭环质量已恢复。</li>
+<li><strong>审计与回滚</strong>：任何自动修改参数/模型的动作都要可追溯、可回滚；升级先在隔离环境或旁路验证，再小范围上线。</li>
+</ul>
+<h2>6. 常见工程错误</h2>
+<ol>
+<li>把“自主”理解为取消人工接管或绕过安全联锁，未设置明确运行包络。</li>
+<li>模型/参数在线更新没有版本管理和回退，故障后无法解释或恢复。</li>
+<li>监督层只看单个异常点，确认窗口/回差设置不当导致频繁切模式。</li>
+<li>把多个补偿器的输出直接相加，造成过补偿与执行器饱和。</li>
+<li>重启后重新执行旧的队列命令，或未核对阀门反馈就恢复自动。</li>
+<li>只记录控制器输出，不记录测量有效性、模型残差、模式切换与质量确认时间线。</li>
+</ol>
+<h2>7. 方法对比与落地边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>长期自主架构中的角色</th>
+<th>不能替代</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PID/抗饱和</td>
+<td>快速稳定底层回路</td>
+<td>多变量约束协调</td>
+</tr>
+<tr>
+<td>MPC</td>
+<td>多约束滚动优化</td>
+<td>独立安全联锁、异常数据处理</td>
+</tr>
+<tr>
+<td>自适应/RLS</td>
+<td>跟踪缓变参数</td>
+<td>激励不足时不可辨识，需边界与回退</td>
+</tr>
+<tr>
+<td>漂移检测/补偿</td>
+<td>发现慢漂移并有限补偿</td>
+<td>根因诊断与传感器校准</td>
+</tr>
+<tr>
+<td>R2R/软测量</td>
+<td>批次间质量收敛与预测</td>
+<td>质量放行与安全保护</td>
+</tr>
+<tr>
+<td>监督状态机/Simplex</td>
+<td>模式、权限、降级与恢复</td>
+<td>设备本质安全设计</td>
+</tr>
+</tbody></table></div>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-seto-simplex-1998">Seto 等，1998：Simplex 安全在线升级架构</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zhang-jiang-ftc-review-2008">Zhang 与 Jiang，2008：可重构容错控制综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ames-cbf-qp-2017">Ames 等，2017：控制屏障函数与安全关键二次规划</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-jelali-cpa-2006">Jelali，2006：控制性能评估技术综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-kadlec-soft-sensors-2009">Kadlec 等，2009：工业软测量综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-castillo-r2r-review-1997">Del Castillo 与 Hurwitz，1997：Run-to-Run 控制综述</a></li>
+<li>既有论文：<a href="../#/papers?kind=paper&amp;target=pub-desai-soter-2019">Desai 等，2019：SOTER 运行时可验证系统</a>、<a href="../#/papers?kind=paper&amp;target=pub-tao-digital-twin-industry-2019">Tao 等，2019：工业数字孪生</a></li>
+</ul>
+<p>综合案例文件：</p>
+<ul>
+<li><code>docs/content/robotics-r7/case/r7_control_case.py</code></li>
+<li><code>docs/content/robotics-r7/case/r7_case_results.json</code></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-robot-smart-manufacturing-panorama.html" class="wikilink" data-wikilink="post:industrial-robot-smart-manufacturing-panorama">工业机器人与智能制造系列全景</a></li>
+<li><a href="../posts/industrial-ai-closed-loop-process-optimization.html" class="wikilink" data-wikilink="post:industrial-ai-closed-loop-process-optimization">工业 AI 生产闭环控制与优化</a></li>
+<li><a href="../posts/plc-state-machine-industrial-control.html" class="wikilink" data-wikilink="post:plc-state-machine-industrial-control">PLC 状态机与工业控制</a></li>
+<li><a href="../posts/industrial-closed-loop-control-architecture-engineering.html" class="wikilink" data-wikilink="post:industrial-closed-loop-control-architecture-engineering">工业闭环控制系统工程架构</a></li>
+<li><a href="../posts/industrial-process-system-identification-dynamic-modeling.html" class="wikilink" data-wikilink="post:industrial-process-system-identification-dynamic-modeling">工业过程系统辨识与动态响应建模</a></li>
+<li><a href="../posts/pid-anti-windup-bumpless-transfer-engineering.html" class="wikilink" data-wikilink="post:pid-anti-windup-bumpless-transfer-engineering">PID 抗积分饱和、执行器约束与无扰切换的工程整定</a></li>
+<li><a href="../posts/adaptive-control-online-parameter-estimation.html" class="wikilink" data-wikilink="post:adaptive-control-online-parameter-estimation">自适应控制与在线参数估计</a></li>
+<li><a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业模型预测控制：多约束优化、可行性恢复与在线实施</a></li>
+<li><a href="../posts/data-driven-control-local-gain-estimation.html" class="wikilink" data-wikilink="post:data-driven-control-local-gain-estimation">数据驱动控制与局部过程增益估计</a></li>
+<li><a href="../posts/multivariable-decoupling-rga-control.html" class="wikilink" data-wikilink="post:multivariable-decoupling-rga-control">多变量耦合分析与解耦控制</a></li>
+<li><a href="../posts/industrial-process-drift-detection-online-compensation.html" class="wikilink" data-wikilink="post:industrial-process-drift-detection-online-compensation">工业过程漂移检测与在线补偿</a></li>
+<li><a href="../posts/safety-supervisory-control-fault-degradation.html" class="wikilink" data-wikilink="post:safety-supervisory-control-fault-degradation">安全约束、监督控制与故障降级</a></li>
+<li><a href="../posts/iterative-learning-run-to-run-control.html" class="wikilink" data-wikilink="post:iterative-learning-run-to-run-control">迭代学习控制与 Run-to-Run Control</a></li>
+<li><a href="../posts/soft-sensor-quality-prediction-closed-loop-control.html" class="wikilink" data-wikilink="post:soft-sensor-quality-prediction-closed-loop-control">软测量、质量预测与闭环质量控制</a></li>
+<li>在 <a href="../#/lab/oee-analysis">OEE 分析实验室</a>、<a href="../#/lab/spc-analysis">SPC 分析实验室</a> 与 <a href="../#/lab/pid-control">PID 控制实验室</a> 中串联运行监测、质量与控制实验。</li>
+</ul>
+<p>长期自主控制不是“一次性调好就结束”，而是把安全边界、模型生命周期、监督恢复和人工职责设计成可验证、可审计、可回退的闭环系统。完成本篇后，下一步应在真实约束下选择一个小回路做隔离试点：先建立可验证模型和基线性能，再逐级开放自适应、R2R 与监督优化。</p>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="iterative-learning-run-to-run-control.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">迭代学习控制与 Run-to-Run Control：从批次迭代到逐件质量收敛</span></a>
+      <a class="post-nav-item post-nav-next" href="multivariable-decoupling-rga-control.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">多变量耦合分析与解耦控制：RGA、配对与工程化折中</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/long-term-autonomous-industrial-control-architecture">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

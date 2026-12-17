@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 90,
+  "total": 102,
   "posts": [
     {
       "id": "3d-reconstruction-dust3r-mast3r-vggt",
@@ -72,6 +72,25 @@
       "htmlSha256": "9ad990544cb7bd2f83af86428df678ad8c1099c7a5d1a6a67e7787678be1a26b"
     },
     {
+      "id": "adaptive-control-online-parameter-estimation",
+      "rel": "posts/adaptive-control-online-parameter-estimation.html",
+      "title": "自适应控制与在线参数估计：从递推最小二乘到安全约束",
+      "date": "2026-12-17",
+      "tags": [
+        "自适应控制",
+        "在线参数估计",
+        "递推最小二乘",
+        "MRAC",
+        "遗忘因子",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/adaptive-control-online-parameter-estimation.md",
+      "sourceSha256": "d1859d3289a9e6598da261db454489d9da2253b8f3c6c8bfaff7470a4ea77594",
+      "metaSha256": "4df7a40add116c78e35729a34fac21716aaa8b631013c11dd7ed19a52d3b1d34",
+      "htmlSha256": "103feafd4023444abc56a0908a18e54bedaa316ba7b4116f047d8c67c5c3fade"
+    },
+    {
       "id": "agv-amr-factory-logistics",
       "rel": "posts/agv-amr-factory-logistics.html",
       "title": "AGV、AMR 与工厂智能物流",
@@ -87,7 +106,7 @@
       "source": "data/posts/agv-amr-factory-logistics.md",
       "sourceSha256": "f6db05798707c67cb1ee1e4a8b9d63b87f89be1476b91415e9ddf46ed6f7cb9c",
       "metaSha256": "4585a9400d585a95c70ffb1a44263e3e9c68fe9c54f71a2dd6fb15267d1e6626",
-      "htmlSha256": "66cce3dc10495b80b5dd20d1a97de052e4bf60a10252d5b16613cea049856219"
+      "htmlSha256": "5bbd901cb900c2a6b0ce6cb858eb89ffb39231b68318887af3244ff5d47fb01c"
     },
     {
       "id": "arm-trajectory-planning",
@@ -136,6 +155,25 @@
       "sourceSha256": "45a0738ebec2c6efa91d99d3fbd8edc8418b317399d57f470fca46d5c8a733af",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
       "htmlSha256": "1bb855ed3471f8887374edf0f2eb0028f82bb44f5552bff93cb06ab3c4b72519"
+    },
+    {
+      "id": "data-driven-control-local-gain-estimation",
+      "rel": "posts/data-driven-control-local-gain-estimation.html",
+      "title": "数据驱动控制与局部过程增益估计：从阶跃扰动到 VRFT 与 IFT",
+      "date": "2026-12-17",
+      "tags": [
+        "数据驱动控制",
+        "VRFT",
+        "IFT",
+        "增益估计",
+        "过程控制",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/data-driven-control-local-gain-estimation.md",
+      "sourceSha256": "5548a819dfe123b6b1036afc562576c223571fc0990b7134250d3a9890343c72",
+      "metaSha256": "4c02538801eaca2b91f5155fe2859e2b1bcc0363084307ae70f6bc81db87f5dd",
+      "htmlSha256": "e5921e99f928231f125b81cbf4e4132aec8615eaa26a9c14aaa24b5a654a431a"
     },
     {
       "id": "deep-learning-in-slam",
@@ -351,9 +389,9 @@
       ],
       "series": "工业机器人与智能制造系列",
       "source": "data/posts/industrial-ai-closed-loop-process-optimization.md",
-      "sourceSha256": "411df1edfe47e10ce0ff9347decc67f0ebbc81b288ed2cf7c24485d74a58fab0",
+      "sourceSha256": "1b923e0b1d84a64010201d5dedbb51e677daf4842f0a803513320a80b793e7e3",
       "metaSha256": "4031b73754223c557419bdb93a897b9b3bec89155d49c468038da1fc65d6afaa",
-      "htmlSha256": "e577cc31e425ba1538ffe03c5ccb6490302d1e65d056e27c2a5ef5fca06c7934"
+      "htmlSha256": "c9cff35de1ca14368ae9a88e3f4bbf33a87d9f11308b9d2479d1137da06793e7"
     },
     {
       "id": "industrial-ai-defect-detection-quality-prediction",
@@ -369,9 +407,28 @@
       ],
       "series": "工业机器人与智能制造系列",
       "source": "data/posts/industrial-ai-defect-detection-quality-prediction.md",
-      "sourceSha256": "7408e5e01021479d094ae2abf6515793b57b2f99f0ab877d9a7f2cc73b929073",
+      "sourceSha256": "6bdb8b0c00946948c94b15be1cd40a88c387c6d224e608ae29b14cb3562445b7",
       "metaSha256": "2b62db2e5885bc1e18a0e6619926d460e8067151ca09eabe05f553700ccd6fac",
-      "htmlSha256": "0900db3f779bc056be50f71d17e13f7e7411f2fccb8d0443f86194b9e9a1b22b"
+      "htmlSha256": "56b685c0ba81fd631120acf1f967cb80cd2a7dca5bd2ef03a14cef556149c4c5"
+    },
+    {
+      "id": "industrial-closed-loop-control-architecture-engineering",
+      "rel": "posts/industrial-closed-loop-control-architecture-engineering.html",
+      "title": "工业闭环控制系统工程架构：从测量链到执行器与安全接管",
+      "date": "2026-12-17",
+      "tags": [
+        "工业闭环控制",
+        "工业控制",
+        "控制系统架构",
+        "测量与执行器",
+        "安全接管",
+        "过程控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/industrial-closed-loop-control-architecture-engineering.md",
+      "sourceSha256": "59f548e8daab6a17cbc2ce32e01cf68e763d16b70e75c725a13102445da47771",
+      "metaSha256": "8f81110974d7d95a8d3232b4df2630b88fc55aaddc1517f6778829bc0960602e",
+      "htmlSha256": "598b0540149f30e794f6e465926c13cda5d98631a41138e1c99b58b691d6931e"
     },
     {
       "id": "industrial-digital-twin-discrete-event-simulation",
@@ -387,9 +444,9 @@
       ],
       "series": "工业机器人与智能制造系列",
       "source": "data/posts/industrial-digital-twin-discrete-event-simulation.md",
-      "sourceSha256": "6920fff1d3fd500a9a7af9d44e87ff0775fecbd310e02406feb58cd421cf1f83",
-      "metaSha256": "8d1ab7a984fd595990a0760035c3950d0a556625fffab5ea5a0e630ebc0d7a8a",
-      "htmlSha256": "93e89460c6feee1bc2d79b45d2e500271ee13ff21fbe7d815f568f4c8eb82507"
+      "sourceSha256": "f24b55a6c36b00e4133b5e49d7dd79376fc4b36dca0408ac7534426be96142da",
+      "metaSha256": "c535fe7e551877ec8907f38f9285979b13e0cd0552223c2c9ffa6af9e90eeada",
+      "htmlSha256": "f33848f20bab8df044ae7fabadc90e8712e6750f22fcb7b61d9e88731f8ab64b"
     },
     {
       "id": "industrial-machine-vision-calibration-inspection",
@@ -408,6 +465,63 @@
       "sourceSha256": "57b78c86fb8a3bb5a11feb74d460cfb2792fad2cbc33ae3b4b9854846cb2f3fa",
       "metaSha256": "8a98573d94a8cae293d7758fff528a739996bf8d26a10ea19745ecb2780a148d",
       "htmlSha256": "bff7a702afb92fcfb0f89022c1c5d0b90298fa9e5e4a7d338dc22602623d1729"
+    },
+    {
+      "id": "industrial-mpc-multi-constraint-optimization",
+      "rel": "posts/industrial-mpc-multi-constraint-optimization.html",
+      "title": "工业模型预测控制：多约束优化、可行性恢复与在线实施",
+      "date": "2026-12-17",
+      "tags": [
+        "模型预测控制",
+        "MPC",
+        "约束优化",
+        "无静差控制",
+        "过程控制",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/industrial-mpc-multi-constraint-optimization.md",
+      "sourceSha256": "2caed3df26e0ffabd8894505757a8b4c4597bd1252c8ec2247948d0a836e0e6e",
+      "metaSha256": "030844e7ab7e97b77538d16c932b4d87b5fc9f0f67a44e807c832aec179cae26",
+      "htmlSha256": "765ba792d2ab76764d04cf949c1974478034278fe73475b6f7013f22e9bff0c0"
+    },
+    {
+      "id": "industrial-process-drift-detection-online-compensation",
+      "rel": "posts/industrial-process-drift-detection-online-compensation.html",
+      "title": "工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿",
+      "date": "2026-12-17",
+      "tags": [
+        "过程漂移",
+        "漂移监测",
+        "EWMA",
+        "CUSUM",
+        "在线补偿",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/industrial-process-drift-detection-online-compensation.md",
+      "sourceSha256": "25ddac0021a5be8e5fb3c890fd9a4a5eaf7fb3ba977ccb8e2a2dd40fc04085c1",
+      "metaSha256": "3d25381705627bc476fa8f281f871b7f40252f9a16aa4ca45f93ac3b8ab958c5",
+      "htmlSha256": "ae1b23fa4121737d0a3d5feb9853d4abc8f3a567293869e3c05e3ee9e7525ebb"
+    },
+    {
+      "id": "industrial-process-system-identification-dynamic-modeling",
+      "rel": "posts/industrial-process-system-identification-dynamic-modeling.html",
+      "title": "工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型",
+      "date": "2026-12-17",
+      "tags": [
+        "系统辨识",
+        "过程建模",
+        "阶跃响应",
+        "递推最小二乘",
+        "FOPDT",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/industrial-process-system-identification-dynamic-modeling.md",
+      "sourceSha256": "15007a86873d0a14e0e3e9e9c7d5e4e04263daa7d537f46292e7aefdb75762cc",
+      "metaSha256": "0b249b77599bb51d82d2ceb473c7f0eac2df04c8e42aa66470712e3e5909ca93",
+      "htmlSha256": "e1ec1c5f8c1755e61a3688cb925031ad40f7508277c8513bb2dcfa24ca6265c7"
     },
     {
       "id": "industrial-protocols-it-ot-convergence",
@@ -478,6 +592,44 @@
       "htmlSha256": "608bffc0736fd067242adb91cd23e8d19a88394b159204e402ec58c5342c067a"
     },
     {
+      "id": "iterative-learning-run-to-run-control",
+      "rel": "posts/iterative-learning-run-to-run-control.html",
+      "title": "迭代学习控制与 Run-to-Run Control：从批次迭代到逐件质量收敛",
+      "date": "2026-12-17",
+      "tags": [
+        "迭代学习控制",
+        "Run-to-Run",
+        "逐件控制",
+        "批次控制",
+        "收敛性",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/iterative-learning-run-to-run-control.md",
+      "sourceSha256": "53510db558522748528a21df58c7dc9acdfa21d588f0cffc58d2f5f817c5a4db",
+      "metaSha256": "49f5059f2e4a678aa13808c04eb9aa456ed65c9cd911791399ccb8ef1e456316",
+      "htmlSha256": "23a02616ecb9d2bf7664b79a24ee8b65b5baf73467164456d472cdd153249b01"
+    },
+    {
+      "id": "long-term-autonomous-industrial-control-architecture",
+      "rel": "posts/long-term-autonomous-industrial-control-architecture.html",
+      "title": "长期自主工业控制系统架构：运行边界、自恢复与综合案例",
+      "date": "2026-12-17",
+      "tags": [
+        "自主控制",
+        "长期运行",
+        "系统架构",
+        "综合案例",
+        "工程实践",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/long-term-autonomous-industrial-control-architecture.md",
+      "sourceSha256": "72b40dc81d3eac691d826d98d237b0757d9cbafb3e6dfbdbe040582627d67c6b",
+      "metaSha256": "1426c155e3164f45aae63dd149a24fabb46c1f9b7d30ef0e8cdfeae8eb9af5c8",
+      "htmlSha256": "05f52f7c8dc7eb524242158ccb1cfae64d92af09bbfa6e51823ea8406002fa5b"
+    },
+    {
       "id": "lvi-sam-and-fast-livo2-tightly-coupled",
       "rel": "posts/lvi-sam-and-fast-livo2-tightly-coupled.html",
       "title": "LVI-SAM与FAST-LIVO2：多传感器紧耦合",
@@ -525,6 +677,26 @@
       "sourceSha256": "1a2b965822a9a48d799a178da8ead6ffd8065afbec95c0b3e14213e434b4d54a",
       "metaSha256": "08e7dce7f6658d71ee2dd71794dea5bc0f521b148ad741c8740d271263892b9f",
       "htmlSha256": "20c86cf4399bafae9d983f34a10da65418d7e406a48981d351261b64ae988469"
+    },
+    {
+      "id": "multivariable-decoupling-rga-control",
+      "rel": "posts/multivariable-decoupling-rga-control.html",
+      "title": "多变量耦合分析与解耦控制：RGA、配对与工程化折中",
+      "date": "2026-12-17",
+      "tags": [
+        "多变量控制",
+        "多变量解耦",
+        "解耦控制",
+        "RGA",
+        "过程耦合",
+        "配对分析",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/multivariable-decoupling-rga-control.md",
+      "sourceSha256": "4b988f1d85762a383343fd0f4ffcb8d5d2b4e4cfc66b28f1c68df263f783adb9",
+      "metaSha256": "78a65ce25ce4edbdd6980c5097a277926912a615639d3a56f8cb2a12f79a21c0",
+      "htmlSha256": "6a5ee263d89454302a53d9038fc8ed0e7afacf47aa9ee7165eb25d6c4672dc99"
     },
     {
       "id": "nav2-behavior-tree-navigation",
@@ -611,6 +783,25 @@
       "htmlSha256": "5ff51a9a3f88e982fb99aa0b58342e412db889763f61270ecccd42f51c231f18"
     },
     {
+      "id": "pid-anti-windup-bumpless-transfer-engineering",
+      "rel": "posts/pid-anti-windup-bumpless-transfer-engineering.html",
+      "title": "PID 抗积分饱和、执行器约束与无扰切换的工程整定",
+      "date": "2026-12-17",
+      "tags": [
+        "PID",
+        "抗积分饱和",
+        "无扰切换",
+        "执行器约束",
+        "过程控制",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/pid-anti-windup-bumpless-transfer-engineering.md",
+      "sourceSha256": "615fa62687595928d6189585356e0a74bead70cde0e5f8f5b333e32351936817",
+      "metaSha256": "141c5af506ea2ddc10db480066a30fe30afa4e7ddff9c2a3abd0b707e0021a77",
+      "htmlSha256": "0dae30ed1da5d8cff68e3440ac6b3f1e4bf5aefbb748ca62f345a0496c3a5307"
+    },
+    {
       "id": "planar-grasp-detection-ggcnn-grconvnet",
       "rel": "posts/planar-grasp-detection-ggcnn-grconvnet.html",
       "title": "平面机器人抓取检测：GG-CNN与GR-ConvNet",
@@ -641,9 +832,9 @@
       ],
       "series": "工业机器人与智能制造系列",
       "source": "data/posts/plc-state-machine-industrial-control.md",
-      "sourceSha256": "0c6d41e8193aaf9ed24c4fa863ec7b489ad5cdc6235d3ecf28dbde37cf15dfee",
+      "sourceSha256": "4deb1517927c19a41431d314bb0174ebc7916fe114d36669c72b5ebc7bd16ee6",
       "metaSha256": "0502a4128b1305cc85a8cf49c3e795c8c104a5988e3c44067b00c7be26905ff3",
-      "htmlSha256": "8ef8c767f1dbe27d9371e5e5df9dc845b0009eefd870eb94dc8e497f9038ac18"
+      "htmlSha256": "7e06b4c0d5ad1eb35d6c9e9ef7c0ce1639b471dda930715e1e5daacfe72ea49a"
     },
     {
       "id": "ppo-sac-robot-reinforcement-learning",
@@ -837,13 +1028,15 @@
         "机器人",
         "运动控制",
         "优化",
-        "数学"
+        "数学",
+        "MPC",
+        "模型预测控制"
       ],
       "series": "机器人运动规划与控制系列",
       "source": "data/posts/robot-lqr-ilqr-ddp-mpc.md",
       "sourceSha256": "4e07b2f003aa1ed2b48eedd14b427ce6113fbccfc2f0d3fcb999c87712f8b493",
-      "metaSha256": "08c5ae817559f7f03ebb74e194997042a87d900c41c53e1cca6739cb13b6ff77",
-      "htmlSha256": "dc36047cb629b4b4ecf1cbd920c03f293692de5161dbea76d934a78f550dc61b"
+      "metaSha256": "e21483031137307c13101386625fc817ed201f1448226ff7e667ad139bc0ced5",
+      "htmlSha256": "0d27a161bb3c73972a0818c83e0bd8fd6b491e317eb47e515143e258d5a2e537"
     },
     {
       "id": "robot-motion-planning-control-case",
@@ -1255,6 +1448,25 @@
       "htmlSha256": "87d2649752b0bf3ca3015d09fbf97567f9560df045d08e593824cc094370f808"
     },
     {
+      "id": "safety-supervisory-control-fault-degradation",
+      "rel": "posts/safety-supervisory-control-fault-degradation.html",
+      "title": "安全约束、监督控制与故障降级：控制权交接与重启恢复",
+      "date": "2026-12-17",
+      "tags": [
+        "安全控制",
+        "监督控制",
+        "故障降级",
+        "控制权交接",
+        "重启恢复",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/safety-supervisory-control-fault-degradation.md",
+      "sourceSha256": "0254e44da3b6b87b1b41b3f4f9d634ad9a6130714797da97fed735d519ce2a8f",
+      "metaSha256": "edb3a3d2f0436a20b9942ee8e3dbf4d88bc8c8cb0827afac23f664aaebafee22",
+      "htmlSha256": "d5d08a6abb741317deb2b8bf2b9c1f5cadd2e49d374b0cb595c1fffdf3478f83"
+    },
+    {
       "id": "segment-anything-sam-to-sam3",
       "rel": "posts/segment-anything-sam-to-sam3.html",
       "title": "从SAM到SAM 3：提示分割、视频跟踪与概念感知",
@@ -1368,6 +1580,25 @@
       "sourceSha256": "64cfa4e2fe7458c78ae2ea90ac01b3d8742481d2408ef4b2e5cadc301fada0af",
       "metaSha256": "b5fa20333a6b1bf3699714d44942acc8413364069ddd0e9760c267d71559d90a",
       "htmlSha256": "c807099570580d7bc0cee7fde22a9f9cf08e8271866ee825c23e4de23c1d4495"
+    },
+    {
+      "id": "soft-sensor-quality-prediction-closed-loop-control",
+      "rel": "posts/soft-sensor-quality-prediction-closed-loop-control.html",
+      "title": "软测量、质量预测与闭环质量控制：延迟对齐、置信度与执行边界",
+      "date": "2026-12-17",
+      "tags": [
+        "软测量",
+        "质量预测",
+        "闭环质量控制",
+        "延迟对齐",
+        "置信度",
+        "工业闭环控制"
+      ],
+      "series": "工业闭环控制与过程优化系列",
+      "source": "data/posts/soft-sensor-quality-prediction-closed-loop-control.md",
+      "sourceSha256": "e6169f58e0e6d25948fbb20ce2fb3ee02a19c99fc5948c6af1b222b7e3fda4b4",
+      "metaSha256": "106600a6be556df8a17bb03f53d83af4edaa5feb8edf70cab6de8314df4d64b4",
+      "htmlSha256": "2be10f2fc9b0cfd0994c79504fb05d50694c8f1b31c3219a2c407e9b92e1c4c2"
     },
     {
       "id": "urdf-xacro-srdf-tf2-model",

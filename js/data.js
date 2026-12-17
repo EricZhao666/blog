@@ -48,7 +48,7 @@ const POSTS = [
     excerpt: '从数字孪生的三类形态出发，解释离散事件仿真的实体、资源、队列与事件日历，并用 Python 标准库实现一个最小的事件驱动仿真循环。',
     series: '工业机器人与智能制造系列',
     seriesOrder: 9,
-    readingMinutes: 3
+    readingMinutes: 4
   },
   {
     id: 'production-scheduling-resource-allocation',
@@ -324,7 +324,7 @@ const POSTS = [
     id: 'robot-lqr-ilqr-ddp-mpc',
     title: 'LQR、iLQR、DDP 与模型预测控制',
     date: '2026-12-07',
-    tags: ['机器人', '运动控制', '优化', '数学'],
+    tags: ['机器人', '运动控制', '优化', '数学', 'MPC', '模型预测控制'],
     excerpt: '从 Riccati 递推到 iLQR 线性化与带控制约束的 DDP，再讨论 MPC 的终端项与实时性手段。',
     series: '机器人运动规划与控制系列',
     seriesOrder: 10,
@@ -883,8 +883,128 @@ const POSTS = [
     series: 'SLAM 技术系列',
     seriesOrder: 3,
     readingMinutes: 7
+  },
+  {
+    id: 'industrial-closed-loop-control-architecture-engineering',
+    title: '工业闭环控制系统工程架构：从测量链到执行器与安全接管',
+    date: '2026-12-17',
+    tags: ['工业闭环控制', '工业控制', '控制系统架构', '测量与执行器', '安全接管', '过程控制'],
+    excerpt: '工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 1,
+    readingMinutes: 9
+  },
+  {
+    id: 'industrial-process-system-identification-dynamic-modeling',
+    title: '工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型',
+    date: '2026-12-17',
+    tags: ['系统辨识', '过程建模', '阶跃响应', '递推最小二乘', 'FOPDT', '工业闭环控制'],
+    excerpt: '围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 2,
+    readingMinutes: 9
+  },
+  {
+    id: 'pid-anti-windup-bumpless-transfer-engineering',
+    title: 'PID 抗积分饱和、执行器约束与无扰切换的工程整定',
+    date: '2026-12-17',
+    tags: ['PID', '抗积分饱和', '无扰切换', '执行器约束', '过程控制', '工业闭环控制'],
+    excerpt: '把 PID 抗积分饱和、速率限制、手动跟踪与串级配合放在同一个模式状态机下，对比无抗饱和、条件积分与反算法的合成仿真结果。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 3,
+    readingMinutes: 8
+  },
+  {
+    id: 'adaptive-control-online-parameter-estimation',
+    title: '自适应控制与在线参数估计：从递推最小二乘到安全约束',
+    date: '2026-12-17',
+    tags: ['自适应控制', '在线参数估计', '递推最小二乘', 'MRAC', '遗忘因子', '工业闭环控制'],
+    excerpt: '从 RLS、STR 与 MRAC 出发讨论在线参数估计的激励条件、协方差管理、投影边界与无扰更新，强调自适应模块是受监督的参数服务。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 4,
+    readingMinutes: 8
+  },
+  {
+    id: 'industrial-mpc-multi-constraint-optimization',
+    title: '工业模型预测控制：多约束优化、可行性恢复与在线实施',
+    date: '2026-12-17',
+    tags: ['模型预测控制', 'MPC', '约束优化', '无静差控制', '过程控制', '工业闭环控制'],
+    excerpt: '系统说明工业 MPC 的预测模型、目标函数、输入/输出约束、无静差扰动模型与可行性回退，并给出带输入和速率约束的可复现示例。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 5,
+    readingMinutes: 9
+  },
+  {
+    id: 'data-driven-control-local-gain-estimation',
+    title: '数据驱动控制与局部过程增益估计：从阶跃扰动到 VRFT 与 IFT',
+    date: '2026-12-17',
+    tags: ['数据驱动控制', 'VRFT', 'IFT', '增益估计', '过程控制', '工业闭环控制'],
+    excerpt: '辨析局部增益估计的动态对齐与闭环偏差，比较 VRFT、IFT 与 DeePC 的数据需求与边界，并给出 VRFT 设计 PI 的合成示例。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 6,
+    readingMinutes: 8
+  },
+  {
+    id: 'multivariable-decoupling-rga-control',
+    title: '多变量耦合分析与解耦控制：RGA、配对与工程化折中',
+    date: '2026-12-17',
+    tags: ['多变量控制', '多变量解耦', '解耦控制', 'RGA', '过程耦合', '配对分析', '工业闭环控制'],
+    excerpt: '用 RGA、Niederlinski 指标与 2×2 合成过程说明多变量解耦、配对、静态解耦、条件数与执行器约束之间的工程折中。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 7,
+    readingMinutes: 8
+  },
+  {
+    id: 'industrial-process-drift-detection-online-compensation',
+    title: '工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿',
+    date: '2026-12-17',
+    tags: ['过程漂移', '漂移监测', 'EWMA', 'CUSUM', '在线补偿', '工业闭环控制'],
+    excerpt: '比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 8,
+    readingMinutes: 7
+  },
+  {
+    id: 'safety-supervisory-control-fault-degradation',
+    title: '安全约束、监督控制与故障降级：控制权交接与重启恢复',
+    date: '2026-12-17',
+    tags: ['安全控制', '监督控制', '故障降级', '控制权交接', '重启恢复', '工业闭环控制'],
+    excerpt: '从模式状态机、Simplex 架构与 CBF-QP 讨论监督控制如何隔离安全层，处理人工接管、过期命令、重启核对、控制系统异常恢复与斜坡恢复。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 9,
+    readingMinutes: 7
+  },
+  {
+    id: 'iterative-learning-run-to-run-control',
+    title: '迭代学习控制与 Run-to-Run Control：从批次迭代到逐件质量收敛',
+    date: '2026-12-17',
+    tags: ['迭代学习控制', 'Run-to-Run', '逐件控制', '批次控制', '收敛性', '工业闭环控制'],
+    excerpt: '梳理 ILC 收敛条件与 R2R 递推，重点分析量测延迟、漂移、异常批次和重复补偿对批次稳定性的影响，并给出合成对比。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 10,
+    readingMinutes: 8
+  },
+  {
+    id: 'soft-sensor-quality-prediction-closed-loop-control',
+    title: '软测量、质量预测与闭环质量控制：延迟对齐、置信度与执行边界',
+    date: '2026-12-17',
+    tags: ['软测量', '质量预测', '闭环质量控制', '延迟对齐', '置信度', '工业闭环控制'],
+    excerpt: '从回归/PLS、时间对齐和延迟偏差修正讲起，讨论软测量置信度、适用域、级联质量控制与质量放行边界，避免把预测值当实测值。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 11,
+    readingMinutes: 8
+  },
+  {
+    id: 'long-term-autonomous-industrial-control-architecture',
+    title: '长期自主工业控制系统架构：运行边界、自恢复与综合案例',
+    date: '2026-12-17',
+    tags: ['自主控制', '长期运行', '系统架构', '综合案例', '工程实践', '工业闭环控制'],
+    excerpt: '综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。',
+    series: '工业闭环控制与过程优化系列',
+    seriesOrder: 12,
+    readingMinutes: 8
   }
 ];
 
 // 标签信息（自动从文章中提取，这里用于排序）
-const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学', '软件工程', 'ROS 2', '系统架构', 'DDS', 'QoS', 'Executor', '实时调度', 'URDF', 'TF2', 'MoveIt 2', 'ros2_control', '控制', '实时', '仿真', 'Gazebo', 'Isaac Sim', '物理引擎', '接触动力学', 'Nav2', '行为树', '导航', '实时系统', '调度', '部署', '测试', 'rosbag2', '可靠性', '综合案例', '故障恢复', '工业机器人', '全景', '产线集成', 'OEE', '末端执行器', '工作站', '节拍', 'PLC', '状态机', 'IEC 61131-3', '工业控制', '扫描周期', '工业通信', 'PROFINET', 'OPC UA', 'TSN', 'IT/OT 融合', '机器视觉', '相机标定', '精密检测', '手眼标定', '远心镜头', '缺陷检测', '异常检测', '质量预测', 'PatchCore', 'SPC', 'AGV', 'AMR', '智能物流', '调度规则', '载具管理', '生产调度', '组合优化', '派工规则', '约翰逊法则', '作业车间', '数字孪生', '离散事件仿真', '事件日历', '模型验证', '仿真时钟', '预测性维护', '故障诊断', '剩余寿命', '振动分析', 'C-MAPSS', '闭环控制', 'PID 整定', '贝叶斯优化', '过程优化', '调度对比', '可靠性断言'];
+const TAG_ORDER = ['具身智能', 'VLA', '机械臂', '智能制造', '机器人', '深度学习', '机器学习', '强化学习', 'SLAM', '运动控制', '读书笔记', '技术笔记', '随笔', '生活', '深圳', '产线', 'AI', '三维视觉', '运动规划', '算法', '运动学', '数学', 'PID', '优化', '工程实践', '力控', '动力学', '软件工程', 'ROS 2', '系统架构', 'DDS', 'QoS', 'Executor', '实时调度', 'URDF', 'TF2', 'MoveIt 2', 'ros2_control', '控制', '实时', '仿真', 'Gazebo', 'Isaac Sim', '物理引擎', '接触动力学', 'Nav2', '行为树', '导航', '实时系统', '调度', '部署', '测试', 'rosbag2', '可靠性', '综合案例', '故障恢复', '工业机器人', '全景', '产线集成', 'OEE', '末端执行器', '工作站', '节拍', 'PLC', '状态机', 'IEC 61131-3', '工业控制', '扫描周期', '工业通信', 'PROFINET', 'OPC UA', 'TSN', 'IT/OT 融合', '机器视觉', '相机标定', '精密检测', '手眼标定', '远心镜头', '缺陷检测', '异常检测', '质量预测', 'PatchCore', 'SPC', 'AGV', 'AMR', '智能物流', '调度规则', '载具管理', '生产调度', '组合优化', '派工规则', '约翰逊法则', '作业车间', '数字孪生', '离散事件仿真', '事件日历', '模型验证', '仿真时钟', '预测性维护', '故障诊断', '剩余寿命', '振动分析', 'C-MAPSS', '闭环控制', 'PID 整定', '贝叶斯优化', '过程优化', '调度对比', '可靠性断言', '工业闭环控制', '控制系统架构', '测量与执行器', '安全接管', '过程控制', '系统辨识', '过程建模', '阶跃响应', '递推最小二乘', 'FOPDT', '抗积分饱和', '无扰切换', '执行器约束', '自适应控制', '在线参数估计', 'MRAC', '遗忘因子', '模型预测控制', 'MPC', '约束优化', '无静差控制', '数据驱动控制', 'VRFT', 'IFT', '增益估计', '多变量控制', '解耦控制', 'RGA', '过程耦合', '配对分析', '过程漂移', '漂移监测', 'EWMA', 'CUSUM', '在线补偿', '安全控制', '监督控制', '故障降级', '控制权交接', '重启恢复', '迭代学习控制', 'Run-to-Run', '逐件控制', '批次控制', '收敛性', '软测量', '闭环质量控制', '延迟对齐', '置信度', '自主控制', '长期运行'];

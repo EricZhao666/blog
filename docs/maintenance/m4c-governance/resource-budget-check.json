@@ -12,8 +12,8 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 544319,
-    "headroomBytes": 95681,
+    "firstScreenJsBytes": 552142,
+    "headroomBytes": 87858,
     "overBudget": false
   },
   "findings": [],
@@ -21,13 +21,13 @@
     "cssBytes": 207354,
     "cssRequestCount": 2,
     "htmlBytes": 8844,
-    "jsBytes": 544319,
+    "jsBytes": 552142,
     "jsRequestCount": 4,
     "scripts": [
       {
-        "bytes": 44648,
+        "bytes": 52471,
         "path": "js/data.js",
-        "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
+        "sha256": "99a0d334f9744b986927a0e9c0471cacdb37f3c0b22e87ba6cd218522f20de48"
       },
       {
         "bytes": 205,
@@ -59,15 +59,15 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 782593,
+    "bytes": 790416,
     "count": 7,
     "missing": 0
   },
   "graph": {
     "file": {
-      "bytes": 430349,
+      "bytes": 496677,
       "path": "data/content-links.json",
-      "sha256": "7a30ed4023fad75b8f2d46b6bc8a63d566463090274eb8c5bbe022d92f551f6d"
+      "sha256": "2429456bd4275bbfb41a6409d395074cd082d78f50d317abeb88047b2b6b8c20"
     },
     "stats": {
       "byType": {
@@ -75,11 +75,11 @@
         "lib": 6,
         "material": 74,
         "note": 14,
-        "paper": 212,
-        "post": 90,
+        "paper": 242,
+        "post": 102,
         "project": 6
       },
-      "explicitEdges": 827,
+      "explicitEdges": 963,
       "invalidWikilinks": 0,
       "isolated": 147,
       "isolatedKeys": [
@@ -231,62 +231,62 @@
         "project:defect-inspection",
         "project:slam-agv"
       ],
-      "nodes": 447,
-      "seriesEdges": 380,
+      "nodes": 489,
+      "seriesEdges": 446,
       "unresolved": 0
     }
   },
   "optionalAssets": {
-    "bytes": 1620554,
+    "bytes": 1709520,
     "count": 31,
     "missing": 0
   },
   "optionalCore": {
-    "bytes": 77920,
+    "bytes": 78664,
     "count": 7,
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 856006,
+    "bytes": 863829,
     "count": 8,
     "missing": 0
   },
   "root": "D:\\workfunny\\blog",
   "searchIndex": {
-    "bytes": 622371,
+    "bytes": 745761,
     "path": "data/search-index.json",
-    "sha256": "64d4d4502fd6ced27da1c9420988adb946073c3a0c89b7860eda49eac7737456"
+    "sha256": "be67ba3b294ef750013be9d058d65aee18bc4e6da2c1e74ef9e5787f70fde50c"
   },
   "status": "PASS",
   "sw": {
     "assetDigest": {
       "assetCount": 46,
-      "digest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
+      "digest": "8bdde3d480324a6abb8b37478d504b817887f2788a4635891035b3fb43de27dd",
       "missing": [],
-      "totalBytes": 2554480
+      "totalBytes": 2652013
     },
     "baseline": {
       "assetCount": 46,
-      "assetDigest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
-      "cacheVersion": "2026-12-17-2",
+      "assetDigest": "8bdde3d480324a6abb8b37478d504b817887f2788a4635891035b3fb43de27dd",
+      "cacheVersion": "2026-12-17-3",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 782593,
+          "bytes": 790416,
           "count": 7,
           "missing": 0
         },
         "OPTIONAL_ASSETS": {
-          "bytes": 1620554,
+          "bytes": 1709520,
           "count": 31,
           "missing": 0
         },
         "OPTIONAL_CORE": {
-          "bytes": 77920,
+          "bytes": 78664,
           "count": 7,
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 856006,
+          "bytes": 863829,
           "count": 8,
           "missing": 0
         }
@@ -294,27 +294,27 @@
       "phase": "M4C",
       "recordedAt": "2026-12-17",
       "schemaVersion": 1,
-      "totalBytes": 2554480
+      "totalBytes": 2652013
     },
-    "cacheVersion": "2026-12-17-2",
+    "cacheVersion": "2026-12-17-3",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 782593,
+        "bytes": 790416,
         "count": 7,
         "missing": 0
       },
       "OPTIONAL_ASSETS": {
-        "bytes": 1620554,
+        "bytes": 1709520,
         "count": 31,
         "missing": 0
       },
       "OPTIONAL_CORE": {
-        "bytes": 77920,
+        "bytes": 78664,
         "count": 7,
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 856006,
+        "bytes": 863829,
         "count": 8,
         "missing": 0
       }

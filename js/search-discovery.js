@@ -4,7 +4,7 @@
  * 职责边界（不新建第二份内容数据库）：
  *   1. 受控别名表：只收录机器人 / 具身智能 / 工业自动化场景里"同一概念的不同写法"，
  *      用于补召回（ROS2 ↔ ROS 2、MPC ↔ 模型预测控制、离线强化学习 ↔ IQL/CQL …）。
- *   2. 技术入口索引：从 TechNavigation 运行时模型（六系列 + 扩展系列 + 三条路线）
+ *   2. 技术入口索引：从 TechNavigation 运行时模型（R1–R7 核心系列 + 扩展系列 + 三条路线）
  *      与各路由元数据（/lab/* 标题与描述）派生只读条目，条目链接即页面真实路由。
  *      内容增删后模型随之变化，因此不会留下失效入口。
  *
@@ -45,7 +45,15 @@
     { id: 'inverse-kinematics', terms: ['逆运动学', 'inverse kinematics'] },
     { id: 'forward-kinematics', terms: ['正运动学', 'forward kinematics'] },
     { id: 'motion-planning', terms: ['运动规划', 'motion planning'] },
-    { id: 'grasp', terms: ['抓取', 'grasping'] }
+    { id: 'grasp', terms: ['抓取', 'grasping'] },
+    { id: 'anti-windup', terms: ['anti-windup', 'anti windup', 'antiwindup', '抗积分饱和'] },
+    { id: 'adaptive-control', terms: ['adaptive control', '自适应控制'] },
+    { id: 'system-identification', terms: ['system identification', '系统辨识', 'sysid'] },
+    { id: 'run-to-run', terms: ['run-to-run control', 'run-to-run', 'run to run', 'r2r', '逐批控制', '逐件控制'] },
+    { id: 'soft-sensor', terms: ['soft sensor', 'soft sensors', '软测量'] },
+    { id: 'process-drift', terms: ['process drift', '过程漂移'] },
+    { id: 'decoupling-control', terms: ['decoupling control', '解耦控制'] },
+    { id: 'iterative-learning', terms: ['iterative learning control', '迭代学习控制', 'ilc'] }
   ];
 
   // 相关概念：只用于“补充召回”（低权重、不得冒充标题命中），不参与整串等价扩展。
