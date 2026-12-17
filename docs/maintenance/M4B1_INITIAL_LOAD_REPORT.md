@@ -137,6 +137,7 @@
   - `tests/browser/learning-connections.spec.js`、`tests/browser/learning-progress.spec.js`：CACHE_VERSION 期望按契约从 `2026-12-15-3` 更新为 `2026-12-16-1`；
   - `tests/browser/search-discovery.spec.js`：B29/B30 按新契约（版本号更新、`search-discovery` 不在首屏 script 标签但仍在 `sw.js` 预缓存）；直接调用内部搜索函数的用例在 session 中显式 `await window.loadSearchDiscovery()`（真实用户路径由 `loadSearchSources()` 自动触发），冻结 58 条查询与全部断言保留；
   - `tests/test16.js`：直接调用 `renderMarkdown()` 前显式 `await window.eval('loadMarkdownLibs()')`，因为 marked/purify 已改为正文按需加载；净化/安全断言不降级。
+  - `tests/browser/{robot-kinematics,pid-control,oee-analysis,spc-analysis,kalman-filter}.spec.js`：这些套件的离线缓存断言原先在访问实验室路由后立即 `caches.match()`，在基线 30 路并行预热下通常已落盘；改为有界并发 3 后后台落盘存在异步窗口（CI 首轮在 `spc-analysis` R12.1 与 `pid-control`/`oee-analysis`/`kalman-filter` 的 R12.1/K8.1 暴露）。新增 `waitLabCached()` 在 15s 有界超时内等待目标脚本进入 SW 缓存再断言，不降低离线可用性要求（后续离线重载与数值断言原样保留）；本地 4 套复测全部通过。其余实验室套件（`path-planning`、`agv-scheduling`、`hand-eye-calibration`、`motion-profile`、`graph-experience`）原本已有缓存等待逻辑，未改动。
 - 受影响的既有回归（本地定向执行，避免无必要的本地全量）：
   - 搜索：`search-discovery`、`search-best-match`、`search-interaction`、`search-ux`
   - SW/离线/更新：`browser`、`sw-consistency`、`sw-upgrade`

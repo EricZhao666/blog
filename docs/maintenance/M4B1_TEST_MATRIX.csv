@@ -73,13 +73,22 @@ LOCAL-22,受影响既有回归/冻结基线,wikilink-version-consistency,browser
 LOCAL-23,受影响既有回归/冻结基线,papers-deeplink,browser,论文深链按需数据加载,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
 LOCAL-24,受影响既有回归/冻结基线,mobile-notes,browser,移动端课程笔记/布局/交互,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
 LOCAL-25,受影响既有回归/冻结基线,reading-experience,browser,阅读体验/主题/字号/目录/进度,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-26,受影响既有回归/冻结基线,content-links,jsdom/python,内容链接数据与静态渲染一致性,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-27,受影响既有回归/冻结基线,test16,jsdom,Markdown 净化与动态事件编码（按需加载 marked/purify 后复测通过）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-28,受影响既有回归/冻结基线,test7,jsdom,搜索/主题/静态页/SW/RSS,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-29,受影响既有回归/冻结基线,test9,jsdom,路由/搜索/懒加载,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-30,受影响既有回归/冻结基线,test20,jsdom,发布与搜索一致性（含按需加载与快速切换）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-31,受影响既有回归/冻结基线,audit,jsdom,全站巡检：路由渲染/死链/静态页一致性/404资源,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-32,受影响既有回归/冻结基线,test6,jsdom,课程区：笔记视图/分类/搜索,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
-LOCAL-33,受影响既有回归/冻结基线,search-eval-58,browser,冻结 58 条搜索评测 internal/UI/DOM 排名对照,PASS（58/58 保留，internal/UI/legacy 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
-LOCAL-34,受影响既有回归/冻结基线,search-dom-58,browser,冻结 58 条真实 DOM 搜索评测排名对照,PASS（58/58 保留，default/viewport/expanded 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
-LOCAL-35,受影响既有回归/冻结基线,content-baseline,内容/SW,内容规模与稳定 ID 未变化，不新增文章/论文,PASS（90 篇 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap）,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-26,受影响既有回归/冻结基线,robot-kinematics,browser,B9C1A 机器人运动学实验室（数值/交互/离线/无障碍）；R10.1 缓存断言改为有界等待后台预热落盘,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-27,受影响既有回归/冻结基线,pid-control,browser,B9C1B PID 实验室；R12.1 缓存断言改为有界等待后台预热落盘（CI 首轮暴露的时序竞争已修复并本地复测通过）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-28,受影响既有回归/冻结基线,oee-analysis,browser,B9C1C OEE 实验室；R12.1 缓存断言改为有界等待后台预热落盘（同上）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-29,受影响既有回归/冻结基线,spc-analysis,browser,B9C2A SPC 实验室；R12.1 缓存断言改为有界等待后台预热落盘（同上）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-30,受影响既有回归/冻结基线,kalman-filter,browser,B9C2B 卡尔曼实验室；K8.1 缓存断言改为有界等待后台预热落盘（同上）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-31,受影响既有回归/冻结基线,path-planning,browser,B9C2C 路径规划实验室（既有缓存等待逻辑兼容有界预热）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-32,受影响既有回归/冻结基线,agv-scheduling,browser,B9C3B AGV 调度实验室（既有缓存等待逻辑兼容有界预热）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-33,受影响既有回归/冻结基线,hand-eye-calibration,browser,B9C3C 手眼标定实验室（既有缓存等待逻辑兼容有界预热）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-34,受影响既有回归/冻结基线,motion-profile,browser,B9C2D 运动曲线实验室（既有缓存等待逻辑兼容有界预热）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-35,受影响既有回归/冻结基线,content-links,jsdom/python,内容链接数据与静态渲染一致性,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-36,受影响既有回归/冻结基线,test16,jsdom,Markdown 净化与动态事件编码（按需加载 marked/purify 后复测通过）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-37,受影响既有回归/冻结基线,test7,jsdom,搜索/主题/静态页/SW/RSS,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-38,受影响既有回归/冻结基线,test9,jsdom,路由/搜索/懒加载,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-39,受影响既有回归/冻结基线,test20,jsdom,发布与搜索一致性（含按需加载与快速切换）,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-40,受影响既有回归/冻结基线,audit,jsdom,全站巡检：路由渲染/死链/静态页一致性/404资源,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-41,受影响既有回归/冻结基线,test6,jsdom,课程区：笔记视图/分类/搜索,PASS,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+LOCAL-42,受影响既有回归/冻结基线,search-eval-58,browser,冻结 58 条搜索评测 internal/UI/DOM 排名对照,PASS（58/58 保留，internal/UI/legacy 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
+LOCAL-43,受影响既有回归/冻结基线,search-dom-58,browser,冻结 58 条真实 DOM 搜索评测排名对照,PASS（58/58 保留，default/viewport/expanded 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
+LOCAL-44,受影响既有回归/冻结基线,content-baseline,内容/SW,内容规模与稳定 ID 未变化，不新增文章/论文,PASS（90 篇 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap）,本地定向执行记录；最终以对应 SHA 四分片 CI 为准

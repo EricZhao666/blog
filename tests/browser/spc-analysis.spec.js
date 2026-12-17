@@ -37,6 +37,21 @@ function check(name, cond, extra) {
   console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra !== undefined ? '  (' + extra + ')' : ''));
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// M4B-1：可选预热改为有界并发队列（3），后台落盘是异步的；等待目标脚本进入 SW 缓存（有界超时）再断言离线可用。
+async function waitLabCached(page, urls, timeoutMs) {
+  const deadline = Date.now() + (timeoutMs || 15000);
+  let hits = {};
+  while (true) {
+    hits = await page.evaluate(async (list) => {
+      const out = {};
+      for (const u of list) out[u] = !!(await caches.match(u));
+      return out;
+    }, urls);
+    if (urls.every(u => hits[u])) return hits;
+    if (Date.now() >= deadline) return hits;
+    await sleep(100);
+  }
+}
 const near = (a, b, eps) => Math.abs(a - b) <= eps;
 
 async function newSession(browser, base, opts) {
@@ -671,11 +686,8 @@ async function setValue(page, sel, value) {
     await p11.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 });
     await p11.evaluate(() => { location.hash = '#/lab/spc-analysis'; });
     await waitSpc(p11);
-    const cached = await p11.evaluate(async () => {
-      const a = await caches.match('/blog/js/spc-calculation.js');
-      const b = await caches.match('/blog/js/spc-demo.js');
-      return { math: !!a, ui: !!b };
-    });
+    const cachedHits = await waitLabCached(p11, ['/blog/js/spc-calculation.js', '/blog/js/spc-demo.js']);
+    const cached = { math: cachedHits['/blog/js/spc-calculation.js'], ui: cachedHits['/blog/js/spc-demo.js'] };
     check('R12.1 在线访问后两个 SPC 脚本进入 SW 缓存（OPTIONAL 预热）',
       cached.math && cached.ui, JSON.stringify(cached));
     await sleep(500);
