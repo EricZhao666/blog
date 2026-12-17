@@ -1,0 +1,113 @@
+suite,kind,shard,module,function,risk,file,description,ci,serial,estimated_seconds
+audit,jsdom,0,SW/离线与全站巡检,全站巡检：路由渲染、死链、静态页一致性、404 资源,SW 安装/离线/升级/全站资源与渲染回归,tests/audit.js,全站巡检：路由渲染、死链、静态页一致性、404 资源,yes,no,23.0
+test6,jsdom,2,内容构建/静态化/门禁,课程区：笔记视图、分类切换、搜索,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test6.js,课程区：笔记视图、分类切换、搜索,yes,no,6.1
+test7,jsdom,0,搜索,搜索/主题/静态页/SW/RSS,搜索结果/召回/筛选/排序/深链退化,tests/test7.js,搜索/主题/静态页/SW/RSS,yes,no,6.8
+test8,jsdom,1,编辑器/前端体验,B8A：编辑器不再收藏 Token（旧 Token 可一键清除）,编辑器/交互/视觉/无障碍/项目页回归,tests/test8.js,B8A：编辑器不再收藏 Token（旧 Token 可一键清除）,yes,no,3.2
+test9,jsdom,3,编辑器/前端体验,Batch 1：路由/搜索/懒加载,编辑器/交互/视觉/无障碍/项目页回归,tests/test9.js,Batch 1：路由/搜索/懒加载,yes,no,10.4
+test10,jsdom,0,编辑器/前端体验,B8A：导出不联网/不写历史，失败保留草稿,编辑器/交互/视觉/无障碍/项目页回归,tests/test10.js,B8A：导出不联网/不写历史，失败保留草稿,yes,no,5.2
+test11,jsdom,2,编辑器/前端体验,Batch 2：草稿自动保存竞态,编辑器/交互/视觉/无障碍/项目页回归,tests/test11.js,Batch 2：草稿自动保存竞态,yes,no,9.2
+test12,python,2,内容构建/静态化/门禁,Batch 2：代码库描述保护,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test12.py,Batch 2：代码库描述保护,yes,no,0.5
+test13,python,1,内容构建/静态化/门禁,Batch 3：RSS 结构化解析与产物安全,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test13.py,Batch 3：RSS 结构化解析与产物安全,yes,no,0.8
+test14,jsdom,1,搜索,Batch 3：排序一致性 + 日期时区,搜索结果/召回/筛选/排序/深链退化,tests/test14.js,Batch 3：排序一致性 + 日期时区,yes,no,5.0
+test15,python,2,内容构建/静态化/门禁,Batch 3.5：生成器合成 Fixture 可复现性,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test15.py,Batch 3.5：生成器合成 Fixture 可复现性,yes,no,4.4
+test16,jsdom,1,编辑器/前端体验,B5：Markdown 净化与动态事件编码,编辑器/交互/视觉/无障碍/项目页回归,tests/test16.js,B5：Markdown 净化与动态事件编码,yes,no,1.3
+test17,python,0,内容构建/静态化/门禁,B5：静态笔记页 JSON-LD 与正文安全,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test17.py,B5：静态笔记页 JSON-LD 与正文安全,yes,no,2.8
+test18,jsdom,0,内容构建/静态化/门禁,B6B2：文章数据拆分完整性（元数据/正文/搜索语料/哈希）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test18.js,B6B2：文章数据拆分完整性（元数据/正文/搜索语料/哈希）,yes,no,0.1
+split-check,python,3,内容构建/静态化/门禁,B6B2：文章数据产物校验（--check）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,scripts/split_posts.py,B6B2：文章数据产物校验（--check）,yes,no,0.1
+test19,python,3,内容构建/静态化/门禁,B6C：文章数据生命周期（改/增/删/改 id/损坏）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test19_data_lifecycle.py,B6C：文章数据生命周期（改/增/删/改 id/损坏）,yes,no,4.3
+test20,jsdom,0,搜索,B6C：发布与搜索一致性（含按需加载与快速切换）,搜索结果/召回/筛选/排序/深链退化,tests/test20_publish_search.js,B6C：发布与搜索一致性（含按需加载与快速切换）,yes,no,11.1
+test21,python,2,内容构建/静态化/门禁,B7B2：学习资料持久 ID Registry 生命周期（重排/删除/改名/迁移/损坏/冲突）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test21_papers_id_registry.py,B7B2：学习资料持久 ID Registry 生命周期（重排/删除/改名/迁移/损坏/冲突）,yes,no,1.8
+test22,python,0,内容构建/静态化/门禁,B7B2.1：真实 Registry 与 js/papers.js 一致性（74 条 / 无私人路径）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test22_registry_consistency.py,B7B2.1：真实 Registry 与 js/papers.js 一致性（74 条 / 无私人路径）,yes,no,1.3
+test23,python,3,内容构建/静态化/门禁,B7C2：统一内容构建生命周期（增删改/重复 ID/并发/原子性/兼容）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test23_content_build.py,B7C2：统一内容构建生命周期（增删改/重复 ID/并发/原子性/兼容）,yes,yes,4.7
+test24,jsdom,3,编辑器/前端体验,B8A：发布队列入口下线（编辑器零网络/零队列/零 Token）,编辑器/交互/视觉/无障碍/项目页回归,tests/test24_publish_queue.js,B8A：发布队列入口下线（编辑器零网络/零队列/零 Token）,yes,no,1.9
+test25,python,0,发布工作流兼容契约,B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）,历史发布队列/工作流只读与只推候选分支契约保持,tests/test25_release_pipeline.py,B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）,yes,no,13.1
+test26,python,2,发布工作流兼容契约,B7C3B：内容队列消费（schema/幂等/增删改/陈旧/失败恢复）,历史发布队列/工作流只读与只推候选分支契约保持,tests/test26_queue_processor.py,B7C3B：内容队列消费（schema/幂等/增删改/陈旧/失败恢复）,yes,no,20.8
+test27,python,2,发布工作流兼容契约,B7C3B：候选 PR 与工作流契约（权限/复用/过期/完整性）,历史发布队列/工作流只读与只推候选分支契约保持,tests/test27_content_workflow.py,B7C3B：候选 PR 与工作流契约（权限/复用/过期/完整性）,yes,no,3.6
+test28,python,1,发布工作流兼容契约,B7C3B.1：候选状态机（candidate/merge/deploy 分离、幂等、过期、失败恢复）,历史发布队列/工作流只读与只推候选分支契约保持,tests/test28_candidate_state.py,B7C3B.1：候选状态机（candidate/merge/deploy 分离、幂等、过期、失败恢复）,yes,no,7.5
+test29,python,0,发布工作流兼容契约,B7C4A：发布工作流启用契约（默认只读/最小权限/不合并/队列缺失降级）,历史发布队列/工作流只读与只推候选分支契约保持,tests/test29_workflow_activation.py,B7C4A：发布工作流启用契约（默认只读/最小权限/不合并/队列缺失降级）,yes,no,0.2
+test30,python,3,发布工作流兼容契约,B7C4A.1：写入门控组合（dry_run×allow_write×仓库变量）+ 候选目录回归,历史发布队列/工作流只读与只推候选分支契约保持,tests/test30_workflow_gating.py,B7C4A.1：写入门控组合（dry_run×allow_write×仓库变量）+ 候选目录回归,yes,no,0.0
+test31,python,3,发布工作流兼容契约,B7C4B：门禁触发契约（无 paths 过滤/内部判定/候选 commit status/最小权限）,历史发布队列/工作流只读与只推候选分支契约保持,tests/test31_gate_contract.py,B7C4B：门禁触发契约（无 paths 过滤/内部判定/候选 commit status/最小权限）,yes,no,3.4
+test32,jsdom,2,编辑器/前端体验,B8A：编辑器导出契约（UTF-8/代码块/特殊字符/空正文/重复 ID）,编辑器/交互/视觉/无障碍/项目页回归,tests/test32_editor_export.js,B8A：编辑器导出契约（UTF-8/代码块/特殊字符/空正文/重复 ID）,yes,no,4.3
+test33,python,1,内容构建/静态化/门禁,B8A：本地导入器（冲突/恶意路径/中断回滚/一致性/RSS/搜索索引）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test33_import_post.py,B8A：本地导入器（冲突/恶意路径/中断回滚/一致性/RSS/搜索索引）,yes,no,33.2
+test34,python,2,内容构建/静态化/门禁,B8B1：已有文章更新（版本校验/锁定/回滚/id 不变/其他文章不变）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test34_post_update.py,B8B1：已有文章更新（版本校验/锁定/回滚/id 不变/其他文章不变）,yes,no,37.5
+test35,jsdom,3,编辑器/前端体验,B8B1：编辑器编辑模式（回填/固定 id/更新稿/草稿隔离/前进后退）,编辑器/交互/视觉/无障碍/项目页回归,tests/test35_editor_update.js,B8B1：编辑器编辑模式（回填/固定 id/更新稿/草稿隔离/前进后退）,yes,no,10.7
+test36,jsdom,0,编辑器/前端体验,B8B2：Markdown 工具栏 / 快捷键 / 原生撤销 / 状态栏,编辑器/交互/视觉/无障碍/项目页回归,tests/test36_editor_toolbar.js,B8B2：Markdown 工具栏 / 快捷键 / 原生撤销 / 状态栏,yes,no,8.9
+test37,jsdom,2,编辑器/前端体验,B8B2：图片插入与预览（协议白名单/本地文件/仅预览提示/净化）,编辑器/交互/视觉/无障碍/项目页回归,tests/test37_editor_images.js,B8B2：图片插入与预览（协议白名单/本地文件/仅预览提示/净化）,yes,no,5.9
+test38,jsdom,1,编辑器/前端体验,B8B3：草稿历史（快照/去重/节流/隔离/配额/损坏/安全恢复）,编辑器/交互/视觉/无障碍/项目页回归,tests/test38_draft_history.js,B8B3：草稿历史（快照/去重/节流/隔离/配额/损坏/安全恢复）,yes,no,10.3
+test39,jsdom,0,搜索,B8C1：统一结果模型 / 相关性评分 / 中文混合 / XSS / 稳定深链,搜索结果/召回/筛选/排序/深链退化,tests/test39_search_ranking.js,B8C1：统一结果模型 / 相关性评分 / 中文混合 / XSS / 稳定深链,yes,no,2.6
+test40,jsdom,1,搜索,B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复,搜索结果/召回/筛选/排序/深链退化,tests/test40_search_sources.js,B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复,yes,no,18.9
+test41,jsdom,3,搜索,B8C2：分类筛选 / 排序 / 折叠 / 键盘导航 / 安全与稳定深链,搜索结果/召回/筛选/排序/深链退化,tests/test41_search_filters.js,B8C2：分类筛选 / 排序 / 折叠 / 键盘导航 / 安全与稳定深链,yes,no,7.3
+test42,jsdom,1,搜索,B8C2：最近搜索历史 / localStorage 降级 / 竞态 / 部分失败,搜索结果/召回/筛选/排序/深链退化,tests/test42_search_history.js,B8C2：最近搜索历史 / localStorage 降级 / 竞态 / 部分失败,yes,no,13.2
+test43,jsdom,1,其他回归,B8D1：目录 / 正文阅读进度 / 代码复制降级 / 表格局部滚动,既有正式回归保持,tests/test43_reading_tools.js,B8D1：目录 / 正文阅读进度 / 代码复制降级 / 表格局部滚动,yes,no,11.0
+test44,jsdom,3,其他回归,B8D2A：图片放大 / 说明 / 焦点恢复 / 安全协议 / 路由清理,既有正式回归保持,tests/test44_image_lightbox.js,B8D2A：图片放大 / 说明 / 焦点恢复 / 安全协议 / 路由清理,yes,no,6.2
+test45,python,3,内容构建/静态化/门禁,B8D2B：图片资源存在性 / 路径安全 / 大小写 / Pages 子路径,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/test45_image_assets.py,B8D2B：图片资源存在性 / 路径安全 / 大小写 / Pages 子路径,yes,no,1.4
+inline-handlers,jsdom,0,编辑器/前端体验,B8E2：inline 事件编码（单引号/双引号/百分号/空格标签 chip 导航与还原、卡片导航不变、handler 可编译）,编辑器/交互/视觉/无障碍/项目页回归,tests/test46_inline_handlers.js,B8E2：inline 事件编码（单引号/双引号/百分号/空格标签 chip 导航与还原、卡片导航不变、handler 可编译）,yes,no,9.7
+runner-infrastructure,python,1,CI/测试基础设施,B8E3A：测试运行器（选择/BLOCKED 汇总/超时进程树/中断清理/耗时报告）,运行器/锁/端口/并行调度/四分片契约,tests/test47_runner_infrastructure.py,B8E3A：测试运行器（选择/BLOCKED 汇总/超时进程树/中断清理/耗时报告）,yes,yes,5.7
+port-isolation,python,0,CI/测试基础设施,B8E3B1：动态端口分配 / TEST_PORT 覆盖 / 端口释放与启动失败,运行器/锁/端口/并行调度/四分片契约,tests/test48_port_isolation.py,B8E3B1：动态端口分配 / TEST_PORT 覆盖 / 端口释放与启动失败,yes,no,0.5
+build-lock,python,2,CI/测试基础设施,B8E3BR：构建锁覆盖完整 sync 临界区 / replace 失败临时文件清理 / 只读契约 / 锁超时,运行器/锁/端口/并行调度/四分片契约,tests/test49_content_build_lock.py,B8E3BR：构建锁覆盖完整 sync 临界区 / replace 失败临时文件清理 / 只读契约 / 锁超时,yes,yes,1.9
+parallel-scheduler,python,3,CI/测试基础设施,B8E3B2：可选 2-worker 安全调度 / 配对许可 / 中断与进程树清理,运行器/锁/端口/并行调度/四分片契约,tests/test50_parallel_scheduler.py,B8E3B2：可选 2-worker 安全调度 / 配对许可 / 中断与进程树清理,yes,yes,19.3
+knowledge-store,jsdom,1,知识中心/学习闭环,B9A1：知识库数据层（稳定键/字段级并发/历史裁剪/降级/导出）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/test51_knowledge_store.js,B9A1：知识库数据层（稳定键/字段级并发/历史裁剪/降级/导出）,yes,no,2.1
+image-check,python,3,内容构建/静态化/门禁,B8D2B：发布前图片资源门禁（缺失图片必须失败，不允许降级为 SKIP/WARNING）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,scripts/check_images.py,B8D2B：发布前图片资源门禁（缺失图片必须失败，不允许降级为 SKIP/WARNING）,yes,yes,0.1
+content-check,python,0,内容构建/静态化/门禁,B7C2：发布前内容一致性门禁（元数据/正文/搜索语料/清单/RSS）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,scripts/build_content.py,B7C2：发布前内容一致性门禁（元数据/正文/搜索语料/清单/RSS）,yes,yes,0.4
+feed-check,python,2,内容构建/静态化/门禁,B6C：RSS 产物与数据一致（--check）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,gen_feed.py,B6C：RSS 产物与数据一致（--check）,yes,yes,0.1
+static-posts-check,python,2,内容构建/静态化/门禁,M2B：静态文章页一致性（正文/元数据/HTML 三重哈希 + 过期入口 + SPA 映射 + sitemap）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,scripts/check_static_posts.py,M2B：静态文章页一致性（正文/元数据/HTML 三重哈希 + 过期入口 + SPA 映射 + sitemap）,yes,yes,0.1
+browser,browser,2,SW/离线与全站巡检,B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量,SW 安装/离线/升级/全站资源与渲染回归,tests/browser/sw.spec.js,B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量,yes,no,26.7
+sw-consistency,browser,3,SW/离线与全站巡检,B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启,SW 安装/离线/升级/全站资源与渲染回归,tests/browser/sw-consistency.spec.js,B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启,yes,no,85.8
+sw-upgrade,browser,1,SW/离线与全站巡检,B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部,SW 安装/离线/升级/全站资源与渲染回归,tests/browser/sw-upgrade.spec.js,B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部,yes,no,21.5
+mobile-notes,browser,3,内容构建/静态化/门禁,B7A：静态笔记移动端菜单 / 键盘 / 断点 / 深色 / 无溢出,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/browser/mobile-notes.spec.js,B7A：静态笔记移动端菜单 / 键盘 / 断点 / 深色 / 无溢出,yes,no,18.3
+course-seo,browser,3,内容构建/静态化/门禁,B7A：课程 canonical / og:url / 异步竞态 / 静态 HTML SEO,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/browser/course-seo.spec.js,B7A：课程 canonical / og:url / 异步竞态 / 静态 HTML SEO,yes,no,15.3
+papers-deeplink,browser,0,内容构建/静态化/门禁,B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/browser/papers-deeplink.spec.js,B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）,yes,no,43.9
+editor-ux,browser,2,编辑器/前端体验,B8B2：真实 Chromium 下的工具栏/快捷键/原生撤销/移动端切换/无溢出/SW 升级,编辑器/交互/视觉/无障碍/项目页回归,tests/browser/editor-ux.spec.js,B8B2：真实 Chromium 下的工具栏/快捷键/原生撤销/移动端切换/无溢出/SW 升级,yes,no,12.1
+editor-history,browser,3,编辑器/前端体验,B8B3：真实 IndexedDB 历史/恢复备份/刷新持久/多标签页/移动端/SW 升级,编辑器/交互/视觉/无障碍/项目页回归,tests/browser/editor-history.spec.js,B8B3：真实 IndexedDB 历史/恢复备份/刷新持久/多标签页/移动端/SW 升级,yes,no,13.8
+search-ux,browser,2,搜索,B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能,搜索结果/召回/筛选/排序/深链退化,tests/browser/search-ux.spec.js,B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能,yes,no,17.3
+search-interaction,browser,0,搜索,B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级,搜索结果/召回/筛选/排序/深链退化,tests/browser/search-interaction.spec.js,B8C2：真实 Chromium 下筛选/排序/折叠/键盘/历史/多视口/SW 升级,yes,no,17.4
+search-discovery,browser,0,搜索,M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时,搜索结果/召回/筛选/排序/深链退化,tests/browser/search-discovery.spec.js,M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时,yes,no,21.4
+search-best-match,browser,2,搜索,M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）,搜索结果/召回/筛选/排序/深链退化,tests/browser/search-best-match.spec.js,M3C-1：真实 Chromium 下最佳匹配（七类候选/置信度/去重/数量守恒/展开折叠/筛选排序/键盘竞态/移动深色XSS/降级/离线SW）,yes,no,52.9
+learning-connections,browser,3,引用/图谱/学习路线,M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）,引用解析/图谱完整性/路线目标回归,tests/browser/learning-connections.spec.js,M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）,yes,no,29.7
+learning-progress,browser,0,知识中心/学习闭环,M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/learning-progress.spec.js,M3C-3：个人学习进度与继续学习闭环（路线/阶段进度计算去重、确定性续学与有效续读、只读快照与完整性降级、跨标签/导入同步、异步乱序/快速路由、移动深色与知识中心联动）,yes,no,30.0
+reading-experience,browser,3,知识中心/学习闭环,B8D1：真实 Chromium 下目录/进度/复制/移动端/动态高度/深链与 SW,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/reading-experience.spec.js,B8D1：真实 Chromium 下目录/进度/复制/移动端/动态高度/深链与 SW,yes,no,20.7
+image-lightbox,browser,2,编辑器/前端体验,B8D2A：真实 Chromium 下图片放大 / 焦点 / 滚动锁定 / 移动端 / SW,编辑器/交互/视觉/无障碍/项目页回归,tests/browser/image-lightbox.spec.js,B8D2A：真实 Chromium 下图片放大 / 焦点 / 滚动锁定 / 移动端 / SW,yes,no,14.5
+ui-refresh,browser,3,编辑器/前端体验,B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）,编辑器/交互/视觉/无障碍/项目页回归,tests/browser/ui-refresh.spec.js,B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）,yes,no,32.4
+performance-accessibility,browser,1,编辑器/前端体验,B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）,编辑器/交互/视觉/无障碍/项目页回归,tests/browser/performance-accessibility.spec.js,B8D4：性能与无障碍（chips aria-pressed/编辑器与搜索框可访问名称/浅色高亮对比度/键盘与 skip link/触控目标/六档视口+缩放+横屏/路由循环资源清理/passive 滚动/回归冒烟）,yes,no,52.9
+knowledge-center,browser,1,知识中心/学习闭环,B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/knowledge-center.spec.js,B9A1：知识中心（收藏/待读/历史/继续阅读/导出/降级/移动端/键盘）,yes,no,29.5
+related-content,jsdom,0,知识中心/学习闭环,B9B1：相关推荐算法（标签区分度/显式关联/系列/分类/技术栈/标题/稳定排序/去重/无效链接）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/test52_related_content.js,B9B1：相关推荐算法（标签区分度/显式关联/系列/分类/技术栈/标题/稳定排序/去重/无效链接）,yes,no,0.0
+related-reading,browser,3,知识中心/学习闭环,B9B1：相关阅读（文章与课程页渲染/理由/跳转/知识管理按钮/快速切换/降级/移动端/深色/离线）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/related-content.spec.js,B9B1：相关阅读（文章与课程页渲染/理由/跳转/知识管理按钮/快速切换/降级/移动端/深色/离线）,yes,no,5.8
+project-detail,browser,1,编辑器/前端体验,B9D：项目作品集（6 个详情/列表跳转/刷新前进后退/无效 ID/可选字段/示例标记/外链过滤/转义/视口/知识库联动/推荐联动/离线）,编辑器/交互/视觉/无障碍/项目页回归,tests/browser/project-detail.spec.js,B9D：项目作品集（6 个详情/列表跳转/刷新前进后退/无效 ID/可选字段/示例标记/外链过滤/转义/视口/知识库联动/推荐联动/离线）,yes,no,14.7
+knowledge-import,jsdom,1,知识中心/学习闭环,B9A2：分类/批量事务/显式已读未读/导出完整性/安全导入与替换（55 项，无浏览器）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/test53_knowledge_management.js,B9A2：分类/批量事务/显式已读未读/导出完整性/安全导入与替换（55 项，无浏览器）,yes,no,0.1
+knowledge-management,browser,0,知识中心/学习闭环,B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/knowledge-management.spec.js,B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线,yes,no,20.0
+learning-stats,jsdom,1,知识中心/学习闭环,B9E：学习统计口径（去重/已浏览/完成率分母/多方向/分类/规模/输入不可变/不支持项）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/test54_learning_stats.js,B9E：学习统计口径（去重/已浏览/完成率分母/多方向/分类/规模/输入不可变/不支持项）,yes,no,0.0
+learning-analytics,browser,2,知识中心/学习闭环,B9E：统计页（空库/指标一致/分布与方向/指标跳转/自动刷新/多标签/导入/三档视口/降级/未来版本/离线）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/learning-analytics.spec.js,B9E：统计页（空库/指标一致/分布与方向/指标跳转/自动刷新/多标签/导入/三档视口/降级/未来版本/离线）,yes,no,20.0
+personalized-home,jsdom,2,知识中心/学习闭环,B9F：首页个人模块（无数据/组合顺序/偏好读写与损坏/隐藏恢复/失效内容/失败降级/搜索交替）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/test55_personalized_home.js,B9F：首页个人模块（无数据/组合顺序/偏好读写与损坏/隐藏恢复/失效内容/失败降级/搜索交替）,yes,no,7.1
+home-experience,browser,3,知识中心/学习闭环,B9F：首页验收（模块顺序/继续阅读恢复/搜索交替/键盘焦点/多标签/快速路由/视口主题/降级/离线/三引擎）,个人知识库/统计/相关阅读/进度与首页闭环回归,tests/browser/home-experience.spec.js,B9F：首页验收（模块顺序/继续阅读恢复/搜索交替/键盘焦点/多标签/快速路由/视口主题/降级/离线/三引擎）,yes,no,22.8
+robot-math,jsdom,2,实验室,B9C1A：2R 运动学数学（FK/IK 回代/双分支/内外边界/奇异/非法输入/精度/连续性）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test56_robot_kinematics.js,B9C1A：2R 运动学数学（FK/IK 回代/双分支/内外边界/奇异/非法输入/精度/连续性）,yes,no,0.1
+robot-kinematics,browser,3,实验室,B9C1A：机器人演示验收（数值一致/拖动/分支/边界奇异/390px 触摸/深色/键盘无障碍/离线/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/robot-kinematics.spec.js,B9C1A：机器人演示验收（数值一致/拖动/分支/边界奇异/390px 触摸/深色/键盘无障碍/离线/三引擎）,yes,no,12.4
+pid-math,jsdom,0,实验室,B9C1B：PID 离散仿真数学（对象解析对照/零输入/P/PI/PID/饱和与抗饱和/dt 收敛/指标定义/非法输入/确定性）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test57_pid_control.js,B9C1B：PID 离散仿真数学（对象解析对照/零输入/P/PI/PID/饱和与抗饱和/dt 收敛/指标定义/非法输入/确定性）,yes,no,0.1
+pid-control,browser,0,实验室,B9C1B：PID 实验室验收（数值一致/参数与模式/饱和可视化/抗饱和对比/390px/深色/键盘无障碍/离线/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/pid-control.spec.js,B9C1B：PID 实验室验收（数值一致/参数与模式/饱和可视化/抗饱和对比/390px/深色/键盘无障碍/离线/三引擎）,yes,no,14.1
+oee-math,jsdom,3,实验室,B9C1C：OEE 数学与数据口径（统一口径/多穴/单位换算/损失守恒/边界与异常/Performance>100%/A-B 对比与假设投影/确定性）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test58_oee_math.js,B9C1C：OEE 数学与数据口径（统一口径/多穴/单位换算/损失守恒/边界与异常/Performance>100%/A-B 对比与假设投影/确定性）,yes,no,0.1
+oee-analysis,browser,2,实验室,B9C1C：OEE 实验室验收（数值一致/示例切换/多穴/A-B 对比/异常提示/390px/深色/键盘无障碍/离线/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/oee-analysis.spec.js,B9C1C：OEE 实验室验收（数值一致/示例切换/多穴/A-B 对比/异常提示/390px/深色/键盘无障碍/离线/三引擎）,yes,no,12.7
+spc-math,jsdom,2,实验室,B9C2A：SPC 数学与统计口径（解析定位/描述统计/移动极差/I-MR 界限/四条规则边界/冻结基线/能力指数/负 Cpk/零波动/顺序影响/抽样分离/数值稳定/5000 样本）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test61_spc_math.js,B9C2A：SPC 数学与统计口径（解析定位/描述统计/移动极差/I-MR 界限/四条规则边界/冻结基线/能力指数/负 Cpk/零波动/顺序影响/抽样分离/数值稳定/5000 样本）,yes,no,0.1
+spc-analysis,browser,0,实验室,B9C2A：SPC 实验室验收（数值一致/粘贴与校验/示例切换/理论模式/基线冻结/异常定位/390-768-1440/深色/键盘无障碍/离线/降级/快速路由/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/spc-analysis.spec.js,B9C2A：SPC 实验室验收（数值一致/粘贴与校验/示例切换/理论模式/基线冻结/异常定位/390-768-1440/深色/键盘无障碍/离线/降级/快速路由/三引擎）,yes,no,19.0
+kalman-math,jsdom,0,实验室,B9C2B：卡尔曼数学（标量首步手算/多步/Q=0/R 有效性/无测量传播/矩阵预测/Joseph/PSD/联合与顺序一致/噪声与失配/初始协方差/缺失/确定性/非法输入/RMSE 口径）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test62_kalman_math.js,B9C2B：卡尔曼数学（标量首步手算/多步/Q=0/R 有效性/无测量传播/矩阵预测/Joseph/PSD/联合与顺序一致/噪声与失配/初始协方差/缺失/确定性/非法输入/RMSE 口径）,yes,no,0.1
+kalman-filter,browser,1,实验室,B9C2B：卡尔曼实验室验收（数值一致/预测更新分离/播放暂停重置/参数与场景/传感器开关/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/kalman-filter.spec.js,B9C2B：卡尔曼实验室验收（数值一致/预测更新分离/播放暂停重置/参数与场景/传感器开关/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）,yes,no,16.6
+path-planning-math,jsdom,1,实验室,B9C2C：路径规划数学（代价定义/穿角规则/四八邻域/Dijkstra 手算/A* 启发适用性/可采纳与一致/过期条目/回放自洽/BFS 与 Bellman-Ford 独立验证/浮点比较）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test63_path_planning_math.js,B9C2C：路径规划数学（代价定义/穿角规则/四八邻域/Dijkstra 手算/A* 启发适用性/可采纳与一致/过期条目/回放自洽/BFS 与 Bellman-Ford 独立验证/浮点比较）,yes,no,0.1
+path-planning,browser,1,实验室,B9C2C：路径规划实验室验收（路由互链/地图编辑/起终点/权重/算法切换/结果更新/单步与播放/失效/不可达/非法参数/快速路由/脚本降级/390-768-1440/深色/键盘/离线/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/path-planning.spec.js,B9C2C：路径规划实验室验收（路由互链/地图编辑/起终点/权重/算法切换/结果更新/单步与播放/失效/不可达/非法参数/快速路由/脚本降级/390-768-1440/深色/键盘/离线/三引擎）,yes,no,20.5
+motion-profile-math,jsdom,1,实验室,B9C2D：梯形与七段 S 曲线数学（三段/二段/七段/六段/五段/四段/零位移退化、边界连续性、约束满足、反向位移、未修正终点残差、非法输入）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test64_motion_profile_math.js,B9C2D：梯形与七段 S 曲线数学（三段/二段/七段/六段/五段/四段/零位移退化、边界连续性、约束满足、反向位移、未修正终点残差、非法输入）,yes,no,0.1
+motion-profile,browser,2,实验室,B9C2D：运动轨迹规划实验室验收（路由互链/五类工况/参数计算/显示切换/播放单步归零与时间游标/非法输入/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/motion-profile.spec.js,B9C2D：运动轨迹规划实验室验收（路由互链/五类工况/参数计算/显示切换/播放单步归零与时间游标/非法输入/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）,yes,no,7.8
+agv-scheduling-math,jsdom,1,实验室,B9C2E：AGV/RGV 离散事件仿真数学（独立手算/资源守恒/故障恢复/事件边界/三策略/公平对照/统计守恒/50组随机/长期回收）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test65_agv_scheduling_math.js,B9C2E：AGV/RGV 离散事件仿真数学（独立手算/资源守恒/故障恢复/事件边界/三策略/公平对照/统计守恒/50组随机/长期回收）,yes,no,0.4
+agv-scheduling,browser,0,实验室,B9C2E：AGV/RGV 调度实验室验收（路由互链/5场景/3策略/参数重算/非法失效/故障与站台等待/回放控制/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/agv-scheduling.spec.js,B9C2E：AGV/RGV 调度实验室验收（路由互链/5场景/3策略/参数重算/非法失效/故障与站台等待/回放控制/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）,yes,no,5.3
+hand-eye-calibration-math,jsdom,2,实验室,B9C2F：手眼标定数学（独立手算刚体变换/Eye-in-Hand/Eye-to-Hand 输出方向/退化与病态/数值边界/噪声性质/独立验证/200次随机）,9 个实验室数值正确性/交互/离线/多视口回归,tests/test66_hand_eye_calibration_math.js,B9C2F：手眼标定数学（独立手算刚体变换/Eye-in-Hand/Eye-to-Hand 输出方向/退化与病态/数值边界/噪声性质/独立验证/200次随机）,yes,no,0.2
+hand-eye-calibration,browser,1,实验室,B9C2F：手眼标定实验室验收（路由互链/两种配置/6场景/参数与非法失效/矩阵与误差/逐位姿/三维视角/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/hand-eye-calibration.spec.js,B9C2F：手眼标定实验室验收（路由互链/两种配置/6场景/参数与非法失效/矩阵与误差/逐位姿/三维视角/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）,yes,no,6.3
+content-links,jsdom,3,引用/图谱/学习路线,B9B2：引用契约与构建索引（JS/Python 共享 fixture/marked 扩展安全/确定性两次构建/--check/--dry-run/--sync/诊断/自环循环去重）,引用解析/图谱完整性/路线目标回归,tests/test59_content_links.js,B9B2：引用契约与构建索引（JS/Python 共享 fixture/marked 扩展安全/确定性两次构建/--check/--dry-run/--sync/诊断/自环循环去重）,yes,no,7.5
+knowledge-graph,jsdom,3,引用/图谱/学习路线,B9B2：图谱纯计算（节点去重/有向显式边/三类关系区分/孤立/筛选搜索/一跳/示例标记/确定性/合成500与1000节点扩展）,引用解析/图谱完整性/路线目标回归,tests/test60_knowledge_graph.js,B9B2：图谱纯计算（节点去重/有向显式边/三类关系区分/孤立/筛选搜索/一跳/示例标记/确定性/合成500与1000节点扩展）,yes,no,1.2
+graph-experience,browser,2,引用/图谱/学习路线,B9B2：图谱与反向链接浏览器验收（WikiLink 渲染/未解析/反向链接/筛选搜索/缩放平移/键盘列表/390px/深色/离线/降级/快速路由/三引擎）,引用解析/图谱完整性/路线目标回归,tests/browser/graph-experience.spec.js,B9B2：图谱与反向链接浏览器验收（WikiLink 渲染/未解析/反向链接/筛选搜索/缩放平移/键盘列表/390px/深色/离线/降级/快速路由/三引擎）,yes,no,18.5
+robot-learning-content,browser,1,实验室,Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/robot-learning-content.spec.js,Content-R3：系列正文、论文引用与新增论文覆盖、桌面/移动渲染、深链、推荐和搜索,yes,no,4.1
+robot-motion-control-content,browser,0,实验室,Content-R4：系列正文、30 篇新增论文深链、案例实际运行与复现、桌面/移动渲染、推荐和搜索,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/robot-motion-control-content.spec.js,Content-R4：系列正文、30 篇新增论文深链、案例实际运行与复现、桌面/移动渲染、推荐和搜索,yes,no,6.1
+robot-software-simulation-content,browser,0,实验室,Content-R5：系列正文、30 篇新增论文深链、六场景案例实际运行与复现、桌面/移动渲染、推荐和搜索,9 个实验室数值正确性/交互/离线/多视口回归,tests/browser/robot-software-simulation-content.spec.js,Content-R5：系列正文、30 篇新增论文深链、六场景案例实际运行与复现、桌面/移动渲染、推荐和搜索,yes,no,4.0
+industrial-robotics-manufacturing-content,browser,0,内容构建/静态化/门禁,Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/browser/industrial-robotics-manufacturing-content.spec.js,Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索,yes,no,45.4
+wikilink-version-consistency,browser,3,引用/图谱/学习路线,M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计,引用解析/图谱完整性/路线目标回归,tests/browser/wikilink-version-consistency.spec.js,M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计,yes,no,70.4
+tech-navigation,browser,1,引用/图谱/学习路线,M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）,引用解析/图谱完整性/路线目标回归,tests/browser/tech-navigation.spec.js,M3A：技术导航（R1–R6 六系列 / 三条学习路线 / 动态增删文章 / 排序与论文案例入口 / 进度只读 / 旧 hash 与静态页兼容 / 桌面移动无溢出 / SW 降级）,yes,no,7.3
+static-posts-seo,browser,0,内容构建/静态化/门禁,M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）,正文-索引-静态页-sitemap-RSS 一致性与内容系列回归,tests/browser/static-posts-seo.spec.js,M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）,yes,no,93.7
+ci-shard-gate,python,1,CI/测试基础设施,M4A-2：CI 四分片计划/LPT 均衡/封签身份契约/统一汇总门禁与负向回归,运行器/锁/端口/并行调度/四分片契约,tests/test67_ci_shard_gate.py,M4A-2：CI 四分片计划/LPT 均衡/封签身份契约/统一汇总门禁与负向回归,yes,no,30
+initial-load-performance,browser,1,性能与扩展性,M4B-1：首屏资源集合与体积、按需加载、动态脚本失败重试、快速路由、SW 有界预热与离线/兼容/SEO/移动端,首屏 640KB 门禁/按需加载/SW/运行时与 A/B/C 规模扩展回归,tests/browser/initial-load-performance.spec.js,M4B-1：首屏资源集合与体积、按需加载、动态脚本失败重试、快速路由、SW 有界预热与离线/兼容/SEO/移动端,yes,no,30
+runtime-scalability,browser,2,性能与扩展性,M4B-2：运行时性能与大规模内容扩展（A/B/C 合成规模、搜索守恒、图谱交互、长文章、缓存失效、50 轮路由稳定性、SW 离线）,首屏 640KB 门禁/按需加载/SW/运行时与 A/B/C 规模扩展回归,tests/browser/runtime-scalability.spec.js,M4B-2：运行时性能与大规模内容扩展（A/B/C 合成规模、搜索守恒、图谱交互、长文章、缓存失效、50 轮路由稳定性、SW 离线）,yes,no,30
+maintenance-governance,python,2,维护治理,内容审计/资源预算/SW基线/故障注入/四分片,内容治理契约回归,tests/test68_maintenance_governance.py,M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约,yes,yes,30

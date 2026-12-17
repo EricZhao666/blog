@@ -1,0 +1,110 @@
+{
+  "all58Retained": true,
+  "allNoRegression": true,
+  "baseline": "docs/maintenance/m4b2-runtime/search-eval-optimized.json + search-dom-optimized.json",
+  "contract": "M4C search-rank-invariance",
+  "current": "docs/maintenance/m4c-governance/search-eval-current.json + search-dom-current.json",
+  "dom": {
+    "countAfter": 58,
+    "countBefore": 58,
+    "diffs": [],
+    "identical": true,
+    "overallAfter": {
+      "default": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "expanded": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewport": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewportNotVisible": [
+        "q39"
+      ]
+    },
+    "overallBefore": {
+      "default": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "expanded": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewport": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewportNotVisible": [
+        "q39"
+      ]
+    },
+    "regressions": []
+  },
+  "evalSet": "docs/maintenance/m3b-search-discovery/search-eval-set.json (58 queries)",
+  "generatedAt": "2026-12-17T04:12:33.928526+00:00",
+  "internalUI": {
+    "countAfter": 58,
+    "countBefore": 58,
+    "diffs": [],
+    "identical": true,
+    "overallAfter": {
+      "internal": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9821,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 58,
+        "top1": 0.8966,
+        "top3": 0.9828,
+        "top5": 1
+      },
+      "ui": {
+        "count": 56,
+        "top1": 0.6607,
+        "top3": 0.8571,
+        "top5": 0.9286
+      }
+    },
+    "overallBefore": {
+      "internal": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9821,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 58,
+        "top1": 0.8966,
+        "top3": 0.9828,
+        "top5": 1
+      },
+      "ui": {
+        "count": 56,
+        "top1": 0.6607,
+        "top3": 0.8571,
+        "top5": 0.9286
+      }
+    },
+    "regressions": []
+  },
+  "queryCount": 58
+}

@@ -1,0 +1,84 @@
+{
+  "branch": "maintenance/content-governance",
+  "local": {
+    "aggregateGate": "M4A2_GATE_PASS (exit 0)",
+    "blocked": [],
+    "fail": 0,
+    "focused": {
+      "initial-load-performance": "PASS 49/49 (docs/maintenance/m4c-governance/tests/initial-load-performance.txt)",
+      "maintenance-governance": "PASS 57/57 (docs/maintenance/m4c-governance/tests/maintenance-governance.txt)",
+      "runtime-scalability": "PASS (docs/maintenance/m4c-governance/tests/runtime-scalability.txt; M4B-2 61 assertions)",
+      "searchEval58": "all58Retained=true, internal/UI/legacy 与 DOM default/viewport/expanded 逐条完全一致，allNoRegression=True (docs/maintenance/m4c-governance/search-rank-invariance.json)"
+    },
+    "logs": "docs/maintenance/m4c-governance/tests/shard-{0..3}.txt",
+    "mode": "parallel 4 shards via ci_shard_gate.py run-shard + aggregate (same commands as .github/workflows/tests.yml)",
+    "pass": 112,
+    "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+    "registryCount": 112,
+    "shardCount": 4,
+    "shards": [
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-0.txt",
+        "pass": 29,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.2,
+        "runnerExitCode": 0,
+        "shardId": 0,
+        "suiteCount": 29,
+        "verdict": "PASS"
+      },
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-1.txt",
+        "pass": 28,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.202,
+        "runnerExitCode": 0,
+        "shardId": 1,
+        "suiteCount": 28,
+        "verdict": "PASS"
+      },
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-2.txt",
+        "pass": 28,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.203,
+        "runnerExitCode": 0,
+        "shardId": 2,
+        "suiteCount": 28,
+        "verdict": "PASS"
+      },
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-3.txt",
+        "pass": 27,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.191,
+        "runnerExitCode": 0,
+        "shardId": 3,
+        "suiteCount": 27,
+        "verdict": "PASS"
+      }
+    ],
+    "skip": 0,
+    "summary": "docs/maintenance/m4c-governance/tests/local-ci-summary.json",
+    "summaryMd": "docs/maintenance/m4c-governance/tests/local-ci-summary.md",
+    "verdict": "PASS",
+    "wallSeconds": 1515.302
+  },
+  "phase": "M4C",
+  "remote": {
+    "contentGate": "pending",
+    "note": "最终 SHA 的 push/PR tests 与 content-gate 状态以 PR 创建后 GitHub Actions 实际结果为准，并写入 PR 正文；不在提交内伪造运行 ID。",
+    "prTests": "pending",
+    "pushTests": "pending"
+  },
+  "schemaVersion": 1,
+  "status": "LOCAL_FULL_REGRESSION_PASS_PENDING_REMOTE"
+}

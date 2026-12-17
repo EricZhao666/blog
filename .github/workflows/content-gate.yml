@@ -93,6 +93,12 @@ jobs:
         if: steps.scope.outputs.relevant == 'true'
         run: python scripts/check_static_posts.py --check
 
+      # M4C：统一内容审计（纯 Python、只读；0 BLOCKER 才通过）。复用既有派生数据与
+      # SW/资源预算契约，不替代上面的细分检查，只提供单一汇总入口与分级报告。
+      - name: 统一内容审计（content_audit --ci）
+        if: steps.scope.outputs.relevant == 'true'
+        run: python scripts/content_audit.py --ci
+
       - name: 隔离重建（release_candidate）
         if: steps.scope.outputs.relevant == 'true'
         run: python scripts/release_candidate.py --sha "${{ github.sha }}" --work-dir "$RUNNER_TEMP/rc"

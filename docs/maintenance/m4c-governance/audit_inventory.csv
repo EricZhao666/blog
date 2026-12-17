@@ -1,0 +1,44 @@
+id,category,item,entrypoint,evidence,assessment,action
+INV-01,已实现且有效,统一内容派生构建校验（js/data.js、search-index、manifest、feed、content-links）,python scripts/build_content.py --check,scripts/build_content.py,一次校验 5 类派生产物，与 --sync 成对,保留；作为 Content-R 第 7 步备用校验
+INV-02,已实现且有效,文章正文与拆分产物校验,python scripts/split_posts.py --check,scripts/split_posts.py,哈希/正文拆分完整性可靠,保留；被 build_content 复用
+INV-03,已实现且有效,RSS 校验,python gen_feed.py --check,gen_feed.py,RSS 结构（含转义/时区/排序）与产物一致,保留
+INV-04,已实现且有效,静态文章页一致性（三重哈希、过期入口、SPA 映射、sitemap）,python scripts/check_static_posts.py --check,scripts/check_static_posts.py,纯 Python、无 node_modules 依赖，content-gate 复用,保留；作为静态化门禁
+INV-05,已实现且有效,静态文章页渲染校验,node gen_post_pages.js --check,gen_post_pages.js,校验 HTML 与源数据/模板一致,保留为定向测试/写前校验
+INV-06,已实现且有效,公开论文投影校验,python scripts/public_papers.py --check,scripts/public_papers.py,强制必填字段/去重键/公开投影一致,保留；Content-R 第 6 步论文同步
+INV-07,已实现且有效,图片资源存在性与路径安全,python scripts/check_images.py --check,scripts/check_images.py,阻断缺失图片、大小写与子路径错误,保留
+INV-08,已实现且有效,发布前内容一致性门禁,python scripts/run_tests.py --only content-check / feed-check / static-posts-check / image-check,scripts/run_tests.py,与脚本 --check 互补，覆盖失败分支与回归,保留，不删除
+INV-09,已实现且有效,M4A-2 四分片调度与统一汇总门禁,python scripts/ci_shard_plan.py --mode parallel --shards 4；scripts/ci_shard_gate.py,scripts/ci_shard_plan.py、ci_shard_gate.py、.github/workflows/tests.yml,112 套均进入 4 分片、无遗漏重复、计划封签校验,保留；M4C 不改分片数
+INV-10,已实现且有效,M4B-1 首屏资源门禁与 49 项断言,python scripts/run_tests.py --only initial-load-performance,tests/browser/initial-load-performance.spec.js,"首屏 JS <=640,000B、按需加载、SW 预热/离线",保留；M4C 增加 Python 结构化预算记录
+INV-11,已实现且有效,M4B-2 运行时与 A/B/C 规模扩展契约（61 项断言）,python scripts/run_tests.py --only runtime-scalability,tests/browser/runtime-scalability.spec.js,A=正式规模；B=300/1000/1500；C=500/2000/3000,保留；耗时压力测试仅独立性能审计入口
+INV-12,已实现且有效,冻结搜索评测 58 条,tests/browser/search-eval.js 及 M4B-1/M4B-2 快照,docs/maintenance/m3b-search-discovery/search-eval-set.json 等,58 条逐条无退步,保留；M4C 只在结构中记录用例数
+INV-13,已实现且有效,SW 安装/离线/升级契约,browser、sw-consistency、sw-upgrade、wikilink-version-consistency,tests/browser/*.spec.js,覆盖版本一致性、慢网、离线、旧版升级、多标签页,保留；新增 resource_budget/content_audit A13 静态校验
+INV-14,已实现但重复,build_content 内部已包含 split_posts / gen_feed / content-links / feed 派生逻辑,scripts/build_content.py,build_content.py 调用 split_posts/gen_feed/content_links,content-gate 又逐项再跑 split_posts/gen_feed,保留分层校验：build_content 负责重建一致，细分项保留便于定位；M4C 不新增重复构建器
+INV-15,已实现但重复,check_static_posts --check 与 gen_post_pages --check 两层静态页校验,scripts/check_static_posts.py；gen_post_pages.js,两者都校验正文/元数据/HTML 哈希与映射,Python 层进 CI；Node 层覆盖模板渲染细节,保留互补；M4C 不合并，文档说明分工
+INV-16,已实现但重复,tests/audit.js 与多处 jsdom 测试都做路由/死链/资源巡检,tests/audit.js、tests/test7.js、tests/test9.js 等,tests/audit.js,快速冒烟仍有价值；末尾 process.exit 恒 0，由 run_tests 依据 pass_marker 判定,保留；纳入测试矩阵模块映射
+INV-17,已实现但重复,check_images --check 与 test45 图片资源测试重叠,python scripts/check_images.py --check；tests/test45_*.js,scripts/check_images.py、tests/test45,前者发布门禁、后者回归用例,保留互补
+INV-18,覆盖缺口,gen_notes_pages.js 无 --check，误执行会重写笔记页日期与 sitemap,node gen_notes_pages.js（无只读校验模式）,M4C 审计实测：--help 也会改写 notes/ 与 sitemap.xml,无法安全 CI 校验；只能通过内容审计 A11 校验 sitemap 与正式内容一致,列为人工审查项与后续改进项；维护指南禁止无参数运行
+INV-19,覆盖缺口,SW 版本/资源清单/基线摘要无统一只读校验,python scripts/resource_budget.py --check；content_audit A13,新增 scripts/resource_budget.py、sw-baseline.json,已补齐：CACHE_VERSION、四清单计数/字节/摘要、必需资源存在性,由 resource_budget.py 与 maintenance-governance 套件守护
+INV-20,覆盖缺口,论文 paper-* 元数据不全无校验,content_audit A2/A3/A4,新增 content_audit.py,非阻断缺失项输出 WARNING（如 venue），必填字段缺失/类型非法为 BLOCKER,维持非阻断警告，不强行补齐历史论文元数据
+INV-21,覆盖缺口,学习路线引用缺失文章时运行时被静默过滤,content_audit A10,新增 content_audit.py；js/tech-navigation.js 解析,新增 ROUTE_INVALID_TARGET（BLOCKER）并定位 js/tech-navigation.js#路线/阶段,由 maintenance-governance 故障注入守护
+INV-22,覆盖缺口,fixture 与正式内容隔离无 CI 检查,content_audit A12,扫描正式源、posts/notes 页与正式目录 synthetic 文件名,新增 FIXTURE_CONTAMINATION（BLOCKER）并定位 文件:行,由 maintenance-governance 故障注入守护
+INV-23,覆盖缺口,资源预算未统一记录与归因,python scripts/resource_budget.py --check；docs/maintenance/M4C_RESOURCE_BUDGET.csv,M4B1_RESOURCE_MATRIX.csv、M4B2 证据分散,新增统一预算记录与 6 类归因,"保留 640,000B 预算，401B 余量红线"
+INV-24,覆盖缺口,正文索引↔正文文件双向对应、论文 DOI 重复、显式引用↔反向链接、图谱节点/边完整性无统一审计入口,python scripts/content_audit.py,此前分散在 test12/test18/test19/content-links/knowledge-graph,新增 A1/A7/A8/A9 统一审计并输出机器可读 JSON,由 maintenance-governance 套件守护
+INV-25,依赖人工,派生重建 --sync 执行与顺序,python scripts/public_papers.py --sync；build_content --sync；gen_post_pages --sync,M4C 维护指南第 5 步,未引入自动提交/推送工具（按约束）,标准 Content-R 流程步骤化；辅助命令不自动 git 操作
+INV-26,依赖人工,生产静态资源变更时递增 CACHE_VERSION / 调整 SW 资源清单,sw.js + scripts/resource_budget.py --record-sw-baseline,resource_budget.py 只校验/记录，不自动改 sw.js,显式记录基线，避免自动修改生产资源,维护指南与报告强调；内容类发布不改 SW 版本
+INV-27,依赖人工,静态笔记页生成 node gen_notes_pages.js,手工执行（无 --check）,见 INV-18,误操作风险已记录,仅在笔记/学习资料变更时审慎执行并复核 sitemap/notes diff
+INV-28,依赖人工,外链可达性核查,人工纳入 MANUAL_REVIEW,不引入实时外网强制 CI 门禁,外部链接暂时不可达不等同内容无效,内容审计输出 MANUAL_REVIEW 项，发布验收时人工抽查
+INV-29,依赖人工,主题重复 / 引用重复审查,content_audit 标题重复 WARNING + 人工审查,机器无法可靠判断语义主题重复,M4C 演练仅验证机器可判定项,Content-R 第 3 步人工比对清单
+INV-30,依赖人工,预算调整与超限审批,docs/maintenance/M4C_RESOURCE_BUDGET.csv,"首屏 JS 剩余仅 401B；演练 12 篇超出 4,927B",不得未经授权放宽既有预算,预算调整需理由+前后证据+独立审查记录
+INV-31,依赖人工,PR 正文数据、CI 证据与最终报告一致性,gh pr checks / PR body / ci-status.json,CI 运行结果需在 PR 上核对,无自动合并、不直推 main,最终交付由人工核对 PR 检查项
+INV-32,已过时文档,BLOG_ARCHITECTURE_AND_MAINTENANCE.md 仍写 104 套测试,docs/maintenance/BLOG_ARCHITECTURE_AND_MAINTENANCE.md,实际 111→112 套；行 33 等,数字为历史快照,加历史快照提示并指向 MAINTENANCE_GUIDE；保留原文不删除
+INV-33,已过时文档,M2B_STATIC_POST_MAINTENANCE.md 仍写 54 篇静态页与 CACHE_VERSION 2026-12-04-1,docs/maintenance/M2B_STATIC_POST_MAINTENANCE.md,实际 90 篇、2026-12-17-1,阶段文档历史值,加历史快照提示并指向 MAINTENANCE_GUIDE；保留原文
+INV-34,已过时文档,docs/performance/* 为 M3 阶段性能记录,docs/performance/,当前性能基线见 M4B1/M4B2 与 performance-baseline.json,历史证据，不得删除,在维护指南历史报告索引中标注为历史
+INV-35,已过时文档,M4A/M4B 报告中的中间数字与当前规模存在阶段差,docs/maintenance/M4*.md,M4A/M4B 为阶段快照,仍需保留作为阶段验收证据,维护指南区分“当前有效契约”与“历史阶段记录”
+INV-36,不再适用历史命令,scripts/candidate_pr.py 发布队列候选 PR 入口已下线,scripts/candidate_pr.py,B7C3B 发布队列已下线；仅兼容契约测试引用,不得用于 Content-R 发布,维护指南标注历史/仅兼容测试，不删除脚本
+INV-37,不再适用历史命令,scripts/process_content_queue.py 内容队列消费器已下线,scripts/process_content_queue.py,同上,不得用于 Content-R 发布,维护指南标注历史；保留测试
+INV-38,不再适用历史命令,.github/workflows/content-pipeline.yml 仅 workflow_dispatch 历史入口,.github/workflows/content-pipeline.yml,当前主门禁为 tests.yml 四分片 + content-gate.yml,不属于常规发布流程,维护指南标注历史入口
+INV-39,多入口同类操作,npm test 与 python scripts/run_tests.py,package.json scripts.test,npm test 只是 run_tests.py 的包装,正常：同一实现两个入口,文档以 run_tests.py 为准，允许 npm test 快捷调用
+INV-40,多入口同类操作,npm run test:js 与 npm run test:browser 局部清单,package.json,局部清单仅列 19 个 jsdom / 8 个浏览器测试，已落后于 112 套,易误以为覆盖全量,维护指南明确：正式回归只使用 run_tests.py / 四分片入口
+INV-41,多入口同类操作,scripts/content_state.py、scripts/check_static_posts.py、content_audit.py 都能看内容状态,scripts/content_state.py 等,职责不同：状态摘要 / 静态页哈希 / 统一审计,入口多但可分工,维护指南指定 content_audit.py 为统一内容审计入口，其余为内部/历史
+INV-42,多入口同类操作,scripts/release_candidate.py 隔离重建 vs content-gate 逐项检查,scripts/release_candidate.py、.github/workflows/content-gate.yml,两者均只读校验，作用不同,保留，content-gate 新增统一审计步骤,文档说明 release_candidate 为隔离重建、content_audit 为内容审计
+INV-43,多入口同类操作,scripts/ci_shard_plan.py / ci_shard_gate.py / run_tests.py 多种测试入口,scripts/ci_shard_plan.py、ci_shard_gate.py、run_tests.py,CI 用分片计划；本地定向可用 --only,支持并行与串行回退,维护指南给出入口选择表

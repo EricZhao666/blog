@@ -1,0 +1,20 @@
+== M3B-R 搜索评测 [m4c] ==
+站点根: D:\workfunny\blog
+评测集: M3B-SEARCH-EVAL-1（58 条，契约 M3BR-EVAL-1）
+数据源: 5/5 已就绪 / discovery 支持: true / 技术导航已加载: true
+总体 internal  n=56  Top1=89.3%  Top3=98.2%  Top5=100.0%
+总体 ui        n=56  Top1=66.1%  Top3=85.7%  Top5=92.9%
+总体 legacy    n=58  Top1=89.7%  Top3=98.3%  Top5=100.0%（旧口径，含无结果查询）
+  exact-post-title  internal n=9  Top1=100.0%  Top3=100.0%  Top5=100.0% | ui n=9  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  post-title-fragment  internal n=6  Top1=83.3%  Top3=100.0%  Top5=100.0% | ui n=6  Top1=66.7%  Top3=100.0%  Top5=100.0%
+  zh-term  internal n=6  Top1=100.0%  Top3=100.0%  Top5=100.0% | ui n=6  Top1=50.0%  Top3=100.0%  Top5=100.0%
+  en-term  internal n=4  Top1=75.0%  Top3=100.0%  Top5=100.0% | ui n=4  Top1=25.0%  Top3=75.0%  Top5=100.0%
+  abbrev  internal n=8  Top1=75.0%  Top3=87.5%  Top5=100.0% | ui n=8  Top1=50.0%  Top3=75.0%  Top5=100.0%
+  mixed  internal n=5  Top1=80.0%  Top3=100.0%  Top5=100.0% | ui n=5  Top1=80.0%  Top3=100.0%  Top5=100.0%
+  paper-title  internal n=6  Top1=83.3%  Top3=100.0%  Top5=100.0% | ui n=6  Top1=0.0%  Top3=16.7%  Top5=33.3%
+  series  internal n=5  Top1=100.0%  Top3=100.0%  Top5=100.0% | ui n=5  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  route  internal n=3  Top1=100.0%  Top3=100.0%  Top5=100.0% | ui n=3  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  lab  internal n=4  Top1=100.0%  Top3=100.0%  Top5=100.0% | ui n=4  Top1=100.0%  Top3=100.0%  Top5=100.0%
+召回: 56/56（未召回 0，排名靠后 0）
+无结果查询: 2/2 通过
+已写入 D:\workfunny\blog\docs\maintenance\m4c-governance\search-eval-current.json

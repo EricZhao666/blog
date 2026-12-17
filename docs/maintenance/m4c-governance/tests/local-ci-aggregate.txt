@@ -1,0 +1,1 @@
+M4A2_GATE_PASS: report=docs/maintenance/m4c-governance/tests/local-ci-summary.md
