@@ -1,0 +1,62 @@
+{
+  "auto_inclusion": "ci_shard_plan.generate_plan 直接读取 run_tests.TESTS 全量注册表，新套件无需手工加入分片；maintenance-governance 自动进入 shard-2",
+  "ci_workflow": ".github/workflows/tests.yml（--mode parallel --shards 4 + ci_shard_gate verify-plan）",
+  "covered_count": 112,
+  "duplicates": [],
+  "maintenance_governance_shard": 2,
+  "missing": [],
+  "mode": "parallel",
+  "per_shard": [
+    {
+      "estimated_seconds": 406.2,
+      "id": 0,
+      "kinds": {
+        "browser": 12,
+        "jsdom": 11,
+        "python": 6
+      },
+      "suite_count": 29
+    },
+    {
+      "estimated_seconds": 406.202,
+      "id": 1,
+      "kinds": {
+        "browser": 10,
+        "jsdom": 13,
+        "python": 5
+      },
+      "suite_count": 28
+    },
+    {
+      "estimated_seconds": 406.203,
+      "id": 2,
+      "kinds": {
+        "browser": 10,
+        "jsdom": 8,
+        "python": 10
+      },
+      "suite_count": 28
+    },
+    {
+      "estimated_seconds": 406.191,
+      "id": 3,
+      "kinds": {
+        "browser": 11,
+        "jsdom": 8,
+        "python": 8
+      },
+      "suite_count": 27
+    }
+  ],
+  "phase": "M4C",
+  "plan_digest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+  "registry_count": 112,
+  "schemaVersion": 1,
+  "serial_fallback": "mode=serial 单分片校验通过（见 test68 E8）",
+  "shard_count_policy": "保持 M4A-2 的 4 分片，不扩大分片数量",
+  "shards": 4,
+  "suites_after_m4c": 112,
+  "suites_before_m4c": 111,
+  "unknown": [],
+  "validation_errors": []
+}

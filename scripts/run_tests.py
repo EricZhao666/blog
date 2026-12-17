@@ -119,6 +119,7 @@ PAIR_LICENSES = {
 EXPLICIT_SERIAL = {
     'test23', 'build-lock', 'runner-infrastructure', 'parallel-scheduler',
     'content-check', 'feed-check', 'image-check', 'static-posts-check',
+    'maintenance-governance',
 }
 PORT_ENV_NAMES = ('TEST_PORT', 'B3_PORT')
 
@@ -149,7 +150,7 @@ GROUPS = {
         'content-links', 'robot-learning-content', 'robot-motion-control-content',
         'robot-software-simulation-content', 'industrial-robotics-manufacturing-content',
         'wikilink-version-consistency',
-        'static-posts-check',
+        'static-posts-check', 'maintenance-governance',
     ],
     'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade', 'initial-load-performance', 'runtime-scalability'],
     'browser': [
@@ -397,6 +398,8 @@ TESTS = [
      'desc': 'M4B-1：首屏资源集合与体积、按需加载、动态脚本失败重试、快速路由、SW 有界预热与离线/兼容/SEO/移动端'},
     {'name': 'runtime-scalability', 'file': 'tests/browser/runtime-scalability.spec.js', 'kind': 'browser',
      'desc': 'M4B-2：运行时性能与大规模内容扩展（A/B/C 合成规模、搜索守恒、图谱交互、长文章、缓存失效、50 轮路由稳定性、SW 离线）'},
+    {'name': 'maintenance-governance', 'file': 'tests/test68_maintenance_governance.py', 'kind': 'python',
+     'desc': 'M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

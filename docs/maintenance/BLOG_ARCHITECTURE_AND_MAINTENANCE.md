@@ -1,5 +1,7 @@
 # Eric's Notebook 博客架构与维护指南
 
+> **历史快照说明（M4C 2026-12-17）**：本文为历史阶段维护文档，其中测试套件数量（104 套）等数字为当时快照，不代表当前基线。**当前有效契约与统一维护入口请以 [MAINTENANCE_GUIDE.md](MAINTENANCE_GUIDE.md) 与 [M4C_GOVERNANCE_REPORT.md](M4C_GOVERNANCE_REPORT.md) 为准**；本文保留作历史参考，不删除原文。
+
 > 本指南基于当前仓库实际源码（基线 `9859b7e`，PR #59 合并后 + M3A 技术导航）编写，面向后续维护与开发。
 
 ---

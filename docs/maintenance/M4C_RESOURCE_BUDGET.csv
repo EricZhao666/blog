@@ -1,0 +1,45 @@
+id,category,resource,path,raw_bytes,gzip_bytes,budget_bytes,headroom_bytes,current_bytes,delta_bytes,attribution,gate,source,note,attribution_options
+B01,首页关键JS,首屏 JS 合计（4 脚本）,js/data.js+js/user-posts.js+js/knowledge.js+js/app.js,639599,,640000,401,639599,0,既有基线保持（无变更）,BLOCKER: RESOURCE_BUDGET_EXCEEDED（initial-load-performance homeInfo.jsBytes<=640000；resource_budget.py）,docs/maintenance/M4B1_INITIAL_LOAD_REPORT.md；scripts/resource_budget.py,剩余预算仅 401B；M4C 未放宽,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B02,首页关键JS,data.js,js/data.js,44648,14084,640000,401,44648,0,内容自然增长,"计入首屏 JS 640,000B 总预算",index.html；scripts/resource_budget.py,90 篇文章元数据；与基线一致，归因：内容规模稳定,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B03,首页关键JS,user-posts.js,js/user-posts.js,205,216,640000,401,205,0,无变更,"计入首屏 JS 640,000B 总预算",index.html；scripts/resource_budget.py,用户文章覆盖层（205B）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B04,首页关键JS,knowledge.js,js/knowledge.js,80089,20250,640000,401,80089,0,功能新增,"计入首屏 JS 640,000B 总预算",index.html；scripts/resource_budget.py,首页个人学习概览/收藏/待读/进度依赖（M4B-1/M4B-2 保留）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B05,首页关键JS,app.js,js/app.js,514657,146201,640000,401,514657,8474,功能新增,"计入首屏 JS 640,000B 总预算",index.html；scripts/resource_budget.py,"相对 M4B-1 矩阵 506,183B：+8,474B（M4B-2 运行时/图谱/搜索守恒优化）",功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B06,首页关键CSS,首屏 CSS 合计,css/style.css+vendor/atom-one-light.min.css,207354,,,,207354,-1520,"无效代码（M4B-2 样式精简 -1,520B）",记录+人工审查（无硬预算；不得无证据增长）,docs/maintenance/M4B1_RESOURCE_MATRIX.csv；scripts/resource_budget.py,"M4B-1 合计 208,874B",功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B07,首页关键CSS,style.css,css/style.css,206498,36112,,,206498,-1520,无效代码,记录+人工审查（无硬预算）,scripts/resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B08,首页关键CSS,atom-one-light.min.css,vendor/atom-one-light.min.css,856,403,,,856,0,无变更,记录+人工审查（无硬预算）,scripts/resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B09,路由专属资源,路由按需资源合计（15 项）,js/*.js + vendor/*,548835,,,,548835,8450,资源调度变化（按需加载，不进入首屏）,记录+人工审查（路由按需加载；不在首屏 JS 预算内但计入 SW 清单）,sw.js OPTIONAL_ASSETS；resource_budget.py,按路由/交互按需加载,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B10,路由专属资源,marked.min.js,vendor/marked.min.js,39903,12416,,,39903,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B11,路由专属资源,purify.min.js,vendor/purify.min.js,29828,11710,,,29828,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B12,路由专属资源,related.js,js/related.js,26819,9295,,,26819,8450,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B13,路由专属资源,projects.js,js/projects.js,4957,2436,,,4957,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B14,路由专属资源,search-discovery.js,js/search-discovery.js,10380,4101,,,10380,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B15,路由专属资源,post-slugs.js,js/post-slugs.js,8030,2030,,,8030,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B16,路由专属资源,note-slugs.js,js/note-slugs.js,966,500,,,966,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B17,路由专属资源,courses.js,js/courses.js,14563,4660,,,14563,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B18,路由专属资源,course-notes.js,js/course-notes.js,100903,48628,,,100903,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B19,路由专属资源,papers.js,js/papers.js,163119,41816,,,163119,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B20,路由专属资源,tech-navigation.js,js/tech-navigation.js,63453,18761,,,63453,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B21,路由专属资源,learning-progress.js,js/learning-progress.js,10853,3301,,,10853,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B22,路由专属资源,content-links.js,js/content-links.js,8428,3433,,,8428,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B23,路由专属资源,knowledge-graph.js,js/knowledge-graph.js,10520,3958,,,10520,0,功能新增,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B24,路由专属资源,highlight.min.js,vendor/highlight.min.js,56113,20433,,,56113,0,资源调度变化（M4B-1 移出首屏/按需加载）,记录+人工审查,sw.js；resource_budget.py,,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B25,搜索索引,搜索索引 data/search-index.json,data/search-index.json,622371,262021,,,622371,0,内容自然增长,记录+人工审查（超出预算时归因：内容自然增长/功能新增）,scripts/build_content.py；resource_budget.py,"58 条冻结搜索评测保持不变；演练 +12 文章时 +8,246B",功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B26,知识图谱数据,图谱数据 data/content-links.json,data/content-links.json,430349,72955,,,430349,0,无变更,记录+人工审查（超出预算时归因：内容自然增长）,scripts/content_links.py；resource_budget.py,"447 节点 / 827 显式边 / 380 系列边 / 147 孤立；演练 +12 文章时 +46,856B",功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B27,实验室按需资源,9 个实验室按需脚本合计（18 文件）,js/robot-* + pid-* + oee-* + spc-* + kalman-* + path-planning-* + motion-profile-* + agv-* + hand-eye-*,628307,,,,628307,0,资源调度变化（仅在实验室路由按需加载）,记录+人工审查（不得进入首屏；SW OPTIONAL_ASSETS 离线覆盖）,sw.js；tests/browser 实验室验收,9 个实验室：robot-2r/pid-control/oee-analysis/spc-analysis/kalman-filter/path-planning/motion-profile/agv-scheduling/hand-eye-calibration,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B28,SW 首次安装与预热,首次安装 REQUIRED_ASSETS（安装阻塞）,sw.js REQUIRED_ASSETS,951234,,,,951234,0,资源调度变化（M4B-1 有界预热）,BLOCKER: SW_ASSET_BASELINE_MISMATCH / SW_ASSET_MISSING（content_audit A13 + sw-consistency）,sw.js；sw-baseline.json,count=8，全部必须存在,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B29,SW 首次安装与预热,预热 OPTIONAL_CORE,sw.js OPTIONAL_CORE,77868,,,,77868,0,资源调度变化,记录+人工审查（安装失败不阻断）,sw.js；sw-baseline.json,count=7,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B30,SW 首次安装与预热,预热 OPTIONAL_ASSETS（30 项，含实验室/图谱）,sw.js OPTIONAL_ASSETS,1523079,,,,1523079,0,资源调度变化,记录+人工审查（有界预热+空闲补齐）,sw.js；sw-baseline.json,count=30,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B31,SW 首次安装与预热,首屏 SW 资源视图 FIRST_SCREEN_ASSETS,sw.js FIRST_SCREEN_ASSETS,877873,,,,877873,0,资源调度变化,记录+人工审查（FIRST_SCREEN 为分类视图，允许与 REQUIRED/OPTIONAL 重叠）,sw.js；resource_budget.py,count=7；重复检查仅针对 REQUIRED vs OPTIONAL_CORE vs OPTIONAL_ASSETS,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B32,SW 首次安装与预热,SW 版本与全资产摘要基线,sw.js CACHE_VERSION=2026-12-17-1,2552181,,,,2552181,,无变更,BLOCKER: SW_VERSION_MISMATCH / SW_ASSET_BASELINE_MISMATCH,docs/maintenance/m4c-governance/sw-baseline.json,assetCount=45 digest=cca32c456912aa3c,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B33,正式缓存体积,warmHome,Cache Storage（blog-* + blog-rt-*）,2531522,,,,2531522,,无变更,记录+人工审查（M4B-1 cache-footprint 证据；不设硬上限）,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,entries=45（M4B-1 阶段记录）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B34,正式缓存体积,afterPost,Cache Storage（blog-* + blog-rt-*）,2645913,,,,2645913,,无变更,记录+人工审查（M4B-1 cache-footprint 证据；不设硬上限）,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,entries=50（M4B-1 阶段记录）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B35,正式缓存体积,afterTech,Cache Storage（blog-* + blog-rt-*）,2645913,,,,2645913,,无变更,记录+人工审查（M4B-1 cache-footprint 证据；不设硬上限）,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,entries=50（M4B-1 阶段记录）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B36,正式缓存体积,afterGraph,Cache Storage（blog-* + blog-rt-*）,2645913,,,,2645913,,无变更,记录+人工审查（M4B-1 cache-footprint 证据；不设硬上限）,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,entries=50（M4B-1 阶段记录）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B37,正式缓存体积,afterLab,Cache Storage（blog-* + blog-rt-*）,2645913,,,,2645913,,无变更,记录+人工审查（M4B-1 cache-footprint 证据；不设硬上限）,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,entries=50（M4B-1 阶段记录）,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查
+B40,归因规则,功能新增,,,,,,,,功能新增,说明：新增脚本/模块或为既有模块增加运行时能力,需附前后字节证据与对应功能验收,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,新增脚本/模块或为既有模块增加运行时能力
+B41,归因规则,内容自然增长,,,,,,,,内容自然增长,说明：新增文章/论文/学习资料导致 data.js/search-index/content-links 增长,"Content-R 增量；演练实测 12 篇导致首屏 JS +5,328B",功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,新增文章/论文/学习资料导致 data.js/search-index/content-links 增长
+B42,归因规则,重复资源,,,,,,,,重复资源,说明：同一资源重复加载/重复打包或 SW 清单互斥被破坏,必须修复，不得用预算解释,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,同一资源重复加载/重复打包或 SW 清单互斥被破坏
+B43,归因规则,无效代码,,,,,,,,无效代码,说明：死代码/冗余样式/未使用分支清理，体积下降,需回归测试证明无功能损失,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,死代码/冗余样式/未使用分支清理，体积下降
+B44,归因规则,构建方式变化,,,,,,,,构建方式变化,说明：打包/拆分/压缩策略调整导致体积变化,需独立审查与回滚方案,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,打包/拆分/压缩策略调整导致体积变化
+B45,归因规则,资源调度变化,,,,,,,,资源调度变化,说明：首屏↔按需、SW 清单/预热策略调整，总量可能不变,不得降低离线覆盖,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,首屏↔按需、SW 清单/预热策略调整，总量可能不变
+B46,归因规则,人工审查,,,,,,,,人工审查,说明：外链可达性、语义主题重复、预算调整审批、PR 证据核对,不自动阻断，但需在交付报告记录结论,功能新增|内容自然增长|重复资源|无效代码|构建方式变化|资源调度变化|人工审查,外链可达性、语义主题重复、预算调整审批、PR 证据核对

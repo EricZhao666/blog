@@ -1,0 +1,59 @@
+PASS A1 当前正式内容审计 0 BLOCKER ({'areas': 10, 'blockers': 0, 'warnings': 42, 'manualReviews': 4, 'status': 'PASS'})
+PASS A2 内容规模 90/212/447/90/107/58 ((90, 212, 447, 90, 107, 58))
+PASS A3 审计输出分级包含 BLOCKER/WARNING/MANUAL_REVIEW 三类
+PASS A4 审计 10 个领域检查项全部执行 (['A1 稳定 ', 'A2/A3/', 'A1/A3 ', 'A7 论文标', 'A6 内部链', 'A8/A9 ', 'A10 学习', 'A11 静态', 'A12 测试', 'A13 资源'])
+PASS B1 治理基线证据 baseline.json 存在
+PASS B2 稳定 ID 摘要与基线证据一致
+PASS B3 规模与 SW/预算字段与基线证据一致
+PASS B4 统一审计报告证据存在且 PASS
+PASS C1 首屏 JS 639,599 B / 预算 640,000 B / 剩余 401 B（未放宽预算）
+PASS C2 首屏脚本集合为 4 个且字节与 M4B-1 基线一致
+PASS C3 首屏 CSS 207,354 B；搜索索引 622,371 B；图谱数据 430,349 B
+PASS C4 SW 版本基线一致（2026-12-17-1）且资源清单无缺口
+PASS C5 资源归因类别覆盖 6 类变更 + 人工审查
+PASS F0 隔离副本基线审计 0 BLOCKER ({'areas': 10, 'blockers': 0, 'warnings': 42, 'manualReviews': 4, 'status': 'PASS'})
+PASS F1 重复 ID 被识别为阻断且定位到 js/data.js (('js/data.js[90]', '文章 id 重复: smart-manufacturing-joint-simulation-case（首次出现在 index=0）'))
+PASS F2 无效内部引用被识别并定位到来源文章 (post:smart-manufacturing-joint-simulation-case)
+PASS F3 缺失正文被识别并定位到 data/posts/<id>.md (文章元数据存在但缺少正文文件: data/posts/industrial-ai-closed-loop-process-optimization.md)
+PASS F4 重复论文标识被识别并定位到 js/papers.js (论文标识重复 title:benchmarkingpotentialbasedrewardsforlearninghumanoidlocomotion: paper-4, paper-5)
+PASS F5 无效学习路线目标被识别并定位到路线/阶段 (js/tech-navigation.js#fundamentals/空间描述与运动学.articleIds)
+PASS F6 静态页面遗漏被识别并定位到 posts/<id>.html (posts/3d-reconstruction-dust3r-mast3r-vggt.html)
+PASS F7 sitemap 不一致被识别并定位到 sitemap.xml (sitemap 缺少 1 条（期望 107 / 实际 106）: ['https://ericzhao666.github.io/blog/posts/3d-reconstruction-dust3r-mast3r-vggt.html'])
+PASS F8 SW 版本不一致被识别并定位到 sw.js (CACHE_VERSION 与基线不一致: sw.js='2099-01-01-9'，基线='2026-12-17-1')
+PASS F9 合成数据污染被识别并定位到具体文件:行 (data/search-index.json:1)
+PASS F10 首屏资源预算超限被识别并定位到 index.html 与新增脚本 (首屏 JS 641473 B 超出预算 640000 B（超出 1473 B）；脚本: js/data.js=44648, js/user-posts.js=205, js/knowledge.js=80089, js/app.js=514657, js/m4c-bloat-test.js=1874)
+PASS E1 正式套件 112 套且包含 maintenance-governance 专项 (112)
+PASS E2 maintenance-governance 注册信息合法且文件存在
+PASS E3 注册表所有套件文件均存在 ([])
+PASS E4 GROUPS 引用均为已注册套件
+PASS E5 四分片计划校验通过且覆盖 112 套无重复/遗漏 ((112, [29, 28, 28, 27], []))
+PASS E6 新增套件自动进入既有四分片调度
+PASS E7 分片计划确定性（重复生成 digest 一致）
+PASS E8 串行回退计划校验通过且覆盖全集
+PASS E9 SW/静态化/搜索/图谱/知识中心/学习路线/实验室均有正式套件覆盖 ({'sw': 3, 'static': 2, 'search': 3, 'graph': 3, 'knowledge': 3, 'route': 2, 'lab': 3})
+PASS E10 CI 保持四分片（--shards 4）且未扩大分片数
+PASS F1 M4C 五份文档交付物全部存在 ([])
+PASS F2 维护指南覆盖全部要求主题 ([])
+PASS F3 维护指南包含 Content-R 14 步统一发布契约
+PASS F4 维护指南区分当前有效契约与历史记录并引用 M4B 报告
+PASS F5 报告包含“复用能力”章节要点
+PASS F5 报告包含“新增机制”章节要点
+PASS F5 报告包含“消除重复”章节要点
+PASS F5 报告包含“人工审查”章节要点
+PASS F5 报告包含“未达成/限制”章节要点
+PASS F5 报告包含“维护成本”章节要点
+PASS F5 报告包含“Content-R7 入口”章节要点
+PASS F6 资源预算 CSV 覆盖 8 类资源且记录 639599/640000/401 (['SW 首次安装与预热', '实验室按需资源', '归因规则', '搜索索引', '正式缓存体积', '知识图谱数据', '路由专属资源', '首页关键CSS', '首页关键JS'])
+PASS F7 资源预算 CSV 记录 6 类归因类别
+PASS F8 测试矩阵 CSV 覆盖全部 112 套且无重复
+PASS F9 测试矩阵 CSV 含模块/功能/风险/分片映射
+PASS F10 治理矩阵 CSV 存在并区分执行方式/严重级别/人工审查项
+PASS F11 治理证据目录文件齐全 ([])
+PASS F12 演练证据：12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变
+PASS F13 演练预算归因记录内容自然增长且未放宽 640,000 B 预算
+PASS F14 故障注入证据 10 个用例均识别且有定位
+PASS F15 发布辅助命令不含自动 git 提交/推送/PR 合并/Pages 配置操作
+PASS F16 历史阶段报告/原始证据未删除
+PASS F17 新增维护脚本导入成功（content_audit/resource_budget/maintenance_drill）
+
+共 57 项，PASS 57，FAIL 0

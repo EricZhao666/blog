@@ -1,0 +1,532 @@
+{
+  "baseline": {
+    "attribution": [],
+    "courseCount": 45,
+    "firstScreenJsBudgetBytes": 640000,
+    "firstScreenJsBytes": 639599,
+    "firstScreenJsHeadroomBytes": 401,
+    "fixtureScanFiles": 124,
+    "graphExplicitEdges": 827,
+    "graphIsolated": 147,
+    "graphNodes": 447,
+    "graphSeriesEdges": 380,
+    "idsDigest": "c41e88df8d500032f1e66d8bc947b4f5c1a86f881adf3a62d1868f13aeec2c87",
+    "labSlugs": [
+      "agv-scheduling",
+      "hand-eye-calibration",
+      "kalman-filter",
+      "motion-profile",
+      "oee-analysis",
+      "path-planning",
+      "pid-control",
+      "robot-2r",
+      "spc-analysis"
+    ],
+    "materialCount": 74,
+    "materials": 74,
+    "paperCount": 212,
+    "paperIdsSha256": "ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831",
+    "papers": 212,
+    "postCount": 90,
+    "postIdsSha256": "4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612",
+    "posts": 90,
+    "routes": 3,
+    "searchEvalCases": 58,
+    "sitemap": 107,
+    "staticPages": 90,
+    "swAssetDigest": "cca32c456912aa3c362777fc5f6ddf39618d4e92f7bc5c00d5eb74c512b138e5",
+    "swVersion": "2026-12-17-1"
+  },
+  "checks": [
+    {
+      "area": "A1 稳定 ID 唯一性·正文↔索引",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "posts=90",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A2/A3/A4 元数据·分类标签系列·日期",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "posts=90，已登记系列=8",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A1/A3 稳定 ID·实体分类",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "courses=45 labs=9",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A7 论文标识与 DOI 重复检查",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "papers=212 materials=74 duplicateGroups=0",
+      "status": "WARN",
+      "warnings": 41
+    },
+    {
+      "area": "A6 内部链接与引用目标有效性",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A8/A9 显式引用反向链接·图谱完整性",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "",
+      "status": "WARN",
+      "warnings": 1
+    },
+    {
+      "area": "A10 学习路线引用有效性",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "routes=3 coreSeries=6 extraSeries=2",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A11 静态页面·RSS·sitemap·派生一致性",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "staticPages=90 sitemap=107",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A12 测试 fixture 与正式内容隔离",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "scanned=124 files",
+      "status": "PASS",
+      "warnings": 0
+    },
+    {
+      "area": "A13 资源预算与 SW 版本清单",
+      "blockers": 0,
+      "manualReviews": 0,
+      "note": "firstScreenJs=639599/640000 headroom=401",
+      "status": "PASS",
+      "warnings": 0
+    }
+  ],
+  "findings": [
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-4",
+      "message": "论文缺少非阻断元数据 venue: paper-4",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-5",
+      "message": "论文缺少非阻断元数据 venue: paper-5",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-7",
+      "message": "论文缺少非阻断元数据 venue: paper-7",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-7",
+      "message": "论文缺少非阻断元数据 abstract: paper-7",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-13",
+      "message": "论文缺少非阻断元数据 venue: paper-13",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-14",
+      "message": "论文缺少非阻断元数据 venue: paper-14",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-16",
+      "message": "论文缺少非阻断元数据 venue: paper-16",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-17",
+      "message": "论文缺少非阻断元数据 venue: paper-17",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-18",
+      "message": "论文缺少非阻断元数据 venue: paper-18",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-25",
+      "message": "论文缺少非阻断元数据 venue: paper-25",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-25",
+      "message": "论文缺少非阻断元数据 abstract: paper-25",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-26",
+      "message": "论文缺少非阻断元数据 venue: paper-26",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-26",
+      "message": "论文缺少非阻断元数据 abstract: paper-26",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-27",
+      "message": "论文缺少非阻断元数据 venue: paper-27",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-27",
+      "message": "论文缺少非阻断元数据 abstract: paper-27",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-28",
+      "message": "论文缺少非阻断元数据 venue: paper-28",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-29",
+      "message": "论文缺少非阻断元数据 venue: paper-29",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-29",
+      "message": "论文缺少非阻断元数据 abstract: paper-29",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-30",
+      "message": "论文缺少非阻断元数据 venue: paper-30",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-38",
+      "message": "论文缺少非阻断元数据 venue: paper-38",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-39",
+      "message": "论文缺少非阻断元数据 venue: paper-39",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-40",
+      "message": "论文缺少非阻断元数据 venue: paper-40",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-40",
+      "message": "论文缺少非阻断元数据 abstract: paper-40",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-41",
+      "message": "论文缺少非阻断元数据 venue: paper-41",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-42",
+      "message": "论文缺少非阻断元数据 venue: paper-42",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-43",
+      "message": "论文缺少非阻断元数据 venue: paper-43",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-45",
+      "message": "论文缺少非阻断元数据 venue: paper-45",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-49",
+      "message": "论文缺少非阻断元数据 venue: paper-49",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-50",
+      "message": "论文缺少非阻断元数据 venue: paper-50",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-53",
+      "message": "论文缺少非阻断元数据 venue: paper-53",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-55",
+      "message": "论文缺少非阻断元数据 venue: paper-55",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-60",
+      "message": "论文缺少非阻断元数据 venue: paper-60",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-61",
+      "message": "论文缺少非阻断元数据 venue: paper-61",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-62",
+      "message": "论文缺少非阻断元数据 venue: paper-62",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "date"
+      },
+      "location": "js/papers.js#paper-64",
+      "message": "论文缺少非阻断元数据 date: paper-64",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-64",
+      "message": "论文缺少非阻断元数据 venue: paper-64",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#paper-64",
+      "message": "论文缺少非阻断元数据 abstract: paper-64",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "url"
+      },
+      "location": "js/papers.js#paper-64",
+      "message": "论文缺少非阻断元数据 url: paper-64",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-68",
+      "message": "论文缺少非阻断元数据 venue: paper-68",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-72",
+      "message": "论文缺少非阻断元数据 venue: paper-72",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "venue"
+      },
+      "location": "js/papers.js#paper-74",
+      "message": "论文缺少非阻断元数据 venue: paper-74",
+      "severity": "WARNING"
+    },
+    {
+      "code": "GRAPH_ISOLATED_NODES",
+      "location": "data/content-links.json",
+      "message": "图谱存在 147 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）",
+      "severity": "WARNING"
+    },
+    {
+      "code": "MANUAL_EXTERNAL_LINKS",
+      "location": "manual",
+      "message": "外部链接可达性按契约不做 CI 强门禁（避免依赖实时外网稳定性）；发布前人工抽查新增外链。",
+      "severity": "MANUAL_REVIEW"
+    },
+    {
+      "code": "MANUAL_TOPIC_DUPLICATION",
+      "location": "manual",
+      "message": "主题重复/观点重复无法由确定性规则完全判定；Content-R 新增前需人工检索既有标题与摘要（脚本仅查精确重复与标识冲突）。",
+      "severity": "MANUAL_REVIEW"
+    },
+    {
+      "code": "MANUAL_BUDGET_REVIEW",
+      "location": "manual",
+      "message": "首屏 JS 预算 640,000 B，当前剩余 401 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
+      "severity": "MANUAL_REVIEW"
+    },
+    {
+      "code": "MANUAL_RELEASE_EVIDENCE",
+      "location": "manual",
+      "message": "PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。",
+      "severity": "MANUAL_REVIEW"
+    }
+  ],
+  "root": "D:\\workfunny\\blog",
+  "schemaVersion": 1,
+  "summary": {
+    "areas": 10,
+    "blockers": 0,
+    "manualReviews": 4,
+    "status": "PASS",
+    "warnings": 42
+  }
+}

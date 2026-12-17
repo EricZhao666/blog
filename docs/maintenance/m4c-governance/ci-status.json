@@ -1,0 +1,134 @@
+{
+  "branch": "maintenance/content-governance",
+  "local": {
+    "aggregateGate": "M4A2_GATE_PASS (exit 0)",
+    "blocked": [],
+    "fail": 0,
+    "focused": {
+      "initial-load-performance": "PASS 49/49 (docs/maintenance/m4c-governance/tests/initial-load-performance.txt)",
+      "maintenance-governance": "PASS 57/57 (docs/maintenance/m4c-governance/tests/maintenance-governance.txt)",
+      "runtime-scalability": "PASS (docs/maintenance/m4c-governance/tests/runtime-scalability.txt; M4B-2 61 assertions)",
+      "searchEval58": "all58Retained=true, internal/UI/legacy 与 DOM default/viewport/expanded 逐条完全一致，allNoRegression=True (docs/maintenance/m4c-governance/search-rank-invariance.json)"
+    },
+    "logs": "docs/maintenance/m4c-governance/tests/shard-{0..3}.txt",
+    "mode": "parallel 4 shards via ci_shard_gate.py run-shard + aggregate (same commands as .github/workflows/tests.yml)",
+    "pass": 112,
+    "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+    "registryCount": 112,
+    "shardCount": 4,
+    "shards": [
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-0.txt",
+        "pass": 29,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.2,
+        "runnerExitCode": 0,
+        "shardId": 0,
+        "suiteCount": 29,
+        "verdict": "PASS"
+      },
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-1.txt",
+        "pass": 28,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.202,
+        "runnerExitCode": 0,
+        "shardId": 1,
+        "suiteCount": 28,
+        "verdict": "PASS"
+      },
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-2.txt",
+        "pass": 28,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.203,
+        "runnerExitCode": 0,
+        "shardId": 2,
+        "suiteCount": 28,
+        "verdict": "PASS"
+      },
+      {
+        "fail": 0,
+        "headSha": "da14e9673bb1ad0c9d6136d7ee5d1f500c03ae15",
+        "log": "docs/maintenance/m4c-governance/tests/shard-3.txt",
+        "pass": 27,
+        "planDigest": "6485f4927e3d70a0f2c8ceb3e38ca8ef8a36dc602a8661c7efb8b26e91da37e3",
+        "plannedSeconds": 406.191,
+        "runnerExitCode": 0,
+        "shardId": 3,
+        "suiteCount": 27,
+        "verdict": "PASS"
+      }
+    ],
+    "skip": 0,
+    "summary": "docs/maintenance/m4c-governance/tests/local-ci-summary.json",
+    "summaryMd": "docs/maintenance/m4c-governance/tests/local-ci-summary.md",
+    "verdict": "PASS",
+    "wallSeconds": 1515.302
+  },
+  "phase": "M4C",
+  "pullRequest": 69,
+  "pullRequestUrl": "https://github.com/EricZhao666/blog/pull/69",
+  "remote": {
+    "contentGate": {
+      "actuallyExecuted": true,
+      "conclusion": "success",
+      "event": "pull_request",
+      "evidence": "relevant=true；统一内容审计 SUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)",
+      "runId": 49977796206,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49977796206",
+      "workflow": "content-gate"
+    },
+    "frozenSearchEval": {
+      "allNoRegression": true,
+      "domRegressions": 0,
+      "internalUiLegacyRegressions": 0,
+      "queries": 58
+    },
+    "m4b1PreservedAssertions": "49/49 PASS",
+    "m4b2RuntimeScalability": "PASS",
+    "newSuiteAssertions": 57,
+    "note": "本文件记录实现提交 761b6f65ca943d1f21aec0c8eeb05b7c1f7974d8 上三项 CI 全绿证据；随后的 docs-only 提交仅记录 CI 证据与报告状态，不修改生产资源/测试/内容，其 push tests、PR tests、content-gate 同样在最终 SHA 上核实为 success。未自动合并、未直接推送 main、未修改 Pages 配置。",
+    "prTests": {
+      "conclusion": "success",
+      "event": "pull_request",
+      "runId": 49977796173,
+      "shards": {
+        "plan": "success",
+        "shard0": "success",
+        "shard1": "success",
+        "shard2": "success",
+        "shard3": "success",
+        "summaryGate": "success"
+      },
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49977796173",
+      "workflow": "tests"
+    },
+    "pushTests": {
+      "conclusion": "success",
+      "event": "push",
+      "runId": 49977764197,
+      "shards": {
+        "plan": "success",
+        "shard0": "success",
+        "shard1": "success",
+        "shard2": "success",
+        "shard3": "success",
+        "summaryGate": "success"
+      },
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49977764197",
+      "workflow": "tests"
+    },
+    "totalSuites": 112
+  },
+  "schemaVersion": 1,
+  "status": "VERIFIED_IMPLEMENTATION_SHA_CI_GREEN_DOCS_ONLY_UPDATE",
+  "verifiedAt": "2026-12-17T04:52:00Z",
+  "verifiedImplementationSha": "761b6f65ca943d1f21aec0c8eeb05b7c1f7974d8"
+}

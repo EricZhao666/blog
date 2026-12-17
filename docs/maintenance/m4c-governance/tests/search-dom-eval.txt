@@ -1,0 +1,19 @@
+== M3C-1 真实 DOM 评测 [m4c] ==
+站点根: D:\workfunny\blog
+契约: M3C1-DOM-2；视口 1280x900；查询 58 条
+默认已渲染（非视口）n=56  Top1=89.3%  Top3=92.9%  Top5=98.2%
+默认视口首屏可见   n=56  Top1=89.3%  Top3=92.9%  Top5=98.2%  首屏未出现 1 条
+全部展开（已渲染） n=56  Top1=89.3%  Top3=92.9%  Top5=98.2%
+无结果查询: 2/2 通过
+重复计数: 默认已渲染 0 / 视口 0 / 展开 0
+  exact-post-title  默认 n=9  Top1=100.0%  Top3=100.0%  Top5=100.0% | 视口 n=9  Top1=100.0%  Top3=100.0%  Top5=100.0% | 展开 n=9  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  post-title-fragment  默认 n=6  Top1=83.3%  Top3=100.0%  Top5=100.0% | 视口 n=6  Top1=83.3%  Top3=100.0%  Top5=100.0% | 展开 n=6  Top1=83.3%  Top3=100.0%  Top5=100.0%
+  zh-term  默认 n=6  Top1=100.0%  Top3=100.0%  Top5=100.0% | 视口 n=6  Top1=100.0%  Top3=100.0%  Top5=100.0% | 展开 n=6  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  en-term  默认 n=4  Top1=75.0%  Top3=75.0%  Top5=100.0% | 视口 n=4  Top1=75.0%  Top3=75.0%  Top5=100.0% | 展开 n=4  Top1=75.0%  Top3=75.0%  Top5=100.0%
+  abbrev  默认 n=8  Top1=75.0%  Top3=87.5%  Top5=100.0% | 视口 n=8  Top1=75.0%  Top3=87.5%  Top5=100.0% | 展开 n=8  Top1=75.0%  Top3=87.5%  Top5=100.0%
+  mixed  默认 n=5  Top1=80.0%  Top3=80.0%  Top5=100.0% | 视口 n=5  Top1=80.0%  Top3=80.0%  Top5=100.0% | 展开 n=5  Top1=80.0%  Top3=80.0%  Top5=100.0%
+  paper-title  默认 n=6  Top1=83.3%  Top3=83.3%  Top5=83.3% | 视口 n=6  Top1=83.3%  Top3=83.3%  Top5=83.3% | 展开 n=6  Top1=83.3%  Top3=83.3%  Top5=83.3%
+  series  默认 n=5  Top1=100.0%  Top3=100.0%  Top5=100.0% | 视口 n=5  Top1=100.0%  Top3=100.0%  Top5=100.0% | 展开 n=5  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  route  默认 n=3  Top1=100.0%  Top3=100.0%  Top5=100.0% | 视口 n=3  Top1=100.0%  Top3=100.0%  Top5=100.0% | 展开 n=3  Top1=100.0%  Top3=100.0%  Top5=100.0%
+  lab  默认 n=4  Top1=100.0%  Top3=100.0%  Top5=100.0% | 视口 n=4  Top1=100.0%  Top3=100.0%  Top5=100.0% | 展开 n=4  Top1=100.0%  Top3=100.0%  Top5=100.0%
+已写入 D:\workfunny\blog\docs\maintenance\m4c-governance\search-dom-current.json

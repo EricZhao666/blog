@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""M4C：长期维护、内容治理与自动化发布体系专项（确定性，不启动浏览器）。
+
+覆盖：
+  - 内容基线不变量（90 文章 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap / 58 搜索评测）；
+  - 统一内容审计入口：实时 0 BLOCKER、分级输出、统一派生重建一致；
+  - 资源预算：首屏 JS 639,599B / 640,000B / 剩余 401B，不擅自放宽；SW 版本与资源清单/基线一致；
+  - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
+    静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
+  - 测试治理：112 套注册表、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
+  - 维护文档与交付物：MAINTENANCE_GUIDE / M4C 报告 / 治理矩阵 / 资源预算 / 测试矩阵 / 证据目录，
+    演练记录验证 12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变。
+"""
+import csv
+import importlib.util
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.join(ROOT, 'scripts')
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+if SCRIPTS not in sys.path:
+    sys.path.insert(0, SCRIPTS)
+import gen_feed as g  # noqa: E402
+import content_audit as ca  # noqa: E402
+import resource_budget as rb  # noqa: E402
+import maintenance_drill as drill  # noqa: E402
+import ci_shard_plan as plan_mod  # noqa: E402
+
+PASS = 0
+FAIL = 0
+FAILURES = []
+
+
+def check(name, cond, extra=None):
+    global PASS, FAIL
+    if cond:
+        PASS += 1
+        print('PASS ' + name + ('' if extra is None else ' (' + str(extra)[:220] + ')'))
+    else:
+        FAIL += 1
+        FAILURES.append(name)
+        print('FAIL ' + name + ('' if extra is None else ' (' + str(extra)[:220] + ')'))
+
+
+def load_run_tests():
+    path = os.path.join(SCRIPTS, 'run_tests.py')
+    spec = importlib.util.spec_from_file_location('m4c_run_tests_registry', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def read(rel, root=ROOT):
+    with open(os.path.join(root, rel.replace('/', os.sep)), encoding='utf-8') as f:
+        return f.read()
+
+
+def read_json(rel, root=ROOT):
+    with open(os.path.join(root, rel.replace('/', os.sep)), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _fault_case(iso, codes, mutate, restore):
+    """在隔离副本上执行一次故障注入，返回 (matched_findings, audit_status)。"""
+    try:
+        mutate()
+        rep = ca.run_audit(iso)
+    finally:
+        restore()
+    matched = [f for f in rep['findings'] if f['code'] in codes]
+    return matched, rep['summary']['status']
+
+
+def _backup_files(iso, rels):
+    saved = {}
+    for rel in rels:
+        p = os.path.join(iso, rel.replace('/', os.sep))
+        with open(p, 'rb') as f:
+            saved[rel] = f.read()
+    return saved
+
+
+def _restore_files(iso, saved):
+    for rel, raw in saved.items():
+        p = os.path.join(iso, rel.replace('/', os.sep))
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'wb') as f:
+            f.write(raw)
+
+
+def test_fault_injection(tmp_root):
+    iso = os.path.join(tmp_root, 'iso')
+    drill.make_isolated_copy(ROOT, iso)
+    base = ca.run_audit(iso)
+    check('F0 隔离副本基线审计 0 BLOCKER', base['summary']['blockers'] == 0,
+          base['summary'])
+
+    # 1. 重复 ID
+    data_rel = 'js/data.js'
+    saved = _backup_files(iso, [data_rel])
+    text0 = saved[data_rel].decode('utf-8')
+    m = re.search(r"  \{\n    id: '([^']+)',\n.*?\n  \}", text0, re.S)
+    pid0 = m.group(1)
+    block = m.group(0)
+    _a = g.find_assignment(text0, 'POSTS')
+    _arr, end = g._read_value(text0, _a)
+    new_text = text0[:end - 1].rstrip() + ',\n' + block + '\n' + text0[end - 1:]
+
+    def mut():
+        with open(os.path.join(iso, data_rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(new_text)
+
+    matched, status = _fault_case(iso, ['CONTENT_DUPLICATE_ID'], mut, lambda: _restore_files(iso, saved))
+    check('F1 重复 ID 被识别为阻断且定位到 js/data.js',
+          status == 'FAIL' and matched and matched[0]['severity'] == 'BLOCKER'
+          and matched[0]['location'].startswith('js/data.js') and pid0 in matched[0]['message'],
+          (matched[0]['location'], matched[0]['message'][:100]) if matched else 'no match')
+
+    # 2. 无效内部引用
+    posts_meta = read('js/data.js', iso)
+    post_ids = re.findall(r"    id: '([^']+)',", posts_meta)
+    pid1 = post_ids[0]
+    body_rel = 'data/posts/%s.md' % pid1
+    saved = _backup_files(iso, [body_rel])
+
+    def mut():
+        p = os.path.join(iso, body_rel.replace('/', os.sep))
+        with open(p, 'a', encoding='utf-8', newline='\n') as f:
+            f.write('\n\n[[post:m4c-missing-target-xyz]]\n')
+
+    matched, status = _fault_case(iso, ['INTERNAL_LINK_INVALID'], mut, lambda: _restore_files(iso, saved))
+    check('F2 无效内部引用被识别并定位到来源文章',
+          status == 'FAIL' and matched and matched[0]['location'] == 'post:' + pid1
+          and 'm4c-missing-target-xyz' in matched[0]['message'],
+          matched[0]['location'] if matched else 'no match')
+
+    # 3. 缺失正文
+    pid2 = post_ids[1]
+    body_rel2 = 'data/posts/%s.md' % pid2
+    saved = _backup_files(iso, [body_rel2])
+    os.remove(os.path.join(iso, body_rel2.replace('/', os.sep)))
+
+    def mut_noop():
+        pass
+
+    matched, status = _fault_case(iso, ['POST_MISSING_BODY'], mut_noop, lambda: _restore_files(iso, saved))
+    check('F3 缺失正文被识别并定位到 data/posts/<id>.md',
+          status == 'FAIL' and matched and matched[0]['location'] == body_rel2,
+          matched[0]['message'][:100] if matched else 'no match')
+
+    # 4. 重复论文（重复 title 标识）
+    papers_rel = 'js/papers.js'
+    saved = _backup_files(iso, [papers_rel])
+    ptext = saved[papers_rel].decode('utf-8')
+    titles = re.findall(r'    "title": "((?:[^"\\]|\\.)*)",', ptext)
+    t1, t2 = titles[0], titles[1]
+    line2 = '    "title": "%s",' % t2
+    line1 = '    "title": "%s",' % t1
+    assert ptext.count(line2) == 1, 'second paper title not unique'
+
+    def mut():
+        with open(os.path.join(iso, papers_rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(ptext.replace(line2, line1, 1))
+
+    matched, status = _fault_case(iso, ['PAPER_DUPLICATE_IDENTIFIER'], mut, lambda: _restore_files(iso, saved))
+    check('F4 重复论文标识被识别并定位到 js/papers.js',
+          status == 'FAIL' and matched and matched[0]['location'] == 'js/papers.js',
+          matched[0]['message'][:120] if matched else 'no match')
+
+    # 5. 无效学习路线目标
+    nav_rel = 'js/tech-navigation.js'
+    saved = _backup_files(iso, [nav_rel])
+    nav = saved[nav_rel].decode('utf-8')
+    anchor = "articleIds: ['robot-lie-groups-se3-kinematics'"
+    assert anchor in nav
+    nav_bad = nav.replace(anchor, "articleIds: ['m4c-missing-route-target', 'robot-lie-groups-se3-kinematics'", 1)
+
+    def mut():
+        with open(os.path.join(iso, nav_rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(nav_bad)
+
+    matched, status = _fault_case(iso, ['ROUTE_INVALID_TARGET'], mut, lambda: _restore_files(iso, saved))
+    check('F5 无效学习路线目标被识别并定位到路线/阶段',
+          status == 'FAIL' and matched and matched[0]['location'].startswith('js/tech-navigation.js#')
+          and 'm4c-missing-route-target' in matched[0]['message'],
+          matched[0]['location'] if matched else 'no match')
+
+    # 6. 静态页面遗漏
+    reg = read_json('data/static-post-pages.json', iso)
+    rel6 = reg['posts'][0]['rel']
+    saved = _backup_files(iso, [rel6])
+    os.remove(os.path.join(iso, rel6.replace('/', os.sep)))
+
+    def mut_noop():
+        pass
+
+    matched, status = _fault_case(iso, ['STATIC_PAGE_MISSING'], mut_noop, lambda: _restore_files(iso, saved))
+    check('F6 静态页面遗漏被识别并定位到 posts/<id>.html',
+          status == 'FAIL' and matched and matched[0]['location'] == rel6,
+          matched[0]['location'] if matched else 'no match')
+
+    # 7. sitemap 不一致
+    sm_rel = 'sitemap.xml'
+    saved = _backup_files(iso, [sm_rel])
+    sm = saved[sm_rel].decode('utf-8')
+    mm = re.search(r'\s*<url>\s*<loc>[^<]*%s</loc>.*?</url>' % re.escape(rel6), sm, re.S)
+    assert mm, 'sitemap entry not found'
+    sm_bad = sm[:mm.start()] + sm[mm.end():]
+
+    def mut():
+        with open(os.path.join(iso, sm_rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(sm_bad)
+
+    matched, status = _fault_case(iso, ['SITEMAP_MISMATCH'], mut, lambda: _restore_files(iso, saved))
+    check('F7 sitemap 不一致被识别并定位到 sitemap.xml',
+          status == 'FAIL' and matched and matched[0]['location'] == 'sitemap.xml',
+          matched[0]['message'][:120] if matched else 'no match')
+
+    # 8. SW 版本不一致
+    sw_rel = 'sw.js'
+    saved = _backup_files(iso, [sw_rel])
+    sw = saved[sw_rel].decode('utf-8')
+    vm = re.search(r"const CACHE_VERSION = '([^']+)';", sw)
+    assert vm
+    sw_bad = sw.replace(vm.group(0), "const CACHE_VERSION = '2099-01-01-9';", 1)
+
+    def mut():
+        with open(os.path.join(iso, sw_rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(sw_bad)
+
+    matched, status = _fault_case(iso, ['SW_VERSION_MISMATCH'], mut, lambda: _restore_files(iso, saved))
+    check('F8 SW 版本不一致被识别并定位到 sw.js',
+          status == 'FAIL' and matched and matched[0]['location'] == 'sw.js'
+          and '2099-01-01-9' in matched[0]['message'],
+          matched[0]['message'][:120] if matched else 'no match')
+
+    # 9. 合成数据污染正式产物
+    si_rel = 'data/search-index.json'
+    saved = _backup_files(iso, [si_rel])
+    si = json.loads(saved[si_rel].decode('utf-8'))
+    si['syn-post-0001'] = '# 合成压力测试：污染样本'
+
+    def mut():
+        with open(os.path.join(iso, si_rel), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(json.dumps(si, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n')
+
+    matched, status = _fault_case(iso, ['FIXTURE_CONTAMINATION'], mut, lambda: _restore_files(iso, saved))
+    check('F9 合成数据污染被识别并定位到具体文件:行',
+          status == 'FAIL' and matched and matched[0]['location'].startswith('data/search-index.json:'),
+          matched[0]['location'] if matched else 'no match')
+
+    # 10. 首屏资源预算超限
+    saved = _backup_files(iso, ['index.html'])
+    idx_text = saved['index.html'].decode('utf-8')
+    bloat_rel = 'js/m4c-bloat-test.js'
+    bloat_bytes = b'// M4C governance test injected first-screen resource\n' + (b'// pad\n' * 260)
+    idx_bad = idx_text.replace('</body>',
+                               '  <script defer src="%s"></script>\n</body>' % bloat_rel, 1)
+
+    def mut():
+        with open(os.path.join(iso, bloat_rel.replace('/', os.sep)), 'wb') as f:
+            f.write(bloat_bytes)
+        with open(os.path.join(iso, 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(idx_bad)
+
+    def restore():
+        _restore_files(iso, saved)
+        p = os.path.join(iso, bloat_rel.replace('/', os.sep))
+        if os.path.exists(p):
+            os.remove(p)
+
+    matched, status = _fault_case(iso, ['RESOURCE_BUDGET_EXCEEDED'], mut, restore)
+    check('F10 首屏资源预算超限被识别并定位到 index.html 与新增脚本',
+          status == 'FAIL' and matched and matched[0]['location'] == 'index.html'
+          and bloat_rel in matched[0]['message'],
+          matched[0]['message'][:160] if matched else 'no match')
+
+    shutil.rmtree(iso, ignore_errors=True)
+
+
+def main():
+    # ------------------------------------------------------------ A 基线不变量
+    rep = ca.run_audit(ROOT)
+    b = rep['baseline']
+    check('A1 当前正式内容审计 0 BLOCKER',
+          rep['summary']['status'] == 'PASS' and rep['summary']['blockers'] == 0,
+          rep['summary'])
+    check('A2 内容规模 90/212/447/90/107/58',
+          b.get('posts') == 90 and b.get('papers') == 212 and b.get('graphNodes') == 447
+          and b.get('staticPages') == 90 and b.get('sitemap') == 107
+          and b.get('searchEvalCases') == 58,
+          (b.get('posts'), b.get('papers'), b.get('graphNodes'), b.get('staticPages'),
+           b.get('sitemap'), b.get('searchEvalCases')))
+    check('A3 审计输出分级包含 BLOCKER/WARNING/MANUAL_REVIEW 三类',
+          all(f['severity'] in ('BLOCKER', 'WARNING', 'MANUAL_REVIEW') for f in rep['findings'])
+          and any(f['severity'] == 'MANUAL_REVIEW' for f in rep['findings'])
+          and any(f['severity'] == 'WARNING' for f in rep['findings']))
+    check('A4 审计 10 个领域检查项全部执行',
+          len(rep['checks']) == 10 and all(c['status'] != 'FAIL' for c in rep['checks']),
+          [c['area'][:6] for c in rep['checks']])
+
+    # ------------------------------------------------------------ B 证据基线
+    baseline_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance', 'baseline.json')
+    check('B1 治理基线证据 baseline.json 存在', os.path.isfile(baseline_ev_path))
+    if os.path.isfile(baseline_ev_path):
+        ev = read_json('docs/maintenance/m4c-governance/baseline.json')
+        evb = ev.get('baseline') or {}
+        check('B2 稳定 ID 摘要与基线证据一致',
+              evb.get('postIdsSha256') == b.get('postIdsSha256')
+              and evb.get('paperIdsSha256') == b.get('paperIdsSha256')
+              and evb.get('idsDigest') == b.get('idsDigest'))
+        check('B3 规模与 SW/预算字段与基线证据一致',
+              evb.get('posts') == 90 and evb.get('papers') == 212 and evb.get('graphNodes') == 447
+              and evb.get('swVersion') == '2026-12-17-1'
+              and evb.get('firstScreenJsBytes') == 639599
+              and evb.get('firstScreenJsBudgetBytes') == 640000
+              and evb.get('firstScreenJsHeadroomBytes') == 401)
+
+    audit_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance', 'content-audit-baseline.json')
+    check('B4 统一审计报告证据存在且 PASS', os.path.isfile(audit_ev_path) and
+          read_json('docs/maintenance/m4c-governance/content-audit-baseline.json')['summary']['status'] == 'PASS')
+
+    # ------------------------------------------------------------ C 资源与 SW
+    st = rb.compute_status(ROOT)
+    check('C1 首屏 JS 639,599 B / 预算 640,000 B / 剩余 401 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 639599
+          and st['budget']['firstScreenJsBudgetBytes'] == 640000
+          and st['budget']['headroomBytes'] == 401)
+    check('C2 首屏脚本集合为 4 个且字节与 M4B-1 基线一致',
+          [f['path'] for f in st['firstScreen']['scripts']] ==
+          ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [44648, 205, 80089, 514657])
+    check('C3 首屏 CSS 207,354 B；搜索索引 622,371 B；图谱数据 430,349 B',
+          st['firstScreen']['cssBytes'] == 207354
+          and st['searchIndex']['bytes'] == 622371
+          and st['graph']['file']['bytes'] == 430349)
+    check('C4 SW 版本基线一致（2026-12-17-1）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-17-1'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-1'
+          and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
+          and st['status'] == 'PASS')
+    check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
+          set(['功能新增', '内容自然增长', '重复资源', '无效代码', '构建方式变化', '资源调度变化']) <=
+          set(rb.ATTRIBUTION_CATEGORIES))
+
+    # ------------------------------------------------------------ D 故障注入
+    tmp_root = tempfile.mkdtemp(prefix='m4c-test68-')
+    try:
+        test_fault_injection(tmp_root)
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
+
+    # ------------------------------------------------------------ E 测试治理
+    rt = load_run_tests()
+    tests = rt.TESTS
+    names = [t['name'] for t in tests]
+    check('E1 正式套件 112 套且包含 maintenance-governance 专项',
+          len(tests) == 112 and 'maintenance-governance' in names and len(set(names)) == 112,
+          len(tests))
+    mg = next((t for t in tests if t['name'] == 'maintenance-governance'), {})
+    check('E2 maintenance-governance 注册信息合法且文件存在',
+          mg.get('kind') == 'python' and mg.get('file') == 'tests/test68_maintenance_governance.py'
+          and os.path.isfile(os.path.join(ROOT, mg.get('file', ''))))
+    missing_files = [t['name'] for t in tests
+                     if not os.path.isfile(os.path.join(ROOT, t.get('file', '').replace('/', os.sep)))]
+    check('E3 注册表所有套件文件均存在', not missing_files, missing_files[:5])
+    check('E4 GROUPS 引用均为已注册套件', all(
+        n in names for gname, members in rt.GROUPS.items() if gname != 'full' for n in members))
+
+    registry = plan_mod.load_registry()
+    timings = plan_mod.load_timings()[0]
+    plan = plan_mod.generate_plan(registry, timings, mode='parallel', shards=4)
+    errs = plan_mod.validate_plan(plan, registry, expected_mode='parallel')
+    covered = [n for s in plan['shards'] for n in s['suites']]
+    check('E5 四分片计划校验通过且覆盖 112 套无重复/遗漏',
+          not errs and plan['shard_count'] == 4 and plan['registry_count'] == 112
+          and sorted(covered) == sorted(names) and len(covered) == len(set(covered)),
+          (plan.get('registry_count'), [s['suite_count'] for s in plan['shards']], errs[:2]))
+    check('E6 新增套件自动进入既有四分片调度',
+          'maintenance-governance' in covered)
+    plan2 = plan_mod.generate_plan(registry, timings, mode='parallel', shards=4)
+    check('E7 分片计划确定性（重复生成 digest 一致）',
+          plan2['plan_digest'] == plan['plan_digest'])
+    serial = plan_mod.generate_plan(registry, timings, mode='serial')
+    serrs = plan_mod.validate_plan(serial, registry, expected_mode='serial')
+    check('E8 串行回退计划校验通过且覆盖全集',
+          not serrs and sorted(serial['shards'][0]['suites']) == sorted(names))
+    # 核心功能对应测试
+    core_map = {
+        'sw': [n for n in ('sw-consistency', 'sw-upgrade', 'browser') if n in names],
+        'static': [n for n in ('static-posts-check', 'static-posts-seo') if n in names],
+        'search': [n for n in ('search-discovery', 'search-best-match', 'search-ux') if n in names],
+        'graph': [n for n in ('content-links', 'knowledge-graph', 'graph-experience') if n in names],
+        'knowledge': [n for n in ('knowledge-store', 'knowledge-center', 'learning-progress') if n in names],
+        'route': [n for n in ('tech-navigation', 'learning-connections') if n in names],
+        'lab': [n for n in ('robot-kinematics', 'pid-control', 'oee-analysis') if n in names],
+    }
+    check('E9 SW/静态化/搜索/图谱/知识中心/学习路线/实验室均有正式套件覆盖',
+          all(core_map.values()), {k: len(v) for k, v in core_map.items()})
+    tests_yml = read('.github/workflows/tests.yml')
+    check('E10 CI 保持四分片（--shards 4）且未扩大分片数',
+          '--shards 4' in tests_yml and '--shards 5' not in tests_yml
+          and '--shards 6' not in tests_yml and '--shards 8' not in tests_yml)
+
+    # ------------------------------------------------------------ F 文档与交付物
+    req_docs = [
+        'docs/maintenance/M4C_GOVERNANCE_REPORT.md',
+        'docs/maintenance/M4C_GOVERNANCE_MATRIX.csv',
+        'docs/maintenance/M4C_RESOURCE_BUDGET.csv',
+        'docs/maintenance/M4C_TEST_MATRIX.csv',
+        'docs/maintenance/MAINTENANCE_GUIDE.md',
+    ]
+    check('F1 M4C 五份文档交付物全部存在',
+          all(os.path.isfile(os.path.join(ROOT, p.replace('/', os.sep))) for p in req_docs),
+          [p for p in req_docs if not os.path.isfile(os.path.join(ROOT, p.replace('/', os.sep)))])
+    guide = read('docs/maintenance/MAINTENANCE_GUIDE.md')
+    guide_keys = ['目录', '内容新增', '论文', '实验室', '静态页', '搜索索引', '知识图谱',
+                  'SW', '本地测试', 'CI', '性能', '发布验收', '故障', '资源预算', '扩展边界', '历史']
+    check('F2 维护指南覆盖全部要求主题', all(k in guide for k in guide_keys),
+          [k for k in guide_keys if k not in guide])
+    steps_ok = all(re.search(r'(^|\n)\s*%d\.\s' % i, guide) for i in range(1, 15))
+    check('F3 维护指南包含 Content-R 14 步统一发布契约', steps_ok)
+    check('F4 维护指南区分当前有效契约与历史记录并引用 M4B 报告',
+          '当前有效' in guide and '历史' in guide
+          and 'M4B1_INITIAL_LOAD_REPORT.md' in guide and 'M4B2_RUNTIME_REPORT.md' in guide
+          and 'M4A2_CI_SHARD_REPORT.md' in guide)
+
+    report = read('docs/maintenance/M4C_GOVERNANCE_REPORT.md')
+    for kw_name, kws in [
+        ('复用能力', ['复用']), ('新增机制', ['新增']), ('消除重复', ['重复']),
+        ('人工审查', ['人工']), ('未达成/限制', ['未达成', '限制']),
+        ('维护成本', ['维护成本']), ('Content-R7 入口', ['Content-R7'])]:
+        check('F5 报告包含“%s”章节要点' % kw_name, all(k in report for k in kws))
+
+    # 资源预算 CSV
+    with open(os.path.join(ROOT, 'docs', 'maintenance', 'M4C_RESOURCE_BUDGET.csv'), encoding='utf-8') as f:
+        rb_rows = list(csv.DictReader(f))
+    budget_cats = {r.get('category', '') for r in rb_rows}
+    need_cats = ['首页关键JS', '首页关键CSS', '路由专属资源', '搜索索引', '知识图谱数据',
+                 '实验室按需资源', 'SW 首次安装与预热', '正式缓存体积']
+    joined_cats = ' '.join(budget_cats).replace(' ', '')
+    check('F6 资源预算 CSV 覆盖 8 类资源且记录 639599/640000/401',
+          all(c.replace(' ', '') in joined_cats for c in need_cats)
+          and any(r.get('current_bytes') == '639599' and r.get('budget_bytes') == '640000'
+                  and r.get('headroom_bytes') == '401' for r in rb_rows),
+          sorted(budget_cats))
+    attrib_text = read('docs/maintenance/M4C_RESOURCE_BUDGET.csv')
+    check('F7 资源预算 CSV 记录 6 类归因类别',
+          all(c in attrib_text for c in ['功能新增', '内容自然增长', '重复资源', '无效代码', '构建方式变化', '资源调度变化']))
+
+    # 测试矩阵 CSV
+    with open(os.path.join(ROOT, 'docs', 'maintenance', 'M4C_TEST_MATRIX.csv'), encoding='utf-8') as f:
+        tm_rows = list(csv.DictReader(f))
+    tm_names = [r.get('suite') for r in tm_rows]
+    check('F8 测试矩阵 CSV 覆盖全部 112 套且无重复',
+          len(tm_rows) == 112 and len(set(tm_names)) == 112 and set(tm_names) == set(names))
+    check('F9 测试矩阵 CSV 含模块/功能/风险/分片映射',
+          all(k in tm_rows[0] for k in ('suite', 'kind', 'shard', 'module', 'function', 'risk'))
+          and any(r['suite'] == 'maintenance-governance' for r in tm_rows))
+
+    # 治理矩阵 CSV
+    with open(os.path.join(ROOT, 'docs', 'maintenance', 'M4C_GOVERNANCE_MATRIX.csv'), encoding='utf-8') as f:
+        gm_rows = list(csv.DictReader(f))
+    check('F10 治理矩阵 CSV 存在并区分执行方式/严重级别/人工审查项',
+          len(gm_rows) >= 15
+          and all(k in gm_rows[0] for k in ('id', 'area', 'check', 'severity', 'enforcement',
+                                            'reused_capability', 'new_mechanism', 'evidence'))
+          and any('BLOCKER' in r.get('severity', '') for r in gm_rows)
+          and any('MANUAL_REVIEW' in r.get('severity', '') for r in gm_rows)
+          and any('Content-R' in r.get('area', '') for r in gm_rows))
+
+    # 证据目录
+    ev_dir = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance')
+    ev_files = [
+        'audit_inventory.csv', 'baseline.json', 'content-audit-baseline.json',
+        'resource-baseline.json', 'sw-baseline.json', 'resource-budget-check.json',
+        'performance-baseline.json', 'performance-baseline.csv',
+        'shard-plan.json', 'shard-audit.json',
+        'drill/drill-report.json', 'drill/drill-summary.md',
+        'fault-injection/fault-injection.json', 'fault-injection/fault-injection.md',
+        'tests/maintenance-governance.txt', 'ci-status.json',
+    ]
+    missing_ev = [p for p in ev_files if not os.path.isfile(os.path.join(ev_dir, p.replace('/', os.sep)))]
+    check('F11 治理证据目录文件齐全', not missing_ev, missing_ev[:5])
+    if os.path.isfile(os.path.join(ev_dir, 'drill', 'drill-report.json')):
+        dr = read_json('docs/maintenance/m4c-governance/drill/drill-report.json')
+        check('F12 演练证据：12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变',
+              dr.get('verdict') == 'PASS'
+              and dr['simulatedAdditions']['posts'] == 12
+              and dr['simulatedAdditions']['papers'] == 30
+              and dr['simulation']['delta'] == {'posts': 12, 'papers': 30, 'graphNodes': 42,
+                                                'staticPages': 12, 'sitemap': 12}
+              and dr['faultInjection']['total'] == 10 and dr['faultInjection']['detected'] == 10
+              and dr['formalContent']['unchanged'] is True)
+        check('F13 演练预算归因记录内容自然增长且未放宽 640,000 B 预算',
+              any(a.get('attribution') == '内容自然增长' for a in
+                  dr['simulation']['after']['resource']['attribution'])
+              and dr['simulation']['after']['resource']['budgetBytes'] == 640000)
+    if os.path.isfile(os.path.join(ev_dir, 'fault-injection', 'fault-injection.json')):
+        fi = read_json('docs/maintenance/m4c-governance/fault-injection/fault-injection.json')
+        check('F14 故障注入证据 10 个用例均识别且有定位',
+              fi.get('total') == 10 and fi.get('detected') == 10
+              and all(c.get('detected') and c.get('result', {}).get('matchedFindings')
+                      for c in fi.get('cases', [])))
+
+    # 辅助命令不自动提交/推送/合并/改 Pages
+    helper_src = read('scripts/content_audit.py') + read('scripts/resource_budget.py') + \
+        read('scripts/maintenance_drill.py')
+    check('F15 发布辅助命令不含自动 git 提交/推送/PR 合并/Pages 配置操作',
+          not re.search(r'\bgit\s+(push|commit|merge)\b', helper_src)
+          and not re.search(r'\bgh\s+pr\s+merge\b', helper_src)
+          and 'CNAME' not in helper_src)
+
+    # 历史证据保留（抽查 M4A/M4B 报告仍在）
+    hist = ['docs/maintenance/M4B1_INITIAL_LOAD_REPORT.md',
+            'docs/maintenance/M4B2_RUNTIME_REPORT.md',
+            'docs/maintenance/M4A2_CI_SHARD_REPORT.md',
+            'docs/maintenance/M4B1_TEST_MATRIX.csv',
+            'docs/maintenance/M4B2_TEST_MATRIX.csv',
+            'docs/maintenance/M4B2_SCALABILITY_MATRIX.csv']
+    check('F16 历史阶段报告/原始证据未删除', all(
+        os.path.isfile(os.path.join(ROOT, h.replace('/', os.sep))) for h in hist))
+
+    # 演练脚本/审计脚本语法可由 python 导入（已导入成功即为证据）
+    check('F17 新增维护脚本导入成功（content_audit/resource_budget/maintenance_drill）',
+          hasattr(ca, 'run_audit') and hasattr(rb, 'compute_status') and hasattr(drill, 'run_simulation_drill'))
+
+    print('')
+    print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))
+    if FAILURES:
+        print('失败项: ' + ', '.join(FAILURES))
+    return 0 if FAIL == 0 else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
