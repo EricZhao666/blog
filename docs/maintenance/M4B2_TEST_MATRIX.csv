@@ -1,0 +1,33 @@
+suite,description,kind,assertions_before,assertions_after,result,evidence
+runtime-scalability,RS1 合成 fixture 隔离与确定性（固定种子、A/B/C、不落盘、不进入正式产物）,browser,new,3,3,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS2 首页三规模（A/B/C）渲染一致性、卡片/DOM 数量与内容发现,browser,new,6,6,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS3 搜索排名/数量守恒、缓存有界与 DOM 渲染精确条数,browser,new,15,15,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS4 技术导航/学习路线三规模构建与渲染,browser,new,3,3,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS5 大规模图谱（模型/渲染/局部选中/搜索/筛选/一跳/列表/边语义）,browser,new,15,15,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS6 知识中心与长文章（目录/正文/阅读进度/缓存世代）,browser,new,2,2,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS7 缓存失效与内容更新（用户文章新增/修改/删除、Markdown 缓存有界）,browser,new,2,2,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS8 移动端/深色模式/键盘与无障碍,browser,new,4,4,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS9 长期运行稳定性（7 类路由预热 + 50 轮循环：监听器/定时器/rAF/DOM/堆/缓存/未决请求）,browser,new,5,5,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+runtime-scalability,RS10 SW 激活/离线/更新换代/在线开实验室立即断网/恢复联网,browser,new,6,6,PASS,docs/maintenance/m4b2-runtime/runtime-scalability.txt
+initial-load-performance,M4B-1 首屏性能/资源预算/按需加载/SW 预热全部断言（保留）,browser,49,49,PASS,docs/maintenance/m4b2-runtime/initial-load-performance.txt
+test39_search_ranking,搜索排名/评分语义 jsdom,jsdom,37,37,PASS,本地定向运行
+test40_search_sources,多数据源搜索 jsdom,jsdom,35,35,PASS,本地定向运行
+test52_related_content,相关阅读语义 jsdom,jsdom,50,50,PASS,本地定向运行
+test53_knowledge_management,知识管理/个人数据 jsdom,jsdom,81,81,PASS,本地定向运行
+test55_personalized_home,个性化首页 jsdom,jsdom,47,47,PASS,本地定向运行
+search-discovery,搜索发现/技术入口/降级 + SW 版本断言更新,browser,73,73,PASS,docs/maintenance/m4b2-runtime/search-discovery.txt（本地定向运行，最终代码）
+learning-progress,学习进度 + SW 版本断言更新,browser,96,96,PASS,docs/maintenance/m4b2-runtime/learning-progress.txt（本地定向运行，最终代码）
+learning-connections,学习关联 + SW 版本断言更新,browser,88,88,PASS,docs/maintenance/m4b2-runtime/learning-connections.txt（本地定向运行，最终代码）
+home-experience,首页体验/文章发现/设置面板（content-visibility 后回归）,browser,32,32,PASS,docs/maintenance/m4b2-runtime/home-experience.txt（本地定向运行，最终代码）
+search-ux,搜索体验与结果渲染,browser,30,30,PASS,本地定向运行（优化后）
+search-interaction,搜索交互与连续输入/过期任务,browser,56,56,PASS,本地定向运行（优化后）
+reading-experience,阅读体验/长文/目录/阅读进度,browser,47,47,PASS,本地定向运行（优化后）
+performance-accessibility,性能与无障碍契约,browser,59,59,PASS,本地定向运行（优化后）
+graph-experience,知识图谱交互/键盘/边语义,browser,0,0,PASS,本地定向运行（优化后）
+related-reading,相关阅读 UI/缓存,browser,0,0,PASS,本地定向运行（优化后）
+knowledge-center,知识中心/收藏/历史/进度,browser,0,0,PASS,本地定向运行（优化后）
+search-eval (58 条冻结),internal/UI/legacy 排名逐条不变,evaluation,58,58,PASS,docs/maintenance/m4b2-runtime/search-rank-invariance.json
+search-dom-eval (58 条冻结),默认/视口/展开 DOM 排名与键列表逐条不变,evaluation,58,58,PASS,docs/maintenance/m4b2-runtime/search-rank-invariance.json
+content-gate,正式内容规模/稳定 ID/静态页/sitemap 不变（90/212/447/90/107）,ci,0,0,PENDING_CI,PR content-gate 实际执行结果
+push tests (四分片 CI),全部 111 套正式回归（含新增 runtime-scalability）,ci,111,111,PENDING_CI,push workflow 四分片 + 统一汇总门禁
+PR tests (四分片 CI),全部 111 套正式回归,ci,111,111,PENDING_CI,pull_request workflow 四分片 + 统一汇总门禁

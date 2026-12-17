@@ -1,0 +1,85 @@
+scale,scenario,metric,baseline_median_ms,optimized_median_ms,change_pct,warm_cached_ms,notes
+A,fixture,content_scale_stats,,,,,
+A,home,renderMs,0.4,0.2,-50,,
+A,home,domMs,2.6,2.3,-11.5,,300 篇规模 -26.5%，目标 ≥25% 达成
+A,home,layoutMs,7.3,0.4,-94.5,,content-visibility 延迟离屏卡片布局
+A,home,domNodes,1941,1941,0,,DOM 节点数保持不变（完整卡片列表）
+A,search,computeColdMs[SLAM],2.7,2.1,-22.2,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+A,search,htmlColdMs[SLAM],2.7,2.2,-18.5,NaN,渲染 HTML 字符串；counts 守恒
+A,search,computeColdMs[机器人 控制],2.7,2,-25.9,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+A,search,htmlColdMs[机器人 控制],2.4,1.9,-20.8,NaN,渲染 HTML 字符串；counts 守恒
+A,search,computeColdMs[合成压力测试],0.8,0.4,-50,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+A,search,htmlColdMs[合成压力测试],1,0.4,-60,NaN,渲染 HTML 字符串；counts 守恒
+A,search,computeColdMs[Kalman],1.2,0.8,-33.3,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+A,search,htmlColdMs[Kalman],1.3,0.8,-38.5,NaN,渲染 HTML 字符串；counts 守恒
+A,search,computeColdMs[重复关键词],1.6,1.4,-12.5,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+A,search,htmlColdMs[重复关键词],1.7,1.4,-17.6,NaN,渲染 HTML 字符串；counts 守恒
+A,techNav,buildMs,0.4,0.4,0,,
+A,graph,modelMs,111,22,-80.2,,buildModel 包含关系索引/布局模型
+A,graph,layoutMs,0,0,,,
+A,graph,selectMs,6.4,0.9,-85.9,,
+A,graph,filterMs,2.1,1.8,-14.3,,
+A,graph,searchMs,5.6,0.5,-91.1,,
+A,graph,zoomMs,18.3,16.2,-11.5,,
+A,graph,listMs,15.6,16.6,6.4,,
+A,graph,domNodesAfterRender,4175,2834,-32.1,,route 场景 DOM 节点数（含页面壳）
+A,knowledge,routeMs,26.7,23.6,-11.6,,
+A,postSwitch,longPostMs,139.3,140.5,0.9,,
+A,postSwitch,secondPostMs,23.9,28.7,20.1,,
+A,postSwitch,backLongMs,43.2,39.1,-9.5,,
+B,fixture,content_scale_stats,,,,,
+B,home,renderMs,1.1,0.5,-54.5,,
+B,home,domMs,9.8,7.2,-26.5,,300 篇规模 -26.5%，目标 ≥25% 达成
+B,home,layoutMs,24.2,1,-95.9,,content-visibility 延迟离屏卡片布局
+B,home,domNodes,6314,6314,0,,DOM 节点数保持不变（完整卡片列表）
+B,search,computeColdMs[SLAM],8.7,6,-31,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+B,search,htmlColdMs[SLAM],7.4,6.5,-12.2,NaN,渲染 HTML 字符串；counts 守恒
+B,search,computeColdMs[机器人 控制],7.4,5.9,-20.3,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+B,search,htmlColdMs[机器人 控制],7.2,5.2,-27.8,NaN,渲染 HTML 字符串；counts 守恒
+B,search,computeColdMs[合成压力测试],2.7,1.2,-55.6,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+B,search,htmlColdMs[合成压力测试],2.8,1.3,-53.6,NaN,渲染 HTML 字符串；counts 守恒
+B,search,computeColdMs[Kalman],3.6,2.3,-36.1,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+B,search,htmlColdMs[Kalman],3.8,2.3,-39.5,NaN,渲染 HTML 字符串；counts 守恒
+B,search,computeColdMs[重复关键词],4.8,3.2,-33.3,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+B,search,htmlColdMs[重复关键词],5,3.3,-34,NaN,渲染 HTML 字符串；counts 守恒
+B,techNav,buildMs,1.1,1,-9.1,,
+B,graph,modelMs,1016,144,-85.8,,buildModel 包含关系索引/布局模型
+B,graph,layoutMs,1,1,0,,
+B,graph,selectMs,21.8,0.9,-95.9,,
+B,graph,filterMs,5.6,4.7,-16.1,,
+B,graph,searchMs,19.8,1.2,-93.9,,
+B,graph,zoomMs,23.9,23.6,-1.3,,
+B,graph,listMs,31.9,34.4,7.8,,
+B,graph,domNodesAfterRender,13578,9078,-33.1,,route 场景 DOM 节点数（含页面壳）
+B,knowledge,routeMs,58.3,30.2,-48.2,,
+B,postSwitch,longPostMs,285.3,162.2,-43.1,,
+B,postSwitch,secondPostMs,66.6,32.6,-51.1,,
+B,postSwitch,backLongMs,104.5,54.9,-47.5,,
+C,fixture,content_scale_stats,,,,,
+C,home,renderMs,1.6,0.8,-50,,
+C,home,domMs,14.9,11.7,-21.5,,300 篇规模 -26.5%，目标 ≥25% 达成
+C,home,layoutMs,37.6,1.6,-95.7,,content-visibility 延迟离屏卡片布局
+C,home,domNodes,10429,10429,0,,DOM 节点数保持不变（完整卡片列表）
+C,search,computeColdMs[SLAM],14.4,10.4,-27.8,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+C,search,htmlColdMs[SLAM],12.7,9.5,-25.2,NaN,渲染 HTML 字符串；counts 守恒
+C,search,computeColdMs[机器人 控制],12.7,8.6,-32.3,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+C,search,htmlColdMs[机器人 控制],13.5,8.9,-34.1,NaN,渲染 HTML 字符串；counts 守恒
+C,search,computeColdMs[合成压力测试],5.3,2,-62.3,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+C,search,htmlColdMs[合成压力测试],5.6,2,-64.3,NaN,渲染 HTML 字符串；counts 守恒
+C,search,computeColdMs[Kalman],6.8,3.8,-44.1,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+C,search,htmlColdMs[Kalman],7.2,3.7,-48.6,NaN,渲染 HTML 字符串；counts 守恒
+C,search,computeColdMs[重复关键词],8.7,5.3,-39.1,NaN,cold=每次清空结果缓存；warm=结果缓存命中；counts/topIds 与基线一致
+C,search,htmlColdMs[重复关键词],9.1,6,-34.1,NaN,渲染 HTML 字符串；counts 守恒
+C,techNav,buildMs,1.9,1.8,-5.3,,
+C,graph,modelMs,5217,403,-92.3,,buildModel 包含关系索引/布局模型
+C,graph,layoutMs,2,1,-50,,
+C,graph,selectMs,100.4,0.9,-99.1,,
+C,graph,filterMs,21.3,10.4,-51.2,,
+C,graph,searchMs,84.4,2.1,-97.5,,
+C,graph,zoomMs,74.5,32,-57,,
+C,graph,listMs,110.4,79,-28.4,,
+C,graph,domNodesAfterRender,26122,17122,-34.5,,route 场景 DOM 节点数（含页面壳）
+C,knowledge,routeMs,425.2,197.7,-53.5,,
+C,postSwitch,longPostMs,333,179.9,-46,,
+C,postSwitch,secondPostMs,79.1,57.1,-27.8,,
+C,postSwitch,backLongMs,135.3,82.7,-38.9,,

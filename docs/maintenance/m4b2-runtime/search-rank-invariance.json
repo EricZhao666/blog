@@ -1,0 +1,2452 @@
+{
+  "generatedAt": "2026-12-17T02:52:58.730Z",
+  "contract": "M4B2 search-rank-invariance",
+  "evalSet": "docs/maintenance/m3b-search-discovery/search-eval-set.json (58 queries)",
+  "internalUI": {
+    "queryCountBefore": 58,
+    "queryCountAfter": 58,
+    "all58Retained": true,
+    "fields": [
+      "internalRank",
+      "uiRank",
+      "legacyRank"
+    ],
+    "top1Counts": {
+      "internalRank": {
+        "before": 52,
+        "after": 52
+      },
+      "uiRank": {
+        "before": 39,
+        "after": 39
+      },
+      "legacyRank": {
+        "before": 52,
+        "after": 52
+      }
+    },
+    "regressions": [],
+    "improvements": [],
+    "noRegression": true,
+    "identicalAllRows": true,
+    "rows": [
+      {
+        "id": "q01",
+        "category": "exact-post-title",
+        "query": "机器人运动规划与控制技术全景",
+        "expect": [
+          "post:robot-motion-planning-control-panorama"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 14,
+        "totalAfter": 14,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q02",
+        "category": "exact-post-title",
+        "query": "SO(3)、SE(3)、李群李代数与机器人空间运动学",
+        "expect": [
+          "post:robot-lie-groups-se3-kinematics"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 2,
+        "totalAfter": 2,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q03",
+        "category": "exact-post-title",
+        "query": "ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action",
+        "expect": [
+          "post:ros2-dds-qos-communication"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q04",
+        "category": "exact-post-title",
+        "query": "IQL、CQL 与离线机器人强化学习",
+        "expect": [
+          "post:iql-cql-offline-robot-rl"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q05",
+        "category": "exact-post-title",
+        "query": "AGV、AMR 与工厂智能物流",
+        "expect": [
+          "post:agv-amr-factory-logistics"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 4,
+        "totalAfter": 4,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q06",
+        "category": "exact-post-title",
+        "query": "PLC、状态机与工业控制系统",
+        "expect": [
+          "post:plc-state-machine-industrial-control"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 3,
+        "totalAfter": 3,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q07",
+        "category": "exact-post-title",
+        "query": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定",
+        "expect": [
+          "post:visual-grasping-graspnet-anygrasp-hand-eye"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 5,
+        "totalAfter": 5,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q08",
+        "category": "exact-post-title",
+        "query": "Diffusion Policy 的数学原理与训练实现",
+        "expect": [
+          "post:diffusion-policy-training"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q09",
+        "category": "exact-post-title",
+        "query": "Nav2、行为树、移动机器人定位导航与任务执行",
+        "expect": [
+          "post:nav2-behavior-tree-navigation"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q10",
+        "category": "post-title-fragment",
+        "query": "李群李代数",
+        "expect": [
+          "post:robot-lie-groups-se3-kinematics"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 5,
+        "totalAfter": 5,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q11",
+        "category": "post-title-fragment",
+        "query": "行为树",
+        "expect": [
+          "post:nav2-behavior-tree-navigation"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 10,
+        "totalAfter": 10,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q12",
+        "category": "post-title-fragment",
+        "query": "缺陷检测",
+        "expect": [
+          "post:industrial-ai-defect-detection-quality-prediction"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 5,
+        "totalAfter": 5,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q13",
+        "category": "post-title-fragment",
+        "query": "预测性维护",
+        "expect": [
+          "post:equipment-health-fault-diagnosis-predictive-maintenance"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 9,
+        "totalAfter": 9,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q14",
+        "category": "post-title-fragment",
+        "query": "数字孪生",
+        "expect": [
+          "post:industrial-digital-twin-discrete-event-simulation",
+          "post:digital-twin-manufacturing"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 17,
+        "totalAfter": 17,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q15",
+        "category": "post-title-fragment",
+        "query": "抓取检测",
+        "expect": [
+          "post:planar-grasp-detection-ggcnn-grconvnet"
+        ],
+        "before": {
+          "internalRank": 2,
+          "uiRank": 2,
+          "legacyRank": 2
+        },
+        "after": {
+          "internalRank": 2,
+          "uiRank": 2,
+          "legacyRank": 2
+        },
+        "totalBefore": 10,
+        "totalAfter": 10,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q16",
+        "category": "zh-term",
+        "query": "具身智能",
+        "expect": [
+          "post:robotics-embodied-ai-panorama",
+          "post:embodied-ai-notes",
+          "post:world-models-and-world-action-models"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 3,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 3,
+          "legacyRank": 1
+        },
+        "totalBefore": 55,
+        "totalAfter": 55,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q17",
+        "category": "zh-term",
+        "query": "轨迹规划",
+        "expect": [
+          "post:arm-trajectory-planning"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 14,
+        "totalAfter": 14,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q18",
+        "category": "zh-term",
+        "query": "力控",
+        "expect": [
+          "post:robot-operational-space-impedance-control",
+          "post:force-compliance-control"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 19,
+        "totalAfter": 19,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q19",
+        "category": "zh-term",
+        "query": "生产调度",
+        "expect": [
+          "post:production-scheduling-resource-allocation"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 9,
+        "totalAfter": 9,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q20",
+        "category": "zh-term",
+        "query": "相机标定",
+        "expect": [
+          "post:camera-model-calibration-geometry",
+          "post:industrial-machine-vision-calibration-inspection"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 8,
+        "totalAfter": 8,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q21",
+        "category": "zh-term",
+        "query": "手眼标定",
+        "expect": [
+          "post:visual-grasping-graspnet-anygrasp-hand-eye",
+          "post:industrial-machine-vision-calibration-inspection",
+          "lab:hand-eye-calibration"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 17,
+        "totalAfter": 17,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q22",
+        "category": "en-term",
+        "query": "Diffusion Policy",
+        "expect": [
+          "post:diffusion-policy-training",
+          "paper:pub-diffusion-policy-2023"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 18,
+        "totalAfter": 18,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q23",
+        "category": "en-term",
+        "query": "MoveIt 2",
+        "expect": [
+          "post:moveit2-planning-scene-execution"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 16,
+        "totalAfter": 16,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q24",
+        "category": "en-term",
+        "query": "Nav2",
+        "expect": [
+          "post:nav2-behavior-tree-navigation"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 9,
+        "totalAfter": 9,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q25",
+        "category": "en-term",
+        "query": "Sim-to-Real",
+        "expect": [
+          "post:sim-to-real-randomization-system-identification"
+        ],
+        "before": {
+          "internalRank": 2,
+          "uiRank": 4,
+          "legacyRank": 2
+        },
+        "after": {
+          "internalRank": 2,
+          "uiRank": 4,
+          "legacyRank": 2
+        },
+        "totalBefore": 22,
+        "totalAfter": 22,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q26",
+        "category": "abbrev",
+        "query": "ROS2",
+        "expect": [
+          "post:ros2-dds-qos-communication"
+        ],
+        "before": {
+          "internalRank": 4,
+          "uiRank": 4,
+          "legacyRank": 4
+        },
+        "after": {
+          "internalRank": 4,
+          "uiRank": 4,
+          "legacyRank": 4
+        },
+        "totalBefore": 33,
+        "totalAfter": 33,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q27",
+        "category": "abbrev",
+        "query": "VLA",
+        "expect": [
+          "post:vla-evolution-rt1-to-pi07",
+          "post:vla-architecture-vision-llm-action-head",
+          "post:vla-pretraining-posttraining-finetuning",
+          "post:vla-model-intro"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 4,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 4,
+          "legacyRank": 1
+        },
+        "totalBefore": 40,
+        "totalAfter": 40,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q28",
+        "category": "abbrev",
+        "query": "MPC",
+        "expect": [
+          "post:robot-lqr-ilqr-ddp-mpc"
+        ],
+        "before": {
+          "internalRank": 2,
+          "uiRank": 2,
+          "legacyRank": 2
+        },
+        "after": {
+          "internalRank": 2,
+          "uiRank": 2,
+          "legacyRank": 2
+        },
+        "totalBefore": 13,
+        "totalAfter": 13,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q29",
+        "category": "abbrev",
+        "query": "SLAM",
+        "expect": [
+          "post:slam-overview-filtering-to-graph",
+          "series:slam"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 27,
+        "totalAfter": 27,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q30",
+        "category": "abbrev",
+        "query": "AGV",
+        "expect": [
+          "post:agv-amr-factory-logistics",
+          "lab:agv-scheduling"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 15,
+        "totalAfter": 15,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q31",
+        "category": "abbrev",
+        "query": "OEE",
+        "expect": [
+          "lab:oee-analysis"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 5,
+        "totalAfter": 5,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q32",
+        "category": "abbrev",
+        "query": "PLC",
+        "expect": [
+          "post:plc-state-machine-industrial-control"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 18,
+        "totalAfter": 18,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q33",
+        "category": "abbrev",
+        "query": "RGV",
+        "expect": [
+          "lab:agv-scheduling",
+          "post:agv-amr-factory-logistics"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 3,
+        "totalAfter": 3,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q34",
+        "category": "mixed",
+        "query": "ROS2 DDS QoS",
+        "expect": [
+          "post:ros2-dds-qos-communication"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 8,
+        "totalAfter": 8,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q35",
+        "category": "mixed",
+        "query": "VLA 微调",
+        "expect": [
+          "post:vla-pretraining-posttraining-finetuning"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 14,
+        "totalAfter": 14,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q36",
+        "category": "mixed",
+        "query": "AGV 调度",
+        "expect": [
+          "lab:agv-scheduling"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 11,
+        "totalAfter": 11,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q37",
+        "category": "mixed",
+        "query": "SLAM 视觉惯性",
+        "expect": [
+          "post:orb-slam3-vins-mono-visual-inertial"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 7,
+        "totalAfter": 7,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q38",
+        "category": "mixed",
+        "query": "离线 RL",
+        "expect": [
+          "post:iql-cql-offline-robot-rl"
+        ],
+        "before": {
+          "internalRank": 2,
+          "uiRank": 3,
+          "legacyRank": 2
+        },
+        "after": {
+          "internalRank": 2,
+          "uiRank": 3,
+          "legacyRank": 2
+        },
+        "totalBefore": 12,
+        "totalAfter": 12,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q39",
+        "category": "paper-title",
+        "query": "ORB-SLAM3",
+        "expect": [
+          "paper:pub-orb-slam3-2020"
+        ],
+        "before": {
+          "internalRank": 2,
+          "uiRank": 9,
+          "legacyRank": 2
+        },
+        "after": {
+          "internalRank": 2,
+          "uiRank": 9,
+          "legacyRank": 2
+        },
+        "totalBefore": 9,
+        "totalAfter": 9,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q40",
+        "category": "paper-title",
+        "query": "OpenVLA",
+        "expect": [
+          "paper:paper-74"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 12,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 12,
+          "legacyRank": 1
+        },
+        "totalBefore": 13,
+        "totalAfter": 13,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q41",
+        "category": "paper-title",
+        "query": "SmolVLA",
+        "expect": [
+          "paper:pub-smolvla-2025"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 9,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 9,
+          "legacyRank": 1
+        },
+        "totalBefore": 9,
+        "totalAfter": 9,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q42",
+        "category": "paper-title",
+        "query": "GraspNet-1Billion",
+        "expect": [
+          "paper:pub-graspnet-1b-2020"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 4,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 4,
+          "legacyRank": 1
+        },
+        "totalBefore": 4,
+        "totalAfter": 4,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q43",
+        "category": "paper-title",
+        "query": "VGGT-SLAM",
+        "expect": [
+          "paper:pub-vggt-slam-2025"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 10,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 10,
+          "legacyRank": 1
+        },
+        "totalBefore": 11,
+        "totalAfter": 11,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q44",
+        "category": "paper-title",
+        "query": "Diffusion Policy Visuomotor",
+        "expect": [
+          "paper:pub-diffusion-policy-2023"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 2,
+          "legacyRank": 1
+        },
+        "totalBefore": 2,
+        "totalAfter": 2,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q45",
+        "category": "series",
+        "query": "机器人与具身智能系列",
+        "expect": [
+          "series:embodied"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q46",
+        "category": "series",
+        "query": "SLAM 技术系列",
+        "expect": [
+          "series:slam"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 2,
+        "totalAfter": 2,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q47",
+        "category": "series",
+        "query": "机器人软件工程与仿真系列",
+        "expect": [
+          "series:software"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q48",
+        "category": "series",
+        "query": "强化学习系列",
+        "expect": [
+          "series:rl"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q49",
+        "category": "series",
+        "query": "工业机器人与智能制造系列",
+        "expect": [
+          "series:industrial"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q50",
+        "category": "route",
+        "query": "路线 A",
+        "expect": [
+          "route:fundamentals"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 17,
+        "totalAfter": 17,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q51",
+        "category": "route",
+        "query": "具身智能与机器人学习路线",
+        "expect": [
+          "route:embodied-learning"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q52",
+        "category": "route",
+        "query": "工业机器人与智能制造工程路线",
+        "expect": [
+          "route:industrial"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 1,
+        "totalAfter": 1,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q53",
+        "category": "lab",
+        "query": "卡尔曼滤波",
+        "expect": [
+          "lab:kalman-filter"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 11,
+        "totalAfter": 11,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q54",
+        "category": "lab",
+        "query": "OEE 实验室",
+        "expect": [
+          "lab:oee-analysis"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 5,
+        "totalAfter": 5,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q55",
+        "category": "lab",
+        "query": "路径规划实验室",
+        "expect": [
+          "lab:path-planning"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 7,
+        "totalAfter": 7,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q56",
+        "category": "lab",
+        "query": "运动轨迹规划实验室",
+        "expect": [
+          "lab:motion-profile"
+        ],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 4,
+        "totalAfter": 4,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q57",
+        "category": "no-result",
+        "query": "量子退火芯片封装",
+        "expect": [],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 0,
+        "totalAfter": 0,
+        "sameInternalUi": true
+      },
+      {
+        "id": "q58",
+        "category": "no-result",
+        "query": "母猪产后护理",
+        "expect": [],
+        "before": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "after": {
+          "internalRank": 1,
+          "uiRank": 1,
+          "legacyRank": 1
+        },
+        "totalBefore": 0,
+        "totalAfter": 0,
+        "sameInternalUi": true
+      }
+    ]
+  },
+  "dom": {
+    "queryCountBefore": 58,
+    "queryCountAfter": 58,
+    "all58Retained": true,
+    "fields": [
+      "defaultRank",
+      "viewportRank",
+      "expandedRank"
+    ],
+    "top1Counts": {
+      "defaultRank": {
+        "before": 52,
+        "after": 52
+      },
+      "viewportRank": {
+        "before": 52,
+        "after": 52
+      },
+      "expandedRank": {
+        "before": 52,
+        "after": 52
+      }
+    },
+    "regressions": [],
+    "improvements": [],
+    "noRegression": true,
+    "identicalAllRows": true,
+    "overallBefore": {
+      "default": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewport": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "expanded": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewportNotVisible": [
+        "q39"
+      ]
+    },
+    "overallAfter": {
+      "default": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewport": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "expanded": {
+        "count": 56,
+        "top1": 0.8929,
+        "top3": 0.9286,
+        "top5": 0.9821
+      },
+      "viewportNotVisible": [
+        "q39"
+      ]
+    },
+    "rows": [
+      {
+        "id": "q01",
+        "category": "exact-post-title",
+        "query": "机器人运动规划与控制技术全景",
+        "expect": [
+          "post:robot-motion-planning-control-panorama"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q02",
+        "category": "exact-post-title",
+        "query": "SO(3)、SE(3)、李群李代数与机器人空间运动学",
+        "expect": [
+          "post:robot-lie-groups-se3-kinematics"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q03",
+        "category": "exact-post-title",
+        "query": "ROS 2 通信机制：DDS、QoS、Topic、Service 与 Action",
+        "expect": [
+          "post:ros2-dds-qos-communication"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q04",
+        "category": "exact-post-title",
+        "query": "IQL、CQL 与离线机器人强化学习",
+        "expect": [
+          "post:iql-cql-offline-robot-rl"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q05",
+        "category": "exact-post-title",
+        "query": "AGV、AMR 与工厂智能物流",
+        "expect": [
+          "post:agv-amr-factory-logistics"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q06",
+        "category": "exact-post-title",
+        "query": "PLC、状态机与工业控制系统",
+        "expect": [
+          "post:plc-state-machine-industrial-control"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q07",
+        "category": "exact-post-title",
+        "query": "从视觉感知到机械臂抓取：GraspNet、AnyGrasp与手眼标定",
+        "expect": [
+          "post:visual-grasping-graspnet-anygrasp-hand-eye"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q08",
+        "category": "exact-post-title",
+        "query": "Diffusion Policy 的数学原理与训练实现",
+        "expect": [
+          "post:diffusion-policy-training"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q09",
+        "category": "exact-post-title",
+        "query": "Nav2、行为树、移动机器人定位导航与任务执行",
+        "expect": [
+          "post:nav2-behavior-tree-navigation"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q10",
+        "category": "post-title-fragment",
+        "query": "李群李代数",
+        "expect": [
+          "post:robot-lie-groups-se3-kinematics"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q11",
+        "category": "post-title-fragment",
+        "query": "行为树",
+        "expect": [
+          "post:nav2-behavior-tree-navigation"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q12",
+        "category": "post-title-fragment",
+        "query": "缺陷检测",
+        "expect": [
+          "post:industrial-ai-defect-detection-quality-prediction"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q13",
+        "category": "post-title-fragment",
+        "query": "预测性维护",
+        "expect": [
+          "post:equipment-health-fault-diagnosis-predictive-maintenance"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q14",
+        "category": "post-title-fragment",
+        "query": "数字孪生",
+        "expect": [
+          "post:industrial-digital-twin-discrete-event-simulation",
+          "post:digital-twin-manufacturing"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q15",
+        "category": "post-title-fragment",
+        "query": "抓取检测",
+        "expect": [
+          "post:planar-grasp-detection-ggcnn-grconvnet"
+        ],
+        "before": {
+          "defaultRank": 3,
+          "viewportRank": 3,
+          "expandedRank": 3
+        },
+        "after": {
+          "defaultRank": 3,
+          "viewportRank": 3,
+          "expandedRank": 3
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q16",
+        "category": "zh-term",
+        "query": "具身智能",
+        "expect": [
+          "post:robotics-embodied-ai-panorama",
+          "post:embodied-ai-notes",
+          "post:world-models-and-world-action-models"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q17",
+        "category": "zh-term",
+        "query": "轨迹规划",
+        "expect": [
+          "post:arm-trajectory-planning"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q18",
+        "category": "zh-term",
+        "query": "力控",
+        "expect": [
+          "post:robot-operational-space-impedance-control",
+          "post:force-compliance-control"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q19",
+        "category": "zh-term",
+        "query": "生产调度",
+        "expect": [
+          "post:production-scheduling-resource-allocation"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q20",
+        "category": "zh-term",
+        "query": "相机标定",
+        "expect": [
+          "post:camera-model-calibration-geometry",
+          "post:industrial-machine-vision-calibration-inspection"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q21",
+        "category": "zh-term",
+        "query": "手眼标定",
+        "expect": [
+          "post:visual-grasping-graspnet-anygrasp-hand-eye",
+          "post:industrial-machine-vision-calibration-inspection",
+          "lab:hand-eye-calibration"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q22",
+        "category": "en-term",
+        "query": "Diffusion Policy",
+        "expect": [
+          "post:diffusion-policy-training",
+          "paper:pub-diffusion-policy-2023"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q23",
+        "category": "en-term",
+        "query": "MoveIt 2",
+        "expect": [
+          "post:moveit2-planning-scene-execution"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q24",
+        "category": "en-term",
+        "query": "Nav2",
+        "expect": [
+          "post:nav2-behavior-tree-navigation"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q25",
+        "category": "en-term",
+        "query": "Sim-to-Real",
+        "expect": [
+          "post:sim-to-real-randomization-system-identification"
+        ],
+        "before": {
+          "defaultRank": 4,
+          "viewportRank": 4,
+          "expandedRank": 4
+        },
+        "after": {
+          "defaultRank": 4,
+          "viewportRank": 4,
+          "expandedRank": 4
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q26",
+        "category": "abbrev",
+        "query": "ROS2",
+        "expect": [
+          "post:ros2-dds-qos-communication"
+        ],
+        "before": {
+          "defaultRank": 4,
+          "viewportRank": 4,
+          "expandedRank": 4
+        },
+        "after": {
+          "defaultRank": 4,
+          "viewportRank": 4,
+          "expandedRank": 4
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q27",
+        "category": "abbrev",
+        "query": "VLA",
+        "expect": [
+          "post:vla-evolution-rt1-to-pi07",
+          "post:vla-architecture-vision-llm-action-head",
+          "post:vla-pretraining-posttraining-finetuning",
+          "post:vla-model-intro"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q28",
+        "category": "abbrev",
+        "query": "MPC",
+        "expect": [
+          "post:robot-lqr-ilqr-ddp-mpc"
+        ],
+        "before": {
+          "defaultRank": 3,
+          "viewportRank": 3,
+          "expandedRank": 3
+        },
+        "after": {
+          "defaultRank": 3,
+          "viewportRank": 3,
+          "expandedRank": 3
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q29",
+        "category": "abbrev",
+        "query": "SLAM",
+        "expect": [
+          "post:slam-overview-filtering-to-graph",
+          "series:slam"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q30",
+        "category": "abbrev",
+        "query": "AGV",
+        "expect": [
+          "post:agv-amr-factory-logistics",
+          "lab:agv-scheduling"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q31",
+        "category": "abbrev",
+        "query": "OEE",
+        "expect": [
+          "lab:oee-analysis"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q32",
+        "category": "abbrev",
+        "query": "PLC",
+        "expect": [
+          "post:plc-state-machine-industrial-control"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q33",
+        "category": "abbrev",
+        "query": "RGV",
+        "expect": [
+          "lab:agv-scheduling",
+          "post:agv-amr-factory-logistics"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q34",
+        "category": "mixed",
+        "query": "ROS2 DDS QoS",
+        "expect": [
+          "post:ros2-dds-qos-communication"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q35",
+        "category": "mixed",
+        "query": "VLA 微调",
+        "expect": [
+          "post:vla-pretraining-posttraining-finetuning"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q36",
+        "category": "mixed",
+        "query": "AGV 调度",
+        "expect": [
+          "lab:agv-scheduling"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q37",
+        "category": "mixed",
+        "query": "SLAM 视觉惯性",
+        "expect": [
+          "post:orb-slam3-vins-mono-visual-inertial"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q38",
+        "category": "mixed",
+        "query": "离线 RL",
+        "expect": [
+          "post:iql-cql-offline-robot-rl"
+        ],
+        "before": {
+          "defaultRank": 4,
+          "viewportRank": 4,
+          "expandedRank": 4
+        },
+        "after": {
+          "defaultRank": 4,
+          "viewportRank": 4,
+          "expandedRank": 4
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q39",
+        "category": "paper-title",
+        "query": "ORB-SLAM3",
+        "expect": [
+          "paper:pub-orb-slam3-2020"
+        ],
+        "before": {
+          "defaultRank": 9,
+          "viewportRank": 0,
+          "expandedRank": 9
+        },
+        "after": {
+          "defaultRank": 9,
+          "viewportRank": 0,
+          "expandedRank": 9
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q40",
+        "category": "paper-title",
+        "query": "OpenVLA",
+        "expect": [
+          "paper:paper-74"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q41",
+        "category": "paper-title",
+        "query": "SmolVLA",
+        "expect": [
+          "paper:pub-smolvla-2025"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q42",
+        "category": "paper-title",
+        "query": "GraspNet-1Billion",
+        "expect": [
+          "paper:pub-graspnet-1b-2020"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q43",
+        "category": "paper-title",
+        "query": "VGGT-SLAM",
+        "expect": [
+          "paper:pub-vggt-slam-2025"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q44",
+        "category": "paper-title",
+        "query": "Diffusion Policy Visuomotor",
+        "expect": [
+          "paper:pub-diffusion-policy-2023"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q45",
+        "category": "series",
+        "query": "机器人与具身智能系列",
+        "expect": [
+          "series:embodied"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q46",
+        "category": "series",
+        "query": "SLAM 技术系列",
+        "expect": [
+          "series:slam"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q47",
+        "category": "series",
+        "query": "机器人软件工程与仿真系列",
+        "expect": [
+          "series:software"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q48",
+        "category": "series",
+        "query": "强化学习系列",
+        "expect": [
+          "series:rl"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q49",
+        "category": "series",
+        "query": "工业机器人与智能制造系列",
+        "expect": [
+          "series:industrial"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q50",
+        "category": "route",
+        "query": "路线 A",
+        "expect": [
+          "route:fundamentals"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q51",
+        "category": "route",
+        "query": "具身智能与机器人学习路线",
+        "expect": [
+          "route:embodied-learning"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q52",
+        "category": "route",
+        "query": "工业机器人与智能制造工程路线",
+        "expect": [
+          "route:industrial"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q53",
+        "category": "lab",
+        "query": "卡尔曼滤波",
+        "expect": [
+          "lab:kalman-filter"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q54",
+        "category": "lab",
+        "query": "OEE 实验室",
+        "expect": [
+          "lab:oee-analysis"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q55",
+        "category": "lab",
+        "query": "路径规划实验室",
+        "expect": [
+          "lab:path-planning"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q56",
+        "category": "lab",
+        "query": "运动轨迹规划实验室",
+        "expect": [
+          "lab:motion-profile"
+        ],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q57",
+        "category": "no-result",
+        "query": "量子退火芯片封装",
+        "expect": [],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      },
+      {
+        "id": "q58",
+        "category": "no-result",
+        "query": "母猪产后护理",
+        "expect": [],
+        "before": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "after": {
+          "defaultRank": 1,
+          "viewportRank": 1,
+          "expandedRank": 1
+        },
+        "keysSame": true
+      }
+    ]
+  },
+  "allNoRegression": true
+}

@@ -1,0 +1,134 @@
+﻿PASS A1.1 文章学习资源区已渲染且非隐藏  ({"exists":true,"hidden":false,"state":"ready","groups":[{"type":"papers","title":"📄 本文引用的论文 2 篇","hrefs":["#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990","#/papers?kind=paper&target=pub-wampler-dls-1986"],"titles":["Singularity analysis of closed-loop kinematic chains","Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods"],"text":"📄 本文引用的论文 2 篇\nSingularity analysis of closed-loop kinematic chains\n正文显式引用\nManipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods\n正文显式引用","details":0},{"type":"labs","title":"🧪 可配合学习的实验 1 个","hrefs":["#/lab/robot-2r"],"titles":["二连杆机器人运动学"],"text":"🧪 可配合学习的实验 1 个\n二连杆机器人运动学\n交互实验室 · 平面 2R 正逆运动学、肘上/肘下分支与工作空间边界","details":0},{"type":"series","title":"📚 所属技术系列","hrefs":["#/tech/series/motion"],"titles":["R4 · 机器人运动规划与控制系列"],"text":"📚 所属技术系列\n\nR4 · 机器人运动规划与控制系列\n技术系列导航","details":0},{"type":"routes","title":"🧭 学习路线 1 个阶段","hrefs":["#/tech/route/fundamentals"],"titles":["路线 A · 机器人基础与运动控制路线"],"text":"🧭 学习路线 1 个阶段\n路线 A · 机器人基础与运动控制路线\n阶段 1 · 空间描述与运动学\n阶段进度：已读 0 / 2 · 未开始","details":0}],"allHrefs":["#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990","#/papers?kind=paper&target=pub-wampler-dls-1986","#/lab/robot-2r","#/tech/series/motion","#/tech/route/fundamentals","#/tech"],"title":"🧭 学习资源"})
+PASS A1.2 四个语义分组齐备（论文/实验/系列/路线）  (papers,labs,series,routes)
+PASS A1.3 本文引用论文为两条且使用稳定论文深链  (#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990,#/papers?kind=paper&target=pub-wampler-dls-1986)
+PASS A1.4 实验室使用正文真实链接与稳定深链  (#/lab/robot-2r)
+PASS A1.5 系列入口使用技术导航稳定路由
+PASS A1.6 路线上下文包含实际阶段而非泛化归属  (🧭 学习路线 1 个阶段
+路线 A · 机器人基础与运动控制路线
+阶段 1 · 空间描述与运动学
+阶段进度：已读 0 / 2 · 未开始)
+PASS A1.7 每个分组都有内容，没有空白栏目
+PASS A1.8 区域内无重复链接
+PASS A1.9 学习资源链接均可解析为真实站内目标
+PASS A1.10 页面无运行时异常  ()
+PASS A2.1 多实验室文章保留总数并默认只展示前五项  (9/1)
+PASS A2.2 折叠区展开后剩余数量文案正确
+PASS A2.3 路线阶段上下文唯一（导览不重复占一条）  ({"type":"routes","title":"🧭 学习路线 1 个阶段","hrefs":["#/tech/route/embodied-learning"],"titles":["路线 B · 具身智能与机器人学习路线"],"text":"🧭 学习路线 1 个阶段\n路线 B · 具身智能与机器人学习路线\n阶段 1 · 具身智能全景与 VLA 架构\n阶段进度：已读 0 / 4 · 未开始","details":0})
+PASS A3.1 无显式关联文章隐藏学习资源区  ({"exists":true,"hidden":true,"state":"empty","groups":[],"allHrefs":[],"title":""})
+PASS A3.2 无关联时正文与相关阅读仍存在
+PASS B1.1 旧深链自动展开并同步 aria-expanded
+PASS B1.2 展开后按需渲染反向引用区  ({"cardExpanded":"true","regionExists":true,"regionHidden":false,"state":"ready","text":"🔗 引用该论文的站内文章 5 篇\n如何正确评价VLA：Benchmark、泛化与真实机器人验证\n索引记录\n机器人技术全景：从传统控制到具身智能\n正文显式引用\nVLA架构解析：视觉编码器、语言骨干与Action Head\n索引记录\nVLA模型技术演进：从RT-1到π₀.₇\n索引记录\nVLA模型入门：从RT-1到OpenVLA\n索引记录\n\n「索引记录」表示该关联来自构建索引，本次会话尚未核对正文。","hrefs":["#/post/evaluating-vla-benchmarks-generalization-real-robot","#/post/robotics-embodied-ai-panorama","#/post/vla-architecture-vision-llm-action-head","#/post/vla-evolution-rt1-to-pi07","#/post/vla-model-intro"],"insideCard":false,"anchorInsideCard":false,"pdf":{"href":"http://arxiv.org/abs/2406.09246","target":"_blank","rel":"noopener"}})
+PASS B1.3 引用数量与 5 篇文章一致  (🔗 引用该论文的站内文章 5 篇
+如何正确评价VLA：Benchmark、泛化与真实机器人验证
+索引记录
+机器人技术全景：从传统控制到具身智能
+正文显式引用
+)
+PASS B1.4 关联文章链接均为稳定文章深链  (#/post/evaluating-vla-benchmarks-generalization-real-robot,#/post/robotics-embodied-ai-panorama,#/post/vla-architecture-vision-llm-action-head,#/post/vla-evolution-rt1-to-pi07,#/post/vla-model-intro)
+PASS B1.5 反向区不是卡片内部交互元素（不产生嵌套按钮）
+PASS B1.6 外部 PDF 链接保持原有 target/rel  ({"href":"http://arxiv.org/abs/2406.09246","target":"_blank","rel":"noopener"})
+PASS B2.1 点击关联文章不会折叠父卡片
+PASS B3.1 Tab 可从卡片到达反向区文章链接
+PASS B4.1 收起后反向区隐藏且 aria-expanded=false
+PASS B4.2 重新展开后反向区恢复且无重复
+PASS B5.1 零引用论文显示索引记录 0 篇而非虚构关联  (🔗 站内学习入口
+
+索引记录 0 篇 · 当前索引中没有站内文章引用该论文。)
+PASS B6.1 搜索结果展开后反向区可用
+PASS B6.2 搜索无结果时反向区随旧卡片一起移除
+PASS B7.1 分类切换后展开论文反向区仍可用
+PASS C1.1 实验室页渲染相关理论与学习路线  ({"state":"ready","groups":[{"type":"theory","hrefs":["#/post/robot-inverse-kinematics-jacobian-singularity","#/post/robot-motion-planning-control-case","#/post/robot-motion-planning-control-panorama","#/post/robot-perception-manipulation-panorama","#/post/robot-policy-learning-roadmap","#/post/robot-software-engineering-panorama","#/post/robotics-embodied-ai-panorama","#/post/visual-grasping-graspnet-anygrasp-hand-eye"]},{"type":"routes","hrefs":["#/tech/route/fundamentals","#/tech/route/industrial"]}],"theory":["#/post/robot-inverse-kinematics-jacobian-singularity","#/post/robot-motion-planning-control-case","#/post/robot-motion-planning-control-panorama","#/post/robot-perception-manipulation-panorama","#/post/robot-policy-learning-roadmap","#/post/robot-software-engineering-panorama","#/post/robotics-embodied-ai-panorama","#/post/visual-grasping-graspnet-anygrasp-hand-eye"]})
+PASS C1.2 文章 → 实验室 → 文章双向闭环
+PASS C1.3 同一实验室可属于多条真实路线  (#/tech/route/fundamentals,#/tech/route/industrial)
+PASS C1.4 实验室学习区无重复目标
+PASS C2.1 手眼标定实验室显示真实理论文章
+PASS C2.2 无真实路线归属时不生成路线分组  (theory)
+PASS C3.1 九个实验室均能从正文找到相关理论  (robot-2r:8 pid-control:8 oee-analysis:3 spc-analysis:3 kalman-filter:8 path-planning:6 motion-profile:7 agv-scheduling:3 hand-eye-calibration:11)
+PASS D1.1 文章被删除后不再生成过期路线入口  ([])
+PASS D2.1 快速切换后旧文章学习区不残留在实验室页
+PASS D3.1 反向论文标题经过 HTML 转义  (<div class="paper-learning-inner"><h3 class="paper-learning-title">🔗 引用该论文的站内文章 <span class="paper-learning-count">1 篇<)
+PASS D3.3 同一 post 目标重复出现时只生成一条链接  (1)
+PASS D3.2 XSS 未执行
+PASS D4.1 索引 500 时正文正常、正文可验证入口仍在且明确标注降级  ({"body":true,"state":"degraded","groups":["papers","labs","series","routes"],"note":"关联索引暂不可用，仅显示正文中可验证的入口。"})
+PASS D4.2 索引 500 时论文卡片仍展开并显示明确降级
+PASS D5.1 旧索引无 labs 时文章仍从正文恢复实验室入口  ([{"type":"papers","title":"📄 本文引用的论文 2 篇","hrefs":["#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990","#/papers?kind=paper&target=pub-wampler-dls-1986"],"titles":["Singularity analysis of closed-loop kinematic chains","Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods"],"text":"📄 本文引用的论文 2 篇\nSingularity analysis of closed-loop kinematic chains\n正文显式引用\nManipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods\n正文显式引用","details":0},{"type":"labs","title":"🧪 可配合学习的实验 1 个","hrefs":["#/lab/robot-2r"],"titles":["二连杆机器人运动学"],"text":"🧪 可配合学习的实验 1 个\n二连杆机器人运动学\n交互实验室 · 平面 2R 正逆运动学、肘上/肘下分支与工作空间边界","details":0},{"type":"series","title":"📚 所属技术系列","hrefs":["#/tech/series/motion"],"titles":["R4 · 机器人运动规划与控制系列"],"text":"📚 所属技术系列\n\nR4 · 机器人运动规划与控制系列\n技术系列导航","details":0},{"type":"routes","title":"🧭 学习路线 1 个阶段","hrefs":["#/tech/route/fundamentals"],"titles":["路线 A · 机器人基础与运动控制路线"],"text":"🧭 学习路线 1 个阶段\n路线 A · 机器人基础与运动控制路线\n阶段 1 · 空间描述与运动学\n阶段进度：已读 0 / 2 · 未开始","details":0}])
+PASS D5.2 旧索引无 labs 时实验室显式降级而非确认空关联  ({"state":"degraded","hidden":false,"text":"🧭 学习导航\n\nEye-in-Hand / Eye-to-Hand、AX=XB 与可观测性\n\n理论学习索引未收录该实验室，无法确认相关理论文章。","theory":0,"routes":0})
+PASS D6.1 实验室页索引失败时展示降级提示且演示仍在
+PASS D6.2 降级文案明确说明缺失范围
+PASS D7.1 CACHE_VERSION 递增到本轮版本
+PASS D7.2 SW 仍预缓存 content-links.json
+PASS F1.1 旧 POSTS + 新索引：AGV 实验室不再输出两条失效文章链接  ({"state":"degraded","posts":78,"hrefs":["#/post/robotics-embodied-ai-panorama"],"dangling":[]})
+PASS F1.2 九个实验室在旧 POSTS 下都没有死链  ()
+PASS F1.3 索引收录但当前文章集没有目标时不冒充真实空态  (robot-2r:degraded pid-control:degraded oee-analysis:degraded spc-analysis:degraded kalman-filter:degraded path-planning:degraded motion-profile:degraded agv-scheduling:degraded hand-eye-calibration:degraded)
+PASS F1.4 旧 POSTS + 新索引不会安排刷新  (null)
+PASS F1.5 索引请求有界（含一次受控重取与版本探测）  (3 次)
+PASS F2.1 旧索引未收录新论文时显示无法确认而不是虚假零引用  (🔗 站内学习入口
+
+站内引用索引尚未覆盖该论文，无法确认是否存在站内引用；论文信息不受影响。)
+PASS F2.2 降级不影响论文卡片与 PDF 外链  ({"href":"https://doi.org/10.1016/0005-1098(84)90014-1","target":"_blank","rel":"noopener"})
+PASS F2.3 索引与当前文章集不一致时零引用标为无法确认  (🔗 站内学习入口
+
+站内引用索引尚未覆盖该论文，无法确认是否存在站内引用；论文信息不受影响。)
+PASS F2.4 有效索引下零引用仍为确认的真实零关联  (🔗 站内学习入口
+
+索引记录 0 篇 · 当前索引中没有站内文章引用该论文。)
+PASS F3.1 历史索引缺 labs 时实验室降级且演示不受影响  ({"state":"degraded","hidden":false,"text":"🧭 学习导航 Eye-in-Hand / Eye-to-Hand、AX=XB 与可观测性 理论学习索引未收录该实验室，无法确认相关理论文章。","theory":0,"demo":true})
+PASS F3.2 同版本缺 labs 时文章仍从正文恢复实验室入口  ([{"type":"papers","title":"📄 本文引用的论文 2 篇","hrefs":["#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990","#/papers?kind=paper&target=pub-wampler-dls-1986"],"titles":["Singularity analysis of closed-loop kinematic chains","Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods"],"text":"📄 本文引用的论文 2 篇\nSingularity analysis of closed-loop kinematic chains\n正文显式引用\nManipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods\n正文显式引用","details":0},{"type":"labs","title":"🧪 可配合学习的实验 1 个","hrefs":["#/lab/robot-2r"],"titles":["二连杆机器人运动学"],"text":"🧪 可配合学习的实验 1 个\n二连杆机器人运动学\n交互实验室 · 平面 2R 正逆运动学、肘上/肘下分支与工作空间边界","details":0},{"type":"series","title":"📚 所属技术系列","hrefs":["#/tech/series/motion"],"titles":["R4 · 机器人运动规划与控制系列"],"text":"📚 所属技术系列\n\nR4 · 机器人运动规划与控制系列\n技术系列导航","details":0},{"type":"routes","title":"🧭 学习路线 1 个阶段","hrefs":["#/tech/route/fundamentals"],"titles":["路线 A · 机器人基础与运动控制路线"],"text":"🧭 学习路线 1 个阶段\n路线 A · 机器人基础与运动控制路线\n阶段 1 · 空间描述与运动学\n阶段进度：已读 0 / 2 · 未开始","details":0}])
+PASS F4.1 旧索引多出的论文条目不被标注为正文显式引用  ({"state":"ready","hrefs":["#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990","#/papers?kind=paper&target=pub-wampler-dls-1986"],"metas":["正文显式引用","正文显式引用"],"body":["#/papers?kind=paper&target=pub-wampler-dls-1986","#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990"]})
+PASS F4.2 正文真实链接与索引一致时全部保留  (["#/papers?kind=paper&target=pub-gosselin-angeles-singularity-1990","#/papers?kind=paper&target=pub-wampler-dls-1986"])
+PASS F5.1 索引重取失败时实验室显式降级且演示仍在
+PASS F5.2 重取失败不产生未捕获异常  ()
+PASS F6.1 离线且索引已缓存时学习导航保持可用  ({"state":"ready","theory":8})
+PASS F7.1 删除当前文章后实验室理论入口同步消失且无残留死链  ({"before":["agv-amr-factory-logistics","production-scheduling-resource-allocation","robotics-embodied-ai-panorama"],"after":["production-scheduling-resource-allocation","robotics-embodied-ai-panorama"],"victim":"agv-amr-factory-logistics"})
+PASS G1.1 部分关联：AGV 保留 1 条有效链接且不隐藏  (["#/post/robotics-embodied-ai-panorama"])
+PASS G1.2 部分关联：明确说明被过滤的 2 条失效关联  (🧭 学习导航 有限载具池、站台互斥与调度策略对照 📚 相关理论 1 篇 机器人技术全景：从传统控制到具身智能 机器人与具身智能系列 🧭 学习路线 1 个阶段 路线 C · 工业机器人与智能制造工程路线 阶段 4 · 物流、调度与数字孪生 关联索引与当前文章版本不一致，部分相关理论文章可能未列出。 另有 2 条理论)
+PASS G2.1 版本一致但存在被过滤目标时同样降级，有效链接全部保留  (["#/post/agv-amr-factory-logistics","#/post/production-scheduling-resource-allocation","#/post/robotics-embodied-ai-panorama"])
+PASS G3.1 byTarget 缺失时返回无法确认而不是零引用  (🔗 站内学习入口
+
+站内引用索引尚未覆盖该论文，无法确认是否存在站内引用；论文信息不受影响。)
+PASS G4.1 byTarget 结构损坏时返回无法确认而不是零引用  (🔗 站内学习入口
+
+站内引用索引尚未覆盖该论文，无法确认是否存在站内引用；论文信息不受影响。)
+PASS G5.1 部分引用失效时保留 5 条有效链接并标记降级  (🔗 引用该论文的站内文章 5 篇
+如何正确评价VLA：Benchmark、泛化与真实机器人验证
+索引记录
+机器人技术全景：从传统控制到具身智能
+索引记录
+VLA架构解析：视觉编码器、语言骨干与Action Head
+索引记录
+VLA模型技术演进：从RT-1到π₀.₇
+索引记录
+)
+PASS G6.1 有效索引下引用完整时保持 ready 且无降级文案  (🔗 引用该论文的站内文章 5 篇
+如何正确评价VLA：Benchmark、泛化与真实机器人验证
+索引记录
+机器人技术全景：从传统控制到具身智能
+索引记录
+VLA架构解析：视觉编码器、语言骨干与Action Head
+索引记录
+VLA模型技)
+PASS H0.1 正文已核对的引用标记为正文显式引用  (🔗 引用该论文的站内文章 1 篇
+机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制
+正文显式引用)
+PASS H1.1 正文删除引用后论文反向区不再输出该文章  ({"papers":["pub-wampler-dls-1986"]})
+PASS H1.2 删除后明确说明按正文移除且不谎称 0 篇  (🔗 站内学习入口
+
+有 1 条索引引用与当前正文不一致，已按正文移除。 暂无法确认当前站内引用数量。)
+PASS H2.1 正文新增引用后论文页能找到该文章  (["#/post/robot-inverse-kinematics-jacobian-singularity"])
+PASS H2.2 新增引用标记正文显式引用并说明已按正文补充  (🔗 引用该论文的站内文章 1 篇
+机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制
+正文显式引用
+
+已按当前正文补充 1 条引用。)
+PASS H4.1 重新核对正文后旧新增引用被覆盖移除  (["pub-wampler-dls-1986","pub-gosselin-angeles-singularity-1990"])
+PASS H3.1 未核对正文的引用标注为索引记录  (索引记录,索引记录,索引记录,索引记录,索引记录)
+PASS H5.1 索引不可用时表述为无法确认，不冒充索引记录 0 篇  (站内引用索引暂不可用，无法确认引用文章；论文信息不受影响。)
+PASS E1.1 390px 文章学习区无横向溢出
+PASS E1.2 390px 实验室学习区无横向溢出
+PASS E1.3 移动端无运行时异常  ()
+PASS E2.1 深色主题学习资源可见且使用主题表面色  ({"theme":"dark","itemBg":"rgb(26, 29, 35)","itemBorder":"rgb(42, 46, 54)","visible":true})
+PASS E2.2 深色主题无运行时异常  ()
+PASS E3.1 学习关联不写入新的个人记录键  ({"keys":0,"km":0})
+PASS E4.1 全程无未捕获页面异常  ()
+
+PASS learning-connections: 88 passed, 0 failed

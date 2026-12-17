@@ -1,0 +1,4506 @@
+{
+  "phase": "baseline",
+  "repeat": 5,
+  "scenarios": {
+    "home": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 658,
+          "min": 652,
+          "max": 662,
+          "spread": 10,
+          "spreadPct": 1.52
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 20.31,
+          "min": 19.53,
+          "max": 20.45,
+          "spread": 0.92,
+          "spreadPct": 4.53
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 197.18,
+          "min": 194.75,
+          "max": 209.07,
+          "spread": 14.32,
+          "spreadPct": 7.26
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 11.31,
+          "min": 10.67,
+          "max": 15.29,
+          "spread": 4.62,
+          "spreadPct": 40.85
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 280.72,
+          "min": 275.49,
+          "max": 309.49,
+          "spread": 34,
+          "spreadPct": 12.11
+        },
+        "tbt": {
+          "n": 5,
+          "median": 104,
+          "min": 102,
+          "max": 113,
+          "spread": 11,
+          "spreadPct": 10.58
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 154,
+          "min": 152,
+          "max": 163,
+          "spread": 11,
+          "spreadPct": 7.14
+        },
+        "lcp": {
+          "n": 5,
+          "median": 292,
+          "min": 272,
+          "max": 316,
+          "spread": 44,
+          "spreadPct": 15.07
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 2498,
+          "min": 2498,
+          "max": 2498,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "renderHomeMs": {
+            "n": 25,
+            "median": 0.3,
+            "min": 0.2,
+            "max": 0.8,
+            "spread": 0.6,
+            "spreadPct": 200
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "home",
+          "wallMs": 661,
+          "metrics": {
+            "TaskDuration": 0.29,
+            "TaskDurationMs": 287.56,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.45,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 201.67,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 12.02,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 42,
+            "JSHeapUsedSize": 3772796,
+            "JSHeapUsedSizeDelta": 3155016,
+            "JSHeapTotalSize": 6438912,
+            "JSHeapTotalSizeDelta": 5128192,
+            "Nodes": 6368,
+            "NodesDelta": 6360,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 316,
+            "fcp": 260,
+            "firstCardAt": 103.2,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 156,
+            "tbt": 106,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 103.19999999925494,
+              "load": 244.69999999925494,
+              "responseEnd": 7.5
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 4365981,
+              "total": 7004029
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.3999999985098839,
+              0.30000000074505806,
+              0.6999999992549419,
+              0.30000000074505806,
+              0.30000000074505806
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 658,
+          "metrics": {
+            "TaskDuration": 0.31,
+            "TaskDurationMs": 309.49,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.31,
+            "LayoutDuration": 0.21,
+            "LayoutDurationMs": 209.07,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 15.29,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 47,
+            "JSHeapUsedSize": 3770624,
+            "JSHeapUsedSizeDelta": 3153768,
+            "JSHeapTotalSize": 6438912,
+            "JSHeapTotalSizeDelta": 5128192,
+            "Nodes": 6368,
+            "NodesDelta": 6360,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 292,
+            "fcp": 96,
+            "firstCardAt": 99.7,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 163,
+            "tbt": 113,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 99.80000000074506,
+              "load": 248.09999999776483,
+              "responseEnd": 4.199999999254942
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 4363809,
+              "total": 7004029
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.5,
+              0.3999999985098839,
+              0.8000000007450581,
+              0.30000000074505806,
+              0.30000000074505806
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 656,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 280.72,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.21,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 196.32,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.31,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 47,
+            "JSHeapUsedSize": 3769808,
+            "JSHeapUsedSizeDelta": 3152952,
+            "JSHeapTotalSize": 6701056,
+            "JSHeapTotalSizeDelta": 5390336,
+            "Nodes": 6368,
+            "NodesDelta": 6360,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 284,
+            "fcp": 96,
+            "firstCardAt": 100.9,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 152,
+            "tbt": 102,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 101,
+              "load": 238.80000000074506,
+              "responseEnd": 5.199999999254942
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 4362777,
+              "total": 7266173
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.30000000074505806,
+              0.3999999985098839,
+              0.5,
+              0.30000000074505806,
+              0.30000000074505806
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 652,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 275.49,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 19.53,
+            "LayoutDuration": 0.19,
+            "LayoutDurationMs": 194.75,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 10.67,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 47,
+            "JSHeapUsedSize": 3759948,
+            "JSHeapUsedSizeDelta": 3143092,
+            "JSHeapTotalSize": 6438912,
+            "JSHeapTotalSizeDelta": 5128192,
+            "Nodes": 6368,
+            "NodesDelta": 6360,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 272,
+            "fcp": 92,
+            "firstCardAt": 91.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 153,
+            "tbt": 103,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 91.29999999701977,
+              "load": 230.5,
+              "responseEnd": 2.899999998509884
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 4353133,
+              "total": 7004029
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.3999999985098839,
+              0.4000000022351742,
+              0.5999999977648258,
+              0.19999999925494194,
+              0.30000000074505806
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 662,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 279,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.41,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 197.18,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.14,
+            "LayoutCount": 5,
+            "RecalcStyleCount": 47,
+            "JSHeapUsedSize": 3772448,
+            "JSHeapUsedSizeDelta": 3155592,
+            "JSHeapTotalSize": 6438912,
+            "JSHeapTotalSizeDelta": 5128192,
+            "Nodes": 6368,
+            "NodesDelta": 6360,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 292,
+            "fcp": 104,
+            "firstCardAt": 107.8,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 154,
+            "tbt": 104,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 107.90000000223517,
+              "load": 246.70000000298023,
+              "responseEnd": 5.600000001490116
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 4365633,
+              "total": 7004029
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.3999999985098839,
+              0.30000000074505806,
+              0.8000000007450581,
+              0.30000000074505806,
+              0.29999999701976776
+            ]
+          },
+          "errors": []
+        }
+      ]
+    },
+    "search": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1214,
+          "min": 1195,
+          "max": 1239,
+          "spread": 44,
+          "spreadPct": 3.62
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 36.59,
+          "min": 33.11,
+          "max": 38.79,
+          "spread": 5.68,
+          "spreadPct": 15.52
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 261.29,
+          "min": 254.39,
+          "max": 272.61,
+          "spread": 18.22,
+          "spreadPct": 6.97
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 16.55,
+          "min": 14.12,
+          "max": 20.37,
+          "spread": 6.25,
+          "spreadPct": 37.76
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 473.36,
+          "min": 461.35,
+          "max": 518.81,
+          "spread": 57.46,
+          "spreadPct": 12.14
+        },
+        "tbt": {
+          "n": 5,
+          "median": 120,
+          "min": 113,
+          "max": 130,
+          "spread": 17,
+          "spreadPct": 14.17
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 154,
+          "min": 150,
+          "max": 171,
+          "spread": 21,
+          "spreadPct": 13.64
+        },
+        "lcp": {
+          "n": 5,
+          "median": 952,
+          "min": 948,
+          "max": 980,
+          "spread": 32,
+          "spreadPct": 3.36
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 488,
+          "min": 488,
+          "max": 488,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "inputToResultsMs": {
+            "n": 5,
+            "median": 283,
+            "min": 270,
+            "max": 303,
+            "spread": 33,
+            "spreadPct": 11.66
+          },
+          "queries": {
+            "SLAM": {
+              "computeMs": {
+                "n": 25,
+                "median": 2.2,
+                "min": 1.7,
+                "max": 2.8,
+                "spread": 1.1,
+                "spreadPct": 50
+              },
+              "htmlMs": {
+                "n": 15,
+                "median": 2.4,
+                "min": 2,
+                "max": 3.3,
+                "spread": 1.3,
+                "spreadPct": 54.17
+              },
+              "counts": {
+                "total": 26,
+                "post": 12,
+                "course": 3,
+                "paper": 11,
+                "material": 0,
+                "discovery": 1
+              },
+              "topIds": [
+                "slam-overview-filtering-to-graph",
+                "orb-slam3-vins-mono-visual-inertial",
+                "droid-slam-to-vggt-slam-learned-3d",
+                "visual-slam-frontend",
+                "deep-learning-in-slam"
+              ]
+            },
+            "机器人 控制": {
+              "computeMs": {
+                "n": 25,
+                "median": 3,
+                "min": 2.5,
+                "max": 4.3,
+                "spread": 1.8,
+                "spreadPct": 60
+              },
+              "htmlMs": {
+                "n": 15,
+                "median": 2.8,
+                "min": 2.4,
+                "max": 3.4,
+                "spread": 1,
+                "spreadPct": 35.71
+              },
+              "counts": {
+                "total": 75,
+                "post": 66,
+                "course": 8,
+                "paper": 1,
+                "material": 0,
+                "discovery": 5
+              },
+              "topIds": [
+                "robot-motion-planning-control-panorama",
+                "robot-motion-planning-control-case",
+                "robot-joint-servo-disturbance-compensation",
+                "robotics-embodied-ai-panorama",
+                "rl-robot-control"
+              ]
+            },
+            "VLA": {
+              "computeMs": {
+                "n": 25,
+                "median": 2,
+                "min": 1.6,
+                "max": 2.6,
+                "spread": 1,
+                "spreadPct": 50
+              },
+              "htmlMs": {
+                "n": 15,
+                "median": 2.1,
+                "min": 1.9,
+                "max": 2.7,
+                "spread": 0.8,
+                "spreadPct": 38.1
+              },
+              "counts": {
+                "total": 37,
+                "post": 24,
+                "course": 0,
+                "paper": 13,
+                "material": 0,
+                "discovery": 3
+              },
+              "topIds": [
+                "vla-evolution-rt1-to-pi07",
+                "vla-model-intro",
+                "vla-industrial-challenges",
+                "vla-pretraining-posttraining-finetuning",
+                "vla-architecture-vision-llm-action-head"
+              ]
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "search",
+          "wallMs": 1239,
+          "metrics": {
+            "TaskDuration": 0.46,
+            "TaskDurationMs": 462.22,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 33.11,
+            "LayoutDuration": 0.27,
+            "LayoutDurationMs": 270.19,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.12,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 76,
+            "JSHeapUsedSize": 8223364,
+            "JSHeapUsedSizeDelta": 7606508,
+            "JSHeapTotalSize": 15867904,
+            "JSHeapTotalSizeDelta": 14557184,
+            "Nodes": 7185,
+            "NodesDelta": 7177,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 980,
+            "fcp": 108,
+            "firstCardAt": 106.9,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 162,
+            "tbt": 123,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 107,
+              "load": 254.30000000074506,
+              "responseEnd": 7
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "heap": {
+              "used": 9484836,
+              "total": 17101260
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 303,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.300000000745058,
+                  1.8999999985098839,
+                  2,
+                  1.699999999254942,
+                  2.300000000745058
+                ],
+                "htmlMs": [
+                  2,
+                  2.100000001490116,
+                  2
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  3.5,
+                  2.800000000745058,
+                  3,
+                  2.5,
+                  2.599999997764826
+                ],
+                "htmlMs": [
+                  2.5,
+                  2.800000000745058,
+                  2.399999998509884
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  2.099999997764826,
+                  2,
+                  2,
+                  1.800000000745058,
+                  1.800000000745058
+                ],
+                "htmlMs": [
+                  1.8999999985098839,
+                  2.5,
+                  1.9000000022351742
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1214,
+          "metrics": {
+            "TaskDuration": 0.46,
+            "TaskDurationMs": 461.35,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 35.81,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 258.59,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.23,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 96,
+            "JSHeapUsedSize": 9093536,
+            "JSHeapUsedSizeDelta": 8476680,
+            "JSHeapTotalSize": 15867904,
+            "JSHeapTotalSizeDelta": 14557184,
+            "Nodes": 7185,
+            "NodesDelta": 7177,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 956,
+            "fcp": 104,
+            "firstCardAt": 106.5,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 154,
+            "tbt": 115,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 106.69999999925494,
+              "load": 245.69999999925494,
+              "responseEnd": 5.5
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "heap": {
+              "used": 10355360,
+              "total": 17101260
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 284,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.5,
+                  2.199999999254942,
+                  2,
+                  2.199999999254942,
+                  1.800000000745058
+                ],
+                "htmlMs": [
+                  2.199999999254942,
+                  2.199999999254942,
+                  2.5
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  3.5,
+                  3,
+                  3,
+                  2.800000000745058,
+                  2.5
+                ],
+                "htmlMs": [
+                  2.600000001490116,
+                  2.899999998509884,
+                  2.899999998509884
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  2.300000000745058,
+                  2.5,
+                  1.9000000022351742,
+                  1.8999999985098839,
+                  1.6000000014901161
+                ],
+                "htmlMs": [
+                  2.2999999970197678,
+                  2,
+                  2.100000001490116
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1195,
+          "metrics": {
+            "TaskDuration": 0.47,
+            "TaskDurationMs": 473.36,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 36.59,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 254.39,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 16.55,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 96,
+            "JSHeapUsedSize": 9262732,
+            "JSHeapUsedSizeDelta": 8645876,
+            "JSHeapTotalSize": 15867904,
+            "JSHeapTotalSizeDelta": 14557184,
+            "Nodes": 7185,
+            "NodesDelta": 7177,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 948,
+            "fcp": 100,
+            "firstCardAt": 100.8,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 150,
+            "tbt": 113,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 101,
+              "load": 236.60000000149012,
+              "responseEnd": 4.5
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "heap": {
+              "used": 10524340,
+              "total": 17101260
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 280,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.5,
+                  2.699999999254942,
+                  2.5,
+                  2.699999999254942,
+                  2.2000000029802322
+                ],
+                "htmlMs": [
+                  2.699999999254942,
+                  2.399999998509884,
+                  2.5
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  3.5,
+                  3,
+                  3,
+                  2.600000001490116,
+                  2.5
+                ],
+                "htmlMs": [
+                  2.699999999254942,
+                  2.899999998509884,
+                  2.600000001490116
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  2.199999999254942,
+                  2.600000001490116,
+                  2,
+                  1.800000000745058,
+                  1.7999999970197678
+                ],
+                "htmlMs": [
+                  2.300000000745058,
+                  2,
+                  2.100000001490116
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1214,
+          "metrics": {
+            "TaskDuration": 0.5,
+            "TaskDurationMs": 496.56,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 38.79,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 261.29,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 17.07,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 96,
+            "JSHeapUsedSize": 9095936,
+            "JSHeapUsedSizeDelta": 8479080,
+            "JSHeapTotalSize": 15605760,
+            "JSHeapTotalSizeDelta": 14295040,
+            "Nodes": 7185,
+            "NodesDelta": 7177,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 952,
+            "fcp": 104,
+            "firstCardAt": 106.3,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 151,
+            "tbt": 120,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 106.40000000223517,
+              "load": 243.19999999925494,
+              "responseEnd": 7.5
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "heap": {
+              "used": 10357760,
+              "total": 16839116
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 283,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.800000000745058,
+                  2.699999999254942,
+                  2.2000000029802322,
+                  2.699999999254942,
+                  1.8999999985098839
+                ],
+                "htmlMs": [
+                  2.400000002235174,
+                  2.399999998509884,
+                  2.800000000745058
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  4.300000000745058,
+                  3,
+                  3.100000001490116,
+                  2.599999997764826,
+                  2.7000000029802322
+                ],
+                "htmlMs": [
+                  2.699999999254942,
+                  2.899999998509884,
+                  2.400000002235174
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  2.2999999970197678,
+                  2.400000002235174,
+                  1.8999999985098839,
+                  1.800000000745058,
+                  1.8999999985098839
+                ],
+                "htmlMs": [
+                  2.5,
+                  2.100000001490116,
+                  2.100000001490116
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1216,
+          "metrics": {
+            "TaskDuration": 0.52,
+            "TaskDurationMs": 518.81,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 38.65,
+            "LayoutDuration": 0.27,
+            "LayoutDurationMs": 272.61,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 20.37,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 96,
+            "JSHeapUsedSize": 9197068,
+            "JSHeapUsedSizeDelta": 8580212,
+            "JSHeapTotalSize": 16130048,
+            "JSHeapTotalSizeDelta": 14819328,
+            "Nodes": 7185,
+            "NodesDelta": 7177,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 952,
+            "fcp": 96,
+            "firstCardAt": 98,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 171,
+            "tbt": 130,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 98.10000000149012,
+              "load": 254.40000000223517,
+              "responseEnd": 3.800000000745058
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "heap": {
+              "used": 10458936,
+              "total": 17363404
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 270,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.699999999254942,
+                  2.100000001490116,
+                  2.2999999970197678,
+                  2.2000000029802322,
+                  2.199999999254942
+                ],
+                "htmlMs": [
+                  2.5,
+                  2.399999998509884,
+                  3.300000000745058
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  3.899999998509884,
+                  4.300000000745058,
+                  4.099999997764826,
+                  2.900000002235174,
+                  3.5
+                ],
+                "htmlMs": [
+                  3,
+                  3.399999998509884,
+                  2.900000002235174
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  2.399999998509884,
+                  2.600000001490116,
+                  2.099999997764826,
+                  2.100000001490116,
+                  1.800000000745058
+                ],
+                "htmlMs": [
+                  2.699999999254942,
+                  2.300000000745058,
+                  2.099999997764826
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "post-switch": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1338,
+          "min": 1324,
+          "max": 1370,
+          "spread": 46,
+          "spreadPct": 3.44
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 40.79,
+          "min": 39.64,
+          "max": 44.99,
+          "spread": 5.35,
+          "spreadPct": 13.12
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 487.63,
+          "min": 477,
+          "max": 514.73,
+          "spread": 37.73,
+          "spreadPct": 7.74
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 24.95,
+          "min": 23.76,
+          "max": 26.78,
+          "spread": 3.02,
+          "spreadPct": 12.1
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 771.44,
+          "min": 760.09,
+          "max": 813.53,
+          "spread": 53.44,
+          "spreadPct": 6.93
+        },
+        "tbt": {
+          "n": 5,
+          "median": 210,
+          "min": 204,
+          "max": 231,
+          "spread": 27,
+          "spreadPct": 12.86
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 165,
+          "min": 161,
+          "max": 166,
+          "spread": 5,
+          "spreadPct": 3.03
+        },
+        "lcp": {
+          "n": 5,
+          "median": 1056,
+          "min": 1052,
+          "max": 1108,
+          "spread": 56,
+          "spreadPct": 5.3
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 975,
+          "min": 975,
+          "max": 975,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "longPostMs": {
+            "n": 5,
+            "median": 184.6,
+            "min": 181.1,
+            "max": 202.9,
+            "spread": 21.8,
+            "spreadPct": 11.81
+          },
+          "secondPostMs": {
+            "n": 5,
+            "median": 74.4,
+            "min": 73.4,
+            "max": 84,
+            "spread": 10.6,
+            "spreadPct": 14.25
+          },
+          "backLongMs": {
+            "n": 5,
+            "median": 31.3,
+            "min": 26.7,
+            "max": 33,
+            "spread": 6.3,
+            "spreadPct": 20.13
+          },
+          "postDom": {
+            "nodes": 975,
+            "tocLinks": 19,
+            "bodyChars": 8449,
+            "relatedFilled": true
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "post-switch",
+          "wallMs": 1347,
+          "metrics": {
+            "TaskDuration": 0.77,
+            "TaskDurationMs": 769.71,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 39.64,
+            "LayoutDuration": 0.49,
+            "LayoutDurationMs": 492.05,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 23.76,
+            "LayoutCount": 28,
+            "RecalcStyleCount": 120,
+            "JSHeapUsedSize": 10088168,
+            "JSHeapUsedSizeDelta": 9471312,
+            "JSHeapTotalSize": 17633280,
+            "JSHeapTotalSizeDelta": 16322560,
+            "Nodes": 17626,
+            "NodesDelta": 17618,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 1108,
+            "fcp": 96,
+            "firstCardAt": 96.3,
+            "firstArticleAt": 704.1,
+            "longTasks": 3,
+            "longTaskMax": 166,
+            "tbt": 216,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 96.5,
+              "load": 247.90000000223517,
+              "responseEnd": 3.600000001490116
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "heap": {
+              "used": 11452189,
+              "total": 18966657
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 190.2,
+              "wallMs": 327
+            },
+            "secondPost": {
+              "routeMs": 74.1,
+              "wallMs": 201
+            },
+            "backLong": {
+              "routeMs": 28.6,
+              "wallMs": 156
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1330,
+          "metrics": {
+            "TaskDuration": 0.76,
+            "TaskDurationMs": 760.09,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 40.25,
+            "LayoutDuration": 0.48,
+            "LayoutDurationMs": 477,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 24.26,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 127,
+            "JSHeapUsedSize": 10062264,
+            "JSHeapUsedSizeDelta": 9445408,
+            "JSHeapTotalSize": 17895424,
+            "JSHeapTotalSizeDelta": 16584704,
+            "Nodes": 17626,
+            "NodesDelta": 17618,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 1056,
+            "fcp": 96,
+            "firstCardAt": 96,
+            "firstArticleAt": 699.7,
+            "longTasks": 3,
+            "longTaskMax": 161,
+            "tbt": 204,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 96.10000000149012,
+              "load": 243.19999999925494,
+              "responseEnd": 4.300000000745058
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "heap": {
+              "used": 11425661,
+              "total": 19228801
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 184.6,
+              "wallMs": 313
+            },
+            "secondPost": {
+              "routeMs": 73.4,
+              "wallMs": 201
+            },
+            "backLong": {
+              "routeMs": 31.8,
+              "wallMs": 158
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1370,
+          "metrics": {
+            "TaskDuration": 0.81,
+            "TaskDurationMs": 813.53,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 44.99,
+            "LayoutDuration": 0.51,
+            "LayoutDurationMs": 514.73,
+            "RecalcStyleDuration": 0.03,
+            "RecalcStyleDurationMs": 26.78,
+            "LayoutCount": 27,
+            "RecalcStyleCount": 126,
+            "JSHeapUsedSize": 7648200,
+            "JSHeapUsedSizeDelta": 7031344,
+            "JSHeapTotalSize": 17371136,
+            "JSHeapTotalSizeDelta": 16060416,
+            "Nodes": 17625,
+            "NodesDelta": 17617,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 1096,
+            "fcp": 92,
+            "firstCardAt": 96,
+            "firstArticleAt": 694.5,
+            "longTasks": 3,
+            "longTaskMax": 163,
+            "tbt": 231,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 96.10000000149012,
+              "load": 243.90000000223517,
+              "responseEnd": 3
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "heap": {
+              "used": 9011592,
+              "total": 18704484
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 202.9,
+              "wallMs": 327
+            },
+            "secondPost": {
+              "routeMs": 84,
+              "wallMs": 232
+            },
+            "backLong": {
+              "routeMs": 26.7,
+              "wallMs": 157
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1338,
+          "metrics": {
+            "TaskDuration": 0.77,
+            "TaskDurationMs": 771.44,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 40.79,
+            "LayoutDuration": 0.49,
+            "LayoutDurationMs": 487.63,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 24.95,
+            "LayoutCount": 28,
+            "RecalcStyleCount": 128,
+            "JSHeapUsedSize": 7594584,
+            "JSHeapUsedSizeDelta": 6977728,
+            "JSHeapTotalSize": 17108992,
+            "JSHeapTotalSizeDelta": 15798272,
+            "Nodes": 17626,
+            "NodesDelta": 17618,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 1056,
+            "fcp": 96,
+            "firstCardAt": 99.9,
+            "firstArticleAt": 702.3,
+            "longTasks": 3,
+            "longTaskMax": 166,
+            "tbt": 210,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 100,
+              "load": 250.39999999850988,
+              "responseEnd": 3.699999999254942
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "heap": {
+              "used": 8958360,
+              "total": 18442340
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 184.4,
+              "wallMs": 311
+            },
+            "secondPost": {
+              "routeMs": 75.5,
+              "wallMs": 199
+            },
+            "backLong": {
+              "routeMs": 33,
+              "wallMs": 168
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1324,
+          "metrics": {
+            "TaskDuration": 0.77,
+            "TaskDurationMs": 772.29,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 42.76,
+            "LayoutDuration": 0.48,
+            "LayoutDurationMs": 480.31,
+            "RecalcStyleDuration": 0.03,
+            "RecalcStyleDurationMs": 26.54,
+            "LayoutCount": 28,
+            "RecalcStyleCount": 127,
+            "JSHeapUsedSize": 7650212,
+            "JSHeapUsedSizeDelta": 7033356,
+            "JSHeapTotalSize": 17895424,
+            "JSHeapTotalSizeDelta": 16584704,
+            "Nodes": 17626,
+            "NodesDelta": 17618,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 1052,
+            "fcp": 96,
+            "firstCardAt": 96.8,
+            "firstArticleAt": 692.7,
+            "longTasks": 3,
+            "longTaskMax": 165,
+            "tbt": 208,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 96.89999999850988,
+              "load": 247.09999999776483,
+              "responseEnd": 3.2999999970197678
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "heap": {
+              "used": 9014204,
+              "total": 19228772
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 181.1,
+              "wallMs": 314
+            },
+            "secondPost": {
+              "routeMs": 74.4,
+              "wallMs": 202
+            },
+            "backLong": {
+              "routeMs": 31.3,
+              "wallMs": 156
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "tech-nav": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 899,
+          "min": 879,
+          "max": 911,
+          "spread": 32,
+          "spreadPct": 3.56
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 21.8,
+          "min": 21.55,
+          "max": 23.35,
+          "spread": 1.8,
+          "spreadPct": 8.26
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 251.49,
+          "min": 237.39,
+          "max": 257.94,
+          "spread": 20.55,
+          "spreadPct": 8.17
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 18.21,
+          "min": 14.93,
+          "max": 21.9,
+          "spread": 6.97,
+          "spreadPct": 38.28
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 375.21,
+          "min": 347.45,
+          "max": 395.95,
+          "spread": 48.5,
+          "spreadPct": 12.93
+        },
+        "tbt": {
+          "n": 5,
+          "median": 112,
+          "min": 104,
+          "max": 116,
+          "spread": 12,
+          "spreadPct": 10.71
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 162,
+          "min": 151,
+          "max": 166,
+          "spread": 15,
+          "spreadPct": 9.26
+        },
+        "lcp": {
+          "n": 5,
+          "median": 296,
+          "min": 288,
+          "max": 304,
+          "spread": 16,
+          "spreadPct": 5.41
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 215,
+          "min": 215,
+          "max": 215,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 67.3,
+            "min": 59,
+            "max": 87.7,
+            "spread": 28.7,
+            "spreadPct": 42.64
+          },
+          "buildMs": {
+            "n": 15,
+            "median": 0.5,
+            "min": 0.3,
+            "max": 0.9,
+            "spread": 0.6,
+            "spreadPct": 120
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "tech-nav",
+          "wallMs": 879,
+          "metrics": {
+            "TaskDuration": 0.38,
+            "TaskDurationMs": 375.21,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 23.35,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 251.49,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 18.21,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 78,
+            "JSHeapUsedSize": 4137264,
+            "JSHeapUsedSizeDelta": 3520408,
+            "JSHeapTotalSize": 7147520,
+            "JSHeapTotalSizeDelta": 5836800,
+            "Nodes": 6621,
+            "NodesDelta": 6613,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 292,
+            "fcp": 96,
+            "firstCardAt": 98.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 162,
+            "tbt": 112,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 98.30000000074506,
+              "load": 245.19999999925494,
+              "responseEnd": 3.600000001490116
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "heap": {
+              "used": 5178199,
+              "total": 8159771
+            }
+          },
+          "extra": {
+            "routeMs": 63.4,
+            "wallMs": 66,
+            "tech": {
+              "buildMs": [
+                0.5,
+                0.5,
+                0.4000000022351742
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 904,
+          "metrics": {
+            "TaskDuration": 0.35,
+            "TaskDurationMs": 347.45,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.59,
+            "LayoutDuration": 0.24,
+            "LayoutDurationMs": 237.39,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 15.17,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 93,
+            "JSHeapUsedSize": 4151300,
+            "JSHeapUsedSizeDelta": 3534444,
+            "JSHeapTotalSize": 7147520,
+            "JSHeapTotalSizeDelta": 5836800,
+            "Nodes": 6621,
+            "NodesDelta": 6613,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 304,
+            "fcp": 116,
+            "firstCardAt": 118.4,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 154,
+            "tbt": 104,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 118.5,
+              "load": 258.30000000074506,
+              "responseEnd": 6.800000000745058
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "heap": {
+              "used": 5192263,
+              "total": 8159771
+            }
+          },
+          "extra": {
+            "routeMs": 70,
+            "wallMs": 73,
+            "tech": {
+              "buildMs": [
+                0.5,
+                0.5,
+                0.3999999985098839
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 911,
+          "metrics": {
+            "TaskDuration": 0.38,
+            "TaskDurationMs": 380.37,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.55,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 257.94,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 18.3,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 87,
+            "JSHeapUsedSize": 4156828,
+            "JSHeapUsedSizeDelta": 3539972,
+            "JSHeapTotalSize": 7147520,
+            "JSHeapTotalSizeDelta": 5836800,
+            "Nodes": 6621,
+            "NodesDelta": 6613,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 288,
+            "fcp": 100,
+            "firstCardAt": 103.5,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 151,
+            "tbt": 109,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 103.70000000298023,
+              "load": 241,
+              "responseEnd": 6.600000001490116
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "heap": {
+              "used": 5197587,
+              "total": 8159771
+            }
+          },
+          "extra": {
+            "routeMs": 87.7,
+            "wallMs": 93,
+            "tech": {
+              "buildMs": [
+                0.5999999977648258,
+                0.4000000022351742,
+                0.29999999701976776
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 899,
+          "metrics": {
+            "TaskDuration": 0.4,
+            "TaskDurationMs": 395.95,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 23.18,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 255.33,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 21.9,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 89,
+            "JSHeapUsedSize": 4166008,
+            "JSHeapUsedSizeDelta": 3549152,
+            "JSHeapTotalSize": 7147520,
+            "JSHeapTotalSizeDelta": 5836800,
+            "Nodes": 6621,
+            "NodesDelta": 6613,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 296,
+            "fcp": 96,
+            "firstCardAt": 99.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 166,
+            "tbt": 116,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 99.40000000223517,
+              "load": 250.5,
+              "responseEnd": 4.300000000745058
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "heap": {
+              "used": 5206943,
+              "total": 8159771
+            }
+          },
+          "extra": {
+            "routeMs": 67.3,
+            "wallMs": 70,
+            "tech": {
+              "buildMs": [
+                0.8999999985098839,
+                0.5,
+                0.4000000022351742
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 885,
+          "metrics": {
+            "TaskDuration": 0.36,
+            "TaskDurationMs": 363.97,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.8,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 247.34,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.93,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 88,
+            "JSHeapUsedSize": 4170116,
+            "JSHeapUsedSizeDelta": 3553260,
+            "JSHeapTotalSize": 7147520,
+            "JSHeapTotalSizeDelta": 5836800,
+            "Nodes": 6621,
+            "NodesDelta": 6613,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 300,
+            "fcp": 96,
+            "firstCardAt": 94.6,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 165,
+            "tbt": 115,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 94.70000000298023,
+              "load": 245.10000000149012,
+              "responseEnd": 3.5
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "heap": {
+              "used": 5211051,
+              "total": 8159771
+            }
+          },
+          "extra": {
+            "routeMs": 59,
+            "wallMs": 65,
+            "tech": {
+              "buildMs": [
+                0.5,
+                0.3999999985098839,
+                0.4000000022351742
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "graph": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1355,
+          "min": 1337,
+          "max": 1374,
+          "spread": 37,
+          "spreadPct": 2.73
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 39.48,
+          "min": 38.44,
+          "max": 44.85,
+          "spread": 6.41,
+          "spreadPct": 16.24
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 236.99,
+          "min": 234.54,
+          "max": 246.91,
+          "spread": 12.37,
+          "spreadPct": 5.22
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 22.73,
+          "min": 21.74,
+          "max": 26.32,
+          "spread": 4.58,
+          "spreadPct": 20.15
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 504.89,
+          "min": 487.23,
+          "max": 578.5,
+          "spread": 91.27,
+          "spreadPct": 18.08
+        },
+        "tbt": {
+          "n": 5,
+          "median": 153,
+          "min": 152,
+          "max": 155,
+          "spread": 3,
+          "spreadPct": 1.96
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 151,
+          "min": 150,
+          "max": 156,
+          "spread": 6,
+          "spreadPct": 3.97
+        },
+        "lcp": {
+          "n": 5,
+          "median": 288,
+          "min": 288,
+          "max": 296,
+          "spread": 8,
+          "spreadPct": 2.78
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 2501,
+          "min": 2501,
+          "max": 2501,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 176.1,
+            "min": 169.4,
+            "max": 192.6,
+            "spread": 23.2,
+            "spreadPct": 13.17
+          },
+          "selectMs": {
+            "n": 5,
+            "median": 9.9,
+            "min": 9,
+            "max": 11.4,
+            "spread": 2.4,
+            "spreadPct": 24.24
+          },
+          "oneHopMs": {
+            "n": 5,
+            "median": 1.2,
+            "min": 1.2,
+            "max": 1.8,
+            "spread": 0.6,
+            "spreadPct": 50
+          },
+          "filterMs": {
+            "n": 5,
+            "median": 0.1,
+            "min": 0.1,
+            "max": 0.2,
+            "spread": 0.1,
+            "spreadPct": 100
+          },
+          "searchMs": {
+            "n": 5,
+            "median": 0.1,
+            "min": 0.1,
+            "max": 0.2,
+            "spread": 0.1,
+            "spreadPct": 100
+          },
+          "zoomMs": {
+            "n": 5,
+            "median": 5.5,
+            "min": 5.1,
+            "max": 6.6,
+            "spread": 1.5,
+            "spreadPct": 27.27
+          },
+          "listMs": {
+            "n": 5,
+            "median": 7.6,
+            "min": 6.8,
+            "max": 10.4,
+            "spread": 3.6,
+            "spreadPct": 47.37
+          },
+          "perf": {
+            "modelMs": 92,
+            "layoutMs": 0,
+            "nodes": 447,
+            "edges": 2553,
+            "visibleEdges": 1207,
+            "loadMs": 135
+          },
+          "domNodes": 5573,
+          "exitCleanup": {
+            "graphRootGone": true,
+            "homeCards": 90
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "graph",
+          "wallMs": 1374,
+          "metrics": {
+            "TaskDuration": 0.58,
+            "TaskDurationMs": 578.5,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 44.85,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 246.91,
+            "RecalcStyleDuration": 0.03,
+            "RecalcStyleDurationMs": 26.32,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 103,
+            "JSHeapUsedSize": 7688268,
+            "JSHeapUsedSizeDelta": 7071412,
+            "JSHeapTotalSize": 17215488,
+            "JSHeapTotalSizeDelta": 15904768,
+            "Nodes": 29241,
+            "NodesDelta": 29233,
+            "JSEventListeners": 4680,
+            "JSEventListenersDelta": 4680,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 288,
+            "fcp": 104,
+            "firstCardAt": 103.9,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 151,
+            "tbt": 155,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 104.09999999776483,
+              "load": 240.39999999850988,
+              "responseEnd": 4.599999997764826
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 8938493,
+              "total": 18429753
+            }
+          },
+          "extra": {
+            "routeMs": 172.3,
+            "wallMs": 176,
+            "graph": {
+              "perf": {
+                "modelMs": 92,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 135
+              },
+              "domNodes": 5573,
+              "selectMs": 11.4,
+              "oneHopMs": 1.8,
+              "filterMs": 0.1,
+              "searchMs": 0.1,
+              "zoomMs": 6.6,
+              "listMs": 10.4,
+              "listCount": 5
+            },
+            "exitMs": 271,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1355,
+          "metrics": {
+            "TaskDuration": 0.51,
+            "TaskDurationMs": 505.87,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 40.87,
+            "LayoutDuration": 0.24,
+            "LayoutDurationMs": 244.44,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 22.72,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 107,
+            "JSHeapUsedSize": 9604516,
+            "JSHeapUsedSizeDelta": 8987660,
+            "JSHeapTotalSize": 16166912,
+            "JSHeapTotalSizeDelta": 14856192,
+            "Nodes": 29241,
+            "NodesDelta": 29233,
+            "JSEventListeners": 4680,
+            "JSEventListenersDelta": 4680,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 296,
+            "fcp": 108,
+            "firstCardAt": 108.3,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 156,
+            "tbt": 153,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 108.39999999850988,
+              "load": 249.89999999850988,
+              "responseEnd": 6.099999997764826
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 10848065,
+              "total": 17381177
+            }
+          },
+          "extra": {
+            "routeMs": 179,
+            "wallMs": 184,
+            "graph": {
+              "perf": {
+                "modelMs": 87,
+                "layoutMs": 1,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 127
+              },
+              "domNodes": 5573,
+              "selectMs": 10.5,
+              "oneHopMs": 1.6,
+              "filterMs": 0.2,
+              "searchMs": 0.2,
+              "zoomMs": 5.7,
+              "listMs": 7.6,
+              "listCount": 5
+            },
+            "exitMs": 265,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1345,
+          "metrics": {
+            "TaskDuration": 0.5,
+            "TaskDurationMs": 496.41,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 39.48,
+            "LayoutDuration": 0.23,
+            "LayoutDurationMs": 234.54,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 23,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 107,
+            "JSHeapUsedSize": 9600648,
+            "JSHeapUsedSizeDelta": 8983792,
+            "JSHeapTotalSize": 16429056,
+            "JSHeapTotalSizeDelta": 15118336,
+            "Nodes": 29241,
+            "NodesDelta": 29233,
+            "JSEventListeners": 4680,
+            "JSEventListenersDelta": 4680,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 288,
+            "fcp": 104,
+            "firstCardAt": 103.6,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 151,
+            "tbt": 153,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 103.79999999701977,
+              "load": 240.39999999850988,
+              "responseEnd": 6.599999997764826
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 10844197,
+              "total": 17643321
+            }
+          },
+          "extra": {
+            "routeMs": 176.1,
+            "wallMs": 180,
+            "graph": {
+              "perf": {
+                "modelMs": 91,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 131
+              },
+              "domNodes": 5573,
+              "selectMs": 9.9,
+              "oneHopMs": 1.2,
+              "filterMs": 0.1,
+              "searchMs": 0.1,
+              "zoomMs": 5.5,
+              "listMs": 7.4,
+              "listCount": 5
+            },
+            "exitMs": 263,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1361,
+          "metrics": {
+            "TaskDuration": 0.49,
+            "TaskDurationMs": 487.23,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 38.44,
+            "LayoutDuration": 0.24,
+            "LayoutDurationMs": 236.99,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 21.74,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 107,
+            "JSHeapUsedSize": 7720724,
+            "JSHeapUsedSizeDelta": 7103868,
+            "JSHeapTotalSize": 16429056,
+            "JSHeapTotalSizeDelta": 15118336,
+            "Nodes": 29241,
+            "NodesDelta": 29233,
+            "JSEventListeners": 4680,
+            "JSEventListenersDelta": 4680,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 292,
+            "fcp": 108,
+            "firstCardAt": 108.3,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 154,
+            "tbt": 152,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 108.39999999850988,
+              "load": 247.59999999776483,
+              "responseEnd": 7.899999998509884
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 8970949,
+              "total": 17643321
+            }
+          },
+          "extra": {
+            "routeMs": 192.6,
+            "wallMs": 198,
+            "graph": {
+              "perf": {
+                "modelMs": 87,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 126
+              },
+              "domNodes": 5573,
+              "selectMs": 9,
+              "oneHopMs": 1.2,
+              "filterMs": 0.1,
+              "searchMs": 0.2,
+              "zoomMs": 5.1,
+              "listMs": 6.8,
+              "listCount": 5
+            },
+            "exitMs": 265,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1337,
+          "metrics": {
+            "TaskDuration": 0.5,
+            "TaskDurationMs": 504.89,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 39.3,
+            "LayoutDuration": 0.24,
+            "LayoutDurationMs": 235.27,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 22.73,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 105,
+            "JSHeapUsedSize": 9553988,
+            "JSHeapUsedSizeDelta": 8937132,
+            "JSHeapTotalSize": 16429056,
+            "JSHeapTotalSizeDelta": 15118336,
+            "Nodes": 29241,
+            "NodesDelta": 29233,
+            "JSEventListeners": 4680,
+            "JSEventListenersDelta": 4680,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 288,
+            "fcp": 104,
+            "firstCardAt": 103.5,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 150,
+            "tbt": 155,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 103.59999999776483,
+              "load": 239.39999999850988,
+              "responseEnd": 6.399999998509884
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "heap": {
+              "used": 10804213,
+              "total": 17643321
+            }
+          },
+          "extra": {
+            "routeMs": 169.4,
+            "wallMs": 173,
+            "graph": {
+              "perf": {
+                "modelMs": 93,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 136
+              },
+              "domNodes": 5573,
+              "selectMs": 9.7,
+              "oneHopMs": 1.2,
+              "filterMs": 0.1,
+              "searchMs": 0.1,
+              "zoomMs": 5.4,
+              "listMs": 7.7,
+              "listCount": 5
+            },
+            "exitMs": 268,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "knowledge": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1146,
+          "min": 1126,
+          "max": 1247,
+          "spread": 121,
+          "spreadPct": 10.56
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 28.55,
+          "min": 27.37,
+          "max": 35.21,
+          "spread": 7.84,
+          "spreadPct": 27.46
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 259.22,
+          "min": 256.1,
+          "max": 274.08,
+          "spread": 17.98,
+          "spreadPct": 6.94
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 16.51,
+          "min": 15.78,
+          "max": 18.22,
+          "spread": 2.44,
+          "spreadPct": 14.78
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 399.87,
+          "min": 393.78,
+          "max": 445.97,
+          "spread": 52.19,
+          "spreadPct": 13.05
+        },
+        "tbt": {
+          "n": 5,
+          "median": 105,
+          "min": 102,
+          "max": 121,
+          "spread": 19,
+          "spreadPct": 18.1
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 155,
+          "min": 152,
+          "max": 171,
+          "spread": 19,
+          "spreadPct": 12.26
+        },
+        "lcp": {
+          "n": 5,
+          "median": 292,
+          "min": 284,
+          "max": 324,
+          "spread": 40,
+          "spreadPct": 13.7
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 219,
+          "min": 219,
+          "max": 219,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 66.1,
+            "min": 62.4,
+            "max": 73.8,
+            "spread": 11.4,
+            "spreadPct": 17.25
+          },
+          "seed": {
+            "ok": true,
+            "counts": {
+              "fav": 6,
+              "later": 0,
+              "reading": 4,
+              "done": 0,
+              "history": 12
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "knowledge",
+          "wallMs": 1247,
+          "metrics": {
+            "TaskDuration": 0.45,
+            "TaskDurationMs": 445.97,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 35.21,
+            "LayoutDuration": 0.27,
+            "LayoutDurationMs": 274.08,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 18.22,
+            "LayoutCount": 14,
+            "RecalcStyleCount": 119,
+            "JSHeapUsedSize": 3492436,
+            "JSHeapUsedSizeDelta": 2875580,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 8655,
+            "NodesDelta": 8647,
+            "JSEventListeners": 699,
+            "JSEventListenersDelta": 699,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 324,
+            "fcp": 120,
+            "firstCardAt": 123,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 171,
+            "tbt": 121,
+            "cls": 0.4141,
+            "nav": {
+              "dcl": 123.20000000298023,
+              "load": 278.30000000074506,
+              "responseEnd": 5.900000002235174
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "heap": {
+              "used": 4167915,
+              "total": 6483911
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 73.8,
+            "wallMs": 78,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1146,
+          "metrics": {
+            "TaskDuration": 0.4,
+            "TaskDurationMs": 395.96,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 28.55,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 256.1,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 15.78,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 103,
+            "JSHeapUsedSize": 3265768,
+            "JSHeapUsedSizeDelta": 2648912,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 7752,
+            "NodesDelta": 7744,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 284,
+            "fcp": 100,
+            "firstCardAt": 101.4,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 152,
+            "tbt": 102,
+            "cls": 0.4095,
+            "nav": {
+              "dcl": 101.5,
+              "load": 239.19999999925494,
+              "responseEnd": 5.900000002235174
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "heap": {
+              "used": 3942126,
+              "total": 6483906
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 66.1,
+            "wallMs": 67,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1126,
+          "metrics": {
+            "TaskDuration": 0.39,
+            "TaskDurationMs": 393.78,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 28.06,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 256.98,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 16.04,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 100,
+            "JSHeapUsedSize": 3265316,
+            "JSHeapUsedSizeDelta": 2648460,
+            "JSHeapTotalSize": 6098944,
+            "JSHeapTotalSizeDelta": 4788224,
+            "Nodes": 7752,
+            "NodesDelta": 7744,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 292,
+            "fcp": 108,
+            "firstCardAt": 105.5,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 152,
+            "tbt": 102,
+            "cls": 0.4141,
+            "nav": {
+              "dcl": 105.60000000149012,
+              "load": 243.80000000074506,
+              "responseEnd": 6.699999999254942
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "heap": {
+              "used": 3972815,
+              "total": 6777391
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 65.8,
+            "wallMs": 71,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1134,
+          "metrics": {
+            "TaskDuration": 0.4,
+            "TaskDurationMs": 399.87,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 27.37,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 259.22,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 16.51,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 107,
+            "JSHeapUsedSize": 3264780,
+            "JSHeapUsedSizeDelta": 2647924,
+            "JSHeapTotalSize": 6361088,
+            "JSHeapTotalSizeDelta": 5050368,
+            "Nodes": 7752,
+            "NodesDelta": 7744,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 292,
+            "fcp": 104,
+            "firstCardAt": 106.8,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 155,
+            "tbt": 105,
+            "cls": 0.4095,
+            "nav": {
+              "dcl": 106.89999999850988,
+              "load": 247.69999999925494,
+              "responseEnd": 9.5
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "heap": {
+              "used": 3972479,
+              "total": 7039535
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 62.4,
+            "wallMs": 64,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1219,
+          "metrics": {
+            "TaskDuration": 0.42,
+            "TaskDurationMs": 424.15,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 33.92,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 261.41,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 17.71,
+            "LayoutCount": 14,
+            "RecalcStyleCount": 123,
+            "JSHeapUsedSize": 3367776,
+            "JSHeapUsedSizeDelta": 2750920,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 8655,
+            "NodesDelta": 8647,
+            "JSEventListeners": 699,
+            "JSEventListenersDelta": 699,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 288,
+            "fcp": 104,
+            "firstCardAt": 103.2,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 156,
+            "tbt": 106,
+            "cls": 0.4141,
+            "nav": {
+              "dcl": 103.30000000074506,
+              "load": 245.30000000074506,
+              "responseEnd": 6.300000000745058
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "heap": {
+              "used": 4043967,
+              "total": 6483911
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 70,
+            "wallMs": 73,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "lab": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 922,
+          "min": 914,
+          "max": 944,
+          "spread": 30,
+          "spreadPct": 3.25
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 21.63,
+          "min": 21.19,
+          "max": 22.31,
+          "spread": 1.12,
+          "spreadPct": 5.18
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 249.67,
+          "min": 244.74,
+          "max": 258.24,
+          "spread": 13.5,
+          "spreadPct": 5.41
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 14.28,
+          "min": 13.83,
+          "max": 16.76,
+          "spread": 2.93,
+          "spreadPct": 20.52
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 353.5,
+          "min": 350.6,
+          "max": 372.35,
+          "spread": 21.75,
+          "spreadPct": 6.15
+        },
+        "tbt": {
+          "n": 5,
+          "median": 105,
+          "min": 101,
+          "max": 112,
+          "spread": 11,
+          "spreadPct": 10.48
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 155,
+          "min": 151,
+          "max": 162,
+          "spread": 11,
+          "spreadPct": 7.1
+        },
+        "lcp": {
+          "n": 5,
+          "median": 716,
+          "min": 708,
+          "max": 732,
+          "spread": 24,
+          "spreadPct": 3.35
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 201,
+          "min": 201,
+          "max": 201,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 50.2,
+            "min": 47.9,
+            "max": 51.2,
+            "spread": 3.3,
+            "spreadPct": 6.57
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "lab",
+          "wallMs": 921,
+          "metrics": {
+            "TaskDuration": 0.35,
+            "TaskDurationMs": 352.18,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.69,
+            "LayoutDuration": 0.24,
+            "LayoutDurationMs": 244.74,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.14,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 80,
+            "JSHeapUsedSize": 3424308,
+            "JSHeapUsedSizeDelta": 2807452,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 6626,
+            "NodesDelta": 6618,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 712,
+            "fcp": 100,
+            "firstCardAt": 103.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 151,
+            "tbt": 101,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 103.19999999925494,
+              "load": 239.80000000074506,
+              "responseEnd": 6.900000002235174
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "heap": {
+              "used": 4483272,
+              "total": 6866776
+            }
+          },
+          "extra": {
+            "routeMs": 48.2,
+            "wallMs": 58
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 944,
+          "metrics": {
+            "TaskDuration": 0.36,
+            "TaskDurationMs": 359,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.63,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 253.1,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.72,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 81,
+            "JSHeapUsedSize": 3421204,
+            "JSHeapUsedSizeDelta": 2804348,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 6626,
+            "NodesDelta": 6618,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 728,
+            "fcp": 104,
+            "firstCardAt": 104.9,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 157,
+            "tbt": 107,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 105,
+              "load": 247.29999999701977,
+              "responseEnd": 6.599999997764826
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "heap": {
+              "used": 4479980,
+              "total": 6866776
+            }
+          },
+          "extra": {
+            "routeMs": 51.2,
+            "wallMs": 63
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 937,
+          "metrics": {
+            "TaskDuration": 0.37,
+            "TaskDurationMs": 372.35,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.37,
+            "LayoutDuration": 0.26,
+            "LayoutDurationMs": 258.24,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 16.76,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 81,
+            "JSHeapUsedSize": 3390832,
+            "JSHeapUsedSizeDelta": 2773976,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 6626,
+            "NodesDelta": 6618,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 732,
+            "fcp": 108,
+            "firstCardAt": 108.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 162,
+            "tbt": 112,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 108.39999999850988,
+              "load": 256,
+              "responseEnd": 8
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "heap": {
+              "used": 4449484,
+              "total": 6866776
+            }
+          },
+          "extra": {
+            "routeMs": 50.2,
+            "wallMs": 58
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 914,
+          "metrics": {
+            "TaskDuration": 0.35,
+            "TaskDurationMs": 353.5,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.19,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 249.67,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 13.83,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 80,
+            "JSHeapUsedSize": 3431592,
+            "JSHeapUsedSizeDelta": 2814736,
+            "JSHeapTotalSize": 6098944,
+            "JSHeapTotalSizeDelta": 4788224,
+            "Nodes": 6626,
+            "NodesDelta": 6618,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 708,
+            "fcp": 100,
+            "firstCardAt": 100.7,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 155,
+            "tbt": 105,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 100.90000000223517,
+              "load": 241.5,
+              "responseEnd": 5
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "heap": {
+              "used": 4490420,
+              "total": 7128920
+            }
+          },
+          "extra": {
+            "routeMs": 50.4,
+            "wallMs": 55
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 922,
+          "metrics": {
+            "TaskDuration": 0.35,
+            "TaskDurationMs": 350.6,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 22.31,
+            "LayoutDuration": 0.25,
+            "LayoutDurationMs": 245.21,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.28,
+            "LayoutCount": 8,
+            "RecalcStyleCount": 80,
+            "JSHeapUsedSize": 3424244,
+            "JSHeapUsedSizeDelta": 2807388,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 6626,
+            "NodesDelta": 6618,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 716,
+            "fcp": 104,
+            "firstCardAt": 104.8,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 152,
+            "tbt": 102,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 104.89999999850988,
+              "load": 242.59999999776483,
+              "responseEnd": 6.299999997019768
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "heap": {
+              "used": 4483208,
+              "total": 6866776
+            }
+          },
+          "extra": {
+            "routeMs": 47.9,
+            "wallMs": 60
+          },
+          "errors": []
+        }
+      ]
+    }
+  },
+  "traceRuns": {
+    "home": {
+      "scenario": "home",
+      "wallMs": 680,
+      "trace": {
+        "mainThread": {
+          "pid": 31500,
+          "tid": 33052,
+          "events": 1490,
+          "busyMs": 330.36,
+          "wallMs": 680,
+          "networkWaitMs": 349.64
+        },
+        "jsParseCompile": 1.04,
+        "jsEvaluate": 21.53,
+        "styleRecalc": 18.79,
+        "layout": 222.7,
+        "paint": 13.8,
+        "parseHtml": 4.51,
+        "gc": 0.57,
+        "timerTask": 13.27,
+        "topEvents": [
+          {
+            "name": "RunTask",
+            "ms": 330.36
+          },
+          {
+            "name": "Layout",
+            "ms": 222.7
+          },
+          {
+            "name": "UpdateLayoutTree",
+            "ms": 18.79
+          },
+          {
+            "name": "EvaluateScript",
+            "ms": 12.54
+          },
+          {
+            "name": "Paint",
+            "ms": 9.7
+          },
+          {
+            "name": "RunMicrotasks",
+            "ms": 9.03
+          },
+          {
+            "name": "FireIdleCallback",
+            "ms": 7.84
+          },
+          {
+            "name": "FunctionCall",
+            "ms": 6.58
+          },
+          {
+            "name": "FireAnimationFrame",
+            "ms": 4.83
+          },
+          {
+            "name": "ParseHTML",
+            "ms": 4.51
+          },
+          {
+            "name": "PrePaint",
+            "ms": 3.94
+          },
+          {
+            "name": "DocumentLoader::CommitNavigation",
+            "ms": 2.75
+          },
+          {
+            "name": "DocumentLoader::StartLoadingResponse",
+            "ms": 2.15
+          },
+          {
+            "name": "DocumentLoader::CreateParserPostCommit",
+            "ms": 2.02
+          },
+          {
+            "name": "Commit",
+            "ms": 1.61
+          }
+        ]
+      },
+      "cpu": {
+        "totalMs": 673.03,
+        "byUrl": {
+          "(anonymous)": 650.53,
+          "": 0.53,
+          "js/data.js": 0.52,
+          "js/app.js": 20.74,
+          "js/knowledge.js": 0.72
+        },
+        "topFunctions": [
+          {
+            "fn": "(idle)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 367.97
+          },
+          {
+            "fn": "(program)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 280.9
+          },
+          {
+            "fn": "kmRefreshButtons",
+            "url": "js/app.js",
+            "line": 8450,
+            "ms": 5.11
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 159,
+            "ms": 3.88
+          },
+          {
+            "fn": "router",
+            "url": "js/app.js",
+            "line": 10335,
+            "ms": 2.75
+          },
+          {
+            "fn": "initTheme",
+            "url": "js/app.js",
+            "line": 11274,
+            "ms": 1.11
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 0,
+            "ms": 1.07
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8452,
+            "ms": 1.07
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 3507,
+            "ms": 0.95
+          },
+          {
+            "fn": "stateOf",
+            "url": "js/knowledge.js",
+            "line": 1754,
+            "ms": 0.64
+          },
+          {
+            "fn": "perfMark",
+            "url": "js/app.js",
+            "line": 243,
+            "ms": 0.61
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8474,
+            "ms": 0.61
+          },
+          {
+            "fn": "getAllPosts",
+            "url": "js/app.js",
+            "line": 155,
+            "ms": 0.57
+          },
+          {
+            "fn": "querySelectorAll",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 0.57
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 159,
+            "ms": 0.56
+          },
+          {
+            "fn": "getElementById",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 0.55
+          },
+          {
+            "fn": "renderHome",
+            "url": "js/app.js",
+            "line": 3472,
+            "ms": 0.55
+          },
+          {
+            "fn": "escapeHtml",
+            "url": "js/app.js",
+            "line": 248,
+            "ms": 0.54
+          },
+          {
+            "fn": "(garbage collector)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 0.54
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "",
+            "line": 116,
+            "ms": 0.53
+          },
+          {
+            "fn": "kmButtonHtml",
+            "url": "js/app.js",
+            "line": 8313,
+            "ms": 0.53
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/data.js",
+            "line": 0,
+            "ms": 0.52
+          },
+          {
+            "fn": "perfMark",
+            "url": "js/app.js",
+            "line": 243,
+            "ms": 0.35
+          },
+          {
+            "fn": "homeFillPersonal",
+            "url": "js/app.js",
+            "line": 3254,
+            "ms": 0.26
+          },
+          {
+            "fn": "kmParseHref",
+            "url": "js/app.js",
+            "line": 8344,
+            "ms": 0.23
+          }
+        ]
+      },
+      "coverage": {
+        "scripts": {
+          "js/data.js": {
+            "totalBytes": 28838,
+            "usedBytes": 28838,
+            "usedPct": 100
+          },
+          "js/user-posts.js": {
+            "totalBytes": 153,
+            "usedBytes": 153,
+            "usedPct": 100
+          },
+          "js/knowledge.js": {
+            "totalBytes": 73255,
+            "usedBytes": 73255,
+            "usedPct": 100
+          },
+          "js/app.js": {
+            "totalBytes": 449399,
+            "usedBytes": 449399,
+            "usedPct": 100
+          }
+        },
+        "totalBytes": 555712,
+        "usedBytes": 555712,
+        "usedPct": 100
+      },
+      "cssCoverage": {
+        "rules": 60,
+        "usedRules": 60,
+        "usedPct": 100,
+        "bytes": 10407,
+        "usedBytes": 10407,
+        "byteUsedPct": 100
+      },
+      "metrics": {
+        "TaskDuration": 0.3,
+        "TaskDurationMs": 300.84,
+        "ScriptDuration": 0.02,
+        "ScriptDurationMs": 17.76,
+        "LayoutDuration": 0.22,
+        "LayoutDurationMs": 216.15,
+        "RecalcStyleDuration": 0.02,
+        "RecalcStyleDurationMs": 18.49,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 44,
+        "JSHeapUsedSize": 1914164,
+        "JSHeapUsedSizeDelta": 1297100,
+        "JSHeapTotalSize": 4456448,
+        "JSHeapTotalSizeDelta": 3145728,
+        "Nodes": 6369,
+        "NodesDelta": 6361,
+        "JSEventListeners": 512,
+        "JSEventListenersDelta": 512,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "snapshot": {
+        "lcp": 312,
+        "fcp": 108,
+        "firstCardAt": 113,
+        "firstArticleAt": null,
+        "longTasks": 1,
+        "longTaskMax": 166,
+        "tbt": 116,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 113.09999999776483,
+          "load": 266.79999999701977,
+          "responseEnd": 4.699999999254942
+        },
+        "domNodes": 2498,
+        "appNodes": 2425,
+        "cards": 90,
+        "heap": {
+          "used": 2633291,
+          "total": 5021755
+        }
+      },
+      "errors": [],
+      "traceFile": "docs/maintenance/m4b2-runtime/traces/home.trace.json.gz",
+      "traceEventCount": 10124
+    },
+    "search": {
+      "scenario": "search",
+      "wallMs": 1282,
+      "trace": {
+        "mainThread": {
+          "pid": 8488,
+          "tid": 25580,
+          "events": 2650,
+          "busyMs": 446.98,
+          "wallMs": 1282,
+          "networkWaitMs": 835.02
+        },
+        "jsParseCompile": 1.27,
+        "jsEvaluate": 29.74,
+        "styleRecalc": 23.31,
+        "layout": 271.21,
+        "paint": 28.06,
+        "parseHtml": 5.07,
+        "gc": 2.3,
+        "timerTask": 20.27,
+        "topEvents": [
+          {
+            "name": "RunTask",
+            "ms": 446.98
+          },
+          {
+            "name": "Layout",
+            "ms": 271.21
+          },
+          {
+            "name": "EvaluateScript",
+            "ms": 24.03
+          },
+          {
+            "name": "UpdateLayoutTree",
+            "ms": 23.31
+          },
+          {
+            "name": "FunctionCall",
+            "ms": 21.48
+          },
+          {
+            "name": "Paint",
+            "ms": 16.48
+          },
+          {
+            "name": "TimerFire",
+            "ms": 12.01
+          },
+          {
+            "name": "Layerize",
+            "ms": 7.83
+          },
+          {
+            "name": "FireAnimationFrame",
+            "ms": 7.79
+          },
+          {
+            "name": "RunMicrotasks",
+            "ms": 5.75
+          },
+          {
+            "name": "PrePaint",
+            "ms": 5.31
+          },
+          {
+            "name": "ParseHTML",
+            "ms": 5.07
+          },
+          {
+            "name": "Commit",
+            "ms": 3.46
+          },
+          {
+            "name": "DocumentLoader::CommitNavigation",
+            "ms": 2.8
+          },
+          {
+            "name": "EventDispatch",
+            "ms": 2.26
+          }
+        ]
+      },
+      "cpu": {
+        "totalMs": 1273.29,
+        "byUrl": {
+          "(anonymous)": 1244.08,
+          "js/app.js": 26.16,
+          "js/knowledge.js": 1.14,
+          "js/search-discovery.js": 0.79,
+          "js/tech-navigation.js": 1.13
+        },
+        "topFunctions": [
+          {
+            "fn": "(idle)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 856.85
+          },
+          {
+            "fn": "(program)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 376.94
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 159,
+            "ms": 4.27
+          },
+          {
+            "fn": "router",
+            "url": "js/app.js",
+            "line": 10335,
+            "ms": 2.92
+          },
+          {
+            "fn": "(garbage collector)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 2.64
+          },
+          {
+            "fn": "query",
+            "url": "(anonymous)",
+            "line": 5815,
+            "ms": 1.86
+          },
+          {
+            "fn": "searchLowerText",
+            "url": "js/app.js",
+            "line": 426,
+            "ms": 1.68
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8474,
+            "ms": 1.67
+          },
+          {
+            "fn": "paintSearchResults",
+            "url": "js/app.js",
+            "line": 10918,
+            "ms": 1.59
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 0,
+            "ms": 1.1
+          },
+          {
+            "fn": "evaluate",
+            "url": "(anonymous)",
+            "line": 363,
+            "ms": 1.08
+          },
+          {
+            "fn": "papersDeepLink",
+            "url": "js/app.js",
+            "line": 5285,
+            "ms": 1.08
+          },
+          {
+            "fn": "initTheme",
+            "url": "js/app.js",
+            "line": 11274,
+            "ms": 1.06
+          },
+          {
+            "fn": "InjectedScript",
+            "url": "(anonymous)",
+            "line": 6968,
+            "ms": 1.01
+          },
+          {
+            "fn": "isURL",
+            "url": "(anonymous)",
+            "line": 49,
+            "ms": 0.72
+          },
+          {
+            "fn": "escapeHtml",
+            "url": "js/app.js",
+            "line": 248,
+            "ms": 0.62
+          },
+          {
+            "fn": "rememberEntryState",
+            "url": "js/app.js",
+            "line": 10904,
+            "ms": 0.58
+          },
+          {
+            "fn": "feed",
+            "url": "js/app.js",
+            "line": 3714,
+            "ms": 0.58
+          },
+          {
+            "fn": "getImplicitAriaRole",
+            "url": "(anonymous)",
+            "line": 3432,
+            "ms": 0.57
+          },
+          {
+            "fn": "selectText",
+            "url": "(anonymous)",
+            "line": 7689,
+            "ms": 0.57
+          },
+          {
+            "fn": "buildSeriesGroup",
+            "url": "js/tech-navigation.js",
+            "line": 448,
+            "ms": 0.57
+          },
+          {
+            "fn": "searchLowerText",
+            "url": "js/app.js",
+            "line": 426,
+            "ms": 0.57
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8378,
+            "ms": 0.57
+          },
+          {
+            "fn": "InjectedScript",
+            "url": "(anonymous)",
+            "line": 6968,
+            "ms": 0.56
+          },
+          {
+            "fn": "bindLiveSearch",
+            "url": "js/app.js",
+            "line": 676,
+            "ms": 0.55
+          }
+        ]
+      },
+      "coverage": {
+        "scripts": {
+          "js/data.js": {
+            "totalBytes": 28838,
+            "usedBytes": 28838,
+            "usedPct": 100
+          },
+          "js/user-posts.js": {
+            "totalBytes": 153,
+            "usedBytes": 153,
+            "usedPct": 100
+          },
+          "js/knowledge.js": {
+            "totalBytes": 73255,
+            "usedBytes": 73255,
+            "usedPct": 100
+          },
+          "js/app.js": {
+            "totalBytes": 449399,
+            "usedBytes": 449399,
+            "usedPct": 100
+          },
+          "js/tech-navigation.js": {
+            "totalBytes": 52224,
+            "usedBytes": 52224,
+            "usedPct": 100
+          },
+          "js/search-discovery.js": {
+            "totalBytes": 8784,
+            "usedBytes": 8784,
+            "usedPct": 100
+          },
+          "js/courses.js": {
+            "totalBytes": 8389,
+            "usedBytes": 8389,
+            "usedPct": 100
+          },
+          "js/course-notes.js": {
+            "totalBytes": 51075,
+            "usedBytes": 51075,
+            "usedPct": 100
+          },
+          "js/papers.js": {
+            "totalBytes": 149414,
+            "usedBytes": 149414,
+            "usedPct": 100
+          },
+          "js/note-slugs.js": {
+            "totalBytes": 699,
+            "usedBytes": 699,
+            "usedPct": 100
+          }
+        },
+        "totalBytes": 1500903,
+        "usedBytes": 1500903,
+        "usedPct": 100
+      },
+      "cssCoverage": {
+        "rules": 110,
+        "usedRules": 110,
+        "usedPct": 100,
+        "bytes": 18166,
+        "usedBytes": 18166,
+        "byteUsedPct": 100
+      },
+      "metrics": {
+        "TaskDuration": 0.41,
+        "TaskDurationMs": 412.17,
+        "ScriptDuration": 0.03,
+        "ScriptDurationMs": 33.92,
+        "LayoutDuration": 0.26,
+        "LayoutDurationMs": 264.77,
+        "RecalcStyleDuration": 0.02,
+        "RecalcStyleDurationMs": 23.12,
+        "LayoutCount": 8,
+        "RecalcStyleCount": 94,
+        "JSHeapUsedSize": 6607384,
+        "JSHeapUsedSizeDelta": 5990320,
+        "JSHeapTotalSize": 10887168,
+        "JSHeapTotalSizeDelta": 9576448,
+        "Nodes": 6475,
+        "NodesDelta": 6467,
+        "JSEventListeners": 550,
+        "JSEventListenersDelta": 550,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "snapshot": {
+        "lcp": 988,
+        "fcp": 104,
+        "firstCardAt": 112.2,
+        "firstArticleAt": null,
+        "longTasks": 2,
+        "longTaskMax": 159,
+        "tbt": 125,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 112.39999999850988,
+          "load": 259.69999999925494,
+          "responseEnd": 5.899999998509884
+        },
+        "domNodes": 488,
+        "appNodes": 409,
+        "cards": 7,
+        "heap": {
+          "used": 7863963,
+          "total": 12115511
+        }
+      },
+      "errors": [],
+      "traceFile": "docs/maintenance/m4b2-runtime/traces/search.trace.json.gz",
+      "traceEventCount": 14868
+    },
+    "graph": {
+      "scenario": "graph",
+      "wallMs": 1290,
+      "trace": {
+        "mainThread": {
+          "pid": 3648,
+          "tid": 33064,
+          "events": 6109,
+          "busyMs": 789.96,
+          "wallMs": 1290,
+          "networkWaitMs": 500.04
+        },
+        "jsParseCompile": 1.09,
+        "jsEvaluate": 215.05,
+        "styleRecalc": 67.29,
+        "layout": 239.51,
+        "paint": 18.17,
+        "parseHtml": 4.5,
+        "gc": 8.44,
+        "timerTask": 13.35,
+        "topEvents": [
+          {
+            "name": "RunTask",
+            "ms": 789.96
+          },
+          {
+            "name": "Layout",
+            "ms": 239.51
+          },
+          {
+            "name": "RunMicrotasks",
+            "ms": 191.03
+          },
+          {
+            "name": "EventDispatch",
+            "ms": 181.86
+          },
+          {
+            "name": "UpdateLayoutTree",
+            "ms": 67.29
+          },
+          {
+            "name": "EvaluateScript",
+            "ms": 24.05
+          },
+          {
+            "name": "Paint",
+            "ms": 12.37
+          },
+          {
+            "name": "FunctionCall",
+            "ms": 9.02
+          },
+          {
+            "name": "MinorGC",
+            "ms": 8.08
+          },
+          {
+            "name": "FireIdleCallback",
+            "ms": 7.76
+          },
+          {
+            "name": "V8.GC_SCAVENGER",
+            "ms": 5.49
+          },
+          {
+            "name": "V8.GC_SCAVENGER_SCAVENGE",
+            "ms": 5.04
+          },
+          {
+            "name": "FireAnimationFrame",
+            "ms": 4.99
+          },
+          {
+            "name": "PrePaint",
+            "ms": 4.5
+          },
+          {
+            "name": "ParseHTML",
+            "ms": 4.5
+          }
+        ]
+      },
+      "cpu": {
+        "totalMs": 1283.69,
+        "byUrl": {
+          "(anonymous)": 1094.99,
+          "js/app.js": 23.03,
+          "js/knowledge.js": 0.75,
+          "js/related.js": 151.4,
+          "js/knowledge-graph.js": 4.52,
+          "js/graph-demo.js": 9
+        },
+        "topFunctions": [
+          {
+            "fn": "(program)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 547.5
+          },
+          {
+            "fn": "(idle)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 519.29
+          },
+          {
+            "fn": "scorePair",
+            "url": "js/related.js",
+            "line": 235,
+            "ms": 44.08
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/related.js",
+            "line": 378,
+            "ms": 23.31
+          },
+          {
+            "fn": "hitInText",
+            "url": "js/related.js",
+            "line": 321,
+            "ms": 19.64
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/related.js",
+            "line": 285,
+            "ms": 12.79
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/related.js",
+            "line": 303,
+            "ms": 12.46
+          },
+          {
+            "fn": "(garbage collector)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 9.49
+          },
+          {
+            "fn": "recommend",
+            "url": "js/related.js",
+            "line": 368,
+            "ms": 7.78
+          },
+          {
+            "fn": "norm",
+            "url": "js/related.js",
+            "line": 74,
+            "ms": 5.71
+          },
+          {
+            "fn": "idf",
+            "url": "js/related.js",
+            "line": 217,
+            "ms": 5.63
+          },
+          {
+            "fn": "tagWeight",
+            "url": "js/related.js",
+            "line": 226,
+            "ms": 5.16
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/related.js",
+            "line": 251,
+            "ms": 4.85
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 159,
+            "ms": 3.66
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/related.js",
+            "line": 335,
+            "ms": 3.27
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8452,
+            "ms": 2.92
+          },
+          {
+            "fn": "kmRefreshButtons",
+            "url": "js/app.js",
+            "line": 8450,
+            "ms": 2.86
+          },
+          {
+            "fn": "svgEl",
+            "url": "js/graph-demo.js",
+            "line": 33,
+            "ms": 2.77
+          },
+          {
+            "fn": "router",
+            "url": "js/app.js",
+            "line": 10335,
+            "ms": 2.22
+          },
+          {
+            "fn": "RegExp: (^|[^a-z0-9])vla([^a-z0-9]|$)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 2.22
+          },
+          {
+            "fn": "query",
+            "url": "(anonymous)",
+            "line": 5815,
+            "ms": 2.22
+          },
+          {
+            "fn": "initTheme",
+            "url": "js/app.js",
+            "line": 11274,
+            "ms": 2.13
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8474,
+            "ms": 2.1
+          },
+          {
+            "fn": "svgEl",
+            "url": "js/graph-demo.js",
+            "line": 33,
+            "ms": 1.64
+          },
+          {
+            "fn": "el",
+            "url": "js/graph-demo.js",
+            "line": 27,
+            "ms": 1.19
+          }
+        ]
+      },
+      "coverage": {
+        "scripts": {
+          "js/data.js": {
+            "totalBytes": 28838,
+            "usedBytes": 28838,
+            "usedPct": 100
+          },
+          "js/user-posts.js": {
+            "totalBytes": 153,
+            "usedBytes": 153,
+            "usedPct": 100
+          },
+          "js/knowledge.js": {
+            "totalBytes": 73255,
+            "usedBytes": 73255,
+            "usedPct": 100
+          },
+          "js/app.js": {
+            "totalBytes": 449399,
+            "usedBytes": 449399,
+            "usedPct": 100
+          },
+          "js/knowledge-graph.js": {
+            "totalBytes": 9442,
+            "usedBytes": 9442,
+            "usedPct": 100
+          },
+          "js/related.js": {
+            "totalBytes": 15518,
+            "usedBytes": 15518,
+            "usedPct": 100
+          },
+          "js/graph-demo.js": {
+            "totalBytes": 21192,
+            "usedBytes": 21192,
+            "usedPct": 100
+          }
+        },
+        "totalBytes": 1274305,
+        "usedBytes": 1274305,
+        "usedPct": 100
+      },
+      "cssCoverage": {
+        "rules": 97,
+        "usedRules": 97,
+        "usedPct": 100,
+        "bytes": 13825,
+        "usedBytes": 13825,
+        "byteUsedPct": 100
+      },
+      "metrics": {
+        "TaskDuration": 0.76,
+        "TaskDurationMs": 756.26,
+        "ScriptDuration": 0.02,
+        "ScriptDurationMs": 20.92,
+        "LayoutDuration": 0.23,
+        "LayoutDurationMs": 233.4,
+        "RecalcStyleDuration": 0.07,
+        "RecalcStyleDurationMs": 67.05,
+        "LayoutCount": 7,
+        "RecalcStyleCount": 49,
+        "JSHeapUsedSize": 6175912,
+        "JSHeapUsedSizeDelta": 5558848,
+        "JSHeapTotalSize": 15867904,
+        "JSHeapTotalSizeDelta": 14557184,
+        "Nodes": 14982,
+        "NodesDelta": 14974,
+        "JSEventListeners": 2353,
+        "JSEventListenersDelta": 2353,
+        "Documents": 8,
+        "DocumentsDelta": 6
+      },
+      "snapshot": {
+        "lcp": 312,
+        "fcp": 104,
+        "firstCardAt": 110,
+        "firstArticleAt": null,
+        "longTasks": 3,
+        "longTaskMax": 181,
+        "tbt": 258,
+        "cls": 0.8226,
+        "nav": {
+          "dcl": 110,
+          "load": 265.1000000014901,
+          "responseEnd": 4.600000001490116
+        },
+        "domNodes": 5652,
+        "appNodes": 5576,
+        "cards": 0,
+        "heap": {
+          "used": 7336813,
+          "total": 17000225
+        }
+      },
+      "errors": [],
+      "traceFile": "docs/maintenance/m4b2-runtime/traces/graph.trace.json.gz",
+      "traceEventCount": 23767
+    }
+  },
+  "meta": {
+    "phase": "baseline",
+    "startedAt": "2026-12-17T01:31:22.335Z",
+    "browser": "158.0.8127.108",
+    "channel": "chrome",
+    "node": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64",
+    "root": "D:\\workfunny\\blog",
+    "serviceWorkers": "blocked",
+    "viewport": "1440x900"
+  },
+  "finishedAt": "2026-12-17T01:32:08.744Z"
+}

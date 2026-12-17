@@ -153,11 +153,64 @@ function renderMarkdown(src) {
   return html;
 }
 
+let _allPostsCache = { sig: '', list: [], byId: new Map() };
+
+function _allPostsSignature() {
+  const posts = (typeof POSTS !== 'undefined' && Array.isArray(POSTS)) ? POSTS : [];
+  const user = (typeof USER_POSTS !== 'undefined' && Array.isArray(USER_POSTS)) ? USER_POSTS : [];
+  let h = 2166136261;
+  const add = function (s) {
+    if (s == null) { h = Math.imul(h, 16777619); return; }
+    if (typeof s !== 'string') s = String(s);
+    h = Math.imul(h ^ s.length, 16777619);
+    if (s.length) {
+      h = Math.imul(h ^ s.charCodeAt(0), 16777619);
+      h = Math.imul(h ^ s.charCodeAt(s.length >> 1), 16777619);
+      h = Math.imul(h ^ s.charCodeAt(s.length - 1), 16777619);
+    }
+  };
+  h = Math.imul(h ^ posts.length, 16777619);
+  for (let i = 0; i < posts.length; i++) {
+    const p = posts[i] || {};
+    add(p.id); add(p.date); add(p.title); add(p.excerpt);
+    h = Math.imul(h ^ (Number(p.readingMinutes) || 0), 16777619);
+    const tags = p.tags;
+    if (Array.isArray(tags)) { h = Math.imul(h ^ tags.length, 16777619); for (let j = 0; j < tags.length; j++) add(tags[j]); }
+  }
+  h = Math.imul(h ^ user.length, 16777619);
+  for (let i = 0; i < user.length; i++) {
+    const p = user[i] || {};
+    add(p.id); add(p.date); add(p.title); add(p.excerpt);
+    h = Math.imul(h ^ (Number(p.readingMinutes) || 0), 16777619);
+    const tags = p.tags;
+    if (Array.isArray(tags)) { h = Math.imul(h ^ tags.length, 16777619); for (let j = 0; j < tags.length; j++) add(tags[j]); }
+    const c = p.content;
+    h = Math.imul(h ^ (c ? (typeof c === 'string' ? c.length : String(c).length) : 0), 16777619);
+    add(p.updatedAt);
+  }
+  return posts.length + ':' + user.length + ':' + (h >>> 0).toString(36);
+}
+
 function getAllPosts() {
-  // 统一按日期倒序（稳定排序：同日保持数据源原顺序），
-  // 使首页 / 标签页 / 搜索结果与归档、上下篇、RSS 使用同一套顺序
-  const all = (typeof USER_POSTS !== 'undefined') ? POSTS.concat(USER_POSTS) : POSTS.slice();
-  return all.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const sig = _allPostsSignature();
+  if (_allPostsCache.sig !== sig) {
+    const base = (typeof POSTS !== 'undefined' && Array.isArray(POSTS)) ? POSTS : [];
+    const user = (typeof USER_POSTS !== 'undefined' && Array.isArray(USER_POSTS)) ? USER_POSTS : [];
+    const all = user.length ? base.concat(user) : base.slice();
+    all.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const byId = new Map();
+    for (let i = 0; i < all.length; i++) {
+      const p = all[i];
+      if (p && p.id && !byId.has(p.id)) byId.set(p.id, p);
+    }
+    _allPostsCache = { sig: sig, list: all, byId: byId };
+  }
+  return _allPostsCache.list.slice();
+}
+
+function getAllPostById(id) {
+  getAllPosts();
+  return _allPostsCache.byId.get(id) || null;
 }
 
 const MONTH_NAMES = ['一月', '二月', '三月', '四月', '五月', '六月',
@@ -320,7 +373,7 @@ function setCanonical(path) {
 function updateMetaForRoute(hash) {
   if (hash.indexOf('/post/') === 0) {
     const id = hash.slice(6);
-    const post = getAllPosts().find(p => p.id === id);
+    const post = getAllPostById(id);
     if (post) {
       setMeta(post.title, getExcerpt(post));
       // Batch M2-A：只有已生成静态页的文章才声明静态 canonical；
@@ -2014,7 +2067,7 @@ function learningLabView(idx, navReady, slug) {
 function learningResourcesPaintPost(slot) {
   if (!slot || !slot.isConnected) return;
   const postId = slot.getAttribute('data-learning-post') || '';
-  const post = getAllPosts().find(function (p) { return p.id === postId; });
+  const post = getAllPostById(postId);
   if (!post) { slot.hidden = true; return; }
   const token = _routeToken;
   const bodyEl = document.querySelector('.article-detail-body');
@@ -3470,6 +3523,50 @@ document.addEventListener('keydown', function (e) {
 // Page Renderers
 // ============================================
 
+const _homeCardCache = new Map();
+const HOME_CARD_CACHE_MAX = 800;
+
+function homeCardHtml(post) {
+  const excerpt = getExcerpt(post);
+  const tags = post.tags || [];
+  const minutes = postMinutes(post);
+  const sig = String(post.id || '') + '\u0001' + String(post.title || '') + '\u0001' +
+    String(post.date || '') + '\u0001' + minutes + '\u0001' + excerpt + '\u0001' + tags.join(',');
+  const cached = _homeCardCache.get(post.id);
+  if (cached && cached.sig === sig) return cached.html;
+  const html = `
+    <article class="article-card" data-href="#/post/${post.id}" tabindex="0" onclick="location.hash = '#/post/${post.id}'">
+      <h2 class="article-card-title">
+        <a href="#/post/${post.id}">${escapeHtml(post.title)}</a>
+      </h2>
+      <p class="article-card-excerpt">${escapeHtml(excerpt)}</p>
+      <div class="article-card-meta">
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          ${formatDate(post.date)}
+        </span>
+        <span class="meta-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          ${minutes} 分钟阅读
+        </span>
+        <div class="article-card-tags">
+          ${tags.map(t => `<span class="tag" onclick="event.stopPropagation(); location.hash='#/tags/${jsInline(t)}'">${escapeHtml(t)}</span>`).join('')}
+        </div>
+      </div>
+    </article>
+  `;
+  if (_homeCardCache.size >= HOME_CARD_CACHE_MAX && !_homeCardCache.has(post.id)) {
+    const oldest = _homeCardCache.keys().next().value;
+    _homeCardCache.delete(oldest);
+  }
+  _homeCardCache.set(post.id, { sig: sig, html: html });
+  return html;
+}
+
 function renderHome() {
   if (searchQuery.trim()) {
     return renderGlobalSearch(searchQuery.trim());
@@ -3505,31 +3602,7 @@ function renderHome() {
     <div class="home-prefs" id="homePrefsPanel" hidden aria-label="首页个人模块设置"></div>
   `;
 
-  const cards = filtered.map(post => `
-    <article class="article-card" data-href="#/post/${post.id}" tabindex="0" onclick="location.hash = '#/post/${post.id}'">
-      <h2 class="article-card-title">
-        <a href="#/post/${post.id}">${escapeHtml(post.title)}</a>
-      </h2>
-      <p class="article-card-excerpt">${escapeHtml(getExcerpt(post))}</p>
-      <div class="article-card-meta">
-        <span class="meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-          ${formatDate(post.date)}
-        </span>
-        <span class="meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-          </svg>
-          ${postMinutes(post)} 分钟阅读
-        </span>
-        <div class="article-card-tags">
-          ${post.tags.map(t => `<span class="tag" onclick="event.stopPropagation(); location.hash='#/tags/${jsInline(t)}'">${escapeHtml(t)}</span>`).join('')}
-        </div>
-      </div>
-    </article>
-  `).join('');
+  const cards = filtered.map(homeCardHtml).join('');
 
   // 个人模块容器：同步输出的只是占位，异步填充；任何失败都不影响文章列表。
   // 位置放在文章列表之后：文章内容优先可见，且不改变既有首页选择器契约
@@ -3550,8 +3623,7 @@ function renderHome() {
 const SEARCH_TYPE_ORDER = { post: 0, series: 1, route: 2, lab: 3, course: 4, paper: 5, material: 6 };
 
 // 普通字段：完整串命中 > 受控别名等价串 > 多词 AND（literal / alias）> 相关概念（只补召回）> 无命中
-function matchSearchField(obj, field, q) {
-  const lower = searchLowerText(obj, field);
+function matchSearchFieldText(lower, q) {
   if (!lower || !q.raw) return { count: 0 };
   const count = countSearchHits(lower, q.raw);
   if (count) return { count: count };
@@ -3568,11 +3640,15 @@ function matchSearchField(obj, field, q) {
   return { count: 0 };
 }
 
+function matchSearchField(obj, field, q) {
+  return matchSearchFieldText(searchLowerText(obj, field), q);
+}
+
 // 标题：完整匹配 > 前缀匹配 > 部分匹配
 // 别名只参与前缀 / 部分匹配，永远不会产生 TITLE_EXACT，精确标题契约不受影响。
 // 相关概念（AGV↔RGV、IQL↔CQL）不参与标题匹配，只能通过字段级 related 命中补充召回。
-function matchSearchTitle(obj, field, q) {
-  const title = searchLowerText(obj, field).trim();
+function matchSearchTitleText(titleLower, q) {
+  const title = String(titleLower == null ? '' : titleLower).trim();
   if (!title || !q.raw) return { rank: 0, count: 0 };
   if (title === q.raw) return { rank: SEARCH_RANK.TITLE_EXACT, count: 1 };
   if (title.indexOf(q.raw) === 0) return { rank: SEARCH_RANK.TITLE_PREFIX, count: 1 };
@@ -3595,22 +3671,27 @@ function matchSearchTitle(obj, field, q) {
   return { rank: 0, count: 0 };
 }
 
+function matchSearchTitle(obj, field, q) {
+  return matchSearchTitleText(searchLowerText(obj, field), q);
+}
+
 // spec.fields: [{obj, field, level: title|meta|desc|body, label}]
 function buildSearchResult(type, spec, q) {
   let rank = 0, bonus = 0;
   let titleRank = 0, titleLiteral = false;   // 最高标题等级只与它自己的来源绑定
-  const matched = [];
-  const aliasFields = [];        // 通过严格等价写法命中的字段（保留来源，不再冒充字面命中）
-  const relatedFields = [];      // 通过相关概念补充召回的字段
-  const fieldTexts = [];
-  const hits = Object.create(null);
-  spec.fields.forEach(function (f) {
+  let matched = null, aliasFields = null, relatedFields = null, hits = null;
+  const multi = q.tokens.length > 1;
+  const fieldTexts = multi ? [] : null;
+  const fields = spec.fields;
+  for (let fi = 0; fi < fields.length; fi++) {
+    const f = fields[fi];
     const text = searchLowerText(f.obj, f.field);
-    fieldTexts.push(text);
+    if (multi) fieldTexts.push(text);
     const m = (f.level === 'title')
-      ? matchSearchTitle(f.obj, f.field, q)
-      : matchSearchField(f.obj, f.field, q);
-    if (!m || !m.count) return;
+      ? matchSearchTitleText(text, q)
+      : matchSearchFieldText(text, q);
+    if (!m || !m.count) continue;
+    if (!matched) { matched = []; aliasFields = []; relatedFields = []; hits = Object.create(null); }
     matched.push(f.label);
     hits[f.label] = m.count;
     if (m.related) relatedFields.push(f.label);
@@ -3638,14 +3719,15 @@ function buildSearchResult(type, spec, q) {
         bonus += cfg.base + Math.min(m.count, SEARCH_HIT_CAP) * cfg.step;
       }
     }
-  });
+  }
 
   // D6：跨字段概念覆盖独立于单字段命中计算，不会因为已经存在 related 命中而被跳过。
   // 只有每个 token 都由 literal / 严格等价写法覆盖，且来自至少两个字段，才算完整覆盖。
-  const evidence = q.tokens.length > 1 ? searchTokenEvidence(fieldTexts, q) : null;
+  const evidence = multi ? searchTokenEvidence(fieldTexts, q) : null;
   const coverageCross = !!(evidence && evidence.ok && evidence.coverage);
-  if (!matched.length && evidence && evidence.ok) {
+  if (!matched && evidence && evidence.ok) {
     // 关键词分散在不同字段也算命中（最低优先级）；别名/相关概念命中不加分
+    matched = []; aliasFields = []; relatedFields = []; hits = Object.create(null);
     rank = SEARCH_RANK.BODY;
     matched.push(evidence.related ? 'related' : 'tokens');
     if (evidence.related) relatedFields.push('tokens');
@@ -3810,22 +3892,58 @@ function discoverySubtitle(entry) {
   return '交互实验室';
 }
 
-function collectSearchResults(query) {
-  const q = searchQueryOf(query);
-  const sources = searchSourceStatus();
-  const incomplete = SEARCH_SOURCE_KEYS.some(function (k) { return sources[k] !== 'ready'; });
-  const hasError = SEARCH_SOURCE_KEYS.some(function (k) { return sources[k] === 'error'; });
-  const groups = { post: [], course: [], paper: [], material: [] };
-  const store = searchDiscoveryStore();
-  const discoveryState = techNavSearchState();
-  if (!q.raw) {
-    return { groups: groups, total: 0, discovery: [], discoveryState: discoveryState,
-      sources: sources, incomplete: incomplete, hasError: hasError, query: q };
-  }
-  let order = 0;
+let _searchSpecsCache = { sig: '', specs: null };
+const _searchResultCache = new Map();
+const SEARCH_RESULT_CACHE_MAX = 12;
+let _searchDataIds = typeof WeakMap === 'function' ? new WeakMap() : null;
+let _searchDataIdSeq = 0;
 
-  getAllPosts().forEach(function (post) {
-    const r = buildSearchResult('post', {
+function searchArrayId(arr) {
+  if (!arr || !_searchDataIds) return 'x';
+  let id = _searchDataIds.get(arr);
+  if (!id) { id = ++_searchDataIdSeq; _searchDataIds.set(arr, id); }
+  return String(id);
+}
+
+function searchDataSignature(posts) {
+  const user = (typeof USER_POSTS !== 'undefined' && Array.isArray(USER_POSTS)) ? USER_POSTS : null;
+  const courses = (typeof COURSES !== 'undefined' && Array.isArray(COURSES)) ? COURSES : null;
+  const notes = (typeof COURSE_NOTES !== 'undefined' && COURSE_NOTES) ? COURSE_NOTES : null;
+  const papers = (typeof PAPERS !== 'undefined' && Array.isArray(PAPERS)) ? PAPERS : null;
+  const mats = (typeof LEARNING_MATERIALS !== 'undefined' && Array.isArray(LEARNING_MATERIALS)) ? LEARNING_MATERIALS : null;
+  let nh = 2166136261;
+  if (notes) {
+    const keys = Object.keys(notes);
+    nh ^= keys.length;
+    for (let i = 0; i < keys.length; i++) {
+      const n = notes[keys[i]] || {};
+      const s = keys[i] + '\u0001' + String(n.summary || '') + '\u0001' + String(n.notes || '');
+      for (let j = 0; j < s.length; j++) { nh ^= s.charCodeAt(j); nh = Math.imul(nh, 16777619); }
+    }
+  }
+  let postContentState = '';
+  for (let i = 0; i < posts.length; i++) {
+    const p = posts[i];
+    postContentState += (p.excerpt ? 'e' : String((cachedPostContent(p) || '').length)) + ',';
+  }
+  return [
+    _allPostsSignature(),
+    user ? user.length : -1,
+    courses ? searchArrayId(courses) + ':' + courses.length : '-',
+    notes ? searchArrayId(notes) + ':' + (nh >>> 0).toString(36) : '-',
+    papers ? searchArrayId(papers) + ':' + papers.length : '-',
+    mats ? searchArrayId(mats) + ':' + mats.length : '-',
+    dataReady('courses') ? '1' : '0', dataReady('papers') ? '1' : '0',
+    searchDiscoveryApi() ? '1' : '0',
+    postContentState
+  ].join('|');
+}
+
+function buildSearchSpecs(posts) {
+  let order = 0;
+  const postSpecs = posts.map(function (post) {
+    return {
+      type: 'post',
       id: post.id,
       title: post.title || '',
       description: post.excerpt || getExcerpt(post),
@@ -3846,18 +3964,12 @@ function collectSearchResults(query) {
           return makeSearchSnippet(post.excerpt, qq, '摘要', SEARCH_SNIPPET_MAX);
         }
         return null;
-      }
-    }, q);
-    if (r) {
-      r.tags = post.tags || [];
-      r.date = post.date || '';
-      r.seriesName = post.series || '';
-      const meta = (store && post.series) ? store.bySeriesName[post.series] : null;
-      if (meta) { r.seriesSlug = meta.slug; r.seriesCode = meta.code; }
-      groups.post.push(r);
-    }
+      },
+      meta: { tags: post.tags || [], date: post.date || '', seriesName: post.series || '' }
+    };
   });
 
+  const courseSpecs = [];
   if (dataReady('courses')) {
     COURSES.forEach(function (c) {
       const note = (typeof COURSE_NOTES !== 'undefined' && COURSE_NOTES[c.id]) ? COURSE_NOTES[c.id] : null;
@@ -3870,7 +3982,8 @@ function collectSearchResults(query) {
         fields.push({ obj: note, field: 'summary', level: 'desc', label: 'summary' });
         fields.push({ obj: note, field: 'notes', level: 'body', label: 'notes' });
       }
-      const r = buildSearchResult('course', {
+      courseSpecs.push({
+        type: 'course',
         id: c.id,
         title: c.name || '',
         description: [c.category, c.description].filter(Boolean).join(' · '),
@@ -3885,15 +3998,18 @@ function collectSearchResults(query) {
             return makeSearchSnippet(c.description, qq, '课程简介', SEARCH_SNIPPET_MAX);
           }
           return null;
-        }
-      }, q);
-      if (r) { r.category = c.category || ''; r.hasNotes = !!note; groups.course.push(r); }
+        },
+        meta: { category: c.category || '', hasNotes: !!note }
+      });
     });
   }
 
+  const paperSpecs = [];
+  const materialSpecs = [];
   if (dataReady('papers')) {
     PAPERS.forEach(function (p) {
-      const r = buildSearchResult('paper', {
+      paperSpecs.push({
+        type: 'paper',
         id: paperTargetKey(p),
         title: p.title || '',
         description: p.authors || '',
@@ -3908,16 +4024,17 @@ function collectSearchResults(query) {
         snippet: function (qq, hits) {
           return hits.abstract && p.abstract
             ? makeSearchSnippet(p.abstract, qq, '论文摘要', SEARCH_SNIPPET_MAX) : null;
-        }
-      }, q);
-      if (r) { r.authors = p.authors || ''; groups.paper.push(r); }
+        },
+        meta: { authors: p.authors || '' }
+      });
     });
 
     if (typeof LEARNING_MATERIALS !== 'undefined') {
       LEARNING_MATERIALS.forEach(function (m) {
         // 持久 ID（或旧数据的 lgx: 稳定键）原样保留，绝不使用数组下标
         const key = materialTargetKey(m);
-        const r = buildSearchResult('material', {
+        materialSpecs.push({
+          type: 'material',
           id: key,
           title: m.name || '',
           description: [m.category, m.subcategory].filter(Boolean).join(' · '),
@@ -3929,21 +4046,85 @@ function collectSearchResults(query) {
             { obj: m, field: 'subcategory', level: 'meta', label: 'subcategory' },
             { obj: m, field: 'type', level: 'meta', label: 'type' }
           ],
-          snippet: null
-        }, q);
-        if (r) { r.category = m.category || ''; r.subcategory = m.subcategory || ''; groups.material.push(r); }
+          snippet: null,
+          meta: { category: m.category || '', subcategory: m.subcategory || '' }
+        });
       });
     }
+  }
+  return { postSpecs: postSpecs, courseSpecs: courseSpecs, paperSpecs: paperSpecs, materialSpecs: materialSpecs };
+}
+
+function collectSearchResults(query) {
+  const q = searchQueryOf(query);
+  const sources = searchSourceStatus();
+  const incomplete = SEARCH_SOURCE_KEYS.some(function (k) { return sources[k] !== 'ready'; });
+  const hasError = SEARCH_SOURCE_KEYS.some(function (k) { return sources[k] === 'error'; });
+  const groups = { post: [], course: [], paper: [], material: [] };
+  const store = searchDiscoveryStore();
+  const discoveryState = techNavSearchState();
+  if (!q.raw) {
+    return { groups: groups, total: 0, discovery: [], discoveryState: discoveryState,
+      sources: sources, incomplete: incomplete, hasError: hasError, query: q };
+  }
+  const posts = getAllPosts();
+  const dataSig = searchDataSignature(posts);
+  const cacheKey = q.raw + '\u0000' + dataSig + '\u0000' + discoveryState + '\u0000' +
+    (store ? store.sig : '') + '\u0000' + SEARCH_SOURCE_KEYS.map(function (k) { return sources[k] || ''; }).join(',');
+  const cached = _searchResultCache.get(cacheKey);
+  if (cached) {
+    cached.query = q;
+    cached.sources = sources;
+    return cached;
+  }
+  let specs = _searchSpecsCache.specs;
+  if (!specs || _searchSpecsCache.sig !== dataSig) {
+    specs = buildSearchSpecs(posts);
+    _searchSpecsCache = { sig: dataSig, specs: specs };
+  }
+
+  for (let i = 0; i < specs.postSpecs.length; i++) {
+    const sp = specs.postSpecs[i];
+    const r = buildSearchResult('post', sp, q);
+    if (r) {
+      r.tags = sp.meta.tags;
+      r.date = sp.meta.date;
+      r.seriesName = sp.meta.seriesName;
+      const meta = (store && sp.meta.seriesName) ? store.bySeriesName[sp.meta.seriesName] : null;
+      if (meta) { r.seriesSlug = meta.slug; r.seriesCode = meta.code; }
+      groups.post.push(r);
+    }
+  }
+  for (let i = 0; i < specs.courseSpecs.length; i++) {
+    const sp = specs.courseSpecs[i];
+    const r = buildSearchResult('course', sp, q);
+    if (r) { r.category = sp.meta.category; r.hasNotes = sp.meta.hasNotes; groups.course.push(r); }
+  }
+  for (let i = 0; i < specs.paperSpecs.length; i++) {
+    const sp = specs.paperSpecs[i];
+    const r = buildSearchResult('paper', sp, q);
+    if (r) { r.authors = sp.meta.authors; groups.paper.push(r); }
+  }
+  for (let i = 0; i < specs.materialSpecs.length; i++) {
+    const sp = specs.materialSpecs[i];
+    const r = buildSearchResult('material', sp, q);
+    if (r) { r.category = sp.meta.category; r.subcategory = sp.meta.subcategory; groups.material.push(r); }
   }
 
   Object.keys(groups).forEach(function (k) { groups[k].sort(compareSearchResults); });
   const total = groups.post.length + groups.course.length + groups.paper.length + groups.material.length;
   const discovery = collectDiscoveryResults(q, store);
-  return {
+  const bundle = {
     groups: groups, total: total,
     discovery: discovery.items, discoveryState: discovery.state,
     sources: sources, incomplete: incomplete, hasError: hasError, query: q
   };
+  if (_searchResultCache.size >= SEARCH_RESULT_CACHE_MAX) {
+    const oldest = _searchResultCache.keys().next().value;
+    _searchResultCache.delete(oldest);
+  }
+  _searchResultCache.set(cacheKey, bundle);
+  return bundle;
 }
 
 // 数据源加载状态：明确列出已加载 / 加载中 / 加载失败的类别与重试入口
@@ -4640,7 +4821,7 @@ function renderPostView(post, content) {
 
 // 同步版本：正文已在内存里就直接出完整页面，否则给加载态（路由会异步补上）
 function renderPost(id) {
-  const post = getAllPosts().find(p => p.id === id);
+  const post = getAllPostById(id);
   if (!post) return renderPostMissing();
   const content = cachedPostContent(post);
   if (content == null) return renderPostLoading(post);
@@ -7148,7 +7329,7 @@ function renderEditorBlocked(editId, prepared) {
 
 // 进入编辑模式前的准备：定位文章 + 取回正文，失败时**不动**任何草稿
 async function prepareEditorEdit(id) {
-  var post = getAllPosts().find(function (p) { return p.id === id; });
+  var post = getAllPostById(id);
   if (!post) return { ok: false, kind: 'missing' };
   if (isLegacyPost(post)) return { ok: false, kind: 'legacy' };
   if (_editCtx && _editCtx.id === id) return { ok: true, cached: true };
@@ -8367,7 +8548,7 @@ function kmParseHref(href) {
 function kmTitleOf(type, refId) {
   try {
     if (type === 'post') {
-      const p = getAllPosts().find(x => x.id === refId);
+      const p = getAllPostById(refId);
       return p ? p.title : '';
     }
     if (type === 'course') {
@@ -8472,13 +8653,17 @@ function kmEnhance() {
   _kmEnhanceRaf = 0;
   if (!kmAvailable()) return;
   if (!document.getElementById('app')) return;
-  document.querySelectorAll('#app [data-href]:not([data-km-ready])').forEach(function (el) {
+  const els = document.querySelectorAll('#app [data-href]:not([data-km-ready])');
+  if (!els.length) return;
+  getAllPosts();
+  els.forEach(function (el) {
     const parsed = kmParseHref(el.getAttribute('data-href'));
     if (!parsed) return;
     if (el.closest('#kmList')) return;
     el.setAttribute('data-km-ready', '1');
     el.classList.add('km-has-actions');
-    const title = kmTitleOf(parsed.type, parsed.id) || (el.textContent || '').trim().slice(0, 80);
+    const hit = parsed.type === 'post' ? _allPostsCache.byId.get(parsed.id) : null;
+    const title = (hit ? hit.title : kmTitleOf(parsed.type, parsed.id)) || (el.textContent || '').trim().slice(0, 80);
     el.insertAdjacentHTML('beforeend', kmCardActionsHtml(parsed.type, parsed.id, title));
   });
 }
@@ -9043,7 +9228,7 @@ function renderKnowledgeShell(tab) {
 function kmResolve(type, refId) {
   let found = null;
   if (type === 'post') {
-    const p = getAllPosts().find(x => x.id === refId);
+    const p = getAllPostById(refId);
     return p ? { state: 'exists', title: p.title } : { state: 'missing', title: '' };
   }
   if (type === 'course') {
@@ -9704,7 +9889,7 @@ function kmMount(hash) {
   if (mPost && document.querySelector('.article-detail-body')) {
     let id = mPost[1];
     try { id = decodeURIComponent(id); } catch (e) { /* 保持原值 */ }
-    const post = getAllPosts().find(p => p.id === id);
+    const post = getAllPostById(id);
     if (!post) return;
     _kmActiveKey = 'post:' + id;
     Knowledge.recordView('post', id, { title: post.title });
@@ -9809,7 +9994,7 @@ function relatedItems() {
 function relatedSourceText(type, refId) {
   try {
     if (type === 'post') {
-      const post = getAllPosts().find(function (p) { return p.id === refId; });
+      const post = getAllPostById(refId);
       return cachedPostContent(post) || '';
     }
     if (type === 'course') {
@@ -9862,13 +10047,42 @@ function relatedSectionHtml(list) {
     '<ul class="related-reading-list">' + list.map(relatedCardHtml).join('') + '</ul>';
 }
 
+let _relatedIndexCache = { sig: '', index: null };
+
+function relatedItemsSignature(items) {
+  let h = 2166136261;
+  const feed = function (s) {
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+  };
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    feed(String(it.type || '') + '\u0001' + String(it.refId || '') + '\u0001' +
+      String(it.title || '') + '\u0001' + (Array.isArray(it.tags) ? it.tags.join(',') : '') + '\u0001' +
+      String(it.category || '') + '\u0001' + String(it.series || '') + '\u0001' +
+      (Array.isArray(it.tech) ? it.tech.join(',') : '') + '\u0001' + String(it.text || '') + '\u0001' +
+      (it.example ? '1' : '0') + '\u0002');
+  }
+  return items.length + ':' + (h >>> 0).toString(36);
+}
+
+function relatedIndexFor(items) {
+  const sig = relatedItemsSignature(items);
+  if (_relatedIndexCache.sig === sig && _relatedIndexCache.index) return _relatedIndexCache.index;
+  const index = Related.buildIndex(items);
+  _relatedIndexCache = { sig: sig, index: index };
+  return index;
+}
+
 function relatedPaint(slot, key, token, explicit) {
   if (!slot || !slot.isConnected) return;
   if (token !== _routeToken) return;                       // 路由已切走：不覆盖新页面
   if (slot.getAttribute('data-related') !== key) return;   // 已不是同一个源内容
   let list = [];
   try {
-    const index = Related.buildIndex(relatedItems());
+    const index = relatedIndexFor(relatedItems());
     list = Related.recommend(index, key, { explicit: explicit, limit: RELATED_LIMIT });
   } catch (e) {
     console.warn('相关阅读计算失败:', e && e.message);
@@ -10441,7 +10655,7 @@ async function router() {
       if (searchQuery.trim()) applyGlobalSearch(searchQuery);
     } else if (hash.startsWith('/post/')) {
       const id = hash.slice('/post/'.length);
-      const post = getAllPosts().find(p => p.id === id);
+      const post = getAllPostById(id);
       // Batch 9B-2：WikiLink 契约脚本与正文并行按需加载（失败降级为原文，不阻塞正文）
       const clReady = ensureContentLinks();
       const postPagesReady = loadPostPages();

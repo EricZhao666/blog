@@ -1,0 +1,1404 @@
+{
+  "phase": "optimized",
+  "scales": {
+    "A": {
+      "scale": "A",
+      "stats": {
+        "posts": 90,
+        "papers": 212,
+        "materials": 74,
+        "courses": 45,
+        "notes": 14,
+        "graphNodes": 447,
+        "explicitEdges": 418,
+        "seriesEdges": 90,
+        "isolated": 171,
+        "longPostChars": 60184,
+        "totalBodyChars": 373249
+      },
+      "errors": [],
+      "loadMs": 536,
+      "loadSnapshot": {
+        "lcp": 228,
+        "fcp": 196,
+        "firstCardAt": 100.3,
+        "firstArticleAt": null,
+        "longTasks": 0,
+        "longTaskMax": 0,
+        "tbt": 0,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 100.39999999850988,
+          "load": 126.39999999850988,
+          "responseEnd": 7
+        },
+        "domNodes": 2570,
+        "appNodes": 2497,
+        "cards": 90,
+        "cssSheets": [
+          {
+            "href": "css/style.css",
+            "rules": 1518
+          },
+          {
+            "href": "vendor/atom-one-light.min.css",
+            "rules": 14
+          }
+        ],
+        "heap": {
+          "used": 2747569,
+          "total": 5028109
+        }
+      },
+      "metricsLoad": {
+        "TaskDuration": 0.17,
+        "TaskDurationMs": 170.38,
+        "ScriptDuration": 0.02,
+        "ScriptDurationMs": 19.25,
+        "LayoutDuration": 0.1,
+        "LayoutDurationMs": 103.26,
+        "RecalcStyleDuration": 0.01,
+        "RecalcStyleDurationMs": 8.53,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 44,
+        "JSHeapUsedSize": 2231380,
+        "JSHeapUsedSizeDelta": 1612984,
+        "JSHeapTotalSize": 4718592,
+        "JSHeapTotalSizeDelta": 3407872,
+        "Nodes": 6512,
+        "NodesDelta": 6504,
+        "JSEventListeners": 584,
+        "JSEventListenersDelta": 584,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "home": {
+        "renderMs": [
+          0.29999999701976776,
+          0.20000000298023224,
+          0.20000000298023224,
+          0.5,
+          0
+        ],
+        "domMs": [
+          2.5,
+          2.2999999970197678,
+          2.100000001490116,
+          2.2999999970197678,
+          2.2999999970197678
+        ],
+        "layoutMs": [
+          0.5,
+          0.3999999985098839,
+          0.3999999985098839,
+          0.6000000014901161,
+          0.4000000059604645
+        ],
+        "cards": 90,
+        "domNodes": 1941,
+        "appNodes": 1868,
+        "htmlChars": 148817,
+        "scrollHeight": 12121
+      },
+      "search": {
+        "SLAM": {
+          "computeMs": [
+            7.399999998509884,
+            2.3000000044703484,
+            2.100000001490116,
+            2.0999999940395355,
+            2.100000001490116
+          ],
+          "computeColdMs": [
+            7.399999998509884,
+            2.3000000044703484,
+            2.100000001490116,
+            2.0999999940395355,
+            2.100000001490116
+          ],
+          "computeWarmMs": [
+            0.10000000149011612,
+            0.20000000298023224,
+            0.09999999403953552,
+            0.10000000149011612,
+            0.20000000298023224
+          ],
+          "htmlMs": [
+            2.7999999970197678,
+            2,
+            2.2000000029802322
+          ],
+          "htmlColdMs": [
+            2.7999999970197678,
+            2,
+            2.2000000029802322
+          ],
+          "htmlWarmMs": [
+            0.29999999701976776,
+            0.30000000447034836,
+            0.19999999552965164
+          ],
+          "domMs": 1.1000000014901161,
+          "counts": {
+            "total": 106,
+            "post": 76,
+            "course": 5,
+            "paper": 25,
+            "material": 0,
+            "discovery": 1
+          },
+          "topIds": [
+            "syn-post-0086",
+            "syn-post-0008",
+            "syn-post-0012",
+            "syn-post-0019",
+            "syn-post-0031"
+          ],
+          "domNodes": 306,
+          "htmlChars": 19984
+        },
+        "机器人 控制": {
+          "computeMs": [
+            2.600000001490116,
+            2.2999999970197678,
+            2,
+            1.8999999985098839,
+            1.6000000014901161
+          ],
+          "computeColdMs": [
+            2.600000001490116,
+            2.2999999970197678,
+            2,
+            1.8999999985098839,
+            1.6000000014901161
+          ],
+          "computeWarmMs": [
+            0.10000000149011612,
+            0.19999999552965164,
+            0.10000000149011612,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "htmlMs": [
+            2.100000001490116,
+            1.8999999985098839,
+            1.7999999970197678
+          ],
+          "htmlColdMs": [
+            2.100000001490116,
+            1.8999999985098839,
+            1.7999999970197678
+          ],
+          "htmlWarmMs": [
+            0.20000000298023224,
+            0.29999999701976776,
+            0.30000000447034836
+          ],
+          "domMs": 0.5999999940395355,
+          "counts": {
+            "total": 77,
+            "post": 70,
+            "course": 0,
+            "paper": 7,
+            "material": 0,
+            "discovery": 5
+          },
+          "topIds": [
+            "syn-post-0044",
+            "syn-post-0060",
+            "syn-post-0068",
+            "syn-post-0000",
+            "syn-post-0001"
+          ],
+          "domNodes": 239,
+          "htmlChars": 15851
+        },
+        "合成压力测试": {
+          "computeMs": [
+            0.30000000447034836,
+            0.3999999985098839,
+            0.3999999985098839,
+            0.3999999985098839,
+            0.30000000447034836
+          ],
+          "computeColdMs": [
+            0.30000000447034836,
+            0.3999999985098839,
+            0.3999999985098839,
+            0.3999999985098839,
+            0.30000000447034836
+          ],
+          "computeWarmMs": [
+            0.10000000149011612,
+            0,
+            0.09999999403953552,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "htmlMs": [
+            0.29999999701976776,
+            0.5,
+            0.4000000059604645
+          ],
+          "htmlColdMs": [
+            0.29999999701976776,
+            0.5,
+            0.4000000059604645
+          ],
+          "htmlWarmMs": [
+            0.19999999552965164,
+            0.10000000149011612,
+            0.20000000298023224
+          ],
+          "domMs": 0.5,
+          "counts": {
+            "total": 90,
+            "post": 90,
+            "course": 0,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0001",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0004"
+          ],
+          "domNodes": 137,
+          "htmlChars": 8267
+        },
+        "Kalman": {
+          "computeMs": [
+            0.8999999985098839,
+            0.6999999955296516,
+            0.8000000044703484,
+            0.6000000014901161,
+            1.0999999940395355
+          ],
+          "computeColdMs": [
+            0.8999999985098839,
+            0.6999999955296516,
+            0.8000000044703484,
+            0.6000000014901161,
+            1.0999999940395355
+          ],
+          "computeWarmMs": [
+            0.20000000298023224,
+            0,
+            0.10000000149011612,
+            0,
+            0.10000000149011612
+          ],
+          "htmlMs": [
+            1.0999999940395355,
+            0.8000000044703484,
+            0.7999999970197678
+          ],
+          "htmlColdMs": [
+            1.0999999940395355,
+            0.8000000044703484,
+            0.7999999970197678
+          ],
+          "htmlWarmMs": [
+            0.10000000149011612,
+            0.20000000298023224,
+            0.09999999403953552
+          ],
+          "domMs": 0.6000000014901161,
+          "counts": {
+            "total": 47,
+            "post": 43,
+            "course": 4,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0016",
+            "syn-post-0046",
+            "syn-post-0065",
+            "syn-post-0075"
+          ],
+          "domNodes": 214,
+          "htmlChars": 13374
+        },
+        "重复关键词": {
+          "computeMs": [
+            1.3999999985098839,
+            1.4000000059604645,
+            1.1999999955296516,
+            1.6000000014901161,
+            1
+          ],
+          "computeColdMs": [
+            1.3999999985098839,
+            1.4000000059604645,
+            1.1999999955296516,
+            1.6000000014901161,
+            1
+          ],
+          "computeWarmMs": [
+            0.10000000149011612,
+            0.10000000149011612,
+            0,
+            0.09999999403953552,
+            0.10000000149011612
+          ],
+          "htmlMs": [
+            1.3000000044703484,
+            1.5,
+            1.3999999985098839
+          ],
+          "htmlColdMs": [
+            1.3000000044703484,
+            1.5,
+            1.3999999985098839
+          ],
+          "htmlWarmMs": [
+            0.19999999552965164,
+            0.6000000014901161,
+            0.10000000149011612
+          ],
+          "domMs": 0.6000000014901161,
+          "counts": {
+            "total": 118,
+            "post": 90,
+            "course": 14,
+            "paper": 14,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0006",
+            "syn-post-0007"
+          ],
+          "domNodes": 265,
+          "htmlChars": 18530
+        }
+      },
+      "techNav": {
+        "buildMs": [
+          0.6999999955296516,
+          0.4000000059604645,
+          0.5999999940395355,
+          0.4000000059604645,
+          0.29999999701976776
+        ],
+        "renderMs": 0.19999999552965164,
+        "htmlChars": 7438,
+        "series": 8,
+        "routes": 3
+      },
+      "graphRouteMs": 80.9,
+      "graph": {
+        "perf": {
+          "modelMs": 22,
+          "layoutMs": 0,
+          "nodes": 447,
+          "edges": 1870,
+          "visibleEdges": 508,
+          "loadMs": 54
+        },
+        "domNodes": 2834,
+        "selectMs": 0.9,
+        "oneHopMs": 1.5,
+        "filterMs": 1.8,
+        "searchMs": 0.5,
+        "zoomMs": 16.2,
+        "listMs": 16.6,
+        "listCount": 447
+      },
+      "knowledgeSeed": {
+        "ok": true,
+        "counts": {
+          "fav": 12,
+          "later": 0,
+          "reading": 0,
+          "done": 0,
+          "history": 30
+        }
+      },
+      "knowledgeRouteMs": 23.6,
+      "knowledge": {
+        "appNodes": 255,
+        "textLen": 1990
+      },
+      "postSwitch": {
+        "longPostMs": 140.5,
+        "secondPostMs": 28.7,
+        "backLongMs": 39.1
+      },
+      "postDom": {
+        "domNodes": 3479,
+        "tocLinks": 317,
+        "bodyChars": 53235
+      },
+      "metricsEnd": {
+        "TaskDuration": 0.93,
+        "TaskDurationMs": 931.98,
+        "ScriptDuration": 0.08,
+        "ScriptDurationMs": 78.15,
+        "LayoutDuration": 0.36,
+        "LayoutDurationMs": 364.24,
+        "RecalcStyleDuration": 0.05,
+        "RecalcStyleDurationMs": 46.83,
+        "LayoutCount": 75,
+        "RecalcStyleCount": 294,
+        "JSHeapUsedSize": 15395456,
+        "JSHeapUsedSizeDelta": 14777060,
+        "JSHeapTotalSize": 27070464,
+        "JSHeapTotalSizeDelta": 25759744,
+        "Nodes": 19277,
+        "NodesDelta": 19269,
+        "JSEventListeners": 251,
+        "JSEventListenersDelta": 251,
+        "Documents": 7,
+        "DocumentsDelta": 5
+      },
+      "longTasks": 3
+    },
+    "B": {
+      "scale": "B",
+      "stats": {
+        "posts": 300,
+        "papers": 1000,
+        "materials": 129,
+        "courses": 45,
+        "notes": 14,
+        "graphNodes": 1500,
+        "explicitEdges": 1224,
+        "seriesEdges": 300,
+        "isolated": 699,
+        "longPostChars": 60184,
+        "totalBodyChars": 1108061
+      },
+      "errors": [],
+      "loadMs": 544,
+      "loadSnapshot": {
+        "lcp": 164,
+        "fcp": 92,
+        "firstCardAt": 98.4,
+        "firstArticleAt": null,
+        "longTasks": 0,
+        "longTaskMax": 0,
+        "tbt": 0,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 98.5,
+          "load": 125,
+          "responseEnd": 3.1999999955296516
+        },
+        "domNodes": 8413,
+        "appNodes": 8340,
+        "cards": 300,
+        "cssSheets": [
+          {
+            "href": "css/style.css",
+            "rules": 1518
+          },
+          {
+            "href": "vendor/atom-one-light.min.css",
+            "rules": 14
+          }
+        ],
+        "heap": {
+          "used": 3207334,
+          "total": 7459302
+        }
+      },
+      "metricsLoad": {
+        "TaskDuration": 0.18,
+        "TaskDurationMs": 182.83,
+        "ScriptDuration": 0.03,
+        "ScriptDurationMs": 29.59,
+        "LayoutDuration": 0.1,
+        "LayoutDurationMs": 102.74,
+        "RecalcStyleDuration": 0.01,
+        "RecalcStyleDurationMs": 9.06,
+        "LayoutCount": 6,
+        "RecalcStyleCount": 48,
+        "JSHeapUsedSize": 2618556,
+        "JSHeapUsedSizeDelta": 2001700,
+        "JSHeapTotalSize": 6815744,
+        "JSHeapTotalSizeDelta": 5505024,
+        "Nodes": 18738,
+        "NodesDelta": 18730,
+        "JSEventListeners": 1807,
+        "JSEventListenersDelta": 1807,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "home": {
+        "renderMs": [
+          0.3999999985098839,
+          0.3999999985098839,
+          0.6000000014901161,
+          0.5,
+          0.7000000029802322
+        ],
+        "domMs": [
+          7.399999998509884,
+          7.200000002980232,
+          7,
+          7.199999995529652,
+          7.5
+        ],
+        "layoutMs": [
+          1.1000000014901161,
+          0.8999999985098839,
+          0.8999999985098839,
+          1,
+          1.2999999970197678
+        ],
+        "cards": 300,
+        "domNodes": 6314,
+        "appNodes": 6241,
+        "htmlChars": 497452,
+        "scrollHeight": 39211
+      },
+      "search": {
+        "SLAM": {
+          "computeMs": [
+            15.200000002980232,
+            7.299999997019768,
+            6,
+            5.100000001490116,
+            6
+          ],
+          "computeColdMs": [
+            15.200000002980232,
+            7.299999997019768,
+            6,
+            5.100000001490116,
+            6
+          ],
+          "computeWarmMs": [
+            0.5,
+            0.29999999701976776,
+            0.30000000447034836,
+            0.29999999701976776,
+            0.3999999985098839
+          ],
+          "htmlMs": [
+            6.600000001490116,
+            6.5,
+            6.5
+          ],
+          "htmlColdMs": [
+            6.600000001490116,
+            6.5,
+            6.5
+          ],
+          "htmlWarmMs": [
+            0.7000000029802322,
+            0.5,
+            0.5
+          ],
+          "domMs": 2.0999999940395355,
+          "counts": {
+            "total": 370,
+            "post": 248,
+            "course": 5,
+            "paper": 117,
+            "material": 0,
+            "discovery": 1
+          },
+          "topIds": [
+            "syn-post-0086",
+            "syn-post-0136",
+            "syn-post-0157",
+            "syn-post-0184",
+            "syn-post-0196"
+          ],
+          "domNodes": 319,
+          "htmlChars": 20438
+        },
+        "机器人 控制": {
+          "computeMs": [
+            7.200000002980232,
+            6.299999997019768,
+            5.9000000059604645,
+            5,
+            5.0999999940395355
+          ],
+          "computeColdMs": [
+            7.200000002980232,
+            6.299999997019768,
+            5.9000000059604645,
+            5,
+            5.0999999940395355
+          ],
+          "computeWarmMs": [
+            0.30000000447034836,
+            0.3999999985098839,
+            0.29999999701976776,
+            0.4000000059604645,
+            0.19999999552965164
+          ],
+          "htmlMs": [
+            5.700000002980232,
+            5.199999995529652,
+            4.9000000059604645
+          ],
+          "htmlColdMs": [
+            5.700000002980232,
+            5.199999995529652,
+            4.9000000059604645
+          ],
+          "htmlWarmMs": [
+            0.3999999985098839,
+            1,
+            0.6000000014901161
+          ],
+          "domMs": 0.8999999985098839,
+          "counts": {
+            "total": 262,
+            "post": 226,
+            "course": 0,
+            "paper": 36,
+            "material": 0,
+            "discovery": 5
+          },
+          "topIds": [
+            "syn-post-0044",
+            "syn-post-0060",
+            "syn-post-0068",
+            "syn-post-0119",
+            "syn-post-0171"
+          ],
+          "domNodes": 248,
+          "htmlChars": 16141
+        },
+        "合成压力测试": {
+          "computeMs": [
+            1.1999999955296516,
+            1.2000000029802322,
+            1.2000000029802322,
+            1.1999999955296516,
+            1.1000000014901161
+          ],
+          "computeColdMs": [
+            1.1999999955296516,
+            1.2000000029802322,
+            1.2000000029802322,
+            1.1999999955296516,
+            1.1000000014901161
+          ],
+          "computeWarmMs": [
+            0.3999999985098839,
+            0.30000000447034836,
+            0.29999999701976776,
+            0.3999999985098839,
+            0.20000000298023224
+          ],
+          "htmlMs": [
+            1.1999999955296516,
+            1.3000000044703484,
+            1.2999999970197678
+          ],
+          "htmlColdMs": [
+            1.1999999955296516,
+            1.3000000044703484,
+            1.2999999970197678
+          ],
+          "htmlWarmMs": [
+            0.7000000029802322,
+            0.3999999985098839,
+            0.3999999985098839
+          ],
+          "domMs": 0.7000000029802322,
+          "counts": {
+            "total": 300,
+            "post": 300,
+            "course": 0,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0001",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0004"
+          ],
+          "domNodes": 137,
+          "htmlChars": 8270
+        },
+        "Kalman": {
+          "computeMs": [
+            2.1999999955296516,
+            2.3000000044703484,
+            2.600000001490116,
+            2.1999999955296516,
+            2.3000000044703484
+          ],
+          "computeColdMs": [
+            2.1999999955296516,
+            2.3000000044703484,
+            2.600000001490116,
+            2.1999999955296516,
+            2.3000000044703484
+          ],
+          "computeWarmMs": [
+            0.3999999985098839,
+            0.29999999701976776,
+            0.30000000447034836,
+            0.29999999701976776,
+            0.29999999701976776
+          ],
+          "htmlMs": [
+            2.2000000029802322,
+            2.2999999970197678,
+            2.3000000044703484
+          ],
+          "htmlColdMs": [
+            2.2000000029802322,
+            2.2999999970197678,
+            2.3000000044703484
+          ],
+          "htmlWarmMs": [
+            0.5,
+            0.3999999985098839,
+            0.7999999970197678
+          ],
+          "domMs": 0.7000000029802322,
+          "counts": {
+            "total": 154,
+            "post": 150,
+            "course": 4,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0016",
+            "syn-post-0046",
+            "syn-post-0065",
+            "syn-post-0075"
+          ],
+          "domNodes": 213,
+          "htmlChars": 13330
+        },
+        "重复关键词": {
+          "computeMs": [
+            3.100000001490116,
+            3,
+            3.1999999955296516,
+            3.8000000044703484,
+            3.1999999955296516
+          ],
+          "computeColdMs": [
+            3.100000001490116,
+            3,
+            3.1999999955296516,
+            3.8000000044703484,
+            3.1999999955296516
+          ],
+          "computeWarmMs": [
+            0.30000000447034836,
+            0.29999999701976776,
+            0.20000000298023224,
+            0.29999999701976776,
+            0.29999999701976776
+          ],
+          "htmlMs": [
+            3.2000000029802322,
+            3.2999999970197678,
+            3.8000000044703484
+          ],
+          "htmlColdMs": [
+            3.2000000029802322,
+            3.2999999970197678,
+            3.8000000044703484
+          ],
+          "htmlWarmMs": [
+            0.3999999985098839,
+            0.5,
+            0.5
+          ],
+          "domMs": 0.7000000029802322,
+          "counts": {
+            "total": 378,
+            "post": 300,
+            "course": 14,
+            "paper": 64,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0006",
+            "syn-post-0007"
+          ],
+          "domNodes": 265,
+          "htmlChars": 18536
+        }
+      },
+      "techNav": {
+        "buildMs": [
+          2,
+          1.2999999970197678,
+          1,
+          1,
+          1
+        ],
+        "renderMs": 0.20000000298023224,
+        "htmlChars": 7444,
+        "series": 8,
+        "routes": 3
+      },
+      "graphRouteMs": 255.6,
+      "graph": {
+        "perf": {
+          "modelMs": 144,
+          "layoutMs": 1,
+          "nodes": 1500,
+          "edges": 7767,
+          "visibleEdges": 1524,
+          "loadMs": 187
+        },
+        "domNodes": 9078,
+        "selectMs": 0.9,
+        "oneHopMs": 3.3,
+        "filterMs": 4.7,
+        "searchMs": 1.2,
+        "zoomMs": 23.6,
+        "listMs": 34.4,
+        "listCount": 1500
+      },
+      "knowledgeSeed": {
+        "ok": true,
+        "counts": {
+          "fav": 12,
+          "later": 0,
+          "reading": 0,
+          "done": 0,
+          "history": 30
+        }
+      },
+      "knowledgeRouteMs": 30.2,
+      "knowledge": {
+        "appNodes": 255,
+        "textLen": 1990
+      },
+      "postSwitch": {
+        "longPostMs": 162.2,
+        "secondPostMs": 32.6,
+        "backLongMs": 54.9
+      },
+      "postDom": {
+        "domNodes": 3707,
+        "tocLinks": 317,
+        "bodyChars": 53235
+      },
+      "metricsEnd": {
+        "TaskDuration": 1.47,
+        "TaskDurationMs": 1466.25,
+        "ScriptDuration": 0.19,
+        "ScriptDurationMs": 187.9,
+        "LayoutDuration": 0.39,
+        "LayoutDurationMs": 392.2,
+        "RecalcStyleDuration": 0.07,
+        "RecalcStyleDurationMs": 70.58,
+        "LayoutCount": 76,
+        "RecalcStyleCount": 294,
+        "JSHeapUsedSize": 24786904,
+        "JSHeapUsedSizeDelta": 24170048,
+        "JSHeapTotalSize": 89985024,
+        "JSHeapTotalSizeDelta": 88674304,
+        "Nodes": 69934,
+        "NodesDelta": 69926,
+        "JSEventListeners": 2488,
+        "JSEventListenersDelta": 2488,
+        "Documents": 14,
+        "DocumentsDelta": 12
+      },
+      "longTasks": 7
+    },
+    "C": {
+      "scale": "C",
+      "stats": {
+        "posts": 500,
+        "papers": 2000,
+        "materials": 429,
+        "courses": 45,
+        "notes": 14,
+        "graphNodes": 3000,
+        "explicitEdges": 2046,
+        "seriesEdges": 500,
+        "isolated": 1648,
+        "longPostChars": 60184,
+        "totalBodyChars": 1809391
+      },
+      "errors": [],
+      "loadMs": 554,
+      "loadSnapshot": {
+        "lcp": 180,
+        "fcp": 100,
+        "firstCardAt": 114.1,
+        "firstArticleAt": null,
+        "longTasks": 1,
+        "longTaskMax": 57,
+        "tbt": 7,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 114.29999999701977,
+          "load": 143.60000000149012,
+          "responseEnd": 5.799999997019768
+        },
+        "domNodes": 13928,
+        "appNodes": 13855,
+        "cards": 500,
+        "cssSheets": [
+          {
+            "href": "css/style.css",
+            "rules": 1518
+          },
+          {
+            "href": "vendor/atom-one-light.min.css",
+            "rules": 14
+          }
+        ],
+        "heap": {
+          "used": 4254517,
+          "total": 8055137
+        }
+      },
+      "metricsLoad": {
+        "TaskDuration": 0.2,
+        "TaskDurationMs": 201.65,
+        "ScriptDuration": 0.04,
+        "ScriptDurationMs": 38.82,
+        "LayoutDuration": 0.11,
+        "LayoutDurationMs": 105.87,
+        "RecalcStyleDuration": 0.01,
+        "RecalcStyleDurationMs": 10.2,
+        "LayoutCount": 7,
+        "RecalcStyleCount": 47,
+        "JSHeapUsedSize": 3594040,
+        "JSHeapUsedSizeDelta": 2977184,
+        "JSHeapTotalSize": 7340032,
+        "JSHeapTotalSizeDelta": 6029312,
+        "Nodes": 30968,
+        "NodesDelta": 30960,
+        "JSEventListeners": 2922,
+        "JSEventListenersDelta": 2922,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "home": {
+        "renderMs": [
+          0.6000000014901161,
+          0.8999999985098839,
+          0.8000000044703484,
+          0.7999999970197678,
+          0.5999999940395355
+        ],
+        "domMs": [
+          12.800000004470348,
+          11.799999997019768,
+          11.5,
+          11.700000002980232,
+          11.200000002980232
+        ],
+        "layoutMs": [
+          1.7999999970197678,
+          1.6000000014901161,
+          1.5,
+          1.5,
+          1.6000000014901161
+        ],
+        "cards": 500,
+        "domNodes": 10429,
+        "appNodes": 10356,
+        "htmlChars": 825729,
+        "scrollHeight": 65011
+      },
+      "search": {
+        "SLAM": {
+          "computeMs": [
+            24.900000005960464,
+            10.399999998509884,
+            10.5,
+            9.399999998509884,
+            9.899999998509884
+          ],
+          "computeColdMs": [
+            24.900000005960464,
+            10.399999998509884,
+            10.5,
+            9.399999998509884,
+            9.899999998509884
+          ],
+          "computeWarmMs": [
+            0.6000000014901161,
+            0.5,
+            0.6000000014901161,
+            0.3999999985098839,
+            0.5
+          ],
+          "htmlMs": [
+            10.100000001490116,
+            9.5,
+            8.699999995529652
+          ],
+          "htmlColdMs": [
+            10.100000001490116,
+            9.5,
+            8.699999995529652
+          ],
+          "htmlWarmMs": [
+            0.9000000059604645,
+            0.7999999970197678,
+            0.7000000029802322
+          ],
+          "domMs": 2.899999998509884,
+          "counts": {
+            "total": 652,
+            "post": 413,
+            "course": 5,
+            "paper": 234,
+            "material": 0,
+            "discovery": 1
+          },
+          "topIds": [
+            "syn-post-0086",
+            "syn-post-0136",
+            "syn-post-0157",
+            "syn-post-0184",
+            "syn-post-0196"
+          ],
+          "domNodes": 321,
+          "htmlChars": 20505
+        },
+        "机器人 控制": {
+          "computeMs": [
+            11.599999994039536,
+            9.600000001490116,
+            8.300000004470348,
+            8.599999994039536,
+            7.9000000059604645
+          ],
+          "computeColdMs": [
+            11.599999994039536,
+            9.600000001490116,
+            8.300000004470348,
+            8.599999994039536,
+            7.9000000059604645
+          ],
+          "computeWarmMs": [
+            0.5999999940395355,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "htmlMs": [
+            8.900000005960464,
+            8.599999994039536,
+            9.400000005960464
+          ],
+          "htmlColdMs": [
+            8.900000005960464,
+            8.599999994039536,
+            9.400000005960464
+          ],
+          "htmlWarmMs": [
+            0.8999999985098839,
+            0.8999999985098839,
+            0.7999999970197678
+          ],
+          "domMs": 1.3000000044703484,
+          "counts": {
+            "total": 436,
+            "post": 366,
+            "course": 0,
+            "paper": 70,
+            "material": 0,
+            "discovery": 5
+          },
+          "topIds": [
+            "syn-post-0044",
+            "syn-post-0060",
+            "syn-post-0068",
+            "syn-post-0119",
+            "syn-post-0171"
+          ],
+          "domNodes": 248,
+          "htmlChars": 16140
+        },
+        "合成压力测试": {
+          "computeMs": [
+            2,
+            2,
+            2.2999999970197678,
+            1.8000000044703484,
+            1.8999999985098839
+          ],
+          "computeColdMs": [
+            2,
+            2,
+            2.2999999970197678,
+            1.8000000044703484,
+            1.8999999985098839
+          ],
+          "computeWarmMs": [
+            0.5,
+            1.3999999985098839,
+            0.5,
+            0.5,
+            0.6000000014901161
+          ],
+          "htmlMs": [
+            2,
+            2,
+            1.8999999985098839
+          ],
+          "htmlColdMs": [
+            2,
+            2,
+            1.8999999985098839
+          ],
+          "htmlWarmMs": [
+            0.6000000014901161,
+            0.6999999955296516,
+            0.6000000014901161
+          ],
+          "domMs": 0.8999999985098839,
+          "counts": {
+            "total": 500,
+            "post": 500,
+            "course": 0,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0001",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0004"
+          ],
+          "domNodes": 137,
+          "htmlChars": 8270
+        },
+        "Kalman": {
+          "computeMs": [
+            3.600000001490116,
+            3.600000001490116,
+            3.899999998509884,
+            3.8000000044703484,
+            3.899999998509884
+          ],
+          "computeColdMs": [
+            3.600000001490116,
+            3.600000001490116,
+            3.899999998509884,
+            3.8000000044703484,
+            3.899999998509884
+          ],
+          "computeWarmMs": [
+            0.5,
+            0.6000000014901161,
+            0.6999999955296516,
+            0.6000000014901161,
+            0.6000000014901161
+          ],
+          "htmlMs": [
+            4.600000001490116,
+            3.6999999955296516,
+            3.399999998509884
+          ],
+          "htmlColdMs": [
+            4.600000001490116,
+            3.6999999955296516,
+            3.399999998509884
+          ],
+          "htmlWarmMs": [
+            0.7000000029802322,
+            0.6000000014901161,
+            0.6000000014901161
+          ],
+          "domMs": 0.9000000059604645,
+          "counts": {
+            "total": 250,
+            "post": 246,
+            "course": 4,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0016",
+            "syn-post-0046",
+            "syn-post-0065",
+            "syn-post-0075"
+          ],
+          "domNodes": 213,
+          "htmlChars": 13332
+        },
+        "重复关键词": {
+          "computeMs": [
+            5.0999999940395355,
+            5.100000001490116,
+            7,
+            9,
+            5.300000004470348
+          ],
+          "computeColdMs": [
+            5.0999999940395355,
+            5.100000001490116,
+            7,
+            9,
+            5.300000004470348
+          ],
+          "computeWarmMs": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.3999999985098839
+          ],
+          "htmlMs": [
+            5.799999997019768,
+            6,
+            6.399999998509884
+          ],
+          "htmlColdMs": [
+            5.799999997019768,
+            6,
+            6.399999998509884
+          ],
+          "htmlWarmMs": [
+            0.8000000044703484,
+            0.6999999955296516,
+            0.7000000029802322
+          ],
+          "domMs": 1.2999999970197678,
+          "counts": {
+            "total": 643,
+            "post": 500,
+            "course": 14,
+            "paper": 129,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0006",
+            "syn-post-0007"
+          ],
+          "domNodes": 265,
+          "htmlChars": 18538
+        }
+      },
+      "techNav": {
+        "buildMs": [
+          2.899999998509884,
+          1.8000000044703484,
+          1.6999999955296516,
+          1.8000000044703484,
+          1.6999999955296516
+        ],
+        "renderMs": 0.20000000298023224,
+        "htmlChars": 7450,
+        "series": 8,
+        "routes": 3
+      },
+      "graphRouteMs": 496.3,
+      "graph": {
+        "perf": {
+          "modelMs": 403,
+          "layoutMs": 1,
+          "nodes": 3000,
+          "edges": 15996,
+          "visibleEdges": 2546,
+          "loadMs": 456
+        },
+        "domNodes": 17122,
+        "selectMs": 0.9,
+        "oneHopMs": 5.5,
+        "filterMs": 10.4,
+        "searchMs": 2.1,
+        "zoomMs": 32,
+        "listMs": 79,
+        "listCount": 3000
+      },
+      "knowledgeSeed": {
+        "ok": true,
+        "counts": {
+          "fav": 12,
+          "later": 0,
+          "reading": 0,
+          "done": 0,
+          "history": 30
+        }
+      },
+      "knowledgeRouteMs": 197.7,
+      "knowledge": {
+        "appNodes": 255,
+        "textLen": 1990
+      },
+      "postSwitch": {
+        "longPostMs": 179.9,
+        "secondPostMs": 57.1,
+        "backLongMs": 82.7
+      },
+      "postDom": {
+        "domNodes": 3935,
+        "tocLinks": 317,
+        "bodyChars": 53235
+      },
+      "metricsEnd": {
+        "TaskDuration": 2.36,
+        "TaskDurationMs": 2358.61,
+        "ScriptDuration": 0.41,
+        "ScriptDurationMs": 410.88,
+        "LayoutDuration": 0.48,
+        "LayoutDurationMs": 480.8,
+        "RecalcStyleDuration": 0.11,
+        "RecalcStyleDurationMs": 111.1,
+        "LayoutCount": 71,
+        "RecalcStyleCount": 198,
+        "JSHeapUsedSize": 35976036,
+        "JSHeapUsedSizeDelta": 35359180,
+        "JSHeapTotalSize": 105975808,
+        "JSHeapTotalSizeDelta": 104665088,
+        "Nodes": 193061,
+        "NodesDelta": 193053,
+        "JSEventListeners": 6491,
+        "JSEventListenersDelta": 6491,
+        "Documents": 14,
+        "DocumentsDelta": 12
+      },
+      "longTasks": 9
+    }
+  },
+  "meta": {
+    "phase": "optimized",
+    "startedAt": "2026-12-17T02:49:43.765Z",
+    "browser": "158.0.8127.108",
+    "channel": "chrome",
+    "node": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64",
+    "root": "D:\\workfunny\\blog",
+    "serviceWorkers": "blocked",
+    "viewport": "1440x900"
+  },
+  "finishedAt": "2026-12-17T02:49:53.090Z"
+}

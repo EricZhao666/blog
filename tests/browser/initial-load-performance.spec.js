@@ -160,8 +160,8 @@ async function main() {
     indexScripts.join(','));
   check('A2 非必要脚本（marked/purify/projects/related/post-slugs/search-discovery）已移出首屏',
     LAZY_SCRIPTS.every(s => indexScripts.indexOf(s) === -1), indexScripts.join(','));
-  check('A3 sw.js CACHE_VERSION 已按契约递增到 2026-12-16-1',
-    sw.cacheVersion === '2026-12-16-1', sw.cacheVersion);
+  check('A3 sw.js CACHE_VERSION 已按契约递增（> 2026-12-16-1）',
+    !!sw.cacheVersion && sw.cacheVersion > '2026-12-16-1', sw.cacheVersion);
   check('A4 sw.js 保留 REQUIRED/OPTIONAL_CORE/OPTIONAL 离线预缓存契约（未删减可选资源）',
     sw.required.length >= 8 && sw.core.indexOf('./js/projects.js') !== -1 &&
     sw.core.indexOf('./js/search-discovery.js') !== -1 &&
@@ -692,10 +692,10 @@ async function main() {
     await gotoHome(upg);
     await waitRoute(p, () => document.querySelectorAll('#app .article-card').length >= 1);
     await waitWarmComplete(p, optionalPaths, 12000);
-    const installInfo = await p.evaluate(async () => {
+    const installInfo = await p.evaluate(async (ver) => {
       const keys = await caches.keys();
-      return { keys, hasCore: keys.indexOf('blog-2026-12-16-1') !== -1, hasRt: keys.indexOf('blog-rt-2026-12-16-1') !== -1 };
-    });
+      return { keys, hasCore: keys.indexOf('blog-' + ver) !== -1, hasRt: keys.indexOf('blog-rt-' + ver) !== -1 };
+    }, sw.cacheVersion);
     check('I3 首次安装生成当前版本 core/rt 缓存', installInfo.hasCore && installInfo.hasRt, installInfo.keys.join(','));
     await p.evaluate(async () => {
       const old = await caches.open('blog-core-2026-12-15-3');
@@ -709,10 +709,10 @@ async function main() {
     let upgraded = null;
     const deadline = Date.now() + 6000;
     for (;;) {
-      upgraded = await p.evaluate(async () => {
+      upgraded = await p.evaluate(async (ver) => {
         const keys = await caches.keys();
-        return { keys, oldGone: keys.indexOf('blog-core-2026-12-15-3') === -1, newT2: keys.some(k => /2026-12-16-1-t2/.test(k)) };
-      });
+        return { keys, oldGone: keys.indexOf('blog-core-2026-12-15-3') === -1, newT2: keys.some(k => k.indexOf(ver + '-t2') !== -1) };
+      }, sw.cacheVersion);
       if (upgraded.oldGone && upgraded.newT2) break;
       if (Date.now() > deadline) break;
       await sleep(120);

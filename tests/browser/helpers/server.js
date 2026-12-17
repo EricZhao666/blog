@@ -66,6 +66,17 @@ function createServer(rootDir, prefix) {
       return res.end(body);
     }
 
+    // M4B-2：内存文件表（合成内容压力测试用，完全不落盘、不进入正式产物）
+    if (state.files && Object.prototype.hasOwnProperty.call(state.files, key)) {
+      const body = Buffer.from(String(state.files[key]), 'utf8');
+      res.writeHead(200, {
+        'Content-Type': MIME[path.extname(key)] || 'application/octet-stream',
+        'Cache-Control': 'no-store',
+        'Content-Length': body.length
+      });
+      return res.end(body);
+    }
+
     // 合成资源：用于验证运行期缓存容量淘汰，无需真实文件
     const gen = /^\/gen\/(\d+)\.txt$/.exec(rel);
     if (gen) {
