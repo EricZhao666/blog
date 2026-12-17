@@ -375,9 +375,9 @@ def main():
           ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and [f['bytes'] for f in st['firstScreen']['scripts']] == [52471, 205, 80089, 419377]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 207,354 B；搜索索引 746,473 B；图谱数据 496,677 B',
+    check('C3 首屏 CSS 207,354 B；搜索索引 745,761 B；图谱数据 496,677 B',
           st['firstScreen']['cssBytes'] == 207354
-          and st['searchIndex']['bytes'] == 746473
+          and st['searchIndex']['bytes'] == 745761
           and st['graph']['file']['bytes'] == 496677)
     check('C4 SW 版本基线一致（2026-12-17-3）且资源清单无缺口',
           st['sw']['cacheVersion'] == '2026-12-17-3'

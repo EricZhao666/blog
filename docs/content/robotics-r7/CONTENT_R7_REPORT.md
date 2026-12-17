@@ -146,12 +146,12 @@
 | 首屏 JS 明细 | data 44,648 / user-posts 205 / knowledge 80,089 / app 419,377 | data **52,471** / user-posts 205 / knowledge 80,089 / app 419,377 | 仅 `js/data.js` 增长；`editor.js` 仍按需 |
 | 首屏 CSS / HTML | 207,354 B / 8,844 B | 207,354 B / 8,844 B | 未变 |
 | 首屏全部关键资源 | 760,517 B / 7 请求 | **768,340 B / 7 请求** | JS 552,142 + CSS 207,354 + HTML 8,844 |
-| 搜索索引 | 622,371 B | **746,473 B** | +124,102 B（内容自然增长） |
+| 搜索索引 | 622,371 B | **745,761 B** | +123,390 B（内容自然增长） |
 | 图谱数据 | 430,349 B | **496,677 B** | +66,328 B（内容自然增长） |
 | 公开论文脚本 | 163,119 B | **180,795 B** | +17,676 B；仍为按需 `papers.js` |
 | 路由按需资源 16 项 | 646,310 B | **670,810 B** | +24,500 B；按路由/交互加载 |
 | SW CACHE_VERSION | `2026-12-17-2` | **`2026-12-17-3`** | 生产静态资源内容/清单变化，按契约递增并重记基线 |
-| SW 缓存资产 | 46 项 / 2,554,480 B | **46 项 / 2,653,138 B** | `REQUIRED` 8/863,829；`OPTIONAL_CORE` 7/78,664；`OPTIONAL_ASSETS` 31/1,710,645 |
+| SW 缓存资产 | 46 项 / 2,554,480 B | **46 项 / 2,652,013 B** | `REQUIRED` 8/863,829；`OPTIONAL_CORE` 7/78,664；`OPTIONAL_ASSETS` 31/1,709,520 |
 | 首屏 SW 资源视图 | 7 项 / 782,593 B | **7 项 / 790,416 B** | 分类视图，允许与 REQUIRED/OPTIONAL 重叠 |
 
 首屏 JS 增量归因全部为**内容自然增长**：12 篇新文章元数据、新增标签/既有文章标签与摘要修正、以及保留结构格式；未通过把数据转移到首屏 JSON/HTML 规避预算，未提高 640,000 B 预算，未改变测量口径。`js/editor.js` 保持 97,475 B 按需加载，未回到首屏。SW 因修改 `js/data.js`、`js/search-discovery.js`、`js/tech-navigation.js` 等生产静态资源而递增版本，当前全资产摘要基线已由 `python scripts/resource_budget.py --record-sw-baseline` 更新。资源归因证据：`docs/content/robotics-r7/evidence/resource-budget-after.json`、`docs/content/robotics-r7/baseline.json`、`docs/maintenance/m4c-governance/resource-budget-check.json`。

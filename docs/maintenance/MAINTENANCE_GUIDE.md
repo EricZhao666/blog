@@ -111,7 +111,7 @@
 
 ### 5.2 搜索索引
 
-- 生成：`python scripts/build_content.py --sync` 重建 `data/search-index.json`（当前 746,473 B）；只读校验 `python scripts/split_posts.py --check` / `build_content.py --check`。
+- 生成：`python scripts/build_content.py --sync` 重建 `data/search-index.json`（当前 745,761 B）；只读校验 `python scripts/split_posts.py --check` / `build_content.py --check`。
 - 搜索发现别名：`js/search-discovery.js`（纯数据、无 DOM；Content-R7 追加过程控制术语别名组，六→R1–R7 注释更新）；修改后跑 `search-discovery`、`search-best-match`、`search-ux`。
 - 冻结评测：58 条基线在 `docs/maintenance/m3b-search-discovery/search-eval-set.json`（Content-R7 未改写期望，Top-K 命中逐条一致）；R7 领域 12 条在 `docs/content/robotics-r7/search-eval-r7.json`；M4B-1/M4B-2 搜索快照保留在 `docs/maintenance/m4b1-initial-load/search-eval-*.json`、`docs/maintenance/m4b2-runtime/search-eval-*.json`；任何搜索改动必须保持冻结评测无退步。
 
@@ -125,9 +125,9 @@
 
 ## 6. SW 更新与缓存版本
 
-- 权威：`sw.js` 四个清单（Content-R7 当前值）：`REQUIRED_ASSETS`（8 项 / 863,829 B，安装阻塞）、`OPTIONAL_CORE`（7 项 / 78,664 B）、`OPTIONAL_ASSETS`（31 项 / 1,710,645 B，含 M4CR 新增 `./js/editor.js`）、`FIRST_SCREEN_ASSETS`（7 项 / 790,416 B，分类视图，允许与 REQUIRED/OPTIONAL 重叠）。资源重复只检查 `REQUIRED vs OPTIONAL_CORE vs OPTIONAL_ASSETS` 互斥。
+- 权威：`sw.js` 四个清单（Content-R7 当前值）：`REQUIRED_ASSETS`（8 项 / 863,829 B，安装阻塞）、`OPTIONAL_CORE`（7 项 / 78,664 B）、`OPTIONAL_ASSETS`（31 项 / 1,709,520 B，含 M4CR 新增 `./js/editor.js`）、`FIRST_SCREEN_ASSETS`（7 项 / 790,416 B，分类视图，允许与 REQUIRED/OPTIONAL 重叠）。资源重复只检查 `REQUIRED vs OPTIONAL_CORE vs OPTIONAL_ASSETS` 互斥。
 - 版本：`CACHE_VERSION=2026-12-17-3`；任何生产静态资源的**路径/内容/清单变化**必须按既有契约递增 `CACHE_VERSION` 并运行 `python scripts/resource_budget.py --record-sw-baseline` 记录新基线；Content-R7 因修改生产静态资源（`js/data.js`、`js/search-discovery.js`、`js/tech-navigation.js` 等）从 `2026-12-17-2` 递增至 `2026-12-17-3`，M4CR 历史证据保留。
-- 校验：`python scripts/resource_budget.py --check`（版本、四清单计数/字节/摘要、资源存在性、基线一致性；当前全资产 46 项 / 2,653,138 B，digest 前缀 `eb7b870f52c49f0e`，完整值见 `docs/maintenance/m4c-governance/sw-baseline.json` 与 `docs/content/robotics-r7/baseline.json`）；`content_audit.py` A13 汇总；浏览器侧由 `browser`、`sw-consistency`、`sw-upgrade`、`wikilink-version-consistency`、`initial-load-performance`、`runtime-scalability` 守护。
+- 校验：`python scripts/resource_budget.py --check`（版本、四清单计数/字节/摘要、资源存在性、基线一致性；当前全资产 46 项 / 2,652,013 B，digest 前缀 `8bdde3d480324a6a`，完整值见 `docs/maintenance/m4c-governance/sw-baseline.json` 与 `docs/content/robotics-r7/baseline.json`）；`content_audit.py` A13 汇总；浏览器侧由 `browser`、`sw-consistency`、`sw-upgrade`、`wikilink-version-consistency`、`initial-load-performance`、`runtime-scalability` 守护。
 - 严禁为凑体积删减离线覆盖资源或功能；SW 资源失败降级契约见 `docs/specifications/SW_CORRECTNESS_VALIDATION.md`。
 
 ---
@@ -190,7 +190,7 @@
 - **M4C 历史演练（保留证据）**：新增 12 篇文章 + 30 篇论文后，`js/data.js` 44,648→49,976 B（+5,328 B，内容自然增长），首屏 JS 644,927 B，超出 640,000 B **4,927 B**。该问题已由 M4CR 解耦处理。
 - **M4CR 归因与解耦结果**：把仅 `/editor` 使用且首屏执行的编辑器/草稿历史代码拆至按需 `js/editor.js`（97,475 B），`js/app.js` 514,657→419,377 B（-95,280 B），首屏 JS 639,599→544,319 B（-95,280 B）；SW `CACHE_VERSION` 递增为 `2026-12-17-2`，全缓存 46 项 / 2,554,480 B。归因类别为“资源调度变化”（首屏↔按需，非删功能）。
 - **M4CR 内容增长实测**：A 90/212 → 544,319 B；B R7 102/242 → 549,611 B（+5,292）；C R8 114/272 → 554,867 B（+10,548）；D R12 162/392 → 575,891 B（+31,572）；E 300/1000 → 636,371 B（+92,052，余量 3,629 B）。五场景均 ≤ 640,000 B 且离线首页成功。**优化目标中“内容增长导致首屏 JS 增量降低≥80%”未达成**：增量仍来自 `js/data.js` 内容元数据，本阶段通过降低基线而非改变增量斜率来释放增长空间。
-- **Content-R7 内容增长实测**：新增 12 篇文章 + 30 篇论文（含 4 篇既有文章补充 R7 延伸链接与标签），`js/data.js` 44,648→52,471 B（+7,823 B，内容自然增长：12 篇元数据、标签顺序、既有文章标签/摘要更新），首屏 JS 544,319→552,142 B，剩余 87,858 B；预算仍 640,000 B。搜索索引 622,371→746,473 B，图谱 430,349→496,677 B（489 节点 / 963 显式边 / 446 系列边），均为内容自然增长。SW `CACHE_VERSION` 因生产静态资源修改递增为 `2026-12-17-3`，全资产 46 项 / 2,653,138 B。五规模 M4CR 演练结果保留于 `docs/maintenance/m4cr-growth/`，Content-R7 见 `docs/content/robotics-r7/CONTENT_R7_REPORT.md`。
+- **Content-R7 内容增长实测**：新增 12 篇文章 + 30 篇论文（含 4 篇既有文章补充 R7 延伸链接与标签），`js/data.js` 44,648→52,471 B（+7,823 B，内容自然增长：12 篇元数据、标签顺序、既有文章标签/摘要更新），首屏 JS 544,319→552,142 B，剩余 87,858 B；预算仍 640,000 B。搜索索引 622,371→745,761 B，图谱 430,349→496,677 B（489 节点 / 963 显式边 / 446 系列边），均为内容自然增长。SW `CACHE_VERSION` 因生产静态资源修改递增为 `2026-12-17-3`，全资产 46 项 / 2,652,013 B。五规模 M4CR 演练结果保留于 `docs/maintenance/m4cr-growth/`，Content-R7 见 `docs/content/robotics-r7/CONTENT_R7_REPORT.md`。
 
 ---
 

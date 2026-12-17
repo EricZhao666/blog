@@ -11,9 +11,9 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 4952,
-      "contentChars": 2989,
-      "contentSha256": "fc561363291f26d45dfcab194aa0b529f77470c891b9850b8971ea619cf74231",
+      "contentBytes": 4867,
+      "contentChars": 2904,
+      "contentSha256": "1b923e0b1d84a64010201d5dedbb51e677daf4842f0a803513320a80b793e7e3",
       "file": "data/posts/industrial-ai-closed-loop-process-optimization.md",
       "id": "industrial-ai-closed-loop-process-optimization",
       "metaSha256": "4031b73754223c557419bdb93a897b9b3bec89155d49c468038da1fc65d6afaa",
@@ -29,9 +29,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 4459,
-      "contentChars": 2437,
-      "contentSha256": "637f310a0a94d716bbe2ca50ce92e1da531f6dd4eacc024874200d1d42d8dc83",
+      "contentBytes": 4379,
+      "contentChars": 2357,
+      "contentSha256": "f24b55a6c36b00e4133b5e49d7dd79376fc4b36dca0408ac7534426be96142da",
       "file": "data/posts/industrial-digital-twin-discrete-event-simulation.md",
       "id": "industrial-digital-twin-discrete-event-simulation",
       "metaSha256": "c535fe7e551877ec8907f38f9285979b13e0cd0552223c2c9ffa6af9e90eeada",
@@ -56,9 +56,9 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 5251,
-      "contentChars": 3094,
-      "contentSha256": "e5a9e7861a007ca5b062cbbd8c1f5a95ba084cf14e62f18385468cdb5ea0b8bd",
+      "contentBytes": 5164,
+      "contentChars": 3007,
+      "contentSha256": "6bdb8b0c00946948c94b15be1cd40a88c387c6d224e608ae29b14cb3562445b7",
       "file": "data/posts/industrial-ai-defect-detection-quality-prediction.md",
       "id": "industrial-ai-defect-detection-quality-prediction",
       "metaSha256": "2b62db2e5885bc1e18a0e6619926d460e8067151ca09eabe05f553700ccd6fac",
@@ -83,9 +83,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5773,
-      "contentChars": 3253,
-      "contentSha256": "825acf27e59e87bf997a8a33b183ede67daafee3e4828145143d8b90618bb8ff",
+      "contentBytes": 5669,
+      "contentChars": 3149,
+      "contentSha256": "4deb1517927c19a41431d314bb0174ebc7916fe114d36669c72b5ebc7bd16ee6",
       "file": "data/posts/plc-state-machine-industrial-control.md",
       "id": "plc-state-machine-industrial-control",
       "metaSha256": "0502a4128b1305cc85a8cf49c3e795c8c104a5988e3c44067b00c7be26905ff3",
@@ -922,13 +922,13 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 746473,
+    "bytes": 745761,
     "path": "data/search-index.json",
-    "sha256": "48458d0cb436b14ee98a8462e7a5d854c14df901c1be04a30ac3bb2c2575c285"
+    "sha256": "be67ba3b294ef750013be9d058d65aee18bc4e6da2c1e74ef9e5787f70fde50c"
   },
   "source": {
     "bytes": 52471,
-    "contentChars": 434127,
+    "contentChars": 433771,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 102,

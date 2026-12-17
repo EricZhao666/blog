@@ -2,12 +2,12 @@ group,scenario,metric,value,unit,source,note
 structural,first-screen,jsBytes,552142,B,index.html + scripts,budget=640000 headroom=87858
 structural,first-screen,cssBytes,207354,B,index.html + styles,
 structural,first-screen,localRequestCount,7,requests,index.html,html+js+css
-structural,search,searchIndexBytes,746473,B,data/search-index.json,
+structural,search,searchIndexBytes,745761,B,data/search-index.json,
 structural,graph,graphBytes,496677,B,data/content-links.json,nodes=489 explicit=963 series=446 isolated=147
 structural,static,staticPages,102,pages,posts/*.html,bytes=1861681
 structural,sw,REQUIRED_ASSETS,863829,B,sw.js,count=8
 structural,sw,OPTIONAL_CORE,78664,B,sw.js,count=7
-structural,sw,OPTIONAL_ASSETS,1710645,B,sw.js,count=31
+structural,sw,OPTIONAL_ASSETS,1709520,B,sw.js,count=31
 structural,sw,FIRST_SCREEN_ASSETS,790416,B,sw.js,count=7
 m4b1,desktop,fcpMs,104,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
 m4b1,desktop,lcpMs,284,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
