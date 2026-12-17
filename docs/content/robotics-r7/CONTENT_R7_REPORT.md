@@ -178,7 +178,7 @@
 - `python scripts/run_tests.py --workers 2 --json tests/reports/r7-full.json --report tests/reports/r7-full.md`：**PASS 112 / FAIL 0 / SKIP 0 / BLOCKED 0**，总耗时 1324.4s，112 套既有正式测试全部通过，无新增套件、无删除或弱化断言、四分片计划结构不变。
 - 关键契约通过：`initial-load-performance`（M4B-1）49/49、`runtime-scalability`（M4B-2）通过、`maintenance-governance` 94/94、`initial-load-performance` 首屏实测 552,142 B ≤ 640,000 B（`js/editor.js` 不在首屏）、`sw-consistency`/`sw-upgrade` 通过、`wikilink-version-consistency` 17/17、`static-posts-seo` 60/60、`learning-connections` 88/88、`learning-progress` 96/96、`knowledge-*` 全通过。
 
-**CI（最终 SHA）**：待创建 PR 并推送最终 SHA 后记录实际 run；要求 push `tests`、PR `tests` 与 `content-gate` 均 success，且本地/远程 SHA 一致、工作树干净。最终成功状态更新于第 11 节。
+**CI（提交 `1cec4a218685806b561151e255a7ab03177a84bf`）**：PR #71 的 push `tests`（run 50012024959）、PR `tests`（run 50012031970）与 `content-gate`（run 50012032020）全部 **success**，四个测试分片 0–3 均通过，`content / python-3.12` 与 `node-22 / python-3.12` 门禁通过。本地与远程 SHA 一致、工作树干净。报告仅补充本节 CI 证据后随最终文档提交，最终 SHA 的同类检查以 PR Checks 为准。
 
 ## 10. 未解决问题与人工审查事项
 
@@ -192,4 +192,4 @@
 - 既有 58 条冻结搜索评测未改写且 Top-K 命中逐条一致；新增 12 条 R7 领域评测全部 Top3。
 - 首屏 JS 552,142 B ≤ 640,000 B；未改动预算与测量口径；`js/editor.js` 保持按需；正式 112 套测试与四分片机制保留。
 - Content-R7 主报告：本文件；机器可读证据：`docs/content/robotics-r7/baseline.json`、`evidence/content-audit-after.json`、`evidence/search-eval-after.json`、`evidence/search-eval-r7-after.json`、`evidence/resource-budget-after.json`、`evidence/maintenance-drill.json`、`evidence/performance-baseline.json`；论文登记：`CONTENT_R7_SOURCE_REGISTER.csv`、`robotics_r7_papers.bib`。
-- 最终成功状态：**R7_PR_READY**（在最终 SHA 的 push tests、PR tests、content-gate 全部 success 且本地远程一致后确认；不自动合并、不直推 main、不修改 Pages 配置）。
+- 最终成功状态：**R7_PR_READY**（PR #71 已创建；提交 `1cec4a2` 的 push tests、PR tests、content-gate 全部 success，本地/远程一致且工作树干净；不自动合并、不直推 main、不修改 Pages 配置）。
