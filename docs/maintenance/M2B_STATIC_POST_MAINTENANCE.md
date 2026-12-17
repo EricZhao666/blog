@@ -1,6 +1,6 @@
 # 静态文章页维护契约（M2-B）
 
-> **历史快照说明（M4C 2026-12-17）**：本文为 M2-B 阶段维护契约，文中“当前 54 篇”与 SW 版本示例（`2026-12-04-1`）为当时快照；当前正式内容为 90 篇文章、90 个静态文章页、107 条 sitemap、`CACHE_VERSION=2026-12-17-1`。**当前有效契约请以 [MAINTENANCE_GUIDE.md](MAINTENANCE_GUIDE.md) 与 [M4C_GOVERNANCE_REPORT.md](M4C_GOVERNANCE_REPORT.md) 为准**；本文保留作历史参考，不删除原文。
+> **历史快照说明（M4C 2026-12-17）**：本文为 M2-B 阶段维护契约，文中“当前 54 篇”与 SW 版本示例（`2026-12-04-1`）为当时快照；当前正式内容为 90 篇文章、90 个静态文章页、107 条 sitemap、`CACHE_VERSION=2026-12-17-2`。**当前有效契约请以 [MAINTENANCE_GUIDE.md](MAINTENANCE_GUIDE.md)、[M4CR_CONTENT_GROWTH_REPORT.md](M4CR_CONTENT_GROWTH_REPORT.md) 与 [M4C_GOVERNANCE_REPORT.md](M4C_GOVERNANCE_REPORT.md) 为准**；本文保留作历史参考，不删除原文。
 
 适用：所有正式文章（当前 54 篇）。**静态页是派生数据，永远不要手改。**
 

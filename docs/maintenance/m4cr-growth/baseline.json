@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "phase": "M4CR",
+  "recordedAt": "2026-12-17",
+  "posts": 90,
+  "papers": 212,
+  "graphNodes": 447,
+  "staticPages": 90,
+  "sitemap": 107,
+  "searchEvalCases": 58,
+  "postIdsSha256": "4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612",
+  "paperIdsSha256": "ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831",
+  "idsDigest": "c41e88df8d500032f1e66d8bc947b4f5c1a86f881adf3a62d1868f13aeec2c87",
+  "firstScreenJsBytes": 544319,
+  "firstScreenJsBudgetBytes": 640000,
+  "firstScreenJsHeadroomBytes": 95681,
+  "firstScreenCssBytes": 207354,
+  "firstScreenHtmlBytes": 8844,
+  "firstScreenAllCriticalBytes": 760517,
+  "searchIndexBytes": 622371,
+  "contentLinksBytes": 430349,
+  "swVersion": "2026-12-17-2",
+  "swAssetDigest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
+  "swAssetCount": 46,
+  "swTotalBytes": 2554480,
+  "suites": 112,
+  "auditSummary": {
+    "areas": 10,
+    "blockers": 0,
+    "warnings": 42,
+    "manualReviews": 4,
+    "status": "PASS"
+  },
+  "beforeM4CR": {
+    "firstScreenJsBytes": 639599,
+    "firstScreenJsBudgetBytes": 640000,
+    "firstScreenJsHeadroomBytes": 401,
+    "swVersion": "2026-12-17-1",
+    "swAssetDigest": "cca32c456912aa3c362777fc5f6ddf39618d4e92f7bc5c00d5eb74c512b138e5",
+    "swTotalBytes": 2552181
+  }
+}

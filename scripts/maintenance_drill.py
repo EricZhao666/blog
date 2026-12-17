@@ -38,7 +38,7 @@ import content_audit as ca  # noqa: E402
 import resource_budget as rb  # noqa: E402
 
 DRILL_DATE = '2026-12-17'
-DRILL_NEW_SW_VERSION = '2026-12-17-2'
+DRILL_NEW_SW_VERSION = '2026-12-17-3'
 COPY_DIRS = ('js', 'data', 'posts', 'notes', 'css', 'vendor', 'icons')
 COPY_FILES = ('index.html', 'sw.js', 'feed.xml', 'sitemap.xml', 'manifest.json',
               'robots.txt', '404.html')
@@ -291,12 +291,18 @@ def run_simulation_drill(src_root, work_root):
         'expectedDelta': expected_delta,
         'deltaAsExpected': delta == expected_delta,
         'steps': steps,
-        # 步骤 1-4（sync/静态页/SW 基线）必须 exit 0；步骤 5-6（审计/预算检查）因预期预算阻断返回 1
+        # 步骤 1-4（sync/静态页/SW 基线）必须 exit 0；步骤 5-6（审计/预算检查）的退出码取决于
+        # 隔离树当时是否仍被首屏预算阻断（M4C 基线剩余 401B 时阻断；M4C-R 解耦后 +12 篇不再超限）。
+        'budgetBlocked': bool(after['resource'].get('overBudget')),
         'allStepsOk': all(s[1]['code'] == 0 for s in steps[:4]) and
-                      steps[4][1]['code'] == 1 and steps[5][1]['code'] == 1 and
-                      'RESOURCE_BUDGET_EXCEEDED' in steps[4][1]['output'],
-        # content_audit 在隔离树唯一预期阻断是首屏 JS 内容自然增长超预算；步骤 4 的审计返回 1 属预期
-        'auditBlockersOnlyBudget': all(f['code'] == 'RESOURCE_BUDGET_EXCEEDED' for f in after['blockers']),
+                      steps[4][1]['code'] == (1 if after['resource'].get('overBudget') else 0) and
+                      steps[5][1]['code'] == (1 if after['resource'].get('overBudget') else 0) and
+                      ((not after['resource'].get('overBudget')) or
+                       'RESOURCE_BUDGET_EXCEEDED' in steps[4][1]['output']),
+        # 仍有预算阻断时，content_audit 唯一预期阻断必须是首屏预算；已解耦时应有 0 blocker
+        'auditBlockersOnlyBudget': (all(f['code'] == 'RESOURCE_BUDGET_EXCEEDED' for f in after['blockers'])
+                                    if after['resource'].get('overBudget')
+                                    else not after['blockers']),
         'swVersionAfter': DRILL_NEW_SW_VERSION,
     }
 
@@ -419,7 +425,10 @@ def _inject_fixture(root):
 def _inject_budget(root):
     before = rb.compute_status(root)['budget']
     rel = 'js/drill-bloat-extra.js'
-    payload = '// M4C drill injected first-screen resource\n' + ('// padding\n' * 160)
+    # 动态按当前剩余预算注入足够大的首屏脚本（M4C-R 后基线余量显著增加，仍须可靠触发超限）。
+    pad_line = '// padding\n'
+    pad_count = max(160, (before['headroomBytes'] // len(pad_line)) + 1000)
+    payload = '// M4C drill injected first-screen resource\n' + (pad_line * pad_count)
     _write(os.path.join(root, rel.replace('/', os.sep)), payload)
     idx = os.path.join(root, 'index.html')
     html = _read(idx)
@@ -428,7 +437,7 @@ def _inject_budget(root):
     html = html.replace('</body>', '  <script defer src="%s"></script>\n</body>' % rel, 1)
     _write(idx, html)
     after = rb.compute_status(root)['budget']
-    return {'injected': 'add 2048B+ eager script %s to index.html' % rel,
+    return {'injected': 'add oversized eager script %s to index.html' % rel,
             'location': 'index.html',
             'beforeJsBytes': before['firstScreenJsBytes'],
             'afterJsBytes': after['firstScreenJsBytes'],

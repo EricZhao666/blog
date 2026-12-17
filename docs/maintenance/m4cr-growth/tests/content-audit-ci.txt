@@ -1,0 +1,56 @@
+== M4C content audit ==
+  [PASS] A1 稳定 ID 唯一性·正文↔索引                                   blockers=0 warnings=0 manual=0 (posts=90)
+  [PASS] A2/A3/A4 元数据·分类标签系列·日期                               blockers=0 warnings=0 manual=0 (posts=90，已登记系列=8)
+  [PASS] A1/A3 稳定 ID·实体分类                                     blockers=0 warnings=0 manual=0 (courses=45 labs=9)
+  [WARN] A7 论文标识与 DOI 重复检查                                    blockers=0 warnings=41 manual=0 (papers=212 materials=74 duplicateGroups=0)
+  [PASS] A6 内部链接与引用目标有效性                                      blockers=0 warnings=0 manual=0
+  [WARN] A8/A9 显式引用反向链接·图谱完整性                                 blockers=0 warnings=1 manual=0
+  [PASS] A10 学习路线引用有效性                                        blockers=0 warnings=0 manual=0 (routes=3 coreSeries=6 extraSeries=2)
+  [PASS] A11 静态页面·RSS·sitemap·派生一致性                           blockers=0 warnings=0 manual=0 (staticPages=90 sitemap=107)
+  [PASS] A12 测试 fixture 与正式内容隔离                               blockers=0 warnings=0 manual=0 (scanned=124 files)
+  [PASS] A13 资源预算与 SW 版本清单                                    blockers=0 warnings=0 manual=0 (firstScreenJs=544319/640000 headroom=95681)
+-- findings --
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-4: 论文缺少非阻断元数据 venue: paper-4
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-5: 论文缺少非阻断元数据 venue: paper-5
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-7: 论文缺少非阻断元数据 venue: paper-7
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-7: 论文缺少非阻断元数据 abstract: paper-7
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-13: 论文缺少非阻断元数据 venue: paper-13
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-14: 论文缺少非阻断元数据 venue: paper-14
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-16: 论文缺少非阻断元数据 venue: paper-16
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-17: 论文缺少非阻断元数据 venue: paper-17
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-18: 论文缺少非阻断元数据 venue: paper-18
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-25: 论文缺少非阻断元数据 venue: paper-25
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-25: 论文缺少非阻断元数据 abstract: paper-25
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-26: 论文缺少非阻断元数据 venue: paper-26
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-26: 论文缺少非阻断元数据 abstract: paper-26
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-27: 论文缺少非阻断元数据 venue: paper-27
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-27: 论文缺少非阻断元数据 abstract: paper-27
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-28: 论文缺少非阻断元数据 venue: paper-28
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-29: 论文缺少非阻断元数据 venue: paper-29
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-29: 论文缺少非阻断元数据 abstract: paper-29
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-30: 论文缺少非阻断元数据 venue: paper-30
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-38: 论文缺少非阻断元数据 venue: paper-38
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-39: 论文缺少非阻断元数据 venue: paper-39
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-40: 论文缺少非阻断元数据 venue: paper-40
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-40: 论文缺少非阻断元数据 abstract: paper-40
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-41: 论文缺少非阻断元数据 venue: paper-41
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-42: 论文缺少非阻断元数据 venue: paper-42
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-43: 论文缺少非阻断元数据 venue: paper-43
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-45: 论文缺少非阻断元数据 venue: paper-45
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-49: 论文缺少非阻断元数据 venue: paper-49
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-50: 论文缺少非阻断元数据 venue: paper-50
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-53: 论文缺少非阻断元数据 venue: paper-53
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-55: 论文缺少非阻断元数据 venue: paper-55
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-60: 论文缺少非阻断元数据 venue: paper-60
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-61: 论文缺少非阻断元数据 venue: paper-61
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-62: 论文缺少非阻断元数据 venue: paper-62
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 date: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 venue: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 abstract: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 url: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-68: 论文缺少非阻断元数据 venue: paper-68
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-72: 论文缺少非阻断元数据 venue: paper-72
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-74: 论文缺少非阻断元数据 venue: paper-74
+[WARNING] GRAPH_ISOLATED_NODES data/content-links.json: 图谱存在 147 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）
+SUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)
+BASELINE: posts=90 papers=212 graphNodes=447 staticPages=90 sitemap=107 eval=58 sw=2026-12-17-2 firstScreenJs=544319/640000 headroom=95681

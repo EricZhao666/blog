@@ -1,0 +1,41 @@
+{
+  "contentLinksBytes": 430349,
+  "firstScreen": {
+    "cssBytes": 207354,
+    "files": [
+      {
+        "bytes": 44648,
+        "path": "js/data.js",
+        "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
+      },
+      {
+        "bytes": 205,
+        "path": "js/user-posts.js",
+        "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2"
+      },
+      {
+        "bytes": 80089,
+        "path": "js/knowledge.js",
+        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
+      },
+      {
+        "bytes": 514657,
+        "path": "js/app.js",
+        "sha256": "586c09c3053b6a63d93b3edebdf06ca2572b4cd50e5101bad058b27ed65e8836"
+      }
+    ],
+    "headroomBytes": 401,
+    "jsBytes": 639599
+  },
+  "firstScreenJsBudget": 640000,
+  "graphNodes": 447,
+  "papers": 212,
+  "phase": "M4C",
+  "posts": 90,
+  "recordedAt": "2026-12-17",
+  "schemaVersion": 1,
+  "searchIndexBytes": 622371,
+  "sitemap": 107,
+  "staticPages": 90,
+  "swCacheVersion": "2026-12-17-1"
+}

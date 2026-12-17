@@ -5,7 +5,8 @@
 覆盖：
   - 内容基线不变量（90 文章 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap / 58 搜索评测）；
   - 统一内容审计入口：实时 0 BLOCKER、分级输出、统一派生重建一致；
-  - 资源预算：首屏 JS 639,599B / 640,000B / 剩余 401B，不擅自放宽；SW 版本与资源清单/基线一致；
+  - 资源预算：首屏 JS 544,319B / 640,000B / 剩余 95,681B，不擅自放宽；SW 版本与资源清单/基线一致；
+  - M4CR 契约：js/editor.js 按需加载、五规模 A–E 隔离演练、58 条搜索零退步、M4CR 基线证据与报告；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
   - 测试治理：112 套注册表、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
@@ -260,7 +261,9 @@ def test_fault_injection(tmp_root):
     saved = _backup_files(iso, ['index.html'])
     idx_text = saved['index.html'].decode('utf-8')
     bloat_rel = 'js/m4c-bloat-test.js'
-    bloat_bytes = b'// M4C governance test injected first-screen resource\n' + (b'// pad\n' * 260)
+    headroom = rb.compute_status(iso)['budget']['headroomBytes']
+    pad_bytes = max(4096, headroom + 1024)
+    bloat_bytes = b'// M4C governance test injected first-screen resource\n' + (b'// pad\n' * (pad_bytes // 7 + 1))
     idx_bad = idx_text.replace('</body>',
                                '  <script defer src="%s"></script>\n</body>' % bloat_rel, 1)
 
@@ -316,12 +319,30 @@ def main():
               evb.get('postIdsSha256') == b.get('postIdsSha256')
               and evb.get('paperIdsSha256') == b.get('paperIdsSha256')
               and evb.get('idsDigest') == b.get('idsDigest'))
-        check('B3 规模与 SW/预算字段与基线证据一致',
+        check('B3 M4C 历史快照字段保持（639,599B / 401B / 2026-12-17-1）',
               evb.get('posts') == 90 and evb.get('papers') == 212 and evb.get('graphNodes') == 447
               and evb.get('swVersion') == '2026-12-17-1'
               and evb.get('firstScreenJsBytes') == 639599
               and evb.get('firstScreenJsBudgetBytes') == 640000
               and evb.get('firstScreenJsHeadroomBytes') == 401)
+    m4cr_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4cr-growth', 'baseline.json')
+    check('B5 M4CR 当前基线证据存在且与正式内容/资源一致',
+          os.path.isfile(m4cr_ev_path))
+    if os.path.isfile(m4cr_ev_path):
+        mev = read_json('docs/maintenance/m4cr-growth/baseline.json')
+        check('B6 M4CR 基线稳定 ID 与内容规模一致',
+              mev.get('postIdsSha256') == b.get('postIdsSha256')
+              and mev.get('paperIdsSha256') == b.get('paperIdsSha256')
+              and mev.get('idsDigest') == b.get('idsDigest')
+              and mev.get('posts') == 90 and mev.get('papers') == 212
+              and mev.get('graphNodes') == 447 and mev.get('staticPages') == 90
+              and mev.get('sitemap') == 107 and mev.get('searchEvalCases') == 58)
+        check('B7 M4CR 基线记录 544,319B / 640,000B / 95,681B / 2026-12-17-2',
+              mev.get('firstScreenJsBytes') == 544319
+              and mev.get('firstScreenJsBudgetBytes') == 640000
+              and mev.get('firstScreenJsHeadroomBytes') == 95681
+              and mev.get('swVersion') == '2026-12-17-2'
+              and mev.get('suites') == 112)
 
     audit_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance', 'content-audit-baseline.json')
     check('B4 统一审计报告证据存在且 PASS', os.path.isfile(audit_ev_path) and
@@ -329,26 +350,71 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 639,599 B / 预算 640,000 B / 剩余 401 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 639599
+    check('C1 首屏 JS 544,319 B / 预算 640,000 B / 剩余 95,681 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 544319
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 401)
-    check('C2 首屏脚本集合为 4 个且字节与 M4B-1 基线一致',
+          and st['budget']['headroomBytes'] == 95681)
+    check('C2 首屏脚本集合为 4 个且字节与 M4CR 基线一致（editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [44648, 205, 80089, 514657])
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [44648, 205, 80089, 419377]
+          and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
     check('C3 首屏 CSS 207,354 B；搜索索引 622,371 B；图谱数据 430,349 B',
           st['firstScreen']['cssBytes'] == 207354
           and st['searchIndex']['bytes'] == 622371
           and st['graph']['file']['bytes'] == 430349)
-    check('C4 SW 版本基线一致（2026-12-17-1）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-17-1'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-1'
+    check('C4 SW 版本基线一致（2026-12-17-2）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-17-2'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-2'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
           set(['功能新增', '内容自然增长', '重复资源', '无效代码', '构建方式变化', '资源调度变化']) <=
           set(rb.ATTRIBUTION_CATEGORIES))
+    editor_path = os.path.join(ROOT, 'js', 'editor.js')
+    check('C6 按需编辑器模块 js/editor.js 存在且大小 97,475 B',
+          os.path.isfile(editor_path) and os.path.getsize(editor_path) == 97475)
+    idx_src = read('index.html')
+    sw_src = read('sw.js')
+    app_src = read('js/app.js')
+    defer_scripts = re.findall(r'<script\s+defer\s+src="([^"]+)"', idx_src)
+    check('C7 首页仍仅 4 个 defer 首屏脚本，/editor 早期预加载包含 js/editor.js',
+          defer_scripts == ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
+          and "js/editor.js" in idx_src and 'editorModuleReady' in app_src
+          and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
+          and "CACHE_VERSION = '2026-12-17-2'" in sw_src)
+    check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
+          sw_src.count("'./js/editor.js'") == 1)
+    # 资源预算与五规模基准（M4CR）
+    m4cr_dir = os.path.join(ROOT, 'docs', 'maintenance', 'm4cr-growth')
+    req_m4cr_ev = ['attribution.json', 'baseline.json', 'growth-scales.json', 'growth-matrix.csv',
+                   'scale-A.json', 'scale-B.json', 'scale-C.json', 'scale-D.json', 'scale-E.json',
+                   'search-invariance.json', 'resource-budget-after.json', 'sw-baseline.json',
+                   'before/resource-baseline.json']
+    missing_m4cr = [x for x in req_m4cr_ev if not os.path.isfile(os.path.join(m4cr_dir, x.replace('/', os.sep)))]
+    check('C9 M4CR 机器可读证据文件齐全', not missing_m4cr, missing_m4cr[:5])
+    gs = read_json('docs/maintenance/m4cr-growth/growth-scales.json')
+    sc = {x['scenario']: x['structural']['firstScreenJsBytes'] for x in gs.get('scenarios', [])}
+    hard = gs.get('hardTargets') or {}
+    check('C10 五规模 A–E 首屏 JS 均有记录且 ≤ 640,000 B，正式内容未变',
+          sc == {'A': 544319, 'B': 549611, 'C': 554867, 'D': 575891, 'E': 636371}
+          and all(v <= 640000 for v in sc.values())
+          and gs.get('formalUnchanged') is True
+          and hard.get('AtoDWithinBudget') is True and hard.get('EWithinBudget') is True
+          and hard.get('allProbesOk') is True and hard.get('allAuditsOk') is True)
+    inv = read_json('docs/maintenance/m4cr-growth/search-invariance.json')
+    inv_rows = [inv.get('search-eval') or {}, inv.get('search-dom') or {}]
+    check('C11 58 条冻结搜索评测逐条一致（搜索零退步）',
+          all(x.get('identical') is True and x.get('beforeRows') == 58 and x.get('afterRows') == 58
+              and x.get('diffs') == [] for x in inv_rows))
+    attr = read_json('docs/maintenance/m4cr-growth/attribution.json')
+    r7 = attr.get('r7DrillAttribution') or {}
+    check('C12 R7 归因记录 js/data.js +5,328 B 及字段来源',
+          r7.get('deltaBytes') == 5328
+          and r7.get('fieldLineBytesSum') == 5184 and r7.get('structuralAndTagOrderBytes') == 144
+          and (r7.get('fieldLineBytes') or {}).get('excerpt') == 1548
+          and (r7.get('fieldLineBytes') or {}).get('tags') == 924
+          and (r7.get('fieldLineBytes') or {}).get('title') == 888)
 
     # ------------------------------------------------------------ D 故障注入
     tmp_root = tempfile.mkdtemp(prefix='m4c-test68-')
@@ -446,10 +512,11 @@ def main():
     need_cats = ['首页关键JS', '首页关键CSS', '路由专属资源', '搜索索引', '知识图谱数据',
                  '实验室按需资源', 'SW 首次安装与预热', '正式缓存体积']
     joined_cats = ' '.join(budget_cats).replace(' ', '')
-    check('F6 资源预算 CSV 覆盖 8 类资源且记录 639599/640000/401',
+    check('F6 资源预算 CSV 覆盖 8 类资源且记录 544319/640000/95681',
           all(c.replace(' ', '') in joined_cats for c in need_cats)
-          and any(r.get('current_bytes') == '639599' and r.get('budget_bytes') == '640000'
-                  and r.get('headroom_bytes') == '401' for r in rb_rows),
+          and any(r.get('current_bytes') == '544319' and r.get('budget_bytes') == '640000'
+                  and r.get('headroom_bytes') == '95681' for r in rb_rows)
+          and any(r.get('path') == 'js/editor.js' and r.get('current_bytes') == '97475' for r in rb_rows),
           sorted(budget_cats))
     attrib_text = read('docs/maintenance/M4C_RESOURCE_BUDGET.csv')
     check('F7 资源预算 CSV 记录 6 类归因类别',
@@ -531,6 +598,32 @@ def main():
     # 演练脚本/审计脚本语法可由 python 导入（已导入成功即为证据）
     check('F17 新增维护脚本导入成功（content_audit/resource_budget/maintenance_drill）',
           hasattr(ca, 'run_audit') and hasattr(rb, 'compute_status') and hasattr(drill, 'run_simulation_drill'))
+
+    # M4CR 交付物与契约
+    m4cr_docs = [
+        'docs/maintenance/M4CR_CONTENT_GROWTH_REPORT.md',
+    ]
+    check('F18 M4CR 主报告存在', all(os.path.isfile(os.path.join(ROOT, p.replace('/', os.sep)))
+                                      for p in m4cr_docs))
+    m4cr_report = read('docs/maintenance/M4CR_CONTENT_GROWTH_REPORT.md')
+    for kw_name, kws in [
+        ('真实来源与归因', ['资源归因', '5,328', 'js/data.js']),
+        ('方案及原因', ['最小范围', 'js/editor.js', '未选择的方案']),
+        ('修改前后资源对比', ['639,599', '544,319', '95,681']),
+        ('五规模实测', ['A 正式基线', 'B R7', 'C R8', 'D R12', 'E 中长期压力']),
+        ('运行时与总资源', ['SW 缓存', '751,673', 'LCP', '离线']),
+        ('未解决与目标未达成', ['未达成', '3,629', '尚未解决']),
+        ('Content-R7 放行', ['Content-R7 可以直接启动']),
+        ('治理总结要点', ['复用', '新增', '重复', '人工', '维护成本']),
+    ]:
+        check('F19 M4CR 报告包含“%s”' % kw_name, all(k in m4cr_report for k in kws),
+              [k for k in kws if k not in m4cr_report])
+    check('F20 维护指南更新为 M4CR 当前值并引用 M4CR 报告',
+          '544,319' in guide and '95,681' in guide and '2026-12-17-2' in guide
+          and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
+          and 'M4CR' in guide)
+    check('F21 M4CR 未新增独立测试套件（仍 112 套）且四分片不变',
+          len(tests) == 112 and plan['shard_count'] == 4 and len(covered) == 112)
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

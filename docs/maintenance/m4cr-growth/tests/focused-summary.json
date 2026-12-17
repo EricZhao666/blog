@@ -1,0 +1,90 @@
+{
+  "search-discovery": {
+    "shard": 0,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 73,
+    "pass": 73,
+    "fail": 0
+  },
+  "learning-progress": {
+    "shard": 0,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 96,
+    "pass": 96,
+    "fail": 0
+  },
+  "sw-upgrade": {
+    "shard": 1,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 25,
+    "pass": 25,
+    "fail": 0
+  },
+  "initial-load-performance": {
+    "shard": 1,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 49,
+    "pass": 49,
+    "fail": 0
+  },
+  "browser": {
+    "shard": 2,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 37,
+    "pass": 37,
+    "fail": 0
+  },
+  "search-ux": {
+    "shard": 2,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 30,
+    "pass": 30,
+    "fail": 0
+  },
+  "search-best-match": {
+    "shard": 2,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 47,
+    "pass": 47,
+    "fail": 0
+  },
+  "runtime-scalability": {
+    "shard": 2,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 61,
+    "pass": 61,
+    "fail": 0
+  },
+  "maintenance-governance": {
+    "shard": 2,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 78,
+    "pass": 78,
+    "fail": 0
+  },
+  "sw-consistency": {
+    "shard": 3,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 37,
+    "pass": 37,
+    "fail": 0
+  },
+  "learning-connections": {
+    "shard": 3,
+    "ok": true,
+    "exitCode": 0,
+    "assertions": 88,
+    "pass": 88,
+    "fail": 0
+  }
+}
