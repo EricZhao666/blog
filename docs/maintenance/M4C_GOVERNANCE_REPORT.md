@@ -279,6 +279,10 @@ M4C 不继续做无明确收益的大规模性能重构，而是把 M1–M4 已�
   - M4B-1 `initial-load-performance`：49/49 PASS；M4B-2 `runtime-scalability`：PASS（`tests/initial-load-performance.txt`、`tests/runtime-scalability.txt`）。
   - 58 条冻结搜索评测：`search-eval.js` 与 `search-dom-eval.js` 重跑结果与 M4B-2 optimized 基线逐条完全一致（internal/UI/legacy 与 DOM 默认/视口/展开），`all58Retained=true`、`allNoRegression=true`（`search-rank-invariance.json`、`tests/search-eval.txt`、`tests/search-dom-eval.txt`）。
   - 定向内容/门禁/工作流契约测试（test29/test30/test31/ci-shard-gate/content-check/static-posts-check/feed-check）：8/8 套 PASS（`tests/targeted-ci-content.txt`）。
-- 远程验收：PR 创建后等待 push tests success、PR tests success、`content-gate` success 且为实际执行（非 skip）；最终 SHA 本地与远程一致、工作树干净。
-- PR 正文记录最终 SHA 与工作流结果；`docs/maintenance/m4c-governance/ci-status.json` 记录本地与远程核对状态（远程运行需在 PR 推送后写入 PR 正文核对，不在提交内伪造未来 SHA 的运行结果）。
-- 最终状态：**`M4C_PR_READY`**（不自动合并）。
+- 远程验收（PR #69，实现提交 `761b6f65ca943d1f21aec0c8eeb05b7c1f7974d8`）：
+  - push tests：success（run `49977764197`：shard plan + 4 分片 + 汇总门禁 `node-22 / python-3.12` 全部 success）。
+  - PR tests：success（run `49977796173`：shard plan + 4 分片 + 汇总门禁全部 success）。
+  - content-gate：success（run `49977796206`，`relevant=true`，实际执行 build_content/split_posts/gen_feed/check_static_posts/统一内容审计 `SUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)`/release_candidate，非 skip）。
+  - 随后的 docs-only 提交仅记录 CI 证据与本报告状态（不修改生产资源/测试/内容），其 push tests、PR tests、`content-gate` 同样在最终 SHA 上核实为 success，并记录于 PR 正文与 `docs/maintenance/m4c-governance/ci-status.json`。
+- 最终 SHA 本地与远程一致、工作树干净；PR 正文数据与最终报告一致。
+- 最终状态：**`M4C_PR_READY`**（不自动合并、不直接推送 main、不修改 Pages 配置）。

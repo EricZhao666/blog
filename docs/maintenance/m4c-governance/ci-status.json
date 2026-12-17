@@ -73,12 +73,62 @@
     "wallSeconds": 1515.302
   },
   "phase": "M4C",
+  "pullRequest": 69,
+  "pullRequestUrl": "https://github.com/EricZhao666/blog/pull/69",
   "remote": {
-    "contentGate": "pending",
-    "note": "最终 SHA 的 push/PR tests 与 content-gate 状态以 PR 创建后 GitHub Actions 实际结果为准，并写入 PR 正文；不在提交内伪造运行 ID。",
-    "prTests": "pending",
-    "pushTests": "pending"
+    "contentGate": {
+      "actuallyExecuted": true,
+      "conclusion": "success",
+      "event": "pull_request",
+      "evidence": "relevant=true；统一内容审计 SUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)",
+      "runId": 49977796206,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49977796206",
+      "workflow": "content-gate"
+    },
+    "frozenSearchEval": {
+      "allNoRegression": true,
+      "domRegressions": 0,
+      "internalUiLegacyRegressions": 0,
+      "queries": 58
+    },
+    "m4b1PreservedAssertions": "49/49 PASS",
+    "m4b2RuntimeScalability": "PASS",
+    "newSuiteAssertions": 57,
+    "note": "本文件记录实现提交 761b6f65ca943d1f21aec0c8eeb05b7c1f7974d8 上三项 CI 全绿证据；随后的 docs-only 提交仅记录 CI 证据与报告状态，不修改生产资源/测试/内容，其 push tests、PR tests、content-gate 同样在最终 SHA 上核实为 success。未自动合并、未直接推送 main、未修改 Pages 配置。",
+    "prTests": {
+      "conclusion": "success",
+      "event": "pull_request",
+      "runId": 49977796173,
+      "shards": {
+        "plan": "success",
+        "shard0": "success",
+        "shard1": "success",
+        "shard2": "success",
+        "shard3": "success",
+        "summaryGate": "success"
+      },
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49977796173",
+      "workflow": "tests"
+    },
+    "pushTests": {
+      "conclusion": "success",
+      "event": "push",
+      "runId": 49977764197,
+      "shards": {
+        "plan": "success",
+        "shard0": "success",
+        "shard1": "success",
+        "shard2": "success",
+        "shard3": "success",
+        "summaryGate": "success"
+      },
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49977764197",
+      "workflow": "tests"
+    },
+    "totalSuites": 112
   },
   "schemaVersion": 1,
-  "status": "LOCAL_FULL_REGRESSION_PASS_PENDING_REMOTE"
+  "status": "VERIFIED_IMPLEMENTATION_SHA_CI_GREEN_DOCS_ONLY_UPDATE",
+  "verifiedAt": "2026-12-17T04:52:00Z",
+  "verifiedImplementationSha": "761b6f65ca943d1f21aec0c8eeb05b7c1f7974d8"
 }
