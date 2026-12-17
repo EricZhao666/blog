@@ -151,12 +151,12 @@ GROUPS = {
         'wikilink-version-consistency',
         'static-posts-check',
     ],
-    'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade'],
+    'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade', 'initial-load-performance'],
     'browser': [
         'browser', 'sw-consistency', 'sw-upgrade', 'mobile-notes', 'course-seo',
         'papers-deeplink', 'editor-ux', 'editor-history', 'search-ux',
         'search-interaction', 'search-discovery', 'search-best-match', 'learning-connections', 'learning-progress', 'reading-experience', 'image-lightbox',
-        'ui-refresh', 'performance-accessibility', 'robot-kinematics', 'pid-control',
+        'ui-refresh', 'performance-accessibility', 'initial-load-performance', 'robot-kinematics', 'pid-control',
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
         'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
         'robot-motion-control-content', 'robot-software-simulation-content',
@@ -393,6 +393,8 @@ TESTS = [
      'desc': 'M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）'},
     {'name': 'ci-shard-gate', 'file': 'tests/test67_ci_shard_gate.py', 'kind': 'python',
      'desc': 'M4A-2：CI 四分片计划/LPT 均衡/封签身份契约/统一汇总门禁与负向回归'},
+    {'name': 'initial-load-performance', 'file': 'tests/browser/initial-load-performance.spec.js', 'kind': 'browser',
+     'desc': 'M4B-1：首屏资源集合与体积、按需加载、动态脚本失败重试、快速路由、SW 有界预热与离线/兼容/SEO/移动端'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

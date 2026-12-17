@@ -47,6 +47,9 @@ async function session(browser, base, opts) {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base + PREFIX + '/index.html#/', { waitUntil: 'load', timeout: 60000 });
   await page.waitForSelector('#searchInput', { state: 'visible' });
+  // M4B-1：search-discovery 改为首次搜索/聚焦时按需加载；直接调用内部搜索函数的用例
+  // 需要显式等待模块就绪（真实用户路径由 loadSearchSources() 自动触发）。
+  await page.evaluate(() => window.loadSearchDiscovery && window.loadSearchDiscovery());
   return { ctx, page, errors };
 }
 
@@ -708,9 +711,9 @@ async function main() {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随个人学习进度整改递增', /^2026-12-15-3$/.test(cacheVer), cacheVer);
-      check('B30 新脚本进入首屏与预缓存清单',
-        firstScreen.indexOf('js/search-discovery.js') !== -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
+      check('B29 SW 版本已随 M4B-1 整改递增', /^2026-12-16-1$/.test(cacheVer), cacheVer);
+      check('B30 search-discovery 改为按需加载但保留 SW 预缓存清单',
+        firstScreen.indexOf('js/search-discovery.js') === -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }
   } catch (err) {
     console.error('测试执行异常：' + (err && err.stack || err));

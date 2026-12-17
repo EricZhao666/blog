@@ -1,0 +1,60 @@
+{
+  "sha": "879d4b109c7290720f9465f1f2e63ce7ff8e83e6",
+  "branch": "perf/initial-load-resource-budget",
+  "verifiedAt": "2026-12-17",
+  "runs": {
+    "push_tests": {
+      "id": 49941998524,
+      "conclusion": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49941998524"
+    },
+    "pull_request_tests": {
+      "id": 49942005047,
+      "conclusion": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49942005047"
+    },
+    "pull_request_content_gate": {
+      "id": 49942004945,
+      "conclusion": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49942004945"
+    }
+  },
+  "jobs": [
+    {
+      "name": "push / shard plan",
+      "desc": "M4A-2 LPT 四分片计划（110 套自动纳入）",
+      "result": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49941998524"
+    },
+    {
+      "name": "push / test shard 0..3",
+      "desc": "4 个分片并行执行全部 110 套正式测试（含 initial-load-performance 49/49）",
+      "result": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49941998524"
+    },
+    {
+      "name": "push / node-22 / python-3.12",
+      "desc": "统一汇总门禁（M4A-2 所有检查通过）",
+      "result": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49941998524"
+    },
+    {
+      "name": "pull_request / test shard 0..3",
+      "desc": "PR 分片 tests 全部通过",
+      "result": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49942005047"
+    },
+    {
+      "name": "pull_request / node-22 / python-3.12",
+      "desc": "PR 统一汇总门禁通过",
+      "result": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49942005047"
+    },
+    {
+      "name": "pull_request / content-gate",
+      "desc": "content-gate 实际执行并成功",
+      "result": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49942004945"
+    }
+  ]
+}

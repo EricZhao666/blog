@@ -1,0 +1,47 @@
+resource,category,raw_bytes,gzip_bytes,baseline_eager,optimized_eager,first_render_required,first_interaction_required,route_ondemand,sw_precache,third_party,strategy,note
+index.html,document,8792,3362,是,是,是,是,否,install-required,否,外壳网络优先；超时整份回落同版本安装期快照（M2C 混版保护不变）,M4B-1 新增路由感知 inline 预加载（仅非首页 hash 触发，首页不注入任何非必要脚本）
+css/style.css,css,208018,36293,是,是,是,是,否,install-required,否,渲染阻塞样式，首屏必需（本阶段不拆分/不内联）,208KB 原始体积是慢网络首屏主要字节来源之一
+vendor/atom-one-light.min.css,css,856,401,是,是,是,否,否,install-core,否,代码高亮主题样式（<link rel=stylesheet> 原样保留）,856B，非主要瓶颈
+manifest.json,meta,1079,498,否,否,否,否,否,install-core,否,PWA 清单；不进渲染关键路径,保留原预缓存契约
+icons/icon-192.png,image,51599,35326,否,否,否,否,否,install-core,否,PWA 可选预缓存；安装失败不阻断,
+js/data.js,js,44648,14382,是,是,是,是,否,install-required,否,defer 首屏保留：90 篇文章元数据/首页卡片/同步搜索必需,首屏四脚本之一
+js/user-posts.js,js,205,222,是,是,是,是,否,install-core,否,defer 首屏保留：与 POSTS 合并为用户文章,仅 205B
+js/knowledge.js,js,80089,20494,是,是,是,是,否,install-required,否,defer 首屏保留：首页个人学习概览/收藏/待读/进度/知识中心依赖,80KB；保留首屏是为了不静默丢失个人学习闭环与既有契约
+js/app.js,js,506183,145848,是,是,是,是,否,install-required,否,defer 首屏保留：路由/渲染/搜索/交互单入口；M4B-1 未拆分 app.js,基线 498KB / 本轮 506KB，是首屏 JS 最大项；拆分建议列入 M4B-2
+vendor/marked.min.js,js,39903,12521,是,否,否,否,文章/课程/代码库/编辑器/课程笔记预览,install-required,否,按需 loadMarkdownLibs()（与 purify 并行、单飞 Promise、失败清理重试）；深链由路由感知早期加载并行拉取,移出首页首屏；SW 离线契约保留
+vendor/purify.min.js,js,29828,11768,是,否,否,否,文章/课程/代码库/编辑器,install-required,否,按需 loadMarkdownLibs()；DOMPurify hooks 惰性注册；缺失时 renderMarkdown 降级转义纯文本,安全净化不降级为不安全渲染
+js/projects.js,js,4957,2513,是,否,否,否,/projects、/project/:id、/knowledge、相关阅读,install-core,否,按需 loadProjects()（单飞 Promise、失败重试）,
+js/related.js,js,18369,7243,是,否,否,否,文章/课程/图谱相关推荐,install-required,否,按需 loadRelated()；relatedApply 仅在存在 [data-related] 挂载点且路由 token 一致时填充,
+js/post-slugs.js,js,8030,1988,是,否,否,否,文章/课程 canonical 计算,warm-optional,否,按需 loadPostPages()；正文渲染与静态页 canonical 保持兼容,8KB
+js/search-discovery.js,js,10380,4203,是,否,否,是,首次搜索/聚焦搜索框,install-core,否,loadSearchDiscovery() 单飞 + 最多 2 次有界尝试；applyGlobalSearch 等待 discovery 状态后再定稿,移出首页首屏；冻结 58 条搜索评测与别名召回保持
+js/content-links.js,js,8428,3495,否,否,否,否,含 WikiLink 的文章/课程/编辑器预览,warm-optional,否,ensureContentLinks() 与 marked/purify 并行加载（M4B-1 去掉串行链）；失败降级原文并可重试,基线即按需；M4B-1 仅并行化
+data/content-links.json,json,430349,73676,否,否,否,否,文章反向链接、/graph、/tech、/knowledge,warm-optional,否,fetch 单飞并后台校验；缺失局部降级,430KB，是文章渲染后主要后台字节与慢网路由等待之一
+data/posts/<id>.md,json,,,否,否,否,否,文章正文按 id 按需,runtime-ondemand,否,缓存优先 + 后台校验（isPostData 分支）；未缓存离线真实降级,不预缓存全部 90 篇
+data/search-index.json,json,622371,266479,否,否,否,是,首次全局搜索,runtime-ondemand,否,ensureSearchDocs() 首次搜索加载，后续复用,622KB 原始体积
+js/courses.js,js,14563,4751,否,否,否,首次搜索/课程路由,/courses、/course/:id、搜索,warm-optional,否,loadData(courses) 原按需契约不变；SW 后台有界预热,
+js/course-notes.js,js,100903,49608,否,否,否,首次搜索/课程路由,/courses、/course/:id、搜索,warm-optional,否,loadData(notes) 原按需契约不变,101KB
+js/note-slugs.js,js,966,509,否,否,否,首次搜索/课程路由,/courses、/course/:id、搜索,warm-optional,否,loadData(notes) 链式加载,
+js/papers.js,js,163119,41886,否,否,否,首次搜索/论文路由,/papers、深链、搜索,warm-optional,否,loadData(papers) 原按需契约不变,163KB
+js/codefiles.js,js,380654,32171,否,否,否,否,/code、/codelib/:id,runtime-ondemand,否,按需加载；network-first 写入运行期缓存（容量上限 120 保留）,381KB，不进入安装/预热
+js/tech-navigation.js,js,63453,19090,否,否,否,首次搜索/技术导航,/tech、搜索技术入口,warm-optional,否,loadTechNav()；M4B-1 与 content-links 索引并行,63KB
+js/learning-progress.js,js,10853,3341,否,否,否,学习路线/进度,/tech、/knowledge,warm-optional,否,纯计算层预热，离线路線/阶段进度只读,
+vendor/highlight.min.js,js,56113,20589,否,否,否,否,含代码块文章渲染后按帧分批高亮,warm-optional,否,ensureHighlight() 原按需契约不变,56KB
+js/robot-kinematics.js,js,7780,3210,否,否,否,否,/lab/robot-2r,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/robot-demo.js,js,23699,6761,否,否,否,否,/lab/robot-2r,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/pid-simulation.js,js,12359,5157,否,否,否,否,/lab/pid-control,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/pid-demo.js,js,29907,9062,否,否,否,否,/lab/pid-control,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/oee-calculation.js,js,13336,4637,否,否,否,否,/lab/oee-analysis,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/oee-demo.js,js,28770,8767,否,否,否,否,/lab/oee-analysis,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/spc-calculation.js,js,45955,14782,否,否,否,否,/lab/spc-analysis,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/spc-demo.js,js,62498,16647,否,否,否,否,/lab/spc-analysis,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/kalman-calculation.js,js,24575,7581,否,否,否,否,/lab/kalman-filter,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/kalman-demo.js,js,37720,10057,否,否,否,否,/lab/kalman-filter,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/path-planning.js,js,35500,10583,否,否,否,否,/lab/path-planning,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/path-planning-demo.js,js,49056,13422,否,否,否,否,/lab/path-planning,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/motion-profile.js,js,20133,5999,否,否,否,否,/lab/motion-profile,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/motion-profile-demo.js,js,28151,7692,否,否,否,否,/lab/motion-profile,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/agv-scheduling.js,js,62617,15684,否,否,否,否,/lab/agv-scheduling,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/agv-scheduling-demo.js,js,31218,8996,否,否,否,否,/lab/agv-scheduling,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/hand-eye-calibration.js,js,66293,19698,否,否,否,否,/lab/hand-eye-calibration,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+js/hand-eye-calibration-demo.js,js,48740,12718,否,否,否,否,/lab/hand-eye-calibration,warm-optional,否,实验路由按需加载；SW 后台有界预热保留离线可用性,deep link 由路由感知早期加载并行拉取
+https://giscus.app/client.js,third-party,,,否,否,否,否,文章页渲染后懒挂评论,none,是,第三方延后（loadGiscus 渲染后挂载）；性能测量通过 CDP 屏蔽第三方，不计入本地字节,raw/gzip 字节不适用（外部域名）
