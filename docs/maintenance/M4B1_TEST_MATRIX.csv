@@ -92,3 +92,9 @@ LOCAL-41,受影响既有回归/冻结基线,test6,jsdom,课程区：笔记视图
 LOCAL-42,受影响既有回归/冻结基线,search-eval-58,browser,冻结 58 条搜索评测 internal/UI/DOM 排名对照,PASS（58/58 保留，internal/UI/legacy 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
 LOCAL-43,受影响既有回归/冻结基线,search-dom-58,browser,冻结 58 条真实 DOM 搜索评测排名对照,PASS（58/58 保留，default/viewport/expanded 逐条无退步）,docs/maintenance/m4b1-initial-load/search-rank-invariance.json
 LOCAL-44,受影响既有回归/冻结基线,content-baseline,内容/SW,内容规模与稳定 ID 未变化，不新增文章/论文,PASS（90 篇 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap）,本地定向执行记录；最终以对应 SHA 四分片 CI 为准
+CI-01,四分片统一门禁,push / shard plan,CI,M4A-2 LPT 四分片计划（110 套自动纳入）,success,https://github.com/EricZhao666/blog/actions/runs/49941998524
+CI-02,四分片统一门禁,push / test shard 0..3,CI,4 个分片并行执行全部 110 套正式测试（含 initial-load-performance 49/49）,success,https://github.com/EricZhao666/blog/actions/runs/49941998524
+CI-03,四分片统一门禁,push / node-22 / python-3.12,CI,统一汇总门禁（M4A-2 所有检查通过）,success,https://github.com/EricZhao666/blog/actions/runs/49941998524
+CI-04,四分片统一门禁,pull_request / test shard 0..3,CI,PR 分片 tests 全部通过,success,https://github.com/EricZhao666/blog/actions/runs/49942005047
+CI-05,四分片统一门禁,pull_request / node-22 / python-3.12,CI,PR 统一汇总门禁通过,success,https://github.com/EricZhao666/blog/actions/runs/49942005047
+CI-06,四分片统一门禁,pull_request / content-gate,CI,content-gate 实际执行并成功,success,https://github.com/EricZhao666/blog/actions/runs/49942004945

@@ -4,8 +4,8 @@
 - 仓库：`D:/workfunny/blog`
 - 分支：`perf/initial-load-resource-budget`
 - 开发基线：`f0ea5c2c7f76b564c66c3444ba324ad757a31027`（PR #66 合并后的 main）
-- 最终提交 SHA：`{{FINAL_SHA}}`
-- 最终状态：`{{FINAL_STATE}}`
+- 实现/测试/证据最终提交 SHA：`879d4b109c7290720f9465f1f2e63ce7ff8e83e6`（该 SHA 的三项 CI 全绿；报告与矩阵的后续文档更新提交仅修改 `docs/maintenance/`，不改生产代码与测试）
+- 最终状态：`M4B1_PR_READY`
 - 正式回归套件：109 → **110**（新增 `initial-load-performance`，并由现有四分片自动纳入；保留 M4A 四分片、统一汇总门禁与串行回退机制）
 - 内容基线：90 篇文章、212 篇论文、447 个图谱节点、90 个静态文章页、107 条 sitemap（未新增/删除文章或论文，稳定 ID 未变化）
 
@@ -341,6 +341,17 @@
 
 ## 10. CI 与最终验收
 
-{{CI}}
+最终提交 `879d4b109c7290720f9465f1f2e63ce7ff8e83e6` 的三项 CI 全部成功（`docs/maintenance/m4b1-initial-load/ci-status.json`）：
+
+| 检查 | 运行 | 结果 |
+| --- | --- | --- |
+| push 分片 tests（shard plan + 4 个分片执行全部 110 套 + node/python 统一汇总门禁） | [49941998524](https://github.com/EricZhao666/blog/actions/runs/49941998524) | success |
+| PR 分片 tests（4 个分片 + 统一汇总门禁） | [49942005047](https://github.com/EricZhao666/blog/actions/runs/49942005047) | success |
+| content-gate（实际执行并成功） | [49942004945](https://github.com/EricZhao666/blog/actions/runs/49942004945) | success |
+
+- 首轮 CI（`d4b9cba`）暴露了实验室套件离线缓存断言与有界预热异步落盘的时序竞争（`spc-analysis` R12.1、`pid-control`/`oee-analysis` R12.1、`kalman-filter` K8.1），已在 `879d4b1` 通过 `waitLabCached()` 有界等待适配（不降低离线断言强度），本地 4 套 + `robot-kinematics` 复测通过后重跑 CI 全绿。
+- 正式套件数 110：`TESTS` 注册 110 套（新增 `initial-load-performance`），`GROUPS['sw']`/`GROUPS['browser']` 已包含该专项，四分片 LPT 计划自动纳入。
+- 内容门禁 content-gate 成功：90 篇文章 / 212 篇论文 / 447 个图谱节点 / 90 个静态页 / 107 条 sitemap 保持，未新增文章或论文。
+- PR 由 `gh pr create` 创建，未自动合并、未直接推送 main、未修改 Pages 配置。
 
 最终状态：`M4B1_PR_READY`（不自动合并、不直接推送 main、不修改 Pages 配置）。
