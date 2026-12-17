@@ -5,7 +5,91 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 01:24:54 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 07:33:32 +0000</lastBuildDate>
+    <item>
+      <title>工业闭环控制系统工程架构：从测量链到执行器与安全接管</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-closed-loop-control-architecture-engineering</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-closed-loop-control-architecture-engineering</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>工业闭环控制在现场常败于时间链、执行器约束和模式交接。本文给出从测量、实时控制、监督到质量确认的分层架构，并用合成仿真量化测量延迟与接管恢复。</description>
+    </item>
+    <item>
+      <title>工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-process-system-identification-dynamic-modeling</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-process-system-identification-dynamic-modeling</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>围绕 FOPDT、阶跃试验与遗忘因子 RLS 讲清过程建模、延迟估计、残差检查与激励条件，明确高 R² 不等于模型可外推。</description>
+    </item>
+    <item>
+      <title>PID 抗积分饱和、执行器约束与无扰切换的工程整定</title>
+      <link>https://ericzhao666.github.io/blog/#/post/pid-anti-windup-bumpless-transfer-engineering</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/pid-anti-windup-bumpless-transfer-engineering</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>把 PID 抗积分饱和、速率限制、手动跟踪与串级配合放在同一个模式状态机下，对比无抗饱和、条件积分与反算法的合成仿真结果。</description>
+    </item>
+    <item>
+      <title>自适应控制与在线参数估计：从递推最小二乘到安全约束</title>
+      <link>https://ericzhao666.github.io/blog/#/post/adaptive-control-online-parameter-estimation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/adaptive-control-online-parameter-estimation</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从 RLS、STR 与 MRAC 出发讨论在线参数估计的激励条件、协方差管理、投影边界与无扰更新，强调自适应模块是受监督的参数服务。</description>
+    </item>
+    <item>
+      <title>工业模型预测控制：多约束优化、可行性恢复与在线实施</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-mpc-multi-constraint-optimization</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-mpc-multi-constraint-optimization</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>系统说明工业 MPC 的预测模型、目标函数、输入/输出约束、无静差扰动模型与可行性回退，并给出带输入和速率约束的可复现示例。</description>
+    </item>
+    <item>
+      <title>数据驱动控制与局部过程增益估计：从阶跃扰动到 VRFT 与 IFT</title>
+      <link>https://ericzhao666.github.io/blog/#/post/data-driven-control-local-gain-estimation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/data-driven-control-local-gain-estimation</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>辨析局部增益估计的动态对齐与闭环偏差，比较 VRFT、IFT 与 DeePC 的数据需求与边界，并给出 VRFT 设计 PI 的合成示例。</description>
+    </item>
+    <item>
+      <title>多变量耦合分析与解耦控制：RGA、配对与工程化折中</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multivariable-decoupling-rga-control</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multivariable-decoupling-rga-control</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>用 RGA、Niederlinski 指标与 2×2 合成过程说明多变量解耦、配对、静态解耦、条件数与执行器约束之间的工程折中。</description>
+    </item>
+    <item>
+      <title>工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-process-drift-detection-online-compensation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-process-drift-detection-online-compensation</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。</description>
+    </item>
+    <item>
+      <title>安全约束、监督控制与故障降级：控制权交接与重启恢复</title>
+      <link>https://ericzhao666.github.io/blog/#/post/safety-supervisory-control-fault-degradation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/safety-supervisory-control-fault-degradation</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从模式状态机、Simplex 架构与 CBF-QP 讨论监督控制如何隔离安全层，处理人工接管、过期命令、重启核对、控制系统异常恢复与斜坡恢复。</description>
+    </item>
+    <item>
+      <title>迭代学习控制与 Run-to-Run Control：从批次迭代到逐件质量收敛</title>
+      <link>https://ericzhao666.github.io/blog/#/post/iterative-learning-run-to-run-control</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/iterative-learning-run-to-run-control</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>梳理 ILC 收敛条件与 R2R 递推，重点分析量测延迟、漂移、异常批次和重复补偿对批次稳定性的影响，并给出合成对比。</description>
+    </item>
+    <item>
+      <title>软测量、质量预测与闭环质量控制：延迟对齐、置信度与执行边界</title>
+      <link>https://ericzhao666.github.io/blog/#/post/soft-sensor-quality-prediction-closed-loop-control</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/soft-sensor-quality-prediction-closed-loop-control</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从回归/PLS、时间对齐和延迟偏差修正讲起，讨论软测量置信度、适用域、级联质量控制与质量放行边界，避免把预测值当实测值。</description>
+    </item>
+    <item>
+      <title>长期自主工业控制系统架构：运行边界、自恢复与综合案例</title>
+      <link>https://ericzhao666.github.io/blog/#/post/long-term-autonomous-industrial-control-architecture</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/long-term-autonomous-industrial-control-architecture</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。</description>
+    </item>
     <item>
       <title>智能制造综合工程实践：生产、物流、质量与调度联合仿真</title>
       <link>https://ericzhao666.github.io/blog/#/post/smart-manufacturing-joint-simulation-case</link>

@@ -467,7 +467,7 @@ async function assertNoBlankGroups(page) {
 
     // D7：CACHE_VERSION 按契约递增且仍预缓存索引
     const swText = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    check('D7.1 CACHE_VERSION 递增到本轮版本', /const CACHE_VERSION = '2026-12-17-2'/.test(swText));
+    check('D7.1 CACHE_VERSION 递增到本轮版本', /const CACHE_VERSION = '2026-12-17-3'/.test(swText));
     check('D7.2 SW 仍预缓存 content-links.json', swText.indexOf("'./data/content-links.json'") !== -1);
 
     // ===== F：M3C2-R 目标权威性与降级语义反例 =====
@@ -475,7 +475,13 @@ async function assertNoBlankGroups(page) {
     const r5PostsSrc = 'const POSTS = ' +
       fs.readFileSync(fixture('posts-r5-225611b.json'), 'utf8') + ';\nconst TAG_ORDER = [];\n';
     const r5IndexSrc = fs.readFileSync(fixture('content-links-r5-225611b.json'), 'utf8');
-    const cc62IndexSrc = fs.readFileSync(fixture('content-links-cc2908e.json'), 'utf8');
+    // F3 需要“与当前 POSTS 同版本、但缺 labs 字段”的索引；Content-R7 后文章集已从 90 增至 102，
+    // 历史 90 篇 fixture 与当前版本不再同源（relation=index-stale），因此从当前权威索引移除 labs 构造同版本反例。
+    const cc62IndexSrc = JSON.stringify((() => {
+      const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'content-links.json'), 'utf8'));
+      delete idx.labs;
+      return idx;
+    })());
 
     // F1：真实 R5 历史 POSTS（78 篇）+ 当前索引 —— AGV 实验室不得输出失效文章链接
     state.overrides['/js/data.js'] = r5PostsSrc;
@@ -567,7 +573,7 @@ async function assertNoBlankGroups(page) {
         demo: !!document.querySelector('#hyeDemoRoot')
       };
     });
-    check('F3.1 历史索引缺 labs 时实验室降级且演示不受影响',
+    check('F3.1 同版本索引缺 labs 时实验室降级且演示不受影响',
       f3.state === 'degraded' && f3.hidden === false && f3.theory === 0 && f3.demo &&
       /未收录该实验室/.test(f3.text), JSON.stringify(f3));
     await openPost(s9.page, 'robot-inverse-kinematics-jacobian-singularity');

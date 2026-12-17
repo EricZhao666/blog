@@ -73,3 +73,8 @@ print('mean wait', simulate([0, 10, 12, 30, 31], 15.0))   # 10.8 s
 ## 小结
 
 数字孪生的价值取决于模型是否被验证、数据是否及时、状态是否可守恒。离散事件仿真用事件日历把这三点变成可以测试的代码，而不是停留在概念层。
+
+## R7 延伸：长期自主运行架构
+
+- [[post:long-term-autonomous-industrial-control-architecture|长期自主工业控制系统架构]]：数字孪生与监督恢复如何共同支持模型生命周期和运行边界。
+- [[post:industrial-process-drift-detection-online-compensation|工业过程漂移检测与在线补偿]]：模型失配与过程漂移的在线监测和降级处理。

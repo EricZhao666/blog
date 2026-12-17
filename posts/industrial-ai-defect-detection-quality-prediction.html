@@ -154,6 +154,12 @@ print('flagged:', int((s &gt; tau).sum()), 'of', len(s))   # 预期约 5 个异�
 </ul>
 <h2>小结</h2>
 <p>工业缺陷检测应优先问"有没有缺陷样本"，再决定用监督分割还是无监督异常检测；质量预测把检测前移到过程变量，用统计控制图降低事后报废。</p>
+<h2>R7 延伸：质量预测与闭环质量控制</h2>
+<ul>
+<li><a href="../posts/soft-sensor-quality-prediction-closed-loop-control.html" class="wikilink" data-wikilink="post:soft-sensor-quality-prediction-closed-loop-control">软测量、质量预测与闭环质量控制</a>：从离线质量预测走向带延迟对齐、置信度与回退的闭环应用。</li>
+<li><a href="../posts/industrial-process-drift-detection-online-compensation.html" class="wikilink" data-wikilink="post:industrial-process-drift-detection-online-compensation">工业过程漂移检测与在线补偿</a>：区分短时扰动与持续漂移，并限制补偿权限。</li>
+<li><a href="../posts/iterative-learning-run-to-run-control.html" class="wikilink" data-wikilink="post:iterative-learning-run-to-run-control">迭代学习控制与 Run-to-Run Control</a>：把批次质量结果转化为保守、可审计的配方调整。</li>
+</ul>
 
       </div>
     </article>

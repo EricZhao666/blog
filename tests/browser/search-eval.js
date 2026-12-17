@@ -19,7 +19,7 @@
  * 数据源未就绪（<5/5）视为评测失败（退出码 3），绝不静默继续。
  *
  * 用法：
- *   node tests/browser/search-eval.js --root <仓库根> [--out <json>] [--label before]
+ *   node tests/browser/search-eval.js --root <仓库根> [--out <json>] [--label before] [--eval-set <评测集>]
  * 退出码：0 正常产出；2 环境不可用；3 数据未就绪 / 评测无法进行。
  */
 const path = require('path');
@@ -53,7 +53,9 @@ async function main() {
   const root = path.resolve(arg('root', DEFAULT_ROOT));
   const out = arg('out', '');
   const label = arg('label', 'run');
-  const evalSet = JSON.parse(fs.readFileSync(EVAL_FILE, 'utf8'));
+  const evalFile = path.resolve(root, arg('eval-set',
+    'docs/maintenance/m3b-search-discovery/search-eval-set.json'));
+  const evalSet = JSON.parse(fs.readFileSync(evalFile, 'utf8'));
   const available = fs.existsSync(path.join(root, 'index.html'));
   if (!available) fail(2, '根目录不是可服务的站点：' + root);
 

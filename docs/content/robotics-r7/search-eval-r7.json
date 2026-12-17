@@ -1,0 +1,165 @@
+{
+  "hitRule": "Top-k 命中 = 期望集合中任一稳定 ID 出现在合并排序（discovery + 四类结果，按 score 降序、类型序、order、id 升序）的前 k 位。空期望集合 = 排序结果为空才算命中（Top-1/3/5 同时记命中或同时记未命中）。",
+  "idScheme": {
+    "post": "post:<post.id>",
+    "course": "course:<course.id>",
+    "paper": "paper:<paper.id>",
+    "material": "material:<material.id>",
+    "series": "series:<slug>",
+    "route": "route:<slug>",
+    "lab": "lab:<slug>"
+  },
+  "categories": [
+    {
+      "key": "exact-post-title",
+      "label": "精确文章标题",
+      "note": "整条标题查询：Top-1 必须命中，任何整改都不得退化"
+    },
+    {
+      "key": "post-title-fragment",
+      "label": "文章标题片段",
+      "note": "标题内的技术短语"
+    },
+    {
+      "key": "zh-term",
+      "label": "中文技术词"
+    },
+    {
+      "key": "en-term",
+      "label": "英文技术词"
+    },
+    {
+      "key": "abbrev",
+      "label": "缩写 / 别名归一化",
+      "note": "ROS2、VLA、MPC、SLAM、AGV/RGV、OEE、PLC"
+    },
+    {
+      "key": "mixed",
+      "label": "中英混合查询"
+    },
+    {
+      "key": "paper-title",
+      "label": "论文标题",
+      "note": "论文深链必须是持久 ID"
+    },
+    {
+      "key": "series",
+      "label": "技术系列",
+      "note": "M3A 六系列 + 扩展系列"
+    },
+    {
+      "key": "route",
+      "label": "学习路线"
+    },
+    {
+      "key": "lab",
+      "label": "交互实验室"
+    },
+    {
+      "key": "no-result",
+      "label": "无结果查询",
+      "note": "必须稳定返回空结果，不能靠模糊扩展硬凑"
+    }
+  ],
+  "version": "R7-SEARCH-EVAL-1",
+  "frozenAt": "2026-12-17",
+  "authoring": "人工策展：覆盖 Content-R7 工业闭环控制、自适应控制与数据驱动过程优化主题；预期集合只依据新文章标题与工程主题，不参考算法实际返回。",
+  "queries": [
+    {
+      "id": "r01",
+      "category": "zh-term",
+      "query": "PID 抗积分饱和",
+      "expect": [
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ]
+    },
+    {
+      "id": "r02",
+      "category": "en-term",
+      "query": "anti-windup",
+      "expect": [
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ]
+    },
+    {
+      "id": "r03",
+      "category": "zh-term",
+      "query": "自适应控制",
+      "expect": [
+        "post:adaptive-control-online-parameter-estimation"
+      ]
+    },
+    {
+      "id": "r04",
+      "category": "en-term",
+      "query": "adaptive control",
+      "expect": [
+        "post:adaptive-control-online-parameter-estimation"
+      ]
+    },
+    {
+      "id": "r05",
+      "category": "zh-term",
+      "query": "模型预测控制 多约束",
+      "expect": [
+        "post:industrial-mpc-multi-constraint-optimization"
+      ]
+    },
+    {
+      "id": "r06",
+      "category": "en-term",
+      "query": "system identification",
+      "expect": [
+        "post:industrial-process-system-identification-dynamic-modeling"
+      ]
+    },
+    {
+      "id": "r07",
+      "category": "zh-term",
+      "query": "过程漂移",
+      "expect": [
+        "post:industrial-process-drift-detection-online-compensation"
+      ]
+    },
+    {
+      "id": "r08",
+      "category": "abbrev",
+      "query": "Run-to-Run Control",
+      "expect": [
+        "post:iterative-learning-run-to-run-control"
+      ]
+    },
+    {
+      "id": "r09",
+      "category": "zh-term",
+      "query": "控制系统异常恢复",
+      "expect": [
+        "post:safety-supervisory-control-fault-degradation"
+      ]
+    },
+    {
+      "id": "r10",
+      "category": "zh-term",
+      "query": "闭环质量控制",
+      "expect": [
+        "post:soft-sensor-quality-prediction-closed-loop-control"
+      ]
+    },
+    {
+      "id": "r11",
+      "category": "abbrev",
+      "query": "VRFT",
+      "expect": [
+        "post:data-driven-control-local-gain-estimation"
+      ]
+    },
+    {
+      "id": "r12",
+      "category": "mixed",
+      "query": "多变量解耦 RGA",
+      "expect": [
+        "post:multivariable-decoupling-rga-control"
+      ]
+    }
+  ]
+}

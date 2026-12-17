@@ -40,7 +40,9 @@ async function main() {
   const root = path.resolve(arg('root', DEFAULT_ROOT));
   const out = arg('out', '');
   const label = arg('label', 'run');
-  const evalSet = JSON.parse(fs.readFileSync(EVAL_FILE, 'utf8'));
+  const evalFile = path.resolve(root, arg('eval-set',
+    'docs/maintenance/m3b-search-discovery/search-eval-set.json'));
+  const evalSet = JSON.parse(fs.readFileSync(evalFile, 'utf8'));
   if (!fs.existsSync(path.join(root, 'index.html'))) fail(2, '根目录不是可服务的站点：' + root);
 
   const { server } = createServer(root, PREFIX);

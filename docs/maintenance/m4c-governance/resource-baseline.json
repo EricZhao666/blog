@@ -1,12 +1,12 @@
 {
-  "contentLinksBytes": 430349,
+  "contentLinksBytes": 496677,
   "firstScreen": {
     "cssBytes": 207354,
     "files": [
       {
-        "bytes": 44648,
+        "bytes": 52471,
         "path": "js/data.js",
-        "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
+        "sha256": "99a0d334f9744b986927a0e9c0471cacdb37f3c0b22e87ba6cd218522f20de48"
       },
       {
         "bytes": 205,
@@ -24,18 +24,18 @@
         "sha256": "a4d2eb994381f75baf9525b69ab8de433d7edb55ac05c349447a151ac52fe53e"
       }
     ],
-    "headroomBytes": 95681,
-    "jsBytes": 544319
+    "headroomBytes": 87858,
+    "jsBytes": 552142
   },
   "firstScreenJsBudget": 640000,
-  "graphNodes": 447,
-  "papers": 212,
+  "graphNodes": 489,
+  "papers": 242,
   "phase": "M4C",
-  "posts": 90,
+  "posts": 102,
   "recordedAt": "2026-12-17",
   "schemaVersion": 1,
-  "searchIndexBytes": 622371,
-  "sitemap": 107,
-  "staticPages": 90,
-  "swCacheVersion": "2026-12-17-2"
+  "searchIndexBytes": 746473,
+  "sitemap": 119,
+  "staticPages": 102,
+  "swCacheVersion": "2026-12-17-3"
 }

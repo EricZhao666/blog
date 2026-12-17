@@ -97,3 +97,8 @@ END_CASE;
 ## 小结
 
 PLC 的价值在于"可预测"：扫描周期有上界、状态转移有限、过期命令被拒绝。把这些约束写成显式的状态机与序号校验，比在梯形图里堆砌互锁更能避免现场故障。
+
+## R7 延伸：控制权交接与安全监督
+
+- [[post:industrial-closed-loop-control-architecture-engineering|工业闭环控制系统工程架构]]：PLC 状态机之外，控制器还需要测量有效性、执行器反馈和控制权交接。
+- [[post:safety-supervisory-control-fault-degradation|安全约束、监督控制与故障降级]]：模式切换、未决命令清理、重启核对与独立安全层设计。

@@ -1,0 +1,56 @@
+{
+  "case": "synthetic-sensor-bias-supervisor",
+  "disclaimer": "合成仿真示例，不代表任何真实装置或工厂实测数据",
+  "plant": {
+    "type": "FOPDT",
+    "K": 1.2,
+    "tau_s": 8.0,
+    "theta_s": 1.0,
+    "Ts_s": 0.5
+  },
+  "fault": {
+    "window_s": [
+      40.0,
+      48.0
+    ],
+    "sensor_bias": 0.6,
+    "threshold": 0.25,
+    "hysteresis": 0.12
+  },
+  "naive": {
+    "metrics": {
+      "iae_40_70s": 4.751,
+      "min_true_output_40_70s": 0.57,
+      "max_true_output_40_70s": 0.999,
+      "max_abs_u_rate": 0.2,
+      "constraint_violations": 0
+    },
+    "events": []
+  },
+  "supervisor": {
+    "metrics": {
+      "iae_40_70s": 4.318,
+      "min_true_output_40_70s": 0.682,
+      "max_true_output_40_70s": 1.102,
+      "max_abs_u_rate": 0.2,
+      "constraint_violations": 0
+    },
+    "events": [
+      {
+        "t": 41.0,
+        "mode": "HOLD",
+        "reason": "sensor_model_residual"
+      },
+      {
+        "t": 49.0,
+        "mode": "RAMP",
+        "reason": "measurement_recovered"
+      },
+      {
+        "t": 52.5,
+        "mode": "AUTO",
+        "reason": "ramp_complete"
+      }
+    ]
+  }
+}

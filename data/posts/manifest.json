@@ -11,9 +11,9 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 4088,
-      "contentChars": 2475,
-      "contentSha256": "411df1edfe47e10ce0ff9347decc67f0ebbc81b288ed2cf7c24485d74a58fab0",
+      "contentBytes": 4952,
+      "contentChars": 2989,
+      "contentSha256": "fc561363291f26d45dfcab194aa0b529f77470c891b9850b8971ea619cf74231",
       "file": "data/posts/industrial-ai-closed-loop-process-optimization.md",
       "id": "industrial-ai-closed-loop-process-optimization",
       "metaSha256": "4031b73754223c557419bdb93a897b9b3bec89155d49c468038da1fc65d6afaa",
@@ -29,13 +29,13 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 3983,
-      "contentChars": 2131,
-      "contentSha256": "6920fff1d3fd500a9a7af9d44e87ff0775fecbd310e02406feb58cd421cf1f83",
+      "contentBytes": 4459,
+      "contentChars": 2437,
+      "contentSha256": "637f310a0a94d716bbe2ca50ce92e1da531f6dd4eacc024874200d1d42d8dc83",
       "file": "data/posts/industrial-digital-twin-discrete-event-simulation.md",
       "id": "industrial-digital-twin-discrete-event-simulation",
-      "metaSha256": "8d1ab7a984fd595990a0760035c3950d0a556625fffab5ea5a0e630ebc0d7a8a",
-      "readingMinutes": 3
+      "metaSha256": "c535fe7e551877ec8907f38f9285979b13e0cd0552223c2c9ffa6af9e90eeada",
+      "readingMinutes": 4
     },
     {
       "contentBytes": 4363,
@@ -56,9 +56,9 @@
       "readingMinutes": 3
     },
     {
-      "contentBytes": 4593,
-      "contentChars": 2678,
-      "contentSha256": "7408e5e01021479d094ae2abf6515793b57b2f99f0ab877d9a7f2cc73b929073",
+      "contentBytes": 5251,
+      "contentChars": 3094,
+      "contentSha256": "e5a9e7861a007ca5b062cbbd8c1f5a95ba084cf14e62f18385468cdb5ea0b8bd",
       "file": "data/posts/industrial-ai-defect-detection-quality-prediction.md",
       "id": "industrial-ai-defect-detection-quality-prediction",
       "metaSha256": "2b62db2e5885bc1e18a0e6619926d460e8067151ca09eabe05f553700ccd6fac",
@@ -83,9 +83,9 @@
       "readingMinutes": 4
     },
     {
-      "contentBytes": 5243,
-      "contentChars": 2915,
-      "contentSha256": "0c6d41e8193aaf9ed24c4fa863ec7b489ad5cdc6235d3ecf28dbde37cf15dfee",
+      "contentBytes": 5773,
+      "contentChars": 3253,
+      "contentSha256": "825acf27e59e87bf997a8a33b183ede67daafee3e4828145143d8b90618bb8ff",
       "file": "data/posts/plc-state-machine-industrial-control.md",
       "id": "plc-state-machine-industrial-control",
       "metaSha256": "0502a4128b1305cc85a8cf49c3e795c8c104a5988e3c44067b00c7be26905ff3",
@@ -286,7 +286,7 @@
       "contentSha256": "4e07b2f003aa1ed2b48eedd14b427ce6113fbccfc2f0d3fcb999c87712f8b493",
       "file": "data/posts/robot-lqr-ilqr-ddp-mpc.md",
       "id": "robot-lqr-ilqr-ddp-mpc",
-      "metaSha256": "08c5ae817559f7f03ebb74e194997042a87d900c41c53e1cca6739cb13b6ff77",
+      "metaSha256": "e21483031137307c13101386625fc817ed201f1448226ff7e667ad139bc0ced5",
       "readingMinutes": 7
     },
     {
@@ -810,21 +810,129 @@
       "id": "deep-learning-in-slam",
       "metaSha256": "d733c36b57d2b5df0881f6ac27ee450c4ceeabf532b51e360b9272b3de4bbbb4",
       "readingMinutes": 7
+    },
+    {
+      "contentBytes": 10996,
+      "contentChars": 5760,
+      "contentSha256": "59f548e8daab6a17cbc2ce32e01cf68e763d16b70e75c725a13102445da47771",
+      "file": "data/posts/industrial-closed-loop-control-architecture-engineering.md",
+      "id": "industrial-closed-loop-control-architecture-engineering",
+      "metaSha256": "8f81110974d7d95a8d3232b4df2630b88fc55aaddc1517f6778829bc0960602e",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 9782,
+      "contentChars": 5582,
+      "contentSha256": "15007a86873d0a14e0e3e9e9c7d5e4e04263daa7d537f46292e7aefdb75762cc",
+      "file": "data/posts/industrial-process-system-identification-dynamic-modeling.md",
+      "id": "industrial-process-system-identification-dynamic-modeling",
+      "metaSha256": "0b249b77599bb51d82d2ceb473c7f0eac2df04c8e42aa66470712e3e5909ca93",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 9979,
+      "contentChars": 5676,
+      "contentSha256": "615fa62687595928d6189585356e0a74bead70cde0e5f8f5b333e32351936817",
+      "file": "data/posts/pid-anti-windup-bumpless-transfer-engineering.md",
+      "id": "pid-anti-windup-bumpless-transfer-engineering",
+      "metaSha256": "141c5af506ea2ddc10db480066a30fe30afa4e7ddff9c2a3abd0b707e0021a77",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9748,
+      "contentChars": 5474,
+      "contentSha256": "d1859d3289a9e6598da261db454489d9da2253b8f3c6c8bfaff7470a4ea77594",
+      "file": "data/posts/adaptive-control-online-parameter-estimation.md",
+      "id": "adaptive-control-online-parameter-estimation",
+      "metaSha256": "4df7a40add116c78e35729a34fac21716aaa8b631013c11dd7ed19a52d3b1d34",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 10302,
+      "contentChars": 5996,
+      "contentSha256": "2caed3df26e0ffabd8894505757a8b4c4597bd1252c8ec2247948d0a836e0e6e",
+      "file": "data/posts/industrial-mpc-multi-constraint-optimization.md",
+      "id": "industrial-mpc-multi-constraint-optimization",
+      "metaSha256": "030844e7ab7e97b77538d16c932b4d87b5fc9f0f67a44e807c832aec179cae26",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 9818,
+      "contentChars": 5316,
+      "contentSha256": "5548a819dfe123b6b1036afc562576c223571fc0990b7134250d3a9890343c72",
+      "file": "data/posts/data-driven-control-local-gain-estimation.md",
+      "id": "data-driven-control-local-gain-estimation",
+      "metaSha256": "4c02538801eaca2b91f5155fe2859e2b1bcc0363084307ae70f6bc81db87f5dd",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9236,
+      "contentChars": 5473,
+      "contentSha256": "4b988f1d85762a383343fd0f4ffcb8d5d2b4e4cfc66b28f1c68df263f783adb9",
+      "file": "data/posts/multivariable-decoupling-rga-control.md",
+      "id": "multivariable-decoupling-rga-control",
+      "metaSha256": "78a65ce25ce4edbdd6980c5097a277926912a615639d3a56f8cb2a12f79a21c0",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9222,
+      "contentChars": 4985,
+      "contentSha256": "25ddac0021a5be8e5fb3c890fd9a4a5eaf7fb3ba977ccb8e2a2dd40fc04085c1",
+      "file": "data/posts/industrial-process-drift-detection-online-compensation.md",
+      "id": "industrial-process-drift-detection-online-compensation",
+      "metaSha256": "3d25381705627bc476fa8f281f871b7f40252f9a16aa4ca45f93ac3b8ab958c5",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9837,
+      "contentChars": 5603,
+      "contentSha256": "0254e44da3b6b87b1b41b3f4f9d634ad9a6130714797da97fed735d519ce2a8f",
+      "file": "data/posts/safety-supervisory-control-fault-degradation.md",
+      "id": "safety-supervisory-control-fault-degradation",
+      "metaSha256": "edb3a3d2f0436a20b9942ee8e3dbf4d88bc8c8cb0827afac23f664aaebafee22",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9061,
+      "contentChars": 4935,
+      "contentSha256": "53510db558522748528a21df58c7dc9acdfa21d588f0cffc58d2f5f817c5a4db",
+      "file": "data/posts/iterative-learning-run-to-run-control.md",
+      "id": "iterative-learning-run-to-run-control",
+      "metaSha256": "49f5059f2e4a678aa13808c04eb9aa456ed65c9cd911791399ccb8ef1e456316",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9769,
+      "contentChars": 5470,
+      "contentSha256": "e6169f58e0e6d25948fbb20ce2fb3ee02a19c99fc5948c6af1b222b7e3fda4b4",
+      "file": "data/posts/soft-sensor-quality-prediction-closed-loop-control.md",
+      "id": "soft-sensor-quality-prediction-closed-loop-control",
+      "metaSha256": "106600a6be556df8a17bb03f53d83af4edaa5feb8edf70cab6de8314df4d64b4",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 10742,
+      "contentChars": 5592,
+      "contentSha256": "72b40dc81d3eac691d826d98d237b0757d9cbafb3e6dfbdbe040582627d67c6b",
+      "file": "data/posts/long-term-autonomous-industrial-control-architecture.md",
+      "id": "long-term-autonomous-industrial-control-architecture",
+      "metaSha256": "1426c155e3164f45aae63dd149a24fabb46c1f9b7d30ef0e8cdfeae8eb9af5c8",
+      "readingMinutes": 8
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 622371,
+    "bytes": 746473,
     "path": "data/search-index.json",
-    "sha256": "64d4d4502fd6ced27da1c9420988adb946073c3a0c89b7860eda49eac7737456"
+    "sha256": "48458d0cb436b14ee98a8462e7a5d854c14df901c1be04a30ac3bb2c2575c285"
   },
   "source": {
-    "bytes": 44648,
-    "contentChars": 366691,
+    "bytes": 52471,
+    "contentChars": 434127,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 90,
-    "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
+    "posts": 102,
+    "sha256": "99a0d334f9744b986927a0e9c0471cacdb37f3c0b22e87ba6cd218522f20de48"
   },
   "tagOrder": [
     "具身智能",
@@ -935,7 +1043,58 @@
     "贝叶斯优化",
     "过程优化",
     "调度对比",
-    "可靠性断言"
+    "可靠性断言",
+    "工业闭环控制",
+    "控制系统架构",
+    "测量与执行器",
+    "安全接管",
+    "过程控制",
+    "系统辨识",
+    "过程建模",
+    "阶跃响应",
+    "递推最小二乘",
+    "FOPDT",
+    "抗积分饱和",
+    "无扰切换",
+    "执行器约束",
+    "自适应控制",
+    "在线参数估计",
+    "MRAC",
+    "遗忘因子",
+    "模型预测控制",
+    "MPC",
+    "约束优化",
+    "无静差控制",
+    "数据驱动控制",
+    "VRFT",
+    "IFT",
+    "增益估计",
+    "多变量控制",
+    "解耦控制",
+    "RGA",
+    "过程耦合",
+    "配对分析",
+    "过程漂移",
+    "漂移监测",
+    "EWMA",
+    "CUSUM",
+    "在线补偿",
+    "安全控制",
+    "监督控制",
+    "故障降级",
+    "控制权交接",
+    "重启恢复",
+    "迭代学习控制",
+    "Run-to-Run",
+    "逐件控制",
+    "批次控制",
+    "收敛性",
+    "软测量",
+    "闭环质量控制",
+    "延迟对齐",
+    "置信度",
+    "自主控制",
+    "长期运行"
   ],
   "version": 2
 }

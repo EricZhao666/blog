@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。">
+  <title>工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-process-drift-detection-online-compensation.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿 · Eric's Notebook">
+  <meta property="og:description" content="比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-process-drift-detection-online-compensation.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿 · Eric's Notebook">
+  <meta name="twitter:description" content="比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿","description":"比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"过程漂移, 漂移监测, EWMA, CUSUM, 在线补偿, 工业闭环控制","articleSection":"工业闭环控制与过程优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-process-drift-detection-online-compensation.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业过程漂移检测与在线补偿：从 EWMA 与 CUSUM 到可审计补偿</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 工业闭环控制与过程优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%BF%87%E7%A8%8B%E6%BC%82%E7%A7%BB">过程漂移</a><a class="tag" href="../#/tags/%E6%BC%82%E7%A7%BB%E7%9B%91%E6%B5%8B">漂移监测</a><a class="tag" href="../#/tags/EWMA">EWMA</a><a class="tag" href="../#/tags/CUSUM">CUSUM</a><a class="tag" href="../#/tags/%E5%9C%A8%E7%BA%BF%E8%A1%A5%E5%81%BF">在线补偿</a><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E9%97%AD%E7%8E%AF%E6%8E%A7%E5%88%B6">工业闭环控制</a></div>
+        </div>
+        <p class="course-notes-summary">比较 EWMA 与 CUSUM 对缓坡、阶跃和噪声的响应，讨论量测延迟、误报率、补偿权限、审计与故障降级，避免多重补偿相互叠加。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>工业过程很少以“突然跳变”的方式失效。更多时候是传感器缓慢偏置、催化剂活性下降、阀门摩擦增大、换热器结垢，导致质量或回路残差每天漂移一点。漂移检测的难点不是算出一条报警，而是区分正常波动、负荷变化与真正的模型/仪表漂移，并决定何时只提示、何时补偿、何时退出闭环。本文比较 EWMA 与 CUSUM 的工程用法，并给出补偿的边界与审计要求。</p>
+<h2>1. 工程问题与典型场景</h2>
+<p>常见漂移来源：</p>
+<ul>
+<li>测量漂移：压力/温度变送器零漂、pH 电极老化、分析仪标定偏移；</li>
+<li>过程漂移：原料品质变化、负荷上升、结垢、催化剂衰减；</li>
+<li>执行器漂移：阀门粘滞、定位器零点漂移、泵效率下降；</li>
+<li>模型漂移：原辨识模型在工况改变后预测残差持续偏置。</li>
+</ul>
+<p>工程上要回答四个问题：</p>
+<ol>
+<li>变化是短期扰动还是持续漂移？</li>
+<li>变化来自测量端、执行端还是过程本身？</li>
+<li>是否需要补偿；补偿的范围、速率和审计记录是什么？</li>
+<li>何时必须报警、切手动或停用在线补偿，而不是继续“修偏差”？</li>
+</ol>
+<h2>2. 检测模型：EWMA 与 CUSUM</h2>
+<p>设标准化残差或质量偏差为 <code>x[k] = (y[k] - μ0) / σ</code>，零假设下均值 0、标准差 1。</p>
+<h3>2.1 EWMA</h3>
+<pre><code class="language-text">z[k] = λ * x[k] + (1 - λ) * z[k-1]
+</code></pre>
+<p>稳态标准差约为 <code>sqrt(λ/(2-λ))</code>，控制限可取：</p>
+<pre><code class="language-text">UCL/LCL = ±L * sqrt(λ/(2-λ))
+</code></pre>
+<p><code>λ</code> 越小，对慢漂移越敏感，但对阶跃响应更慢；常见 <code>λ ∈ [0.1, 0.3]</code>。EWMA 适合检测缓慢持续偏移，但参数需根据允许的误报率和目标漂移幅值标定。</p>
+<h3>2.2 CUSUM</h3>
+<p>CUSUM 累积偏离目标方向的偏差：</p>
+<pre><code class="language-text">S+[k] = max(0, S+[k-1] + (x[k] - K))
+S-[k] = max(0, S-[k-1] - (x[k] + K))
+</code></pre>
+<p>当 <code>max(S+, S-) &gt; H</code> 时报警。<code>K</code> 常取目标漂移幅值的一半（标准化单位），<code>H</code> 由允许的平均运行长度（ARL）决定。CUSUM 对小幅持续偏移通常比单点阈值更灵敏，但会累积，所以报警后需要明确的重置/确认逻辑；不能在干扰下反复触发。</p>
+<h3>2.3 漂移与阶跃、噪声的区分</h3>
+<ul>
+<li>单点尖峰：用变化率、中值滤波或数据有效性层剔除，不应直接触发模型重训。</li>
+<li>阶跃扰动：检测后先判断是否为可测负荷变化（前馈变量同步变化），再决定是否调整模型。</li>
+<li>缓慢漂移：EWMA/CUSUM 更合适，需结合同方向连续性、持续时间与工艺上下文。</li>
+<li>测量漂移 vs 过程漂移：用冗余测量、实验室比对、阀位反馈或模型残差方向辅助判别；仅靠单一残差无法可靠归因。</li>
+</ul>
+<h2>3. 可复现示例：步变与缓坡的检测延迟</h2>
+<p>下面代码为<strong>合成仿真示例</strong>，不来自工厂数据：对 400 次重复序列分别注入 <code>1σ</code> 阶跃与 <code>0.1σ/样本</code> 缓坡，比较 EWMA（<code>λ=0.2, L=3</code>）和 CUSUM（<code>K=0.5, H=5</code>）的首次报警延迟。代码也打印了一次 1000 点零假设序列的误报情况，用来说明阈值必须按误报率标定。</p>
+<pre><code class="language-python">import random, math
+
+def detect(seq, lam=0.2, L=3.0, K=0.5, H=5.0):
+    ewma = sp = sm = 0.0
+    lim = L * math.sqrt(lam / (2 - lam))
+    ew_alarm = cu_alarm = None
+    for i, x in enumerate(seq, start=1):
+        ewma = lam*x + (1-lam)*ewma
+        sp = max(0.0, sp + x - K)
+        sm = max(0.0, sm - x - K)
+        if ew_alarm is None and abs(ewma) &gt; lim:
+            ew_alarm = i
+        if cu_alarm is None and max(sp, sm) &gt; H:
+            cu_alarm = i
+    return ew_alarm, cu_alarm
+
+rng = random.Random(9)
+null = [rng.gauss(0, 1) for _ in range(1000)]
+print('null', detect(null)[0] is not None, detect(null)[1] is not None)
+ew_step, cu_step, ew_drift, cu_drift = [], [], [], []
+for _ in range(400):
+    base = [rng.gauss(0, 1) for _ in range(50)]
+    step = base + [rng.gauss(1, 1) for _ in range(150)]
+    drift = base + [rng.gauss(0.1*(i+1), 1) for i in range(150)]
+    a, b = detect(step); ew_step.append(a-50 if a else 999); cu_step.append(b-50 if b else 999)
+    a, b = detect(drift); ew_drift.append(a-50 if a else 999); cu_drift.append(b-50 if b else 999)
+avg = lambda xs: round(sum(xs)/len(xs), 1)
+print('step', avg(ew_step), avg(cu_step))
+print('drift', avg(ew_drift), avg(cu_drift))
+</code></pre>
+<p>合成仿真输出（在这组示例参数下）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>EWMA</th>
+<th>CUSUM</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>1σ</code> 阶跃平均检测延迟（样本）</td>
+<td>7.7</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td><code>0.1σ/样本</code> 缓坡平均检测延迟（样本）</td>
+<td>10.8</td>
+<td>10.7</td>
+</tr>
+<tr>
+<td>单条 1000 点零假设序列</td>
+<td>出现报警</td>
+<td>出现报警</td>
+</tr>
+</tbody></table></div>
+<p>最后一行不是“算法不好”，而是提醒：控制图阈值必须针对允许误报率标定；仅凭“检测快”就调低阈值，会把正常噪声变成频繁报警和无效补偿。工程上应在历史正常工况上统计误报，再选择 <code>λ/L</code> 或 <code>K/H</code>，并保留报警确认与抑制规则。</p>
+<h2>4. 在线补偿策略</h2>
+<p>漂移确认后，按风险由低到高分级处理：</p>
+<ol>
+<li><strong>监测/提示</strong>：仅显示漂移指标和置信区间，由操作员判断；不改变控制输出。</li>
+<li><strong>模型/前馈补偿</strong>：在明确可测扰动模型内更新偏置项，例如质量偏差反馈到设定值或前馈项；必须限幅、限速率。</li>
+<li><strong>回路参数补偿</strong>：在安全范围内微调增益/偏置，采用慢速率、投影和无扰切换；超出范围则退出自适应。</li>
+<li><strong>降级/维护</strong>：传感器怀疑、补偿达到上限或残差持续扩大时切手动/保持，触发校准或检修。</li>
+</ol>
+<p>补偿实现要遵循以下原则：</p>
+<ul>
+<li>补偿量必须有上下限和速率限制，并记录当前值、变化原因、时间戳与数据版本；</li>
+<li>补偿状态不能直接写安全联锁或质量放行逻辑；</li>
+<li>只补偿被确认的慢漂移，不把大幅阶跃或单点坏值纳入积分；</li>
+<li>当多个补偿器（PID 积分、R2R、软测量偏置）同时作用时，必须做权限分配，避免重复补偿导致振荡；</li>
+<li>质量结果返回有延迟时，要用时间戳对齐，不能把旧批次偏差补偿到当前批次。</li>
+</ul>
+<h2>5. 稳定性、安全性与异常处理</h2>
+<ul>
+<li><strong>误报与报警疲劳</strong>：用 EWMA/CUSUM 的 ARL 与工况分层校准阈值；检修、启停、切换配方时切换检测模式。</li>
+<li><strong>模型与补偿交互</strong>：在线补偿可能掩盖真实故障，应同时监控原始测量、补偿量和模型残差。</li>
+<li><strong>传感器诊断</strong>：对恒定死值、超量程、变化率异常和通信延迟分别处理，不能都归为“漂移”。</li>
+<li><strong>执行器故障</strong>：阀门粘滞可能表现为过程漂移，应结合阀位反馈与回路振荡诊断；不要用更大增益硬压。</li>
+<li><strong>重启恢复</strong>：重启后先加载已批准补偿值或回到无补偿基线，再根据新数据重新确认漂移。</li>
+<li><strong>控制权交接</strong>：手动/自动切换时保持补偿状态连续，防止积分器与偏置项重复累加。</li>
+</ul>
+<h2>6. 常见工程错误</h2>
+<ol>
+<li>用单点阈值检测漂移，结果只能发现大跳变，对缓漂不敏感。</li>
+<li>把报警阈值设得很低，频繁误报导致操作员关闭报警或反复补偿。</li>
+<li>直接在同一条残差上叠加 PID 积分、R2R 和软测量偏置，造成三重补偿。</li>
+<li>把质量实验室结果按“当前批次”使用，忽略取样和分析延迟。</li>
+<li>用补偿后的数据重新训练模型，形成自我强化的偏差。</li>
+<li>没有补偿上限与审计，长期“修偏差”直到传感器严重失效才被发现。</li>
+</ol>
+<h2>7. 方法对比与适用边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>擅长</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单点阈值/3σ</td>
+<td>快速发现大跳变</td>
+<td>对慢漂移灵敏度低，受噪声影响大</td>
+</tr>
+<tr>
+<td>EWMA</td>
+<td>缓慢持续偏移、平滑噪声</td>
+<td>需要选 <code>λ</code> 与限值，阶跃后恢复慢</td>
+</tr>
+<tr>
+<td>CUSUM</td>
+<td>小幅持续偏移</td>
+<td>需要管理累积状态和报警重置</td>
+</tr>
+<tr>
+<td>模型残差/观测器</td>
+<td>结合过程模型定位异常</td>
+<td>依赖模型准确与扰动可测</td>
+</tr>
+<tr>
+<td>多变量统计（PCA/PLS）</td>
+<td>相关变量联合漂移</td>
+<td>解释与工况切换需谨慎</td>
+</tr>
+</tbody></table></div>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-page-cusum-1954">Page，1954：连续检验方案（CUSUM）</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-roberts-ewma-1959">Roberts，1959：基于几何移动平均的控制图</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-venkatasubramanian-fdi-2003">Venkatasubramanian 等，2003：过程故障检测与诊断综述（Part I）</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-jelali-cpa-2006">Jelali，2006：控制性能评估技术综述</a></li>
+<li>既有论文：<a href="../#/papers?kind=paper&amp;target=pub-macgregor-spc-multivariate-1995">MacGregor 与 Kourti，1995：多变量统计过程控制</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-process-system-identification-dynamic-modeling.html" class="wikilink" data-wikilink="post:industrial-process-system-identification-dynamic-modeling">工业过程系统辨识与动态响应建模</a></li>
+<li><a href="../posts/pid-anti-windup-bumpless-transfer-engineering.html" class="wikilink" data-wikilink="post:pid-anti-windup-bumpless-transfer-engineering">PID 抗积分饱和与无扰切换</a></li>
+<li><a href="../posts/soft-sensor-quality-prediction-closed-loop-control.html" class="wikilink" data-wikilink="post:soft-sensor-quality-prediction-closed-loop-control">软测量、质量预测与闭环质量控制</a></li>
+<li>既有文章：<a href="../posts/industrial-ai-defect-detection-quality-prediction.html" class="wikilink" data-wikilink="post:industrial-ai-defect-detection-quality-prediction">工业 AI 缺陷检测与质量预测</a>。</li>
+<li>在 <a href="../#/lab/spc-analysis">SPC 分析实验室</a> 中比较 EWMA 与 CUSUM 的参数设置。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-mpc-multi-constraint-optimization.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业模型预测控制：多约束优化、可行性恢复与在线实施</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-process-system-identification-dynamic-modeling.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-process-drift-detection-online-compensation">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

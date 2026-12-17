@@ -3,10 +3,11 @@
 """M4C：长期维护、内容治理与自动化发布体系专项（确定性，不启动浏览器）。
 
 覆盖：
-  - 内容基线不变量（90 文章 / 212 论文 / 447 图谱节点 / 90 静态页 / 107 sitemap / 58 搜索评测）；
+  - 当前内容基线不变量（102 文章 / 242 论文 / 489 图谱节点 / 102 静态页 / 119 sitemap / 58 冻结搜索评测）；
   - 统一内容审计入口：实时 0 BLOCKER、分级输出、统一派生重建一致；
-  - 资源预算：首屏 JS 544,319B / 640,000B / 剩余 95,681B，不擅自放宽；SW 版本与资源清单/基线一致；
+  - 资源预算：首屏 JS 552,142B / 640,000B / 剩余 87,858B，不擅自放宽；SW 版本与资源清单/基线一致；
   - M4CR 契约：js/editor.js 按需加载、五规模 A–E 隔离演练、58 条搜索零退步、M4CR 基线证据与报告；
+  - Content-R7 契约：12 篇过程控制文章 / 30 篇核验论文、58 条冻结搜索零退步、12 条 R7 领域评测、552,142B 首屏与 SW 2026-12-17-3；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
   - 测试治理：112 套注册表、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
@@ -295,9 +296,9 @@ def main():
     check('A1 当前正式内容审计 0 BLOCKER',
           rep['summary']['status'] == 'PASS' and rep['summary']['blockers'] == 0,
           rep['summary'])
-    check('A2 内容规模 90/212/447/90/107/58',
-          b.get('posts') == 90 and b.get('papers') == 212 and b.get('graphNodes') == 447
-          and b.get('staticPages') == 90 and b.get('sitemap') == 107
+    check('A2 当前内容规模 102/242/489/102/119/58',
+          b.get('posts') == 102 and b.get('papers') == 242 and b.get('graphNodes') == 489
+          and b.get('staticPages') == 102 and b.get('sitemap') == 119
           and b.get('searchEvalCases') == 58,
           (b.get('posts'), b.get('papers'), b.get('graphNodes'), b.get('staticPages'),
            b.get('sitemap'), b.get('searchEvalCases')))
@@ -315,10 +316,10 @@ def main():
     if os.path.isfile(baseline_ev_path):
         ev = read_json('docs/maintenance/m4c-governance/baseline.json')
         evb = ev.get('baseline') or {}
-        check('B2 稳定 ID 摘要与基线证据一致',
-              evb.get('postIdsSha256') == b.get('postIdsSha256')
-              and evb.get('paperIdsSha256') == b.get('paperIdsSha256')
-              and evb.get('idsDigest') == b.get('idsDigest'))
+        check('B2 M4C 历史快照稳定 ID 保持（不随 Content-R 改写）',
+              evb.get('postIdsSha256') == '4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612'
+              and evb.get('paperIdsSha256') == 'ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831'
+              and evb.get('idsDigest') == 'c41e88df8d500032f1e66d8bc947b4f5c1a86f881adf3a62d1868f13aeec2c87')
         check('B3 M4C 历史快照字段保持（639,599B / 401B / 2026-12-17-1）',
               evb.get('posts') == 90 and evb.get('papers') == 212 and evb.get('graphNodes') == 447
               and evb.get('swVersion') == '2026-12-17-1'
@@ -326,14 +327,14 @@ def main():
               and evb.get('firstScreenJsBudgetBytes') == 640000
               and evb.get('firstScreenJsHeadroomBytes') == 401)
     m4cr_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4cr-growth', 'baseline.json')
-    check('B5 M4CR 当前基线证据存在且与正式内容/资源一致',
+    check('B5 M4CR 基线证据存在（历史快照保留）',
           os.path.isfile(m4cr_ev_path))
     if os.path.isfile(m4cr_ev_path):
         mev = read_json('docs/maintenance/m4cr-growth/baseline.json')
-        check('B6 M4CR 基线稳定 ID 与内容规模一致',
-              mev.get('postIdsSha256') == b.get('postIdsSha256')
-              and mev.get('paperIdsSha256') == b.get('paperIdsSha256')
-              and mev.get('idsDigest') == b.get('idsDigest')
+        check('B6 M4CR 历史基线稳定 ID 与规模保持 90/212/447',
+              mev.get('postIdsSha256') == '4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612'
+              and mev.get('paperIdsSha256') == 'ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831'
+              and mev.get('idsDigest') == 'c41e88df8d500032f1e66d8bc947b4f5c1a86f881adf3a62d1868f13aeec2c87'
               and mev.get('posts') == 90 and mev.get('papers') == 212
               and mev.get('graphNodes') == 447 and mev.get('staticPages') == 90
               and mev.get('sitemap') == 107 and mev.get('searchEvalCases') == 58)
@@ -343,6 +344,21 @@ def main():
               and mev.get('firstScreenJsHeadroomBytes') == 95681
               and mev.get('swVersion') == '2026-12-17-2'
               and mev.get('suites') == 112)
+    r7_ev_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'baseline.json')
+    check('B8 Content-R7 当前基线证据存在', os.path.isfile(r7_ev_path))
+    if os.path.isfile(r7_ev_path):
+        r7ev = read_json('docs/content/robotics-r7/baseline.json')
+        check('B9 Content-R7 当前基线与正式内容/资源/SW 一致',
+              r7ev.get('posts') == 102 and r7ev.get('papers') == 242
+              and r7ev.get('graphNodes') == 489 and r7ev.get('staticPages') == 102
+              and r7ev.get('sitemap') == 119 and r7ev.get('searchEvalCases') == 58
+              and r7ev.get('postIdsSha256') == b.get('postIdsSha256')
+              and r7ev.get('paperIdsSha256') == b.get('paperIdsSha256')
+              and r7ev.get('idsDigest') == b.get('idsDigest')
+              and r7ev.get('firstScreenJsBytes') == 552142
+              and r7ev.get('firstScreenJsBudgetBytes') == 640000
+              and r7ev.get('firstScreenJsHeadroomBytes') == 87858
+              and r7ev.get('swVersion') == '2026-12-17-3')
 
     audit_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance', 'content-audit-baseline.json')
     check('B4 统一审计报告证据存在且 PASS', os.path.isfile(audit_ev_path) and
@@ -350,22 +366,22 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 544,319 B / 预算 640,000 B / 剩余 95,681 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 544319
+    check('C1 首屏 JS 552,142 B / 预算 640,000 B / 剩余 87,858 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 552142
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 95681)
-    check('C2 首屏脚本集合为 4 个且字节与 M4CR 基线一致（editor.js 不在首屏）',
+          and st['budget']['headroomBytes'] == 87858)
+    check('C2 首屏脚本集合为 4 个且字节与 R7 基线一致（editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [44648, 205, 80089, 419377]
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [52471, 205, 80089, 419377]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 207,354 B；搜索索引 622,371 B；图谱数据 430,349 B',
+    check('C3 首屏 CSS 207,354 B；搜索索引 746,473 B；图谱数据 496,677 B',
           st['firstScreen']['cssBytes'] == 207354
-          and st['searchIndex']['bytes'] == 622371
-          and st['graph']['file']['bytes'] == 430349)
-    check('C4 SW 版本基线一致（2026-12-17-2）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-17-2'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-2'
+          and st['searchIndex']['bytes'] == 746473
+          and st['graph']['file']['bytes'] == 496677)
+    check('C4 SW 版本基线一致（2026-12-17-3）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-17-3'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-3'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
@@ -382,7 +398,7 @@ def main():
           defer_scripts == ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and "js/editor.js" in idx_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-17-2'" in sw_src)
+          and "CACHE_VERSION = '2026-12-17-3'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -512,10 +528,10 @@ def main():
     need_cats = ['首页关键JS', '首页关键CSS', '路由专属资源', '搜索索引', '知识图谱数据',
                  '实验室按需资源', 'SW 首次安装与预热', '正式缓存体积']
     joined_cats = ' '.join(budget_cats).replace(' ', '')
-    check('F6 资源预算 CSV 覆盖 8 类资源且记录 544319/640000/95681',
+    check('F6 资源预算 CSV 覆盖 8 类资源且记录 552142/640000/87858',
           all(c.replace(' ', '') in joined_cats for c in need_cats)
-          and any(r.get('current_bytes') == '544319' and r.get('budget_bytes') == '640000'
-                  and r.get('headroom_bytes') == '95681' for r in rb_rows)
+          and any(r.get('current_bytes') == '552142' and r.get('budget_bytes') == '640000'
+                  and r.get('headroom_bytes') == '87858' for r in rb_rows)
           and any(r.get('path') == 'js/editor.js' and r.get('current_bytes') == '97475' for r in rb_rows),
           sorted(budget_cats))
     attrib_text = read('docs/maintenance/M4C_RESOURCE_BUDGET.csv')
@@ -618,12 +634,77 @@ def main():
     ]:
         check('F19 M4CR 报告包含“%s”' % kw_name, all(k in m4cr_report for k in kws),
               [k for k in kws if k not in m4cr_report])
-    check('F20 维护指南更新为 M4CR 当前值并引用 M4CR 报告',
-          '544,319' in guide and '95,681' in guide and '2026-12-17-2' in guide
+    check('F20 维护指南更新为 R7 当前值并保留 M4CR 历史报告引用',
+          '552,142' in guide and '87,858' in guide and '2026-12-17-3' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
-          and 'M4CR' in guide)
+          and 'Content-R7' in guide)
     check('F21 M4CR 未新增独立测试套件（仍 112 套）且四分片不变',
           len(tests) == 112 and plan['shard_count'] == 4 and len(covered) == 112)
+
+    # Content-R7 交付物与内容增长契约
+    r7_report_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'CONTENT_R7_REPORT.md')
+    check('G1 Content-R7 主报告存在', os.path.isfile(r7_report_path))
+    if os.path.isfile(r7_report_path):
+        r7_report = read('docs/content/robotics-r7/CONTENT_R7_REPORT.md')
+        for kw_name, kws in [
+            ('新增文章清单', ['新增文章清单', '12 篇']),
+            ('新增论文清单与核验', ['新增论文清单', 'Crossref', '30 篇']),
+            ('去重与替换说明', ['去重', '替换']),
+            ('覆盖与关联变化', ['覆盖', '图谱', '489']),
+            ('搜索评测前后对比', ['搜索评测', '58', '12']),
+            ('规模与资源变化', ['首屏', '552,142', '2026-12-17-3']),
+            ('测试与 CI', ['测试', 'CI', '112']),
+            ('未解决与人工审查', ['未解决', '人工审查']),
+        ]:
+            check('G2 R7 报告包含“%s”' % kw_name, all(k in r7_report for k in kws),
+                  [k for k in kws if k not in r7_report])
+    r7_eval_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'search-eval-r7.json')
+    r7_eval = read_json('docs/content/robotics-r7/search-eval-r7.json') if os.path.isfile(r7_eval_path) else {}
+    check('G3 R7 领域搜索评测集 12 条且全部目标为新增文章',
+          len(r7_eval.get('queries', [])) == 12
+          and all(q.get('expect') and all(str(x).startswith('post:') for x in q['expect'])
+                  for q in r7_eval.get('queries', [])))
+    r7_after = read_json('docs/content/robotics-r7/evidence/search-eval-after.json')
+    r7_before = read_json('docs/content/robotics-r7/evidence/search-eval-before.json')
+    hit_keys = ('status', 'hit1', 'hit3', 'hit5', 'uiHit1', 'uiHit3', 'uiHit5')
+    same_hits = (len(r7_before.get('rows', [])) == 58 and len(r7_after.get('rows', [])) == 58
+                 and all(all(x.get(k) == y.get(k) for k in hit_keys)
+                         for x, y in zip(r7_before['rows'], r7_after['rows'])))
+    check('G4 58 条冻结搜索评测 Top-K 命中零退步（逐条状态一致）',
+          same_hits and len(r7_after.get('failures', [])) == 0)
+    r7_domain_after = read_json('docs/content/robotics-r7/evidence/search-eval-r7-after.json')
+    check('G5 12 条 R7 领域搜索评测全部进入 Top-3',
+          len(r7_domain_after.get('rows', [])) == 12
+          and all(x.get('hit3') is True and x.get('uiHit3') is True
+                  for x in r7_domain_after.get('rows', [])))
+    aud_after = read_json('docs/content/robotics-r7/evidence/content-audit-after.json')
+    check('G6 R7 统一内容审计 0 BLOCKER 且规模与当前基线一致',
+          aud_after.get('summary', {}).get('status') == 'PASS'
+          and aud_after.get('summary', {}).get('blockers') == 0
+          and aud_after.get('baseline', {}).get('posts') == 102
+          and aud_after.get('baseline', {}).get('papers') == 242
+          and aud_after.get('baseline', {}).get('graphNodes') == 489)
+    r7_pages = read_json('data/static-post-pages.json')
+    r7_posts = r7_pages.get('posts', []) if isinstance(r7_pages, dict) else r7_pages
+    new_ids = [
+        'industrial-closed-loop-control-architecture-engineering',
+        'industrial-process-system-identification-dynamic-modeling',
+        'pid-anti-windup-bumpless-transfer-engineering',
+        'adaptive-control-online-parameter-estimation',
+        'industrial-mpc-multi-constraint-optimization',
+        'data-driven-control-local-gain-estimation',
+        'multivariable-decoupling-rga-control',
+        'industrial-process-drift-detection-online-compensation',
+        'safety-supervisory-control-fault-degradation',
+        'iterative-learning-run-to-run-control',
+        'soft-sensor-quality-prediction-closed-loop-control',
+        'long-term-autonomous-industrial-control-architecture',
+    ]
+    post_ids = {p.get('id') for p in r7_posts}
+    check('G7 12 篇 R7 文章均有正文、静态页与 SPA 映射',
+          len(new_ids) == 12 and all(i in post_ids for i in new_ids)
+          and all(os.path.isfile(os.path.join(ROOT, 'data', 'posts', i + '.md')) for i in new_ids)
+          and all(os.path.isfile(os.path.join(ROOT, 'posts', i + '.html')) for i in new_ids))
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

@@ -79,3 +79,9 @@ T^2 = x^T P Sigma^-1 P^T x        SPE = || x - P P^T x ||^2
 ## 小结
 
 工业缺陷检测应优先问"有没有缺陷样本"，再决定用监督分割还是无监督异常检测；质量预测把检测前移到过程变量，用统计控制图降低事后报废。
+
+## R7 延伸：质量预测与闭环质量控制
+
+- [[post:soft-sensor-quality-prediction-closed-loop-control|软测量、质量预测与闭环质量控制]]：从离线质量预测走向带延迟对齐、置信度与回退的闭环应用。
+- [[post:industrial-process-drift-detection-online-compensation|工业过程漂移检测与在线补偿]]：区分短时扰动与持续漂移，并限制补偿权限。
+- [[post:iterative-learning-run-to-run-control|迭代学习控制与 Run-to-Run Control]]：把批次质量结果转化为保守、可审计的配方调整。
