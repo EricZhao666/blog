@@ -1,0 +1,12 @@
+PASS H5 离线重载首页仍可渲染文章卡片（SW 离线壳与缓存保持）  (90)
+PASS H6 离线访问已预热课程数据可正常渲染  (http://127.0.0.1:57177/blog/#/courses)
+PASS H7 预热失败项不会缓存残缺响应且不影响其它资源预热  (before=true present=30/30)
+PASS H8 预热失败后在下一次导航有界补齐（失败项重试并最终进入缓存）  (present=31/31 hits=5->6)
+PASS H9 预热失败与补齐过程无未捕获脚本错误  ()
+PASS I1 按需加载文章后收藏/待读/阅读进度/继续学习记录仍保留  ({"marker":"keep","hasSnapshot":true,"favOrLater":true,"overflow":396})
+PASS I2 390px 移动端首页无横向溢出、文章深链正文可见且无脚本错误  (homeOverflow=0 err=)
+PASS I3 首次安装生成当前版本 core/rt 缓存  (blog-2026-12-17-2,blog-rt-2026-12-17-2)
+PASS I4 历史版本 SW 升级后旧缓存被清理且新版本缓存已建立  (blog-2026-12-17-2-t2,blog-rt-2026-12-17-2-t2)
+PASS J1 内容规模保持（文章/静态页/sitemap 基数不减少）  (html=90 sitemap=107 posts=90)
+PASS J2 静态文章页 canonical、description、RSS 不退化
+共 49 项，PASS 49，FAIL 0

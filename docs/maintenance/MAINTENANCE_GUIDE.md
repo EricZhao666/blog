@@ -1,6 +1,6 @@
-# M4C 长期维护指南（统一入口）
+# 长期维护指南（统一入口，M4CR 更新）
 
-> **适用范围**：本指南是 Eric's Notebook（M4 系列基础设施收尾后）的长期维护统一入口。
+> **适用范围**：本指南是 Eric's Notebook（M4C 长期维护治理与 M4CR 首屏增长解耦后）的长期维护统一入口。
 > 文中“当前有效契约”描述仓库**现在**必须遵守的规则；“历史阶段记录”只用于追溯，不得把历史数字当作当前门禁。
 > 历史报告、原始证据与测试结果全部保留，不因本指南而删除。
 
@@ -10,12 +10,12 @@
 
 | 类型 | 以什么为准 | 说明 |
 | --- | --- | --- |
-| 当前内容基线（2026-12-17） | 90 篇文章、212 篇论文、74 份学习资料、45 门课程、14 篇笔记、447 个图谱节点、90 个静态文章页、107 条 sitemap、58 条冻结搜索评测 | 机器可读证据：`docs/maintenance/m4c-governance/baseline.json` |
-| 测试套件 | `scripts/run_tests.py` 的 `TESTS` 注册表（当前 **112 套**，M4C 新增 `maintenance-governance`） | 以 `python scripts/ci_shard_plan.py --mode parallel --shards 4` 输出为准 |
-| 首屏 JS 预算 | **640,000 B 硬门禁**；当前 639,599 B，剩余 **401 B** | 门禁：`tests/browser/initial-load-performance.spec.js`；结构化记录：`docs/maintenance/M4C_RESOURCE_BUDGET.csv` |
-| SW 缓存版本 | `CACHE_VERSION=2026-12-17-1`（内容型发布不改；生产静态资源修改才按契约递增） | 基线：`docs/maintenance/m4c-governance/sw-baseline.json` |
+| 当前内容基线（2026-12-17） | 90 篇文章、212 篇论文、74 份学习资料、45 门课程、14 篇笔记、447 个图谱节点、90 个静态文章页、107 条 sitemap、58 条冻结搜索评测 | 机器可读证据：`docs/maintenance/m4cr-growth/baseline.json`（M4C 历史快照保留在 `m4c-governance/baseline.json`） |
+| 测试套件 | `scripts/run_tests.py` 的 `TESTS` 注册表（当前 **112 套**，M4C 新增 `maintenance-governance`（M4CR 未新增套件）） | 以 `python scripts/ci_shard_plan.py --mode parallel --shards 4` 输出为准 |
+| 首屏 JS 预算 | **640,000 B 硬门禁**；当前 **544,319 B**，剩余 **95,681 B**（M4CR 从 639,599 B 降至 544,319 B） | 门禁：`tests/browser/initial-load-performance.spec.js`；结构化记录：`docs/maintenance/M4C_RESOURCE_BUDGET.csv` |
+| SW 缓存版本 | `CACHE_VERSION=2026-12-17-2`（M4CR 新增按需 `js/editor.js` 后递增；内容型发布不改；生产静态资源修改才按契约递增） | 基线：`docs/maintenance/m4c-governance/sw-baseline.json`（当前值）与 `docs/maintenance/m4cr-growth/sw-baseline.json` |
 | 发布流程 | 本指南第 3 节的 Content-R 14 步流程 | 辅助命令默认不 commit / 不 push / 不合并 PR / 不改 Pages |
-| 历史阶段记录 | M4A/M4B 等阶段报告、`docs/maintenance/m4b1-initial-load/`、`docs/maintenance/m4b2-runtime/`、`docs/performance/` | 只作阶段验收与追溯证据，数字可能已过时 |
+| 历史阶段记录 | M4A/M4B/M4C 等阶段报告、`docs/maintenance/m4b1-initial-load/`、`docs/maintenance/m4b2-runtime/`、`docs/maintenance/m4c-governance/`、`docs/performance/` | 只作阶段验收与追溯证据，数字可能已过时 |
 
 > 特别注意：`BLOG_ARCHITECTURE_AND_MAINTENANCE.md`（写 104 套测试）与 `M2B_STATIC_POST_MAINTENANCE.md`（写 54 篇文章、`CACHE_VERSION 2026-12-04-1`）是历史快照文档，已加提示；当前契约以本指南和机器可读基线为准。
 
@@ -33,9 +33,9 @@
 | 静态化 | 文章静态页、笔记静态页、sitemap | `posts/<id>.html`、`notes/*.html`、`sitemap.xml`、`data/static-posts.json`、`data/static-post-pages.json`、`gen_post_pages.js`、`gen_notes_pages.js`、`scripts/sitemap.js`、`scripts/check_static_posts.py` |
 | 知识中心 / 学习闭环 | IndexedDB 收藏/待读/历史/进度/统计 | `js/knowledge.js`、`js/learning-progress.js`、`js/tech-navigation.js`、`app.js` 挂载 |
 | 九大工程实验室 | 纯计算模块 + UI 模块，按需加载 | `js/robot-kinematics.js`、`pid-*`、`oee-*`、`spc-*`、`kalman-*`、`path-planning*`、`motion-profile*`、`agv-scheduling*`、`hand-eye-calibration*`；边界说明见 `docs/labs/` |
-| 编辑器 / 导入 | Markdown 编辑、草稿历史、本地导入器 | `js/app.js` 编辑器部分、`scripts/import_post.py` |
+| 编辑器 / 导入 | Markdown 编辑、草稿历史、本地导入器 | `js/editor.js`（M4CR 从 `js/app.js` 拆出的按需模块，仅 `/editor` 路由加载）；`js/app.js` 保留路由入口与 `loadEditorModule()`；导入器 `scripts/import_post.py` |
 | 构建脚本 | 统一派生构建、拆分、RSS、公开论文、链接图谱 | `scripts/build_content.py`、`scripts/split_posts.py`、`gen_feed.py`、`scripts/public_papers.py`、`scripts/content_links.py` |
-| M4C 治理脚本 | 统一内容审计、资源预算、发布演练、性能基线 | `scripts/content_audit.py`、`scripts/resource_budget.py`、`scripts/maintenance_drill.py`、`scripts/perf_baseline.py` |
+| 维护治理脚本 | 统一内容审计、资源预算、发布/扩展演练、性能基线 | `scripts/content_audit.py`、`scripts/resource_budget.py`、`scripts/maintenance_drill.py`、`scripts/content_growth_drill.py`、`scripts/perf_baseline.py`、`tests/perf/m4cr-growth-probe.js` |
 | 测试与 CI | 正式注册表、四分片计划、门禁 | `scripts/run_tests.py`、`scripts/ci_shard_plan.py`、`scripts/ci_shard_gate.py`、`.github/workflows/tests.yml`、`.github/workflows/content-gate.yml` |
 
 ---
@@ -52,21 +52,25 @@
 6. **更新知识图谱与学习路线**：补正文中的 `[[post:...]]` / `[[paper:...]]` / 站内链接；更新 `js/tech-navigation.js` 的 `CORE_SERIES` / `EXTRA_SERIES` / `ROUTES` 中系列顺序、学习路线阶段 `articleIds`、论文/实验室入口；按需更新实验室关联入口（不改实验室算法）。
 7. **更新搜索相关产物**：运行 `python scripts/public_papers.py --sync` → `python scripts/build_content.py --sync` → `node gen_post_pages.js --sync`（三者顺序执行，`build_content --sync` 生成 `js/data.js` 派生块、`data/search-index.json`、`data/posts/manifest.json`、`feed.xml`、`data/content-links.json`）。
 8. **生成静态文章页、RSS 与 sitemap**：确认 `posts/<id>.html`、`data/static-post-pages.json`、`js/post-slugs.js`、`feed.xml`、`sitemap.xml` 已同步；运行 `python scripts/check_static_posts.py --check`、`node gen_post_pages.js --check`、`python gen_feed.py --check`。
-9. **检查 SW 版本及资源清单**：运行 `python scripts/resource_budget.py --check`。内容型发布（仅文章/论文/图谱数据增长、无新增生产静态资源路径）**不修改** `sw.js` 的 `CACHE_VERSION`；若确需新增/移除 SW 资源，先改 `sw.js` 清单与版本，再显式运行 `python scripts/resource_budget.py --record-sw-baseline`，并同步 `sw-baseline.json` 变更说明。
+9. **检查 SW 版本及资源清单**：运行 `python scripts/resource_budget.py --check`。内容型发布（仅文章/论文/图谱数据增长、无新增生产静态资源路径）**不修改** `sw.js` 的 `CACHE_VERSION`；若确需新增/移除 SW 资源，先改 `sw.js` 清单与版本，再显式运行 `python scripts/resource_budget.py --record-sw-baseline`，并同步 `sw-baseline.json` 变更说明。M4CR 后首屏 JS 余量 95,681 B，但仍应按第 8/9 节做结构预算检查；编辑器模块（`js/editor.js`）已按需加载，不得重新塞回首屏。
 10. **执行内容审计**：运行 `python scripts/content_audit.py --ci`，要求 `blockers=0`；查看 WARNING 与 MANUAL_REVIEW（外链可达性、主题重复、预算审批），逐项记录处理结论。
-11. **执行定向测试**：按 `docs/maintenance/M4C_TEST_MATRIX.csv` 选择模块对应套件，例如：
+11. **执行定向测试**：按 `docs/maintenance/M4C_TEST_MATRIX.csv` 选择模块对应套件（M4CR 内容/增长演练见第 8 节），例如：
     - 内容/构建：`python scripts/run_tests.py --only content-check static-posts-check feed-check`
     - 搜索：`python scripts/run_tests.py --only search-discovery search-best-match search-ux`
     - 图谱/引用：`python scripts/run_tests.py --only content-links knowledge-graph graph-experience`
     - 路线/实验室：`python scripts/run_tests.py --only tech-navigation learning-connections`（实验室按变更路由选对应套件）
     - 治理：`python scripts/run_tests.py --only maintenance-governance`
+    - 浏览器/性能：按改动运行 `initial-load-performance`、`runtime-scalability` 或对应 Playwright spec
 12. **创建 PR**：基于 `main` 新建 `content/rN...` 分支；提交前确认工作树仅含本批正式内容与派生产物；PR 正文写明内容规模前后值、稳定 ID 摘要、审计结果、定向测试结果、资源预算影响（首屏 JS 余量）。
 13. **等待完整 CI**：使用现有四分片 `tests.yml` 全量回归；`content-gate.yml` 必须实际执行并成功（非跳过）；不得为通过而删减测试、降低预算或跳过门禁。
 14. **输出统一交付报告**：在 `docs/content/robotics-rN/` 输出交付报告与测试矩阵；核对 PR 正文数据与最终报告、最终 SHA 本地与远程一致、工作树干净；完成合并需由人工按仓库策略执行，**辅助流程不自动合并**。
 
+> M4CR（首屏增长解耦）后，Content-R7 可直接按以上 14 步启动；预算现状与五规模实测见 `docs/maintenance/M4CR_CONTENT_GROWTH_REPORT.md`。
+
 ### 3.1 辅助命令边界
 
-- `scripts/content_audit.py`、`scripts/resource_budget.py`、`scripts/maintenance_drill.py`、`scripts/perf_baseline.py` 均为只读或显式写证据文件：不执行 `git commit/push/merge`、不调用 `gh pr merge`、不修改 Pages 配置。
+- `scripts/content_audit.py`、`scripts/resource_budget.py`、`scripts/maintenance_drill.py`、`scripts/content_growth_drill.py`、`scripts/perf_baseline.py` 均为只读或显式写证据文件：不执行 `git commit/push/merge`、不调用 `gh pr merge`、不修改 Pages 配置。
+- `scripts/content_growth_drill.py` 只在系统临时目录创建隔离副本（A–E 合成规模），不会写入正式内容库；正式内容规模与稳定 ID 摘要必须保持不变。
 - 需要写入基线的两个开关必须显式传入：`python scripts/resource_budget.py --record-sw-baseline`、`python scripts/resource_budget.py --record-resource-baseline`。
 - 严禁无参数运行 `node gen_notes_pages.js`：当前无 `--check` 模式（连 `--help` 也会重写 `notes/*.html` 与 `sitemap.xml` 日期），只有在确实要重建笔记页时才运行并逐项复核 diff。
 
@@ -121,9 +125,9 @@
 
 ## 6. SW 更新与缓存版本
 
-- 权威：`sw.js` 四个清单：`REQUIRED_ASSETS`（8 项 / 951,234 B，安装阻塞）、`OPTIONAL_CORE`（7 项 / 77,868 B）、`OPTIONAL_ASSETS`（30 项 / 1,523,079 B）、`FIRST_SCREEN_ASSETS`（7 项 / 877,873 B，分类视图，允许与 REQUIRED/OPTIONAL 重叠）。资源重复只检查 `REQUIRED vs OPTIONAL_CORE vs OPTIONAL_ASSETS` 互斥。
-- 版本：`CACHE_VERSION=2026-12-17-1`；任何生产静态资源的**路径/内容/清单变化**必须按既有契约递增 `CACHE_VERSION` 并运行 `python scripts/resource_budget.py --record-sw-baseline` 记录新基线；纯内容数据更新（文章/论文/图谱 JSON/JS 数据）由 `js/data.js` 等现有缓存资源承载，不自动改 SW 版本，除非清单/静态资源集合发生变化。
-- 校验：`python scripts/resource_budget.py --check`（版本、四清单计数/字节/摘要、资源存在性、基线一致性）；`content_audit.py` A13 汇总；浏览器侧由 `browser`、`sw-consistency`、`sw-upgrade`、`wikilink-version-consistency`、`initial-load-performance`、`runtime-scalability` 守护。
+- 权威：`sw.js` 四个清单（M4CR 当前值）：`REQUIRED_ASSETS`（8 项 / 856,006 B，安装阻塞）、`OPTIONAL_CORE`（7 项 / 77,920 B）、`OPTIONAL_ASSETS`（31 项 / 1,620,554 B，含 M4CR 新增 `./js/editor.js`）、`FIRST_SCREEN_ASSETS`（7 项 / 782,593 B，分类视图，允许与 REQUIRED/OPTIONAL 重叠）。资源重复只检查 `REQUIRED vs OPTIONAL_CORE vs OPTIONAL_ASSETS` 互斥。
+- 版本：`CACHE_VERSION=2026-12-17-2`；任何生产静态资源的**路径/内容/清单变化**必须按既有契约递增 `CACHE_VERSION` 并运行 `python scripts/resource_budget.py --record-sw-baseline` 记录新基线；纯内容数据更新（文章/论文/图谱 JSON/JS 数据）由 `js/data.js` 等现有缓存资源承载，不自动改 SW 版本，除非清单/静态资源集合发生变化。
+- 校验：`python scripts/resource_budget.py --check`（版本、四清单计数/字节/摘要、资源存在性、基线一致性；当前全资产 46 项 / 2,554,480 B，digest 前缀 `65eb9bd054540a5d`，完整值见 `docs/maintenance/m4cr-growth/sw-baseline.json`）；`content_audit.py` A13 汇总；浏览器侧由 `browser`、`sw-consistency`、`sw-upgrade`、`wikilink-version-consistency`、`initial-load-performance`、`runtime-scalability` 守护。
 - 严禁为凑体积删减离线覆盖资源或功能；SW 资源失败降级契约见 `docs/specifications/SW_CORRECTNESS_VALIDATION.md`。
 
 ---
@@ -157,10 +161,14 @@
 - **常规门禁只保留确定性结构指标**：`python scripts/content_audit.py --ci` A13 + `python scripts/resource_budget.py --check` + 既有 `initial-load-performance` 首屏 640,000 B 硬门禁；结构指标每次内容提交可跑。
 - **轻量基线入口**（读取既有 M4B-1/M4B-2 产物，不启动浏览器）：
   `python scripts/perf_baseline.py --json docs/maintenance/m4c-governance/performance-baseline.json --csv docs/maintenance/m4c-governance/performance-baseline.csv`
+- **内容增长五规模隔离演练（M4CR 新增，独立性能/治理审计入口）**：
+  `python scripts/content_growth_drill.py --out-dir docs/maintenance/m4cr-growth`
+  复用 `scripts/maintenance_drill.py` 的隔离副本机制，验证 A(90/212)、B R7(102/242)、C R8(114/272)、D R12(162/392)、E(300/1000)；输出 `growth-scales.json`、`growth-matrix.csv`、`scale-A..E.json`，正式内容不会被修改。结果：五场景首屏 JS 分别为 544,319 / 549,611 / 554,867 / 575,891 / 636,371 B，均 ≤ 640,000 B。
 - **耗时型压力测试（独立性能审计入口，不必每次内容提交执行）**：
   - `node tests/perf/m4b1-measure.js`（首屏网络/性能测量，复用 `tests/perf/http-probe.js`、`net-throttle.js`、`tests/browser/helpers/server.js`）
   - `node tests/perf/m4b2-measure.js`（运行时与 A/B/C 规模压力）
   - `python scripts/run_tests.py --only initial-load-performance runtime-scalability`（M4B-1 49 项断言、M4B-2 61 项断言）
+- M4CR 浏览器探针（`tests/perf/m4cr-growth-probe.js`）已记录首页冷/热、搜索冷/热、静态文章直达、编辑器按需加载、SW 预热/离线与前进后退，结果归档 `docs/maintenance/m4cr-growth/scale-A..E.json`；M4B-1 测量工具在 M4CR 基线的产物见 `docs/maintenance/m4cr-growth/m4b1/m4cr.json`。
 - 性能基线记录内容：首页资源请求/字节、LCP/FCP/TBT、主线程 TaskDuration、搜索冷启动与热缓存耗时、图谱构建与主要交互耗时、DOM 规模、路由生命周期资源、SW 缓存与离线行为；A=正式内容规模、B=300 篇文章/1000 篇论文/1500 图谱节点、C=500 篇文章/2000 篇论文/3000 图谱节点。
 - **判据**：不得将单次波动作为唯一性能退步判据；结合确定性结构指标、固定规模压力与多轮中位数/基线对比；测量脚本模式见 `tests/perf/m4b1-measure.js`、`tests/perf/m4b2-measure.js` 与 M4B-2 报告。
 
@@ -168,8 +176,8 @@
 
 ## 9. 资源预算治理
 
-- 当前预算：首屏 JS **640,000 B**（硬门禁，`initial-load-performance` 断言 `homeInfo.jsBytes <= 640000`）；当前 **639,599 B**（`js/data.js` 44,648 + `js/user-posts.js` 205 + `js/knowledge.js` 80,089 + `js/app.js` 514,657），剩余 **401 B**。
-- 统一预算表：`docs/maintenance/M4C_RESOURCE_BUDGET.csv`（覆盖首页关键 JS/CSS、路由专属资源、搜索索引、知识图谱数据、实验室按需资源、SW 首次安装与预热资源、正式缓存体积）；结构化摘要：`docs/maintenance/m4c-governance/resource-baseline.json`、`resource-budget-check.json`。
+- 当前预算：首屏 JS **640,000 B**（硬门禁，`initial-load-performance` 断言 `homeInfo.jsBytes <= 640000`）；M4CR 当前 **544,319 B**（`js/data.js` 44,648 + `js/user-posts.js` 205 + `js/knowledge.js` 80,089 + `js/app.js` 419,377），剩余 **95,681 B**。首屏 CSS 207,354 B、HTML 8,844 B，静态全部关键资源 760,517 B / 7 请求；`js/editor.js` 97,475 B 为 `/editor` 按需资源，不在首屏。
+- 统一预算表：`docs/maintenance/M4C_RESOURCE_BUDGET.csv`（已按 M4CR 当前值更新：覆盖首页关键 JS/CSS、路由专属资源含 `editor.js`、搜索索引、知识图谱数据、实验室按需资源、SW 首次安装与预热资源、正式缓存体积）；结构化摘要：`docs/maintenance/m4c-governance/resource-baseline.json`、`sw-baseline.json`、`resource-budget-check.json`（均已刷新为 M4CR 当前基线，M4C 旧值保存在 `docs/maintenance/m4cr-growth/before/`）。
 - **归因机制**：体积变化必须归入以下类别之一并附前后证据：
   1. `功能新增`：新增脚本/模块或既有模块新增运行时能力；
   2. `内容自然增长`：新增文章/论文/学习资料导致 `data.js`/搜索索引/图谱数据增长；
@@ -179,7 +187,9 @@
   6. `资源调度变化`：首屏↔按需、SW 清单/预热策略调整（不得降低离线覆盖）；
   7. `人工审查`：外链、主题重复、预算调整审批等非自动项。
 - **预算调整规则**：不得未经授权直接放宽既有 640,000 B 预算；预算调整必须有明确理由、前后字节证据与独立审查记录；不得为了满足体积预算删除功能或降低离线覆盖。
-- **M4C 演练实测**：新增 12 篇文章 + 30 篇论文后，`js/data.js` 44,648→49,976 B（+5,328 B，内容自然增长），首屏 JS 644,927 B，超出 640,000 B **4,927 B**（唯一阻断）。这意味着 **Content-R7 在现有 401 B 余量下必然触发预算决策**：需按上述流程提交独立预算审批/方案评审（例如既有代码拆分/按需化或预算调整），不能静默放宽。
+- **M4C 历史演练（保留证据）**：新增 12 篇文章 + 30 篇论文后，`js/data.js` 44,648→49,976 B（+5,328 B，内容自然增长），首屏 JS 644,927 B，超出 640,000 B **4,927 B**。该问题已由 M4CR 解耦处理。
+- **M4CR 归因与解耦结果**：把仅 `/editor` 使用且首屏执行的编辑器/草稿历史代码拆至按需 `js/editor.js`（97,475 B），`js/app.js` 514,657→419,377 B（-95,280 B），首屏 JS 639,599→544,319 B（-95,280 B）；SW `CACHE_VERSION` 递增为 `2026-12-17-2`，全缓存 46 项 / 2,554,480 B。归因类别为“资源调度变化”（首屏↔按需，非删功能）。
+- **M4CR 内容增长实测**：A 90/212 → 544,319 B；B R7 102/242 → 549,611 B（+5,292）；C R8 114/272 → 554,867 B（+10,548）；D R12 162/392 → 575,891 B（+31,572）；E 300/1000 → 636,371 B（+92,052，余量 3,629 B）。五场景均 ≤ 640,000 B 且离线首页成功。**优化目标中“内容增长导致首屏 JS 增量降低≥80%”未达成**：增量仍来自 `js/data.js` 内容元数据（每 12 篇约 +5,328 B），本阶段通过降低基线而非改变增量斜率来释放增长空间；后续若需继续扩展，应重新评估预算/元数据加载粒度，不得调整测量口径。
 
 ---
 
@@ -190,7 +200,8 @@
 - 正式内容规模与稳定 ID 摘要与发布前基线一致（除本批预期新增）；无模拟/合成数据残留（`content_audit.py` A12）。
 - 静态页/RSS/sitemap/搜索索引/图谱与正式内容一致；SW 版本与资源清单符合第 6 节；首屏 JS 未超 640,000 B（或已取得预算调整独立审查批准）。
 - 最终 SHA：本地=远程、工作树干净；PR 正文数据与最终报告一致；`tests.yml` 四分片成功、`content-gate` 明确实际执行且成功；PR 不自动合并、不直推 main、不改 Pages 配置。
-- 交付物按阶段归档：报告、矩阵 CSV、证据目录（示例见 `docs/maintenance/m4c-governance/`）。
+- 112 套既有正式测试全部通过（M4CR 未新增套件）；四分片机制与分片数量不变。
+- 交付物按阶段归档：报告、矩阵 CSV、证据目录（M4C 见 `docs/maintenance/m4c-governance/`；M4CR 见 `docs/maintenance/M4CR_CONTENT_GROWTH_REPORT.md` 与 `docs/maintenance/m4cr-growth/`）。
 
 ---
 
@@ -218,10 +229,11 @@
 
 ## 12. 内容扩展边界
 
-- 当前基础设施为纯静态站点：内容规模增长会直接推高 `js/data.js`（首屏）、`data/search-index.json`、`data/content-links.json`、静态页与 sitemap 数量；发布前必须评估首屏 640,000 B 预算与 SW 清单变化。
+- 当前基础设施为纯静态站点：内容规模增长会直接推高 `js/data.js`（首屏）、`data/search-index.json`、`data/content-links.json`、静态页与 sitemap 数量；发布前必须评估首屏 640,000 B 预算与 SW 清单变化。M4CR 后首屏余量 95,681 B，按每 12 篇文章约 +5,328 B 估算，最多可吸收约 17 批同类增量；E=300/1000 实测量级已接近预算边界（余量 3,629 B），不得默认继续无限扩展。
 - 确定性规模边界来自 M4B-2：A=正式规模（90/212/447）、B=300 篇文章/1000 篇论文/1500 图谱节点、C=500 篇文章/2000 篇论文/3000 图谱节点；超过 C 的规模未纳入既有验证，不应假设性能/交互仍然成立，需要独立性能审计。
 - SW 预缓存为**有界预热**：新增生产静态资源要评估 `REQUIRED_ASSETS`/`OPTIONAL_CORE`/`OPTIONAL_ASSETS` 体积与首次安装/离线覆盖；不得为省体积删减必要离线资源。
 - 实验室按需资源有 18 个脚本（约 700KB 级），继续坚持只在实验室路由按需加载，不进入首屏。
+- 编辑器模块 `js/editor.js`（97,475 B）自 M4CR 起仅 `/editor`/`/editor/<id>` 路由按需加载（`index.html` 已加 `/editor` 早期预加载，`sw.js` `OPTIONAL_ASSETS` 预热），不得重新合并回 `js/app.js` 首屏执行。
 - 不重做 UI、不引入大型前端框架、不重构整个 `app.js`、不重新设计搜索排序算法（M4C 范围约束，除非后续阶段独立立项）。
 - 语义主题重复、外链可达性、预算调整属于人工审查/独立决策边界，机器审计只提供证据与警告，不替代人工判断。
 
@@ -243,8 +255,9 @@
 | 性能基线（M3 历史） | `docs/performance/PERF_BASELINE.md`、`PERF_BOTTLENECKS.md`、`PERF_DATA_SPLIT_COMPARISON.md`、`PERF_SW_COMPARISON.md` | 历史性能分析 |
 | Content-R1–R6 内容建设 | `docs/content/robotics-r1/` … `docs/content/robotics-r6/` | 各批交付报告、论文清单与测试矩阵 |
 | Batch 6–9 历史阶段 | `docs/batches/batch-6/` … `batch-9/` | 历史批次验收证据 |
-| **M4C 长期维护治理（当前）** | [M4C_GOVERNANCE_REPORT.md](M4C_GOVERNANCE_REPORT.md)、`M4C_GOVERNANCE_MATRIX.csv`、`M4C_RESOURCE_BUDGET.csv`、`M4C_TEST_MATRIX.csv`、`m4c-governance/` | 当前有效治理契约与证据 |
+| M4C 长期维护治理（历史） | [M4C_GOVERNANCE_REPORT.md](M4C_GOVERNANCE_REPORT.md)、`M4C_GOVERNANCE_MATRIX.csv`、`M4C_RESOURCE_BUDGET.csv`、`M4C_TEST_MATRIX.csv`、`m4c-governance/` | 长期治理契约与 M4C 历史证据（资源矩阵 CSV 已按 M4CR 当前值更新） |
+| **M4CR 首屏资源增长解耦（当前）** | [M4CR_CONTENT_GROWTH_REPORT.md](M4CR_CONTENT_GROWTH_REPORT.md)、`m4cr-growth/` | 当前首屏 544,319 B、预算 640,000 B、SW `2026-12-17-2`、A–E 五规模演练与搜索零退步证据 |
 
 ---
 
-*本指南由 M4C 阶段建立；后续阶段只增补变更记录，不删除历史索引与证据。*
+*本指南由 M4C 阶段建立，M4CR 阶段增补当前基线、五规模演练与按需编辑器模块说明；后续阶段只增补变更记录，不删除历史索引与证据。*

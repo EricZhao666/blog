@@ -1,0 +1,133 @@
+{
+  "scenario": "E",
+  "root": "C:\\Users\\13392\\AppData\\Local\\Temp\\m4cr-growth-mpo8n9vs\\iso-E",
+  "generatedAt": "2026-12-17T05:32:15.194Z",
+  "sw": {
+    "cacheVersion": "2026-12-17-3",
+    "listCounts": {
+      "required": 8,
+      "optionalCore": 7,
+      "optional": 31
+    }
+  },
+  "runtime": {
+    "coldHomeMs": 209,
+    "warmHomeMs": 67,
+    "homeCards": 300,
+    "firstScreen": {
+      "htmlBytes": 8844,
+      "resourceRequestCount": 6,
+      "totalRequestCount": 7,
+      "jsRequestCount": 4,
+      "jsBytes": 636371,
+      "cssRequestCount": 2,
+      "cssBytes": 207354,
+      "dataRequestCount": 0,
+      "dataBytes": 0,
+      "otherRequestCount": 0,
+      "otherBytes": 0,
+      "totalResourceBytes": 843725,
+      "jsPaths": [
+        "/blog/js/user-posts.js",
+        "/blog/js/data.js",
+        "/blog/js/knowledge.js",
+        "/blog/js/app.js"
+      ],
+      "entries": [
+        {
+          "name": "/blog/css/style.css",
+          "initiatorType": "link",
+          "encodedBodySize": 206498,
+          "decodedBodySize": 206498,
+          "transferSize": 206798
+        },
+        {
+          "name": "/blog/vendor/atom-one-light.min.css",
+          "initiatorType": "link",
+          "encodedBodySize": 856,
+          "decodedBodySize": 856,
+          "transferSize": 1156
+        },
+        {
+          "name": "/blog/js/user-posts.js",
+          "initiatorType": "script",
+          "encodedBodySize": 205,
+          "decodedBodySize": 205,
+          "transferSize": 505
+        },
+        {
+          "name": "/blog/js/data.js",
+          "initiatorType": "script",
+          "encodedBodySize": 136700,
+          "decodedBodySize": 136700,
+          "transferSize": 137000
+        },
+        {
+          "name": "/blog/js/knowledge.js",
+          "initiatorType": "script",
+          "encodedBodySize": 80089,
+          "decodedBodySize": 80089,
+          "transferSize": 80389
+        },
+        {
+          "name": "/blog/js/app.js",
+          "initiatorType": "script",
+          "encodedBodySize": 419377,
+          "decodedBodySize": 419377,
+          "transferSize": 419677
+        }
+      ]
+    },
+    "homeEditorRequested": false,
+    "search": {
+      "coldMs": 345,
+      "warmMs": 204,
+      "coldBytes": 1571294,
+      "coldRequests": 7,
+      "warmBytes": 0,
+      "warmRequests": 0,
+      "coldDomResults": 17
+    },
+    "postDirect": {
+      "ok": true,
+      "ms": 371,
+      "chars": 3362,
+      "firstScreenJsBytes": 917798,
+      "firstScreenTotalResourceBytes": 3708181,
+      "dataBytes": 2583029,
+      "dataRequests": 2
+    },
+    "editorRoute": {
+      "ok": true,
+      "ms": 250,
+      "lazyRequested": true
+    },
+    "backForwardOk": true,
+    "swCache": {
+      "cacheReady": true,
+      "expectedEntries": 46,
+      "names": [
+        "blog-2026-12-17-3",
+        "blog-rt-2026-12-17-3"
+      ],
+      "entries": 46,
+      "bytes": 5247654,
+      "list": [
+        {
+          "name": "blog-2026-12-17-3",
+          "entries": 15,
+          "bytes": 1025978
+        },
+        {
+          "name": "blog-rt-2026-12-17-3",
+          "entries": 31,
+          "bytes": 4221676
+        }
+      ],
+      "offlineHomeOk": true,
+      "offlineCards": 300
+    },
+    "pageErrors": []
+  },
+  "ok": true
+}

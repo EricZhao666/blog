@@ -19,13 +19,13 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 514657,
+        "bytes": 419377,
         "path": "js/app.js",
-        "sha256": "586c09c3053b6a63d93b3edebdf06ca2572b4cd50e5101bad058b27ed65e8836"
+        "sha256": "a4d2eb994381f75baf9525b69ab8de433d7edb55ac05c349447a151ac52fe53e"
       }
     ],
-    "headroomBytes": 401,
-    "jsBytes": 639599
+    "headroomBytes": 95681,
+    "jsBytes": 544319
   },
   "firstScreenJsBudget": 640000,
   "graphNodes": 447,
@@ -37,5 +37,5 @@
   "searchIndexBytes": 622371,
   "sitemap": 107,
   "staticPages": 90,
-  "swCacheVersion": "2026-12-17-1"
+  "swCacheVersion": "2026-12-17-2"
 }

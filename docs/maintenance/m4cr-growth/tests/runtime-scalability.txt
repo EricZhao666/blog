@@ -1,0 +1,12 @@
+PASS RS9.3 DOM 节点与未决请求回到稳定基线  ({"nodes":[10727,10753,10753],"domNodes":[2561,2573],"cards":90,"inflight":0,"maxInflight":6})
+PASS RS9.4 各类缓存容量有界（Markdown≤40 / 搜索≤12 / 卡片≤800）  ({"render":10,"search":2,"home":90})
+PASS RS9.5 强制 GC 后堆内存无持续泄漏（25→50 轮稳态增量与总增量均在合理缓存/GC 波动范围内）  ({"heapKB":[8735,10883,11622],"deltaMidKB":739,"deltaWarmKB":2887,"reqFailed":0})
+PERF stability [{"label":"baseline","loops":0,"inflight":0,"reqFailed":0,"listeners":948,"nodes":10631,"documents":1,"heapUsed":2410,"heapTotal":3208,"runtime":{"intervals":0,"rafs":0,"domNodes":2498,"appNodes":2425,"cards":90,"renderCache":0,"searchCache":0,"homeCache":90,"allPosts":90}},{"label":"warmup","loops":0,"inflight":0,"reqFailed":0,"listeners":988,"nodes":10727,"documents":2,"heapUsed":8735,"heapTotal":9496,"runtime":{"intervals":0,"rafs":0,"domNodes":2561,"appNodes":2469,"cards":90,"renderCache":2,"searchCache":1,"homeCache":90,"allPosts":90}},{"label":"mid25","loops":25,"inflight":0,"reqFailed":0,"listeners":988,"nodes":10753,"documents":2,"heapUsed":10883,"heapTotal":11800,"runtime":{"intervals":0,"rafs":0,"domNodes":2573,"appNodes":2481,"cards":90,"renderCache":7,"searchCache":2,"homeCache":90,"allPosts":90}},{"label":"final50","loops":50,"inflight":0,"reqFailed":0,"listeners":988,"nodes":10753,"documents":2,"heapUsed":11622,"heapTotal":12312,"runtime":{"intervals":0,"rafs":0,"domNodes":2573,"appNodes":2481,"cards":90,"renderCache":10,"searchCache":2,"homeCache":90,"allPosts":90}}]
+PASS RS10.1 SW 激活并控制页面（保留安装/激活契约）  (controlled)
+PASS RS10.2 离线重载首页仍渲染正式文章列表  (90)
+PASS RS10.3 离线重载已缓存文章仍可阅读  (2897)
+PASS RS10.4 SW 版本更新生成新缓存版本且页面仍可正常渲染  ({"newCache":true,"cacheKeys":["blog-2026-12-17-2","blog-2026-12-17-2-t2","blog-rt-2026-12-17-2"],"cards":90})
+PASS RS10.5 在线打开实验室后立即断网：不出现未捕获异常且给出可用内容或明确降级提示  ({"state":{"textLen":768,"hasStage":true,"hasFallback":false,"empty":false},"errors":[]})
+PASS RS10.6 恢复联网后实验室重新加载并渲染实验舞台  ({"recovered":true,"errors":[]})
+
+合计 61 项，PASS 61，FAIL 0

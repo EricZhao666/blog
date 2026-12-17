@@ -12,16 +12,16 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 639599,
-    "headroomBytes": 401,
+    "firstScreenJsBytes": 544319,
+    "headroomBytes": 95681,
     "overBudget": false
   },
   "findings": [],
   "firstScreen": {
     "cssBytes": 207354,
     "cssRequestCount": 2,
-    "htmlBytes": 8792,
-    "jsBytes": 639599,
+    "htmlBytes": 8844,
+    "jsBytes": 544319,
     "jsRequestCount": 4,
     "scripts": [
       {
@@ -40,9 +40,9 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 514657,
+        "bytes": 419377,
         "path": "js/app.js",
-        "sha256": "586c09c3053b6a63d93b3edebdf06ca2572b4cd50e5101bad058b27ed65e8836"
+        "sha256": "a4d2eb994381f75baf9525b69ab8de433d7edb55ac05c349447a151ac52fe53e"
       }
     ],
     "styles": [
@@ -59,7 +59,7 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 877873,
+    "bytes": 782593,
     "count": 7,
     "missing": 0
   },
@@ -237,17 +237,17 @@
     }
   },
   "optionalAssets": {
-    "bytes": 1523079,
-    "count": 30,
+    "bytes": 1620554,
+    "count": 31,
     "missing": 0
   },
   "optionalCore": {
-    "bytes": 77868,
+    "bytes": 77920,
     "count": 7,
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 951234,
+    "bytes": 856006,
     "count": 8,
     "missing": 0
   },
@@ -260,33 +260,33 @@
   "status": "PASS",
   "sw": {
     "assetDigest": {
-      "assetCount": 45,
-      "digest": "cca32c456912aa3c362777fc5f6ddf39618d4e92f7bc5c00d5eb74c512b138e5",
+      "assetCount": 46,
+      "digest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
       "missing": [],
-      "totalBytes": 2552181
+      "totalBytes": 2554480
     },
     "baseline": {
-      "assetCount": 45,
-      "assetDigest": "cca32c456912aa3c362777fc5f6ddf39618d4e92f7bc5c00d5eb74c512b138e5",
-      "cacheVersion": "2026-12-17-1",
+      "assetCount": 46,
+      "assetDigest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
+      "cacheVersion": "2026-12-17-2",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 877873,
+          "bytes": 782593,
           "count": 7,
           "missing": 0
         },
         "OPTIONAL_ASSETS": {
-          "bytes": 1523079,
-          "count": 30,
+          "bytes": 1620554,
+          "count": 31,
           "missing": 0
         },
         "OPTIONAL_CORE": {
-          "bytes": 77868,
+          "bytes": 77920,
           "count": 7,
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 951234,
+          "bytes": 856006,
           "count": 8,
           "missing": 0
         }
@@ -294,27 +294,27 @@
       "phase": "M4C",
       "recordedAt": "2026-12-17",
       "schemaVersion": 1,
-      "totalBytes": 2552181
+      "totalBytes": 2554480
     },
-    "cacheVersion": "2026-12-17-1",
+    "cacheVersion": "2026-12-17-2",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 877873,
+        "bytes": 782593,
         "count": 7,
         "missing": 0
       },
       "OPTIONAL_ASSETS": {
-        "bytes": 1523079,
-        "count": 30,
+        "bytes": 1620554,
+        "count": 31,
         "missing": 0
       },
       "OPTIONAL_CORE": {
-        "bytes": 77868,
+        "bytes": 77920,
         "count": 7,
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 951234,
+        "bytes": 856006,
         "count": 8,
         "missing": 0
       }
@@ -335,6 +335,7 @@
         "js/course-notes.js",
         "js/note-slugs.js",
         "js/post-slugs.js",
+        "js/editor.js",
         "js/papers.js",
         "js/tech-navigation.js",
         "js/learning-progress.js",

@@ -91,7 +91,8 @@ function fill(doc, title, content) {
 
   try {
     // ------------------------------------------------ N1 静态：直写通道已被移除
-    const appSrc = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8');
+    const appSrc = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8') + '\n' +
+      fs.readFileSync(path.join(ROOT, 'js', 'editor.js'), 'utf8');
     check('N1 不再出现 content/queue', appSrc.indexOf('content/queue') === -1);
     check('N1 不再出现 api.github.com', appSrc.indexOf('api.github.com') === -1);
     check('N1 不再出现 publishPost', appSrc.indexOf('publishPost') === -1);

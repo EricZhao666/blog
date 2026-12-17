@@ -11,7 +11,7 @@
 //   - vendor / 静态资源：stale-while-revalidate（先快后新）
 //   - 第三方（giscus 等）：不拦截
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-17-1';
+const CACHE_VERSION = '2026-12-17-2';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -64,6 +64,8 @@ const OPTIONAL_ASSETS = [
   // Batch M2-A：静态文章映射（id → posts/<id>.html），首屏 canonical 计算依赖它。
   // 与 note-slugs.js 同为轻量生成物，随 warmOptionalAssets 预热，不进 install 必需清单。
   './js/post-slugs.js',
+  // M4C-R：编辑器与草稿历史从 app.js 拆出的按需模块（仅 #/editor 路由加载），随 warmOptionalAssets 预热保证离线可用。
+  './js/editor.js',
   './js/papers.js',
   // M3A：技术导航（编排 + 渲染，约 40KB）。随 warmOptionalAssets 预热，
   // 保证首次离线访问 /tech 也能渲染；索引缺失时页面内降级论文入口。

@@ -128,7 +128,7 @@
         ['/papers', ['js/papers.js']],
         ['/codelib/', ['js/codefiles.js', 'vendor/marked.min.js', 'vendor/purify.min.js']],
         ['/code', ['js/codefiles.js']],
-        ['/editor', ['vendor/marked.min.js', 'vendor/purify.min.js']],
+        ['/editor', ['js/editor.js', 'vendor/marked.min.js', 'vendor/purify.min.js']],
         ['/lab/robot-2r', ['js/robot-kinematics.js', 'js/robot-demo.js']],
         ['/lab/pid-control', ['js/pid-simulation.js', 'js/pid-demo.js']],
         ['/lab/oee-analysis', ['js/oee-calculation.js', 'js/oee-demo.js']],
@@ -169,7 +169,7 @@
   <!-- M4B-1：首屏只保留首页渲染与个人学习概览真正必需的资源；
        marked/purify（正文/预览按需）、post-slugs（文章 canonical 按需）、
        projects（项目路由按需）、related（相关推荐/图谱按需）、
-       search-discovery（首次搜索按需）以及各路由数据脚本均由 app.js 复用
+       search-discovery（首次搜索按需）、editor（编辑器路由按需）以及各路由数据脚本均由 app.js 复用
        loadScriptOnce() 按需加载；SW 离线预缓存清单保持不变。 -->
   <script defer src="js/data.js"></script>
   <script defer src="js/user-posts.js"></script>

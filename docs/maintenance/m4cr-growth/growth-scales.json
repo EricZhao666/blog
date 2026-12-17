@@ -1,0 +1,1207 @@
+{
+  "schemaVersion": 1,
+  "phase": "M4CR",
+  "generatedAt": "2026-12-17T05:32:20.241925+00:00",
+  "budgetBytes": 640000,
+  "formalBefore": {
+    "posts": 90,
+    "papers": 212,
+    "graphNodes": 447,
+    "staticPages": 90,
+    "sitemap": 107,
+    "postIdsSha256": "4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612",
+    "paperIdsSha256": "ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831"
+  },
+  "formalAfter": {
+    "posts": 90,
+    "papers": 212,
+    "graphNodes": 447,
+    "staticPages": 90,
+    "sitemap": 107,
+    "postIdsSha256": "4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612",
+    "paperIdsSha256": "ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831"
+  },
+  "formalUnchanged": true,
+  "scenarios": [
+    {
+      "scenario": "A",
+      "label": "正式基线",
+      "target": {
+        "posts": 90,
+        "papers": 212
+      },
+      "additions": {
+        "posts": 0,
+        "papers": 0
+      },
+      "steps": [],
+      "probeStep": {
+        "code": 0
+      },
+      "structural": {
+        "firstScreenJsBytes": 544319,
+        "firstScreenCssBytes": 207354,
+        "firstScreenHtmlBytes": 8844,
+        "firstScreenAllCriticalBytes": 760517,
+        "firstScreenJsRequests": 4,
+        "firstScreenCssRequests": 2,
+        "firstScreenTotalRequests": 7,
+        "headroomBytes": 95681,
+        "budgetBytes": 640000,
+        "overBudget": false,
+        "scripts": [
+          {
+            "path": "js/data.js",
+            "bytes": 44648
+          },
+          {
+            "path": "js/user-posts.js",
+            "bytes": 205
+          },
+          {
+            "path": "js/knowledge.js",
+            "bytes": 80089
+          },
+          {
+            "path": "js/app.js",
+            "bytes": 419377
+          }
+        ],
+        "posts": 90,
+        "papers": 212,
+        "graphNodes": 447,
+        "staticPages": 90,
+        "sitemap": 107,
+        "searchIndexBytes": 622371,
+        "contentLinksBytes": 430349,
+        "swCacheVersion": "2026-12-17-2",
+        "swAssetDigest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
+        "swTotalBytes": 2554480,
+        "swAssetCount": 46,
+        "swListStats": {
+          "REQUIRED_ASSETS": {
+            "count": 8,
+            "bytes": 856006
+          },
+          "OPTIONAL_CORE": {
+            "count": 7,
+            "bytes": 77920
+          },
+          "OPTIONAL_ASSETS": {
+            "count": 31,
+            "bytes": 1620554
+          },
+          "FIRST_SCREEN_ASSETS": {
+            "count": 7,
+            "bytes": 782593
+          }
+        },
+        "auditSummary": {
+          "areas": 10,
+          "blockers": 0,
+          "warnings": 42,
+          "manualReviews": 4,
+          "status": "PASS"
+        },
+        "blockers": [],
+        "resourceBlockers": [],
+        "jsDeltaFromA": 0,
+        "criticalDeltaFromA": 0
+      },
+      "runtime": {
+        "coldHomeMs": 265,
+        "warmHomeMs": 48,
+        "homeCards": 90,
+        "firstScreen": {
+          "htmlBytes": 8844,
+          "resourceRequestCount": 6,
+          "totalRequestCount": 7,
+          "jsRequestCount": 4,
+          "jsBytes": 544319,
+          "cssRequestCount": 2,
+          "cssBytes": 207354,
+          "dataRequestCount": 0,
+          "dataBytes": 0,
+          "otherRequestCount": 0,
+          "otherBytes": 0,
+          "totalResourceBytes": 751673,
+          "jsPaths": [
+            "/blog/js/data.js",
+            "/blog/js/user-posts.js",
+            "/blog/js/knowledge.js",
+            "/blog/js/app.js"
+          ],
+          "entries": [
+            {
+              "name": "/blog/css/style.css",
+              "initiatorType": "link",
+              "encodedBodySize": 206498,
+              "decodedBodySize": 206498,
+              "transferSize": 206798
+            },
+            {
+              "name": "/blog/vendor/atom-one-light.min.css",
+              "initiatorType": "link",
+              "encodedBodySize": 856,
+              "decodedBodySize": 856,
+              "transferSize": 1156
+            },
+            {
+              "name": "/blog/js/data.js",
+              "initiatorType": "script",
+              "encodedBodySize": 44648,
+              "decodedBodySize": 44648,
+              "transferSize": 44948
+            },
+            {
+              "name": "/blog/js/user-posts.js",
+              "initiatorType": "script",
+              "encodedBodySize": 205,
+              "decodedBodySize": 205,
+              "transferSize": 505
+            },
+            {
+              "name": "/blog/js/knowledge.js",
+              "initiatorType": "script",
+              "encodedBodySize": 80089,
+              "decodedBodySize": 80089,
+              "transferSize": 80389
+            },
+            {
+              "name": "/blog/js/app.js",
+              "initiatorType": "script",
+              "encodedBodySize": 419377,
+              "decodedBodySize": 419377,
+              "transferSize": 419677
+            }
+          ]
+        },
+        "homeEditorRequested": false,
+        "search": {
+          "coldMs": 287,
+          "warmMs": 202,
+          "coldBytes": 975755,
+          "coldRequests": 7,
+          "warmBytes": 0,
+          "warmRequests": 0,
+          "coldDomResults": 17
+        },
+        "postDirect": {
+          "ok": true,
+          "ms": 361,
+          "chars": 3362,
+          "firstScreenJsBytes": 807266,
+          "firstScreenTotalResourceBytes": 1452744,
+          "dataBytes": 438124,
+          "dataRequests": 2
+        },
+        "editorRoute": {
+          "ok": true,
+          "ms": 252,
+          "lazyRequested": true
+        },
+        "backForwardOk": true,
+        "swCache": {
+          "cacheReady": true,
+          "expectedEntries": 46,
+          "names": [
+            "blog-2026-12-17-2",
+            "blog-rt-2026-12-17-2"
+          ],
+          "entries": 46,
+          "bytes": 2554480,
+          "list": [
+            {
+              "name": "blog-2026-12-17-2",
+              "entries": 15,
+              "bytes": 933926
+            },
+            {
+              "name": "blog-rt-2026-12-17-2",
+              "entries": 31,
+              "bytes": 1620554
+            }
+          ],
+          "offlineHomeOk": true,
+          "offlineCards": 90
+        },
+        "pageErrors": []
+      },
+      "probeOk": true,
+      "auditOk": true,
+      "budgetOk": true,
+      "countsOk": true,
+      "iso": "D:\\workfunny\\blog"
+    },
+    {
+      "scenario": "B",
+      "label": "R7",
+      "target": {
+        "posts": 102,
+        "papers": 242
+      },
+      "additions": {
+        "posts": 12,
+        "papers": 30
+      },
+      "steps": [
+        {
+          "name": "public_papers --sync",
+          "code": 0,
+          "tail": "同步完成: Zotero 32 篇 + 公开增补 210 篇（去重跳过 0 篇）= 共 242 篇论文，74 份学习资料\n"
+        },
+        {
+          "name": "build_content --sync",
+          "code": 0,
+          "tail": "重建：文章 102 篇（内置 102 + 旧编辑器 0），正文 371477 字符\n  待更新 4 个文件\n    data/content-links.json            477367 B\n    data/posts/manifest.json            41822 B\n    data/search-index.json             630977 B\n    feed.xml                            55063 B\nOK: 已写入 4 个文件（id 集合 102 篇，feed 102 条）\n提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml\n"
+        },
+        {
+          "name": "gen_post_pages --sync",
+          "code": 0,
+          "tail": "重建：文章 102 篇（全量策略）\n  产物: 102 个静态页 / 1675 KB HTML / sitemap 119 条 / 生成耗时 5.9s\nOK: 已写入 105 个文件（清理过期入口 0 个）\n"
+        },
+        {
+          "name": "record-sw-baseline (isolated)",
+          "code": 0,
+          "tail": "已写入 C:\\Users\\13392\\AppData\\Local\\Temp\\m4cr-growth-mpo8n9vs\\iso-B\\docs\\maintenance\\m4c-governance\\sw-baseline.json（CACHE_VERSION=2026-12-17-3 assetDigest=328b86d528221aac）\n"
+        },
+        {
+          "name": "content_audit (isolated)",
+          "code": 0,
+          "tail": "AL_BUDGET_REVIEW manual: 首屏 JS 预算 640,000 B，当前剩余 90389 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。\n[MANUAL_REVIEW] MANUAL_RELEASE_EVIDENCE manual: PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。\nSUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)\nBASELINE: posts=102 papers=242 graphNodes=489 staticPages=102 sitemap=119 eval=58 sw=2026-12-17-3 firstScreenJs=549611/640000 headroom=90389\n"
+        },
+        {
+          "name": "resource_budget --check (isolated)",
+          "code": 0,
+          "tail": "ETS      count=8   bytes=861298  \n  OPTIONAL_CORE        count=7   bytes=77920   \n  OPTIONAL_ASSETS      count=31  bytes=1685423 \n  FIRST_SCREEN_ASSETS  count=7   bytes=787885  \n-- 资源变更归因 --\n  [内容自然增长] js/data.js +5292 B: 文章数 90→102\n  [内容自然增长] data/search-index.json +8606 B: 内容规模/派生数据变化（posts 90→102）\n  [内容自然增长] data/content-links.json +47018 B: 内容规模/派生数据变化（posts 90→102）\nSUMMARY: PASS (blockers=0)\n"
+        }
+      ],
+      "probeStep": {
+        "code": 0
+      },
+      "structural": {
+        "firstScreenJsBytes": 549611,
+        "firstScreenCssBytes": 207354,
+        "firstScreenHtmlBytes": 8844,
+        "firstScreenAllCriticalBytes": 765809,
+        "firstScreenJsRequests": 4,
+        "firstScreenCssRequests": 2,
+        "firstScreenTotalRequests": 7,
+        "headroomBytes": 90389,
+        "budgetBytes": 640000,
+        "overBudget": false,
+        "scripts": [
+          {
+            "path": "js/data.js",
+            "bytes": 49940
+          },
+          {
+            "path": "js/user-posts.js",
+            "bytes": 205
+          },
+          {
+            "path": "js/knowledge.js",
+            "bytes": 80089
+          },
+          {
+            "path": "js/app.js",
+            "bytes": 419377
+          }
+        ],
+        "posts": 102,
+        "papers": 242,
+        "graphNodes": 489,
+        "staticPages": 102,
+        "sitemap": 119,
+        "searchIndexBytes": 630977,
+        "contentLinksBytes": 477367,
+        "swCacheVersion": "2026-12-17-3",
+        "swAssetDigest": "328b86d528221aac1ec266fe292b7cdc424cfd73f6ec1480b7c73e6ccef82e47",
+        "swTotalBytes": 2624641,
+        "swAssetCount": 46,
+        "swListStats": {
+          "REQUIRED_ASSETS": {
+            "count": 8,
+            "bytes": 861298
+          },
+          "OPTIONAL_CORE": {
+            "count": 7,
+            "bytes": 77920
+          },
+          "OPTIONAL_ASSETS": {
+            "count": 31,
+            "bytes": 1685423
+          },
+          "FIRST_SCREEN_ASSETS": {
+            "count": 7,
+            "bytes": 787885
+          }
+        },
+        "auditSummary": {
+          "areas": 10,
+          "blockers": 0,
+          "warnings": 42,
+          "manualReviews": 4,
+          "status": "PASS"
+        },
+        "blockers": [],
+        "resourceBlockers": [],
+        "jsDeltaFromA": 5292,
+        "criticalDeltaFromA": 5292
+      },
+      "runtime": {
+        "coldHomeMs": 234,
+        "warmHomeMs": 53,
+        "homeCards": 102,
+        "firstScreen": {
+          "htmlBytes": 8844,
+          "resourceRequestCount": 6,
+          "totalRequestCount": 7,
+          "jsRequestCount": 4,
+          "jsBytes": 549611,
+          "cssRequestCount": 2,
+          "cssBytes": 207354,
+          "dataRequestCount": 0,
+          "dataBytes": 0,
+          "otherRequestCount": 0,
+          "otherBytes": 0,
+          "totalResourceBytes": 756965,
+          "jsPaths": [
+            "/blog/js/data.js",
+            "/blog/js/user-posts.js",
+            "/blog/js/knowledge.js",
+            "/blog/js/app.js"
+          ],
+          "entries": [
+            {
+              "name": "/blog/css/style.css",
+              "initiatorType": "link",
+              "encodedBodySize": 206498,
+              "decodedBodySize": 206498,
+              "transferSize": 206798
+            },
+            {
+              "name": "/blog/vendor/atom-one-light.min.css",
+              "initiatorType": "link",
+              "encodedBodySize": 856,
+              "decodedBodySize": 856,
+              "transferSize": 1156
+            },
+            {
+              "name": "/blog/js/data.js",
+              "initiatorType": "script",
+              "encodedBodySize": 49940,
+              "decodedBodySize": 49940,
+              "transferSize": 50240
+            },
+            {
+              "name": "/blog/js/user-posts.js",
+              "initiatorType": "script",
+              "encodedBodySize": 205,
+              "decodedBodySize": 205,
+              "transferSize": 505
+            },
+            {
+              "name": "/blog/js/knowledge.js",
+              "initiatorType": "script",
+              "encodedBodySize": 80089,
+              "decodedBodySize": 80089,
+              "transferSize": 80389
+            },
+            {
+              "name": "/blog/js/app.js",
+              "initiatorType": "script",
+              "encodedBodySize": 419377,
+              "decodedBodySize": 419377,
+              "transferSize": 419677
+            }
+          ]
+        },
+        "homeEditorRequested": false,
+        "search": {
+          "coldMs": 287,
+          "warmMs": 205,
+          "coldBytes": 1001456,
+          "coldRequests": 7,
+          "warmBytes": 0,
+          "warmRequests": 0,
+          "coldDomResults": 17
+        },
+        "postDirect": {
+          "ok": true,
+          "ms": 332,
+          "chars": 3362,
+          "firstScreenJsBytes": 813614,
+          "firstScreenTotalResourceBytes": 1506110,
+          "dataBytes": 485142,
+          "dataRequests": 2
+        },
+        "editorRoute": {
+          "ok": true,
+          "ms": 234,
+          "lazyRequested": true
+        },
+        "backForwardOk": true,
+        "swCache": {
+          "cacheReady": true,
+          "expectedEntries": 46,
+          "names": [
+            "blog-2026-12-17-3",
+            "blog-rt-2026-12-17-3"
+          ],
+          "entries": 46,
+          "bytes": 2624641,
+          "list": [
+            {
+              "name": "blog-2026-12-17-3",
+              "entries": 15,
+              "bytes": 939218
+            },
+            {
+              "name": "blog-rt-2026-12-17-3",
+              "entries": 31,
+              "bytes": 1685423
+            }
+          ],
+          "offlineHomeOk": true,
+          "offlineCards": 102
+        },
+        "pageErrors": []
+      },
+      "probeOk": true,
+      "auditOk": true,
+      "budgetOk": true,
+      "countsOk": true,
+      "iso": "(isolated temp)"
+    },
+    {
+      "scenario": "C",
+      "label": "R8",
+      "target": {
+        "posts": 114,
+        "papers": 272
+      },
+      "additions": {
+        "posts": 24,
+        "papers": 60
+      },
+      "steps": [
+        {
+          "name": "public_papers --sync",
+          "code": 0,
+          "tail": "同步完成: Zotero 32 篇 + 公开增补 240 篇（去重跳过 0 篇）= 共 272 篇论文，74 份学习资料\n"
+        },
+        {
+          "name": "build_content --sync",
+          "code": 0,
+          "tail": "重建：文章 114 篇（内置 114 + 旧编辑器 0），正文 376349 字符\n  待更新 4 个文件\n    data/content-links.json            533041 B\n    data/posts/manifest.json            46166 B\n    data/search-index.json             639701 B\n    feed.xml                            60703 B\nOK: 已写入 4 个文件（id 集合 114 篇，feed 114 条）\n提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml\n"
+        },
+        {
+          "name": "gen_post_pages --sync",
+          "code": 0,
+          "tail": "重建：文章 114 篇（全量策略）\n  产物: 114 个静态页 / 1792 KB HTML / sitemap 131 条 / 生成耗时 6.0s\nOK: 已写入 117 个文件（清理过期入口 0 个）\n"
+        },
+        {
+          "name": "record-sw-baseline (isolated)",
+          "code": 0,
+          "tail": "已写入 C:\\Users\\13392\\AppData\\Local\\Temp\\m4cr-growth-mpo8n9vs\\iso-C\\docs\\maintenance\\m4c-governance\\sw-baseline.json（CACHE_VERSION=2026-12-17-3 assetDigest=373f688bbf326fa4）\n"
+        },
+        {
+          "name": "content_audit (isolated)",
+          "code": 0,
+          "tail": "AL_BUDGET_REVIEW manual: 首屏 JS 预算 640,000 B，当前剩余 85133 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。\n[MANUAL_REVIEW] MANUAL_RELEASE_EVIDENCE manual: PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。\nSUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)\nBASELINE: posts=114 papers=272 graphNodes=531 staticPages=114 sitemap=131 eval=58 sw=2026-12-17-3 firstScreenJs=554867/640000 headroom=85133\n"
+        },
+        {
+          "name": "resource_budget --check (isolated)",
+          "code": 0,
+          "tail": "      count=8   bytes=866554  \n  OPTIONAL_CORE        count=7   bytes=77920   \n  OPTIONAL_ASSETS      count=31  bytes=1758813 \n  FIRST_SCREEN_ASSETS  count=7   bytes=793141  \n-- 资源变更归因 --\n  [内容自然增长] js/data.js +10548 B: 文章数 90→114\n  [内容自然增长] data/search-index.json +17330 B: 内容规模/派生数据变化（posts 90→114）\n  [内容自然增长] data/content-links.json +102692 B: 内容规模/派生数据变化（posts 90→114）\nSUMMARY: PASS (blockers=0)\n"
+        }
+      ],
+      "probeStep": {
+        "code": 0
+      },
+      "structural": {
+        "firstScreenJsBytes": 554867,
+        "firstScreenCssBytes": 207354,
+        "firstScreenHtmlBytes": 8844,
+        "firstScreenAllCriticalBytes": 771065,
+        "firstScreenJsRequests": 4,
+        "firstScreenCssRequests": 2,
+        "firstScreenTotalRequests": 7,
+        "headroomBytes": 85133,
+        "budgetBytes": 640000,
+        "overBudget": false,
+        "scripts": [
+          {
+            "path": "js/data.js",
+            "bytes": 55196
+          },
+          {
+            "path": "js/user-posts.js",
+            "bytes": 205
+          },
+          {
+            "path": "js/knowledge.js",
+            "bytes": 80089
+          },
+          {
+            "path": "js/app.js",
+            "bytes": 419377
+          }
+        ],
+        "posts": 114,
+        "papers": 272,
+        "graphNodes": 531,
+        "staticPages": 114,
+        "sitemap": 131,
+        "searchIndexBytes": 639701,
+        "contentLinksBytes": 533041,
+        "swCacheVersion": "2026-12-17-3",
+        "swAssetDigest": "373f688bbf326fa426f0c67d27c1d7e9ff8d1a6cb1ff0504636bf66214e1729a",
+        "swTotalBytes": 2703287,
+        "swAssetCount": 46,
+        "swListStats": {
+          "REQUIRED_ASSETS": {
+            "count": 8,
+            "bytes": 866554
+          },
+          "OPTIONAL_CORE": {
+            "count": 7,
+            "bytes": 77920
+          },
+          "OPTIONAL_ASSETS": {
+            "count": 31,
+            "bytes": 1758813
+          },
+          "FIRST_SCREEN_ASSETS": {
+            "count": 7,
+            "bytes": 793141
+          }
+        },
+        "auditSummary": {
+          "areas": 10,
+          "blockers": 0,
+          "warnings": 42,
+          "manualReviews": 4,
+          "status": "PASS"
+        },
+        "blockers": [],
+        "resourceBlockers": [],
+        "jsDeltaFromA": 10548,
+        "criticalDeltaFromA": 10548
+      },
+      "runtime": {
+        "coldHomeMs": 198,
+        "warmHomeMs": 52,
+        "homeCards": 114,
+        "firstScreen": {
+          "htmlBytes": 8844,
+          "resourceRequestCount": 6,
+          "totalRequestCount": 7,
+          "jsRequestCount": 4,
+          "jsBytes": 554867,
+          "cssRequestCount": 2,
+          "cssBytes": 207354,
+          "dataRequestCount": 0,
+          "dataBytes": 0,
+          "otherRequestCount": 0,
+          "otherBytes": 0,
+          "totalResourceBytes": 762221,
+          "jsPaths": [
+            "/blog/js/user-posts.js",
+            "/blog/js/data.js",
+            "/blog/js/knowledge.js",
+            "/blog/js/app.js"
+          ],
+          "entries": [
+            {
+              "name": "/blog/css/style.css",
+              "initiatorType": "link",
+              "encodedBodySize": 206498,
+              "decodedBodySize": 206498,
+              "transferSize": 206798
+            },
+            {
+              "name": "/blog/vendor/atom-one-light.min.css",
+              "initiatorType": "link",
+              "encodedBodySize": 856,
+              "decodedBodySize": 856,
+              "transferSize": 1156
+            },
+            {
+              "name": "/blog/js/user-posts.js",
+              "initiatorType": "script",
+              "encodedBodySize": 205,
+              "decodedBodySize": 205,
+              "transferSize": 505
+            },
+            {
+              "name": "/blog/js/data.js",
+              "initiatorType": "script",
+              "encodedBodySize": 55196,
+              "decodedBodySize": 55196,
+              "transferSize": 55496
+            },
+            {
+              "name": "/blog/js/knowledge.js",
+              "initiatorType": "script",
+              "encodedBodySize": 80089,
+              "decodedBodySize": 80089,
+              "transferSize": 80389
+            },
+            {
+              "name": "/blog/js/app.js",
+              "initiatorType": "script",
+              "encodedBodySize": 419377,
+              "decodedBodySize": 419377,
+              "transferSize": 419677
+            }
+          ]
+        },
+        "homeEditorRequested": false,
+        "search": {
+          "coldMs": 299,
+          "warmMs": 203,
+          "coldBytes": 1027140,
+          "coldRequests": 7,
+          "warmBytes": 0,
+          "warmRequests": 0,
+          "coldDomResults": 17
+        },
+        "postDirect": {
+          "ok": true,
+          "ms": 333,
+          "chars": 3362,
+          "firstScreenJsBytes": 819926,
+          "firstScreenTotalResourceBytes": 1568096,
+          "dataBytes": 540816,
+          "dataRequests": 2
+        },
+        "editorRoute": {
+          "ok": true,
+          "ms": 235,
+          "lazyRequested": true
+        },
+        "backForwardOk": true,
+        "swCache": {
+          "cacheReady": true,
+          "expectedEntries": 46,
+          "names": [
+            "blog-2026-12-17-3",
+            "blog-rt-2026-12-17-3"
+          ],
+          "entries": 46,
+          "bytes": 2703287,
+          "list": [
+            {
+              "name": "blog-2026-12-17-3",
+              "entries": 15,
+              "bytes": 944474
+            },
+            {
+              "name": "blog-rt-2026-12-17-3",
+              "entries": 31,
+              "bytes": 1758813
+            }
+          ],
+          "offlineHomeOk": true,
+          "offlineCards": 114
+        },
+        "pageErrors": []
+      },
+      "probeOk": true,
+      "auditOk": true,
+      "budgetOk": true,
+      "countsOk": true,
+      "iso": "(isolated temp)"
+    },
+    {
+      "scenario": "D",
+      "label": "R12",
+      "target": {
+        "posts": 162,
+        "papers": 392
+      },
+      "additions": {
+        "posts": 72,
+        "papers": 180
+      },
+      "steps": [
+        {
+          "name": "public_papers --sync",
+          "code": 0,
+          "tail": "同步完成: Zotero 32 篇 + 公开增补 360 篇（去重跳过 0 篇）= 共 392 篇论文，74 份学习资料\n"
+        },
+        {
+          "name": "build_content --sync",
+          "code": 0,
+          "tail": "重建：文章 162 篇（内置 162 + 旧编辑器 0），正文 395837 字符\n  待更新 4 个文件\n    data/content-links.json            839259 B\n    data/posts/manifest.json            63542 B\n    data/search-index.json             674597 B\n    feed.xml                            83263 B\nOK: 已写入 4 个文件（id 集合 162 篇，feed 162 条）\n提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml\n"
+        },
+        {
+          "name": "gen_post_pages --sync",
+          "code": 0,
+          "tail": "重建：文章 162 篇（全量策略）\n  产物: 162 个静态页 / 2260 KB HTML / sitemap 179 条 / 生成耗时 6.3s\nOK: 已写入 165 个文件（清理过期入口 0 个）\n"
+        },
+        {
+          "name": "record-sw-baseline (isolated)",
+          "code": 0,
+          "tail": "已写入 C:\\Users\\13392\\AppData\\Local\\Temp\\m4cr-growth-mpo8n9vs\\iso-D\\docs\\maintenance\\m4c-governance\\sw-baseline.json（CACHE_VERSION=2026-12-17-3 assetDigest=d7fdff3be2d05012）\n"
+        },
+        {
+          "name": "content_audit (isolated)",
+          "code": 0,
+          "tail": "AL_BUDGET_REVIEW manual: 首屏 JS 预算 640,000 B，当前剩余 64109 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。\n[MANUAL_REVIEW] MANUAL_RELEASE_EVIDENCE manual: PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。\nSUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)\nBASELINE: posts=162 papers=392 graphNodes=699 staticPages=162 sitemap=179 eval=58 sw=2026-12-17-3 firstScreenJs=575891/640000 headroom=64109\n"
+        },
+        {
+          "name": "resource_budget --check (isolated)",
+          "code": 0,
+          "tail": "      count=8   bytes=887578  \n  OPTIONAL_CORE        count=7   bytes=77920   \n  OPTIONAL_ASSETS      count=31  bytes=2135896 \n  FIRST_SCREEN_ASSETS  count=7   bytes=814165  \n-- 资源变更归因 --\n  [内容自然增长] js/data.js +31572 B: 文章数 90→162\n  [内容自然增长] data/search-index.json +52226 B: 内容规模/派生数据变化（posts 90→162）\n  [内容自然增长] data/content-links.json +408910 B: 内容规模/派生数据变化（posts 90→162）\nSUMMARY: PASS (blockers=0)\n"
+        }
+      ],
+      "probeStep": {
+        "code": 0
+      },
+      "structural": {
+        "firstScreenJsBytes": 575891,
+        "firstScreenCssBytes": 207354,
+        "firstScreenHtmlBytes": 8844,
+        "firstScreenAllCriticalBytes": 792089,
+        "firstScreenJsRequests": 4,
+        "firstScreenCssRequests": 2,
+        "firstScreenTotalRequests": 7,
+        "headroomBytes": 64109,
+        "budgetBytes": 640000,
+        "overBudget": false,
+        "scripts": [
+          {
+            "path": "js/data.js",
+            "bytes": 76220
+          },
+          {
+            "path": "js/user-posts.js",
+            "bytes": 205
+          },
+          {
+            "path": "js/knowledge.js",
+            "bytes": 80089
+          },
+          {
+            "path": "js/app.js",
+            "bytes": 419377
+          }
+        ],
+        "posts": 162,
+        "papers": 392,
+        "graphNodes": 699,
+        "staticPages": 162,
+        "sitemap": 179,
+        "searchIndexBytes": 674597,
+        "contentLinksBytes": 839259,
+        "swCacheVersion": "2026-12-17-3",
+        "swAssetDigest": "d7fdff3be2d05012705ea3c09ca9f80f678565fc312e05eae2a68221e816f3a3",
+        "swTotalBytes": 3101394,
+        "swAssetCount": 46,
+        "swListStats": {
+          "REQUIRED_ASSETS": {
+            "count": 8,
+            "bytes": 887578
+          },
+          "OPTIONAL_CORE": {
+            "count": 7,
+            "bytes": 77920
+          },
+          "OPTIONAL_ASSETS": {
+            "count": 31,
+            "bytes": 2135896
+          },
+          "FIRST_SCREEN_ASSETS": {
+            "count": 7,
+            "bytes": 814165
+          }
+        },
+        "auditSummary": {
+          "areas": 10,
+          "blockers": 0,
+          "warnings": 42,
+          "manualReviews": 4,
+          "status": "PASS"
+        },
+        "blockers": [],
+        "resourceBlockers": [],
+        "jsDeltaFromA": 31572,
+        "criticalDeltaFromA": 31572
+      },
+      "runtime": {
+        "coldHomeMs": 210,
+        "warmHomeMs": 58,
+        "homeCards": 162,
+        "firstScreen": {
+          "htmlBytes": 8844,
+          "resourceRequestCount": 6,
+          "totalRequestCount": 7,
+          "jsRequestCount": 4,
+          "jsBytes": 575891,
+          "cssRequestCount": 2,
+          "cssBytes": 207354,
+          "dataRequestCount": 0,
+          "dataBytes": 0,
+          "otherRequestCount": 0,
+          "otherBytes": 0,
+          "totalResourceBytes": 783245,
+          "jsPaths": [
+            "/blog/js/user-posts.js",
+            "/blog/js/data.js",
+            "/blog/js/knowledge.js",
+            "/blog/js/app.js"
+          ],
+          "entries": [
+            {
+              "name": "/blog/css/style.css",
+              "initiatorType": "link",
+              "encodedBodySize": 206498,
+              "decodedBodySize": 206498,
+              "transferSize": 206798
+            },
+            {
+              "name": "/blog/vendor/atom-one-light.min.css",
+              "initiatorType": "link",
+              "encodedBodySize": 856,
+              "decodedBodySize": 856,
+              "transferSize": 1156
+            },
+            {
+              "name": "/blog/js/user-posts.js",
+              "initiatorType": "script",
+              "encodedBodySize": 205,
+              "decodedBodySize": 205,
+              "transferSize": 505
+            },
+            {
+              "name": "/blog/js/data.js",
+              "initiatorType": "script",
+              "encodedBodySize": 76220,
+              "decodedBodySize": 76220,
+              "transferSize": 76520
+            },
+            {
+              "name": "/blog/js/knowledge.js",
+              "initiatorType": "script",
+              "encodedBodySize": 80089,
+              "decodedBodySize": 80089,
+              "transferSize": 80389
+            },
+            {
+              "name": "/blog/js/app.js",
+              "initiatorType": "script",
+              "encodedBodySize": 419377,
+              "decodedBodySize": 419377,
+              "transferSize": 419677
+            }
+          ]
+        },
+        "homeEditorRequested": false,
+        "search": {
+          "coldMs": 297,
+          "warmMs": 203,
+          "coldBytes": 1129877,
+          "coldRequests": 7,
+          "warmBytes": 0,
+          "warmRequests": 0,
+          "coldDomResults": 17
+        },
+        "postDirect": {
+          "ok": true,
+          "ms": 364,
+          "chars": 3362,
+          "firstScreenJsBytes": 845174,
+          "firstScreenTotalResourceBytes": 1899562,
+          "dataBytes": 847034,
+          "dataRequests": 2
+        },
+        "editorRoute": {
+          "ok": true,
+          "ms": 238,
+          "lazyRequested": true
+        },
+        "backForwardOk": true,
+        "swCache": {
+          "cacheReady": true,
+          "expectedEntries": 46,
+          "names": [
+            "blog-2026-12-17-3",
+            "blog-rt-2026-12-17-3"
+          ],
+          "entries": 46,
+          "bytes": 3101394,
+          "list": [
+            {
+              "name": "blog-2026-12-17-3",
+              "entries": 15,
+              "bytes": 965498
+            },
+            {
+              "name": "blog-rt-2026-12-17-3",
+              "entries": 31,
+              "bytes": 2135896
+            }
+          ],
+          "offlineHomeOk": true,
+          "offlineCards": 162
+        },
+        "pageErrors": []
+      },
+      "probeOk": true,
+      "auditOk": true,
+      "budgetOk": true,
+      "countsOk": true,
+      "iso": "(isolated temp)"
+    },
+    {
+      "scenario": "E",
+      "label": "中长期压力",
+      "target": {
+        "posts": 300,
+        "papers": 1000
+      },
+      "additions": {
+        "posts": 210,
+        "papers": 788
+      },
+      "steps": [
+        {
+          "name": "public_papers --sync",
+          "code": 0,
+          "tail": "同步完成: Zotero 32 篇 + 公开增补 968 篇（去重跳过 0 篇）= 共 1000 篇论文，74 份学习资料\n"
+        },
+        {
+          "name": "build_content --sync",
+          "code": 0,
+          "tail": "重建：文章 300 篇（内置 300 + 旧编辑器 0），正文 451865 字符\n  待更新 4 个文件\n    data/content-links.json           2575254 B\n    data/posts/manifest.json           113499 B\n    data/search-index.json             774923 B\n    feed.xml                           148123 B\nOK: 已写入 4 个文件（id 集合 300 篇，feed 300 条）\n提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml\n"
+        },
+        {
+          "name": "gen_post_pages --sync",
+          "code": 0,
+          "tail": "重建：文章 300 篇（全量策略）\n  产物: 300 个静态页 / 3604 KB HTML / sitemap 317 条 / 生成耗时 7.4s\nOK: 已写入 303 个文件（清理过期入口 0 个）\n"
+        },
+        {
+          "name": "record-sw-baseline (isolated)",
+          "code": 0,
+          "tail": "已写入 C:\\Users\\13392\\AppData\\Local\\Temp\\m4cr-growth-mpo8n9vs\\iso-E\\docs\\maintenance\\m4c-governance\\sw-baseline.json（CACHE_VERSION=2026-12-17-3 assetDigest=df2476a158164280）\n"
+        },
+        {
+          "name": "content_audit (isolated)",
+          "code": 0,
+          "tail": "AL_BUDGET_REVIEW manual: 首屏 JS 预算 640,000 B，当前剩余 3629 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。\n[MANUAL_REVIEW] MANUAL_RELEASE_EVIDENCE manual: PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。\nSUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)\nBASELINE: posts=300 papers=1000 graphNodes=1445 staticPages=300 sitemap=317 eval=58 sw=2026-12-17-3 firstScreenJs=636371/640000 headroom=3629\n"
+        },
+        {
+          "name": "resource_budget --check (isolated)",
+          "code": 0,
+          "tail": "    count=8   bytes=948058  \n  OPTIONAL_CORE        count=7   bytes=77920   \n  OPTIONAL_ASSETS      count=31  bytes=4221676 \n  FIRST_SCREEN_ASSETS  count=7   bytes=874645  \n-- 资源变更归因 --\n  [内容自然增长] js/data.js +92052 B: 文章数 90→300\n  [内容自然增长] data/search-index.json +152552 B: 内容规模/派生数据变化（posts 90→300）\n  [内容自然增长] data/content-links.json +2144905 B: 内容规模/派生数据变化（posts 90→300）\nSUMMARY: PASS (blockers=0)\n"
+        }
+      ],
+      "probeStep": {
+        "code": 0
+      },
+      "structural": {
+        "firstScreenJsBytes": 636371,
+        "firstScreenCssBytes": 207354,
+        "firstScreenHtmlBytes": 8844,
+        "firstScreenAllCriticalBytes": 852569,
+        "firstScreenJsRequests": 4,
+        "firstScreenCssRequests": 2,
+        "firstScreenTotalRequests": 7,
+        "headroomBytes": 3629,
+        "budgetBytes": 640000,
+        "overBudget": false,
+        "scripts": [
+          {
+            "path": "js/data.js",
+            "bytes": 136700
+          },
+          {
+            "path": "js/user-posts.js",
+            "bytes": 205
+          },
+          {
+            "path": "js/knowledge.js",
+            "bytes": 80089
+          },
+          {
+            "path": "js/app.js",
+            "bytes": 419377
+          }
+        ],
+        "posts": 300,
+        "papers": 1000,
+        "graphNodes": 1445,
+        "staticPages": 300,
+        "sitemap": 317,
+        "searchIndexBytes": 774923,
+        "contentLinksBytes": 2575254,
+        "swCacheVersion": "2026-12-17-3",
+        "swAssetDigest": "df2476a1581642805ab59fbabca4d6c1ae0ae5234d536d62acd21ec01379c935",
+        "swTotalBytes": 5247654,
+        "swAssetCount": 46,
+        "swListStats": {
+          "REQUIRED_ASSETS": {
+            "count": 8,
+            "bytes": 948058
+          },
+          "OPTIONAL_CORE": {
+            "count": 7,
+            "bytes": 77920
+          },
+          "OPTIONAL_ASSETS": {
+            "count": 31,
+            "bytes": 4221676
+          },
+          "FIRST_SCREEN_ASSETS": {
+            "count": 7,
+            "bytes": 874645
+          }
+        },
+        "auditSummary": {
+          "areas": 10,
+          "blockers": 0,
+          "warnings": 42,
+          "manualReviews": 4,
+          "status": "PASS"
+        },
+        "blockers": [],
+        "resourceBlockers": [],
+        "jsDeltaFromA": 92052,
+        "criticalDeltaFromA": 92052
+      },
+      "runtime": {
+        "coldHomeMs": 209,
+        "warmHomeMs": 67,
+        "homeCards": 300,
+        "firstScreen": {
+          "htmlBytes": 8844,
+          "resourceRequestCount": 6,
+          "totalRequestCount": 7,
+          "jsRequestCount": 4,
+          "jsBytes": 636371,
+          "cssRequestCount": 2,
+          "cssBytes": 207354,
+          "dataRequestCount": 0,
+          "dataBytes": 0,
+          "otherRequestCount": 0,
+          "otherBytes": 0,
+          "totalResourceBytes": 843725,
+          "jsPaths": [
+            "/blog/js/user-posts.js",
+            "/blog/js/data.js",
+            "/blog/js/knowledge.js",
+            "/blog/js/app.js"
+          ],
+          "entries": [
+            {
+              "name": "/blog/css/style.css",
+              "initiatorType": "link",
+              "encodedBodySize": 206498,
+              "decodedBodySize": 206498,
+              "transferSize": 206798
+            },
+            {
+              "name": "/blog/vendor/atom-one-light.min.css",
+              "initiatorType": "link",
+              "encodedBodySize": 856,
+              "decodedBodySize": 856,
+              "transferSize": 1156
+            },
+            {
+              "name": "/blog/js/user-posts.js",
+              "initiatorType": "script",
+              "encodedBodySize": 205,
+              "decodedBodySize": 205,
+              "transferSize": 505
+            },
+            {
+              "name": "/blog/js/data.js",
+              "initiatorType": "script",
+              "encodedBodySize": 136700,
+              "decodedBodySize": 136700,
+              "transferSize": 137000
+            },
+            {
+              "name": "/blog/js/knowledge.js",
+              "initiatorType": "script",
+              "encodedBodySize": 80089,
+              "decodedBodySize": 80089,
+              "transferSize": 80389
+            },
+            {
+              "name": "/blog/js/app.js",
+              "initiatorType": "script",
+              "encodedBodySize": 419377,
+              "decodedBodySize": 419377,
+              "transferSize": 419677
+            }
+          ]
+        },
+        "homeEditorRequested": false,
+        "search": {
+          "coldMs": 345,
+          "warmMs": 204,
+          "coldBytes": 1571294,
+          "coldRequests": 7,
+          "warmBytes": 0,
+          "warmRequests": 0,
+          "coldDomResults": 17
+        },
+        "postDirect": {
+          "ok": true,
+          "ms": 371,
+          "chars": 3362,
+          "firstScreenJsBytes": 917798,
+          "firstScreenTotalResourceBytes": 3708181,
+          "dataBytes": 2583029,
+          "dataRequests": 2
+        },
+        "editorRoute": {
+          "ok": true,
+          "ms": 250,
+          "lazyRequested": true
+        },
+        "backForwardOk": true,
+        "swCache": {
+          "cacheReady": true,
+          "expectedEntries": 46,
+          "names": [
+            "blog-2026-12-17-3",
+            "blog-rt-2026-12-17-3"
+          ],
+          "entries": 46,
+          "bytes": 5247654,
+          "list": [
+            {
+              "name": "blog-2026-12-17-3",
+              "entries": 15,
+              "bytes": 1025978
+            },
+            {
+              "name": "blog-rt-2026-12-17-3",
+              "entries": 31,
+              "bytes": 4221676
+            }
+          ],
+          "offlineHomeOk": true,
+          "offlineCards": 300
+        },
+        "pageErrors": []
+      },
+      "probeOk": true,
+      "auditOk": true,
+      "budgetOk": true,
+      "countsOk": true,
+      "iso": "(isolated temp)"
+    }
+  ],
+  "hardTargets": {
+    "AtoDWithinBudget": true,
+    "EWithinBudget": true,
+    "allProbesOk": true,
+    "allAuditsOk": true
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "phase": "M4CR",
+  "recordedAt": "2026-12-17",
+  "before": {
+    "firstScreenJsBytes": 639599,
+    "headroomBytes": 401,
+    "budgetBytes": 640000,
+    "files": [
+      {
+        "bytes": 44648,
+        "path": "js/data.js",
+        "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
+      },
+      {
+        "bytes": 205,
+        "path": "js/user-posts.js",
+        "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2"
+      },
+      {
+        "bytes": 80089,
+        "path": "js/knowledge.js",
+        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
+      },
+      {
+        "bytes": 514657,
+        "path": "js/app.js",
+        "sha256": "586c09c3053b6a63d93b3edebdf06ca2572b4cd50e5101bad058b27ed65e8836"
+      }
+    ],
+    "swCacheVersion": "2026-12-17-1"
+  },
+  "after": {
+    "firstScreenJsBytes": 544319,
+    "cssBytes": 207354,
+    "htmlBytes": 8844,
+    "allCriticalBytes": 760517,
+    "criticalRequests": 7,
+    "headroomBytes": 95681,
+    "budgetBytes": 640000,
+    "files": [
+      {
+        "path": "js/data.js",
+        "bytes": 44648,
+        "sha256": "64b2a787ff409876e295d03b8cefeb5db6e80cdbda6f005c799fe85b51391a6f"
+      },
+      {
+        "path": "js/user-posts.js",
+        "bytes": 205,
+        "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2"
+      },
+      {
+        "path": "js/knowledge.js",
+        "bytes": 80089,
+        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
+      },
+      {
+        "path": "js/app.js",
+        "bytes": 419377,
+        "sha256": "a4d2eb994381f75baf9525b69ab8de433d7edb55ac05c349447a151ac52fe53e"
+      }
+    ],
+    "swCacheVersion": "2026-12-17-2",
+    "swAssetDigest": "65eb9bd054540a5dddd212523e359b23c4917a84cccf99e173243afe3520925b",
+    "swAssetCount": 46,
+    "swTotalBytes": 2554480,
+    "swListStats": {
+      "FIRST_SCREEN_ASSETS": {
+        "bytes": 782593,
+        "count": 7,
+        "missing": 0
+      },
+      "OPTIONAL_ASSETS": {
+        "bytes": 1620554,
+        "count": 31,
+        "missing": 0
+      },
+      "OPTIONAL_CORE": {
+        "bytes": 77920,
+        "count": 7,
+        "missing": 0
+      },
+      "REQUIRED_ASSETS": {
+        "bytes": 856006,
+        "count": 8,
+        "missing": 0
+      }
+    }
+  },
+  "firstScreenComposition": {
+    "fixedRuntime": {
+      "js/app.js": 419377,
+      "js/knowledge.js": 80089,
+      "js/user-posts.js": 205,
+      "totalBytes": 499671
+    },
+    "contentMetadata": {
+      "js/data.js": 44648,
+      "headerBytes": 433,
+      "postsLiteralBytes": 42663,
+      "tagOrderLiteralBytes": 1481,
+      "tailBytes": 1552,
+      "postsCount": 90,
+      "fieldValueJsonBytes": {
+        "id": 3168,
+        "title": 5046,
+        "date": 1080,
+        "tags": 4755,
+        "excerpt": 14980,
+        "series": 2689,
+        "seriesOrder": 144,
+        "readingMinutes": 94
+      },
+      "sourceSyntaxAndFormattingOverheadBytes": 10707
+    }
+  },
+  "r7DrillAttribution": {
+    "source": "docs/maintenance/m4c-governance/drill/drill-report.json",
+    "resource": "js/data.js",
+    "beforeBytes": 44648,
+    "afterBytes": 49976,
+    "deltaBytes": 5328,
+    "postsFrom": 90,
+    "postsTo": 102,
+    "fieldLineBytesSum": 5184,
+    "structuralAndTagOrderBytes": 144,
+    "note": "12 篇演练文章：excerpt 1,548B/29.1%、tags 924B/17.3%、title 888B/16.7% 为主要来源；其余字段行 1,824B + 结构/标签排序 144B 共 1,968B。",
+    "searchIndexDeltaBytes": null,
+    "contentLinksDeltaBytes": null,
+    "fieldLineBytes": {
+      "excerpt": 1548,
+      "tags": 924,
+      "title": 888,
+      "series": 624,
+      "id": 396,
+      "date": 288,
+      "readingMinutes": 264,
+      "seriesOrder": 252
+    }
+  },
+  "lazyResourceCategories": [
+    {
+      "category": "编辑器按需模块",
+      "files": [
+        {
+          "path": "js/editor.js",
+          "bytes": 97475
+        }
+      ],
+      "totalBytes": 97475
+    },
+    {
+      "category": "Markdown/渲染依赖",
+      "files": [
+        {
+          "path": "vendor/marked.min.js",
+          "bytes": 39903
+        },
+        {
+          "path": "vendor/purify.min.js",
+          "bytes": 29828
+        },
+        {
+          "path": "vendor/highlight.min.js",
+          "bytes": 56113
+        }
+      ],
+      "totalBytes": 125844
+    },
+    {
+      "category": "搜索/发现",
+      "files": [
+        {
+          "path": "js/search-discovery.js",
+          "bytes": 10380
+        },
+        {
+          "path": "js/tech-navigation.js",
+          "bytes": 63453
+        }
+      ],
+      "totalBytes": 73833
+    },
+    {
+      "category": "内容数据（按需）",
+      "files": [
+        {
+          "path": "js/courses.js",
+          "bytes": 14563
+        },
+        {
+          "path": "js/course-notes.js",
+          "bytes": 100903
+        },
+        {
+          "path": "js/note-slugs.js",
+          "bytes": 966
+        },
+        {
+          "path": "js/post-slugs.js",
+          "bytes": 8030
+        },
+        {
+          "path": "js/papers.js",
+          "bytes": 163119
+        },
+        {
+          "path": "js/projects.js",
+          "bytes": 4957
+        }
+      ],
+      "totalBytes": 292538
+    },
+    {
+      "category": "图谱/关联",
+      "files": [
+        {
+          "path": "js/related.js",
+          "bytes": 26819
+        },
+        {
+          "path": "js/content-links.js",
+          "bytes": 8428
+        },
+        {
+          "path": "js/knowledge-graph.js",
+          "bytes": 10520
+        },
+        {
+          "path": "js/graph-demo.js",
+          "bytes": 27475
+        },
+        {
+          "path": "data/content-links.json",
+          "bytes": 430349
+        }
+      ],
+      "totalBytes": 503591
+    },
+    {
+      "category": "学习/进度",
+      "files": [
+        {
+          "path": "js/learning-progress.js",
+          "bytes": 10853
+        }
+      ],
+      "totalBytes": 10853
+    },
+    {
+      "category": "实验室",
+      "files": [
+        {
+          "path": "js/robot-kinematics.js",
+          "bytes": 7780
+        },
+        {
+          "path": "js/robot-demo.js",
+          "bytes": 23699
+        },
+        {
+          "path": "js/pid-simulation.js",
+          "bytes": 12359
+        },
+        {
+          "path": "js/pid-demo.js",
+          "bytes": 29907
+        },
+        {
+          "path": "js/oee-calculation.js",
+          "bytes": 13336
+        },
+        {
+          "path": "js/oee-demo.js",
+          "bytes": 28770
+        },
+        {
+          "path": "js/spc-calculation.js",
+          "bytes": 45955
+        },
+        {
+          "path": "js/spc-demo.js",
+          "bytes": 62498
+        },
+        {
+          "path": "js/kalman-calculation.js",
+          "bytes": 24575
+        },
+        {
+          "path": "js/kalman-demo.js",
+          "bytes": 37720
+        },
+        {
+          "path": "js/path-planning.js",
+          "bytes": 35500
+        },
+        {
+          "path": "js/path-planning-demo.js",
+          "bytes": 49056
+        },
+        {
+          "path": "js/motion-profile.js",
+          "bytes": 20133
+        },
+        {
+          "path": "js/motion-profile-demo.js",
+          "bytes": 28151
+        },
+        {
+          "path": "js/agv-scheduling.js",
+          "bytes": 62617
+        },
+        {
+          "path": "js/agv-scheduling-demo.js",
+          "bytes": 31218
+        },
+        {
+          "path": "js/hand-eye-calibration.js",
+          "bytes": 66293
+        },
+        {
+          "path": "js/hand-eye-calibration-demo.js",
+          "bytes": 48740
+        }
+      ],
+      "totalBytes": 628307
+    }
+  ],
+  "swLists": {
+    "REQUIRED_ASSETS": {
+      "count": 8,
+      "files": [
+        "index.html",
+        "css/style.css",
+        "js/app.js",
+        "js/knowledge.js",
+        "js/related.js",
+        "js/data.js",
+        "vendor/marked.min.js",
+        "vendor/purify.min.js"
+      ]
+    },
+    "OPTIONAL_CORE": {
+      "count": 7,
+      "files": [
+        "",
+        "vendor/atom-one-light.min.css",
+        "manifest.json",
+        "icons/icon-192.png",
+        "js/user-posts.js",
+        "js/projects.js",
+        "js/search-discovery.js"
+      ]
+    },
+    "OPTIONAL_ASSETS": {
+      "count": 31,
+      "files": [
+        "vendor/highlight.min.js",
+        "js/courses.js",
+        "js/course-notes.js",
+        "js/note-slugs.js",
+        "js/post-slugs.js",
+        "js/editor.js",
+        "js/papers.js",
+        "js/tech-navigation.js",
+        "js/learning-progress.js",
+        "js/robot-kinematics.js",
+        "js/robot-demo.js",
+        "js/pid-simulation.js",
+        "js/pid-demo.js",
+        "js/oee-calculation.js",
+        "js/oee-demo.js",
+        "js/spc-calculation.js",
+        "js/spc-demo.js",
+        "js/kalman-calculation.js",
+        "js/kalman-demo.js",
+        "js/path-planning.js",
+        "js/path-planning-demo.js",
+        "js/motion-profile.js",
+        "js/motion-profile-demo.js",
+        "js/agv-scheduling.js",
+        "js/agv-scheduling-demo.js",
+        "js/hand-eye-calibration.js",
+        "js/hand-eye-calibration-demo.js",
+        "js/content-links.js",
+        "js/knowledge-graph.js",
+        "js/graph-demo.js",
+        "data/content-links.json"
+      ]
+    },
+    "FIRST_SCREEN_ASSETS": {
+      "count": 7,
+      "files": [
+        "css/style.css",
+        "js/app.js",
+        "js/knowledge.js",
+        "js/related.js",
+        "js/data.js",
+        "js/user-posts.js",
+        "js/projects.js"
+      ]
+    }
+  },
+  "nonFirstScreenObservation": {
+    "firstScreenJsFiles": 4,
+    "totalSwCachedAssets": 46,
+    "editorModuleBytes": 97475,
+    "note": "首屏只执行 4 个 JS；其余路由模块/数据由 SW 有界预热或路由按需加载；编辑器 97,475B 已移出首屏，仅在 #/editor 加载。"
+  }
+}

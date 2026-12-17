@@ -1,0 +1,4813 @@
+{
+  "meta": {
+    "phase": "m4cr",
+    "generatedAt": "2026-12-17T05:35:18.459Z",
+    "browser": {
+      "channel": "chrome",
+      "version": "158.0.8127.108",
+      "headless": true
+    },
+    "host": {
+      "platform": "win32",
+      "release": "10.0.26300",
+      "arch": "x64",
+      "cpuModel": "Intel(R) Core(TM) i7-14650HX",
+      "cpuCores": 24,
+      "totalMemGB": 15.73,
+      "nodeVersion": "v22.23.2"
+    },
+    "repeat": 2,
+    "post": {
+      "id": "robotics-embodied-ai-panorama",
+      "title": "机器人技术全景：从传统控制到具身智能",
+      "chars": 13918
+    },
+    "keyword": "SLAM",
+    "swAssets": {
+      "cacheVersion": "2026-12-17-2",
+      "required": [
+        "/index.html",
+        "/css/style.css",
+        "/js/app.js",
+        "/js/knowledge.js",
+        "/js/related.js",
+        "/js/data.js",
+        "/vendor/marked.min.js",
+        "/vendor/purify.min.js"
+      ],
+      "optionalCore": [
+        "/",
+        "/vendor/atom-one-light.min.css",
+        "/manifest.json",
+        "/icons/icon-192.png",
+        "/js/user-posts.js",
+        "/js/projects.js",
+        "/js/search-discovery.js"
+      ],
+      "optional": [
+        "/vendor/highlight.min.js",
+        "/js/courses.js",
+        "/js/course-notes.js",
+        "/js/note-slugs.js",
+        "/js/post-slugs.js",
+        "/js/editor.js",
+        "/js/papers.js",
+        "/js/tech-navigation.js",
+        "/js/learning-progress.js",
+        "/js/robot-kinematics.js",
+        "/js/robot-demo.js",
+        "/js/pid-simulation.js",
+        "/js/pid-demo.js",
+        "/js/oee-calculation.js",
+        "/js/oee-demo.js",
+        "/js/spc-calculation.js",
+        "/js/spc-demo.js",
+        "/js/kalman-calculation.js",
+        "/js/kalman-demo.js",
+        "/js/path-planning.js",
+        "/js/path-planning-demo.js",
+        "/js/motion-profile.js",
+        "/js/motion-profile-demo.js",
+        "/js/agv-scheduling.js",
+        "/js/agv-scheduling-demo.js",
+        "/js/hand-eye-calibration.js",
+        "/js/hand-eye-calibration-demo.js",
+        "/js/content-links.js",
+        "/js/knowledge-graph.js",
+        "/js/graph-demo.js",
+        "/data/content-links.json"
+      ],
+      "firstScreen": []
+    },
+    "configs": {
+      "desktop": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "deviceScaleFactor": 1,
+        "cpuThrottle": 1,
+        "network": null,
+        "useProxy": false
+      }
+    },
+    "measurement": {
+      "server": "tests/browser/helpers/server.js (/blog, Cache-Control: no-store)",
+      "probe": "tests/perf/http-probe.js HTTP 层逐请求记录（含 SW 后台请求）",
+      "shaping": "tests/perf/net-throttle.js 下行 1638.4kbps + 150ms 首字节延迟",
+      "thirdPartyBlocked": [
+        "*giscus.app*"
+      ],
+      "note": "transferSize=0 仅表示命中 SW/缓存，不作为体积下降依据；体积对比使用编码前资源字节 + HTTP 探针实际传输字节"
+    }
+  },
+  "scenarios": {
+    "cold-home": {
+      "desktop": {
+        "summary": {
+          "articleChars": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "spread": 0,
+            "spreadPct": null
+          },
+          "articleClickable": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "articleVisibleMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "cls": {
+            "n": 2,
+            "median": 0.11,
+            "min": 0.11,
+            "max": 0.11,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "concurrencyPeak": {
+            "n": 2,
+            "median": 6,
+            "min": 6,
+            "max": 6,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "controllerAtLoad": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "dclMs": {
+            "n": 2,
+            "median": 161.3,
+            "min": 104.8,
+            "max": 217.8,
+            "spread": 113,
+            "spreadPct": 70.06
+          },
+          "duplicateBytes": {
+            "n": 2,
+            "median": 1521034,
+            "min": 1521034,
+            "max": 1521034,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "duplicateCount": {
+            "n": 2,
+            "median": 7,
+            "min": 7,
+            "max": 7,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "fcpMs": {
+            "n": 2,
+            "median": 240,
+            "min": 104,
+            "max": 376,
+            "spread": 272,
+            "spreadPct": 113.33
+          },
+          "firstCardClickable": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "firstCardMs": {
+            "n": 2,
+            "median": 161.25,
+            "min": 104.8,
+            "max": 217.7,
+            "spread": 112.9,
+            "spreadPct": 70.02
+          },
+          "firstSearchFinalMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "firstSearchResultMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "foregroundEncodedBytes": {
+            "n": 2,
+            "median": 751673,
+            "min": 751673,
+            "max": 751673,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "foregroundResourceCount": {
+            "n": 2,
+            "median": 6,
+            "min": 6,
+            "max": 6,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "hasArticleBody": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "lcpMs": {
+            "n": 2,
+            "median": 322,
+            "min": 200,
+            "max": 444,
+            "spread": 244,
+            "spreadPct": 75.78
+          },
+          "loadMs": {
+            "n": 2,
+            "median": 195.35,
+            "min": 137.9,
+            "max": 252.8,
+            "spread": 114.9,
+            "spreadPct": 58.82
+          },
+          "longTaskCount": {
+            "n": 2,
+            "median": 1.5,
+            "min": 1,
+            "max": 2,
+            "spread": 1,
+            "spreadPct": 66.67
+          },
+          "longTaskMaxMs": {
+            "n": 2,
+            "median": 56.5,
+            "min": 52,
+            "max": 61,
+            "spread": 9,
+            "spreadPct": 15.93
+          },
+          "networkBytes": {
+            "n": 2,
+            "median": 3343352,
+            "min": 3343352,
+            "max": 3343352,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "networkRequests": {
+            "n": 2,
+            "median": 54,
+            "min": 54,
+            "max": 54,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "optionalNetworkBytes": {
+            "n": 2,
+            "median": 1620554,
+            "min": 1620554,
+            "max": 1620554,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "optionalNetworkRequests": {
+            "n": 2,
+            "median": 31,
+            "min": 31,
+            "max": 31,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageCssBytes": {
+            "n": 2,
+            "median": 207354,
+            "min": 207354,
+            "max": 207354,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageEncodedBytes": {
+            "n": 2,
+            "median": 751673,
+            "min": 751673,
+            "max": 751673,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageImageBytes": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "spread": 0,
+            "spreadPct": null
+          },
+          "pageJsBytes": {
+            "n": 2,
+            "median": 544319,
+            "min": 544319,
+            "max": 544319,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageJsRequests": {
+            "n": 2,
+            "median": 4,
+            "min": 4,
+            "max": 4,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageJsonBytes": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "spread": 0,
+            "spreadPct": null
+          },
+          "pageRequestCount": {
+            "n": 2,
+            "median": 7,
+            "min": 7,
+            "max": 7,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "routeReadyMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swActivatedMs": {
+            "n": 2,
+            "median": 1288.9,
+            "min": 1043.5,
+            "max": 1534.3,
+            "spread": 490.8,
+            "spreadPct": 38.08
+          },
+          "swController": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swInstalledMs": {
+            "n": 2,
+            "median": 1114,
+            "min": 993,
+            "max": 1235,
+            "spread": 242,
+            "spreadPct": 21.72
+          },
+          "swRegResolvedMs": {
+            "n": 2,
+            "median": 229.05,
+            "min": 192.1,
+            "max": 266,
+            "spread": 73.9,
+            "spreadPct": 32.26
+          },
+          "swRegisterCalledMs": {
+            "n": 2,
+            "median": 195.25,
+            "min": 137.8,
+            "max": 252.7,
+            "spread": 114.9,
+            "spreadPct": 58.85
+          },
+          "swWarmCompleteMs": {
+            "n": 2,
+            "median": 1292,
+            "min": 1046,
+            "max": 1538,
+            "spread": 492,
+            "spreadPct": 38.08
+          },
+          "swWarmCompleted": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swWarmLastOptionalEndMs": {
+            "n": 2,
+            "median": 1292,
+            "min": 1046,
+            "max": 1538,
+            "spread": 492,
+            "spreadPct": 38.08
+          },
+          "swWarmWaitedMs": {
+            "n": 2,
+            "median": 1127,
+            "min": 948,
+            "max": 1306,
+            "spread": 358,
+            "spreadPct": 31.77
+          },
+          "tbtMs": {
+            "n": 2,
+            "median": 6.5,
+            "min": 2,
+            "max": 11,
+            "spread": 9,
+            "spreadPct": 138.46
+          },
+          "ttfbMs": {
+            "n": 2,
+            "median": 20.35,
+            "min": 2.2,
+            "max": 38.5,
+            "spread": 36.3,
+            "spreadPct": 178.38
+          }
+        },
+        "samples": [
+          {
+            "scenario": "cold-home",
+            "config": "desktop",
+            "rep": 1,
+            "ok": true,
+            "error": null,
+            "metrics": {
+              "ttfbMs": 38.5,
+              "dclMs": 217.8,
+              "loadMs": 252.8,
+              "fcpMs": 376,
+              "lcpMs": 444,
+              "cls": 0.1089,
+              "longTaskCount": 2,
+              "longTaskMaxMs": 61,
+              "tbtMs": 11,
+              "firstCardMs": 217.7,
+              "firstCardClickable": true,
+              "hasArticleBody": false,
+              "articleChars": 0,
+              "routeReadyMs": null,
+              "articleVisibleMs": null,
+              "articleClickable": null,
+              "firstSearchResultMs": null,
+              "firstSearchFinalMs": null,
+              "pageRequestCount": 7,
+              "pageEncodedBytes": 751673,
+              "pageJsRequests": 4,
+              "pageJsBytes": 544319,
+              "pageCssBytes": 207354,
+              "pageJsonBytes": 0,
+              "pageImageBytes": 0,
+              "foregroundResourceCount": 6,
+              "foregroundEncodedBytes": 751673,
+              "networkRequests": 54,
+              "networkBytes": 3343352,
+              "optionalNetworkRequests": 31,
+              "optionalNetworkBytes": 1620554,
+              "concurrencyPeak": 6,
+              "duplicateCount": 7,
+              "duplicateBytes": 1521034,
+              "swRegisterCalledMs": 252.7,
+              "swRegResolvedMs": 266,
+              "swInstalledMs": 1235,
+              "swActivatedMs": 1534.3,
+              "swWarmCompleteMs": 1538,
+              "swWarmLastOptionalEndMs": 1538,
+              "swWarmWaitedMs": 1306,
+              "swWarmCompleted": true,
+              "swController": true,
+              "controllerAtLoad": true
+            },
+            "errors": [],
+            "route": {
+              "kind": "cold-home",
+              "warm": {
+                "completed": true,
+                "waitedMs": 1306,
+                "cached": {
+                  "rt": "blog-rt-2026-12-17-2",
+                  "present": 31,
+                  "total": 31
+                }
+              }
+            },
+            "screenshots": "docs/maintenance/m4cr-growth/m4b1/screenshots/m4cr-cold-home-desktop.png",
+            "resources": [
+              {
+                "url": "/blog/css/style.css",
+                "type": "link",
+                "start": 42,
+                "dur": 16.6,
+                "transfer": 206798,
+                "encoded": 206498
+              },
+              {
+                "url": "/blog/vendor/atom-one-light.min.css",
+                "type": "link",
+                "start": 42.1,
+                "dur": 31.3,
+                "transfer": 1156,
+                "encoded": 856
+              },
+              {
+                "url": "/blog/js/user-posts.js",
+                "type": "script",
+                "start": 42.2,
+                "dur": 31.6,
+                "transfer": 505,
+                "encoded": 205
+              },
+              {
+                "url": "/blog/js/data.js",
+                "type": "script",
+                "start": 42.2,
+                "dur": 31.4,
+                "transfer": 44948,
+                "encoded": 44648
+              },
+              {
+                "url": "/blog/js/knowledge.js",
+                "type": "script",
+                "start": 42.2,
+                "dur": 71.2,
+                "transfer": 80389,
+                "encoded": 80089
+              },
+              {
+                "url": "/blog/js/app.js",
+                "type": "script",
+                "start": 42.3,
+                "dur": 71.9,
+                "transfer": 419677,
+                "encoded": 419377
+              }
+            ],
+            "network": {
+              "requests": 54,
+              "bytes": 3343352,
+              "optionalRequests": 31,
+              "optionalBytes": 1620554,
+              "beforeLoadRequests": 8,
+              "afterLoadRequests": 46,
+              "concurrencyPeak": 6,
+              "duplicates": [
+                {
+                  "path": "/js/app.js",
+                  "count": 2,
+                  "bytes": 838754
+                },
+                {
+                  "path": "/css/style.css",
+                  "count": 2,
+                  "bytes": 412996
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "count": 2,
+                  "bytes": 160178
+                },
+                {
+                  "path": "/js/data.js",
+                  "count": 2,
+                  "bytes": 89296
+                },
+                {
+                  "path": "/",
+                  "count": 2,
+                  "bytes": 17688
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "count": 2,
+                  "bytes": 1712
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "count": 2,
+                  "bytes": 410
+                }
+              ],
+              "list": [
+                {
+                  "path": "/",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 8,
+                  "endMs": 44,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/css/style.css",
+                  "status": 200,
+                  "bytes": 206498,
+                  "startMs": 52,
+                  "endMs": 64,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "status": 200,
+                  "bytes": 856,
+                  "startMs": 53,
+                  "endMs": 78,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/data.js",
+                  "status": 200,
+                  "bytes": 44648,
+                  "startMs": 54,
+                  "endMs": 79,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "status": 200,
+                  "bytes": 205,
+                  "startMs": 54,
+                  "endMs": 79,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "status": 200,
+                  "bytes": 80089,
+                  "startMs": 61,
+                  "endMs": 118,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/app.js",
+                  "status": 200,
+                  "bytes": 419377,
+                  "startMs": 61,
+                  "endMs": 119,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/sw.js",
+                  "status": 200,
+                  "bytes": 28355,
+                  "startMs": 263,
+                  "endMs": 264,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/index.html",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 1087,
+                  "endMs": 1090,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/css/style.css",
+                  "status": 200,
+                  "bytes": 206498,
+                  "startMs": 1088,
+                  "endMs": 1092,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/app.js",
+                  "status": 200,
+                  "bytes": 419377,
+                  "startMs": 1089,
+                  "endMs": 1093,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "status": 200,
+                  "bytes": 80089,
+                  "startMs": 1094,
+                  "endMs": 1103,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/related.js",
+                  "status": 200,
+                  "bytes": 26819,
+                  "startMs": 1095,
+                  "endMs": 1104,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/data.js",
+                  "status": 200,
+                  "bytes": 44648,
+                  "startMs": 1096,
+                  "endMs": 1105,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/marked.min.js",
+                  "status": 200,
+                  "bytes": 39903,
+                  "startMs": 1110,
+                  "endMs": 1136,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/purify.min.js",
+                  "status": 200,
+                  "bytes": 29828,
+                  "startMs": 1111,
+                  "endMs": 1203,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 1207,
+                  "endMs": 1209,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "status": 200,
+                  "bytes": 856,
+                  "startMs": 1208,
+                  "endMs": 1215,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/manifest.json",
+                  "status": 200,
+                  "bytes": 1079,
+                  "startMs": 1208,
+                  "endMs": 1215,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "status": 200,
+                  "bytes": 51599,
+                  "startMs": 1215,
+                  "endMs": 1221,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "status": 200,
+                  "bytes": 205,
+                  "startMs": 1220,
+                  "endMs": 1222,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/projects.js",
+                  "status": 200,
+                  "bytes": 4957,
+                  "startMs": 1221,
+                  "endMs": 1231,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/search-discovery.js",
+                  "status": 200,
+                  "bytes": 10380,
+                  "startMs": 1230,
+                  "endMs": 1238,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/courses.js",
+                  "status": 200,
+                  "bytes": 14563,
+                  "startMs": 1242,
+                  "endMs": 1253,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/papers.js",
+                  "status": 200,
+                  "bytes": 163119,
+                  "startMs": 1242,
+                  "endMs": 1277,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/course-notes.js",
+                  "status": 200,
+                  "bytes": 100903,
+                  "startMs": 1243,
+                  "endMs": 1279,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/note-slugs.js",
+                  "status": 200,
+                  "bytes": 966,
+                  "startMs": 1278,
+                  "endMs": 1288,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/post-slugs.js",
+                  "status": 200,
+                  "bytes": 8030,
+                  "startMs": 1288,
+                  "endMs": 1305,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "status": 200,
+                  "bytes": 63453,
+                  "startMs": 1288,
+                  "endMs": 1305,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/learning-progress.js",
+                  "status": 200,
+                  "bytes": 10853,
+                  "startMs": 1305,
+                  "endMs": 1313,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/content-links.js",
+                  "status": 200,
+                  "bytes": 8428,
+                  "startMs": 1313,
+                  "endMs": 1329,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/data/content-links.json",
+                  "status": 200,
+                  "bytes": 430349,
+                  "startMs": 1314,
+                  "endMs": 1329,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/vendor/highlight.min.js",
+                  "status": 200,
+                  "bytes": 56113,
+                  "startMs": 1329,
+                  "endMs": 1369,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/editor.js",
+                  "status": 200,
+                  "bytes": 97475,
+                  "startMs": 1369,
+                  "endMs": 1387,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/robot-kinematics.js",
+                  "status": 200,
+                  "bytes": 7780,
+                  "startMs": 1369,
+                  "endMs": 1387,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/robot-demo.js",
+                  "status": 200,
+                  "bytes": 23699,
+                  "startMs": 1387,
+                  "endMs": 1398,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/pid-simulation.js",
+                  "status": 200,
+                  "bytes": 12359,
+                  "startMs": 1398,
+                  "endMs": 1413,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/pid-demo.js",
+                  "status": 200,
+                  "bytes": 29907,
+                  "startMs": 1399,
+                  "endMs": 1413,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/oee-calculation.js",
+                  "status": 200,
+                  "bytes": 13336,
+                  "startMs": 1413,
+                  "endMs": 1422,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/oee-demo.js",
+                  "status": 200,
+                  "bytes": 28770,
+                  "startMs": 1422,
+                  "endMs": 1439,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/spc-calculation.js",
+                  "status": 200,
+                  "bytes": 45955,
+                  "startMs": 1422,
+                  "endMs": 1439,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/spc-demo.js",
+                  "status": 200,
+                  "bytes": 62498,
+                  "startMs": 1439,
+                  "endMs": 1447,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/kalman-calculation.js",
+                  "status": 200,
+                  "bytes": 24575,
+                  "startMs": 1447,
+                  "endMs": 1461,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/kalman-demo.js",
+                  "status": 200,
+                  "bytes": 37720,
+                  "startMs": 1448,
+                  "endMs": 1461,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/path-planning.js",
+                  "status": 200,
+                  "bytes": 35500,
+                  "startMs": 1461,
+                  "endMs": 1470,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/path-planning-demo.js",
+                  "status": 200,
+                  "bytes": 49056,
+                  "startMs": 1470,
+                  "endMs": 1485,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/motion-profile.js",
+                  "status": 200,
+                  "bytes": 20133,
+                  "startMs": 1471,
+                  "endMs": 1485,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/motion-profile-demo.js",
+                  "status": 200,
+                  "bytes": 28151,
+                  "startMs": 1485,
+                  "endMs": 1492,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/agv-scheduling.js",
+                  "status": 200,
+                  "bytes": 62617,
+                  "startMs": 1492,
+                  "endMs": 1507,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/agv-scheduling-demo.js",
+                  "status": 200,
+                  "bytes": 31218,
+                  "startMs": 1493,
+                  "endMs": 1507,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/hand-eye-calibration.js",
+                  "status": 200,
+                  "bytes": 66293,
+                  "startMs": 1507,
+                  "endMs": 1515,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/hand-eye-calibration-demo.js",
+                  "status": 200,
+                  "bytes": 48740,
+                  "startMs": 1515,
+                  "endMs": 1529,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/knowledge-graph.js",
+                  "status": 200,
+                  "bytes": 10520,
+                  "startMs": 1515,
+                  "endMs": 1529,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/graph-demo.js",
+                  "status": 200,
+                  "bytes": 27475,
+                  "startMs": 1529,
+                  "endMs": 1538,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                }
+              ]
+            },
+            "swAssets": {
+              "cacheVersion": "2026-12-17-2",
+              "required": [
+                "/index.html",
+                "/css/style.css",
+                "/js/app.js",
+                "/js/knowledge.js",
+                "/js/related.js",
+                "/js/data.js",
+                "/vendor/marked.min.js",
+                "/vendor/purify.min.js"
+              ],
+              "optionalCore": [
+                "/",
+                "/vendor/atom-one-light.min.css",
+                "/manifest.json",
+                "/icons/icon-192.png",
+                "/js/user-posts.js",
+                "/js/projects.js",
+                "/js/search-discovery.js"
+              ],
+              "optional": [
+                "/vendor/highlight.min.js",
+                "/js/courses.js",
+                "/js/course-notes.js",
+                "/js/note-slugs.js",
+                "/js/post-slugs.js",
+                "/js/editor.js",
+                "/js/papers.js",
+                "/js/tech-navigation.js",
+                "/js/learning-progress.js",
+                "/js/robot-kinematics.js",
+                "/js/robot-demo.js",
+                "/js/pid-simulation.js",
+                "/js/pid-demo.js",
+                "/js/oee-calculation.js",
+                "/js/oee-demo.js",
+                "/js/spc-calculation.js",
+                "/js/spc-demo.js",
+                "/js/kalman-calculation.js",
+                "/js/kalman-demo.js",
+                "/js/path-planning.js",
+                "/js/path-planning-demo.js",
+                "/js/motion-profile.js",
+                "/js/motion-profile-demo.js",
+                "/js/agv-scheduling.js",
+                "/js/agv-scheduling-demo.js",
+                "/js/hand-eye-calibration.js",
+                "/js/hand-eye-calibration-demo.js",
+                "/js/content-links.js",
+                "/js/knowledge-graph.js",
+                "/js/graph-demo.js",
+                "/data/content-links.json"
+              ],
+              "firstScreen": []
+            },
+            "tags": {
+              "cacheVersion": "2026-12-17-2"
+            }
+          },
+          {
+            "scenario": "cold-home",
+            "config": "desktop",
+            "rep": 2,
+            "ok": true,
+            "error": null,
+            "metrics": {
+              "ttfbMs": 2.2,
+              "dclMs": 104.8,
+              "loadMs": 137.9,
+              "fcpMs": 104,
+              "lcpMs": 200,
+              "cls": 0.1089,
+              "longTaskCount": 1,
+              "longTaskMaxMs": 52,
+              "tbtMs": 2,
+              "firstCardMs": 104.8,
+              "firstCardClickable": true,
+              "hasArticleBody": false,
+              "articleChars": 0,
+              "routeReadyMs": null,
+              "articleVisibleMs": null,
+              "articleClickable": null,
+              "firstSearchResultMs": null,
+              "firstSearchFinalMs": null,
+              "pageRequestCount": 7,
+              "pageEncodedBytes": 751673,
+              "pageJsRequests": 4,
+              "pageJsBytes": 544319,
+              "pageCssBytes": 207354,
+              "pageJsonBytes": 0,
+              "pageImageBytes": 0,
+              "foregroundResourceCount": 6,
+              "foregroundEncodedBytes": 751673,
+              "networkRequests": 54,
+              "networkBytes": 3343352,
+              "optionalNetworkRequests": 31,
+              "optionalNetworkBytes": 1620554,
+              "concurrencyPeak": 6,
+              "duplicateCount": 7,
+              "duplicateBytes": 1521034,
+              "swRegisterCalledMs": 137.8,
+              "swRegResolvedMs": 192.1,
+              "swInstalledMs": 993,
+              "swActivatedMs": 1043.5,
+              "swWarmCompleteMs": 1046,
+              "swWarmLastOptionalEndMs": 1046,
+              "swWarmWaitedMs": 948,
+              "swWarmCompleted": true,
+              "swController": true,
+              "controllerAtLoad": true
+            },
+            "errors": [],
+            "route": {
+              "kind": "cold-home",
+              "warm": {
+                "completed": true,
+                "waitedMs": 948,
+                "cached": {
+                  "rt": "blog-rt-2026-12-17-2",
+                  "present": 31,
+                  "total": 31
+                }
+              }
+            },
+            "screenshots": null,
+            "resources": [
+              {
+                "url": "/blog/css/style.css",
+                "type": "link",
+                "start": 6,
+                "dur": 8.1,
+                "transfer": 206798,
+                "encoded": 206498
+              },
+              {
+                "url": "/blog/vendor/atom-one-light.min.css",
+                "type": "link",
+                "start": 6.1,
+                "dur": 11.5,
+                "transfer": 1156,
+                "encoded": 856
+              },
+              {
+                "url": "/blog/js/user-posts.js",
+                "type": "script",
+                "start": 6.2,
+                "dur": 11.8,
+                "transfer": 505,
+                "encoded": 205
+              },
+              {
+                "url": "/blog/js/data.js",
+                "type": "script",
+                "start": 6.2,
+                "dur": 11.6,
+                "transfer": 44948,
+                "encoded": 44648
+              },
+              {
+                "url": "/blog/js/knowledge.js",
+                "type": "script",
+                "start": 6.3,
+                "dur": 13.7,
+                "transfer": 80389,
+                "encoded": 80089
+              },
+              {
+                "url": "/blog/js/app.js",
+                "type": "script",
+                "start": 6.3,
+                "dur": 14.9,
+                "transfer": 419677,
+                "encoded": 419377
+              }
+            ],
+            "network": {
+              "requests": 54,
+              "bytes": 3343352,
+              "optionalRequests": 31,
+              "optionalBytes": 1620554,
+              "concurrencyPeak": 6,
+              "duplicates": [
+                {
+                  "path": "/js/app.js",
+                  "count": 2,
+                  "bytes": 838754
+                },
+                {
+                  "path": "/css/style.css",
+                  "count": 2,
+                  "bytes": 412996
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "count": 2,
+                  "bytes": 160178
+                },
+                {
+                  "path": "/js/data.js",
+                  "count": 2,
+                  "bytes": 89296
+                },
+                {
+                  "path": "/",
+                  "count": 2,
+                  "bytes": 17688
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "count": 2,
+                  "bytes": 1712
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "count": 2,
+                  "bytes": 410
+                }
+              ]
+            },
+            "swAssets": {
+              "cacheVersion": "2026-12-17-2",
+              "required": [
+                "/index.html",
+                "/css/style.css",
+                "/js/app.js",
+                "/js/knowledge.js",
+                "/js/related.js",
+                "/js/data.js",
+                "/vendor/marked.min.js",
+                "/vendor/purify.min.js"
+              ],
+              "optionalCore": [
+                "/",
+                "/vendor/atom-one-light.min.css",
+                "/manifest.json",
+                "/icons/icon-192.png",
+                "/js/user-posts.js",
+                "/js/projects.js",
+                "/js/search-discovery.js"
+              ],
+              "optional": [
+                "/vendor/highlight.min.js",
+                "/js/courses.js",
+                "/js/course-notes.js",
+                "/js/note-slugs.js",
+                "/js/post-slugs.js",
+                "/js/editor.js",
+                "/js/papers.js",
+                "/js/tech-navigation.js",
+                "/js/learning-progress.js",
+                "/js/robot-kinematics.js",
+                "/js/robot-demo.js",
+                "/js/pid-simulation.js",
+                "/js/pid-demo.js",
+                "/js/oee-calculation.js",
+                "/js/oee-demo.js",
+                "/js/spc-calculation.js",
+                "/js/spc-demo.js",
+                "/js/kalman-calculation.js",
+                "/js/kalman-demo.js",
+                "/js/path-planning.js",
+                "/js/path-planning-demo.js",
+                "/js/motion-profile.js",
+                "/js/motion-profile-demo.js",
+                "/js/agv-scheduling.js",
+                "/js/agv-scheduling-demo.js",
+                "/js/hand-eye-calibration.js",
+                "/js/hand-eye-calibration-demo.js",
+                "/js/content-links.js",
+                "/js/knowledge-graph.js",
+                "/js/graph-demo.js",
+                "/data/content-links.json"
+              ],
+              "firstScreen": []
+            },
+            "tags": {
+              "cacheVersion": "2026-12-17-2"
+            }
+          }
+        ],
+        "reps": 2
+      }
+    },
+    "first-search": {
+      "desktop": {
+        "summary": {
+          "articleChars": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "spread": 0,
+            "spreadPct": null
+          },
+          "articleClickable": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "articleVisibleMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "cls": {
+            "n": 2,
+            "median": 0.12,
+            "min": 0.12,
+            "max": 0.12,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "concurrencyPeak": {
+            "n": 2,
+            "median": 5,
+            "min": 5,
+            "max": 5,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "controllerAtLoad": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "dclMs": {
+            "n": 2,
+            "median": 119.9,
+            "min": 118.3,
+            "max": 121.5,
+            "spread": 3.2,
+            "spreadPct": 2.67
+          },
+          "duplicateBytes": {
+            "n": 2,
+            "median": 2227802,
+            "min": 2227802,
+            "max": 2227802,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "duplicateCount": {
+            "n": 2,
+            "median": 13,
+            "min": 13,
+            "max": 13,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "fcpMs": {
+            "n": 2,
+            "median": 118,
+            "min": 116,
+            "max": 120,
+            "spread": 4,
+            "spreadPct": 3.39
+          },
+          "firstCardClickable": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "firstCardMs": {
+            "n": 2,
+            "median": 119.65,
+            "min": 118.1,
+            "max": 121.2,
+            "spread": 3.1,
+            "spreadPct": 2.59
+          },
+          "firstSearchFinalMs": {
+            "n": 2,
+            "median": 281.45,
+            "min": 276.6,
+            "max": 286.3,
+            "spread": 9.7,
+            "spreadPct": 3.45
+          },
+          "firstSearchResultMs": {
+            "n": 2,
+            "median": 281.45,
+            "min": 276.6,
+            "max": 286.3,
+            "spread": 9.7,
+            "spreadPct": 3.45
+          },
+          "foregroundEncodedBytes": {
+            "n": 2,
+            "median": 1384424,
+            "min": 1384424,
+            "max": 1384424,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "foregroundResourceCount": {
+            "n": 2,
+            "median": 8,
+            "min": 8,
+            "max": 8,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "hasArticleBody": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "lcpMs": {
+            "n": 2,
+            "median": 770,
+            "min": 760,
+            "max": 780,
+            "spread": 20,
+            "spreadPct": 2.6
+          },
+          "loadMs": {
+            "n": 2,
+            "median": 159.35,
+            "min": 151.9,
+            "max": 166.8,
+            "spread": 14.9,
+            "spreadPct": 9.35
+          },
+          "longTaskCount": {
+            "n": 2,
+            "median": 2.5,
+            "min": 2,
+            "max": 3,
+            "spread": 1,
+            "spreadPct": 40
+          },
+          "longTaskMaxMs": {
+            "n": 2,
+            "median": 59.5,
+            "min": 57,
+            "max": 62,
+            "spread": 5,
+            "spreadPct": 8.4
+          },
+          "networkBytes": {
+            "n": 2,
+            "median": 4319107,
+            "min": 4319107,
+            "max": 4319107,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "networkRequests": {
+            "n": 2,
+            "median": 61,
+            "min": 61,
+            "max": 61,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "optionalNetworkBytes": {
+            "n": 2,
+            "median": 1963558,
+            "min": 1963558,
+            "max": 1963558,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "optionalNetworkRequests": {
+            "n": 2,
+            "median": 36,
+            "min": 36,
+            "max": 36,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageCssBytes": {
+            "n": 2,
+            "median": 207354,
+            "min": 207354,
+            "max": 207354,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageEncodedBytes": {
+            "n": 2,
+            "median": 1727428,
+            "min": 1727428,
+            "max": 1727428,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageImageBytes": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "spread": 0,
+            "spreadPct": null
+          },
+          "pageJsBytes": {
+            "n": 2,
+            "median": 897703,
+            "min": 897703,
+            "max": 897703,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageJsRequests": {
+            "n": 2,
+            "median": 10,
+            "min": 10,
+            "max": 10,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageJsonBytes": {
+            "n": 2,
+            "median": 622371,
+            "min": 622371,
+            "max": 622371,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageRequestCount": {
+            "n": 2,
+            "median": 14,
+            "min": 14,
+            "max": 14,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "routeReadyMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swActivatedMs": {
+            "n": 2,
+            "median": 1087.6,
+            "min": 1074.4,
+            "max": 1100.8,
+            "spread": 26.4,
+            "spreadPct": 2.43
+          },
+          "swController": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swInstalledMs": {
+            "n": 2,
+            "median": 1027.45,
+            "min": 1016.6,
+            "max": 1038.3,
+            "spread": 21.7,
+            "spreadPct": 2.11
+          },
+          "swRegResolvedMs": {
+            "n": 2,
+            "median": 214.9,
+            "min": 206.8,
+            "max": 223,
+            "spread": 16.2,
+            "spreadPct": 7.54
+          },
+          "swRegisterCalledMs": {
+            "n": 2,
+            "median": 159.25,
+            "min": 151.8,
+            "max": 166.7,
+            "spread": 14.9,
+            "spreadPct": 9.36
+          },
+          "swWarmCompleteMs": {
+            "n": 2,
+            "median": 1089.5,
+            "min": 1076,
+            "max": 1103,
+            "spread": 27,
+            "spreadPct": 2.48
+          },
+          "swWarmCompleted": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swWarmLastOptionalEndMs": {
+            "n": 2,
+            "median": 1089.5,
+            "min": 1076,
+            "max": 1103,
+            "spread": 27,
+            "spreadPct": 2.48
+          },
+          "swWarmWaitedMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "tbtMs": {
+            "n": 2,
+            "median": 18.5,
+            "min": 10,
+            "max": 27,
+            "spread": 17,
+            "spreadPct": 91.89
+          },
+          "ttfbMs": {
+            "n": 2,
+            "median": 3.35,
+            "min": 2.8,
+            "max": 3.9,
+            "spread": 1.1,
+            "spreadPct": 32.84
+          }
+        },
+        "samples": [
+          {
+            "scenario": "first-search",
+            "config": "desktop",
+            "rep": 1,
+            "ok": true,
+            "error": null,
+            "metrics": {
+              "ttfbMs": 2.8,
+              "dclMs": 118.3,
+              "loadMs": 151.9,
+              "fcpMs": 116,
+              "lcpMs": 760,
+              "cls": 0.1179,
+              "longTaskCount": 2,
+              "longTaskMaxMs": 57,
+              "tbtMs": 10,
+              "firstCardMs": 118.1,
+              "firstCardClickable": true,
+              "hasArticleBody": false,
+              "articleChars": 0,
+              "routeReadyMs": null,
+              "articleVisibleMs": null,
+              "articleClickable": null,
+              "firstSearchResultMs": 276.6,
+              "firstSearchFinalMs": 276.6,
+              "pageRequestCount": 14,
+              "pageEncodedBytes": 1727428,
+              "pageJsRequests": 10,
+              "pageJsBytes": 897703,
+              "pageCssBytes": 207354,
+              "pageJsonBytes": 622371,
+              "pageImageBytes": 0,
+              "foregroundResourceCount": 8,
+              "foregroundEncodedBytes": 1384424,
+              "networkRequests": 61,
+              "networkBytes": 4319107,
+              "optionalNetworkRequests": 36,
+              "optionalNetworkBytes": 1963558,
+              "concurrencyPeak": 5,
+              "duplicateCount": 13,
+              "duplicateBytes": 2227802,
+              "swRegisterCalledMs": 151.8,
+              "swRegResolvedMs": 206.8,
+              "swInstalledMs": 1016.6,
+              "swActivatedMs": 1074.4,
+              "swWarmCompleteMs": 1076,
+              "swWarmLastOptionalEndMs": 1076,
+              "swWarmWaitedMs": null,
+              "swWarmCompleted": null,
+              "swController": true,
+              "controllerAtLoad": true
+            },
+            "errors": [],
+            "route": {
+              "firstResultMs": 276.6,
+              "finalResultMs": 276.6,
+              "resultCountText": "找到 26 条与 “SLAM” 相关的结果 · 技术入口 1 个",
+              "hasResults": 17
+            },
+            "screenshots": "docs/maintenance/m4cr-growth/m4b1/screenshots/m4cr-first-search-desktop.png",
+            "resources": [
+              {
+                "url": "/blog/css/style.css",
+                "type": "link",
+                "start": 6.7,
+                "dur": 6.1,
+                "transfer": 206798,
+                "encoded": 206498
+              },
+              {
+                "url": "/blog/vendor/atom-one-light.min.css",
+                "type": "link",
+                "start": 6.9,
+                "dur": 9.9,
+                "transfer": 1156,
+                "encoded": 856
+              },
+              {
+                "url": "/blog/js/data.js",
+                "type": "script",
+                "start": 6.9,
+                "dur": 10.7,
+                "transfer": 44948,
+                "encoded": 44648
+              },
+              {
+                "url": "/blog/js/user-posts.js",
+                "type": "script",
+                "start": 7,
+                "dur": 10.4,
+                "transfer": 505,
+                "encoded": 205
+              },
+              {
+                "url": "/blog/js/knowledge.js",
+                "type": "script",
+                "start": 7,
+                "dur": 10.8,
+                "transfer": 80389,
+                "encoded": 80089
+              },
+              {
+                "url": "/blog/js/app.js",
+                "type": "script",
+                "start": 7,
+                "dur": 12.2,
+                "transfer": 419677,
+                "encoded": 419377
+              },
+              {
+                "url": "/blog/data/search-index.json",
+                "type": "fetch",
+                "start": 462.6,
+                "dur": 11.3,
+                "transfer": 622671,
+                "encoded": 622371
+              },
+              {
+                "url": "/blog/js/tech-navigation.js",
+                "type": "script",
+                "start": 462.8,
+                "dur": 15.3,
+                "transfer": 63753,
+                "encoded": 63453
+              },
+              {
+                "url": "/blog/js/search-discovery.js",
+                "type": "script",
+                "start": 462.9,
+                "dur": 15.3,
+                "transfer": 10680,
+                "encoded": 10380
+              },
+              {
+                "url": "/blog/js/courses.js",
+                "type": "script",
+                "start": 463.6,
+                "dur": 16.6,
+                "transfer": 14863,
+                "encoded": 14563
+              },
+              {
+                "url": "/blog/js/course-notes.js",
+                "type": "script",
+                "start": 463.7,
+                "dur": 16.7,
+                "transfer": 101203,
+                "encoded": 100903
+              },
+              {
+                "url": "/blog/js/papers.js",
+                "type": "script",
+                "start": 463.8,
+                "dur": 16.8,
+                "transfer": 163419,
+                "encoded": 163119
+              },
+              {
+                "url": "/blog/js/note-slugs.js",
+                "type": "script",
+                "start": 483.5,
+                "dur": 2.2,
+                "transfer": 1266,
+                "encoded": 966
+              }
+            ],
+            "network": {
+              "requests": 61,
+              "bytes": 4319107,
+              "optionalRequests": 36,
+              "optionalBytes": 1963558,
+              "beforeLoadRequests": 8,
+              "afterLoadRequests": 53,
+              "concurrencyPeak": 5,
+              "duplicates": [
+                {
+                  "path": "/js/app.js",
+                  "count": 2,
+                  "bytes": 838754
+                },
+                {
+                  "path": "/css/style.css",
+                  "count": 2,
+                  "bytes": 412996
+                },
+                {
+                  "path": "/js/papers.js",
+                  "count": 2,
+                  "bytes": 326238
+                },
+                {
+                  "path": "/js/course-notes.js",
+                  "count": 2,
+                  "bytes": 201806
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "count": 2,
+                  "bytes": 160178
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "count": 2,
+                  "bytes": 126906
+                },
+                {
+                  "path": "/js/data.js",
+                  "count": 2,
+                  "bytes": 89296
+                },
+                {
+                  "path": "/js/courses.js",
+                  "count": 2,
+                  "bytes": 29126
+                },
+                {
+                  "path": "/js/search-discovery.js",
+                  "count": 2,
+                  "bytes": 20760
+                },
+                {
+                  "path": "/",
+                  "count": 2,
+                  "bytes": 17688
+                },
+                {
+                  "path": "/js/note-slugs.js",
+                  "count": 2,
+                  "bytes": 1932
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "count": 2,
+                  "bytes": 1712
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "count": 2,
+                  "bytes": 410
+                }
+              ],
+              "list": [
+                {
+                  "path": "/",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 4,
+                  "endMs": 6,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/css/style.css",
+                  "status": 200,
+                  "bytes": 206498,
+                  "startMs": 13,
+                  "endMs": 15,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "status": 200,
+                  "bytes": 856,
+                  "startMs": 15,
+                  "endMs": 19,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/data.js",
+                  "status": 200,
+                  "bytes": 44648,
+                  "startMs": 15,
+                  "endMs": 20,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "status": 200,
+                  "bytes": 205,
+                  "startMs": 16,
+                  "endMs": 20,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "status": 200,
+                  "bytes": 80089,
+                  "startMs": 16,
+                  "endMs": 20,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/app.js",
+                  "status": 200,
+                  "bytes": 419377,
+                  "startMs": 17,
+                  "endMs": 22,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/sw.js",
+                  "status": 200,
+                  "bytes": 28355,
+                  "startMs": 158,
+                  "endMs": 159,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/data/search-index.json",
+                  "status": 200,
+                  "bytes": 622371,
+                  "startMs": 466,
+                  "endMs": 477,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "status": 200,
+                  "bytes": 63453,
+                  "startMs": 467,
+                  "endMs": 481,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/search-discovery.js",
+                  "status": 200,
+                  "bytes": 10380,
+                  "startMs": 475,
+                  "endMs": 481,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/courses.js",
+                  "status": 200,
+                  "bytes": 14563,
+                  "startMs": 477,
+                  "endMs": 483,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/course-notes.js",
+                  "status": 200,
+                  "bytes": 100903,
+                  "startMs": 477,
+                  "endMs": 483,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/papers.js",
+                  "status": 200,
+                  "bytes": 163119,
+                  "startMs": 478,
+                  "endMs": 483,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/note-slugs.js",
+                  "status": 200,
+                  "bytes": 966,
+                  "startMs": 487,
+                  "endMs": 488,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/index.html",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 966,
+                  "endMs": 969,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/css/style.css",
+                  "status": 200,
+                  "bytes": 206498,
+                  "startMs": 967,
+                  "endMs": 971,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/app.js",
+                  "status": 200,
+                  "bytes": 419377,
+                  "startMs": 967,
+                  "endMs": 972,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "status": 200,
+                  "bytes": 80089,
+                  "startMs": 973,
+                  "endMs": 975,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/related.js",
+                  "status": 200,
+                  "bytes": 26819,
+                  "startMs": 973,
+                  "endMs": 976,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/data.js",
+                  "status": 200,
+                  "bytes": 44648,
+                  "startMs": 974,
+                  "endMs": 976,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/marked.min.js",
+                  "status": 200,
+                  "bytes": 39903,
+                  "startMs": 990,
+                  "endMs": 991,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/purify.min.js",
+                  "status": 200,
+                  "bytes": 29828,
+                  "startMs": 990,
+                  "endMs": 992,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 1001,
+                  "endMs": 1006,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "status": 200,
+                  "bytes": 856,
+                  "startMs": 1002,
+                  "endMs": 1007,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/manifest.json",
+                  "status": 200,
+                  "bytes": 1079,
+                  "startMs": 1002,
+                  "endMs": 1008,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "status": 200,
+                  "bytes": 51599,
+                  "startMs": 1008,
+                  "endMs": 1011,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "status": 200,
+                  "bytes": 205,
+                  "startMs": 1010,
+                  "endMs": 1013,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/projects.js",
+                  "status": 200,
+                  "bytes": 4957,
+                  "startMs": 1010,
+                  "endMs": 1013,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/search-discovery.js",
+                  "status": 200,
+                  "bytes": 10380,
+                  "startMs": 1013,
+                  "endMs": 1017,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/courses.js",
+                  "status": 200,
+                  "bytes": 14563,
+                  "startMs": 1021,
+                  "endMs": 1023,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/course-notes.js",
+                  "status": 200,
+                  "bytes": 100903,
+                  "startMs": 1022,
+                  "endMs": 1025,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/papers.js",
+                  "status": 200,
+                  "bytes": 163119,
+                  "startMs": 1023,
+                  "endMs": 1025,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/note-slugs.js",
+                  "status": 200,
+                  "bytes": 966,
+                  "startMs": 1025,
+                  "endMs": 1027,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/post-slugs.js",
+                  "status": 200,
+                  "bytes": 8030,
+                  "startMs": 1029,
+                  "endMs": 1031,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "status": 200,
+                  "bytes": 63453,
+                  "startMs": 1029,
+                  "endMs": 1032,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/learning-progress.js",
+                  "status": 200,
+                  "bytes": 10853,
+                  "startMs": 1030,
+                  "endMs": 1032,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/content-links.js",
+                  "status": 200,
+                  "bytes": 8428,
+                  "startMs": 1034,
+                  "endMs": 1035,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/data/content-links.json",
+                  "status": 200,
+                  "bytes": 430349,
+                  "startMs": 1035,
+                  "endMs": 1038,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/vendor/highlight.min.js",
+                  "status": 200,
+                  "bytes": 56113,
+                  "startMs": 1036,
+                  "endMs": 1039,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/editor.js",
+                  "status": 200,
+                  "bytes": 97475,
+                  "startMs": 1039,
+                  "endMs": 1040,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/robot-kinematics.js",
+                  "status": 200,
+                  "bytes": 7780,
+                  "startMs": 1042,
+                  "endMs": 1044,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/robot-demo.js",
+                  "status": 200,
+                  "bytes": 23699,
+                  "startMs": 1044,
+                  "endMs": 1046,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/pid-simulation.js",
+                  "status": 200,
+                  "bytes": 12359,
+                  "startMs": 1044,
+                  "endMs": 1047,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/pid-demo.js",
+                  "status": 200,
+                  "bytes": 29907,
+                  "startMs": 1046,
+                  "endMs": 1048,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/oee-calculation.js",
+                  "status": 200,
+                  "bytes": 13336,
+                  "startMs": 1048,
+                  "endMs": 1049,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/oee-demo.js",
+                  "status": 200,
+                  "bytes": 28770,
+                  "startMs": 1049,
+                  "endMs": 1051,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/spc-calculation.js",
+                  "status": 200,
+                  "bytes": 45955,
+                  "startMs": 1052,
+                  "endMs": 1053,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/spc-demo.js",
+                  "status": 200,
+                  "bytes": 62498,
+                  "startMs": 1052,
+                  "endMs": 1055,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/kalman-calculation.js",
+                  "status": 200,
+                  "bytes": 24575,
+                  "startMs": 1054,
+                  "endMs": 1056,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/kalman-demo.js",
+                  "status": 200,
+                  "bytes": 37720,
+                  "startMs": 1056,
+                  "endMs": 1058,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/path-planning.js",
+                  "status": 200,
+                  "bytes": 35500,
+                  "startMs": 1058,
+                  "endMs": 1059,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/path-planning-demo.js",
+                  "status": 200,
+                  "bytes": 49056,
+                  "startMs": 1059,
+                  "endMs": 1060,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/motion-profile.js",
+                  "status": 200,
+                  "bytes": 20133,
+                  "startMs": 1061,
+                  "endMs": 1062,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/motion-profile-demo.js",
+                  "status": 200,
+                  "bytes": 28151,
+                  "startMs": 1063,
+                  "endMs": 1067,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/agv-scheduling.js",
+                  "status": 200,
+                  "bytes": 62617,
+                  "startMs": 1064,
+                  "endMs": 1067,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/agv-scheduling-demo.js",
+                  "status": 200,
+                  "bytes": 31218,
+                  "startMs": 1064,
+                  "endMs": 1068,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/hand-eye-calibration.js",
+                  "status": 200,
+                  "bytes": 66293,
+                  "startMs": 1070,
+                  "endMs": 1072,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/hand-eye-calibration-demo.js",
+                  "status": 200,
+                  "bytes": 48740,
+                  "startMs": 1070,
+                  "endMs": 1073,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/knowledge-graph.js",
+                  "status": 200,
+                  "bytes": 10520,
+                  "startMs": 1071,
+                  "endMs": 1074,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/graph-demo.js",
+                  "status": 200,
+                  "bytes": 27475,
+                  "startMs": 1075,
+                  "endMs": 1076,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                }
+              ]
+            },
+            "swAssets": {
+              "cacheVersion": "2026-12-17-2",
+              "required": [
+                "/index.html",
+                "/css/style.css",
+                "/js/app.js",
+                "/js/knowledge.js",
+                "/js/related.js",
+                "/js/data.js",
+                "/vendor/marked.min.js",
+                "/vendor/purify.min.js"
+              ],
+              "optionalCore": [
+                "/",
+                "/vendor/atom-one-light.min.css",
+                "/manifest.json",
+                "/icons/icon-192.png",
+                "/js/user-posts.js",
+                "/js/projects.js",
+                "/js/search-discovery.js"
+              ],
+              "optional": [
+                "/vendor/highlight.min.js",
+                "/js/courses.js",
+                "/js/course-notes.js",
+                "/js/note-slugs.js",
+                "/js/post-slugs.js",
+                "/js/editor.js",
+                "/js/papers.js",
+                "/js/tech-navigation.js",
+                "/js/learning-progress.js",
+                "/js/robot-kinematics.js",
+                "/js/robot-demo.js",
+                "/js/pid-simulation.js",
+                "/js/pid-demo.js",
+                "/js/oee-calculation.js",
+                "/js/oee-demo.js",
+                "/js/spc-calculation.js",
+                "/js/spc-demo.js",
+                "/js/kalman-calculation.js",
+                "/js/kalman-demo.js",
+                "/js/path-planning.js",
+                "/js/path-planning-demo.js",
+                "/js/motion-profile.js",
+                "/js/motion-profile-demo.js",
+                "/js/agv-scheduling.js",
+                "/js/agv-scheduling-demo.js",
+                "/js/hand-eye-calibration.js",
+                "/js/hand-eye-calibration-demo.js",
+                "/js/content-links.js",
+                "/js/knowledge-graph.js",
+                "/js/graph-demo.js",
+                "/data/content-links.json"
+              ],
+              "firstScreen": []
+            },
+            "tags": {
+              "cacheVersion": "2026-12-17-2"
+            }
+          },
+          {
+            "scenario": "first-search",
+            "config": "desktop",
+            "rep": 2,
+            "ok": true,
+            "error": null,
+            "metrics": {
+              "ttfbMs": 3.9,
+              "dclMs": 121.5,
+              "loadMs": 166.8,
+              "fcpMs": 120,
+              "lcpMs": 780,
+              "cls": 0.1179,
+              "longTaskCount": 3,
+              "longTaskMaxMs": 62,
+              "tbtMs": 27,
+              "firstCardMs": 121.2,
+              "firstCardClickable": true,
+              "hasArticleBody": false,
+              "articleChars": 0,
+              "routeReadyMs": null,
+              "articleVisibleMs": null,
+              "articleClickable": null,
+              "firstSearchResultMs": 286.3,
+              "firstSearchFinalMs": 286.3,
+              "pageRequestCount": 14,
+              "pageEncodedBytes": 1727428,
+              "pageJsRequests": 10,
+              "pageJsBytes": 897703,
+              "pageCssBytes": 207354,
+              "pageJsonBytes": 622371,
+              "pageImageBytes": 0,
+              "foregroundResourceCount": 8,
+              "foregroundEncodedBytes": 1384424,
+              "networkRequests": 61,
+              "networkBytes": 4319107,
+              "optionalNetworkRequests": 36,
+              "optionalNetworkBytes": 1963558,
+              "concurrencyPeak": 5,
+              "duplicateCount": 13,
+              "duplicateBytes": 2227802,
+              "swRegisterCalledMs": 166.7,
+              "swRegResolvedMs": 223,
+              "swInstalledMs": 1038.3,
+              "swActivatedMs": 1100.8,
+              "swWarmCompleteMs": 1103,
+              "swWarmLastOptionalEndMs": 1103,
+              "swWarmWaitedMs": null,
+              "swWarmCompleted": null,
+              "swController": true,
+              "controllerAtLoad": true
+            },
+            "errors": [],
+            "route": {
+              "firstResultMs": 286.3,
+              "finalResultMs": 286.3,
+              "resultCountText": "找到 26 条与 “SLAM” 相关的结果 · 技术入口 1 个",
+              "hasResults": 17
+            },
+            "screenshots": null,
+            "resources": [
+              {
+                "url": "/blog/css/style.css",
+                "type": "link",
+                "start": 8.6,
+                "dur": 7.1,
+                "transfer": 206798,
+                "encoded": 206498
+              },
+              {
+                "url": "/blog/vendor/atom-one-light.min.css",
+                "type": "link",
+                "start": 8.7,
+                "dur": 12.9,
+                "transfer": 1156,
+                "encoded": 856
+              },
+              {
+                "url": "/blog/js/user-posts.js",
+                "type": "script",
+                "start": 8.8,
+                "dur": 11.8,
+                "transfer": 505,
+                "encoded": 205
+              },
+              {
+                "url": "/blog/js/data.js",
+                "type": "script",
+                "start": 8.8,
+                "dur": 13.4,
+                "transfer": 44948,
+                "encoded": 44648
+              },
+              {
+                "url": "/blog/js/knowledge.js",
+                "type": "script",
+                "start": 8.9,
+                "dur": 13.5,
+                "transfer": 80389,
+                "encoded": 80089
+              },
+              {
+                "url": "/blog/js/app.js",
+                "type": "script",
+                "start": 8.9,
+                "dur": 14.6,
+                "transfer": 419677,
+                "encoded": 419377
+              },
+              {
+                "url": "/blog/data/search-index.json",
+                "type": "fetch",
+                "start": 477.2,
+                "dur": 6.3,
+                "transfer": 622671,
+                "encoded": 622371
+              },
+              {
+                "url": "/blog/js/tech-navigation.js",
+                "type": "script",
+                "start": 477.4,
+                "dur": 8.2,
+                "transfer": 63753,
+                "encoded": 63453
+              },
+              {
+                "url": "/blog/js/search-discovery.js",
+                "type": "script",
+                "start": 477.5,
+                "dur": 8.1,
+                "transfer": 10680,
+                "encoded": 10380
+              },
+              {
+                "url": "/blog/js/courses.js",
+                "type": "script",
+                "start": 478.2,
+                "dur": 9.6,
+                "transfer": 14863,
+                "encoded": 14563
+              },
+              {
+                "url": "/blog/js/course-notes.js",
+                "type": "script",
+                "start": 478.3,
+                "dur": 9.7,
+                "transfer": 101203,
+                "encoded": 100903
+              },
+              {
+                "url": "/blog/js/papers.js",
+                "type": "script",
+                "start": 478.3,
+                "dur": 10.8,
+                "transfer": 163419,
+                "encoded": 163119
+              },
+              {
+                "url": "/blog/js/note-slugs.js",
+                "type": "script",
+                "start": 493.1,
+                "dur": 2.4,
+                "transfer": 1266,
+                "encoded": 966
+              }
+            ],
+            "network": {
+              "requests": 61,
+              "bytes": 4319107,
+              "optionalRequests": 36,
+              "optionalBytes": 1963558,
+              "concurrencyPeak": 5,
+              "duplicates": [
+                {
+                  "path": "/js/app.js",
+                  "count": 2,
+                  "bytes": 838754
+                },
+                {
+                  "path": "/css/style.css",
+                  "count": 2,
+                  "bytes": 412996
+                },
+                {
+                  "path": "/js/papers.js",
+                  "count": 2,
+                  "bytes": 326238
+                },
+                {
+                  "path": "/js/course-notes.js",
+                  "count": 2,
+                  "bytes": 201806
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "count": 2,
+                  "bytes": 160178
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "count": 2,
+                  "bytes": 126906
+                },
+                {
+                  "path": "/js/data.js",
+                  "count": 2,
+                  "bytes": 89296
+                },
+                {
+                  "path": "/js/courses.js",
+                  "count": 2,
+                  "bytes": 29126
+                },
+                {
+                  "path": "/js/search-discovery.js",
+                  "count": 2,
+                  "bytes": 20760
+                },
+                {
+                  "path": "/",
+                  "count": 2,
+                  "bytes": 17688
+                },
+                {
+                  "path": "/js/note-slugs.js",
+                  "count": 2,
+                  "bytes": 1932
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "count": 2,
+                  "bytes": 1712
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "count": 2,
+                  "bytes": 410
+                }
+              ]
+            },
+            "swAssets": {
+              "cacheVersion": "2026-12-17-2",
+              "required": [
+                "/index.html",
+                "/css/style.css",
+                "/js/app.js",
+                "/js/knowledge.js",
+                "/js/related.js",
+                "/js/data.js",
+                "/vendor/marked.min.js",
+                "/vendor/purify.min.js"
+              ],
+              "optionalCore": [
+                "/",
+                "/vendor/atom-one-light.min.css",
+                "/manifest.json",
+                "/icons/icon-192.png",
+                "/js/user-posts.js",
+                "/js/projects.js",
+                "/js/search-discovery.js"
+              ],
+              "optional": [
+                "/vendor/highlight.min.js",
+                "/js/courses.js",
+                "/js/course-notes.js",
+                "/js/note-slugs.js",
+                "/js/post-slugs.js",
+                "/js/editor.js",
+                "/js/papers.js",
+                "/js/tech-navigation.js",
+                "/js/learning-progress.js",
+                "/js/robot-kinematics.js",
+                "/js/robot-demo.js",
+                "/js/pid-simulation.js",
+                "/js/pid-demo.js",
+                "/js/oee-calculation.js",
+                "/js/oee-demo.js",
+                "/js/spc-calculation.js",
+                "/js/spc-demo.js",
+                "/js/kalman-calculation.js",
+                "/js/kalman-demo.js",
+                "/js/path-planning.js",
+                "/js/path-planning-demo.js",
+                "/js/motion-profile.js",
+                "/js/motion-profile-demo.js",
+                "/js/agv-scheduling.js",
+                "/js/agv-scheduling-demo.js",
+                "/js/hand-eye-calibration.js",
+                "/js/hand-eye-calibration-demo.js",
+                "/js/content-links.js",
+                "/js/knowledge-graph.js",
+                "/js/graph-demo.js",
+                "/data/content-links.json"
+              ],
+              "firstScreen": []
+            },
+            "tags": {
+              "cacheVersion": "2026-12-17-2"
+            }
+          }
+        ],
+        "reps": 2
+      }
+    },
+    "cold-post-deeplink": {
+      "desktop": {
+        "summary": {
+          "articleChars": {
+            "n": 2,
+            "median": 8449,
+            "min": 8449,
+            "max": 8449,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "articleClickable": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "articleVisibleMs": {
+            "n": 2,
+            "median": 540.4,
+            "min": 485,
+            "max": 595.8,
+            "spread": 110.8,
+            "spreadPct": 20.5
+          },
+          "cls": {
+            "n": 2,
+            "median": 0.11,
+            "min": 0.11,
+            "max": 0.11,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "concurrencyPeak": {
+            "n": 2,
+            "median": 5,
+            "min": 5,
+            "max": 5,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "controllerAtLoad": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "dclMs": {
+            "n": 2,
+            "median": 132.25,
+            "min": 127.7,
+            "max": 136.8,
+            "spread": 9.1,
+            "spreadPct": 6.88
+          },
+          "duplicateBytes": {
+            "n": 2,
+            "median": 2907626,
+            "min": 2907626,
+            "max": 2907626,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "duplicateCount": {
+            "n": 2,
+            "median": 18,
+            "min": 18,
+            "max": 18,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "fcpMs": {
+            "n": 2,
+            "median": 132,
+            "min": 128,
+            "max": 136,
+            "spread": 8,
+            "spreadPct": 6.06
+          },
+          "firstCardClickable": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "firstCardMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "firstSearchFinalMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "firstSearchResultMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "foregroundEncodedBytes": {
+            "n": 2,
+            "median": 874514,
+            "min": 874514,
+            "max": 874514,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "foregroundResourceCount": {
+            "n": 2,
+            "median": 12,
+            "min": 12,
+            "max": 12,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "hasArticleBody": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "lcpMs": {
+            "n": 2,
+            "median": 420,
+            "min": 392,
+            "max": 448,
+            "spread": 56,
+            "spreadPct": 13.33
+          },
+          "loadMs": {
+            "n": 2,
+            "median": 180.4,
+            "min": 180.4,
+            "max": 180.4,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "longTaskCount": {
+            "n": 2,
+            "median": 1.5,
+            "min": 1,
+            "max": 2,
+            "spread": 1,
+            "spreadPct": 66.67
+          },
+          "longTaskMaxMs": {
+            "n": 2,
+            "median": 194.5,
+            "min": 169,
+            "max": 220,
+            "spread": 51,
+            "spreadPct": 26.22
+          },
+          "networkBytes": {
+            "n": 2,
+            "median": 4057982,
+            "min": 4057982,
+            "max": 4057982,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "networkRequests": {
+            "n": 2,
+            "median": 66,
+            "min": 66,
+            "max": 66,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "optionalNetworkBytes": {
+            "n": 2,
+            "median": 2212343,
+            "min": 2212343,
+            "max": 2212343,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "optionalNetworkRequests": {
+            "n": 2,
+            "median": 38,
+            "min": 38,
+            "max": 38,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageCssBytes": {
+            "n": 2,
+            "median": 207354,
+            "min": 207354,
+            "max": 207354,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageEncodedBytes": {
+            "n": 2,
+            "median": 1466303,
+            "min": 1466303,
+            "max": 1466303,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageImageBytes": {
+            "n": 2,
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "spread": 0,
+            "spreadPct": null
+          },
+          "pageJsBytes": {
+            "n": 2,
+            "median": 807266,
+            "min": 807266,
+            "max": 807266,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageJsRequests": {
+            "n": 2,
+            "median": 15,
+            "min": 15,
+            "max": 15,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageJsonBytes": {
+            "n": 2,
+            "median": 451683,
+            "min": 451683,
+            "max": 451683,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "pageRequestCount": {
+            "n": 2,
+            "median": 20,
+            "min": 20,
+            "max": 20,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "routeReadyMs": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swActivatedMs": {
+            "n": 2,
+            "median": 1100.9,
+            "min": 1093.4,
+            "max": 1108.4,
+            "spread": 15,
+            "spreadPct": 1.36
+          },
+          "swController": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swInstalledMs": {
+            "n": 2,
+            "median": 1048.4,
+            "min": 1044,
+            "max": 1052.8,
+            "spread": 8.8,
+            "spreadPct": 0.84
+          },
+          "swRegResolvedMs": {
+            "n": 2,
+            "median": 408.55,
+            "min": 380.3,
+            "max": 436.8,
+            "spread": 56.5,
+            "spreadPct": 13.83
+          },
+          "swRegisterCalledMs": {
+            "n": 2,
+            "median": 180.3,
+            "min": 180.3,
+            "max": 180.3,
+            "spread": 0,
+            "spreadPct": 0
+          },
+          "swWarmCompleteMs": {
+            "n": 2,
+            "median": 1103.5,
+            "min": 1096,
+            "max": 1111,
+            "spread": 15,
+            "spreadPct": 1.36
+          },
+          "swWarmCompleted": {
+            "n": 0,
+            "median": null,
+            "min": null,
+            "max": null,
+            "spread": null,
+            "spreadPct": null
+          },
+          "swWarmLastOptionalEndMs": {
+            "n": 2,
+            "median": 1103.5,
+            "min": 1096,
+            "max": 1111,
+            "spread": 15,
+            "spreadPct": 1.36
+          },
+          "swWarmWaitedMs": {
+            "n": 2,
+            "median": 788.5,
+            "min": 786,
+            "max": 791,
+            "spread": 5,
+            "spreadPct": 0.63
+          },
+          "tbtMs": {
+            "n": 2,
+            "median": 147.5,
+            "min": 119,
+            "max": 176,
+            "spread": 57,
+            "spreadPct": 38.64
+          },
+          "ttfbMs": {
+            "n": 2,
+            "median": 3.35,
+            "min": 2.6,
+            "max": 4.1,
+            "spread": 1.5,
+            "spreadPct": 44.78
+          }
+        },
+        "samples": [
+          {
+            "scenario": "cold-post-deeplink",
+            "config": "desktop",
+            "rep": 1,
+            "ok": true,
+            "error": null,
+            "metrics": {
+              "ttfbMs": 4.1,
+              "dclMs": 136.8,
+              "loadMs": 180.4,
+              "fcpMs": 136,
+              "lcpMs": 392,
+              "cls": 0.109,
+              "longTaskCount": 1,
+              "longTaskMaxMs": 169,
+              "tbtMs": 119,
+              "firstCardMs": null,
+              "firstCardClickable": false,
+              "hasArticleBody": true,
+              "articleChars": 8449,
+              "routeReadyMs": null,
+              "articleVisibleMs": 485,
+              "articleClickable": true,
+              "firstSearchResultMs": null,
+              "firstSearchFinalMs": null,
+              "pageRequestCount": 20,
+              "pageEncodedBytes": 1466303,
+              "pageJsRequests": 15,
+              "pageJsBytes": 807266,
+              "pageCssBytes": 207354,
+              "pageJsonBytes": 451683,
+              "pageImageBytes": 0,
+              "foregroundResourceCount": 12,
+              "foregroundEncodedBytes": 874514,
+              "networkRequests": 66,
+              "networkBytes": 4057982,
+              "optionalNetworkRequests": 38,
+              "optionalNetworkBytes": 2212343,
+              "concurrencyPeak": 5,
+              "duplicateCount": 18,
+              "duplicateBytes": 2907626,
+              "swRegisterCalledMs": 180.3,
+              "swRegResolvedMs": 380.3,
+              "swInstalledMs": 1044,
+              "swActivatedMs": 1093.4,
+              "swWarmCompleteMs": 1096,
+              "swWarmLastOptionalEndMs": 1096,
+              "swWarmWaitedMs": 791,
+              "swWarmCompleted": true,
+              "swController": true,
+              "controllerAtLoad": true
+            },
+            "errors": [],
+            "route": {
+              "readyAt": 485,
+              "chars": 8449,
+              "linkClickable": true,
+              "warm": {
+                "completed": true,
+                "waitedMs": 791,
+                "cached": {
+                  "rt": "blog-rt-2026-12-17-2",
+                  "present": 31,
+                  "total": 31
+                }
+              }
+            },
+            "screenshots": "docs/maintenance/m4cr-growth/m4b1/screenshots/m4cr-cold-post-deeplink-desktop.png",
+            "resources": [
+              {
+                "url": "/blog/css/style.css",
+                "type": "link",
+                "start": 8.7,
+                "dur": 8.8,
+                "transfer": 206798,
+                "encoded": 206498
+              },
+              {
+                "url": "/blog/vendor/atom-one-light.min.css",
+                "type": "link",
+                "start": 8.9,
+                "dur": 12.6,
+                "transfer": 1156,
+                "encoded": 856
+              },
+              {
+                "url": "/blog/js/user-posts.js",
+                "type": "script",
+                "start": 8.9,
+                "dur": 13.1,
+                "transfer": 505,
+                "encoded": 205
+              },
+              {
+                "url": "/blog/js/data.js",
+                "type": "script",
+                "start": 8.9,
+                "dur": 13.3,
+                "transfer": 44948,
+                "encoded": 44648
+              },
+              {
+                "url": "/blog/js/knowledge.js",
+                "type": "script",
+                "start": 8.9,
+                "dur": 14.6,
+                "transfer": 80389,
+                "encoded": 80089
+              },
+              {
+                "url": "/blog/js/app.js",
+                "type": "script",
+                "start": 9,
+                "dur": 15.9,
+                "transfer": 419677,
+                "encoded": 419377
+              },
+              {
+                "url": "/blog/vendor/marked.min.js",
+                "type": "script",
+                "start": 23.7,
+                "dur": 4.9,
+                "transfer": 40203,
+                "encoded": 39903
+              },
+              {
+                "url": "/blog/vendor/purify.min.js",
+                "type": "script",
+                "start": 23.8,
+                "dur": 10,
+                "transfer": 30128,
+                "encoded": 29828
+              },
+              {
+                "url": "/blog/js/content-links.js",
+                "type": "script",
+                "start": 23.9,
+                "dur": 10.1,
+                "transfer": 8728,
+                "encoded": 8428
+              },
+              {
+                "url": "/blog/js/post-slugs.js",
+                "type": "script",
+                "start": 23.9,
+                "dur": 10.4,
+                "transfer": 8330,
+                "encoded": 8030
+              },
+              {
+                "url": "/blog/data/posts/robotics-embodied-ai-panorama.md",
+                "type": "fetch",
+                "start": 136.5,
+                "dur": 2.9,
+                "transfer": 21634,
+                "encoded": 21334
+              },
+              {
+                "url": "https://giscus.app/client.js",
+                "type": "script",
+                "start": 201.8,
+                "dur": 0,
+                "transfer": 0,
+                "encoded": 0
+              },
+              {
+                "url": "/blog/js/related.js",
+                "type": "script",
+                "start": 203.3,
+                "dur": 3.9,
+                "transfer": 27119,
+                "encoded": 26819
+              },
+              {
+                "url": "/blog/js/projects.js",
+                "type": "script",
+                "start": 203.5,
+                "dur": 7.2,
+                "transfer": 5257,
+                "encoded": 4957
+              },
+              {
+                "url": "/blog/data/content-links.json",
+                "type": "fetch",
+                "start": 203.6,
+                "dur": 9.5,
+                "transfer": 430649,
+                "encoded": 430349
+              },
+              {
+                "url": "/blog/js/tech-navigation.js",
+                "type": "script",
+                "start": 204.1,
+                "dur": 9.5,
+                "transfer": 63753,
+                "encoded": 63453
+              },
+              {
+                "url": "/blog/js/courses.js",
+                "type": "script",
+                "start": 398.4,
+                "dur": 4.4,
+                "transfer": 14863,
+                "encoded": 14563
+              },
+              {
+                "url": "/blog/js/learning-progress.js",
+                "type": "script",
+                "start": 432.2,
+                "dur": 2.9,
+                "transfer": 11153,
+                "encoded": 10853
+              },
+              {
+                "url": "/blog/vendor/highlight.min.js",
+                "type": "script",
+                "start": 476.9,
+                "dur": 2.5,
+                "transfer": 56413,
+                "encoded": 56113
+              }
+            ],
+            "network": {
+              "requests": 66,
+              "bytes": 4057982,
+              "optionalRequests": 38,
+              "optionalBytes": 2212343,
+              "beforeLoadRequests": 17,
+              "afterLoadRequests": 49,
+              "concurrencyPeak": 5,
+              "duplicates": [
+                {
+                  "path": "/data/content-links.json",
+                  "count": 2,
+                  "bytes": 860698
+                },
+                {
+                  "path": "/js/app.js",
+                  "count": 2,
+                  "bytes": 838754
+                },
+                {
+                  "path": "/css/style.css",
+                  "count": 2,
+                  "bytes": 412996
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "count": 2,
+                  "bytes": 160178
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "count": 2,
+                  "bytes": 126906
+                },
+                {
+                  "path": "/vendor/highlight.min.js",
+                  "count": 2,
+                  "bytes": 112226
+                },
+                {
+                  "path": "/js/data.js",
+                  "count": 2,
+                  "bytes": 89296
+                },
+                {
+                  "path": "/vendor/marked.min.js",
+                  "count": 2,
+                  "bytes": 79806
+                },
+                {
+                  "path": "/vendor/purify.min.js",
+                  "count": 2,
+                  "bytes": 59656
+                },
+                {
+                  "path": "/js/related.js",
+                  "count": 2,
+                  "bytes": 53638
+                },
+                {
+                  "path": "/js/courses.js",
+                  "count": 2,
+                  "bytes": 29126
+                },
+                {
+                  "path": "/js/learning-progress.js",
+                  "count": 2,
+                  "bytes": 21706
+                },
+                {
+                  "path": "/",
+                  "count": 2,
+                  "bytes": 17688
+                },
+                {
+                  "path": "/js/content-links.js",
+                  "count": 2,
+                  "bytes": 16856
+                },
+                {
+                  "path": "/js/post-slugs.js",
+                  "count": 2,
+                  "bytes": 16060
+                },
+                {
+                  "path": "/js/projects.js",
+                  "count": 2,
+                  "bytes": 9914
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "count": 2,
+                  "bytes": 1712
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "count": 2,
+                  "bytes": 410
+                }
+              ],
+              "list": [
+                {
+                  "path": "/",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 6,
+                  "endMs": 8,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/css/style.css",
+                  "status": 200,
+                  "bytes": 206498,
+                  "startMs": 18,
+                  "endMs": 21,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "status": 200,
+                  "bytes": 856,
+                  "startMs": 20,
+                  "endMs": 25,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/data.js",
+                  "status": 200,
+                  "bytes": 44648,
+                  "startMs": 21,
+                  "endMs": 25,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "status": 200,
+                  "bytes": 205,
+                  "startMs": 22,
+                  "endMs": 26,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "status": 200,
+                  "bytes": 80089,
+                  "startMs": 22,
+                  "endMs": 28,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/app.js",
+                  "status": 200,
+                  "bytes": 419377,
+                  "startMs": 23,
+                  "endMs": 28,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/vendor/marked.min.js",
+                  "status": 200,
+                  "bytes": 39903,
+                  "startMs": 30,
+                  "endMs": 32,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/vendor/purify.min.js",
+                  "status": 200,
+                  "bytes": 29828,
+                  "startMs": 32,
+                  "endMs": 37,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/content-links.js",
+                  "status": 200,
+                  "bytes": 8428,
+                  "startMs": 32,
+                  "endMs": 38,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/post-slugs.js",
+                  "status": 200,
+                  "bytes": 8030,
+                  "startMs": 33,
+                  "endMs": 38,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/data/posts/robotics-embodied-ai-panorama.md",
+                  "status": 200,
+                  "bytes": 21334,
+                  "startMs": 142,
+                  "endMs": 143,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/sw.js",
+                  "status": 200,
+                  "bytes": 28355,
+                  "startMs": 192,
+                  "endMs": 193,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/related.js",
+                  "status": 200,
+                  "bytes": 26819,
+                  "startMs": 208,
+                  "endMs": 211,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/projects.js",
+                  "status": 200,
+                  "bytes": 4957,
+                  "startMs": 210,
+                  "endMs": 215,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/data/content-links.json",
+                  "status": 200,
+                  "bytes": 430349,
+                  "startMs": 211,
+                  "endMs": 217,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "status": 200,
+                  "bytes": 63453,
+                  "startMs": 211,
+                  "endMs": 218,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "during-load"
+                },
+                {
+                  "path": "/js/courses.js",
+                  "status": 200,
+                  "bytes": 14563,
+                  "startMs": 404,
+                  "endMs": 406,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/learning-progress.js",
+                  "status": 200,
+                  "bytes": 10853,
+                  "startMs": 437,
+                  "endMs": 439,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/vendor/highlight.min.js",
+                  "status": 200,
+                  "bytes": 56113,
+                  "startMs": 482,
+                  "endMs": 483,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/index.html",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 1006,
+                  "endMs": 1008,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/css/style.css",
+                  "status": 200,
+                  "bytes": 206498,
+                  "startMs": 1007,
+                  "endMs": 1010,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/app.js",
+                  "status": 200,
+                  "bytes": 419377,
+                  "startMs": 1007,
+                  "endMs": 1012,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "status": 200,
+                  "bytes": 80089,
+                  "startMs": 1011,
+                  "endMs": 1013,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/related.js",
+                  "status": 200,
+                  "bytes": 26819,
+                  "startMs": 1012,
+                  "endMs": 1014,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/data.js",
+                  "status": 200,
+                  "bytes": 44648,
+                  "startMs": 1013,
+                  "endMs": 1015,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/marked.min.js",
+                  "status": 200,
+                  "bytes": 39903,
+                  "startMs": 1028,
+                  "endMs": 1029,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/purify.min.js",
+                  "status": 200,
+                  "bytes": 29828,
+                  "startMs": 1028,
+                  "endMs": 1030,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/",
+                  "status": 200,
+                  "bytes": 8844,
+                  "startMs": 1038,
+                  "endMs": 1041,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "status": 200,
+                  "bytes": 856,
+                  "startMs": 1039,
+                  "endMs": 1041,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/manifest.json",
+                  "status": 200,
+                  "bytes": 1079,
+                  "startMs": 1039,
+                  "endMs": 1042,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "status": 200,
+                  "bytes": 51599,
+                  "startMs": 1042,
+                  "endMs": 1043,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "status": 200,
+                  "bytes": 205,
+                  "startMs": 1043,
+                  "endMs": 1045,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/projects.js",
+                  "status": 200,
+                  "bytes": 4957,
+                  "startMs": 1044,
+                  "endMs": 1046,
+                  "optional": false,
+                  "pageResource": true,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/search-discovery.js",
+                  "status": 200,
+                  "bytes": 10380,
+                  "startMs": 1045,
+                  "endMs": 1046,
+                  "optional": false,
+                  "pageResource": false,
+                  "phase": "after-load"
+                },
+                {
+                  "path": "/js/courses.js",
+                  "status": 200,
+                  "bytes": 14563,
+                  "startMs": 1049,
+                  "endMs": 1051,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/papers.js",
+                  "status": 200,
+                  "bytes": 163119,
+                  "startMs": 1051,
+                  "endMs": 1053,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/course-notes.js",
+                  "status": 200,
+                  "bytes": 100903,
+                  "startMs": 1051,
+                  "endMs": 1054,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/note-slugs.js",
+                  "status": 200,
+                  "bytes": 966,
+                  "startMs": 1054,
+                  "endMs": 1055,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/post-slugs.js",
+                  "status": 200,
+                  "bytes": 8030,
+                  "startMs": 1057,
+                  "endMs": 1059,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "status": 200,
+                  "bytes": 63453,
+                  "startMs": 1059,
+                  "endMs": 1061,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/learning-progress.js",
+                  "status": 200,
+                  "bytes": 10853,
+                  "startMs": 1059,
+                  "endMs": 1061,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/content-links.js",
+                  "status": 200,
+                  "bytes": 8428,
+                  "startMs": 1061,
+                  "endMs": 1063,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/data/content-links.json",
+                  "status": 200,
+                  "bytes": 430349,
+                  "startMs": 1063,
+                  "endMs": 1066,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/vendor/highlight.min.js",
+                  "status": 200,
+                  "bytes": 56113,
+                  "startMs": 1064,
+                  "endMs": 1067,
+                  "optional": true,
+                  "pageResource": true,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/editor.js",
+                  "status": 200,
+                  "bytes": 97475,
+                  "startMs": 1066,
+                  "endMs": 1068,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/robot-kinematics.js",
+                  "status": 200,
+                  "bytes": 7780,
+                  "startMs": 1070,
+                  "endMs": 1072,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/robot-demo.js",
+                  "status": 200,
+                  "bytes": 23699,
+                  "startMs": 1070,
+                  "endMs": 1072,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/pid-simulation.js",
+                  "status": 200,
+                  "bytes": 12359,
+                  "startMs": 1071,
+                  "endMs": 1073,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/pid-demo.js",
+                  "status": 200,
+                  "bytes": 29907,
+                  "startMs": 1074,
+                  "endMs": 1075,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/oee-calculation.js",
+                  "status": 200,
+                  "bytes": 13336,
+                  "startMs": 1074,
+                  "endMs": 1076,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/oee-demo.js",
+                  "status": 200,
+                  "bytes": 28770,
+                  "startMs": 1076,
+                  "endMs": 1077,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/spc-calculation.js",
+                  "status": 200,
+                  "bytes": 45955,
+                  "startMs": 1078,
+                  "endMs": 1079,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/spc-demo.js",
+                  "status": 200,
+                  "bytes": 62498,
+                  "startMs": 1079,
+                  "endMs": 1080,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/kalman-calculation.js",
+                  "status": 200,
+                  "bytes": 24575,
+                  "startMs": 1079,
+                  "endMs": 1081,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/kalman-demo.js",
+                  "status": 200,
+                  "bytes": 37720,
+                  "startMs": 1081,
+                  "endMs": 1083,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/path-planning.js",
+                  "status": 200,
+                  "bytes": 35500,
+                  "startMs": 1083,
+                  "endMs": 1085,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/path-planning-demo.js",
+                  "status": 200,
+                  "bytes": 49056,
+                  "startMs": 1084,
+                  "endMs": 1086,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/motion-profile.js",
+                  "status": 200,
+                  "bytes": 20133,
+                  "startMs": 1086,
+                  "endMs": 1087,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/motion-profile-demo.js",
+                  "status": 200,
+                  "bytes": 28151,
+                  "startMs": 1087,
+                  "endMs": 1089,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/agv-scheduling.js",
+                  "status": 200,
+                  "bytes": 62617,
+                  "startMs": 1088,
+                  "endMs": 1090,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/agv-scheduling-demo.js",
+                  "status": 200,
+                  "bytes": 31218,
+                  "startMs": 1090,
+                  "endMs": 1091,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/hand-eye-calibration.js",
+                  "status": 200,
+                  "bytes": 66293,
+                  "startMs": 1091,
+                  "endMs": 1093,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/hand-eye-calibration-demo.js",
+                  "status": 200,
+                  "bytes": 48740,
+                  "startMs": 1092,
+                  "endMs": 1094,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/knowledge-graph.js",
+                  "status": 200,
+                  "bytes": 10520,
+                  "startMs": 1094,
+                  "endMs": 1095,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                },
+                {
+                  "path": "/js/graph-demo.js",
+                  "status": 200,
+                  "bytes": 27475,
+                  "startMs": 1095,
+                  "endMs": 1096,
+                  "optional": true,
+                  "pageResource": false,
+                  "phase": "sw-background"
+                }
+              ]
+            },
+            "swAssets": {
+              "cacheVersion": "2026-12-17-2",
+              "required": [
+                "/index.html",
+                "/css/style.css",
+                "/js/app.js",
+                "/js/knowledge.js",
+                "/js/related.js",
+                "/js/data.js",
+                "/vendor/marked.min.js",
+                "/vendor/purify.min.js"
+              ],
+              "optionalCore": [
+                "/",
+                "/vendor/atom-one-light.min.css",
+                "/manifest.json",
+                "/icons/icon-192.png",
+                "/js/user-posts.js",
+                "/js/projects.js",
+                "/js/search-discovery.js"
+              ],
+              "optional": [
+                "/vendor/highlight.min.js",
+                "/js/courses.js",
+                "/js/course-notes.js",
+                "/js/note-slugs.js",
+                "/js/post-slugs.js",
+                "/js/editor.js",
+                "/js/papers.js",
+                "/js/tech-navigation.js",
+                "/js/learning-progress.js",
+                "/js/robot-kinematics.js",
+                "/js/robot-demo.js",
+                "/js/pid-simulation.js",
+                "/js/pid-demo.js",
+                "/js/oee-calculation.js",
+                "/js/oee-demo.js",
+                "/js/spc-calculation.js",
+                "/js/spc-demo.js",
+                "/js/kalman-calculation.js",
+                "/js/kalman-demo.js",
+                "/js/path-planning.js",
+                "/js/path-planning-demo.js",
+                "/js/motion-profile.js",
+                "/js/motion-profile-demo.js",
+                "/js/agv-scheduling.js",
+                "/js/agv-scheduling-demo.js",
+                "/js/hand-eye-calibration.js",
+                "/js/hand-eye-calibration-demo.js",
+                "/js/content-links.js",
+                "/js/knowledge-graph.js",
+                "/js/graph-demo.js",
+                "/data/content-links.json"
+              ],
+              "firstScreen": []
+            },
+            "tags": {
+              "cacheVersion": "2026-12-17-2"
+            }
+          },
+          {
+            "scenario": "cold-post-deeplink",
+            "config": "desktop",
+            "rep": 2,
+            "ok": true,
+            "error": null,
+            "metrics": {
+              "ttfbMs": 2.6,
+              "dclMs": 127.7,
+              "loadMs": 180.4,
+              "fcpMs": 128,
+              "lcpMs": 448,
+              "cls": 0.109,
+              "longTaskCount": 2,
+              "longTaskMaxMs": 220,
+              "tbtMs": 176,
+              "firstCardMs": null,
+              "firstCardClickable": false,
+              "hasArticleBody": true,
+              "articleChars": 8449,
+              "routeReadyMs": null,
+              "articleVisibleMs": 595.8,
+              "articleClickable": true,
+              "firstSearchResultMs": null,
+              "firstSearchFinalMs": null,
+              "pageRequestCount": 20,
+              "pageEncodedBytes": 1466303,
+              "pageJsRequests": 15,
+              "pageJsBytes": 807266,
+              "pageCssBytes": 207354,
+              "pageJsonBytes": 451683,
+              "pageImageBytes": 0,
+              "foregroundResourceCount": 12,
+              "foregroundEncodedBytes": 874514,
+              "networkRequests": 66,
+              "networkBytes": 4057982,
+              "optionalNetworkRequests": 38,
+              "optionalNetworkBytes": 2212343,
+              "concurrencyPeak": 5,
+              "duplicateCount": 18,
+              "duplicateBytes": 2907626,
+              "swRegisterCalledMs": 180.3,
+              "swRegResolvedMs": 436.8,
+              "swInstalledMs": 1052.8,
+              "swActivatedMs": 1108.4,
+              "swWarmCompleteMs": 1111,
+              "swWarmLastOptionalEndMs": 1111,
+              "swWarmWaitedMs": 786,
+              "swWarmCompleted": true,
+              "swController": true,
+              "controllerAtLoad": true
+            },
+            "errors": [],
+            "route": {
+              "readyAt": 595.8,
+              "chars": 8449,
+              "linkClickable": true,
+              "warm": {
+                "completed": true,
+                "waitedMs": 786,
+                "cached": {
+                  "rt": "blog-rt-2026-12-17-2",
+                  "present": 31,
+                  "total": 31
+                }
+              }
+            },
+            "screenshots": null,
+            "resources": [
+              {
+                "url": "/blog/css/style.css",
+                "type": "link",
+                "start": 6.1,
+                "dur": 7.8,
+                "transfer": 206798,
+                "encoded": 206498
+              },
+              {
+                "url": "/blog/vendor/atom-one-light.min.css",
+                "type": "link",
+                "start": 6.2,
+                "dur": 12.5,
+                "transfer": 1156,
+                "encoded": 856
+              },
+              {
+                "url": "/blog/js/user-posts.js",
+                "type": "script",
+                "start": 6.3,
+                "dur": 10.9,
+                "transfer": 505,
+                "encoded": 205
+              },
+              {
+                "url": "/blog/js/data.js",
+                "type": "script",
+                "start": 6.3,
+                "dur": 12.7,
+                "transfer": 44948,
+                "encoded": 44648
+              },
+              {
+                "url": "/blog/js/knowledge.js",
+                "type": "script",
+                "start": 6.3,
+                "dur": 12.9,
+                "transfer": 80389,
+                "encoded": 80089
+              },
+              {
+                "url": "/blog/js/app.js",
+                "type": "script",
+                "start": 6.3,
+                "dur": 14.1,
+                "transfer": 419677,
+                "encoded": 419377
+              },
+              {
+                "url": "/blog/vendor/marked.min.js",
+                "type": "script",
+                "start": 20.7,
+                "dur": 4.7,
+                "transfer": 40203,
+                "encoded": 39903
+              },
+              {
+                "url": "/blog/js/content-links.js",
+                "type": "script",
+                "start": 20.9,
+                "dur": 5.8,
+                "transfer": 8728,
+                "encoded": 8428
+              },
+              {
+                "url": "/blog/vendor/purify.min.js",
+                "type": "script",
+                "start": 20.9,
+                "dur": 5.6,
+                "transfer": 30128,
+                "encoded": 29828
+              },
+              {
+                "url": "/blog/js/post-slugs.js",
+                "type": "script",
+                "start": 21.1,
+                "dur": 5.8,
+                "transfer": 8330,
+                "encoded": 8030
+              },
+              {
+                "url": "/blog/data/posts/robotics-embodied-ai-panorama.md",
+                "type": "fetch",
+                "start": 127.4,
+                "dur": 3.5,
+                "transfer": 21634,
+                "encoded": 21334
+              },
+              {
+                "url": "https://giscus.app/client.js",
+                "type": "script",
+                "start": 206,
+                "dur": 0,
+                "transfer": 0,
+                "encoded": 0
+              },
+              {
+                "url": "/blog/js/related.js",
+                "type": "script",
+                "start": 209,
+                "dur": 5.2,
+                "transfer": 27119,
+                "encoded": 26819
+              },
+              {
+                "url": "/blog/js/projects.js",
+                "type": "script",
+                "start": 209.1,
+                "dur": 8.1,
+                "transfer": 5257,
+                "encoded": 4957
+              },
+              {
+                "url": "/blog/data/content-links.json",
+                "type": "fetch",
+                "start": 209.3,
+                "dur": 9.1,
+                "transfer": 430649,
+                "encoded": 430349
+              },
+              {
+                "url": "/blog/js/tech-navigation.js",
+                "type": "script",
+                "start": 210,
+                "dur": 8.7,
+                "transfer": 63753,
+                "encoded": 63453
+              },
+              {
+                "url": "/blog/vendor/highlight.min.js",
+                "type": "script",
+                "start": 466.4,
+                "dur": 2.5,
+                "transfer": 56413,
+                "encoded": 56113
+              },
+              {
+                "url": "/blog/js/courses.js",
+                "type": "script",
+                "start": 475,
+                "dur": 3.3,
+                "transfer": 14863,
+                "encoded": 14563
+              },
+              {
+                "url": "/blog/js/learning-progress.js",
+                "type": "script",
+                "start": 518.4,
+                "dur": 3.7,
+                "transfer": 11153,
+                "encoded": 10853
+              }
+            ],
+            "network": {
+              "requests": 66,
+              "bytes": 4057982,
+              "optionalRequests": 38,
+              "optionalBytes": 2212343,
+              "concurrencyPeak": 5,
+              "duplicates": [
+                {
+                  "path": "/data/content-links.json",
+                  "count": 2,
+                  "bytes": 860698
+                },
+                {
+                  "path": "/js/app.js",
+                  "count": 2,
+                  "bytes": 838754
+                },
+                {
+                  "path": "/css/style.css",
+                  "count": 2,
+                  "bytes": 412996
+                },
+                {
+                  "path": "/js/knowledge.js",
+                  "count": 2,
+                  "bytes": 160178
+                },
+                {
+                  "path": "/js/tech-navigation.js",
+                  "count": 2,
+                  "bytes": 126906
+                },
+                {
+                  "path": "/vendor/highlight.min.js",
+                  "count": 2,
+                  "bytes": 112226
+                },
+                {
+                  "path": "/js/data.js",
+                  "count": 2,
+                  "bytes": 89296
+                },
+                {
+                  "path": "/vendor/marked.min.js",
+                  "count": 2,
+                  "bytes": 79806
+                },
+                {
+                  "path": "/vendor/purify.min.js",
+                  "count": 2,
+                  "bytes": 59656
+                },
+                {
+                  "path": "/js/related.js",
+                  "count": 2,
+                  "bytes": 53638
+                },
+                {
+                  "path": "/js/courses.js",
+                  "count": 2,
+                  "bytes": 29126
+                },
+                {
+                  "path": "/js/learning-progress.js",
+                  "count": 2,
+                  "bytes": 21706
+                },
+                {
+                  "path": "/",
+                  "count": 2,
+                  "bytes": 17688
+                },
+                {
+                  "path": "/js/content-links.js",
+                  "count": 2,
+                  "bytes": 16856
+                },
+                {
+                  "path": "/js/post-slugs.js",
+                  "count": 2,
+                  "bytes": 16060
+                },
+                {
+                  "path": "/js/projects.js",
+                  "count": 2,
+                  "bytes": 9914
+                },
+                {
+                  "path": "/vendor/atom-one-light.min.css",
+                  "count": 2,
+                  "bytes": 1712
+                },
+                {
+                  "path": "/js/user-posts.js",
+                  "count": 2,
+                  "bytes": 410
+                }
+              ]
+            },
+            "swAssets": {
+              "cacheVersion": "2026-12-17-2",
+              "required": [
+                "/index.html",
+                "/css/style.css",
+                "/js/app.js",
+                "/js/knowledge.js",
+                "/js/related.js",
+                "/js/data.js",
+                "/vendor/marked.min.js",
+                "/vendor/purify.min.js"
+              ],
+              "optionalCore": [
+                "/",
+                "/vendor/atom-one-light.min.css",
+                "/manifest.json",
+                "/icons/icon-192.png",
+                "/js/user-posts.js",
+                "/js/projects.js",
+                "/js/search-discovery.js"
+              ],
+              "optional": [
+                "/vendor/highlight.min.js",
+                "/js/courses.js",
+                "/js/course-notes.js",
+                "/js/note-slugs.js",
+                "/js/post-slugs.js",
+                "/js/editor.js",
+                "/js/papers.js",
+                "/js/tech-navigation.js",
+                "/js/learning-progress.js",
+                "/js/robot-kinematics.js",
+                "/js/robot-demo.js",
+                "/js/pid-simulation.js",
+                "/js/pid-demo.js",
+                "/js/oee-calculation.js",
+                "/js/oee-demo.js",
+                "/js/spc-calculation.js",
+                "/js/spc-demo.js",
+                "/js/kalman-calculation.js",
+                "/js/kalman-demo.js",
+                "/js/path-planning.js",
+                "/js/path-planning-demo.js",
+                "/js/motion-profile.js",
+                "/js/motion-profile-demo.js",
+                "/js/agv-scheduling.js",
+                "/js/agv-scheduling-demo.js",
+                "/js/hand-eye-calibration.js",
+                "/js/hand-eye-calibration-demo.js",
+                "/js/content-links.js",
+                "/js/knowledge-graph.js",
+                "/js/graph-demo.js",
+                "/data/content-links.json"
+              ],
+              "firstScreen": []
+            },
+            "tags": {
+              "cacheVersion": "2026-12-17-2"
+            }
+          }
+        ],
+        "reps": 2
+      }
+    }
+  }
+}

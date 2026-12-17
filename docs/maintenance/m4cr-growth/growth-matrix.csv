@@ -1,0 +1,6 @@
+scenario,label,target_posts,target_papers,posts,papers,first_screen_js_bytes,first_screen_js_budget_bytes,headroom_bytes,first_screen_js_delta_from_A,first_screen_all_critical_bytes,first_screen_all_critical_delta_from_A,first_screen_requests,runtime_js_requests,runtime_js_bytes,runtime_total_resource_bytes,search_cold_ms,search_warm_ms,search_cold_bytes,search_warm_bytes,post_direct_ms,post_direct_ok,sw_cache_entries,sw_cache_bytes,sw_offline_home_ok,sw_cache_version,sw_asset_count,audit_ok,budget_ok,probe_ok,iso
+A,正式基线,90,212,90,212,544319,640000,95681,0,760517,0,7,4,544319,751673,287,202,975755,0,361,True,46,2554480,True,2026-12-17-2,46,True,True,True,D:\workfunny\blog
+B,R7,102,242,102,242,549611,640000,90389,5292,765809,5292,7,4,549611,756965,287,205,1001456,0,332,True,46,2624641,True,2026-12-17-3,46,True,True,True,(isolated temp)
+C,R8,114,272,114,272,554867,640000,85133,10548,771065,10548,7,4,554867,762221,299,203,1027140,0,333,True,46,2703287,True,2026-12-17-3,46,True,True,True,(isolated temp)
+D,R12,162,392,162,392,575891,640000,64109,31572,792089,31572,7,4,575891,783245,297,203,1129877,0,364,True,46,3101394,True,2026-12-17-3,46,True,True,True,(isolated temp)
+E,中长期压力,300,1000,300,1000,636371,640000,3629,92052,852569,92052,7,4,636371,843725,345,204,1571294,0,371,True,46,5247654,True,2026-12-17-3,46,True,True,True,(isolated temp)

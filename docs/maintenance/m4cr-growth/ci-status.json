@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "phase": "M4CR",
+  "branch": "perf/content-growth-decoupling",
+  "status": "LOCAL_CI_GREEN_AWAITING_REMOTE_VERIFICATION",
+  "local": {
+    "aggregateGate": "M4A2_GATE_PASS (exit 0)",
+    "mode": "parallel 4 shards via ci_shard_gate.py run-shard + aggregate (same commands as .github/workflows/tests.yml)",
+    "registryCount": 112,
+    "shardCount": 4,
+    "pass": 112,
+    "fail": 0,
+    "blocked": [],
+    "skip": 0,
+    "verdict": "PASS",
+    "planDigest": null,
+    "shards": [
+      {
+        "shard_id": 0,
+        "shard_name": "shard-0",
+        "suite_count": 29,
+        "estimated_seconds": 406.2,
+        "wall_seconds": 431.491,
+        "status": "PASS",
+        "runner_verdict": "PASS",
+        "pass": 29,
+        "fail": 0,
+        "skip": 0,
+        "blocked_total": 0,
+        "test_wall_seconds": 424.791
+      },
+      {
+        "shard_id": 1,
+        "shard_name": "shard-1",
+        "suite_count": 28,
+        "estimated_seconds": 406.202,
+        "wall_seconds": 313.919,
+        "status": "PASS",
+        "runner_verdict": "PASS",
+        "pass": 28,
+        "fail": 0,
+        "skip": 0,
+        "blocked_total": 0,
+        "test_wall_seconds": 307.208
+      },
+      {
+        "shard_id": 2,
+        "shard_name": "shard-2",
+        "suite_count": 28,
+        "estimated_seconds": 406.203,
+        "wall_seconds": 370.636,
+        "status": "PASS",
+        "runner_verdict": "PASS",
+        "pass": 28,
+        "fail": 0,
+        "skip": 0,
+        "blocked_total": 0,
+        "test_wall_seconds": 363.89
+      },
+      {
+        "shard_id": 3,
+        "shard_name": "shard-3",
+        "suite_count": 27,
+        "estimated_seconds": 406.191,
+        "wall_seconds": 440.832,
+        "status": "PASS",
+        "runner_verdict": "PASS",
+        "pass": 27,
+        "fail": 0,
+        "skip": 0,
+        "blocked_total": 0,
+        "test_wall_seconds": 434.127
+      }
+    ],
+    "focused": {
+      "search-discovery": {
+        "shard": 0,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 73,
+        "pass": 73,
+        "fail": 0
+      },
+      "learning-progress": {
+        "shard": 0,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 96,
+        "pass": 96,
+        "fail": 0
+      },
+      "sw-upgrade": {
+        "shard": 1,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 25,
+        "pass": 25,
+        "fail": 0
+      },
+      "initial-load-performance": {
+        "shard": 1,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 49,
+        "pass": 49,
+        "fail": 0
+      },
+      "browser": {
+        "shard": 2,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 37,
+        "pass": 37,
+        "fail": 0
+      },
+      "search-ux": {
+        "shard": 2,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 30,
+        "pass": 30,
+        "fail": 0
+      },
+      "search-best-match": {
+        "shard": 2,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 47,
+        "pass": 47,
+        "fail": 0
+      },
+      "runtime-scalability": {
+        "shard": 2,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 61,
+        "pass": 61,
+        "fail": 0
+      },
+      "maintenance-governance": {
+        "shard": 2,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 78,
+        "pass": 78,
+        "fail": 0
+      },
+      "sw-consistency": {
+        "shard": 3,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 37,
+        "pass": 37,
+        "fail": 0
+      },
+      "learning-connections": {
+        "shard": 3,
+        "ok": true,
+        "exitCode": 0,
+        "assertions": 88,
+        "pass": 88,
+        "fail": 0
+      }
+    },
+    "logs": "docs/maintenance/m4cr-growth/tests/"
+  },
+  "remote": {}
+}
