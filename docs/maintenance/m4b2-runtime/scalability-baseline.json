@@ -1,0 +1,1014 @@
+{
+  "phase": "baseline",
+  "scales": {
+    "A": {
+      "scale": "A",
+      "stats": {
+        "posts": 90,
+        "papers": 212,
+        "materials": 74,
+        "courses": 45,
+        "notes": 14,
+        "graphNodes": 447,
+        "explicitEdges": 418,
+        "seriesEdges": 90,
+        "isolated": 171,
+        "longPostChars": 60184,
+        "totalBodyChars": 373249
+      },
+      "errors": [],
+      "loadMs": 613,
+      "loadSnapshot": {
+        "lcp": 320,
+        "fcp": 288,
+        "firstCardAt": 137.5,
+        "firstArticleAt": null,
+        "longTasks": 1,
+        "longTaskMax": 73,
+        "tbt": 23,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 137.60000000149012,
+          "load": 196.40000000223517,
+          "responseEnd": 9
+        },
+        "domNodes": 2570,
+        "appNodes": 2497,
+        "cards": 90,
+        "heap": {
+          "used": 2571771,
+          "total": 5281827
+        }
+      },
+      "metricsLoad": {
+        "TaskDuration": 0.19,
+        "TaskDurationMs": 192.29,
+        "ScriptDuration": 0.02,
+        "ScriptDurationMs": 19.28,
+        "LayoutDuration": 0.12,
+        "LayoutDurationMs": 118.01,
+        "RecalcStyleDuration": 0.01,
+        "RecalcStyleDurationMs": 10.39,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 43,
+        "JSHeapUsedSize": 2055376,
+        "JSHeapUsedSizeDelta": 1437596,
+        "JSHeapTotalSize": 4718592,
+        "JSHeapTotalSizeDelta": 3407872,
+        "Nodes": 6512,
+        "NodesDelta": 6504,
+        "JSEventListeners": 584,
+        "JSEventListenersDelta": 584,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "home": {
+        "renderMs": [
+          0.3999999985098839,
+          0.3999999985098839,
+          0.6999999992549419,
+          0.30000000074505806,
+          0.30000000074505806
+        ],
+        "domMs": [
+          3,
+          2.800000000745058,
+          2.5,
+          2.600000001490116,
+          2.399999998509884
+        ],
+        "layoutMs": [
+          7.600000001490116,
+          7.300000000745058,
+          6.599999997764826,
+          7.399999998509884,
+          7.100000001490116
+        ],
+        "cards": 90,
+        "domNodes": 1941,
+        "appNodes": 1868,
+        "htmlChars": 148817,
+        "scrollHeight": 10499
+      },
+      "search": {
+        "SLAM": {
+          "computeMs": [
+            6.699999999254942,
+            2.699999999254942,
+            2.899999998509884,
+            2.300000000745058,
+            2.5
+          ],
+          "htmlMs": [
+            3.400000002235174,
+            2.5,
+            2.699999999254942
+          ],
+          "domMs": 3.599999997764826,
+          "counts": {
+            "total": 106,
+            "post": 76,
+            "course": 5,
+            "paper": 25,
+            "material": 0,
+            "discovery": 1
+          },
+          "topIds": [
+            "syn-post-0086",
+            "syn-post-0008",
+            "syn-post-0012",
+            "syn-post-0019",
+            "syn-post-0031"
+          ],
+          "domNodes": 306,
+          "htmlChars": 19984
+        },
+        "机器人 控制": {
+          "computeMs": [
+            3.100000001490116,
+            2.699999999254942,
+            2.600000001490116,
+            2.199999999254942,
+            2.800000000745058
+          ],
+          "htmlMs": [
+            2.399999998509884,
+            2.400000002235174,
+            2.2999999970197678
+          ],
+          "domMs": 2.800000000745058,
+          "counts": {
+            "total": 77,
+            "post": 70,
+            "course": 0,
+            "paper": 7,
+            "material": 0,
+            "discovery": 5
+          },
+          "topIds": [
+            "syn-post-0044",
+            "syn-post-0060",
+            "syn-post-0068",
+            "syn-post-0000",
+            "syn-post-0001"
+          ],
+          "domNodes": 239,
+          "htmlChars": 15851
+        },
+        "合成压力测试": {
+          "computeMs": [
+            0.8000000007450581,
+            0.8000000007450581,
+            0.8000000007450581,
+            0.6999999992549419,
+            0.6999999992549419
+          ],
+          "htmlMs": [
+            1,
+            0.8999999985098839,
+            1.1000000014901161
+          ],
+          "domMs": 1.199999999254942,
+          "counts": {
+            "total": 90,
+            "post": 90,
+            "course": 0,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0001",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0004"
+          ],
+          "domNodes": 137,
+          "htmlChars": 8267
+        },
+        "Kalman": {
+          "computeMs": [
+            1.1000000014901161,
+            1.199999999254942,
+            1.199999999254942,
+            1.300000000745058,
+            1.1000000014901161
+          ],
+          "htmlMs": [
+            1.199999999254942,
+            1.3999999985098839,
+            1.300000000745058
+          ],
+          "domMs": 1.3999999985098839,
+          "counts": {
+            "total": 47,
+            "post": 43,
+            "course": 4,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0016",
+            "syn-post-0046",
+            "syn-post-0065",
+            "syn-post-0075"
+          ],
+          "domNodes": 214,
+          "htmlChars": 13374
+        },
+        "重复关键词": {
+          "computeMs": [
+            1.6000000014901161,
+            1.5,
+            1.5999999977648258,
+            1.699999999254942,
+            1.300000000745058
+          ],
+          "htmlMs": [
+            1.800000000745058,
+            1.6000000014901161,
+            1.699999999254942
+          ],
+          "domMs": 2.300000000745058,
+          "counts": {
+            "total": 118,
+            "post": 90,
+            "course": 14,
+            "paper": 14,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0006",
+            "syn-post-0007"
+          ],
+          "domNodes": 265,
+          "htmlChars": 18530
+        }
+      },
+      "techNav": {
+        "buildMs": [
+          0.8000000007450581,
+          0.4000000022351742,
+          0.3999999985098839,
+          0.30000000074505806,
+          0.3999999985098839
+        ],
+        "renderMs": 0.30000000074505806,
+        "htmlChars": 7438,
+        "series": 8,
+        "routes": 3
+      },
+      "graphRouteMs": 179.6,
+      "graph": {
+        "perf": {
+          "modelMs": 111,
+          "layoutMs": 0,
+          "nodes": 447,
+          "edges": 1870,
+          "visibleEdges": 508,
+          "loadMs": 145
+        },
+        "domNodes": 4175,
+        "selectMs": 6.4,
+        "oneHopMs": 1.3,
+        "filterMs": 2.1,
+        "searchMs": 5.6,
+        "zoomMs": 18.3,
+        "listMs": 15.6,
+        "listCount": 447
+      },
+      "knowledgeSeed": {
+        "ok": true,
+        "counts": {
+          "fav": 12,
+          "later": 0,
+          "reading": 0,
+          "done": 0,
+          "history": 30
+        }
+      },
+      "knowledgeRouteMs": 26.7,
+      "knowledge": {
+        "appNodes": 255,
+        "textLen": 1990
+      },
+      "postSwitch": {
+        "longPostMs": 139.3,
+        "secondPostMs": 23.9,
+        "backLongMs": 43.2
+      },
+      "postDom": {
+        "domNodes": 3479,
+        "tocLinks": 317,
+        "bodyChars": 53235
+      },
+      "metricsEnd": {
+        "TaskDuration": 1.22,
+        "TaskDurationMs": 1218.96,
+        "ScriptDuration": 0.1,
+        "ScriptDurationMs": 98.45,
+        "LayoutDuration": 0.42,
+        "LayoutDurationMs": 418.49,
+        "RecalcStyleDuration": 0.06,
+        "RecalcStyleDurationMs": 57.75,
+        "LayoutCount": 67,
+        "RecalcStyleCount": 276,
+        "JSHeapUsedSize": 13237844,
+        "JSHeapUsedSizeDelta": 12620064,
+        "JSHeapTotalSize": 39723008,
+        "JSHeapTotalSizeDelta": 38412288,
+        "Nodes": 26359,
+        "NodesDelta": 26351,
+        "JSEventListeners": 2135,
+        "JSEventListenersDelta": 2135,
+        "Documents": 7,
+        "DocumentsDelta": 5
+      },
+      "longTasks": 7
+    },
+    "B": {
+      "scale": "B",
+      "stats": {
+        "posts": 300,
+        "papers": 1000,
+        "materials": 129,
+        "courses": 45,
+        "notes": 14,
+        "graphNodes": 1500,
+        "explicitEdges": 1224,
+        "seriesEdges": 300,
+        "isolated": 699,
+        "longPostChars": 60184,
+        "totalBodyChars": 1108061
+      },
+      "errors": [],
+      "loadMs": 602,
+      "loadSnapshot": {
+        "lcp": 200,
+        "fcp": 100,
+        "firstCardAt": 108.6,
+        "firstArticleAt": null,
+        "longTasks": 1,
+        "longTaskMax": 94,
+        "tbt": 44,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 108.70000000298023,
+          "load": 182.10000000149012,
+          "responseEnd": 5.300000000745058
+        },
+        "domNodes": 8413,
+        "appNodes": 8340,
+        "cards": 300,
+        "heap": {
+          "used": 2883080,
+          "total": 6402300
+        }
+      },
+      "metricsLoad": {
+        "TaskDuration": 0.23,
+        "TaskDurationMs": 233.78,
+        "ScriptDuration": 0.03,
+        "ScriptDurationMs": 34.66,
+        "LayoutDuration": 0.13,
+        "LayoutDurationMs": 131.43,
+        "RecalcStyleDuration": 0.02,
+        "RecalcStyleDurationMs": 15.36,
+        "LayoutCount": 5,
+        "RecalcStyleCount": 41,
+        "JSHeapUsedSize": 2296644,
+        "JSHeapUsedSizeDelta": 1679788,
+        "JSHeapTotalSize": 5767168,
+        "JSHeapTotalSizeDelta": 4456448,
+        "Nodes": 18738,
+        "NodesDelta": 18730,
+        "JSEventListeners": 1807,
+        "JSEventListenersDelta": 1807,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "home": {
+        "renderMs": [
+          1.1000000014901161,
+          1.300000000745058,
+          1.4000000022351742,
+          0.8999999985098839,
+          1.0999999977648258
+        ],
+        "domMs": [
+          9.800000000745058,
+          9.399999998509884,
+          11.800000000745058,
+          10.699999999254942,
+          8.699999999254942
+        ],
+        "layoutMs": [
+          23.399999998509884,
+          28.199999999254942,
+          28.5,
+          24.200000002980232,
+          22.300000000745058
+        ],
+        "cards": 300,
+        "domNodes": 6314,
+        "appNodes": 6241,
+        "htmlChars": 497452,
+        "scrollHeight": 33778
+      },
+      "search": {
+        "SLAM": {
+          "computeMs": [
+            15.199999999254942,
+            8.700000002980232,
+            8.699999999254942,
+            7.099999997764826,
+            7.300000000745058
+          ],
+          "htmlMs": [
+            8,
+            7,
+            7.400000002235174
+          ],
+          "domMs": 10.099999997764826,
+          "counts": {
+            "total": 370,
+            "post": 248,
+            "course": 5,
+            "paper": 117,
+            "material": 0,
+            "discovery": 1
+          },
+          "topIds": [
+            "syn-post-0086",
+            "syn-post-0136",
+            "syn-post-0157",
+            "syn-post-0184",
+            "syn-post-0196"
+          ],
+          "domNodes": 319,
+          "htmlChars": 20438
+        },
+        "机器人 控制": {
+          "computeMs": [
+            7.699999999254942,
+            7.800000000745058,
+            7.399999998509884,
+            6.600000001490116,
+            7.099999997764826
+          ],
+          "htmlMs": [
+            7.200000002980232,
+            6.699999999254942,
+            8.5
+          ],
+          "domMs": 11.399999998509884,
+          "counts": {
+            "total": 262,
+            "post": 226,
+            "course": 0,
+            "paper": 36,
+            "material": 0,
+            "discovery": 5
+          },
+          "topIds": [
+            "syn-post-0044",
+            "syn-post-0060",
+            "syn-post-0068",
+            "syn-post-0119",
+            "syn-post-0171"
+          ],
+          "domNodes": 248,
+          "htmlChars": 16141
+        },
+        "合成压力测试": {
+          "computeMs": [
+            2.800000000745058,
+            2.800000000745058,
+            2.5,
+            2.699999999254942,
+            2.5
+          ],
+          "htmlMs": [
+            2.800000000745058,
+            3.699999999254942,
+            2.699999999254942
+          ],
+          "domMs": 2.800000000745058,
+          "counts": {
+            "total": 300,
+            "post": 300,
+            "course": 0,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0001",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0004"
+          ],
+          "domNodes": 137,
+          "htmlChars": 8270
+        },
+        "Kalman": {
+          "computeMs": [
+            3.600000001490116,
+            3.5,
+            3.399999998509884,
+            4.100000001490116,
+            3.7999999970197678
+          ],
+          "htmlMs": [
+            3.600000001490116,
+            3.800000000745058,
+            3.800000000745058
+          ],
+          "domMs": 4.5,
+          "counts": {
+            "total": 154,
+            "post": 150,
+            "course": 4,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0016",
+            "syn-post-0046",
+            "syn-post-0065",
+            "syn-post-0075"
+          ],
+          "domNodes": 213,
+          "htmlChars": 13330
+        },
+        "重复关键词": {
+          "computeMs": [
+            4.5,
+            4.5,
+            5.400000002235174,
+            4.799999997019768,
+            5
+          ],
+          "htmlMs": [
+            5,
+            5.200000002980232,
+            4.699999999254942
+          ],
+          "domMs": 5,
+          "counts": {
+            "total": 378,
+            "post": 300,
+            "course": 14,
+            "paper": 64,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0006",
+            "syn-post-0007"
+          ],
+          "domNodes": 265,
+          "htmlChars": 18536
+        }
+      },
+      "techNav": {
+        "buildMs": [
+          1.800000000745058,
+          1,
+          1,
+          1.1000000014901161,
+          1.0999999977648258
+        ],
+        "renderMs": 0.4000000022351742,
+        "htmlChars": 7444,
+        "series": 8,
+        "routes": 3
+      },
+      "graphRouteMs": 1137.7,
+      "graph": {
+        "perf": {
+          "modelMs": 1016,
+          "layoutMs": 1,
+          "nodes": 1500,
+          "edges": 7767,
+          "visibleEdges": 1524,
+          "loadMs": 1070
+        },
+        "domNodes": 13578,
+        "selectMs": 21.8,
+        "oneHopMs": 3.3,
+        "filterMs": 5.6,
+        "searchMs": 19.8,
+        "zoomMs": 23.9,
+        "listMs": 31.9,
+        "listCount": 1500
+      },
+      "knowledgeSeed": {
+        "ok": true,
+        "counts": {
+          "fav": 12,
+          "later": 0,
+          "reading": 0,
+          "done": 0,
+          "history": 30
+        }
+      },
+      "knowledgeRouteMs": 58.3,
+      "knowledge": {
+        "appNodes": 255,
+        "textLen": 1990
+      },
+      "postSwitch": {
+        "longPostMs": 285.3,
+        "secondPostMs": 66.6,
+        "backLongMs": 104.5
+      },
+      "postDom": {
+        "domNodes": 3708,
+        "tocLinks": 317,
+        "bodyChars": 53235
+      },
+      "metricsEnd": {
+        "TaskDuration": 3.4,
+        "TaskDurationMs": 3404.55,
+        "ScriptDuration": 0.37,
+        "ScriptDurationMs": 368.18,
+        "LayoutDuration": 0.7,
+        "LayoutDurationMs": 704.69,
+        "RecalcStyleDuration": 0.14,
+        "RecalcStyleDurationMs": 144.04,
+        "LayoutCount": 67,
+        "RecalcStyleCount": 273,
+        "JSHeapUsedSize": 39688720,
+        "JSHeapUsedSizeDelta": 39071864,
+        "JSHeapTotalSize": 89268224,
+        "JSHeapTotalSizeDelta": 87957504,
+        "Nodes": 69333,
+        "NodesDelta": 69325,
+        "JSEventListeners": 8472,
+        "JSEventListenersDelta": 8472,
+        "Documents": 12,
+        "DocumentsDelta": 10
+      },
+      "longTasks": 10
+    },
+    "C": {
+      "scale": "C",
+      "stats": {
+        "posts": 500,
+        "papers": 2000,
+        "materials": 429,
+        "courses": 45,
+        "notes": 14,
+        "graphNodes": 3000,
+        "explicitEdges": 2046,
+        "seriesEdges": 500,
+        "isolated": 1648,
+        "longPostChars": 60184,
+        "totalBodyChars": 1809391
+      },
+      "errors": [],
+      "loadMs": 615,
+      "loadSnapshot": {
+        "lcp": 236,
+        "fcp": 108,
+        "firstCardAt": 118.5,
+        "firstArticleAt": null,
+        "longTasks": 2,
+        "longTaskMax": 118,
+        "tbt": 69,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 118.69999999925494,
+          "load": 209.10000000149012,
+          "responseEnd": 5.399999998509884
+        },
+        "domNodes": 13928,
+        "appNodes": 13855,
+        "cards": 500,
+        "heap": {
+          "used": 3586971,
+          "total": 9619575
+        }
+      },
+      "metricsLoad": {
+        "TaskDuration": 0.3,
+        "TaskDurationMs": 296.26,
+        "ScriptDuration": 0.05,
+        "ScriptDurationMs": 54.71,
+        "LayoutDuration": 0.15,
+        "LayoutDurationMs": 152.72,
+        "RecalcStyleDuration": 0.02,
+        "RecalcStyleDurationMs": 20.39,
+        "LayoutCount": 4,
+        "RecalcStyleCount": 36,
+        "JSHeapUsedSize": 2928988,
+        "JSHeapUsedSizeDelta": 2312132,
+        "JSHeapTotalSize": 8912896,
+        "JSHeapTotalSizeDelta": 7602176,
+        "Nodes": 30968,
+        "NodesDelta": 30960,
+        "JSEventListeners": 2922,
+        "JSEventListenersDelta": 2922,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "home": {
+        "renderMs": [
+          1.6000000014901161,
+          2.800000000745058,
+          1.5,
+          1.5,
+          1.800000000745058
+        ],
+        "domMs": [
+          16,
+          18,
+          14.899999998509884,
+          14.300000000745058,
+          13.699999999254942
+        ],
+        "layoutMs": [
+          50,
+          47.5,
+          35.69999999925494,
+          36.399999998509884,
+          37.600000001490116
+        ],
+        "cards": 500,
+        "domNodes": 10429,
+        "appNodes": 10356,
+        "htmlChars": 825729,
+        "scrollHeight": 56282
+      },
+      "search": {
+        "SLAM": {
+          "computeMs": [
+            23.5,
+            14.100000001490116,
+            14.399999998509884,
+            19.700000002980232,
+            12.799999997019768
+          ],
+          "htmlMs": [
+            13.700000002980232,
+            12.299999997019768,
+            12.700000002980232
+          ],
+          "domMs": 16.5,
+          "counts": {
+            "total": 652,
+            "post": 413,
+            "course": 5,
+            "paper": 234,
+            "material": 0,
+            "discovery": 1
+          },
+          "topIds": [
+            "syn-post-0086",
+            "syn-post-0136",
+            "syn-post-0157",
+            "syn-post-0184",
+            "syn-post-0196"
+          ],
+          "domNodes": 321,
+          "htmlChars": 20505
+        },
+        "机器人 控制": {
+          "computeMs": [
+            14.300000000745058,
+            12.899999998509884,
+            11.600000001490116,
+            12,
+            12.699999999254942
+          ],
+          "htmlMs": [
+            12.5,
+            13.5,
+            13.900000002235174
+          ],
+          "domMs": 13.799999997019768,
+          "counts": {
+            "total": 436,
+            "post": 366,
+            "course": 0,
+            "paper": 70,
+            "material": 0,
+            "discovery": 5
+          },
+          "topIds": [
+            "syn-post-0044",
+            "syn-post-0060",
+            "syn-post-0068",
+            "syn-post-0119",
+            "syn-post-0171"
+          ],
+          "domNodes": 248,
+          "htmlChars": 16140
+        },
+        "合成压力测试": {
+          "computeMs": [
+            6.400000002235174,
+            5.300000000745058,
+            5.399999998509884,
+            5.100000001490116,
+            5
+          ],
+          "htmlMs": [
+            5.199999999254942,
+            5.600000001490116,
+            5.800000000745058
+          ],
+          "domMs": 5.899999998509884,
+          "counts": {
+            "total": 500,
+            "post": 500,
+            "course": 0,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0001",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0004"
+          ],
+          "domNodes": 137,
+          "htmlChars": 8270
+        },
+        "Kalman": {
+          "computeMs": [
+            7.900000002235174,
+            8.099999997764826,
+            6.800000000745058,
+            6.800000000745058,
+            6.399999998509884
+          ],
+          "htmlMs": [
+            6.699999999254942,
+            8.400000002235174,
+            7.199999999254942
+          ],
+          "domMs": 7.199999999254942,
+          "counts": {
+            "total": 250,
+            "post": 246,
+            "course": 4,
+            "paper": 0,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0016",
+            "syn-post-0046",
+            "syn-post-0065",
+            "syn-post-0075"
+          ],
+          "domNodes": 213,
+          "htmlChars": 13332
+        },
+        "重复关键词": {
+          "computeMs": [
+            8.599999997764826,
+            8.600000001490116,
+            9.699999999254942,
+            8.699999999254942,
+            9.100000001490116
+          ],
+          "htmlMs": [
+            8.800000000745058,
+            9.899999998509884,
+            9.100000001490116
+          ],
+          "domMs": 9.300000000745058,
+          "counts": {
+            "total": 643,
+            "post": 500,
+            "course": 14,
+            "paper": 129,
+            "material": 0,
+            "discovery": 0
+          },
+          "topIds": [
+            "syn-post-0000",
+            "syn-post-0002",
+            "syn-post-0003",
+            "syn-post-0006",
+            "syn-post-0007"
+          ],
+          "domNodes": 265,
+          "htmlChars": 18538
+        }
+      },
+      "techNav": {
+        "buildMs": [
+          3,
+          1.9000000022351742,
+          1.8999999985098839,
+          1.9000000022351742,
+          1.7999999970197678
+        ],
+        "renderMs": 0.30000000074505806,
+        "htmlChars": 7450,
+        "series": 8,
+        "routes": 3
+      },
+      "graphRouteMs": 5477.1,
+      "graph": {
+        "perf": {
+          "modelMs": 5217,
+          "layoutMs": 2,
+          "nodes": 3000,
+          "edges": 15996,
+          "visibleEdges": 2546,
+          "loadMs": 5333
+        },
+        "domNodes": 26122,
+        "selectMs": 100.4,
+        "oneHopMs": 10.8,
+        "filterMs": 21.3,
+        "searchMs": 84.4,
+        "zoomMs": 74.5,
+        "listMs": 110.4,
+        "listCount": 3000
+      },
+      "knowledgeSeed": {
+        "ok": true,
+        "counts": {
+          "fav": 12,
+          "later": 0,
+          "reading": 0,
+          "done": 0,
+          "history": 30
+        }
+      },
+      "knowledgeRouteMs": 425.2,
+      "knowledge": {
+        "appNodes": 255,
+        "textLen": 1990
+      },
+      "postSwitch": {
+        "longPostMs": 333,
+        "secondPostMs": 79.1,
+        "backLongMs": 135.3
+      },
+      "postDom": {
+        "domNodes": 3936,
+        "tocLinks": 317,
+        "bodyChars": 53235
+      },
+      "metricsEnd": {
+        "TaskDuration": 12.54,
+        "TaskDurationMs": 12537.73,
+        "ScriptDuration": 3.39,
+        "ScriptDurationMs": 3391.47,
+        "LayoutDuration": 1.19,
+        "LayoutDurationMs": 1191.06,
+        "RecalcStyleDuration": 0.3,
+        "RecalcStyleDurationMs": 302.72,
+        "LayoutCount": 82,
+        "RecalcStyleCount": 250,
+        "JSHeapUsedSize": 38916540,
+        "JSHeapUsedSizeDelta": 38299684,
+        "JSHeapTotalSize": 104734720,
+        "JSHeapTotalSizeDelta": 103424000,
+        "Nodes": 172886,
+        "NodesDelta": 172878,
+        "JSEventListeners": 27716,
+        "JSEventListenersDelta": 27716,
+        "Documents": 13,
+        "DocumentsDelta": 11
+      },
+      "longTasks": 31
+    }
+  },
+  "meta": {
+    "phase": "baseline",
+    "startedAt": "2026-12-17T01:32:11.158Z",
+    "browser": "158.0.8127.108",
+    "channel": "chrome",
+    "node": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64",
+    "root": "D:\\workfunny\\blog",
+    "serviceWorkers": "blocked",
+    "viewport": "1440x900"
+  },
+  "finishedAt": "2026-12-17T01:32:32.366Z"
+}

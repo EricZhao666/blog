@@ -1,0 +1,5320 @@
+{
+  "phase": "optimized",
+  "repeat": 5,
+  "scenarios": {
+    "home": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 540,
+          "min": 527,
+          "max": 547,
+          "spread": 20,
+          "spreadPct": 3.7
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 18.84,
+          "min": 18.76,
+          "max": 19.04,
+          "spread": 0.28,
+          "spreadPct": 1.49
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 134.54,
+          "min": 133.8,
+          "max": 136.33,
+          "spread": 2.53,
+          "spreadPct": 1.88
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 8.82,
+          "min": 8.53,
+          "max": 9.41,
+          "spread": 0.88,
+          "spreadPct": 9.98
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 198.97,
+          "min": 196.01,
+          "max": 204.71,
+          "spread": 8.7,
+          "spreadPct": 4.37
+        },
+        "tbt": {
+          "n": 5,
+          "median": 2,
+          "min": 2,
+          "max": 7,
+          "spread": 5,
+          "spreadPct": 250
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 52,
+          "min": 52,
+          "max": 57,
+          "spread": 5,
+          "spreadPct": 9.62
+        },
+        "lcp": {
+          "n": 5,
+          "median": 188,
+          "min": 184,
+          "max": 284,
+          "spread": 100,
+          "spreadPct": 53.19
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 2498,
+          "min": 2498,
+          "max": 2498,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "renderHomeMs": {
+            "n": 25,
+            "median": 0.1,
+            "min": 0,
+            "max": 0.5,
+            "spread": 0.5,
+            "spreadPct": 500
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "home",
+          "wallMs": 547,
+          "metrics": {
+            "TaskDuration": 0.2,
+            "TaskDurationMs": 204.71,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 18.85,
+            "LayoutDuration": 0.13,
+            "LayoutDurationMs": 133.8,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 8.96,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 45,
+            "JSHeapUsedSize": 3025032,
+            "JSHeapUsedSizeDelta": 2406636,
+            "JSHeapTotalSize": 6139904,
+            "JSHeapTotalSizeDelta": 4829184,
+            "Nodes": 6368,
+            "NodesDelta": 6360,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 284,
+            "fcp": 192,
+            "firstCardAt": 98,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 57,
+            "tbt": 7,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 98,
+              "load": 123.69999999552965,
+              "responseEnd": 7.199999995529652
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3636051,
+              "total": 6713447
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.29999999701976776,
+              0.10000000149011612,
+              0.10000000149011612,
+              0.5,
+              0.10000000149011612
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 538,
+          "metrics": {
+            "TaskDuration": 0.2,
+            "TaskDurationMs": 196.01,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 18.76,
+            "LayoutDuration": 0.13,
+            "LayoutDurationMs": 134.33,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 8.73,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 47,
+            "JSHeapUsedSize": 2916028,
+            "JSHeapUsedSizeDelta": 2299172,
+            "JSHeapTotalSize": 5877760,
+            "JSHeapTotalSizeDelta": 4567040,
+            "Nodes": 5648,
+            "NodesDelta": 5640,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 184,
+            "fcp": 92,
+            "firstCardAt": 91.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 91.39999999850988,
+              "load": 117.20000000298023,
+              "responseEnd": 3.899999998509884
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3522758,
+              "total": 6446058
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.20000000298023224,
+              0.09999999403953552,
+              0.10000000149011612,
+              0.3999999985098839,
+              0.10000000149011612
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 540,
+          "metrics": {
+            "TaskDuration": 0.2,
+            "TaskDurationMs": 198.97,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 18.78,
+            "LayoutDuration": 0.14,
+            "LayoutDurationMs": 136.33,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 8.82,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 47,
+            "JSHeapUsedSize": 2918140,
+            "JSHeapUsedSizeDelta": 2301284,
+            "JSHeapTotalSize": 5877760,
+            "JSHeapTotalSizeDelta": 4567040,
+            "Nodes": 5648,
+            "NodesDelta": 5640,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 188,
+            "fcp": 92,
+            "firstCardAt": 92.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 53,
+            "tbt": 3,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 92.39999999850988,
+              "load": 118.39999999850988,
+              "responseEnd": 3.399999998509884
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3524870,
+              "total": 6446058
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.20000000298023224,
+              0.19999999552965164,
+              0.10000000149011612,
+              0.29999999701976776,
+              0.10000000149011612
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 527,
+          "metrics": {
+            "TaskDuration": 0.2,
+            "TaskDurationMs": 199.18,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 19.04,
+            "LayoutDuration": 0.13,
+            "LayoutDurationMs": 134.75,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 9.41,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 48,
+            "JSHeapUsedSize": 2945560,
+            "JSHeapUsedSizeDelta": 2328704,
+            "JSHeapTotalSize": 5877760,
+            "JSHeapTotalSizeDelta": 4567040,
+            "Nodes": 5648,
+            "NodesDelta": 5640,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 184,
+            "fcp": 92,
+            "firstCardAt": 91.9,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 91.89999999850988,
+              "load": 118,
+              "responseEnd": 2.6999999955296516
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3552114,
+              "total": 6446058
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.10000000149011612,
+              0.20000000298023224,
+              0.10000000149011612,
+              0.5,
+              0
+            ]
+          },
+          "errors": []
+        },
+        {
+          "scenario": "home",
+          "wallMs": 542,
+          "metrics": {
+            "TaskDuration": 0.2,
+            "TaskDurationMs": 196.53,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 18.84,
+            "LayoutDuration": 0.13,
+            "LayoutDurationMs": 134.54,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 8.53,
+            "LayoutCount": 6,
+            "RecalcStyleCount": 49,
+            "JSHeapUsedSize": 2945788,
+            "JSHeapUsedSizeDelta": 2328932,
+            "JSHeapTotalSize": 5877760,
+            "JSHeapTotalSizeDelta": 4567040,
+            "Nodes": 5648,
+            "NodesDelta": 5640,
+            "JSEventListeners": 512,
+            "JSEventListenersDelta": 512,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 188,
+            "fcp": 92,
+            "firstCardAt": 93.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.1089,
+            "nav": {
+              "dcl": 93.39999999850988,
+              "load": 119.79999999701977,
+              "responseEnd": 4.100000001490116
+            },
+            "domNodes": 2498,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3552518,
+              "total": 6446058
+            }
+          },
+          "extra": {
+            "renderHome": [
+              0.19999999552965164,
+              0.10000000149011612,
+              0.10000000149011612,
+              0.3999999985098839,
+              0
+            ]
+          },
+          "errors": []
+        }
+      ]
+    },
+    "search": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1087,
+          "min": 1073,
+          "max": 1102,
+          "spread": 29,
+          "spreadPct": 2.67
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 32.91,
+          "min": 32.22,
+          "max": 33.76,
+          "spread": 1.54,
+          "spreadPct": 4.68
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 203.25,
+          "min": 200.4,
+          "max": 206.92,
+          "spread": 6.52,
+          "spreadPct": 3.21
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 11.5,
+          "min": 10.99,
+          "max": 11.97,
+          "spread": 0.98,
+          "spreadPct": 8.52
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 374.76,
+          "min": 363.01,
+          "max": 378.44,
+          "spread": 15.43,
+          "spreadPct": 4.12
+        },
+        "tbt": {
+          "n": 5,
+          "median": 20,
+          "min": 0,
+          "max": 23,
+          "spread": 23,
+          "spreadPct": 115
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 69,
+          "min": 50,
+          "max": 70,
+          "spread": 20,
+          "spreadPct": 28.99
+        },
+        "lcp": {
+          "n": 5,
+          "median": 864,
+          "min": 844,
+          "max": 880,
+          "spread": 36,
+          "spreadPct": 4.17
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 488,
+          "min": 488,
+          "max": 488,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "inputToResultsMs": {
+            "n": 5,
+            "median": 278,
+            "min": 268,
+            "max": 295,
+            "spread": 27,
+            "spreadPct": 9.71
+          },
+          "queries": {
+            "SLAM": {
+              "computeMs": {
+                "n": 25,
+                "median": 1.6,
+                "min": 1.3,
+                "max": 2.2,
+                "spread": 0.9,
+                "spreadPct": 56.25
+              },
+              "computeColdMs": {
+                "n": 25,
+                "median": 1.6,
+                "min": 1.3,
+                "max": 2.2,
+                "spread": 0.9,
+                "spreadPct": 56.25
+              },
+              "computeWarmMs": {
+                "n": 25,
+                "median": 0.2,
+                "min": 0.1,
+                "max": 0.3,
+                "spread": 0.2,
+                "spreadPct": 100
+              },
+              "htmlMs": {
+                "n": 15,
+                "median": 1.7,
+                "min": 1.5,
+                "max": 2.1,
+                "spread": 0.6,
+                "spreadPct": 35.29
+              },
+              "htmlColdMs": {
+                "n": 15,
+                "median": 1.7,
+                "min": 1.5,
+                "max": 2.1,
+                "spread": 0.6,
+                "spreadPct": 35.29
+              },
+              "htmlWarmMs": {
+                "n": 15,
+                "median": 0.3,
+                "min": 0.2,
+                "max": 0.5,
+                "spread": 0.3,
+                "spreadPct": 100
+              },
+              "counts": {
+                "total": 26,
+                "post": 12,
+                "course": 3,
+                "paper": 11,
+                "material": 0,
+                "discovery": 1
+              },
+              "topIds": [
+                "slam-overview-filtering-to-graph",
+                "orb-slam3-vins-mono-visual-inertial",
+                "droid-slam-to-vggt-slam-learned-3d",
+                "visual-slam-frontend",
+                "deep-learning-in-slam"
+              ]
+            },
+            "机器人 控制": {
+              "computeMs": {
+                "n": 25,
+                "median": 2.2,
+                "min": 1.9,
+                "max": 3,
+                "spread": 1.1,
+                "spreadPct": 50
+              },
+              "computeColdMs": {
+                "n": 25,
+                "median": 2.2,
+                "min": 1.9,
+                "max": 3,
+                "spread": 1.1,
+                "spreadPct": 50
+              },
+              "computeWarmMs": {
+                "n": 25,
+                "median": 0.1,
+                "min": 0,
+                "max": 0.3,
+                "spread": 0.3,
+                "spreadPct": 300
+              },
+              "htmlMs": {
+                "n": 15,
+                "median": 2.2,
+                "min": 1.9,
+                "max": 2.4,
+                "spread": 0.5,
+                "spreadPct": 22.73
+              },
+              "htmlColdMs": {
+                "n": 15,
+                "median": 2.2,
+                "min": 1.9,
+                "max": 2.4,
+                "spread": 0.5,
+                "spreadPct": 22.73
+              },
+              "htmlWarmMs": {
+                "n": 15,
+                "median": 0.3,
+                "min": 0.2,
+                "max": 0.6,
+                "spread": 0.4,
+                "spreadPct": 133.33
+              },
+              "counts": {
+                "total": 75,
+                "post": 66,
+                "course": 8,
+                "paper": 1,
+                "material": 0,
+                "discovery": 5
+              },
+              "topIds": [
+                "robot-motion-planning-control-panorama",
+                "robot-motion-planning-control-case",
+                "robot-joint-servo-disturbance-compensation",
+                "robotics-embodied-ai-panorama",
+                "rl-robot-control"
+              ]
+            },
+            "VLA": {
+              "computeMs": {
+                "n": 25,
+                "median": 1.6,
+                "min": 1.3,
+                "max": 1.9,
+                "spread": 0.6,
+                "spreadPct": 37.5
+              },
+              "computeColdMs": {
+                "n": 25,
+                "median": 1.6,
+                "min": 1.3,
+                "max": 1.9,
+                "spread": 0.6,
+                "spreadPct": 37.5
+              },
+              "computeWarmMs": {
+                "n": 25,
+                "median": 0.1,
+                "min": 0.1,
+                "max": 0.2,
+                "spread": 0.1,
+                "spreadPct": 100
+              },
+              "htmlMs": {
+                "n": 15,
+                "median": 1.6,
+                "min": 1.5,
+                "max": 1.8,
+                "spread": 0.3,
+                "spreadPct": 18.75
+              },
+              "htmlColdMs": {
+                "n": 15,
+                "median": 1.6,
+                "min": 1.5,
+                "max": 1.8,
+                "spread": 0.3,
+                "spreadPct": 18.75
+              },
+              "htmlWarmMs": {
+                "n": 15,
+                "median": 0.3,
+                "min": 0.2,
+                "max": 0.4,
+                "spread": 0.2,
+                "spreadPct": 66.67
+              },
+              "counts": {
+                "total": 37,
+                "post": 24,
+                "course": 0,
+                "paper": 13,
+                "material": 0,
+                "discovery": 3
+              },
+              "topIds": [
+                "vla-evolution-rt1-to-pi07",
+                "vla-model-intro",
+                "vla-industrial-challenges",
+                "vla-pretraining-posttraining-finetuning",
+                "vla-architecture-vision-llm-action-head"
+              ]
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "search",
+          "wallMs": 1102,
+          "metrics": {
+            "TaskDuration": 0.36,
+            "TaskDurationMs": 363.01,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 32.22,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 201.08,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 10.99,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 81,
+            "JSHeapUsedSize": 9204956,
+            "JSHeapUsedSizeDelta": 8588100,
+            "JSHeapTotalSize": 16654336,
+            "JSHeapTotalSizeDelta": 15343616,
+            "Nodes": 6465,
+            "NodesDelta": 6457,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 880,
+            "fcp": 100,
+            "firstCardAt": 103.4,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 50,
+            "tbt": 0,
+            "cls": 0.1179,
+            "nav": {
+              "dcl": 103.5,
+              "load": 129.80000000447035,
+              "responseEnd": 6.399999998509884
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 10480689,
+              "total": 17890873
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 295,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2,
+                  1.6000000014901161,
+                  1.5,
+                  1.5999999940395355,
+                  1.6000000014901161
+                ],
+                "computeColdMs": [
+                  2,
+                  1.6000000014901161,
+                  1.5,
+                  1.5999999940395355,
+                  1.6000000014901161
+                ],
+                "computeWarmMs": [
+                  0.30000000447034836,
+                  0.09999999403953552,
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  1.6999999955296516,
+                  1.7000000029802322,
+                  1.6999999955296516
+                ],
+                "htmlColdMs": [
+                  1.6999999955296516,
+                  1.7000000029802322,
+                  1.6999999955296516
+                ],
+                "htmlWarmMs": [
+                  0.30000000447034836,
+                  0.29999999701976776,
+                  0.30000000447034836
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  2.7999999970197678,
+                  2.2999999970197678,
+                  2.3000000044703484,
+                  2,
+                  2.100000001490116
+                ],
+                "computeColdMs": [
+                  2.7999999970197678,
+                  2.2999999970197678,
+                  2.3000000044703484,
+                  2,
+                  2.100000001490116
+                ],
+                "computeWarmMs": [
+                  0.09999999403953552,
+                  0.10000000149011612,
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.09999999403953552
+                ],
+                "htmlMs": [
+                  2.4000000059604645,
+                  2.399999998509884,
+                  2.100000001490116
+                ],
+                "htmlColdMs": [
+                  2.4000000059604645,
+                  2.399999998509884,
+                  2.100000001490116
+                ],
+                "htmlWarmMs": [
+                  0.5,
+                  0.29999999701976776,
+                  0.3999999985098839
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  1.6000000014901161,
+                  1.7000000029802322,
+                  1.5,
+                  1.2999999970197678,
+                  1.5
+                ],
+                "computeColdMs": [
+                  1.6000000014901161,
+                  1.7000000029802322,
+                  1.5,
+                  1.2999999970197678,
+                  1.5
+                ],
+                "computeWarmMs": [
+                  0.20000000298023224,
+                  0.19999999552965164,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  1.5999999940395355,
+                  1.6000000014901161,
+                  1.6000000014901161
+                ],
+                "htmlColdMs": [
+                  1.5999999940395355,
+                  1.6000000014901161,
+                  1.6000000014901161
+                ],
+                "htmlWarmMs": [
+                  0.3999999985098839,
+                  0.30000000447034836,
+                  0.29999999701976776
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1087,
+          "metrics": {
+            "TaskDuration": 0.38,
+            "TaskDurationMs": 378.44,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 33.31,
+            "LayoutDuration": 0.21,
+            "LayoutDurationMs": 206.17,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.3,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 99,
+            "JSHeapUsedSize": 9235020,
+            "JSHeapUsedSizeDelta": 8618164,
+            "JSHeapTotalSize": 17178624,
+            "JSHeapTotalSizeDelta": 15867904,
+            "Nodes": 6465,
+            "NodesDelta": 6457,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 864,
+            "fcp": 112,
+            "firstCardAt": 114.5,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 69,
+            "tbt": 22,
+            "cls": 0.1179,
+            "nav": {
+              "dcl": 114.60000000149012,
+              "load": 141.70000000298023,
+              "responseEnd": 4.600000001490116
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 10510753,
+              "total": 18415161
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 278,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  1.8999999985098839,
+                  1.4000000059604645,
+                  1.2999999970197678,
+                  1.3999999985098839,
+                  1.7000000029802322
+                ],
+                "computeColdMs": [
+                  1.8999999985098839,
+                  1.4000000059604645,
+                  1.2999999970197678,
+                  1.3999999985098839,
+                  1.7000000029802322
+                ],
+                "computeWarmMs": [
+                  0.19999999552965164,
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.19999999552965164
+                ],
+                "htmlMs": [
+                  1.7000000029802322,
+                  2,
+                  2.100000001490116
+                ],
+                "htmlColdMs": [
+                  1.7000000029802322,
+                  2,
+                  2.100000001490116
+                ],
+                "htmlWarmMs": [
+                  0.19999999552965164,
+                  0.5,
+                  0.3999999985098839
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  2.9000000059604645,
+                  2.399999998509884,
+                  2,
+                  1.8999999985098839,
+                  2.2000000029802322
+                ],
+                "computeColdMs": [
+                  2.9000000059604645,
+                  2.399999998509884,
+                  2,
+                  1.8999999985098839,
+                  2.2000000029802322
+                ],
+                "computeWarmMs": [
+                  0.09999999403953552,
+                  0.20000000298023224,
+                  0,
+                  0.20000000298023224,
+                  0.09999999403953552
+                ],
+                "htmlMs": [
+                  2.4000000059604645,
+                  2.0999999940395355,
+                  2
+                ],
+                "htmlColdMs": [
+                  2.4000000059604645,
+                  2.0999999940395355,
+                  2
+                ],
+                "htmlWarmMs": [
+                  0.6000000014901161,
+                  0.30000000447034836,
+                  0.29999999701976776
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  1.5,
+                  1.8999999985098839,
+                  1.2999999970197678,
+                  1.4000000059604645,
+                  1.5999999940395355
+                ],
+                "computeColdMs": [
+                  1.5,
+                  1.8999999985098839,
+                  1.2999999970197678,
+                  1.4000000059604645,
+                  1.5999999940395355
+                ],
+                "computeWarmMs": [
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  1.5,
+                  1.6000000014901161,
+                  1.7999999970197678
+                ],
+                "htmlColdMs": [
+                  1.5,
+                  1.6000000014901161,
+                  1.7999999970197678
+                ],
+                "htmlWarmMs": [
+                  0.4000000059604645,
+                  0.29999999701976776,
+                  0.29999999701976776
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1089,
+          "metrics": {
+            "TaskDuration": 0.37,
+            "TaskDurationMs": 374.76,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 32.52,
+            "LayoutDuration": 0.21,
+            "LayoutDurationMs": 206.92,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.5,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 101,
+            "JSHeapUsedSize": 9280900,
+            "JSHeapUsedSizeDelta": 8664044,
+            "JSHeapTotalSize": 16916480,
+            "JSHeapTotalSizeDelta": 15605760,
+            "Nodes": 6465,
+            "NodesDelta": 6457,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 864,
+            "fcp": 104,
+            "firstCardAt": 101.2,
+            "firstArticleAt": null,
+            "longTasks": 2,
+            "longTaskMax": 69,
+            "tbt": 23,
+            "cls": 0.1179,
+            "nav": {
+              "dcl": 101.29999999701977,
+              "load": 129.09999999403954,
+              "responseEnd": 5.5999999940395355
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 10556633,
+              "total": 18153017
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 278,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.1999999955296516,
+                  1.7000000029802322,
+                  1.3999999985098839,
+                  1.6000000014901161,
+                  1.6999999955296516
+                ],
+                "computeColdMs": [
+                  2.1999999955296516,
+                  1.7000000029802322,
+                  1.3999999985098839,
+                  1.6000000014901161,
+                  1.6999999955296516
+                ],
+                "computeWarmMs": [
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0.20000000298023224
+                ],
+                "htmlMs": [
+                  1.6000000014901161,
+                  1.5999999940395355,
+                  1.8000000044703484
+                ],
+                "htmlColdMs": [
+                  1.6000000014901161,
+                  1.5999999940395355,
+                  1.8000000044703484
+                ],
+                "htmlWarmMs": [
+                  0.3999999985098839,
+                  0.29999999701976776,
+                  0.30000000447034836
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  2.6999999955296516,
+                  2.5,
+                  2.100000001490116,
+                  2,
+                  2.2000000029802322
+                ],
+                "computeColdMs": [
+                  2.6999999955296516,
+                  2.5,
+                  2.100000001490116,
+                  2,
+                  2.2000000029802322
+                ],
+                "computeWarmMs": [
+                  0.29999999701976776,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0
+                ],
+                "htmlMs": [
+                  2.3000000044703484,
+                  2.0999999940395355,
+                  1.9000000059604645
+                ],
+                "htmlColdMs": [
+                  2.3000000044703484,
+                  2.0999999940395355,
+                  1.9000000059604645
+                ],
+                "htmlWarmMs": [
+                  0.5999999940395355,
+                  0.4000000059604645,
+                  0.19999999552965164
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  1.6000000014901161,
+                  1.7999999970197678,
+                  1.4000000059604645,
+                  1.2999999970197678,
+                  1.6000000014901161
+                ],
+                "computeColdMs": [
+                  1.6000000014901161,
+                  1.7999999970197678,
+                  1.4000000059604645,
+                  1.2999999970197678,
+                  1.6000000014901161
+                ],
+                "computeWarmMs": [
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  1.5,
+                  1.5999999940395355,
+                  1.7000000029802322
+                ],
+                "htmlColdMs": [
+                  1.5,
+                  1.5999999940395355,
+                  1.7000000029802322
+                ],
+                "htmlWarmMs": [
+                  0.29999999701976776,
+                  0.4000000059604645,
+                  0.19999999552965164
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1073,
+          "metrics": {
+            "TaskDuration": 0.38,
+            "TaskDurationMs": 377.1,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 33.76,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 203.25,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.97,
+            "LayoutCount": 12,
+            "RecalcStyleCount": 100,
+            "JSHeapUsedSize": 9389340,
+            "JSHeapUsedSizeDelta": 8772484,
+            "JSHeapTotalSize": 16916480,
+            "JSHeapTotalSizeDelta": 15605760,
+            "Nodes": 6465,
+            "NodesDelta": 6457,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 844,
+            "fcp": 108,
+            "firstCardAt": 105,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 70,
+            "tbt": 20,
+            "cls": 0.1179,
+            "nav": {
+              "dcl": 105.10000000149012,
+              "load": 132.69999999552965,
+              "responseEnd": 6
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 10664197,
+              "total": 18153017
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 268,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2.1999999955296516,
+                  2.2000000029802322,
+                  1.6000000014901161,
+                  1.6999999955296516,
+                  1.8999999985098839
+                ],
+                "computeColdMs": [
+                  2.1999999955296516,
+                  2.2000000029802322,
+                  1.6000000014901161,
+                  1.6999999955296516,
+                  1.8999999985098839
+                ],
+                "computeWarmMs": [
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  1.7999999970197678,
+                  1.7000000029802322,
+                  1.8999999985098839
+                ],
+                "htmlColdMs": [
+                  1.7999999970197678,
+                  1.7000000029802322,
+                  1.8999999985098839
+                ],
+                "htmlWarmMs": [
+                  0.3999999985098839,
+                  0.30000000447034836,
+                  0.19999999552965164
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  3,
+                  2.5,
+                  2.100000001490116,
+                  1.8999999985098839,
+                  2.2000000029802322
+                ],
+                "computeColdMs": [
+                  3,
+                  2.5,
+                  2.100000001490116,
+                  1.8999999985098839,
+                  2.2000000029802322
+                ],
+                "computeWarmMs": [
+                  0.09999999403953552,
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  2.399999998509884,
+                  2.3000000044703484,
+                  2.399999998509884
+                ],
+                "htmlColdMs": [
+                  2.399999998509884,
+                  2.3000000044703484,
+                  2.399999998509884
+                ],
+                "htmlWarmMs": [
+                  0.3999999985098839,
+                  0.30000000447034836,
+                  0.19999999552965164
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  1.7999999970197678,
+                  1.9000000059604645,
+                  1.5,
+                  1.7999999970197678,
+                  1.5
+                ],
+                "computeColdMs": [
+                  1.7999999970197678,
+                  1.9000000059604645,
+                  1.5,
+                  1.7999999970197678,
+                  1.5
+                ],
+                "computeWarmMs": [
+                  0.10000000149011612,
+                  0.19999999552965164,
+                  0.10000000149011612,
+                  0.10000000149011612,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  1.6000000014901161,
+                  1.5,
+                  1.6999999955296516
+                ],
+                "htmlColdMs": [
+                  1.6000000014901161,
+                  1.5,
+                  1.6999999955296516
+                ],
+                "htmlWarmMs": [
+                  0.30000000447034836,
+                  0.3999999985098839,
+                  0.29999999701976776
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "search",
+          "wallMs": 1085,
+          "metrics": {
+            "TaskDuration": 0.37,
+            "TaskDurationMs": 367.21,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 32.91,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 200.4,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.61,
+            "LayoutCount": 11,
+            "RecalcStyleCount": 101,
+            "JSHeapUsedSize": 9324076,
+            "JSHeapUsedSizeDelta": 8707220,
+            "JSHeapTotalSize": 17440768,
+            "JSHeapTotalSizeDelta": 16130048,
+            "Nodes": 6465,
+            "NodesDelta": 6457,
+            "JSEventListeners": 550,
+            "JSEventListenersDelta": 550,
+            "Documents": 6,
+            "DocumentsDelta": 4
+          },
+          "snapshot": {
+            "lcp": 856,
+            "fcp": 100,
+            "firstCardAt": 101.8,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 69,
+            "tbt": 19,
+            "cls": 0.1179,
+            "nav": {
+              "dcl": 101.79999999701977,
+              "load": 128.59999999403954,
+              "responseEnd": 5.5999999940395355
+            },
+            "domNodes": 488,
+            "appNodes": 409,
+            "cards": 7,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 10599809,
+              "total": 18677305
+            }
+          },
+          "extra": {
+            "inputToResultsMs": 277,
+            "search": {
+              "SLAM": {
+                "computeMs": [
+                  2,
+                  1.6000000014901161,
+                  1.5,
+                  1.5,
+                  1.8000000044703484
+                ],
+                "computeColdMs": [
+                  2,
+                  1.6000000014901161,
+                  1.5,
+                  1.5,
+                  1.8000000044703484
+                ],
+                "computeWarmMs": [
+                  0.19999999552965164,
+                  0.20000000298023224,
+                  0.19999999552965164,
+                  0.10000000149011612,
+                  0.20000000298023224
+                ],
+                "htmlMs": [
+                  1.6000000014901161,
+                  1.5,
+                  1.7999999970197678
+                ],
+                "htmlColdMs": [
+                  1.6000000014901161,
+                  1.5,
+                  1.7999999970197678
+                ],
+                "htmlWarmMs": [
+                  0.29999999701976776,
+                  0.30000000447034836,
+                  0.29999999701976776
+                ],
+                "counts": {
+                  "total": 26,
+                  "post": 12,
+                  "course": 3,
+                  "paper": 11,
+                  "material": 0,
+                  "discovery": 1
+                },
+                "topIds": [
+                  "slam-overview-filtering-to-graph",
+                  "orb-slam3-vins-mono-visual-inertial",
+                  "droid-slam-to-vggt-slam-learned-3d",
+                  "visual-slam-frontend",
+                  "deep-learning-in-slam"
+                ]
+              },
+              "机器人 控制": {
+                "computeMs": [
+                  2.7000000029802322,
+                  2.2999999970197678,
+                  2,
+                  2,
+                  2
+                ],
+                "computeColdMs": [
+                  2.7000000029802322,
+                  2.2999999970197678,
+                  2,
+                  2,
+                  2
+                ],
+                "computeWarmMs": [
+                  0.20000000298023224,
+                  0.09999999403953552,
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.10000000149011612
+                ],
+                "htmlMs": [
+                  2.1999999955296516,
+                  2.100000001490116,
+                  2
+                ],
+                "htmlColdMs": [
+                  2.1999999955296516,
+                  2.100000001490116,
+                  2
+                ],
+                "htmlWarmMs": [
+                  0.6000000014901161,
+                  0.29999999701976776,
+                  0.30000000447034836
+                ],
+                "counts": {
+                  "total": 75,
+                  "post": 66,
+                  "course": 8,
+                  "paper": 1,
+                  "material": 0,
+                  "discovery": 5
+                },
+                "topIds": [
+                  "robot-motion-planning-control-panorama",
+                  "robot-motion-planning-control-case",
+                  "robot-joint-servo-disturbance-compensation",
+                  "robotics-embodied-ai-panorama",
+                  "rl-robot-control"
+                ]
+              },
+              "VLA": {
+                "computeMs": [
+                  1.5999999940395355,
+                  1.7000000029802322,
+                  1.5,
+                  1.5,
+                  1.7000000029802322
+                ],
+                "computeColdMs": [
+                  1.5999999940395355,
+                  1.7000000029802322,
+                  1.5,
+                  1.5,
+                  1.7000000029802322
+                ],
+                "computeWarmMs": [
+                  0.19999999552965164,
+                  0.20000000298023224,
+                  0.10000000149011612,
+                  0.09999999403953552,
+                  0.20000000298023224
+                ],
+                "htmlMs": [
+                  1.6000000014901161,
+                  1.6999999955296516,
+                  1.6000000014901161
+                ],
+                "htmlColdMs": [
+                  1.6000000014901161,
+                  1.6999999955296516,
+                  1.6000000014901161
+                ],
+                "htmlWarmMs": [
+                  0.3999999985098839,
+                  0.20000000298023224,
+                  0.29999999701976776
+                ],
+                "counts": {
+                  "total": 37,
+                  "post": 24,
+                  "course": 0,
+                  "paper": 13,
+                  "material": 0,
+                  "discovery": 3
+                },
+                "topIds": [
+                  "vla-evolution-rt1-to-pi07",
+                  "vla-model-intro",
+                  "vla-industrial-challenges",
+                  "vla-pretraining-posttraining-finetuning",
+                  "vla-architecture-vision-llm-action-head"
+                ]
+              }
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "post-switch": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1218,
+          "min": 1209,
+          "max": 1221,
+          "spread": 12,
+          "spreadPct": 0.99
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 36.65,
+          "min": 35.87,
+          "max": 37.04,
+          "spread": 1.17,
+          "spreadPct": 3.19
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 395.27,
+          "min": 389.23,
+          "max": 399.25,
+          "spread": 10.02,
+          "spreadPct": 2.53
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 17.92,
+          "min": 17.2,
+          "max": 18,
+          "spread": 0.8,
+          "spreadPct": 4.46
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 620.52,
+          "min": 611.59,
+          "max": 643.06,
+          "spread": 31.47,
+          "spreadPct": 5.07
+        },
+        "tbt": {
+          "n": 5,
+          "median": 85,
+          "min": 82,
+          "max": 88,
+          "spread": 6,
+          "spreadPct": 7.06
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 132,
+          "min": 131,
+          "max": 136,
+          "spread": 5,
+          "spreadPct": 3.79
+        },
+        "lcp": {
+          "n": 5,
+          "median": 940,
+          "min": 936,
+          "max": 996,
+          "spread": 60,
+          "spreadPct": 6.38
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 975,
+          "min": 975,
+          "max": 975,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "longPostMs": {
+            "n": 5,
+            "median": 177.5,
+            "min": 173.6,
+            "max": 186.9,
+            "spread": 13.3,
+            "spreadPct": 7.49
+          },
+          "secondPostMs": {
+            "n": 5,
+            "median": 70.4,
+            "min": 69,
+            "max": 75.8,
+            "spread": 6.8,
+            "spreadPct": 9.66
+          },
+          "backLongMs": {
+            "n": 5,
+            "median": 27.5,
+            "min": 26,
+            "max": 30.3,
+            "spread": 4.3,
+            "spreadPct": 15.64
+          },
+          "postDom": {
+            "nodes": 975,
+            "tocLinks": 19,
+            "bodyChars": 8449,
+            "relatedFilled": true
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "post-switch",
+          "wallMs": 1221,
+          "metrics": {
+            "TaskDuration": 0.64,
+            "TaskDurationMs": 643.06,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 36.65,
+            "LayoutDuration": 0.39,
+            "LayoutDurationMs": 393.08,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 17.2,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 118,
+            "JSHeapUsedSize": 8199020,
+            "JSHeapUsedSizeDelta": 7582164,
+            "JSHeapTotalSize": 17633280,
+            "JSHeapTotalSizeDelta": 16322560,
+            "Nodes": 16858,
+            "NodesDelta": 16850,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 996,
+            "fcp": 104,
+            "firstCardAt": 102.6,
+            "firstArticleAt": 589.4,
+            "longTasks": 2,
+            "longTaskMax": 132,
+            "tbt": 83,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 102.70000000298023,
+              "load": 129.10000000149012,
+              "responseEnd": 7.200000002980232
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 9585724,
+              "total": 18978900
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 175.8,
+              "wallMs": 312
+            },
+            "secondPost": {
+              "routeMs": 71.2,
+              "wallMs": 195
+            },
+            "backLong": {
+              "routeMs": 28.8,
+              "wallMs": 162
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1221,
+          "metrics": {
+            "TaskDuration": 0.62,
+            "TaskDurationMs": 620.52,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 37.04,
+            "LayoutDuration": 0.4,
+            "LayoutDurationMs": 395.27,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 18,
+            "LayoutCount": 27,
+            "RecalcStyleCount": 138,
+            "JSHeapUsedSize": 8295308,
+            "JSHeapUsedSizeDelta": 7678452,
+            "JSHeapTotalSize": 16846848,
+            "JSHeapTotalSizeDelta": 15536128,
+            "Nodes": 16858,
+            "NodesDelta": 16850,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 940,
+            "fcp": 100,
+            "firstCardAt": 101.9,
+            "firstArticleAt": 591.6,
+            "longTasks": 2,
+            "longTaskMax": 136,
+            "tbt": 88,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 101.89999999850988,
+              "load": 130.20000000298023,
+              "responseEnd": 5.300000004470348
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 9682012,
+              "total": 18192468
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 177.5,
+              "wallMs": 311
+            },
+            "secondPost": {
+              "routeMs": 69.5,
+              "wallMs": 201
+            },
+            "backLong": {
+              "routeMs": 30.3,
+              "wallMs": 156
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1209,
+          "metrics": {
+            "TaskDuration": 0.63,
+            "TaskDurationMs": 625.1,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 36.32,
+            "LayoutDuration": 0.4,
+            "LayoutDurationMs": 399.25,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 17.96,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 137,
+            "JSHeapUsedSize": 11051368,
+            "JSHeapUsedSizeDelta": 10434512,
+            "JSHeapTotalSize": 17895424,
+            "JSHeapTotalSizeDelta": 16584704,
+            "Nodes": 16858,
+            "NodesDelta": 16850,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 944,
+            "fcp": 100,
+            "firstCardAt": 103,
+            "firstArticleAt": 578.2,
+            "longTasks": 2,
+            "longTaskMax": 136,
+            "tbt": 88,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 103.10000000149012,
+              "load": 130.89999999850988,
+              "responseEnd": 6.100000001490116
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 12437332,
+              "total": 19241044
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 186.9,
+              "wallMs": 311
+            },
+            "secondPost": {
+              "routeMs": 70.4,
+              "wallMs": 202
+            },
+            "backLong": {
+              "routeMs": 26,
+              "wallMs": 155
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1218,
+          "metrics": {
+            "TaskDuration": 0.61,
+            "TaskDurationMs": 611.59,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 35.87,
+            "LayoutDuration": 0.39,
+            "LayoutDurationMs": 389.23,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 17.23,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 139,
+            "JSHeapUsedSize": 11089428,
+            "JSHeapUsedSizeDelta": 10472572,
+            "JSHeapTotalSize": 17895424,
+            "JSHeapTotalSizeDelta": 16584704,
+            "Nodes": 16858,
+            "NodesDelta": 16850,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 936,
+            "fcp": 100,
+            "firstCardAt": 100.2,
+            "firstArticleAt": 587.6,
+            "longTasks": 1,
+            "longTaskMax": 132,
+            "tbt": 82,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 100.39999999850988,
+              "load": 127.39999999850988,
+              "responseEnd": 4.800000004470348
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 12476104,
+              "total": 19241044
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 173.6,
+              "wallMs": 311
+            },
+            "secondPost": {
+              "routeMs": 69,
+              "wallMs": 201
+            },
+            "backLong": {
+              "routeMs": 27.5,
+              "wallMs": 154
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "post-switch",
+          "wallMs": 1217,
+          "metrics": {
+            "TaskDuration": 0.62,
+            "TaskDurationMs": 619.48,
+            "ScriptDuration": 0.04,
+            "ScriptDurationMs": 36.88,
+            "LayoutDuration": 0.4,
+            "LayoutDurationMs": 397.04,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 17.92,
+            "LayoutCount": 29,
+            "RecalcStyleCount": 136,
+            "JSHeapUsedSize": 11034104,
+            "JSHeapUsedSizeDelta": 10417248,
+            "JSHeapTotalSize": 17895424,
+            "JSHeapTotalSizeDelta": 16584704,
+            "Nodes": 16858,
+            "NodesDelta": 16850,
+            "JSEventListeners": 613,
+            "JSEventListenersDelta": 613,
+            "Documents": 16,
+            "DocumentsDelta": 14
+          },
+          "snapshot": {
+            "lcp": 940,
+            "fcp": 104,
+            "firstCardAt": 102.9,
+            "firstArticleAt": 594.5,
+            "longTasks": 3,
+            "longTaskMax": 131,
+            "tbt": 85,
+            "cls": 1.136,
+            "nav": {
+              "dcl": 103,
+              "load": 130.10000000149012,
+              "responseEnd": 6.5
+            },
+            "domNodes": 975,
+            "appNodes": 868,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 12420564,
+              "total": 19241044
+            }
+          },
+          "extra": {
+            "longPost": {
+              "routeMs": 179.4,
+              "wallMs": 308
+            },
+            "secondPost": {
+              "routeMs": 75.8,
+              "wallMs": 202
+            },
+            "backLong": {
+              "routeMs": 26.6,
+              "wallMs": 156
+            },
+            "postDom": {
+              "nodes": 975,
+              "tocLinks": 19,
+              "bodyChars": 8449,
+              "relatedFilled": true
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "tech-nav": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 776,
+          "min": 759,
+          "max": 784,
+          "spread": 25,
+          "spreadPct": 3.22
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 20.41,
+          "min": 20.07,
+          "max": 21.19,
+          "spread": 1.12,
+          "spreadPct": 5.49
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 181.65,
+          "min": 177.3,
+          "max": 184.27,
+          "spread": 6.97,
+          "spreadPct": 3.84
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 11.94,
+          "min": 11.8,
+          "max": 13.01,
+          "spread": 1.21,
+          "spreadPct": 10.13
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 271.27,
+          "min": 267.11,
+          "max": 277.49,
+          "spread": 10.38,
+          "spreadPct": 3.83
+        },
+        "tbt": {
+          "n": 5,
+          "median": 0,
+          "min": 0,
+          "max": 4,
+          "spread": 4,
+          "spreadPct": null
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 50,
+          "min": 0,
+          "max": 54,
+          "spread": 54,
+          "spreadPct": 108
+        },
+        "lcp": {
+          "n": 5,
+          "median": 196,
+          "min": 196,
+          "max": 208,
+          "spread": 12,
+          "spreadPct": 6.12
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 215,
+          "min": 215,
+          "max": 215,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 64.9,
+            "min": 62.2,
+            "max": 75.9,
+            "spread": 13.7,
+            "spreadPct": 21.11
+          },
+          "buildMs": {
+            "n": 15,
+            "median": 0.4,
+            "min": 0.3,
+            "max": 0.6,
+            "spread": 0.3,
+            "spreadPct": 75
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "tech-nav",
+          "wallMs": 784,
+          "metrics": {
+            "TaskDuration": 0.27,
+            "TaskDurationMs": 273.59,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 21.19,
+            "LayoutDuration": 0.18,
+            "LayoutDurationMs": 184.27,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.8,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 76,
+            "JSHeapUsedSize": 3318108,
+            "JSHeapUsedSizeDelta": 2701252,
+            "JSHeapTotalSize": 7933952,
+            "JSHeapTotalSizeDelta": 6623232,
+            "Nodes": 5901,
+            "NodesDelta": 5893,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 208,
+            "fcp": 104,
+            "firstCardAt": 105.5,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 54,
+            "tbt": 4,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 105.60000000149012,
+              "load": 133.39999999850988,
+              "responseEnd": 7.399999998509884
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4372724,
+              "total": 8949384
+            }
+          },
+          "extra": {
+            "routeMs": 64.9,
+            "wallMs": 72,
+            "tech": {
+              "buildMs": [
+                0.3999999985098839,
+                0.6000000014901161,
+                0.29999999701976776
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 776,
+          "metrics": {
+            "TaskDuration": 0.27,
+            "TaskDurationMs": 271.27,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.07,
+            "LayoutDuration": 0.18,
+            "LayoutDurationMs": 181.65,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.94,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 90,
+            "JSHeapUsedSize": 3333464,
+            "JSHeapUsedSizeDelta": 2716608,
+            "JSHeapTotalSize": 7933952,
+            "JSHeapTotalSizeDelta": 6623232,
+            "Nodes": 5901,
+            "NodesDelta": 5893,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 196,
+            "fcp": 100,
+            "firstCardAt": 101.3,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 50,
+            "tbt": 0,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 101.40000000596046,
+              "load": 129,
+              "responseEnd": 6.300000004470348
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4387960,
+              "total": 8949384
+            }
+          },
+          "extra": {
+            "routeMs": 66.8,
+            "wallMs": 73,
+            "tech": {
+              "buildMs": [
+                0.5999999940395355,
+                0.6000000014901161,
+                0.3999999985098839
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 770,
+          "metrics": {
+            "TaskDuration": 0.27,
+            "TaskDurationMs": 267.11,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.18,
+            "LayoutDuration": 0.18,
+            "LayoutDurationMs": 177.3,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 11.85,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 92,
+            "JSHeapUsedSize": 3329624,
+            "JSHeapUsedSizeDelta": 2712768,
+            "JSHeapTotalSize": 7933952,
+            "JSHeapTotalSizeDelta": 6623232,
+            "Nodes": 5901,
+            "NodesDelta": 5893,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 196,
+            "fcp": 100,
+            "firstCardAt": 100.6,
+            "firstArticleAt": null,
+            "longTasks": 0,
+            "longTaskMax": 0,
+            "tbt": 0,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 100.70000000298023,
+              "load": 127.70000000298023,
+              "responseEnd": 5.100000001490116
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4384048,
+              "total": 8949384
+            }
+          },
+          "extra": {
+            "routeMs": 63,
+            "wallMs": 71,
+            "tech": {
+              "buildMs": [
+                0.5,
+                0.5,
+                0.3999999985098839
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 759,
+          "metrics": {
+            "TaskDuration": 0.27,
+            "TaskDurationMs": 269.58,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.6,
+            "LayoutDuration": 0.18,
+            "LayoutDurationMs": 177.93,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 12.84,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 90,
+            "JSHeapUsedSize": 3353156,
+            "JSHeapUsedSizeDelta": 2736300,
+            "JSHeapTotalSize": 8196096,
+            "JSHeapTotalSizeDelta": 6885376,
+            "Nodes": 5901,
+            "NodesDelta": 5893,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 200,
+            "fcp": 100,
+            "firstCardAt": 102.4,
+            "firstArticleAt": null,
+            "longTasks": 0,
+            "longTaskMax": 0,
+            "tbt": 0,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 102.5,
+              "load": 130.29999999701977,
+              "responseEnd": 5.299999997019768
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4407580,
+              "total": 9211528
+            }
+          },
+          "extra": {
+            "routeMs": 62.2,
+            "wallMs": 66,
+            "tech": {
+              "buildMs": [
+                0.3999999985098839,
+                0.5,
+                0.3999999985098839
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "tech-nav",
+          "wallMs": 779,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 277.49,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.41,
+            "LayoutDuration": 0.18,
+            "LayoutDurationMs": 184.24,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 13.01,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 92,
+            "JSHeapUsedSize": 3309652,
+            "JSHeapUsedSizeDelta": 2692796,
+            "JSHeapTotalSize": 7933952,
+            "JSHeapTotalSizeDelta": 6623232,
+            "Nodes": 5901,
+            "NodesDelta": 5893,
+            "JSEventListeners": 531,
+            "JSEventListenersDelta": 531,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 196,
+            "fcp": 100,
+            "firstCardAt": 102,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.8475,
+            "nav": {
+              "dcl": 102,
+              "load": 129.29999999701977,
+              "responseEnd": 5.100000001490116
+            },
+            "domNodes": 215,
+            "appNodes": 140,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4363312,
+              "total": 8949384
+            }
+          },
+          "extra": {
+            "routeMs": 75.9,
+            "wallMs": 82,
+            "tech": {
+              "buildMs": [
+                0.3999999985098839,
+                0.6000000014901161,
+                0.29999999701976776
+              ],
+              "modelSig": "90:rxpbvz",
+              "hasModel": true
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "graph": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1123,
+          "min": 1117,
+          "max": 1128,
+          "spread": 11,
+          "spreadPct": 0.98
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 28.29,
+          "min": 27.94,
+          "max": 29.44,
+          "spread": 1.5,
+          "spreadPct": 5.3
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 170.1,
+          "min": 168.82,
+          "max": 172.08,
+          "spread": 3.26,
+          "spreadPct": 1.92
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 19.13,
+          "min": 18.03,
+          "max": 19.86,
+          "spread": 1.83,
+          "spreadPct": 9.57
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 327.23,
+          "min": 321.94,
+          "max": 332.21,
+          "spread": 10.27,
+          "spreadPct": 3.14
+        },
+        "tbt": {
+          "n": 5,
+          "median": 1,
+          "min": 0,
+          "max": 3,
+          "spread": 3,
+          "spreadPct": 300
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 51,
+          "min": 50,
+          "max": 53,
+          "spread": 3,
+          "spreadPct": 5.88
+        },
+        "lcp": {
+          "n": 5,
+          "median": 200,
+          "min": 196,
+          "max": 204,
+          "spread": 8,
+          "spreadPct": 4
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 2501,
+          "min": 2501,
+          "max": 2501,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 77.6,
+            "min": 75.7,
+            "max": 84.7,
+            "spread": 9,
+            "spreadPct": 11.6
+          },
+          "selectMs": {
+            "n": 5,
+            "median": 0.5,
+            "min": 0.4,
+            "max": 0.7,
+            "spread": 0.3,
+            "spreadPct": 60
+          },
+          "oneHopMs": {
+            "n": 5,
+            "median": 1.6,
+            "min": 1.4,
+            "max": 1.8,
+            "spread": 0.4,
+            "spreadPct": 25
+          },
+          "filterMs": {
+            "n": 5,
+            "median": 0,
+            "min": 0,
+            "max": 0.1,
+            "spread": 0.1,
+            "spreadPct": null
+          },
+          "searchMs": {
+            "n": 5,
+            "median": 0.1,
+            "min": 0,
+            "max": 0.2,
+            "spread": 0.2,
+            "spreadPct": 200
+          },
+          "zoomMs": {
+            "n": 5,
+            "median": 5.5,
+            "min": 5.4,
+            "max": 5.7,
+            "spread": 0.3,
+            "spreadPct": 5.45
+          },
+          "listMs": {
+            "n": 5,
+            "median": 7,
+            "min": 6.7,
+            "max": 7.6,
+            "spread": 0.9,
+            "spreadPct": 12.86
+          },
+          "perf": {
+            "modelMs": 26,
+            "layoutMs": 0,
+            "nodes": 447,
+            "edges": 2553,
+            "visibleEdges": 1207,
+            "loadMs": 67
+          },
+          "domNodes": 4232,
+          "exitCleanup": {
+            "graphRootGone": true,
+            "homeCards": 90
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "graph",
+          "wallMs": 1126,
+          "metrics": {
+            "TaskDuration": 0.32,
+            "TaskDurationMs": 322.65,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 29.2,
+            "LayoutDuration": 0.17,
+            "LayoutDurationMs": 170.1,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 18.03,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 106,
+            "JSHeapUsedSize": 5636824,
+            "JSHeapUsedSizeDelta": 5019968,
+            "JSHeapTotalSize": 15011840,
+            "JSHeapTotalSizeDelta": 13701120,
+            "Nodes": 17597,
+            "NodesDelta": 17589,
+            "JSEventListeners": 1019,
+            "JSEventListenersDelta": 1019,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 200,
+            "fcp": 104,
+            "firstCardAt": 103,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 50,
+            "tbt": 0,
+            "cls": 0.8552,
+            "nav": {
+              "dcl": 103.09999999403954,
+              "load": 130,
+              "responseEnd": 6.799999997019768
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 6687815,
+              "total": 16024031
+            }
+          },
+          "extra": {
+            "routeMs": 84.7,
+            "wallMs": 91,
+            "graph": {
+              "perf": {
+                "modelMs": 26,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 67
+              },
+              "domNodes": 4232,
+              "selectMs": 0.5,
+              "oneHopMs": 1.6,
+              "filterMs": 0,
+              "searchMs": 0,
+              "zoomMs": 5.7,
+              "listMs": 7.6,
+              "listCount": 5
+            },
+            "exitMs": 264,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1123,
+          "metrics": {
+            "TaskDuration": 0.33,
+            "TaskDurationMs": 327.23,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 28.13,
+            "LayoutDuration": 0.17,
+            "LayoutDurationMs": 172.08,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 19.33,
+            "LayoutCount": 14,
+            "RecalcStyleCount": 124,
+            "JSHeapUsedSize": 5611620,
+            "JSHeapUsedSizeDelta": 4994764,
+            "JSHeapTotalSize": 15011840,
+            "JSHeapTotalSizeDelta": 13701120,
+            "Nodes": 17597,
+            "NodesDelta": 17589,
+            "JSEventListeners": 1019,
+            "JSEventListenersDelta": 1019,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 204,
+            "fcp": 96,
+            "firstCardAt": 99.6,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 53,
+            "tbt": 3,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 99.70000000298023,
+              "load": 127.29999999701977,
+              "responseEnd": 5
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 6663563,
+              "total": 16024031
+            }
+          },
+          "extra": {
+            "routeMs": 76.9,
+            "wallMs": 82,
+            "graph": {
+              "perf": {
+                "modelMs": 25,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 60
+              },
+              "domNodes": 4232,
+              "selectMs": 0.7,
+              "oneHopMs": 1.4,
+              "filterMs": 0,
+              "searchMs": 0,
+              "zoomMs": 5.6,
+              "listMs": 7,
+              "listCount": 5
+            },
+            "exitMs": 259,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1128,
+          "metrics": {
+            "TaskDuration": 0.33,
+            "TaskDurationMs": 328.18,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 29.44,
+            "LayoutDuration": 0.17,
+            "LayoutDurationMs": 169.46,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 19.13,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 121,
+            "JSHeapUsedSize": 5642988,
+            "JSHeapUsedSizeDelta": 5026132,
+            "JSHeapTotalSize": 15011840,
+            "JSHeapTotalSizeDelta": 13701120,
+            "Nodes": 17597,
+            "NodesDelta": 17589,
+            "JSEventListeners": 1019,
+            "JSEventListenersDelta": 1019,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 200,
+            "fcp": 104,
+            "firstCardAt": 104.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 50,
+            "tbt": 0,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 104.20000000298023,
+              "load": 131.39999999850988,
+              "responseEnd": 6.399999998509884
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 6695067,
+              "total": 16024031
+            }
+          },
+          "extra": {
+            "routeMs": 77.6,
+            "wallMs": 82,
+            "graph": {
+              "perf": {
+                "modelMs": 26,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 61
+              },
+              "domNodes": 4232,
+              "selectMs": 0.5,
+              "oneHopMs": 1.7,
+              "filterMs": 0.1,
+              "searchMs": 0.1,
+              "zoomMs": 5.4,
+              "listMs": 6.7,
+              "listCount": 5
+            },
+            "exitMs": 263,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1117,
+          "metrics": {
+            "TaskDuration": 0.33,
+            "TaskDurationMs": 332.21,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 28.29,
+            "LayoutDuration": 0.17,
+            "LayoutDurationMs": 171.71,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 19.86,
+            "LayoutCount": 16,
+            "RecalcStyleCount": 123,
+            "JSHeapUsedSize": 5649120,
+            "JSHeapUsedSizeDelta": 5032264,
+            "JSHeapTotalSize": 15273984,
+            "JSHeapTotalSizeDelta": 13963264,
+            "Nodes": 17597,
+            "NodesDelta": 17589,
+            "JSEventListeners": 1019,
+            "JSEventListenersDelta": 1019,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 200,
+            "fcp": 100,
+            "firstCardAt": 103.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 103.20000000298023,
+              "load": 131.10000000149012,
+              "responseEnd": 4.899999998509884
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 6701199,
+              "total": 16286175
+            }
+          },
+          "extra": {
+            "routeMs": 77.8,
+            "wallMs": 93,
+            "graph": {
+              "perf": {
+                "modelMs": 25,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 60
+              },
+              "domNodes": 4232,
+              "selectMs": 0.5,
+              "oneHopMs": 1.5,
+              "filterMs": 0.1,
+              "searchMs": 0.1,
+              "zoomMs": 5.5,
+              "listMs": 6.9,
+              "listCount": 5
+            },
+            "exitMs": 263,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "graph",
+          "wallMs": 1119,
+          "metrics": {
+            "TaskDuration": 0.32,
+            "TaskDurationMs": 321.94,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 27.94,
+            "LayoutDuration": 0.17,
+            "LayoutDurationMs": 168.82,
+            "RecalcStyleDuration": 0.02,
+            "RecalcStyleDurationMs": 18.63,
+            "LayoutCount": 14,
+            "RecalcStyleCount": 123,
+            "JSHeapUsedSize": 5666932,
+            "JSHeapUsedSizeDelta": 5050076,
+            "JSHeapTotalSize": 15273984,
+            "JSHeapTotalSizeDelta": 13963264,
+            "Nodes": 17597,
+            "NodesDelta": 17589,
+            "JSEventListeners": 1019,
+            "JSEventListenersDelta": 1019,
+            "Documents": 10,
+            "DocumentsDelta": 8
+          },
+          "snapshot": {
+            "lcp": 196,
+            "fcp": 100,
+            "firstCardAt": 101.7,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 51,
+            "tbt": 1,
+            "cls": 0.8684,
+            "nav": {
+              "dcl": 101.79999999701977,
+              "load": 128.79999999701977,
+              "responseEnd": 6.399999998509884
+            },
+            "domNodes": 2501,
+            "appNodes": 2425,
+            "cards": 90,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 6719011,
+              "total": 16286175
+            }
+          },
+          "extra": {
+            "routeMs": 75.7,
+            "wallMs": 81,
+            "graph": {
+              "perf": {
+                "modelMs": 24,
+                "layoutMs": 0,
+                "nodes": 447,
+                "edges": 2553,
+                "visibleEdges": 1207,
+                "loadMs": 59
+              },
+              "domNodes": 4232,
+              "selectMs": 0.4,
+              "oneHopMs": 1.8,
+              "filterMs": 0,
+              "searchMs": 0.2,
+              "zoomMs": 5.4,
+              "listMs": 7,
+              "listCount": 5
+            },
+            "exitMs": 261,
+            "exitCleanup": {
+              "graphRootGone": true,
+              "homeCards": 90
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "knowledge": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 1014,
+          "min": 1013,
+          "max": 1022,
+          "spread": 9,
+          "spreadPct": 0.89
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 27.6,
+          "min": 26.77,
+          "max": 27.7,
+          "spread": 0.93,
+          "spreadPct": 3.37
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 200.27,
+          "min": 197.56,
+          "max": 204.42,
+          "spread": 6.86,
+          "spreadPct": 3.43
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 14.36,
+          "min": 14.25,
+          "max": 14.7,
+          "spread": 0.45,
+          "spreadPct": 3.13
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 323.16,
+          "min": 320.88,
+          "max": 325.12,
+          "spread": 4.24,
+          "spreadPct": 1.31
+        },
+        "tbt": {
+          "n": 5,
+          "median": 1,
+          "min": 0,
+          "max": 3,
+          "spread": 3,
+          "spreadPct": 300
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 51,
+          "min": 0,
+          "max": 53,
+          "spread": 53,
+          "spreadPct": 103.92
+        },
+        "lcp": {
+          "n": 5,
+          "median": 204,
+          "min": 196,
+          "max": 208,
+          "spread": 12,
+          "spreadPct": 5.88
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 219,
+          "min": 219,
+          "max": 219,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 70.4,
+            "min": 64.1,
+            "max": 73.2,
+            "spread": 9.1,
+            "spreadPct": 12.93
+          },
+          "seed": {
+            "ok": true,
+            "counts": {
+              "fav": 6,
+              "later": 0,
+              "reading": 4,
+              "done": 0,
+              "history": 12
+            }
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "knowledge",
+          "wallMs": 1022,
+          "metrics": {
+            "TaskDuration": 0.32,
+            "TaskDurationMs": 324.13,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 27.62,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 200.27,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.36,
+            "LayoutCount": 13,
+            "RecalcStyleCount": 101,
+            "JSHeapUsedSize": 3263240,
+            "JSHeapUsedSizeDelta": 2646384,
+            "JSHeapTotalSize": 6623232,
+            "JSHeapTotalSizeDelta": 5312512,
+            "Nodes": 7032,
+            "NodesDelta": 7024,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 204,
+            "fcp": 104,
+            "firstCardAt": 107.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 51,
+            "tbt": 1,
+            "cls": 0.4141,
+            "nav": {
+              "dcl": 107.20000000298023,
+              "load": 134.5,
+              "responseEnd": 6.300000004470348
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3958236,
+              "total": 7278764
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 70.4,
+            "wallMs": 73,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1013,
+          "metrics": {
+            "TaskDuration": 0.32,
+            "TaskDurationMs": 322.83,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 27.6,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 203.71,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.25,
+            "LayoutCount": 14,
+            "RecalcStyleCount": 99,
+            "JSHeapUsedSize": 3247172,
+            "JSHeapUsedSizeDelta": 2630316,
+            "JSHeapTotalSize": 6098944,
+            "JSHeapTotalSizeDelta": 4788224,
+            "Nodes": 7032,
+            "NodesDelta": 7024,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 200,
+            "fcp": 100,
+            "firstCardAt": 101.7,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 53,
+            "tbt": 3,
+            "cls": 0.4141,
+            "nav": {
+              "dcl": 101.80000000447035,
+              "load": 128.70000000298023,
+              "responseEnd": 6.300000004470348
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3942168,
+              "total": 6754476
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 73.2,
+            "wallMs": 75,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1014,
+          "metrics": {
+            "TaskDuration": 0.33,
+            "TaskDurationMs": 325.12,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 27.7,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 204.42,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.27,
+            "LayoutCount": 14,
+            "RecalcStyleCount": 104,
+            "JSHeapUsedSize": 3286652,
+            "JSHeapUsedSizeDelta": 2669796,
+            "JSHeapTotalSize": 6623232,
+            "JSHeapTotalSizeDelta": 5312512,
+            "Nodes": 7032,
+            "NodesDelta": 7024,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 204,
+            "fcp": 104,
+            "firstCardAt": 105.6,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 51,
+            "tbt": 1,
+            "cls": 0.4095,
+            "nav": {
+              "dcl": 105.60000000149012,
+              "load": 133.79999999701977,
+              "responseEnd": 6.299999997019768
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3982392,
+              "total": 7279308
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 70.9,
+            "wallMs": 75,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1021,
+          "metrics": {
+            "TaskDuration": 0.32,
+            "TaskDurationMs": 323.16,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 27.59,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 199.42,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.7,
+            "LayoutCount": 13,
+            "RecalcStyleCount": 102,
+            "JSHeapUsedSize": 3259600,
+            "JSHeapUsedSizeDelta": 2642744,
+            "JSHeapTotalSize": 6885376,
+            "JSHeapTotalSizeDelta": 5574656,
+            "Nodes": 7032,
+            "NodesDelta": 7024,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 208,
+            "fcp": 108,
+            "firstCardAt": 110.2,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 50,
+            "tbt": 0,
+            "cls": 0.4141,
+            "nav": {
+              "dcl": 110.29999999701977,
+              "load": 138.59999999403954,
+              "responseEnd": 10.399999998509884
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3954596,
+              "total": 7540908
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 70,
+            "wallMs": 71,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        },
+        {
+          "scenario": "knowledge",
+          "wallMs": 1014,
+          "metrics": {
+            "TaskDuration": 0.32,
+            "TaskDurationMs": 320.88,
+            "ScriptDuration": 0.03,
+            "ScriptDurationMs": 26.77,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 197.56,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.64,
+            "LayoutCount": 15,
+            "RecalcStyleCount": 101,
+            "JSHeapUsedSize": 3261956,
+            "JSHeapUsedSizeDelta": 2645100,
+            "JSHeapTotalSize": 6623232,
+            "JSHeapTotalSizeDelta": 5312512,
+            "Nodes": 7032,
+            "NodesDelta": 7024,
+            "JSEventListeners": 689,
+            "JSEventListenersDelta": 689,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 196,
+            "fcp": 100,
+            "firstCardAt": 100.9,
+            "firstArticleAt": null,
+            "longTasks": 0,
+            "longTaskMax": 0,
+            "tbt": 0,
+            "cls": 0.4095,
+            "nav": {
+              "dcl": 101,
+              "load": 127.69999999552965,
+              "responseEnd": 5.5999999940395355
+            },
+            "domNodes": 219,
+            "appNodes": 142,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 3956744,
+              "total": 7278764
+            }
+          },
+          "extra": {
+            "seed": {
+              "ok": true,
+              "counts": {
+                "fav": 6,
+                "later": 0,
+                "reading": 4,
+                "done": 0,
+                "history": 12
+              }
+            },
+            "routeMs": 64.1,
+            "wallMs": 67,
+            "knowledge": {
+              "domNodes": 142,
+              "textLen": 1011
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    "lab": {
+      "summary": {
+        "n": 5,
+        "wallMs": {
+          "n": 5,
+          "median": 807,
+          "min": 803,
+          "max": 821,
+          "spread": 18,
+          "spreadPct": 2.23
+        },
+        "scriptMs": {
+          "n": 5,
+          "median": 20.22,
+          "min": 19.75,
+          "max": 20.57,
+          "spread": 0.82,
+          "spreadPct": 4.06
+        },
+        "layoutMs": {
+          "n": 5,
+          "median": 191.14,
+          "min": 188.78,
+          "max": 198.14,
+          "spread": 9.36,
+          "spreadPct": 4.9
+        },
+        "recalcMs": {
+          "n": 5,
+          "median": 12.73,
+          "min": 12.07,
+          "max": 14.66,
+          "spread": 2.59,
+          "spreadPct": 20.35
+        },
+        "taskMs": {
+          "n": 5,
+          "median": 281.59,
+          "min": 277.83,
+          "max": 294.15,
+          "spread": 16.32,
+          "spreadPct": 5.8
+        },
+        "tbt": {
+          "n": 5,
+          "median": 1,
+          "min": 1,
+          "max": 2,
+          "spread": 1,
+          "spreadPct": 100
+        },
+        "longTaskMax": {
+          "n": 5,
+          "median": 51,
+          "min": 51,
+          "max": 52,
+          "spread": 1,
+          "spreadPct": 1.96
+        },
+        "lcp": {
+          "n": 5,
+          "median": 600,
+          "min": 600,
+          "max": 616,
+          "spread": 16,
+          "spreadPct": 2.67
+        },
+        "domNodes": {
+          "n": 5,
+          "median": 201,
+          "min": 201,
+          "max": 201,
+          "spread": 0,
+          "spreadPct": 0
+        },
+        "extra": {
+          "routeMs": {
+            "n": 5,
+            "median": 52.6,
+            "min": 49.4,
+            "max": 58.3,
+            "spread": 8.9,
+            "spreadPct": 16.92
+          }
+        }
+      },
+      "samples": [
+        {
+          "scenario": "lab",
+          "wallMs": 806,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 284.89,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.1,
+            "LayoutDuration": 0.19,
+            "LayoutDurationMs": 191.14,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 13.39,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 80,
+            "JSHeapUsedSize": 3515176,
+            "JSHeapUsedSizeDelta": 2898320,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 5906,
+            "NodesDelta": 5898,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 600,
+            "fcp": 100,
+            "firstCardAt": 102.2,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 51,
+            "tbt": 1,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 102.29999999701977,
+              "load": 129.70000000298023,
+              "responseEnd": 4.600000001490116
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4587769,
+              "total": 6869957
+            }
+          },
+          "extra": {
+            "routeMs": 49.4,
+            "wallMs": 53
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 821,
+          "metrics": {
+            "TaskDuration": 0.29,
+            "TaskDurationMs": 294.15,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.22,
+            "LayoutDuration": 0.2,
+            "LayoutDurationMs": 198.14,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 14.66,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 82,
+            "JSHeapUsedSize": 3502640,
+            "JSHeapUsedSizeDelta": 2885784,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 5906,
+            "NodesDelta": 5898,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 608,
+            "fcp": 108,
+            "firstCardAt": 109.7,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 51,
+            "tbt": 1,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 109.89999999850988,
+              "load": 136.79999999701977,
+              "responseEnd": 5
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4575097,
+              "total": 6869957
+            }
+          },
+          "extra": {
+            "routeMs": 55.7,
+            "wallMs": 62
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 803,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 277.83,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.4,
+            "LayoutDuration": 0.19,
+            "LayoutDurationMs": 188.78,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 12.07,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 82,
+            "JSHeapUsedSize": 3503968,
+            "JSHeapUsedSizeDelta": 2887112,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 5906,
+            "NodesDelta": 5898,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 600,
+            "fcp": 104,
+            "firstCardAt": 102.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 51,
+            "tbt": 1,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 102.19999999552965,
+              "load": 128.09999999403954,
+              "responseEnd": 5.0999999940395355
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4576561,
+              "total": 6869957
+            }
+          },
+          "extra": {
+            "routeMs": 52.6,
+            "wallMs": 57
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 815,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 279.19,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 20.57,
+            "LayoutDuration": 0.19,
+            "LayoutDurationMs": 190.19,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 12.33,
+            "LayoutCount": 10,
+            "RecalcStyleCount": 82,
+            "JSHeapUsedSize": 3520876,
+            "JSHeapUsedSizeDelta": 2904020,
+            "JSHeapTotalSize": 5836800,
+            "JSHeapTotalSizeDelta": 4526080,
+            "Nodes": 5906,
+            "NodesDelta": 5898,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 616,
+            "fcp": 96,
+            "firstCardAt": 101.2,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 101.19999999552965,
+              "load": 128.19999999552965,
+              "responseEnd": 5.0999999940395355
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4593469,
+              "total": 6869957
+            }
+          },
+          "extra": {
+            "routeMs": 58.3,
+            "wallMs": 65
+          },
+          "errors": []
+        },
+        {
+          "scenario": "lab",
+          "wallMs": 807,
+          "metrics": {
+            "TaskDuration": 0.28,
+            "TaskDurationMs": 281.59,
+            "ScriptDuration": 0.02,
+            "ScriptDurationMs": 19.75,
+            "LayoutDuration": 0.19,
+            "LayoutDurationMs": 192.18,
+            "RecalcStyleDuration": 0.01,
+            "RecalcStyleDurationMs": 12.73,
+            "LayoutCount": 9,
+            "RecalcStyleCount": 83,
+            "JSHeapUsedSize": 3507764,
+            "JSHeapUsedSizeDelta": 2890908,
+            "JSHeapTotalSize": 6098944,
+            "JSHeapTotalSizeDelta": 4788224,
+            "Nodes": 5906,
+            "NodesDelta": 5898,
+            "JSEventListeners": 543,
+            "JSEventListenersDelta": 543,
+            "Documents": 8,
+            "DocumentsDelta": 6
+          },
+          "snapshot": {
+            "lcp": 600,
+            "fcp": 100,
+            "firstCardAt": 103.1,
+            "firstArticleAt": null,
+            "longTasks": 1,
+            "longTaskMax": 52,
+            "tbt": 2,
+            "cls": 0.8252,
+            "nav": {
+              "dcl": 103.10000000149012,
+              "load": 130.29999999701977,
+              "responseEnd": 4.899999998509884
+            },
+            "domNodes": 201,
+            "appNodes": 125,
+            "cards": 0,
+            "cssSheets": [
+              {
+                "href": "css/style.css",
+                "rules": 1518
+              },
+              {
+                "href": "vendor/atom-one-light.min.css",
+                "rules": 14
+              }
+            ],
+            "heap": {
+              "used": 4580357,
+              "total": 7132101
+            }
+          },
+          "extra": {
+            "routeMs": 51.6,
+            "wallMs": 59
+          },
+          "errors": []
+        }
+      ]
+    }
+  },
+  "traceRuns": {
+    "home": {
+      "scenario": "home",
+      "wallMs": 558,
+      "trace": {
+        "mainThread": {
+          "pid": 31948,
+          "tid": 27012,
+          "events": 1586,
+          "busyMs": 241.28,
+          "wallMs": 558,
+          "networkWaitMs": 316.72
+        },
+        "jsParseCompile": 0.99,
+        "jsEvaluate": 14.84,
+        "styleRecalc": 14.18,
+        "layout": 153.87,
+        "paint": 6.63,
+        "parseHtml": 4.45,
+        "gc": 0.65,
+        "timerTask": 4.28,
+        "topEvents": [
+          {
+            "name": "RunTask",
+            "ms": 241.28
+          },
+          {
+            "name": "Layout",
+            "ms": 153.87
+          },
+          {
+            "name": "UpdateLayoutTree",
+            "ms": 14.18
+          },
+          {
+            "name": "EvaluateScript",
+            "ms": 12.84
+          },
+          {
+            "name": "FunctionCall",
+            "ms": 5.06
+          },
+          {
+            "name": "Paint",
+            "ms": 4.56
+          },
+          {
+            "name": "ParseHTML",
+            "ms": 4.45
+          },
+          {
+            "name": "FireAnimationFrame",
+            "ms": 3.34
+          },
+          {
+            "name": "DocumentLoader::CommitNavigation",
+            "ms": 2.85
+          },
+          {
+            "name": "DocumentLoader::StartLoadingResponse",
+            "ms": 2.2
+          },
+          {
+            "name": "DocumentLoader::CreateParserPostCommit",
+            "ms": 2.05
+          },
+          {
+            "name": "RunMicrotasks",
+            "ms": 2.04
+          },
+          {
+            "name": "PrePaint",
+            "ms": 1.6
+          },
+          {
+            "name": "IntersectionObserverController::computeIntersections",
+            "ms": 1.49
+          },
+          {
+            "name": "Commit",
+            "ms": 1.38
+          }
+        ]
+      },
+      "cpu": {
+        "totalMs": 549.05,
+        "byUrl": {
+          "(anonymous)": 533.8,
+          "js/app.js": 14.97,
+          "js/knowledge.js": 0.29
+        },
+        "topFunctions": [
+          {
+            "fn": "(idle)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 332.47
+          },
+          {
+            "fn": "(program)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 200.09
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 199,
+            "ms": 4.03
+          },
+          {
+            "fn": "router",
+            "url": "js/app.js",
+            "line": 10549,
+            "ms": 2.83
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 0,
+            "ms": 1.73
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8658,
+            "ms": 1.69
+          },
+          {
+            "fn": "(garbage collector)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 0.61
+          },
+          {
+            "fn": "perfMark",
+            "url": "js/app.js",
+            "line": 296,
+            "ms": 0.6
+          },
+          {
+            "fn": "jsInline",
+            "url": "js/app.js",
+            "line": 316,
+            "ms": 0.58
+          },
+          {
+            "fn": "initTheme",
+            "url": "js/app.js",
+            "line": 11488,
+            "ms": 0.56
+          },
+          {
+            "fn": "applyTheme",
+            "url": "js/app.js",
+            "line": 11463,
+            "ms": 0.55
+          },
+          {
+            "fn": "homeCardHtml",
+            "url": "js/app.js",
+            "line": 3528,
+            "ms": 0.55
+          },
+          {
+            "fn": "escapeHtml",
+            "url": "js/app.js",
+            "line": 301,
+            "ms": 0.55
+          },
+          {
+            "fn": "getAllPosts",
+            "url": "js/app.js",
+            "line": 193,
+            "ms": 0.53
+          },
+          {
+            "fn": "addEventListener",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 0.52
+          },
+          {
+            "fn": "homeBoot",
+            "url": "js/app.js",
+            "line": 3426,
+            "ms": 0.3
+          },
+          {
+            "fn": "perfMark",
+            "url": "js/app.js",
+            "line": 296,
+            "ms": 0.28
+          },
+          {
+            "fn": "req.onupgradeneeded",
+            "url": "js/knowledge.js",
+            "line": 231,
+            "ms": 0.23
+          },
+          {
+            "fn": "getAllPosts",
+            "url": "js/app.js",
+            "line": 193,
+            "ms": 0.19
+          },
+          {
+            "fn": "ServiceWorkerContainer.register",
+            "url": "(anonymous)",
+            "line": 2,
+            "ms": 0.1
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/knowledge.js",
+            "line": 1248,
+            "ms": 0.06
+          }
+        ]
+      },
+      "coverage": {
+        "scripts": {
+          "js/data.js": {
+            "totalBytes": 28838,
+            "usedBytes": 28838,
+            "usedPct": 100
+          },
+          "js/user-posts.js": {
+            "totalBytes": 153,
+            "usedBytes": 153,
+            "usedPct": 100
+          },
+          "js/knowledge.js": {
+            "totalBytes": 73255,
+            "usedBytes": 14675,
+            "usedPct": 20.03
+          },
+          "js/app.js": {
+            "totalBytes": 457729,
+            "usedBytes": 87032,
+            "usedPct": 19.01
+          }
+        },
+        "totalBytes": 564042,
+        "usedBytes": 134236,
+        "usedPct": 23.8
+      },
+      "cssCoverage": {
+        "rules": 61,
+        "usedRules": 61,
+        "usedPct": 100,
+        "bytes": 10490,
+        "usedBytes": 10490,
+        "byteUsedPct": 100,
+        "note": "CDP CSS ruleUsage 仅列出被匹配/使用的规则（本机 Chromium），用于确认实际使用面，不能直接据此计算未使用字节"
+      },
+      "metrics": {
+        "TaskDuration": 0.21,
+        "TaskDurationMs": 212.44,
+        "ScriptDuration": 0.02,
+        "ScriptDurationMs": 16.62,
+        "LayoutDuration": 0.15,
+        "LayoutDurationMs": 147.85,
+        "RecalcStyleDuration": 0.01,
+        "RecalcStyleDurationMs": 13.99,
+        "LayoutCount": 7,
+        "RecalcStyleCount": 45,
+        "JSHeapUsedSize": 1882540,
+        "JSHeapUsedSizeDelta": 1265476,
+        "JSHeapTotalSize": 4194304,
+        "JSHeapTotalSizeDelta": 2883584,
+        "Nodes": 5649,
+        "NodesDelta": 5641,
+        "JSEventListeners": 512,
+        "JSEventListenersDelta": 512,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "snapshot": {
+        "lcp": 208,
+        "fcp": 104,
+        "firstCardAt": 110.1,
+        "firstArticleAt": null,
+        "longTasks": 1,
+        "longTaskMax": 57,
+        "tbt": 7,
+        "cls": 0.1089,
+        "nav": {
+          "dcl": 110.19999999552965,
+          "load": 140.10000000149012,
+          "responseEnd": 4.799999997019768
+        },
+        "domNodes": 2498,
+        "appNodes": 2425,
+        "cards": 90,
+        "cssSheets": [
+          {
+            "href": "css/style.css",
+            "rules": 1518
+          },
+          {
+            "href": "vendor/atom-one-light.min.css",
+            "rules": 14
+          }
+        ],
+        "heap": {
+          "used": 2616160,
+          "total": 4762792
+        }
+      },
+      "errors": [],
+      "traceFile": "docs/maintenance/m4b2-runtime/traces/optimized/home.trace.json.gz",
+      "traceEventCount": 9890
+    },
+    "search": {
+      "scenario": "search",
+      "wallMs": 1158,
+      "trace": {
+        "mainThread": {
+          "pid": 42072,
+          "tid": 41768,
+          "events": 2885,
+          "busyMs": 388.82,
+          "wallMs": 1158,
+          "networkWaitMs": 769.18
+        },
+        "jsParseCompile": 1.27,
+        "jsEvaluate": 30.37,
+        "styleRecalc": 19.83,
+        "layout": 225.91,
+        "paint": 16.67,
+        "parseHtml": 4.77,
+        "gc": 2.17,
+        "timerTask": 19.67,
+        "topEvents": [
+          {
+            "name": "RunTask",
+            "ms": 388.82
+          },
+          {
+            "name": "Layout",
+            "ms": 225.91
+          },
+          {
+            "name": "EvaluateScript",
+            "ms": 24.65
+          },
+          {
+            "name": "FunctionCall",
+            "ms": 20.93
+          },
+          {
+            "name": "UpdateLayoutTree",
+            "ms": 19.83
+          },
+          {
+            "name": "TimerFire",
+            "ms": 13.01
+          },
+          {
+            "name": "Paint",
+            "ms": 9.24
+          },
+          {
+            "name": "FireAnimationFrame",
+            "ms": 6.21
+          },
+          {
+            "name": "RunMicrotasks",
+            "ms": 5.75
+          },
+          {
+            "name": "Layerize",
+            "ms": 5.57
+          },
+          {
+            "name": "ParseHTML",
+            "ms": 4.77
+          },
+          {
+            "name": "IntersectionObserverController::computeIntersections",
+            "ms": 3.47
+          },
+          {
+            "name": "Commit",
+            "ms": 3.36
+          },
+          {
+            "name": "PrePaint",
+            "ms": 3.27
+          },
+          {
+            "name": "DocumentLoader::CommitNavigation",
+            "ms": 2.84
+          }
+        ]
+      },
+      "cpu": {
+        "totalMs": 1151.58,
+        "byUrl": {
+          "(anonymous)": 1122.02,
+          "js/app.js": 27.01,
+          "js/knowledge.js": 0.23,
+          "js/tech-navigation.js": 1.69,
+          "js/search-discovery.js": 0.4,
+          "js/papers.js": 0.22
+        },
+        "topFunctions": [
+          {
+            "fn": "(idle)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 794.89
+          },
+          {
+            "fn": "(program)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 318.58
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 199,
+            "ms": 3.95
+          },
+          {
+            "fn": "router",
+            "url": "js/app.js",
+            "line": 10549,
+            "ms": 2.3
+          },
+          {
+            "fn": "collectSearchResults",
+            "url": "js/app.js",
+            "line": 4057,
+            "ms": 2.29
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8658,
+            "ms": 2.21
+          },
+          {
+            "fn": "(garbage collector)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 1.71
+          },
+          {
+            "fn": "initTheme",
+            "url": "js/app.js",
+            "line": 11488,
+            "ms": 1.69
+          },
+          {
+            "fn": "buildSearchResult",
+            "url": "js/app.js",
+            "line": 3678,
+            "ms": 1.17
+          },
+          {
+            "fn": "countSearchHits",
+            "url": "js/app.js",
+            "line": 532,
+            "ms": 1.15
+          },
+          {
+            "fn": "buildModel",
+            "url": "js/tech-navigation.js",
+            "line": 590,
+            "ms": 1.14
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 0,
+            "ms": 1.11
+          },
+          {
+            "fn": "makeSearchSnippet",
+            "url": "js/app.js",
+            "line": 693,
+            "ms": 0.67
+          },
+          {
+            "fn": "elementState",
+            "url": "(anonymous)",
+            "line": 7552,
+            "ms": 0.65
+          },
+          {
+            "fn": "serializeAsCallArgument",
+            "url": "(anonymous)",
+            "line": 199,
+            "ms": 0.62
+          },
+          {
+            "fn": "formatDate",
+            "url": "js/app.js",
+            "line": 218,
+            "ms": 0.61
+          },
+          {
+            "fn": "query",
+            "url": "(anonymous)",
+            "line": 5815,
+            "ms": 0.61
+          },
+          {
+            "fn": "rememberEntryState",
+            "url": "js/app.js",
+            "line": 11118,
+            "ms": 0.6
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 4373,
+            "ms": 0.6
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "(anonymous)",
+            "line": 5813,
+            "ms": 0.59
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 808,
+            "ms": 0.59
+          },
+          {
+            "fn": "selectSearchBestMatch",
+            "url": "js/app.js",
+            "line": 4479,
+            "ms": 0.59
+          },
+          {
+            "fn": "InjectedScript",
+            "url": "(anonymous)",
+            "line": 6968,
+            "ms": 0.58
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "(anonymous)",
+            "line": 5634,
+            "ms": 0.58
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "(anonymous)",
+            "line": 1,
+            "ms": 0.58
+          }
+        ]
+      },
+      "coverage": {
+        "scripts": {
+          "js/data.js": {
+            "totalBytes": 28838,
+            "usedBytes": 28838,
+            "usedPct": 100
+          },
+          "js/user-posts.js": {
+            "totalBytes": 153,
+            "usedBytes": 153,
+            "usedPct": 100
+          },
+          "js/knowledge.js": {
+            "totalBytes": 73255,
+            "usedBytes": 14675,
+            "usedPct": 20.03
+          },
+          "js/app.js": {
+            "totalBytes": 457729,
+            "usedBytes": 140108,
+            "usedPct": 30.61
+          },
+          "js/tech-navigation.js": {
+            "totalBytes": 52224,
+            "usedBytes": 28208,
+            "usedPct": 54.01
+          },
+          "js/search-discovery.js": {
+            "totalBytes": 8784,
+            "usedBytes": 8702,
+            "usedPct": 99.07
+          },
+          "js/courses.js": {
+            "totalBytes": 8389,
+            "usedBytes": 8389,
+            "usedPct": 100
+          },
+          "js/course-notes.js": {
+            "totalBytes": 51075,
+            "usedBytes": 51075,
+            "usedPct": 100
+          },
+          "js/papers.js": {
+            "totalBytes": 149414,
+            "usedBytes": 149414,
+            "usedPct": 100
+          },
+          "js/note-slugs.js": {
+            "totalBytes": 699,
+            "usedBytes": 699,
+            "usedPct": 100
+          }
+        },
+        "totalBytes": 1509233,
+        "usedBytes": 542053,
+        "usedPct": 35.92
+      },
+      "cssCoverage": {
+        "rules": 111,
+        "usedRules": 111,
+        "usedPct": 100,
+        "bytes": 18249,
+        "usedBytes": 18249,
+        "byteUsedPct": 100,
+        "note": "CDP CSS ruleUsage 仅列出被匹配/使用的规则（本机 Chromium），用于确认实际使用面，不能直接据此计算未使用字节"
+      },
+      "metrics": {
+        "TaskDuration": 0.36,
+        "TaskDurationMs": 355.93,
+        "ScriptDuration": 0.03,
+        "ScriptDurationMs": 34.09,
+        "LayoutDuration": 0.22,
+        "LayoutDurationMs": 219.84,
+        "RecalcStyleDuration": 0.02,
+        "RecalcStyleDurationMs": 19.65,
+        "LayoutCount": 12,
+        "RecalcStyleCount": 96,
+        "JSHeapUsedSize": 7041156,
+        "JSHeapUsedSizeDelta": 6424092,
+        "JSHeapTotalSize": 10625024,
+        "JSHeapTotalSizeDelta": 9314304,
+        "Nodes": 6475,
+        "NodesDelta": 6467,
+        "JSEventListeners": 550,
+        "JSEventListenersDelta": 550,
+        "Documents": 6,
+        "DocumentsDelta": 4
+      },
+      "snapshot": {
+        "lcp": 880,
+        "fcp": 104,
+        "firstCardAt": 109.3,
+        "firstArticleAt": null,
+        "longTasks": 2,
+        "longTaskMax": 78,
+        "tbt": 35,
+        "cls": 0.1179,
+        "nav": {
+          "dcl": 109.29999999701977,
+          "load": 139.69999999552965,
+          "responseEnd": 4.399999998509884
+        },
+        "domNodes": 488,
+        "appNodes": 409,
+        "cards": 7,
+        "cssSheets": [
+          {
+            "href": "css/style.css",
+            "rules": 1518
+          },
+          {
+            "href": "vendor/atom-one-light.min.css",
+            "rules": 14
+          }
+        ],
+        "heap": {
+          "used": 8317477,
+          "total": 11861793
+        }
+      },
+      "errors": [],
+      "traceFile": "docs/maintenance/m4b2-runtime/traces/optimized/search.trace.json.gz",
+      "traceEventCount": 14358
+    },
+    "graph": {
+      "scenario": "graph",
+      "wallMs": 958,
+      "trace": {
+        "mainThread": {
+          "pid": 45224,
+          "tid": 9232,
+          "events": 2613,
+          "busyMs": 381.51,
+          "wallMs": 958,
+          "networkWaitMs": 576.49
+        },
+        "jsParseCompile": 1.13,
+        "jsEvaluate": 65.77,
+        "styleRecalc": 64.29,
+        "layout": 174.25,
+        "paint": 12.32,
+        "parseHtml": 9.96,
+        "gc": 3.19,
+        "timerTask": 4.57,
+        "topEvents": [
+          {
+            "name": "RunTask",
+            "ms": 381.51
+          },
+          {
+            "name": "Layout",
+            "ms": 174.25
+          },
+          {
+            "name": "UpdateLayoutTree",
+            "ms": 64.29
+          },
+          {
+            "name": "RunMicrotasks",
+            "ms": 46.92
+          },
+          {
+            "name": "EventDispatch",
+            "ms": 44.94
+          },
+          {
+            "name": "EvaluateScript",
+            "ms": 18.88
+          },
+          {
+            "name": "ParseHTML",
+            "ms": 9.96
+          },
+          {
+            "name": "Paint",
+            "ms": 8.2
+          },
+          {
+            "name": "FunctionCall",
+            "ms": 6.75
+          },
+          {
+            "name": "FireAnimationFrame",
+            "ms": 3.47
+          },
+          {
+            "name": "MinorGC",
+            "ms": 3.04
+          },
+          {
+            "name": "DocumentLoader::CommitNavigation",
+            "ms": 3.03
+          },
+          {
+            "name": "Layerize",
+            "ms": 2.55
+          },
+          {
+            "name": "V8.GC_SCAVENGER",
+            "ms": 2.51
+          },
+          {
+            "name": "V8.GC_SCAVENGER_SCAVENGE",
+            "ms": 2.41
+          }
+        ]
+      },
+      "cpu": {
+        "totalMs": 947.22,
+        "byUrl": {
+          "(anonymous)": 888.62,
+          "js/app.js": 16.93,
+          "js/knowledge.js": 0.11,
+          "js/knowledge-graph.js": 5.54,
+          "js/related.js": 27.46,
+          "js/graph-demo.js": 8.56
+        },
+        "topFunctions": [
+          {
+            "fn": "(idle)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 597.99
+          },
+          {
+            "fn": "(program)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 284.96
+          },
+          {
+            "fn": "render",
+            "url": "js/graph-demo.js",
+            "line": 236,
+            "ms": 6.89
+          },
+          {
+            "fn": "scorePairFast",
+            "url": "js/related.js",
+            "line": 321,
+            "ms": 4.73
+          },
+          {
+            "fn": "hitInText",
+            "url": "js/related.js",
+            "line": 472,
+            "ms": 4.14
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 199,
+            "ms": 4.04
+          },
+          {
+            "fn": "router",
+            "url": "js/app.js",
+            "line": 10549,
+            "ms": 3.51
+          },
+          {
+            "fn": "recommend",
+            "url": "js/related.js",
+            "line": 526,
+            "ms": 2.99
+          },
+          {
+            "fn": "(garbage collector)",
+            "url": "(anonymous)",
+            "line": -1,
+            "ms": 2.86
+          },
+          {
+            "fn": "scorePair",
+            "url": "js/related.js",
+            "line": 382,
+            "ms": 1.79
+          },
+          {
+            "fn": "plainTagItems",
+            "url": "js/related.js",
+            "line": 302,
+            "ms": 1.79
+          },
+          {
+            "fn": "addAll",
+            "url": "js/related.js",
+            "line": 551,
+            "ms": 1.76
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/related.js",
+            "line": 307,
+            "ms": 1.71
+          },
+          {
+            "fn": "mount",
+            "url": "js/graph-demo.js",
+            "line": 43,
+            "ms": 1.67
+          },
+          {
+            "fn": "uniq",
+            "url": "js/related.js",
+            "line": 83,
+            "ms": 1.65
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/app.js",
+            "line": 8658,
+            "ms": 1.62
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/knowledge-graph.js",
+            "line": 66,
+            "ms": 1.16
+          },
+          {
+            "fn": "buildModel",
+            "url": "js/knowledge-graph.js",
+            "line": 31,
+            "ms": 1.15
+          },
+          {
+            "fn": "initTheme",
+            "url": "js/app.js",
+            "line": 11488,
+            "ms": 1.13
+          },
+          {
+            "fn": "(anonymous)",
+            "url": "js/knowledge-graph.js",
+            "line": 69,
+            "ms": 1.12
+          },
+          {
+            "fn": "loadContentLinksIndex",
+            "url": "js/app.js",
+            "line": 1429,
+            "ms": 0.65
+          },
+          {
+            "fn": "norm",
+            "url": "js/related.js",
+            "line": 74,
+            "ms": 0.65
+          },
+          {
+            "fn": "tagWeightCached",
+            "url": "js/related.js",
+            "line": 287,
+            "ms": 0.65
+          },
+          {
+            "fn": "add",
+            "url": "js/related.js",
+            "line": 546,
+            "ms": 0.61
+          },
+          {
+            "fn": "capEdges",
+            "url": "js/knowledge-graph.js",
+            "line": 136,
+            "ms": 0.61
+          }
+        ]
+      },
+      "coverage": {
+        "scripts": {
+          "js/data.js": {
+            "totalBytes": 28838,
+            "usedBytes": 28838,
+            "usedPct": 100
+          },
+          "js/user-posts.js": {
+            "totalBytes": 153,
+            "usedBytes": 153,
+            "usedPct": 100
+          },
+          "js/knowledge.js": {
+            "totalBytes": 73255,
+            "usedBytes": 14675,
+            "usedPct": 20.03
+          },
+          "js/app.js": {
+            "totalBytes": 457729,
+            "usedBytes": 91916,
+            "usedPct": 20.08
+          },
+          "js/knowledge-graph.js": {
+            "totalBytes": 9442,
+            "usedBytes": 6980,
+            "usedPct": 73.93
+          },
+          "js/related.js": {
+            "totalBytes": 23114,
+            "usedBytes": 19874,
+            "usedPct": 85.98
+          },
+          "js/graph-demo.js": {
+            "totalBytes": 26307,
+            "usedBytes": 14154,
+            "usedPct": 53.8
+          }
+        },
+        "totalBytes": 966355,
+        "usedBytes": 222324,
+        "usedPct": 23.01
+      },
+      "cssCoverage": {
+        "rules": 98,
+        "usedRules": 98,
+        "usedPct": 100,
+        "bytes": 13908,
+        "usedBytes": 13908,
+        "byteUsedPct": 100,
+        "note": "CDP CSS ruleUsage 仅列出被匹配/使用的规则（本机 Chromium），用于确认实际使用面，不能直接据此计算未使用字节"
+      },
+      "metrics": {
+        "TaskDuration": 0.35,
+        "TaskDurationMs": 348.98,
+        "ScriptDuration": 0.02,
+        "ScriptDurationMs": 19,
+        "LayoutDuration": 0.17,
+        "LayoutDurationMs": 167.27,
+        "RecalcStyleDuration": 0.06,
+        "RecalcStyleDurationMs": 64.06,
+        "LayoutCount": 9,
+        "RecalcStyleCount": 54,
+        "JSHeapUsedSize": 6559428,
+        "JSHeapUsedSizeDelta": 5942364,
+        "JSHeapTotalSize": 14962688,
+        "JSHeapTotalSizeDelta": 13651968,
+        "Nodes": 12029,
+        "NodesDelta": 12021,
+        "JSEventListeners": 556,
+        "JSEventListenersDelta": 556,
+        "Documents": 8,
+        "DocumentsDelta": 6
+      },
+      "snapshot": {
+        "lcp": 212,
+        "fcp": 108,
+        "firstCardAt": 111.5,
+        "firstArticleAt": null,
+        "longTasks": 2,
+        "longTaskMax": 61,
+        "tbt": 18,
+        "cls": 0.8226,
+        "nav": {
+          "dcl": 111.60000000149012,
+          "load": 141.69999999552965,
+          "responseEnd": 6.600000001490116
+        },
+        "domNodes": 4311,
+        "appNodes": 4235,
+        "cards": 0,
+        "cssSheets": [
+          {
+            "href": "css/style.css",
+            "rules": 1518
+          },
+          {
+            "href": "vendor/atom-one-light.min.css",
+            "rules": 14
+          }
+        ],
+        "heap": {
+          "used": 7610499,
+          "total": 15974099
+        }
+      },
+      "errors": [],
+      "traceFile": "docs/maintenance/m4b2-runtime/traces/optimized/graph.trace.json.gz",
+      "traceEventCount": 13248
+    }
+  },
+  "meta": {
+    "phase": "optimized",
+    "startedAt": "2026-12-17T02:48:21.864Z",
+    "browser": "158.0.8127.108",
+    "channel": "chrome",
+    "node": "v22.23.5",
+    "platform": "win32",
+    "arch": "x64",
+    "root": "D:\\workfunny\\blog",
+    "serviceWorkers": "blocked",
+    "viewport": "1440x900"
+  },
+  "finishedAt": "2026-12-17T02:49:02.594Z"
+}

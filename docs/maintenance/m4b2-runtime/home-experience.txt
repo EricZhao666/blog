@@ -1,0 +1,36 @@
+﻿浏览器: chrome 158.0.8127.108
+PASS H1.1 无个人记录时不渲染模块且首页完整  ({"state":"empty","blocks":0,"cards":90,"prefsBtn":true})
+PASS H1.2 有数据后按默认顺序渲染四个模块  (continue,recent,favorites,directions)
+PASS H1.3 统计脚本按需加载后方向区有结果  (dirs)
+PASS H1.4 方向区说明多归属且不宣称唯一总数  (最近学习方向 查看统计 复用知识库统计口径：只按内容自带标签/分类归类 机器人与具身智能 2 人工智能与机器学习 2 一条内容可以属于多个方)
+PASS H2.1 继续阅读跳到真实文章并恢复进度  ({"hash":"#/post/vla-model-intro","scrollY":1714,"hasPersonal":false})
+PASS H2.2 返回首页后个人模块重新渲染
+PASS H3.1 输入搜索词后只显示结果，不渲染个人模块  ({"personal":false,"results":23})
+PASS H3.2 清空搜索词后个人模块与文章列表同时恢复
+PASS H4.1 设置入口可键盘打开并暴露 4 个开关 + 3 个预设  ({"expanded":"true","boxes":4,"presets":3,"focused":"homePrefsBtn"})
+PASS H4.2 空格隐藏模块且焦点留在该复选框  ({"blocks":["continue","favorites","directions"],"focus":"recent"})
+PASS H4.3 隐藏写入偏好并给出状态提示  ({"v":1,"hidden":["recent"],"order":["continue","re)
+PASS H4.4 预设顺序（阅读优先）立即生效  (continue,directions,favorites)
+PASS H4.5 Escape 关闭面板并把焦点还给入口  ({"hidden":true,"expanded":"false","focus":"homePrefsBtn"})
+PASS H4.6 刷新后偏好仍然生效  (continue,directions,favorites)
+PASS H4.7 恢复默认布局还原顺序与显示  (continue,recent,favorites,directions)
+PASS H5.1 失效内容有提示且不生成链接  ({"text":"已删除的合成内容文章 · 进度 0% · 内容已删除或迁移","links":0})
+PASS H6.1 另一标签页收藏后首页模块自动同步  (收藏
+2)
+PASS H7.1 快速连续切换后回到首页且模块不重复、不串页  ({"hash":"#/","personal":true,"blocks":4,"stray":0,"cards":90})
+PASS H8.1 读取失败只降级个人模块，文章列表不受影响  ({"blocks":0,"retry":true,"cards":90})
+PASS H8.2 重试后模块恢复
+PASS H9 主流程无未捕获异常  (none)
+PASS H10.1 390px 深色下无横向溢出且模块/文章都在  ({"overflow":true,"theme":"dark","bg":"rgb(15, 17, 21)","blocks":4,"cards":90,"btnWidth":358})
+PASS H10.2 深色主题实际生效  (rgb(15, 17, 21))
+PASS H10.3 768px 无溢出且文章列表保持单列  ({"overflow":true,"blocks":4,"cols":1})
+PASS H10.4 1440px 无溢出且文章列表两列  ({"overflow":true,"blocks":4,"cols":2})
+PASS H11.1 IndexedDB 不可用时模块仍可用（内存）且文章列表完整  ({"blocks":3,"cards":90,"degraded":true})
+PASS H11.2 统计脚本失败只影响方向区  (最近学习方向查看统计复用知识库统计口径：只按内容自带标签/分类归类方向统计暂时不可用（统计模块未加载)
+PASS H11.3 离线再次访问首页：文章与个人模块都可用  ({"state":"ready","blocks":4,"cards":90})
+PASS H12.1 firefox 首页渲染个人模块且不溢出  ({"blocks":3,"cards":90,"overflow":true})
+PASS H12.2 firefox 无运行时异常  (none)
+PASS H12.1 webkit 首页渲染个人模块且不溢出  ({"blocks":3,"cards":90,"overflow":true})
+PASS H12.2 webkit 无运行时异常  (none)
+
+合计 32 项，PASS 32，FAIL 0

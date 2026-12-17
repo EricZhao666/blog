@@ -1,0 +1,99 @@
+﻿PASS A1.1 学习序列按导览→阶段→案例去重且顺序稳定  (p1:intro,p2:stage,p3:stage,p4:case)
+PASS A1.2 空记录：路线唯一 ID 分母为 4，状态未开始  ({"total":4,"state":"not_started"})
+PASS A1.3 空记录：下一篇选择最早核心内容（路线导览）且不伪造续读
+PASS A1.4 阶段分母只取该阶段 articles 唯一有效 ID，空阶段暂不可用而非已完成  ([{"i":1,"t":2,"s":"not_started"},{"i":2,"t":1,"s":"not_started"},{"i":3,"t":0,"s":"unavailable"}])
+PASS A2.1 部分阅读：done/reading 计数与阅读进度正确，readState=none 的收藏/访问不算已读  ({"done":1,"reading":1,"state":"learning"})
+PASS A2.2 跳过已完成：最早未完成核心内容为阅读中的 p2，并标记可恢复
+PASS A2.3 阶段进度：阅读中计入阶段但不把收藏/浏览当完成
+PASS A2.4 收藏/待读/访问记录不能冒充已读或阅读中
+PASS A3.1 全部已读：完成态、无虚假下一篇、空阶段仍为暂不可用  ({"state":"completed","next":null,"s3":"unavailable"})
+PASS A4.1 同一文章跨路线复用同一阅读状态，阶段内重复文章不重复计数  ([{"s":"dup","d":1,"n":"p1"},{"s":"shared","d":1,"n":"p3"}])
+PASS A4.2 不存在的目标不进入分母/序列，空路线暂不可用且不自动完成
+PASS A4.3 空路线没有核心文章时显示暂不可用，不标记已完成、不生成下一篇
+PASS A5.1 人工已读/未读状态优先：manual done 计完成，manual none 不计阅读中
+PASS A5.2 续读边界：5% 可恢复、95% 与 2% 不可恢复
+PASS A6.1 complete=false：明确不完整语义，不确认统计/不生成下一步/不把缺记录当未读  (["incomplete","incomplete","unavailable"])
+PASS A6.2 缺少 complete=true 的快照不得被视为确认数据
+PASS A6.3 Knowledge 不可用：返回暂不可用且无下一篇
+PASS A7.1 导览/阶段/案例重叠及全读完后不生成虚假下一篇
+PASS A7.2 计算确定性：同一输入重复计算结果一致
+浏览器: chromium 156.0.8078.4
+PASS B1.1 三条路线卡片均显示开始学习入口与只读进度  ([{"s":"fundamentals","st":"ready","t":"开始学习：机器人运动规划与控制技术全景"},{"s":"embodied-learning","st":"ready","t":"开始学习：机器人策略学习技术全景与学习路线"},{"s":"industrial","st":"ready","t":"开始学习：工业机器人与智能制造技术全景"}])
+PASS B1.2 未开始路线文本语义为未开始且分母等于 uniqueIds  (已读 0 / 12 · 未开始 | 已读 0 / 21 · 未开始 | 已读 0 / 15 · 未开始)
+PASS B1.3 开始学习目标按既有编排顺序指向路线导览
+PASS B1.4 未开始且无续读位置时不带 data-km-resume
+PASS B1.5 路线卡片所有入口均为有效文章目标
+PASS B1.6 点击开始学习正常进入文章且不伪造阅读进度/续读位置  ({"hash":"#/post/robot-motion-planning-control-panorama","state":"none","progress":0,"pending":null})
+PASS B1.7 路线详情提供学习入口与每阶段紧凑进度  (["阶段进度：已读 0 / 2 · 未开始","阶段进度：已读 0 / 4 · 未开始","阶段进度：已读 0 / 4 · 未开始","阶段进度：已读 0 / 1 · 未开始"])
+PASS B1.8 未开始路线给出下一学习目标提示（导览不属于阶段时不伪造当前阶段）  ({"cur":[],"slot":"开始学习：机器人运动规划与控制技术全景\n下一学习目标：路线导览"})
+PASS B1.9 学习入口键盘可聚焦并用 Enter 进入目标文章  (#/post/robot-motion-planning-control-panorama)
+PASS B1.10 路线浏览无运行时异常  ()
+PASS B2.1 跳过已完成并选择最早未完成核心文章  ({"href":"#/post/robot-lie-groups-se3-kinematics","text":"继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学","resume":"post:robot-lie-groups-se3-kinematics","progress":"0.4"})
+PASS B2.2 路线进度显示已读/在读/已有进度/学习中语义  (已读 1 / 12 · 在读 1（40%） · 学习中)
+PASS B2.3 阶段进度显示已读/在读/总数/状态与当前阶段  (阶段进度：已读 0 / 2 · 在读 1（40%） · 学习中 · 当前阶段)
+PASS B2.4 存在有效续读位置时复用 data-km-resume  ({"resume":"post:robot-lie-groups-se3-kinematics","progress":"0.4"})
+PASS B2.5 继续学习恢复有效阅读位置并提示  ({"hash":"#/post/robot-lie-groups-se3-kinematics","scrollY":127,"toast":"已恢复到上次阅读位置"})
+PASS B2.6 续读后不产生重复节点/异常  ()
+PASS B3.1 阅读进度过低（2%）不伪造可恢复入口  ({"link":{"href":"#/post/robot-lie-groups-se3-kinematics","text":"继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学","resume":null,"progress":null},"progress":"已读 1 / 12 · 在读 1（2%） · 学习中"})
+PASS B3.2 已完成（即使保留旧 progress=0.5）会跳过，不生成续读入口  ({"prog":"已读 2 / 12 · 学习中","link":{"href":"#/post/robot-inverse-kinematics-jacobian-singularity","text":"继续学习：机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制","resume":null,"progress":null},"stage":"阶段进度：已读 1 / 2 · 学习中 · 当前阶段"})
+PASS B3.3 阅读进度过高（96%）不标记为可恢复续读  ({"prog":"已读 2 / 12 · 在读 1（96%） · 学习中","link":{"href":"#/post/robot-inverse-kinematics-jacobian-singularity","text":"继续学习：机械臂逆运动学、雅可比矩阵、奇异性与冗余自由度控制","resume":null,"progress":null}})
+PASS B3.4 已完成文章的过期续读状态不恢复位置  ({"scrollY":0,"toast":"","pending":null})
+PASS B3.5 其他文章的续读键不会错误恢复到当前文章  ({"scrollY":0,"hash":"#/post/robot-lie-groups-se3-kinematics"})
+PASS B3.6 续读后立即切换路由不会错误恢复或写入已离开页面  ({"hash":"#/tech?tab=routes","scrollY":0,"hasArticle":false,"toast":""})
+PASS B3.7 全部核心文章已读后路线卡片显示已完成且无虚假下一篇  ({"slot":"路线核心阅读已完成（已读 12 / 12）\n\n完成核心文章阅读不代表已掌握技术、完成实验或具备实际工程能力。\n\n回顾路线","progress":"已读 12 / 12 · 已完成"})
+PASS B3.8 完成态保留回顾路线与延伸入口，且不宣称掌握技术/完成实验  ({"slot":"路线核心阅读已完成（已读 12 / 12）\n\n完成核心文章阅读不代表已掌握技术、完成实验或具备实际工程能力。\n\n回顾路线","links":[{"href":"#/tech/route/fundamentals","text":"回顾路线"}]})
+PASS B3.9 完成态全流程无异常  ()
+PASS C1.3 收藏/待读/访问记录不参与路线完成率推断  (已读 0 / 21 · 未开始)
+PASS C1.1 查看路线/阶段/知识中心/学习统计前后个人记录快照完全一致  ({"b":"3-1jrzsk5","a":"3-1jrzsk5"})
+PASS C1.2 只读浏览不新增本地个人记录键
+PASS C2.1 同一文章属于多条路线时分别展示真实归属，不擅自选择唯一路线  ([{"href":"#/tech/route/fundamentals","text":"路线 A · 机器人基础与运动控制路线"},{"href":"#/tech/route/synthetic-progress","text":"路线 T · 学习进度共享验证路线"}])
+PASS C2.2 文章页路线上下文展示对应阶段进度并保留返回路线入口  ([{"key":"fundamentals|1","text":"阶段进度：已读 0 / 2 · 在读 1（40%） · 学习中","state":"ready"},{"key":"synthetic-progress|1","text":"阶段进度：已读 0 / 2 · 在读 1（40%） · 学习中 · 当前阶段","state":"ready"}])
+PASS C2.3 同一文章状态跨路线同步更新  ([{"key":"fundamentals|1","text":"阶段进度：已读 1 / 2 · 学习中","state":"ready"},{"key":"synthetic-progress|1","text":"阶段进度：已读 1 / 2 · 学习中 · 当前阶段","state":"ready"}])
+PASS C2.4 多条路线展示无运行时异常  ()
+PASS C3.1 人工标记已读后技术导航进度实时同步  ({"t7":"已读 1 / 12 · 学习中","link":{"href":"#/post/robot-lie-groups-se3-kinematics","text":"继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学","resume":null,"progress":null}})
+PASS C3.2 人工标记未读后进度回退为未开始且下一篇回到最早核心内容  ({"t7":"已读 0 / 12 · 未开始","link":{"href":"#/post/robot-motion-planning-control-panorama","text":"开始学习：机器人运动规划与控制技术全景","resume":null,"progress":null}})
+PASS C3.3 删除个人记录后进度同步更新  (已读 1 / 12 · 学习中)
+PASS C3.4 导入个人记录后进度实时同步  ({"imp":{"validate":true,"apply":{"ok":true,"replaced":false,"imported":1,"categories":0,"changed":true}},"t7":"已读 2 / 12 · 学习中"})
+PASS C3.5 其他标签页更新阅读状态后技术导航进度同步
+PASS C3.6 离开页面后重新进入路线读取最新个人状态  (已读 2 / 12 · 学习中)
+PASS C4.1 异步结果乱序时旧快照结果不覆盖新状态  ({"n":2,"text":"已读 2 / 12 · 学习中"})
+PASS C4.2 快速切换路由后旧请求不写入已经离开的页面  ({"hash":"#/knowledge?tab=continue","state":"ready","text":"只读统计三条学习路线的核心文章阅读情况（仅 readState=done 计为已读，不含浏览、收藏与待读）。\n\n路线 A · 机器人基础与运动控制路线\n未开始\n\n已读 0 / 12 · 未开始\n\n开始学习：机器人运动规划与控制技术全景\n下一"})
+PASS C5.1 complete=false 时路线/阶段明确提示不完整，不把缺记录当未读  ({"progressText":"本地阅读进度数据不完整，暂无法确认完成情况","progressState":"incomplete","slotState":"incomplete","slotText":"本地阅读进度数据不完整，暂无法确认下一步（缓存回退数据不可靠）。","slotLinks":0,"stageState":"incomplete","stageText":"阶段进度：数据不完整，暂无法确认","postStatus":"—"})
+PASS C5.2 知识中心在快照不完整时显示明确提示且不确认未开始路线  ({"state":"incomplete","text":"本地阅读进度数据不完整（缓存回退），以下路线暂无法确认完成情况；缺少的记录不会被当作未读。 读取失败缓存回退\n\n路线 A · 机器人基础与运动控制路线\n数据不完整\n\n完成情况暂无法确认（本地阅读进度不完整）\n\n路线 B · 具身智能与机器人学习路线\n数据不完整\n\n完成情况暂无法确认（本地阅读进度不完整）\n\n路线 C · 工业机器人与智能制造工程路线\n数据不完整\n\n完成情况暂无法确认（本地阅读进度不完整）","rows":["incomplete","incomplete","incomplete"],"continueLinks":0})
+PASS C5.3 数据库读取失败时显示暂不可用、无无效入口且不清除已有记录  ({"s":"unavailable","t":"本地阅读进度暂不可用","after":"已读 1 / 12 · 学习中"})
+PASS C5.4 本地存储降级时提示不完整且不出现无效学习入口  ({"degraded":true,"progress":"本地阅读进度数据不完整，暂无法确认完成情况","progressState":"incomplete","slotState":"incomplete","slotLinks":0,"postLinks":11})
+PASS C5.5 Knowledge 不可用时路线进度明确暂不可用且仍可浏览文章  ({"hasKnowledge":false,"progressState":"unavailable","progress":"本地阅读进度暂不可用","slotState":"unavailable","slotLinks":0,"postLinks":11})
+PASS C5.6 Knowledge 不可用时文章链接正常打开
+PASS C5.7 所有降级路径无未捕获异常  ()
+PASS D1.1 进度信息具有明确文本语义而非只依赖颜色
+PASS D1.2 路线卡片续学入口目标均有效，无新增无效资源链接
+PASS D2.1 移动端深色主题路线卡片无溢出且续学入口可读  ({"overflow":true,"theme":"dark","bg":"rgb(21, 24, 29)","continueVisible":true})
+PASS D2.2 移动端路线详情阶段进度可见且无横向溢出  ({"overflow":true,"stageVisible":true,"stageBg":"rgb(21, 24, 29)"})
+PASS D2.3 移动端深色知识中心路线进度可用且无溢出  ({"overflow":true,"visible":true,"items":3,"itemBg":"rgb(26, 29, 35)"})
+PASS D2.4 移动端文章路线上下文进度无溢出  ({"overflow":true,"spans":1,"states":["ready"]})
+PASS D2.5 移动端深色无运行时异常  ()
+PASS D3.1 知识中心学习路线进度展示三条路线，全部未开始提供技术导航入口  ({"state":"ready","items":3,"allIdle":true})
+PASS D3.2 全部未开始入口一键进入技术导航学习路线
+PASS D3.3 知识中心优先展示已经开始的路线且保持路线顺序  (["fundamentals:learning","industrial:completed","embodied-learning:not_started"])
+PASS D3.4 已开始路线提供继续下一篇，已完成路线显示核心阅读完成与回顾入口  ({"a":{"href":"#/post/robot-lie-groups-se3-kinematics","text":"继续学习：SO(3)、SE(3)、李群李代数与机器人空间运动学","resume":null},"b":{"href":"#/post/robot-policy-learning-roadmap","text":"开始学习：机器人策略学习技术全景与学习路线","resume":null},"c":"路线 C · 工业机器人与智能制造工程路线\n已完成\n\n已读 15 / 15 · 已完成\n\n路线核心阅读已完成\n阅读完成不等于掌握技术或完成实验\n回顾路线"})
+PASS D3.5 知识中心一键继续下一篇进入正确文章
+PASS D4.1 展示路线进度不加载论文、正文或实验室脚本  (/js/data.js,/js/user-posts.js,/js/knowledge.js,/js/app.js,/js/tech-navigation.js,/js/learning-progress.js,/js/projects.js)
+PASS D4.2 进度刷新不重复插节点、空闲不轮询、单轮刷新只读一份快照  ({"before":{"slots":1,"stages":4,"stageLi":4},"after":{"slots":1,"stages":4,"stageLi":4},"idleCalls":0,"burstCalls":3})
+PASS D4.3 SW 版本递增并预热学习进度模块
+PASS D4.4 按需加载与客户端交互全程无未捕获异常  ()
+PASS D5.1 离线重载后路线进度仍从本地快照只读显示  ({"warmed":true,"offlineOk":true,"offState":{"state":"ready","text":"已读 1 / 12 · 学习中"}})
+PASS D5.2 离线路线页无运行时异常  ()
+PASS E1.1 有效阅读状态正常恢复并提示  ({"hash":"#/post/robot-lie-groups-se3-kinematics","scrollY":781,"toast":"已恢复到上次阅读位置","pending":null,"record":{"readState":"reading","progress":0.45,"lastSeenAt":1797476114392},"resumeCalls":1,"resumeArg":2004.34296875,"callTop":421.53125,"callHeight":4417.359375,"callInnerHeight":900,"resumeWrites":[]})
+PASS E1.2 恢复位置取当前有效记录进度而非过期 sessionStorage 进度  ({"arg":2004.34296875,"top":421.53125,"height":4417.359375,"inner":900})
+PASS E2.1 当前阅读记录不存在时不按过期 sessionStorage 恢复位置且不提示  ({"hash":"#/post/robot-lie-groups-se3-kinematics","scrollY":0,"toast":"","pending":null,"record":{"readState":"none","progress":0,"lastSeenAt":1797476115259},"resumeCalls":0,"resumeArg":null,"callTop":null,"callHeight":null,"callInnerHeight":null,"resumeWrites":[]})
+PASS E2.2 取消续读后仍正常进入文章并保留浏览历史记录  ({"record":{"readState":"none","progress":0,"lastSeenAt":1797476115259},"errors":[]})
+PASS E3.1 等待正文挂载期间删除记录：不恢复位置且不提示  ({"hash":"#/post/robot-lie-groups-se3-kinematics","scrollY":0,"toast":"","pending":null,"record":null,"resumeCalls":0,"resumeArg":null,"callTop":null,"callHeight":null,"callInnerHeight":null,"resumeWrites":[]})
+PASS E3.2 等待正文挂载期间标记未读：不恢复位置且不提示  ({"hash":"#/post/robot-lie-groups-se3-kinematics","scrollY":0,"toast":"","pending":null,"record":{"readState":"none","progress":0,"lastSeenAt":1797476116651},"resumeCalls":0,"resumeArg":null,"callTop":null,"callHeight":null,"callInnerHeight":null,"resumeWrites":[]})
+PASS E3.3 等待正文挂载期间标记已完成：不恢复位置且不提示  ({"hash":"#/post/robot-lie-groups-se3-kinematics","scrollY":0,"toast":"","pending":null,"record":{"readState":"done","progress":0.5,"lastSeenAt":1797476117388},"resumeCalls":0,"resumeArg":null,"callTop":null,"callHeight":null,"callInnerHeight":null,"resumeWrites":[]})
+PASS E3.4 等待正文挂载期间进度有效更新：恢复到最新有效位置  ({"arg":3235.4187500000003,"top":421.53125,"height":4417.359375,"inner":900,"record":{"readState":"reading","progress":0.8,"lastSeenAt":1797476118146}})
+PASS E3.5 进度更新后恢复成功正常提示且无运行时异常  ({"toast":"已恢复到上次阅读位置","errors":[]})
+PASS E3.6 等待正文挂载期间快速切换路由：不错误滚动且无成功提示  ({"hash":"#/tech?tab=routes","scrollY":0,"resumeCalls":0,"toast":"","dom":{"hasArticle":false},"errors":[]})
+PASS E4.1 旧 DOM 属性与过期进度不覆盖当前已删除记录状态  ({"writes":[],"calls":0,"scrollY":0,"toast":""})
+PASS E4.2 旧入口取消续读后正常进入文章并保留历史记录且无异常  ({"hash":"#/post/robot-lie-groups-se3-kinematics","record":{"readState":"none","progress":0,"lastSeenAt":1797476119835},"errors":[]})
+
+共 96 项，PASS 96，FAIL 0

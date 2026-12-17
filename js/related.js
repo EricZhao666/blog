@@ -233,7 +233,154 @@
 
   // ---------------------------------------------------------------- 打分
 
-  function scorePair(index, src, cand, explicitSet) {
+  // M4B-2：索引级预处理缓存（WeakMap 挂在不改变 index 形状的位置）。
+  // 目的：大规模图谱/相关推荐下，recommend 不再对每个源节点全量扫描所有候选并重复编译正则。
+  // 候选集合通过倒排索引精确生成——只有至少命中一个正分信号的候选才可能 >= minScore；
+  // scorePair 本身、排序与去重逻辑保持逐字不变，因此输出与优化前逐条一致。
+  var _indexMetaCache = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var _hitRegexCache = Object.create(null);
+  var _hitRegexCount = 0;
+
+  function getIndexMeta(index) {
+    var meta = _indexMetaCache ? _indexMetaCache.get(index) : null;
+    if (meta) return meta;
+    meta = {
+      byTag: new Map(),
+      bySeries: new Map(),
+      byCategory: new Map(),
+      byTech: new Map(),
+      byTitleToken: new Map(),
+      plainTagItems: new Map(),
+      plainTagSets: new Map(),
+      tagWeights: new Map(),
+      techWeights: new Map(),
+      itemMeta: new WeakMap()
+    };
+    function push(map, key, item) {
+      if (!key) return;
+      var arr = map.get(key);
+      if (!arr) { arr = []; map.set(key, arr); }
+      arr.push(item);
+    }
+    (index.items || []).forEach(function (it) {
+      it.tags.forEach(function (t) { push(meta.byTag, t, it); });
+      it.tech.forEach(function (t) { push(meta.byTech, t, it); });
+      push(meta.bySeries, it.series, it);
+      push(meta.byCategory, it.category, it);
+      it.titleTokens.forEach(function (t) { push(meta.byTitleToken, t, it); });
+    });
+    if (_indexMetaCache) _indexMetaCache.set(index, meta);
+    return meta;
+  }
+
+  function itemMetaOf(meta, item) {
+    var m = meta.itemMeta.get(item);
+    if (m) return m;
+    var tagsSet = Object.create(null);
+    item.tags.forEach(function (t) { tagsSet[t] = true; });
+    var techSet = Object.create(null);
+    item.tech.forEach(function (t) { techSet[t] = true; });
+    m = { tagsSet: tagsSet, techSet: techSet };
+    meta.itemMeta.set(item, m);
+    return m;
+  }
+
+  function tagWeightCached(index, meta, tag) {
+    if (meta.tagWeights.has(tag)) return meta.tagWeights.get(tag);
+    var w = tagWeight(index, tag);
+    meta.tagWeights.set(tag, w);
+    return w;
+  }
+
+  function techWeightCached(index, meta, tag) {
+    if (meta.techWeights.has(tag)) return meta.techWeights.get(tag);
+    var w = WEIGHTS.techBase + WEIGHTS.techIdf * idf(index.techDf[tag], index.size);
+    meta.techWeights.set(tag, w);
+    return w;
+  }
+
+  // 标签是否出现在候选标题/摘要中：按标签惰性构建一次倒排（与 hitInText 完全同口径）
+  function plainTagItems(index, meta, tag) {
+    var arr = meta.plainTagItems.get(tag);
+    if (arr) return arr;
+    arr = [];
+    var set = new Set();
+    (index.items || []).forEach(function (it) {
+      if (hitInText(tag, it.plain)) { arr.push(it); set.add(it.key); }
+    });
+    meta.plainTagItems.set(tag, arr);
+    meta.plainTagSets.set(tag, set);
+    return arr;
+  }
+  function plainTagSet(index, meta, tag) {
+    if (!meta.plainTagSets.has(tag)) plainTagItems(index, meta, tag);
+    return meta.plainTagSets.get(tag);
+  }
+
+  // 快速评分（只算数值，不构造理由字符串/数组）：用于大规模候选筛选与 Top-K 淘汰。
+  // 与 scorePair 使用同一套权重、同一套判断分支，保证数值逐位一致。
+  function scorePairFast(index, meta, src, cand, explicitSet) {
+    var score = 0;
+    if (explicitSet && explicitSet[cand.key]) score += WEIGHTS.explicit;
+    if (src.series && dst(src.series, cand.series)) score += WEIGHTS.series;
+
+    var sharedTagCount = 0;
+    var tagScore = 0;
+    var candTags = cand.tags;
+    if (src.tags.length && candTags.length) {
+      for (var i = 0; i < src.tags.length; i++) {
+        var t = src.tags[i];
+        if (candTags.indexOf(t) === -1) continue;
+        sharedTagCount++;
+        tagScore += tagWeightCached(index, meta, t);
+      }
+    }
+    if (sharedTagCount) score += Math.min(tagScore, WEIGHTS.tagCap);
+
+    if (src.category && dst(src.category, cand.category)) score += WEIGHTS.category;
+
+    var sharedTechCount = 0;
+    var techScore = 0;
+    var candTech = cand.tech;
+    if (src.tech.length && candTech.length) {
+      for (var j = 0; j < src.tech.length; j++) {
+        var tt = src.tech[j];
+        if (candTech.indexOf(tt) === -1) continue;
+        sharedTechCount++;
+        techScore += techWeightCached(index, meta, tt);
+      }
+    }
+    if (sharedTechCount) score += Math.min(techScore, WEIGHTS.techCap);
+
+    var sharedTitleCount = 0;
+    var hasLongShared = false;
+    for (var k = 0; k < src.titleTokens.length; k++) {
+      var tk = src.titleTokens[k];
+      if (cand.titleTokenSet[tk]) {
+        sharedTitleCount++;
+        if (tk.length >= 4) hasLongShared = true;
+      }
+    }
+    var titleHit = sharedTitleCount >= WEIGHTS.titleMin || hasLongShared;
+    if (titleHit) {
+      var minSize = Math.min(src.titleTokens.length, cand.titleTokens.length) || 1;
+      score += Math.min(WEIGHTS.title * (sharedTitleCount / minSize), WEIGHTS.titleCap);
+    }
+
+    if (!sharedTagCount) {
+      var hitCount = 0;
+      for (var ti = 0; ti < src.tags.length; ti++) {
+        var tg = src.tags[ti];
+        if (tagWeightCached(index, meta, tg) <= WEIGHTS.tagGeneric) continue;
+        if (!plainTagSet(index, meta, tg).has(cand.key)) continue;
+        if (hitCount < 3) hitCount++;
+      }
+      if (hitCount) score += Math.min(WEIGHTS.topic * hitCount, WEIGHTS.topicCap);
+    }
+    return score;
+  }
+
+  function scorePair(index, meta, src, cand, explicitSet) {
     var reasons = [];
     var score = 0;
 
@@ -249,11 +396,12 @@
 
     var sharedTags = [];
     var tagScore = 0;
-    src.tags.forEach(function (t) {
-      if (cand.tags.indexOf(t) === -1) return;
+    for (var i = 0; i < src.tags.length; i++) {
+      var t = src.tags[i];
+      if (cand.tags.indexOf(t) === -1) continue;
       sharedTags.push(t);
-      tagScore += tagWeight(index, t);
-    });
+      tagScore += tagWeightCached(index, meta, t);
+    }
     if (sharedTags.length) {
       score += Math.min(tagScore, WEIGHTS.tagCap);
       reasons.push({
@@ -269,11 +417,12 @@
 
     var sharedTech = [];
     var techScore = 0;
-    src.tech.forEach(function (t) {
-      if (cand.tech.indexOf(t) === -1) return;
-      sharedTech.push(t);
-      techScore += WEIGHTS.techBase + WEIGHTS.techIdf * idf(index.techDf[t], index.size);
-    });
+    for (var j = 0; j < src.tech.length; j++) {
+      var tt = src.tech[j];
+      if (cand.tech.indexOf(tt) === -1) continue;
+      sharedTech.push(tt);
+      techScore += techWeightCached(index, meta, tt);
+    }
     if (sharedTech.length) {
       score += Math.min(techScore, WEIGHTS.techCap);
       reasons.push({
@@ -283,9 +432,10 @@
     }
 
     var shared = [];
-    src.titleTokens.forEach(function (t) {
-      if (cand.titleTokenSet[t]) shared.push(t);
-    });
+    for (var k = 0; k < src.titleTokens.length; k++) {
+      var tk = src.titleTokens[k];
+      if (cand.titleTokenSet[tk]) shared.push(tk);
+    }
     var titleHit = shared.length >= WEIGHTS.titleMin ||
       shared.some(function (t) { return t.length >= 4; });
     if (titleHit) {
@@ -301,11 +451,12 @@
     // 只在没有任何共同标签时启用，避免与标签分重复计算。
     if (!sharedTags.length) {
       var hitTags = [];
-      src.tags.forEach(function (t) {
-        if (tagWeight(index, t) <= WEIGHTS.tagGeneric) return;   // 泛标签不算"内容涉及"
-        if (!hitInText(t, cand.plain)) return;
-        if (hitTags.length < 3) hitTags.push(t);
-      });
+      for (var ti = 0; ti < src.tags.length; ti++) {
+        var tg = src.tags[ti];
+        if (tagWeightCached(index, meta, tg) <= WEIGHTS.tagGeneric) continue;   // 泛标签不算"内容涉及"
+        if (!plainTagSet(index, meta, tg).has(cand.key)) continue;
+        if (hitTags.length < 3) hitTags.push(tg);
+      }
       if (hitTags.length) {
         score += Math.min(WEIGHTS.topic * hitTags.length, WEIGHTS.topicCap);
         reasons.push({
@@ -322,8 +473,15 @@
   function hitInText(tag, plain) {
     if (!tag || !plain) return false;
     if (/^[\x00-\x7f]+$/.test(tag)) {
-      var esc = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return new RegExp('(^|[^a-z0-9])' + esc + '([^a-z0-9]|$)').test(plain);
+      var re = _hitRegexCache[tag];
+      if (!re) {
+        if (_hitRegexCount > 512) { _hitRegexCache = Object.create(null); _hitRegexCount = 0; }
+        var esc = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        re = new RegExp('(^|[^a-z0-9])' + esc + '([^a-z0-9]|$)');
+        _hitRegexCache[tag] = re;
+        _hitRegexCount++;
+      }
+      return re.test(plain);
     }
     return plain.indexOf(tag) !== -1;
   }
@@ -375,38 +533,89 @@
     var limit = typeof o.limit === 'number' ? o.limit : MAX_RESULTS;
     var minScore = typeof o.minScore === 'number' ? o.minScore : MIN_SCORE;
 
-    var out = [];
-    index.items.forEach(function (cand) {
-      if (cand.key === src.key) return;             // 排除自身
-      if (!cand.href) return;                       // 无稳定目标：不进推荐
-      var r = scorePair(index, src, cand, explicitSet);
-      if (r.score < minScore) return;               // 不为了凑数量展示弱关联
-      out.push({
-        key: cand.key,
-        type: cand.type,
-        refId: cand.refId,
-        title: cand.title,
-        href: cand.href,
-        score: Math.round(r.score * 100) / 100,
-        example: !!cand.example,          // 示例内容：UI 必须显式标注，不能当成真实成果
-        reasons: r.reasons
+    var meta = getIndexMeta(index);
+    var candidates;
+    if (minScore <= 0) {
+      // 极少数调用方允许 0 分候选：保持全量扫描语义
+      candidates = index.items;
+    } else {
+      // 精确候选短名单：任意正分信号（显式/同系列/共同标签/同分类/共同技术栈/标题词/主题桥接）
+      // 都来自这些倒排桶；不在桶里的候选所有项均为 0 分，不可能达到 minScore。
+      candidates = [];
+      var picked = new Set();
+      var self = src;
+      var add = function (it) {
+        if (!it || it.key === self.key || !it.href || picked.has(it.key)) return;
+        picked.add(it.key);
+        candidates.push(it);
+      };
+      var addAll = function (arr) {
+        if (!arr) return;
+        for (var i = 0; i < arr.length; i++) add(arr[i]);
+      };
+      (o.explicit || []).forEach(function (k) {
+        if (index.byKey && index.byKey[k]) add(index.byKey[k]);
       });
-    });
+      if (src.series) addAll(meta.bySeries.get(src.series));
+      src.tags.forEach(function (t) {
+        addAll(meta.byTag.get(t));
+        if (tagWeightCached(index, meta, t) > WEIGHTS.tagGeneric) addAll(plainTagItems(index, meta, t));
+      });
+      if (src.category) addAll(meta.byCategory.get(src.category));
+      src.tech.forEach(function (t) { addAll(meta.byTech.get(t)); });
+      // 标题词单独最多贡献 titleCap(1.2)，小于默认 minScore(1.6)：
+      // 只靠标题词命中的候选不可能入选；有其它正分信号的候选已在其它桶里。
+      // 只有当调用方把 minScore 降到 <= titleCap 时才需要展开标题词桶。
+      if (minScore <= WEIGHTS.titleCap) {
+        src.titleTokens.forEach(function (t) { addAll(meta.byTitleToken.get(t)); });
+      }
+    }
 
-    out.sort(function (a, b) {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.key < b.key ? -1 : (a.key > b.key ? 1 : 0);
-    });
-
-    // 去重（key 已唯一，这里再按 type+refId 兜底）后截断
-    var seen = Object.create(null);
-    var deduped = [];
-    out.forEach(function (r) {
-      if (seen[r.key]) return;
-      seen[r.key] = true;
-      deduped.push(r);
-    });
-    return deduped.slice(0, limit);
+    // M4B-2：Top-K 在线选择（按 rounded score desc, key asc），只为最终进入前 K 的候选
+    // 构造结果对象与理由文案；输出与"全量评分后排序再截断"逐条一致。
+    var top = [];
+    var worst = null;
+    if (limit > 0) {
+      for (var ci = 0; ci < candidates.length; ci++) {
+        var cand = candidates[ci];
+        if (cand.key === src.key) continue;             // 排除自身
+        if (!cand.href) continue;                       // 无稳定目标：不进推荐
+        var rawScore = scorePairFast(index, meta, src, cand, explicitSet);
+        if (rawScore < minScore) continue;              // 不为了凑数量展示弱关联
+        var rounded = Math.round(rawScore * 100) / 100;
+        if (top.length >= limit && worst) {
+          if (rounded < worst.score) continue;
+          if (rounded === worst.score && cand.key > worst.key) continue;
+        }
+        var r = scorePair(index, meta, src, cand, explicitSet);
+        if (r.score < minScore) continue;
+        var res = {
+          key: cand.key,
+          type: cand.type,
+          refId: cand.refId,
+          title: cand.title,
+          href: cand.href,
+          score: Math.round(r.score * 100) / 100,
+          example: !!cand.example,          // 示例内容：UI 必须显式标注，不能当成真实成果
+          reasons: r.reasons
+        };
+        // 有序插入（K 通常为 5，线性插入成本极低）
+        var pos = top.length;
+        for (var pi = 0; pi < top.length; pi++) {
+          var cur = top[pi];
+          if (res.score > cur.score || (res.score === cur.score && res.key < cur.key)) {
+            pos = pi;
+            break;
+          }
+        }
+        if (pos < limit) {
+          top.splice(pos, 0, res);
+          if (top.length > limit) top.pop();
+          worst = top[top.length - 1];
+        }
+      }
+    }
+    return top;
   }
 
   // ---------------------------------------------------------------- 显式关联

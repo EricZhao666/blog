@@ -1653,18 +1653,6 @@ html.lightbox-open { overflow: hidden; }
   background: var(--color-bg);
 }
 
-.file-item-link {
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  border: 1px solid transparent;
-}
-
-.file-item-link:hover {
-  background: var(--color-bg);
-  border-color: var(--color-border);
-}
-
 /* 文件类型徽标：统一中性样式（原来 10 种彩色底），只靠文字区分类型 */
 .file-type-badge {
   font-size: 0.66rem;
@@ -1724,41 +1712,6 @@ html.lightbox-open { overflow: hidden; }
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
-}
-
-.file-open-icon {
-  flex-shrink: 0;
-  font-size: 0.85rem;
-  opacity: 0.4;
-  transition: opacity var(--transition);
-}
-
-.file-item-link:hover .file-open-icon {
-  opacity: 1;
-}
-
-.load-more-btn {
-  display: inline-block;
-  padding: 10px 22px;
-  background: var(--color-primary);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 0.84rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background var(--transition), box-shadow var(--transition);
-  font-family: var(--font-sans);
-}
-
-.load-more-btn:hover {
-  background: var(--color-primary-dark);
-  transform: none;
-  box-shadow: var(--shadow-sm);
-}
-
-.load-more-btn:active {
-  transform: none;
 }
 
 /* ============================================
@@ -2196,29 +2149,6 @@ html.lightbox-open { overflow: hidden; }
   background: #422006;
   border-color: #b45309;
   color: #fcd34d;
-}
-
-.learn-section {
-  margin-top: 40px;
-}
-
-.learn-material-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition);
-  font-size: 0.88rem;
-  text-decoration: none;
-  color: inherit;
-  border: 1px solid transparent;
-}
-
-.learn-material-item:hover {
-  background: var(--color-bg);
-  border-color: var(--color-border);
-  transform: none;
 }
 
 /* ============================================
@@ -2808,30 +2738,6 @@ html.lightbox-open { overflow: hidden; }
 
 .editor-settings-hint p {
   margin-bottom: 4px;
-}
-
-.editor-label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  margin-bottom: 4px;
-  margin-top: 10px;
-}
-
-.editor-label.checkbox-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 400;
-  cursor: pointer;
-}
-
-.editor-label.checkbox-label input[type='checkbox'] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--color-primary, #4a9eff);
-  cursor: pointer;
 }
 
 /* ---- Markdown 工具栏（Batch 8B-2）---- */
@@ -4248,12 +4154,6 @@ html:not([data-theme="dark"]) .hljs-strong {
   margin-bottom: 10px;
 }
 
-.series-nav-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
 .series-progress {
   display: flex;
   gap: 6px;
@@ -5084,12 +4984,6 @@ html:not([data-theme="dark"]) .hljs-strong {
   margin-top: 4px;
 }
 
-.related-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
 .related-item {
   display: flex;
   align-items: baseline;
@@ -5222,8 +5116,6 @@ mark.search-hit {
   background: var(--color-surface);
   border-style: solid;
 }
-
-
 
 /* ============================================================
    Batch 9A-1：个人知识库
@@ -8880,7 +8772,7 @@ mark.search-hit {
   background: var(--color-bg-soft);
   min-width: 0;
 }
-.tn-route-continue-detail { margin-top: 12px; }
+
 .tn-continue-link {
   display: inline-flex;
   align-items: center;
@@ -9062,4 +8954,13 @@ mark.search-hit {
 @media (max-width: 480px) {
   .km-route-progress { padding: 10px 11px; }
   .tn-route-continue { padding: 9px 10px; }
+}
+
+
+/* ============================================ M4B-2：大规模列表渲染优化 ============================================ */
+/* 首屏外文章卡片使用原生 content-visibility 跳过布局/绘制；DOM 仍完整保留，浏览器页内查找、键盘聚焦、
+   收藏按钮与移动端交互不受影响；auto 记忆真实高度避免重复布局。 */
+.article-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
 }
