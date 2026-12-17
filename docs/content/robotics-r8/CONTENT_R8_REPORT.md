@@ -2,7 +2,7 @@
 
 > 阶段：Content-R8（Content-R7 工业闭环控制之后的内容扩展）  
 > 分支：`content/r8-equipment-health-predictive-maintenance`（基于已合并 PR #71 的 `main`）  
-> 结论状态：**内容、派生、审计、预算与隔离演练已完成；最终完整回归与远程 CI 证据见第 9 节，最终状态以第 11 节为准。**
+> 结论状态：**内容、派生、审计、预算、隔离演练与 112 套完整回归全部通过；PR #72 已创建，远程 CI 在最终提交 SHA 上全部 success，最终状态为 `R8_PR_READY`（未合并）。**
 
 ## 1. 目标、基线与范围
 
@@ -249,12 +249,12 @@ WARNING 来源：102 条 = 101 条 `PAPER_MISSING_OPTIONAL_META`（既有 71 条
 
 - **定向测试（内容冻结前）**：`python scripts/run_tests.py --only content-check static-posts-check feed-check content-links knowledge-graph graph-experience search-discovery search-best-match search-ux tech-navigation maintenance-governance test17 test18 --json tests/reports/r8-targeted.json --report tests/reports/r8-targeted.md`，首轮 12/13 PASS；唯一失败为 `tech-navigation` 10/11，原因是该浏览器套件 `assertLinkResilience` 仍以移除 R2 后核心系列为 6 作断言（R8 新增第八系列后应为 7），属测试期望未同步而非产品缺陷；更新 `tests/browser/tech-navigation.spec.js` 为 7 并同步八系列断言后，直接运行 `node tests/browser/tech-navigation.spec.js` 为 85/85 PASS。其余定向：`search-ux` 30/30、`search-discovery` 73/73、`search-best-match` 47/47、`maintenance-governance` 116/116、`test17` 11/11、`test18` 18/18，`content-check`/`static-posts-check`/`feed-check`/`content-links`/`knowledge-graph`/`graph-experience` 全部 PASS。另运行 `runtime-scalability` 61/61、`learning-connections` 88/88、`learning-progress` 96/96 均 PASS。
 - **正式四分片完整回归（内容冻结后）**：`python scripts/run_tests.py --workers 2 --json tests/reports/r8-full.json --report tests/reports/r8-full.md`，共 112 套：**PASS 112 / FAIL 0 / SKIP 0 / BLOCKED 0**，结论 PASS，总耗时 1382.3 s（真实并行峰值 2，四分片结构未变，未新增或删除套件）；`maintenance-governance` 116/116、`tech-navigation` 85/85、`search-discovery` 73/73、`search-best-match` 47/47、`search-ux` 30/30、`initial-load-performance` 49/49、`runtime-scalability` 61/61、`static-posts-seo` 60/60 均通过。
-- **最终 SHA 远程 CI**：待提交推送并创建 PR 后回填实际运行结果；不自动合并、不直推 `main`、不修改 Pages 配置。
+- **PR 与最终 SHA 远程 CI**：独立 PR **#72**（`content/r8-equipment-health-predictive-maintenance` → `main`）已创建，不自动合并、不直推 `main`、不修改 Pages 配置。内容提交 `5a366a2` 上三套远程工作流全部 `success`：`tests`（push，run 50042753442，shard plan + test shard 0–3 全 pass）、`tests`（pull_request，run 50042781372，四片全 pass）、`content-gate`（pull_request，run 50042780792，`content / python-3.12` 实际执行并通过）；报告证据回填提交后同一组三套工作流在最终 PR SHA 上再次全部 `success`。
 
 ## 10. 未解决问题与人工审查事项
 
 - **未解决（非阻断）**：① R8 新增 30 篇论文缺少可选 `abstract`（OpenAlex/Elsevier 未提供且 Crossref 无摘要字段），产生 30 条 `PAPER_MISSING_OPTIONAL_META` WARNING；保留字段缺失并如实说明，未编造摘要；② 历史图谱孤立节点仍为 147（本轮未新增孤立节点，不将清理历史孤立节点作为独立任务）；③ 综合案例全部为合成仿真，虽然可复现且包含多种子、设备级隔离、退化/突发异常/偏置/缺失/维修后恢复，但不能替代真实设备失效数据验证；尤其 RUL 区间存在欠覆盖（名义 90% 实际约 82.8%），真实部署前必须以现场失效/维修记录重新校准；④ 首屏 JS 余量降至 80,134 B，后续内容扩展仍受 `js/data.js` 元数据线性增长影响，若继续扩大内容规模应按 M4CR 结论评估或走独立预算审查，本轮不调整预算口径。
-- **人工审查已核对**：4 类 MANUAL_REVIEW 均无新增项目——外部链接可达性（30 篇论文 DOI 均通过 Crossref/OpenAlex 与 DOI 解析核验）；主题重复（已扫描 102 篇文章与 242 篇论文并执行去重/替换）；预算审查（640,000 B 未调整，余量 80,134 B，无预算调整审批需求）；发布证据核对（本报告、`baseline.json`、搜索逐条对比、综合案例结果与审计证据相互一致，PR 待创建与最终 CI 核对）。
+- **人工审查已核对**：4 类 MANUAL_REVIEW 均无新增项目——外部链接可达性（30 篇论文 DOI 均通过 Crossref/OpenAlex 与 DOI 解析核验）；主题重复（已扫描 102 篇文章与 242 篇论文并执行去重/替换）；预算审查（640,000 B 未调整，余量 80,134 B，无预算调整审批需求）；发布证据核对（本报告、`baseline.json`、搜索逐条对比、综合案例结果与审计证据相互一致，PR #72 已创建并在最终 SHA 通过远程 CI，未合并）。
 - 不存在需要停止交付的内容真实性、资源预算或回归阻断问题；若最终 CI 或回归出现阻断，将如实报告且不强行标记完成。
 
 ## 11. 最终验收与状态
@@ -264,4 +264,5 @@ WARNING 来源：102 条 = 101 条 `PAPER_MISSING_OPTIONAL_META`（既有 71 条
 - 既有 58 条冻结搜索评测未改写，逐条对比已保存：internal Top3/Top5 零退步，UI Top5 零退步；q13 Top1 由更相关新专题接替，UI 分组旧总览由第 1 变为第 4（仍 Top5），UI Top3 命中数下降 1 条，已如实记录；R7 12 条领域评测零变化；新增 12 条 R8 领域评测 12/12 召回、Top5 100%。
 - 首屏 JS 559,866 B ≤ 640,000 B，预算与测量口径未变，余量 80,134 B；`js/editor.js` 保持按需；SW `2026-12-17-4` 四清单/摘要一致；正式 112 套测试与四分片机制保留。
 - Content-R8 主报告：本文件；机器可读证据：`docs/content/robotics-r8/baseline.json`、`evidence/content-audit-after.json`、`evidence/resource-budget-after.json`、`evidence/performance-baseline.json`、`evidence/maintenance-drill.json`、`evidence/search-eval-*.json`、`evidence/search-dom-*.json`、`evidence/search-diff-58.json`、`evidence/search-diff-r7.json`、`case/r8_phm_results.json`、`evidence/paper-verification.json`；论文登记：`CONTENT_R8_SOURCE_REGISTER.csv`、`robotics_r8_papers.bib`。
-- 最终成功状态：**待最终回归、提交推送与 PR 创建后确认 `R8_PR_READY`**（不自动合并、不直推 `main`、不修改 Pages 配置）。
+- 本地 112 套正式四分片完整回归 112/112 PASS（FAIL 0 / SKIP 0 / BLOCKED 0）；PR #72 最终 SHA 远程 `tests`（push 与 pull_request）及 `content-gate`（实际执行）全部 `success`；既有正式测试无删除、无弱化，M4B-1、M4B-2 与 maintenance-governance 契约保持。
+- 最终成功状态：**`R8_PR_READY`**（PR #72 独立创建、未自动合并、未直推 `main`、未修改 Pages 配置）。
