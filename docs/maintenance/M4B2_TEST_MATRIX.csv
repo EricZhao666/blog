@@ -28,6 +28,6 @@ related-reading,相关阅读 UI/缓存,browser,0,0,PASS,本地定向运行（优
 knowledge-center,知识中心/收藏/历史/进度,browser,0,0,PASS,本地定向运行（优化后）
 search-eval (58 条冻结),internal/UI/legacy 排名逐条不变,evaluation,58,58,PASS,docs/maintenance/m4b2-runtime/search-rank-invariance.json
 search-dom-eval (58 条冻结),默认/视口/展开 DOM 排名与键列表逐条不变,evaluation,58,58,PASS,docs/maintenance/m4b2-runtime/search-rank-invariance.json
-content-gate,正式内容规模/稳定 ID/静态页/sitemap 不变（90/212/447/90/107）,ci,0,0,PENDING_CI,PR content-gate 实际执行结果
-push tests (四分片 CI),全部 111 套正式回归（含新增 runtime-scalability）,ci,111,111,PENDING_CI,push workflow 四分片 + 统一汇总门禁
-PR tests (四分片 CI),全部 111 套正式回归,ci,111,111,PENDING_CI,pull_request workflow 四分片 + 统一汇总门禁
+content-gate,正式内容规模/稳定 ID/静态页/sitemap 不变（90/212/447/90/107）,ci,0,0,PASS,docs/maintenance/m4b2-runtime/ci-status.json（run 49965092944 success，实际执行）
+push tests (四分片 CI),全部 111 套正式回归（含新增 runtime-scalability）,ci,111,111,PASS,docs/maintenance/m4b2-runtime/ci-status.json（run 49965084490 success，4 shards + summary）
+PR tests (四分片 CI),全部 111 套正式回归,ci,111,111,PASS,docs/maintenance/m4b2-runtime/ci-status.json（run 49965092940 success，4 shards + summary）

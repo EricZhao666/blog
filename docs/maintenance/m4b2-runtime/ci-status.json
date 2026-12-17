@@ -1,0 +1,59 @@
+{
+  "phase": "M4B-2",
+  "repository": "EricZhao666/blog",
+  "branch": "perf/runtime-rendering-scalability",
+  "pullRequest": 68,
+  "pullRequestUrl": "https://github.com/EricZhao666/blog/pull/68",
+  "baseSha": "39ffbd379fe7606e577fd3758639b38e611f9131",
+  "verifiedImplementationSha": "e04141185796e35375d5c739e82b11edeccb4312",
+  "verifiedAt": "2026-12-17T03:16:22Z",
+  "checks": {
+    "pushTests": {
+      "workflow": "tests",
+      "event": "push",
+      "runId": 49965084490,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49965084490",
+      "conclusion": "success",
+      "shards": {
+        "plan": "success",
+        "shard0": "success",
+        "shard1": "success",
+        "shard2": "success",
+        "shard3": "success",
+        "summaryGate": "success"
+      }
+    },
+    "prTests": {
+      "workflow": "tests",
+      "event": "pull_request",
+      "runId": 49965092940,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49965092940",
+      "conclusion": "success",
+      "shards": {
+        "plan": "success",
+        "shard0": "success",
+        "shard1": "success",
+        "shard2": "success",
+        "shard3": "success",
+        "summaryGate": "success"
+      }
+    },
+    "contentGate": {
+      "workflow": "content-gate",
+      "event": "pull_request",
+      "runId": 49965092944,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49965092944",
+      "conclusion": "success",
+      "actuallyExecuted": true
+    }
+  },
+  "totalSuites": 111,
+  "m4b1PreservedAssertions": 49,
+  "newSuiteAssertions": 61,
+  "frozenSearchEval": {
+    "queries": 58,
+    "internalUiLegacyRegressions": 0,
+    "domRegressions": 0
+  },
+  "note": "本文件记录实现提交 e04141185796e35375d5c739e82b11edeccb4312 上三项 CI 全绿证据；随后的 docs-only 提交仅记录 CI 证据与矩阵状态，不修改生产资源/测试/内容，其 push tests、PR tests、content-gate 同样在最终 SHA 上核实为 success。未自动合并、未直接推送 main、未修改 Pages 配置。"
+}

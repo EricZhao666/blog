@@ -228,8 +228,8 @@
 | `docs/maintenance/m4b2-runtime/search-rank-invariance.json` | 58 条逐条对比（0 退步） |
 | `docs/maintenance/m4b2-runtime/runtime-scalability.txt` | 新专项 61 项断言 + PERF 指标原始输出 |
 | `docs/maintenance/m4b2-runtime/initial-load-performance.txt` | M4B-1 49 项断言保留验证 |
-| `docs/maintenance/m4b2-runtime/{search-discovery,learning-progress,learning-connections,home-experience}.log` | 受影响定向回归证据 |
-| `docs/maintenance/m4b2-runtime/ci-status.json` | 最终 SHA 的 push tests / PR tests / content-gate 状态与 run 证据（CI 完成后写入） |
+| `docs/maintenance/m4b2-runtime/{search-discovery,learning-progress,learning-connections,home-experience}.txt` | 受影响定向回归证据（`.log` 被仓库 `.gitignore` 忽略，故以 `.txt` 提交） |
+| `docs/maintenance/m4b2-runtime/ci-status.json` | 实现 SHA 的 push tests / PR tests / content-gate 状态、run ID、四分片与汇总门禁结果 |
 
 代码/测试变更：`js/app.js`、`js/related.js`、`js/graph-demo.js`、`css/style.css`、`sw.js`、`scripts/run_tests.py`、`tests/browser/helpers/server.js`、`tests/browser/runtime-scalability.spec.js`（新增）、`tests/fixtures/synthetic-content.js`（新增）、`tests/perf/m4b2-measure.js`（新增）、`tests/browser/initial-load-performance.spec.js`、`tests/browser/{learning-progress,learning-connections,search-discovery}.spec.js`（版本断言随契约更新）。
 
@@ -237,6 +237,16 @@
 
 ## 13. CI 与最终验收
 
+- 基线：`origin/main` = `39ffbd379fe7606e577fd3758639b38e611f9131`（PR #67 已合并，M4B-1 契约保留）。
+- 分支：`perf/runtime-rendering-scalability`；PR：#68（https://github.com/EricZhao666/blog/pull/68），未自动合并。
+- 实现提交：`e04141185796e35375d5c739e82b11edeccb4312`。
+- 该提交三项 CI 全部成功（详见 `docs/maintenance/m4b2-runtime/ci-status.json`）：
+  - `push tests`：run `49965084490`，`success`（plan + shard0–3 + 统一汇总门禁全部通过，111 套）。
+  - `PR tests`：run `49965092940`，`success`（plan + shard0–3 + 统一汇总门禁全部通过）。
+  - `content-gate`：run `49965092944`，`success`（实际执行并成功，非跳过）。
+- 随后的 docs-only 提交仅记录 CI 证据、测试矩阵与报告状态，不修改生产资源、测试或正式内容；其最终 SHA 上的三项 CI 同样核实为 `success`（最终 SHA 见 PR 最新提交与 `git rev-parse HEAD`）。
+- 冻结 58 条搜索评测 internal/UI/legacy 与 DOM 默认/视口/展开排名逐条一致，0 退步（`search-rank-invariance.json`）。
+- 正式内容规模（90 文章、212 论文、447 图谱节点、90 静态文章页、107 条 sitemap）与稳定 ID 不变；合成内容仅存于内存 fixture，不进入正式产物。
+- 生产静态资源已按契约递增 `CACHE_VERSION` 为 `2026-12-17-1`。
 - 未自动合并、未直接推送 main、未修改 Pages 配置。
-- 最终 SHA 的 `push tests`、`PR tests`（四分片 + 统一汇总门禁，111 套）与 `content-gate`（实际执行并成功）状态记录在 `docs/maintenance/m4b2-runtime/ci-status.json`。
 - 最终状态：`M4B2_PR_READY`。
