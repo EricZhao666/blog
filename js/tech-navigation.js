@@ -1,7 +1,7 @@
 /**
  * 技术导航（M3A）
  *
- * 目标：为现有 R1–R7 七个工业控制与机器人技术系列提供统一入口，并给出三条有明确
+ * 目标：为现有 R1–R8 八个工业控制与机器人技术系列提供统一入口，并给出三条有明确
  * 阶段目标的学习路线。本模块只做“编排 + 渲染”，不复制文章库：
  *
  *   - 系列、文章、数量、顺序：全部来自运行时传入的 POSTS（权威元数据）；
@@ -84,11 +84,20 @@
       positioning: '从测量链与系统辨识出发，覆盖 PID 抗饱和、自适应、约束预测控制、数据驱动控制、多变量解耦、漂移补偿、安全监督、Run-to-Run、软测量与长期自主架构。',
       prereq: ['自动控制原理或过程控制基础', 'Python 与矩阵运算基础', 'R6 的工业现场、OEE 与 SPC 基础'],
       outcomes: ['建立可验证的过程模型并设计带执行器约束的闭环控制策略', '在多变量耦合、漂移、延迟和故障下做稳定与控制权交接决策', '把质量预测、逐件控制与监督恢复接入可长期运行的架构'],
+      nextReason: 'R8 把设备状态监测、故障诊断、退化预测与预测性维护接入同一工业知识体系。'
+    },
+    {
+      slug: 'equipment-health',
+      code: 'R8',
+      name: '设备健康评估与预测性维护系列',
+      positioning: '从多传感器状态监测、振动包络与阶次分析、健康指数、异常检测和多工况基线，延伸到物理残差诊断、时序深度学习、退化建模、RUL 不确定性、维护决策与长期自主 EHM 架构。',
+      prereq: ['概率统计与信号处理基础', 'Python 数据分析基础', 'R6 的设备健康与 SPC 基础、R7 的过程建模与监督控制基础'],
+      outcomes: ['建立带工况补偿和数据质量门控的健康指数与异常检测流程', '区分异常检测、故障诊断、退化评估与 RUL 预测的证据边界', '把预测不确定性接入人工复核、维修窗口与安全联锁边界'],
       nextReason: ''
     }
   ];
 
-  // 非 R1–R7 的既有系列：不抢主入口，但保持完整可访问。
+  // 非 R1–R8 的既有系列：不抢主入口，但保持完整可访问。
   const EXTRA_SERIES = [
     {
       slug: 'slam',
@@ -238,10 +247,10 @@
       code: '路线 C',
       title: '工业机器人与智能制造工程路线',
       short: '从工作站到产线数据闭环',
-      goal: '把机器人工作站接入产线，并用数据闭环持续改善 OEE、质量、物流与设备可靠性；进一步掌握过程辨识、约束控制、监督恢复与逐件质量闭环。',
-      audience: '自动化/制造工程师、产线集成商、工业 AI 与质量管理从业者。',
+      goal: '把机器人工作站接入产线，并用数据闭环持续改善 OEE、质量、物流与设备可靠性；进一步掌握过程辨识、约束控制、监督恢复、逐件质量闭环与设备健康管理。',
+      audience: '自动化/制造工程师、产线集成商、工业 AI、设备运维与质量管理从业者。',
       prereq: ['路线 A 的运动控制基础', 'ROS 2 或工业通信基础', '工业工程常识：节拍、OEE、SPC'],
-      outcomes: ['完成工作站负载、TCP、节拍与安全接口校核', '设计 PLC 状态机与确定性网络，接入视觉检测', '用离散事件仿真验证物流/调度，并用同一外生输入对比改善', '能建立可验证过程模型并设计带约束、监督与恢复的闭环控制'],
+      outcomes: ['完成工作站负载、TCP、节拍与安全接口校核', '设计 PLC 状态机与确定性网络，接入视觉检测', '用离散事件仿真验证物流/调度，并用同一外生输入对比改善', '能建立可验证过程模型并设计带约束、监督与恢复的闭环控制', '能区分健康评估、故障诊断与 RUL 预测并接入维护决策边界'],
       introIds: ['industrial-robot-smart-manufacturing-panorama'],
       stages: [
         {
@@ -309,10 +318,28 @@
           articleIds: ['safety-supervisory-control-fault-degradation', 'iterative-learning-run-to-run-control', 'soft-sensor-quality-prediction-closed-loop-control', 'long-term-autonomous-industrial-control-architecture'],
           labs: [{ href: '#/lab/oee-analysis', label: 'OEE 生产效率实验室' }, { href: '#/lab/spc-analysis', label: 'SPC 过程控制实验室' }],
           caseIds: ['long-term-autonomous-industrial-control-architecture']
+        },
+        {
+          title: '设备状态监测与健康评估',
+          goal: '建立多传感器特征、振动信号分析、健康指数和多工况基线，识别数据质量与工况变化对健康评估的影响。',
+          prereq: '概率统计、信号处理与 Python 基础；完成过程控制阶段。',
+          note: '健康指数不是剩余寿命百分比；异常检测不等于故障诊断。先处理工况与传感器偏置，再谈预警。',
+          articleIds: ['industrial-equipment-health-management-architecture', 'multi-sensor-condition-monitoring-health-features', 'rotating-machinery-vibration-envelope-order-analysis', 'equipment-health-index-construction-validation', 'industrial-time-series-anomaly-detection-unsupervised', 'multi-condition-equipment-health-assessment-baseline'],
+          labs: [{ href: '#/lab/spc-analysis', label: 'SPC 过程控制实验室' }]
+        },
+        {
+          title: '故障诊断、寿命预测与维护决策',
+          goal: '组合物理残差、时序深度学习、退化模型与不确定性量化，把预测结果接入可审计的维护决策。',
+          prereq: '完成设备状态监测与健康评估阶段；理解失效数据、删失与维修重置。',
+          note: '预测模型不能替代安全联锁；RUL 要报告区间、覆盖率与证据范围，并保留人工复核边界。',
+          articleIds: ['physics-residual-model-fault-diagnosis', 'data-driven-fault-diagnosis-deep-learning', 'equipment-degradation-modeling-stochastic-process', 'remaining-useful-life-prediction-uncertainty', 'predictive-maintenance-decision-risk-cost', 'long-term-autonomous-equipment-health-management-case'],
+          labs: [{ href: '#/lab/oee-analysis', label: 'OEE 生产效率实验室' }, { href: '#/lab/spc-analysis', label: 'SPC 过程控制实验室' }],
+          caseIds: ['long-term-autonomous-equipment-health-management-case']
         }
       ],
-      caseIds: ['smart-manufacturing-joint-simulation-case', 'long-term-autonomous-industrial-control-architecture'],
+      caseIds: ['smart-manufacturing-joint-simulation-case', 'long-term-autonomous-industrial-control-architecture', 'long-term-autonomous-equipment-health-management-case'],
       extensions: [
+        { label: 'R8 · 设备健康评估与预测性维护系列', href: '#/tech/series/equipment-health', note: '把设备状态监测、诊断、RUL 与维护决策接入长期自主架构。' },
         { label: 'R7 · 工业闭环控制与过程优化系列', href: '#/tech/series/process-control', note: '把闭环优化展开为辨识、约束、监督与逐件质量闭环。' },
         { label: 'R3 · 机器人学习与策略训练系列', href: '#/tech/series/learning', note: '补上工业 AI 与 VLA 的学习方法。' },
         { label: 'R5 · 机器人软件工程与仿真系列', href: '#/tech/series/software', note: '把产线仿真、实时部署与测试做扎实。' },
@@ -379,7 +406,7 @@
     return null;
   }
 
-  // 体系顺序下标：-1 表示不是 R1–R7 核心系列。
+  // 体系顺序下标：-1 表示不是 R1–R8 核心系列。
   // 前后关系只能用它判断“是否真的相邻”，不能拿过滤后的数组下标代替。
   function canonicalIndex(name) {
     for (let i = 0; i < CORE_SERIES.length; i++) if (CORE_SERIES[i].name === name) return i;
@@ -664,7 +691,7 @@
       s.paperReady = papers.ready;
     });
 
-    // 前后关系：七个核心系列按 R1→R7 的体系顺序；跨系列互链计数来自正文显式边。
+    // 前后关系：八个核心系列按 R1→R8 的体系顺序；跨系列互链计数来自正文显式边。
     // M3A-R：策展文案只在“体系相邻且两端都收录”时复用；有系列被移除后必须按
     // 实际指向重写描述，不能用过滤后数组下标去取 CORE_SERIES 的 nextReason。
     function relationBetween(fromSeries, toSeries) {
@@ -760,7 +787,7 @@
     return '<header class="tn-head">' +
       '<p class="tn-kicker">TECH KNOWLEDGE NAVIGATION</p>' +
       '<h1 class="page-title">技术导航</h1>' +
-      '<p class="page-desc">按技术体系而不是发布时间组织机器人内容：七个核心系列、三条学习路线，以及每个系列的论文与综合案例入口。</p>' +
+      '<p class="page-desc">按技术体系而不是发布时间组织机器人内容：八个核心系列、三条学习路线，以及每个系列的论文与综合案例入口。</p>' +
       '<div class="tn-summary" aria-label="技术导航概览">' +
         '<span><strong>' + esc(s.coreSeries) + '</strong> 个核心技术系列</span>' +
         '<span><strong>' + esc(s.coreArticles) + '</strong> 篇系列文章</span>' +
@@ -851,7 +878,7 @@
           '<div class="tn-route-grid">' + model.routes.map(routeCard).join('') + '</div>' +
         '</section>'
       : '<section class="tn-section" aria-labelledby="tnCoreTitle">' +
-          '<div class="tn-section-head"><h2 id="tnCoreTitle">七个核心技术系列（R1–R7）</h2><p>从体系全景到工业落地。每个系列都可直接进入技术全景、按序文章、对应论文与综合案例。</p></div>' +
+          '<div class="tn-section-head"><h2 id="tnCoreTitle">八个核心技术系列（R1–R8）</h2><p>从体系全景到工业落地。每个系列都可直接进入技术全景、按序文章、对应论文与综合案例。</p></div>' +
           '<div class="tn-series-grid">' + model.core.map(seriesCard).join('') + '</div>' +
           (model.extras.length ? '<details class="tn-extra"><summary>其他技术系列（' + model.extras.length + '）</summary><div class="tn-extra-list">' + model.extras.map(extraCard).join('') + '</div></details>' : '') +
         '</section>';
@@ -955,7 +982,7 @@
           }).join('') + '</div></section>'
       : '';
     const relations = sib
-      ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">与前后系列的真实关联</h2><p>顺序来自 R1–R7 体系；互链数量来自正文显式链接索引，不是按编号推断。</p></div>' +
+      ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">与前后系列的真实关联</h2><p>顺序来自 R1–R8 体系；互链数量来自正文显式链接索引，不是按编号推断。</p></div>' +
           '<div class="tn-rel-grid">' + relationCard(s.prev, '前置系列', s) + relationCard(s.next, '后续系列', s) + '</div></section>'
       : (s.relatedSlugs.length ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">关联系列</h2><p>补充系列与核心技术系列的真实交叉。</p></div><div class="tn-rel-grid">' +
           s.relatedSlugs.map(function (slug) { const rel = model.bySlug[slug]; return rel ? '<div class="tn-rel-card"><span class="tn-rel-dir">关联</span><h3><a href="' + esc(seriesHref(rel.slug)) + '">' + esc(rel.name) + '</a></h3><p>' + esc(rel.positioning) + '</p></div>' : ''; }).join('') +
@@ -1098,7 +1125,7 @@
       return { html: renderNotFound(parsed), title: '技术导航', desc: '技术导航页面不存在', kind: 'unknown' };
     }
     if (parsed.kind === 'hub') {
-      return { html: renderHub(model, parsed.tab), title: '技术导航', desc: '机器人 R1–R7 系列与三条学习路线的统一入口', kind: 'hub' };
+      return { html: renderHub(model, parsed.tab), title: '技术导航', desc: '机器人 R1–R8 系列与三条学习路线的统一入口', kind: 'hub' };
     }
     if (parsed.kind === 'series') {
       const s = model.bySlug[parsed.slug];

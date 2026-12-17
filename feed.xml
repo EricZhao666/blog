@@ -5,7 +5,7 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 08:31:07 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:49:35 +0000</lastBuildDate>
     <item>
       <title>工业闭环控制系统工程架构：从测量链到执行器与安全接管</title>
       <link>https://ericzhao666.github.io/blog/#/post/industrial-closed-loop-control-architecture-engineering</link>
@@ -89,6 +89,90 @@
       <guid>https://ericzhao666.github.io/blog/#/post/long-term-autonomous-industrial-control-architecture</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>综合前面各专题，讨论分层自主架构、安全包络、模型生命周期与监督恢复，并用合成传感器偏置案例量化 HOLD/RAMP/AUTO 恢复效果。</description>
+    </item>
+    <item>
+      <title>工业设备健康管理系统架构：从状态监测到预测性维护</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-equipment-health-management-architecture</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-equipment-health-management-architecture</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。</description>
+    </item>
+    <item>
+      <title>多传感器状态监测与健康特征工程：同步、缺失、泄漏与特征选择</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multi-sensor-condition-monitoring-health-features</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multi-sensor-condition-monitoring-health-features</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从同步、缺失与异常值处理讲到工况条件特征、数据泄漏防范和特征选择，并给出合成多传感器特征基准与常见工程错误。</description>
+    </item>
+    <item>
+      <title>旋转机械振动分析、包络谱与阶次故障识别</title>
+      <link>https://ericzhao666.github.io/blog/#/post/rotating-machinery-vibration-envelope-order-analysis</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/rotating-machinery-vibration-envelope-order-analysis</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>梳理 RMS、峰值、峭度、FFT、包络解调与阶次跟踪的适用故障模式，用合成信号复现包络谱和变转速阶次识别，并明确数值微分与采样边界。</description>
+    </item>
+    <item>
+      <title>设备健康指数构建、归一化及有效性评价</title>
+      <link>https://ericzhao666.github.io/blog/#/post/equipment-health-index-construction-validation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/equipment-health-index-construction-validation</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>讲清健康指数 HI 的构建、工况补偿、阈值标定与单调性/趋势性/跟踪误差评价，剖析基线更新掩盖退化与 HI 不等于剩余寿命的边界。</description>
+    </item>
+    <item>
+      <title>工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-time-series-anomaly-detection-unsupervised</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-time-series-anomaly-detection-unsupervised</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。</description>
+    </item>
+    <item>
+      <title>多工况设备健康评估与条件基线建模</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multi-condition-equipment-health-assessment-baseline</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multi-condition-equipment-health-assessment-baseline</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。</description>
+    </item>
+    <item>
+      <title>基于物理模型与残差分析的设备故障诊断</title>
+      <link>https://ericzhao666.github.io/blog/#/post/physics-residual-model-fault-diagnosis</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/physics-residual-model-fault-diagnosis</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从电机传动方程与观测器新息出发，说明残差白化、CUSUM 检验和故障隔离表，并结合合成案例讨论如何区分传感器偏置与机械故障。</description>
+    </item>
+    <item>
+      <title>数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障</title>
+      <link>https://ericzhao666.github.io/blog/#/post/data-driven-fault-diagnosis-deep-learning</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/data-driven-fault-diagnosis-deep-learning</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>审视 CNN/TCN 在故障诊断中的工程条件，讨论标签稀缺、类别不平衡、跨设备泛化与未知故障拒识，并给出设备级隔离的特征分类基线。</description>
+    </item>
+    <item>
+      <title>设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间</title>
+      <link>https://ericzhao666.github.io/blog/#/post/equipment-degradation-modeling-stochastic-process</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/equipment-degradation-modeling-stochastic-process</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>介绍 Wiener 首达分布、Gamma 单调退化过程、Kalman/粒子滤波与维修重置，区分失效、删失和合成轨迹，并总结合成案例的状态空间 RUL 结果。</description>
+    </item>
+    <item>
+      <title>剩余使用寿命预测与不确定性量化：区间、删失与失效证据</title>
+      <link>https://ericzhao666.github.io/blog/#/post/remaining-useful-life-prediction-uncertainty</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/remaining-useful-life-prediction-uncertainty</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>明确 RUL 的统计定义、失效证据前提与不确定性来源，讨论删失数据、换件重置和区间覆盖率，并解释合成案例中名义 90% 区间欠覆盖的含义。</description>
+    </item>
+    <item>
+      <title>预测性维护决策、风险评估及成本优化</title>
+      <link>https://ericzhao666.github.io/blog/#/post/predictive-maintenance-decision-risk-cost</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/predictive-maintenance-decision-risk-cost</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>把健康预测转化为维护决策，讨论误报/漏报代价、维护窗口、人工复核与安全边界，并用合成案例对比四种策略的维护成本构成。</description>
+    </item>
+    <item>
+      <title>长期自主设备健康管理系统架构与综合案例</title>
+      <link>https://ericzhao666.github.io/blog/#/post/long-term-autonomous-equipment-health-management-case</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/long-term-autonomous-equipment-health-management-case</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>整合长期自主设备健康管理架构，完整呈现合成多工况综合案例的数据协议、5 种子检测/HI/RUL/维护成本结果、失败模式与可复现边界。</description>
     </item>
     <item>
       <title>智能制造综合工程实践：生产、物流、质量与调度联合仿真</title>

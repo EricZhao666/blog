@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。">
+  <title>多工况设备健康评估与条件基线建模 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/multi-condition-equipment-health-assessment-baseline.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="多工况设备健康评估与条件基线建模 · Eric's Notebook">
+  <meta property="og:description" content="讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/multi-condition-equipment-health-assessment-baseline.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="多工况设备健康评估与条件基线建模 · Eric's Notebook">
+  <meta name="twitter:description" content="讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"多工况设备健康评估与条件基线建模","description":"讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"多工况, 条件基线, 工况补偿, 健康评估, 外推诊断, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/multi-condition-equipment-health-assessment-baseline.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">多工况设备健康评估与条件基线建模</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%A4%9A%E5%B7%A5%E5%86%B5">多工况</a><a class="tag" href="../#/tags/%E6%9D%A1%E4%BB%B6%E5%9F%BA%E7%BA%BF">条件基线</a><a class="tag" href="../#/tags/%E5%B7%A5%E5%86%B5%E8%A1%A5%E5%81%BF">工况补偿</a><a class="tag" href="../#/tags/%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">健康评估</a><a class="tag" href="../#/tags/%E5%A4%96%E6%8E%A8%E8%AF%8A%E6%96%AD">外推诊断</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>同一台设备在低负载怠速和高负载高速下，振动与温度特征可能差出数倍；如果不建立工况条件基线，固定阈值或全局标准化会把正常高负载工况当成异常，也可能让缓变退化被工况波动掩盖。多工况健康评估的核心不是“多收集工况标签”，而是建立可验证的条件基线，并明确基线适用边界、外推风险与更新规则。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>适用场景：</p>
+<ul>
+<li>设备在多个转速档、负载水平、环境温度或工艺配方下运行；</li>
+<li>原始特征与工况强相关，但故障信息主要体现在工况无法解释的残差中；</li>
+<li>需要建立统一健康指数或报警阈值，同时避免各工况下误报率差异过大；</li>
+<li>新工况、设备改型或传感器更换后需要评估基线是否仍适用。</li>
+</ul>
+<p>常见失败模式：</p>
+<ul>
+<li>把工况当作普通特征直接输入黑盒模型，模型用工况捷径拟合标签；</li>
+<li>只按工况分箱，但某些箱样本稀少，阈值不稳定；</li>
+<li>基线训练未覆盖高负载/高温边界，在线运行在这些区域持续残差异常；</li>
+<li>自适应更新把缓慢退化吸收到基线里，导致漏报。</li>
+</ul>
+<h2>2. 条件基线的数学模型</h2>
+<h3>2.1 参数回归基线</h3>
+<p>对每个健康特征 (f_j) 建立工况模型：</p>
+<pre><code class="language-text">f_j(t) = g_j(c(t)) + r_j(t)
+g_j(c) = beta_0 + beta_1 * speed + beta_2 * load + beta_3 * ambient
+</code></pre>
+<p>残差 (r_j(t)) 表示工况解释不了的部分。工程实现建议：</p>
+<ul>
+<li>对特征与工况关系先做散点/分箱检查，确认线性和交互项假设是否合理；</li>
+<li>对明显非线性关系加入多项式、样条或分箱回归，但要限制外推；</li>
+<li>用交叉验证或设备级划分评价残差是否接近白噪声；</li>
+<li>对转速/负载变化有滞后的热特征，引入一阶滞后或热状态模型。</li>
+</ul>
+<h3>2.2 分层基线与聚类工况</h3>
+<p>如果设备存在明确配方或档位，可按工况标签分层建模；若标签缺失，可用高斯混合/聚类等把工况分成若干运行模式，再在模式内建立基线。但必须警惕：</p>
+<ul>
+<li>聚类可能把退化状态聚成新工况，从而“解释掉”异常；</li>
+<li>模式边界附近的切换会带来特征跃变，应加切换瞬态缓冲；</li>
+<li>每个模式的样本量与覆盖范围要满足阈值标定需求。</li>
+</ul>
+<h3>2.3 外推与杠杆检查</h3>
+<p>线性回归在训练工况覆盖范围外外推可能产生离谱预测。可计算工况点的杠杆值 (h_t)：</p>
+<pre><code class="language-text">h_t = c_t^T (C^T C)^{-1} c_t
+</code></pre>
+<p>若 <code>h_t</code> 显著超出训练分布（或马氏距离超限），应降低该点健康评估置信度并标记为“基线未覆盖”，而不是盲目报故障或报健康。</p>
+<h2>3. 阈值、标准化与评价</h2>
+<p>条件残差标准化：</p>
+<pre><code class="language-text">z_j(t) = (r_j(t) - mu_j) / sigma_j
+</code></pre>
+<p>若残差存在时间相关性，单周期分位数阈值会造成碎片化误报。可用连续确认规则或对平滑统计量标定阈值。评价时必须按工况分层检查：</p>
+<ul>
+<li>各工况的误报率与漏报率；</li>
+<li>健康指数趋势性、单调性与跟踪误差；</li>
+<li>跨工况切换时的瞬态误报；</li>
+<li>外推区域是否被正确标记为低置信度。</li>
+</ul>
+<h2>4. 可复现示例：固定阈值、无补偿 HI 与条件补偿 HI</h2>
+<p>以下为合成多工况设备仿真的设计要点（完整脚本见 <code>docs/content/robotics-r8/case/r8_phm_case.py</code>，非真实工厂数据）：</p>
+<ul>
+<li>转速在 800–1800 rpm 变化，负载在 20%–85% 变化，环境温度周期性变化；</li>
+<li>振动 RMS、包络、温度等同时受工况与缓慢退化影响；</li>
+<li>每个种子有 16 台健康基线设备拟合条件回归，16 台监测测试设备与 12 台运行失效测试设备；</li>
+<li>训练/标定/测试使用分离的随机数流与设备编号，避免设备级泄漏；</li>
+<li>固定种子为 11、22、33、44、55。</li>
+</ul>
+<p>条件回归核心代码：</p>
+<pre><code class="language-python">def fit_ols(rows, target):
+    # rows: [[1, speed, load, ambient], ...]
+    p = len(rows[0])
+    XtX = [[sum(r[i] * r[j] for r in rows) for j in range(p)] for i in range(p)]
+    Xty = [sum(r[i] * y for r, y in zip(rows, target)) for i in range(p)]
+    # 高斯消元解 XtX * beta = Xty（假设矩阵非奇异）
+    return solve(XtX, Xty)
+
+def residual_z(x, beta, mu, sigma):
+    pred = beta[0] + beta[1] * x["speed"] + beta[2] * x["load"] + beta[3] * x["ambient"]
+    return (x["feature"] - pred - mu) / sigma
+</code></pre>
+<p>合成 5 种子均值对比（B 为无补偿 HI，C 为条件补偿 HI）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>检测 F1</th>
+<th>检测延迟（周期）</th>
+<th>HI 趋势性</th>
+<th>HI 跟踪 RMSE</th>
+<th>传感器偏置窗口误报周期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B 不考虑工况</td>
+<td>0.731</td>
+<td>27.38</td>
+<td>0.781</td>
+<td>0.126</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>C 条件补偿</td>
+<td>0.844</td>
+<td>14.11</td>
+<td>0.857</td>
+<td>0.100</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>D 补偿 + 质量隔离与退化预测</td>
+<td>0.849</td>
+<td>21.71</td>
+<td>0.858</td>
+<td>0.085</td>
+<td>0.2</td>
+</tr>
+</tbody></table></div>
+<p>解读：</p>
+<ul>
+<li>条件补偿让缓变退化更早从工况波动中显现，因此 F1 和检测延迟改善明显；</li>
+<li>条件补偿本身不解决传感器偏置：单通道偏置在回归残差中仍表现为大偏差，C 的偏置窗口误报周期达 7.6；需要质量检查/跨通道一致性判断（D）来隔离；</li>
+<li>不同方法的延迟与误报存在权衡，不能只挑一个指标宣布胜利。</li>
+</ul>
+<h2>5. 基线更新与模型失效管理</h2>
+<p>在线运行中设备会老化、传感器会更换、工况可能扩展。建议：</p>
+<ol>
+<li><strong>版本化基线</strong>：每个基线记录训练设备、时间范围、工况覆盖、回归系数与残差方差；</li>
+<li><strong>准入条件</strong>：只有确认健康的数据（排除报警窗口、偏置窗口、维修未确认窗口）才能进入基线候选；</li>
+<li><strong>受控更新</strong>：采用慢速滚动更新并设置总漂移上限，防止真实退化被慢慢吸收；</li>
+<li><strong>覆盖度告警</strong>：工况超出训练范围时输出低置信度，而不是静默外推；</li>
+<li><strong>变更回滚</strong>：设备大修、换型或传感器更换后重新采集健康基线，保留旧版本以便追溯。</li>
+</ol>
+<h2>6. 常见工程错误</h2>
+<ol>
+<li>只用全局均值/方差标准化，未区分工况，导致 FPR 随工况大幅波动。</li>
+<li>用包含测试设备的全量数据拟合条件回归或确定阈值。</li>
+<li>把聚类出的“新工况”用于解释持续异常，掩盖退化。</li>
+<li>基线更新只追求最新，未排除退化与维修窗口，最终形成“永远健康”的漂移基线。</li>
+<li>外推工况点直接按残差报警，缺少杠杆值与覆盖度检查。</li>
+</ol>
+<h2>7. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-widodo-svm-monitoring-2007">Widodo 与 Yang，2007：支持向量机在状态监测与故障诊断中的应用综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-malhi-gao-pca-feature-2004">Malhi 与 Gao，2004：基于 PCA 的故障特征选择方案</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-generalized-health-indicator-2021">Wang 等，2021：滚动轴承通用健康指标</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-jardine-cbm-review-2006">Jardine 等，2006：基于状态维护的机械诊断与预测综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/multi-sensor-condition-monitoring-health-features.html" class="wikilink" data-wikilink="post:multi-sensor-condition-monitoring-health-features">多传感器状态监测与健康特征工程</a></li>
+<li><a href="../posts/equipment-health-index-construction-validation.html" class="wikilink" data-wikilink="post:equipment-health-index-construction-validation">设备健康指数构建、归一化及有效性评价</a></li>
+<li><a href="../posts/industrial-time-series-anomaly-detection-unsupervised.html" class="wikilink" data-wikilink="post:industrial-time-series-anomaly-detection-unsupervised">工业时序异常检测与无监督学习</a></li>
+<li>关联 R7 专题：<a href="../posts/industrial-process-drift-detection-online-compensation.html" class="wikilink" data-wikilink="post:industrial-process-drift-detection-online-compensation">工业过程漂移检测与在线补偿</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="long-term-autonomous-industrial-control-architecture.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">长期自主工业控制系统架构：运行边界、自恢复与综合案例</span></a>
+      <a class="post-nav-item post-nav-next" href="multi-sensor-condition-monitoring-health-features.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">多传感器状态监测与健康特征工程：同步、缺失、泄漏与特征选择</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/multi-condition-equipment-health-assessment-baseline">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

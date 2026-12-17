@@ -3847,5 +3847,605 @@
     ],
     "summary": "将多变量统计方法用于过程运行性能监测，讨论相关变量降维、异常检测与质量相关监控的工程流程。",
     "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-jardine-cbm-review-2006",
+    "title": "A review on machinery diagnostics and prognostics implementing condition-based maintenance",
+    "authors": "Jardine Andrew K.S., Lin Daming, Banjevic Dragan",
+    "year": 2006,
+    "date": "2006-10",
+    "venue": "Mechanical Systems and Signal Processing, 20(7), 1483–1510",
+    "url": "https://doi.org/10.1016/j.ymssp.2005.09.012",
+    "doi": "10.1016/j.ymssp.2005.09.012",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "PHM与状态监测体系",
+    "collections": [
+      "PHM与状态监测体系",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述机械状态监测、诊断与预测如何支撑基于状态的维护，讨论数据采集、特征、诊断/预测模型与维护决策的整体框架。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-heng-rotating-prognostics-2009",
+    "title": "Rotating machinery prognostics: State of the art, challenges and opportunities",
+    "authors": "Heng Aiwina, Zhang Sheng, Tan Andy C.C., Mathew Joseph",
+    "year": 2009,
+    "date": "2009-04",
+    "venue": "Mechanical Systems and Signal Processing, 23(3), 724–739",
+    "url": "https://doi.org/10.1016/j.ymssp.2008.06.009",
+    "doi": "10.1016/j.ymssp.2008.06.009",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "PHM与状态监测体系",
+    "collections": [
+      "PHM与状态监测体系",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述旋转机械预测学的最新技术、挑战与机会，覆盖退化指标、寿命预测及工程应用障碍。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-susto-ml-pdm-2015",
+    "title": "Machine Learning for Predictive Maintenance: A Multiple Classifier Approach",
+    "authors": "Susto Gian Antonio, Schirru Andrea, Pampuri Simone, McLoone Sean, Beghi Alessandro",
+    "year": 2015,
+    "date": "2015-06",
+    "venue": "IEEE Transactions on Industrial Informatics, 11(3), 812–820",
+    "url": "https://doi.org/10.1109/TII.2014.2349359",
+    "doi": "10.1109/TII.2014.2349359",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "PHM与状态监测体系",
+    "collections": [
+      "PHM与状态监测体系",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出多分类器机器学习预测性维护方法，以不同预测时域的分类模块生成健康因子并接入基于成本的维护决策；摘要还报告了仿真算例与半导体维护基准示例。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-multimodel-pdm-survey-2020",
+    "title": "Towards multi-model approaches to predictive maintenance: A systematic literature survey on diagnostics and prognostics",
+    "authors": "Montero Jimenez Juan José, Schwartz Sébastien, Vingerhoeds Rob, Grabot Bernard, Salaün Michel",
+    "year": 2020,
+    "date": "2020-07",
+    "venue": "Journal of Manufacturing Systems, 56, 539–557",
+    "url": "https://doi.org/10.1016/j.jmsy.2020.07.008",
+    "doi": "10.1016/j.jmsy.2020.07.008",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "PHM与状态监测体系",
+    "collections": [
+      "PHM与状态监测体系",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "系统综述面向预测性维护的诊断与预测多模型方法，梳理不同模型的组合动机与研究分布。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-randall-antoni-bearing-tutorial-2011",
+    "title": "Rolling element bearing diagnostics—A tutorial",
+    "authors": "Randall Robert B., Antoni Jérôme",
+    "year": 2011,
+    "date": "2011-02",
+    "venue": "Mechanical Systems and Signal Processing, 25(2), 485–520",
+    "url": "https://doi.org/10.1016/j.ymssp.2010.07.017",
+    "doi": "10.1016/j.ymssp.2010.07.017",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "振动分析与信号处理",
+    "collections": [
+      "振动分析与信号处理",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "滚动轴承诊断教程，系统介绍故障特征频率、包络解调、谱峭度与振动信号处理实践。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-smith-randall-cwru-benchmark-2015",
+    "title": "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study",
+    "authors": "Smith Wade A., Randall Robert B.",
+    "year": 2015,
+    "date": "2015-12",
+    "venue": "Mechanical Systems and Signal Processing, 64-65, 100–131",
+    "url": "https://doi.org/10.1016/j.ymssp.2015.04.021",
+    "doi": "10.1016/j.ymssp.2015.04.021",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "振动分析与信号处理",
+    "collections": [
+      "振动分析与信号处理",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "以 Case Western Reserve University 轴承数据为对象的诊断基准研究，比较信号处理诊断方法并讨论数据使用与基准局限。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-antoni-spectral-kurtosis-2006",
+    "title": "The spectral kurtosis: a useful tool for characterising non-stationary signals",
+    "authors": "Antoni Jérôme",
+    "year": 2006,
+    "date": "2006-02",
+    "venue": "Mechanical Systems and Signal Processing, 20(2), 282–307",
+    "url": "https://doi.org/10.1016/j.ymssp.2004.09.001",
+    "doi": "10.1016/j.ymssp.2004.09.001",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "振动分析与信号处理",
+    "collections": [
+      "振动分析与信号处理",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "系统论述谱峭度用于表征非平稳信号与选择解调频带的理论和工程方法。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-antoni-cyclic-spectral-2007",
+    "title": "Cyclic spectral analysis in practice",
+    "authors": "Antoni Jérôme",
+    "year": 2007,
+    "date": "2007-02",
+    "venue": "Mechanical Systems and Signal Processing, 21(2), 597–630",
+    "url": "https://doi.org/10.1016/j.ymssp.2006.08.007",
+    "doi": "10.1016/j.ymssp.2006.08.007",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "振动分析与信号处理",
+    "collections": [
+      "振动分析与信号处理",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "讨论循环谱分析在旋转机械振动信号处理中的实际计算方法与应用注意事项。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-fyfe-munck-order-tracking-1997",
+    "title": "ANALYSIS OF COMPUTED ORDER TRACKING",
+    "authors": "Fyfe K.R., Munck E.D.S.",
+    "year": 1997,
+    "date": "1997-03",
+    "venue": "Mechanical Systems and Signal Processing, 11(2), 187–205",
+    "url": "https://doi.org/10.1006/mssp.1996.0056",
+    "doi": "10.1006/mssp.1996.0056",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "振动分析与信号处理",
+    "collections": [
+      "振动分析与信号处理",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "分析计算阶次跟踪方法，讨论变转速条件下通过角域重采样获取阶次谱的流程与误差来源。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-widodo-svm-monitoring-2007",
+    "title": "Support vector machine in machine condition monitoring and fault diagnosis",
+    "authors": "Widodo Achmad, Yang Bo-Suk",
+    "year": 2007,
+    "date": "2007-08",
+    "venue": "Mechanical Systems and Signal Processing, 21(6), 2560–2574",
+    "url": "https://doi.org/10.1016/j.ymssp.2006.12.007",
+    "doi": "10.1016/j.ymssp.2006.12.007",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "健康指数及多工况评估",
+    "collections": [
+      "健康指数及多工况评估",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述支持向量机在机器状态监测与故障诊断中的应用流程、特征处理与代表性研究。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-malhi-gao-pca-feature-2004",
+    "title": "PCA-Based Feature Selection Scheme for Machine Defect Classification",
+    "authors": "Malhi A., Gao R.X.",
+    "year": 2004,
+    "date": "2004-12",
+    "venue": "IEEE Transactions on Instrumentation and Measurement, 53(6), 1517–1525",
+    "url": "https://doi.org/10.1109/TIM.2004.834070",
+    "doi": "10.1109/TIM.2004.834070",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "健康指数及多工况评估",
+    "collections": [
+      "健康指数及多工况评估",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出基于 PCA 的故障特征选择方案用于机器缺陷分类，摘要指出方法通过降维与特征选择提升分类流程。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-qiu-wavelet-bearing-prognostics-2006",
+    "title": "Wavelet filter-based weak signature detection method and its application on rolling element bearing prognostics",
+    "authors": "Qiu Hai, Lee Jay, Lin Jing, Yu Gang",
+    "year": 2006,
+    "date": "2006-02",
+    "venue": "Journal of Sound and Vibration, 289(4-5), 1066–1090",
+    "url": "https://doi.org/10.1016/j.jsv.2005.03.007",
+    "doi": "10.1016/j.jsv.2005.03.007",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "健康指数及多工况评估",
+    "collections": [
+      "健康指数及多工况评估",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "研究基于小波滤波的轴承弱故障特征检测方法，并将其用于滚动轴承性能退化预测。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-gebraeel-vibration-rul-2004",
+    "title": "Residual Life Predictions From Vibration-Based Degradation Signals: A Neural Network Approach",
+    "authors": "Gebraeel N., Lawley M., Liu R., Parmeshwaran V.",
+    "year": 2004,
+    "date": "2004-06",
+    "venue": "IEEE Transactions on Industrial Electronics, 51(3), 694–700",
+    "url": "https://doi.org/10.1109/TIE.2004.824875",
+    "doi": "10.1109/TIE.2004.824875",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "健康指数及多工况评估",
+    "collections": [
+      "健康指数及多工况评估",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出基于振动退化信号的神经网络剩余寿命预测方法；摘要说明方法利用退化观测与寿命建模支持轴承剩余寿命估计。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-generalized-health-indicator-2021",
+    "title": "A generalized health indicator for performance degradation assessment of rolling element bearings based on graph spectrum reconstruction and spectrum characterization",
+    "authors": "Wang Xin, Cui Lingli, Wang Huaqing, Jiang Hong",
+    "year": 2021,
+    "date": "2021-05",
+    "venue": "Measurement, 176, 109165",
+    "url": "https://doi.org/10.1016/j.measurement.2021.109165",
+    "doi": "10.1016/j.measurement.2021.109165",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "健康指数及多工况评估",
+    "collections": [
+      "健康指数及多工况评估",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出基于图谱重建与频谱表征的滚动轴承通用健康指标，用于性能退化评估。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-willsky-failure-detection-survey-1976",
+    "title": "A survey of design methods for failure detection in dynamic systems",
+    "authors": "Willsky Alan S.",
+    "year": 1976,
+    "date": "1976-11",
+    "venue": "Automatica, 12(6), 601–611",
+    "url": "https://doi.org/10.1016/0005-1098(76)90041-8",
+    "doi": "10.1016/0005-1098(76)90041-8",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "异常检测与故障诊断",
+    "collections": [
+      "异常检测与故障诊断",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述动态系统故障检测的设计方法，梳理基于模型、观测器/奇偶校验与统计检验的故障检测框架。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-zhao-dl-diagnosis-benchmark-2020",
+    "title": "Deep learning algorithms for rotating machinery intelligent diagnosis: An open source benchmark study",
+    "authors": "Zhao Zhibin, Li Tianfu, Wu Jingyao, Sun Chuang, Wang Shibin, Yan Ruqiang, Chen Xuefeng",
+    "year": 2020,
+    "date": "2020-12",
+    "venue": "ISA Transactions, 107, 224–255",
+    "url": "https://doi.org/10.1016/j.isatra.2020.08.010",
+    "doi": "10.1016/j.isatra.2020.08.010",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "异常检测与故障诊断",
+    "collections": [
+      "异常检测与故障诊断",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "面向旋转机械智能诊断的深度学习开源基准研究，比较多种算法并讨论公开评测协议。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-shao-deep-transfer-diagnosis-2019",
+    "title": "Highly Accurate Machine Fault Diagnosis Using Deep Transfer Learning",
+    "authors": "Shao Siyu, McAleer Stephen, Yan Ruqiang, Baldi Pierre",
+    "year": 2019,
+    "date": "2019-04",
+    "venue": "IEEE Transactions on Industrial Informatics, 15(4), 2446–2455",
+    "url": "https://doi.org/10.1109/TII.2018.2864759",
+    "doi": "10.1109/TII.2018.2864759",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "异常检测与故障诊断",
+    "collections": [
+      "异常检测与故障诊断",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "研究深度迁移学习用于机器故障诊断；摘要报告了跨工况/数据条件迁移的诊断框架与实验评估。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-lei-ml-diagnosis-roadmap-2020",
+    "title": "Applications of machine learning to machine fault diagnosis: A review and roadmap",
+    "authors": "Lei Yaguo, Yang Bin, Jiang Xinwei, Jia Feng, Li Naipeng, Nandi Asoke K.",
+    "year": 2020,
+    "date": "2020-04",
+    "venue": "Mechanical Systems and Signal Processing, 138, 106587",
+    "url": "https://doi.org/10.1016/j.ymssp.2019.106587",
+    "doi": "10.1016/j.ymssp.2019.106587",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "异常检测与故障诊断",
+    "collections": [
+      "异常检测与故障诊断",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述机器学习在机器故障诊断中的应用，并给出数据、特征、模型与工程落地路线图。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-si-rul-statistical-review-2011",
+    "title": "Remaining useful life estimation – A review on the statistical data driven approaches",
+    "authors": "Si Xiao-Sheng, Wang Wenbin, Hu Chang-Hua, Zhou Dong-Hua",
+    "year": 2011,
+    "date": "2011-08",
+    "venue": "European Journal of Operational Research, 213(1), 1–14",
+    "url": "https://doi.org/10.1016/j.ejor.2010.11.018",
+    "doi": "10.1016/j.ejor.2010.11.018",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述基于统计数据驱动的剩余使用寿命估计方法，覆盖退化建模、状态估计与寿命预测路线。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-vannoortwijk-gamma-maintenance-2009",
+    "title": "A survey of the application of gamma processes in maintenance",
+    "authors": "van Noortwijk J.M.",
+    "year": 2009,
+    "date": "2009-01",
+    "venue": "Reliability Engineering & System Safety, 94(1), 2–21",
+    "url": "https://doi.org/10.1016/j.ress.2007.03.019",
+    "doi": "10.1016/j.ress.2007.03.019",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述 Gamma 随机过程在退化建模与维护决策中的应用，讨论单调退化轨迹与检查维护模型。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-singleton-ekf-rul-2015",
+    "title": "Extended Kalman Filtering for Remaining-Useful-Life Estimation of Bearings",
+    "authors": "Singleton Rodney K., Strangas Elias G., Aviyente Selin",
+    "year": 2015,
+    "date": "2015-03",
+    "venue": "IEEE Transactions on Industrial Electronics, 62(3), 1781–1790",
+    "url": "https://doi.org/10.1109/TIE.2014.2336616",
+    "doi": "10.1109/TIE.2014.2336616",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "研究扩展卡尔曼滤波用于轴承剩余使用寿命估计；摘要说明状态空间退化模型与滤波更新用于在线寿命预测。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-orchard-particle-filter-prognosis-2009",
+    "title": "A particle-filtering approach for on-line fault diagnosis and failure prognosis",
+    "authors": "Orchard Marcos E., Vachtsevanos George J.",
+    "year": 2009,
+    "date": "2009-06",
+    "venue": "Transactions of the Institute of Measurement and Control, 31(3-4), 221–246",
+    "url": "https://doi.org/10.1177/0142331208092026",
+    "doi": "10.1177/0142331208092026",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出粒子滤波在线故障诊断与失效预测方法；摘要说明非线性状态演化与观测更新下的寿命分布估计框架。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-zheng-lstm-rul-2017",
+    "title": "Long Short-Term Memory Network for Remaining Useful Life estimation",
+    "authors": "Zheng Shuai, Ristovski Kosta, Farahat Ahmed, Gupta Chetan",
+    "year": 2017,
+    "date": "2017-06",
+    "venue": "2017 IEEE International Conference on Prognostics and Health Management (ICPHM), 88–95",
+    "url": "https://doi.org/10.1109/ICPHM.2017.7998311",
+    "doi": "10.1109/ICPHM.2017.7998311",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "研究长短期记忆网络用于剩余使用寿命估计；摘要报告了循环神经网络对退化序列建模的预测框架。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-li-deep-cnn-rul-2018",
+    "title": "Remaining useful life estimation in prognostics using deep convolution neural networks",
+    "authors": "Li Xiang, Ding Qian, Sun Jian-Qiao",
+    "year": 2018,
+    "date": "2018-04",
+    "venue": "Reliability Engineering & System Safety, 172, 1–11",
+    "url": "https://doi.org/10.1016/j.ress.2017.11.021",
+    "doi": "10.1016/j.ress.2017.11.021",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "研究深度卷积神经网络用于设备剩余使用寿命估计，利用退化时序特征进行预测建模。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-si-nonlinear-diffusion-rul-2012",
+    "title": "Remaining Useful Life Estimation Based on a Nonlinear Diffusion Degradation Process",
+    "authors": "Si Xiao-Sheng, Wang Wenbin, Hu Chang-Hua, Zhou Dong-Hua, Pecht Michael G.",
+    "year": 2012,
+    "date": "2012-03",
+    "venue": "IEEE Transactions on Reliability, 61(1), 50–67",
+    "url": "https://doi.org/10.1109/TR.2011.2182221",
+    "doi": "10.1109/TR.2011.2182221",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "退化建模与寿命预测",
+    "collections": [
+      "退化建模与寿命预测",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出基于非线性扩散退化过程的剩余寿命估计方法；摘要说明非线性漂移/扩散建模与寿命分布推导。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-mccall-maintenance-survey-1965",
+    "title": "Maintenance Policies for Stochastically Failing Equipment: A Survey",
+    "authors": "McCall John J.",
+    "year": 1965,
+    "date": "1965-03",
+    "venue": "Management Science, 11(5), 493–524",
+    "url": "https://doi.org/10.1287/mnsc.11.5.493",
+    "doi": "10.1287/mnsc.11.5.493",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "预测性维护与决策优化",
+    "collections": [
+      "预测性维护与决策优化",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述随机失效设备的维护策略，讨论检查、更换与预防性维护模型的基本决策框架。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-cho-parlar-multiunit-maintenance-1991",
+    "title": "A survey of maintenance models for multi-unit systems",
+    "authors": "Cho Danny I., Parlar Mahmut",
+    "year": 1991,
+    "date": "1991-03",
+    "venue": "European Journal of Operational Research, 51(1), 1–23",
+    "url": "https://doi.org/10.1016/0377-2217(91)90141-H",
+    "doi": "10.1016/0377-2217(91)90141-H",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "预测性维护与决策优化",
+    "collections": [
+      "预测性维护与决策优化",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述多部件系统的维护模型，讨论部件相关性与系统级维护策略。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-alaswad-xiang-cbm-review-2017",
+    "title": "A review on condition-based maintenance optimization models for stochastically deteriorating system",
+    "authors": "Alaswad Suzan, Xiang Yisha",
+    "year": 2017,
+    "date": "2017-01",
+    "venue": "Reliability Engineering & System Safety, 157, 54–63",
+    "url": "https://doi.org/10.1016/j.ress.2016.08.009",
+    "doi": "10.1016/j.ress.2016.08.009",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "预测性维护与决策优化",
+    "collections": [
+      "预测性维护与决策优化",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述随机退化系统的基于状态维护优化模型，梳理退化建模、检查计划与维护决策结构。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-dejonge-scarf-maintenance-review-2020",
+    "title": "A review on maintenance optimization",
+    "authors": "de Jonge Bram, Scarf Philip A.",
+    "year": 2020,
+    "date": "2020-09",
+    "venue": "European Journal of Operational Research, 285(3), 805–824",
+    "url": "https://doi.org/10.1016/j.ejor.2019.09.047",
+    "doi": "10.1016/j.ejor.2019.09.047",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "预测性维护与决策优化",
+    "collections": [
+      "预测性维护与决策优化",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "综述维护优化模型与研究趋势，覆盖预防性维护、状态维护、多部件与系统级决策。",
+    "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-wen-cnn-fault-diagnosis-2018",
+    "title": "A New Convolutional Neural Network-Based Data-Driven Fault Diagnosis Method",
+    "authors": "Wen Long, Li Xinyu, Gao Liang, Zhang Yuyan",
+    "year": 2018,
+    "date": "2018-07",
+    "venue": "IEEE Transactions on Industrial Electronics, 65(7), 5990–5998",
+    "url": "https://doi.org/10.1109/TIE.2017.2774777",
+    "doi": "10.1109/TIE.2017.2774777",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "异常检测与故障诊断",
+    "collections": [
+      "异常检测与故障诊断",
+      "设备健康评估与预测性维护",
+      "工业机器人与智能制造"
+    ],
+    "summary": "提出卷积神经网络数据驱动故障诊断方法；摘要报告将信号转换为二维/序列表示后用于故障分类的框架。",
+    "retrievedAt": "2026-12-17"
   }
 ]

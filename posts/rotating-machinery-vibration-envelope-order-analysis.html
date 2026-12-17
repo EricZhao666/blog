@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="梳理 RMS、峰值、峭度、FFT、包络解调与阶次跟踪的适用故障模式，用合成信号复现包络谱和变转速阶次识别，并明确数值微分与采样边界。">
+  <title>旋转机械振动分析、包络谱与阶次故障识别 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/rotating-machinery-vibration-envelope-order-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="旋转机械振动分析、包络谱与阶次故障识别 · Eric's Notebook">
+  <meta property="og:description" content="梳理 RMS、峰值、峭度、FFT、包络解调与阶次跟踪的适用故障模式，用合成信号复现包络谱和变转速阶次识别，并明确数值微分与采样边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/rotating-machinery-vibration-envelope-order-analysis.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="旋转机械振动分析、包络谱与阶次故障识别 · Eric's Notebook">
+  <meta name="twitter:description" content="梳理 RMS、峰值、峭度、FFT、包络解调与阶次跟踪的适用故障模式，用合成信号复现包络谱和变转速阶次识别，并明确数值微分与采样边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"旋转机械振动分析、包络谱与阶次故障识别","description":"梳理 RMS、峰值、峭度、FFT、包络解调与阶次跟踪的适用故障模式，用合成信号复现包络谱和变转速阶次识别，并明确数值微分与采样边界。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"振动分析, 包络解调, 阶次分析, 频谱分析, 旋转机械, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/rotating-machinery-vibration-envelope-order-analysis.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">旋转机械振动分析、包络谱与阶次故障识别</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%8C%AF%E5%8A%A8%E5%88%86%E6%9E%90">振动分析</a><a class="tag" href="../#/tags/%E5%8C%85%E7%BB%9C%E8%A7%A3%E8%B0%83">包络解调</a><a class="tag" href="../#/tags/%E9%98%B6%E6%AC%A1%E5%88%86%E6%9E%90">阶次分析</a><a class="tag" href="../#/tags/%E9%A2%91%E8%B0%B1%E5%88%86%E6%9E%90">频谱分析</a><a class="tag" href="../#/tags/%E6%97%8B%E8%BD%AC%E6%9C%BA%E6%A2%B0">旋转机械</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">梳理 RMS、峰值、峭度、FFT、包络解调与阶次跟踪的适用故障模式，用合成信号复现包络谱和变转速阶次识别，并明确数值微分与采样边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>旋转机械振动是设备健康管理中最具物理可解释性的信号来源之一，但“会做 FFT”不等于能诊断轴承或齿轮故障。采样率与抗混叠、传感器安装、包络解调、变转速阶次跟踪以及数值微分噪声，都会决定特征是否可信。本文从信号模型出发，讲清振动包络谱、阶次分析与时域统计量的工程流程，并给出一个可复现合成示例。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>适用场景：</p>
+<ul>
+<li>滚动轴承、齿轮箱、电机、泵、风机等旋转部件的状态监测；</li>
+<li>转速相对稳定时使用频谱/包络谱识别特征频率；</li>
+<li>转速变化明显时使用阶次跟踪避免频率涂抹；</li>
+<li>早期局部缺陷能量弱、被强背景振动与噪声掩盖时的解调分析。</li>
+</ul>
+<p>需要先确认的前提：</p>
+<ul>
+<li>振动传感器安装位置、方向与固定方式可靠，避免松动产生伪冲击；</li>
+<li>采样率满足关注频带，且抗混叠滤波有效；</li>
+<li>有转速参考信号或可可靠提取转速（键相、编码器或转速估计）；</li>
+<li>清楚故障特征频率与轴频、啮合频率、叶片通过频率等的对应关系。</li>
+</ul>
+<h2>2. 基本信号量与时域指标</h2>
+<p>对离散振动序列 (x[n])，常用指标包括：</p>
+<pre><code class="language-text">均值       mu = (1/N) * sum x[n]
+RMS        = sqrt((1/N) * sum x[n]^2)
+峰值       peak = max |x[n]|
+峭度       kurtosis = (1/N) * sum (x[n]-mu)^4 / sigma^4
+波峰因子   crest factor = peak / RMS
+</code></pre>
+<p>工程含义与边界：</p>
+<ul>
+<li><strong>RMS</strong> 反映总体能量，受负载、转速和工况影响大，适合做趋势但不是故障特异指标；</li>
+<li><strong>峰值与波峰因子</strong> 对冲击敏感，但偶发外部敲击、削顶或丢包也会抬高；</li>
+<li><strong>峭度</strong> 对稀疏冲击敏感，正常高斯信号约为 3；周期性强正弦或稳定噪声下可能接近 3，不能只凭峭度断言故障；</li>
+<li>这些指标应结合工况基线、频谱/包络证据与持续时间判断，而不是单点阈值。</li>
+</ul>
+<h2>3. 频谱、功率谱密度与包络解调</h2>
+<p>FFT 给出频率成分，但工程上更应关注：</p>
+<ul>
+<li><strong>频率分辨率</strong>：(\Delta f = f_s / N)，窗长不足会把相近特征频率混在一起；</li>
+<li><strong>平均方式</strong>：周期图、Welch 分段平均、阶次平均等，影响方差与瞬态保留；</li>
+<li><strong>抗混叠</strong>：采样前模拟低通与数字滤波配置必须核实；若采样率不足，高频成分会折叠到低频形成假峰；</li>
+<li><strong>传感器安装与传递路径</strong>：不同安装位置对轴承、齿轮、电磁激励的敏感度不同，不能假设“换一个测点结果一样”。</li>
+</ul>
+<h3>3.1 包络解调</h3>
+<p>轴承局部缺陷会产生周期性冲击，冲击重复频率往往表现为高频共振的调制。包络分析流程：</p>
+<ol>
+<li>选取包含共振信息的频带（可用带通、谱峭度或经验选择）；</li>
+<li>对带通信号做 Hilbert 变换或平方+低通得到包络；</li>
+<li>对包络去均值并计算频谱，寻找故障特征频率及其谐波/边带。</li>
+</ol>
+<p>若直接对原始信号做 FFT 看不到明显故障频率，但包络谱在特征频率处有明显峰值，说明故障信息可能调制在共振载波上。包络谱峰值弱也不等于无故障：早期缺陷、载荷不足、传感器位置不佳或频带选择错误都可能降低可观测性。</p>
+<h3>3.2 理论特征频率</h3>
+<p>以滚动轴承为例，外圈、内圈、滚动体与保持架故障特征频率取决于几何参数与转速。工程上应优先使用厂家几何参数或实验标定值，不应在缺少参数时编造精确频率。阶次表示时，特征频率可写成转频的倍数（阶次），便于变转速分析。</p>
+<h2>4. 阶次跟踪：变转速下的正确频谱坐标</h2>
+<p>变转速时，固定频率故障特征会随时间移动：</p>
+<pre><code class="language-text">f_fault(t) = order_fault * f_shaft(t)
+</code></pre>
+<p>直接对整段时域信号做 FFT 会把能量涂抹到宽频带，峰值被噪声淹没。计算阶次跟踪（COT）通过角域重采样把等时间间隔信号转换为等角度间隔信号：</p>
+<ol>
+<li>由键相/编码器/转速估计得到瞬时相位 (\theta(t))；</li>
+<li>在均匀角栅格 (\theta_k = 2\pi k / N_{rev}) 上插值重采样；</li>
+<li>对角域信号做 FFT，得到以“阶次”为横轴的阶次谱；</li>
+<li>检查阶次 1、2、3 与故障阶次是否清晰。</li>
+</ol>
+<p>注意：角域重采样会引入插值平滑与边缘效应；若瞬时转速估计有延迟或噪声，阶次峰会展宽。升速/降速过程中还应注意结构共振穿越转速带，避免把共振放大误判为故障阶次。</p>
+<h2>5. 数值微分与加速度观测的边界</h2>
+<p>一个常见错误是把轨迹数值二阶微分得到“加速度”，并直接当作加速度传感器测得的机械振动。两者不可等价：</p>
+<ul>
+<li>数值微分会放大高频噪声，差分步长越小噪声放大越严重；</li>
+<li>轨迹通常来自编码器/模型估计，带宽与采样率有限，缺少真实结构共振信息；</li>
+<li>机械振动加速度包含传感器位置、安装刚度、结构传递路径与高频模态信息，不能由低频轨迹反演完整还原；</li>
+<li>若确需从位置估计加速度，应使用带限滤波、平滑微分或状态观测器，并明确其有效频带。</li>
+</ul>
+<p>因此，基于轨迹微分的“振动特征”不能替代真实振动传感器用于轴承早期故障诊断，只能作为低频运动状态的辅助指标。</p>
+<h2>6. 可复现合成示例：轴承冲击与阶次跟踪</h2>
+<p>以下示例为<strong>纯合成仿真</strong>，不是公开数据集或工厂实测。构造采样率 2000 Hz、2 s 信号：30 Hz 轴频、120 Hz 内圈冲击重复频率、900 Hz 衰减冲击响应与噪声。</p>
+<pre><code class="language-python">import math, random
+fs, T = 2000.0, 2.0
+rng = random.Random(7)
+xs = []
+for n in range(int(fs * T)):
+    t = n / fs
+    imp = 0.0
+    for k in range(1, 241):
+        tk = k / 120.0
+        dt = t - tk
+        if 0 &lt;= dt &lt; 0.03:
+            imp += 2.2 * math.exp(-dt / 0.0035) * math.sin(2 * math.pi * 900 * dt)
+    xs.append(0.4 * math.sin(2 * math.pi * 30 * t) + imp + rng.gauss(0, 0.12))
+
+mean = sum(xs) / len(xs)
+var = sum((x - mean) ** 2 for x in xs) / len(xs)
+rms = math.sqrt(var)
+peak = max(abs(x) for x in xs)
+kurt = sum((x - mean) ** 4 for x in xs) / len(xs) / (var * var)
+print(round(rms, 3), round(peak, 3), round(kurt, 3), round(peak / rms, 3))
+</code></pre>
+<p>该合成信号得到 AC RMS 0.562、峰值 2.251、峭度 4.749、波峰因子 4.008；对平方后低通得到包络并做频谱时，120 Hz 处幅值 0.149，相邻 119 Hz 处仅 0.003，240 Hz 谐波处 0.077，说明包络谱能够突出调制重复频率。作为对比，若单独看原始频谱，30 Hz 基频和噪声可能掩盖弱冲击信息。</p>
+<p>变转速示例：轴频从 20 Hz 线性升至 40 Hz（20 s），信号含 1、2、3 阶分量及一个固定 20 Hz 干扰。时域 FFT 在 40/60/80 Hz 处幅值仅约 0.030/0.038/0.015，能量被涂抹；按等角度重采样后，阶次 1/2/3 幅值分别约为 0.500/0.993/0.196，接近设定幅值，验证了阶次跟踪在变转速下的作用。</p>
+<h2>7. 方法对比与适用边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>局限</th>
+<th>适用条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>时域统计（RMS/峭度/波峰）</td>
+<td>简单、实时</td>
+<td>不定位、受工况与外部冲击影响</td>
+<td>工况稳定、作为初筛与趋势</td>
+</tr>
+<tr>
+<td>FFT/PSD</td>
+<td>物理意义清晰</td>
+<td>变转速涂抹、弱冲击可能被掩盖</td>
+<td>稳速周期成分分析</td>
+</tr>
+<tr>
+<td>包络解调</td>
+<td>能揭示调制冲击重复频率</td>
+<td>依赖频带/载波选择、弱故障可观测性低</td>
+<td>轴承/齿轮局部缺陷、共振频带明确</td>
+</tr>
+<tr>
+<td>谱峭度/循环谱</td>
+<td>适合非平稳与循环平稳特征</td>
+<td>计算与解释成本高、参数敏感</td>
+<td>复杂非平稳工况与精细诊断</td>
+</tr>
+<tr>
+<td>阶次跟踪</td>
+<td>变转速下阶次清晰</td>
+<td>依赖转速参考与重采样质量</td>
+<td>升降速、变速旋转机械</td>
+</tr>
+</tbody></table></div>
+<p>关于公开数据的边界：Smith 与 Randall 的 CWRU 轴承基准研究说明了公开轴承数据在诊断方法比较中的价值，也提示实验台数据与现场设备在载荷、安装、噪声和故障类型覆盖上存在差异；引用公开数据集结果时不能直接外推为现场全部故障模式的准确率。</p>
+<h2>8. 常见工程错误</h2>
+<ol>
+<li>采样率不足或抗混叠滤波失效，导致高频成分折叠成假故障峰。</li>
+<li>传感器安装松动或方向错误，产生伪冲击与共振，却被当作轴承故障。</li>
+<li>变转速信号直接做长时 FFT，阶次能量涂抹后误判为“无故障”。</li>
+<li>只报峭度或 RMS 超阈值，不检查持续时间、工况与频谱证据。</li>
+<li>用轨迹二阶数值微分得到的加速度代替真实振动加速度传感器测量，并据此诊断高频故障。</li>
+<li>将包络谱单个峰值等同于故障确诊，未结合特征频率、谐波、边带与检修结果验证。</li>
+</ol>
+<h2>9. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-randall-antoni-bearing-tutorial-2011">Randall 与 Antoni，2011：滚动轴承诊断教程</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-smith-randall-cwru-benchmark-2015">Smith 与 Randall，2015：基于 CWRU 数据的轴承诊断基准研究</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-antoni-spectral-kurtosis-2006">Antoni，2006：谱峭度与非平稳信号表征</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-antoni-cyclic-spectral-2007">Antoni，2007：循环谱分析实践</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-fyfe-munck-order-tracking-1997">Fyfe 与 Munck，1997：计算阶次跟踪分析</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/multi-sensor-condition-monitoring-health-features.html" class="wikilink" data-wikilink="post:multi-sensor-condition-monitoring-health-features">多传感器状态监测与健康特征工程</a></li>
+<li><a href="../posts/equipment-health-index-construction-validation.html" class="wikilink" data-wikilink="post:equipment-health-index-construction-validation">设备健康指数构建、归一化及有效性评价</a></li>
+<li><a href="../posts/physics-residual-model-fault-diagnosis.html" class="wikilink" data-wikilink="post:physics-residual-model-fault-diagnosis">基于物理模型与残差分析的设备故障诊断</a></li>
+<li>关联 R7 专题：<a href="../posts/industrial-closed-loop-control-architecture-engineering.html" class="wikilink" data-wikilink="post:industrial-closed-loop-control-architecture-engineering">工业闭环控制系统工程架构</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="remaining-useful-life-prediction-uncertainty.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">剩余使用寿命预测与不确定性量化：区间、删失与失效证据</span></a>
+      <a class="post-nav-item post-nav-next" href="safety-supervisory-control-fault-degradation.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">安全约束、监督控制与故障降级：控制权交接与重启恢复</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/rotating-machinery-vibration-envelope-order-analysis">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

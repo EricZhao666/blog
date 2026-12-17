@@ -3,11 +3,12 @@
 """M4C：长期维护、内容治理与自动化发布体系专项（确定性，不启动浏览器）。
 
 覆盖：
-  - 当前内容基线不变量（102 文章 / 242 论文 / 489 图谱节点 / 102 静态页 / 119 sitemap / 58 冻结搜索评测）；
+  - 当前内容基线不变量（114 文章 / 272 论文 / 531 图谱节点 / 114 静态页 / 131 sitemap / 58 冻结搜索评测）；
   - 统一内容审计入口：实时 0 BLOCKER、分级输出、统一派生重建一致；
-  - 资源预算：首屏 JS 552,142B / 640,000B / 剩余 87,858B，不擅自放宽；SW 版本与资源清单/基线一致；
+  - 资源预算：首屏 JS 559,866B / 640,000B / 剩余 80,134B，不擅自放宽；SW 版本与资源清单/基线一致；
   - M4CR 契约：js/editor.js 按需加载、五规模 A–E 隔离演练、58 条搜索零退步、M4CR 基线证据与报告；
   - Content-R7 契约：12 篇过程控制文章 / 30 篇核验论文、58 条冻结搜索零退步、12 条 R7 领域评测、552,142B 首屏与 SW 2026-12-17-3；
+  - Content-R8 契约：12 篇设备健康评估与预测性维护文章 / 30 篇 Crossref 核验论文、114/272/531/114/131 规模、12 条 R8 领域评测、合成综合案例可复现、559,866B 首屏与 SW 2026-12-17-4；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
   - 测试治理：112 套注册表、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
@@ -296,9 +297,9 @@ def main():
     check('A1 当前正式内容审计 0 BLOCKER',
           rep['summary']['status'] == 'PASS' and rep['summary']['blockers'] == 0,
           rep['summary'])
-    check('A2 当前内容规模 102/242/489/102/119/58',
-          b.get('posts') == 102 and b.get('papers') == 242 and b.get('graphNodes') == 489
-          and b.get('staticPages') == 102 and b.get('sitemap') == 119
+    check('A2 当前内容规模 114/272/531/114/131/58',
+          b.get('posts') == 114 and b.get('papers') == 272 and b.get('graphNodes') == 531
+          and b.get('staticPages') == 114 and b.get('sitemap') == 131
           and b.get('searchEvalCases') == 58,
           (b.get('posts'), b.get('papers'), b.get('graphNodes'), b.get('staticPages'),
            b.get('sitemap'), b.get('searchEvalCases')))
@@ -348,17 +349,34 @@ def main():
     check('B8 Content-R7 当前基线证据存在', os.path.isfile(r7_ev_path))
     if os.path.isfile(r7_ev_path):
         r7ev = read_json('docs/content/robotics-r7/baseline.json')
-        check('B9 Content-R7 当前基线与正式内容/资源/SW 一致',
+        check('B9 Content-R7 历史基线证据保持（102/242/489/102/119/58 与 552,142B / SW 2026-12-17-3）',
               r7ev.get('posts') == 102 and r7ev.get('papers') == 242
               and r7ev.get('graphNodes') == 489 and r7ev.get('staticPages') == 102
               and r7ev.get('sitemap') == 119 and r7ev.get('searchEvalCases') == 58
-              and r7ev.get('postIdsSha256') == b.get('postIdsSha256')
-              and r7ev.get('paperIdsSha256') == b.get('paperIdsSha256')
-              and r7ev.get('idsDigest') == b.get('idsDigest')
+              and r7ev.get('postIdsSha256') == '4db0a7e17fdf891abf52caf25ac64fcffae1cba25e720793002d63a013de025d'
+              and r7ev.get('paperIdsSha256') == '2a5827a20dcbe9088e0cabcbc0b3d3610c539ceb18390d8776a72ac5d87debe1'
+              and r7ev.get('idsDigest') == '888fdabefdde1228dfd85cd0d53ec65da162c6f999f84a54905bb914de8e7fc7'
               and r7ev.get('firstScreenJsBytes') == 552142
               and r7ev.get('firstScreenJsBudgetBytes') == 640000
               and r7ev.get('firstScreenJsHeadroomBytes') == 87858
               and r7ev.get('swVersion') == '2026-12-17-3')
+    r8_ev_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r8', 'baseline.json')
+    check('B10 Content-R8 当前基线证据存在', os.path.isfile(r8_ev_path))
+    if os.path.isfile(r8_ev_path):
+        r8ev = read_json('docs/content/robotics-r8/baseline.json')
+        check('B11 Content-R8 当前基线与正式内容/资源/SW 一致',
+              r8ev.get('posts') == 114 and r8ev.get('papers') == 272
+              and r8ev.get('graphNodes') == 531 and r8ev.get('graphExplicitEdges') == 1079
+              and r8ev.get('graphSeriesEdges') == 512 and r8ev.get('graphIsolated') == 147
+              and r8ev.get('staticPages') == 114 and r8ev.get('sitemap') == 131
+              and r8ev.get('searchEvalCases') == 58 and r8ev.get('r8SearchEvalCases') == 12
+              and r8ev.get('postIdsSha256') == b.get('postIdsSha256')
+              and r8ev.get('paperIdsSha256') == b.get('paperIdsSha256')
+              and r8ev.get('idsDigest') == b.get('idsDigest')
+              and r8ev.get('firstScreenJsBytes') == 559866
+              and r8ev.get('firstScreenJsBudgetBytes') == 640000
+              and r8ev.get('firstScreenJsHeadroomBytes') == 80134
+              and r8ev.get('swVersion') == '2026-12-17-4')
 
     audit_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance', 'content-audit-baseline.json')
     check('B4 统一审计报告证据存在且 PASS', os.path.isfile(audit_ev_path) and
@@ -366,22 +384,22 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 552,142 B / 预算 640,000 B / 剩余 87,858 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 552142
+    check('C1 首屏 JS 559,866 B / 预算 640,000 B / 剩余 80,134 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 559866
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 87858)
-    check('C2 首屏脚本集合为 4 个且字节与 R7 基线一致（editor.js 不在首屏）',
+          and st['budget']['headroomBytes'] == 80134)
+    check('C2 首屏脚本集合为 4 个且字节与 R8 基线一致（editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [52471, 205, 80089, 419377]
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [60195, 205, 80089, 419377]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 207,354 B；搜索索引 745,761 B；图谱数据 496,677 B',
+    check('C3 首屏 CSS 207,354 B；搜索索引 859,670 B；图谱数据 559,830 B',
           st['firstScreen']['cssBytes'] == 207354
-          and st['searchIndex']['bytes'] == 745761
-          and st['graph']['file']['bytes'] == 496677)
-    check('C4 SW 版本基线一致（2026-12-17-3）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-17-3'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-3'
+          and st['searchIndex']['bytes'] == 859670
+          and st['graph']['file']['bytes'] == 559830)
+    check('C4 SW 版本基线一致（2026-12-17-4）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-17-4'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-4'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
@@ -398,7 +416,7 @@ def main():
           defer_scripts == ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and "js/editor.js" in idx_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-17-3'" in sw_src)
+          and "CACHE_VERSION = '2026-12-17-4'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -528,10 +546,10 @@ def main():
     need_cats = ['首页关键JS', '首页关键CSS', '路由专属资源', '搜索索引', '知识图谱数据',
                  '实验室按需资源', 'SW 首次安装与预热', '正式缓存体积']
     joined_cats = ' '.join(budget_cats).replace(' ', '')
-    check('F6 资源预算 CSV 覆盖 8 类资源且记录 552142/640000/87858',
+    check('F6 资源预算 CSV 覆盖 8 类资源且记录 559866/640000/80134',
           all(c.replace(' ', '') in joined_cats for c in need_cats)
-          and any(r.get('current_bytes') == '552142' and r.get('budget_bytes') == '640000'
-                  and r.get('headroom_bytes') == '87858' for r in rb_rows)
+          and any(r.get('current_bytes') == '559866' and r.get('budget_bytes') == '640000'
+                  and r.get('headroom_bytes') == '80134' for r in rb_rows)
           and any(r.get('path') == 'js/editor.js' and r.get('current_bytes') == '97475' for r in rb_rows),
           sorted(budget_cats))
     attrib_text = read('docs/maintenance/M4C_RESOURCE_BUDGET.csv')
@@ -634,10 +652,10 @@ def main():
     ]:
         check('F19 M4CR 报告包含“%s”' % kw_name, all(k in m4cr_report for k in kws),
               [k for k in kws if k not in m4cr_report])
-    check('F20 维护指南更新为 R7 当前值并保留 M4CR 历史报告引用',
-          '552,142' in guide and '87,858' in guide and '2026-12-17-3' in guide
+    check('F20 维护指南更新为 R8 当前值并保留 M4CR/Content-R7 历史报告引用',
+          '559,866' in guide and '80,134' in guide and '2026-12-17-4' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
-          and 'Content-R7' in guide)
+          and 'Content-R7' in guide and 'Content-R8' in guide)
     check('F21 M4CR 未新增独立测试套件（仍 112 套）且四分片不变',
           len(tests) == 112 and plan['shard_count'] == 4 and len(covered) == 112)
 
@@ -705,6 +723,119 @@ def main():
           len(new_ids) == 12 and all(i in post_ids for i in new_ids)
           and all(os.path.isfile(os.path.join(ROOT, 'data', 'posts', i + '.md')) for i in new_ids)
           and all(os.path.isfile(os.path.join(ROOT, 'posts', i + '.html')) for i in new_ids))
+
+    # Content-R8 交付物、搜索与综合案例契约
+    r8_report_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r8', 'CONTENT_R8_REPORT.md')
+    check('H1 Content-R8 主报告存在', os.path.isfile(r8_report_path))
+    if os.path.isfile(r8_report_path):
+        r8_report = read('docs/content/robotics-r8/CONTENT_R8_REPORT.md')
+        for kw_name, kws in [
+            ('新增文章清单', ['新增文章清单', '12 篇']),
+            ('新增论文清单与核验', ['新增论文清单', 'Crossref', '30 篇']),
+            ('去重与替换说明', ['去重', '替换']),
+            ('覆盖与知识关联', ['覆盖', '图谱', '531']),
+            ('综合案例与仿真边界', ['综合案例', '合成', '仿真']),
+            ('搜索评测前后对比', ['搜索评测', '58', '12']),
+            ('规模与资源变化', ['首屏', '559,866', '2026-12-17-4']),
+            ('测试与 CI', ['测试', 'CI', '112']),
+            ('未解决与人工审查', ['未解决', '人工审查']),
+        ]:
+            check('H2 R8 报告包含“%s”' % kw_name, all(k in r8_report for k in kws),
+                  [k for k in kws if k not in r8_report])
+    r8_eval = read_json('docs/content/robotics-r8/search-eval-r8.json')
+    check('H3 R8 领域搜索评测集 12 条且全部目标为新增文章',
+          len(r8_eval.get('queries', [])) == 12
+          and all(q.get('expect') and all(str(x).startswith('post:') for x in q['expect'])
+                  for q in r8_eval.get('queries', [])))
+    r8_after = read_json('docs/content/robotics-r8/evidence/search-eval-r8-after.json')
+    r8_rows = r8_after.get('rows', [])
+    check('H4 12 条 R8 领域搜索评测全部有召回且 Top5 100%（UI Top3 100%、internal Top3≥11）',
+          len(r8_rows) == 12 and r8_after.get('recall', {}).get('recalled') == 12
+          and r8_after.get('recall', {}).get('unrecalled') == 0
+          and all(r.get('hit5') is True and r.get('uiHit5') is True for r in r8_rows)
+          and all(r.get('uiHit3') is True for r in r8_rows)
+          and sum(1 for r in r8_rows if r.get('hit3') is True) >= 11)
+    f_before = read_json('docs/content/robotics-r8/evidence/search-eval-before.json')
+    f_after = read_json('docs/content/robotics-r8/evidence/search-eval-after.json')
+    fb, fa = f_before.get('rows', []), f_after.get('rows', [])
+    check('H5 58 条冻结评测 internal Top3/Top5 与 UI Top5 逐条零退步',
+          len(fb) == 58 and len(fa) == 58
+          and all(x.get('hit3') == y.get('hit3') and x.get('hit5') == y.get('hit5')
+                  and x.get('uiHit5') == y.get('uiHit5') for x, y in zip(fb, fa)))
+    changed_top1 = [y.get('id') for x, y in zip(fb, fa) if x.get('hit1') != y.get('hit1')]
+    q13 = next((y for y in fa if y.get('id') == 'q13'), {})
+    q53 = next((y for y in fa if y.get('id') == 'q53'), {})
+    diff58 = read_json('docs/content/robotics-r8/evidence/search-diff-58.json')
+    check('H6 冻结评测仅 q13 发生 Top1 合理演进且旧总览仍在 Top3（逐条证据保留）',
+          changed_top1 == ['q13']
+          and q13.get('top', [None])[0] == 'post:predictive-maintenance-decision-risk-cost'
+          and 'post:equipment-health-fault-diagnosis-predictive-maintenance' in q13.get('top', [])[:3]
+          and q53.get('top', [None])[0] == 'lab:kalman-filter'
+          and len(diff58) == 2 and {d.get('id') for d in diff58} == {'q13', 'q53'})
+    r7_before_now = read_json('docs/content/robotics-r8/evidence/search-eval-r7-before.json')
+    r7_after_now = read_json('docs/content/robotics-r8/evidence/search-eval-r7-after.json')
+    check('H7 R7 12 条领域评测在 R8 后逐条 Top-K 命中与排序无变化',
+          len(r7_before_now.get('rows', [])) == 12
+          and all(all(x.get(k) == y.get(k) for k in hit_keys + ('top', 'uiTop'))
+                  for x, y in zip(r7_before_now['rows'], r7_after_now['rows']))
+          and read_json('docs/content/robotics-r8/evidence/search-diff-r7.json') == [])
+    aud8 = read_json('docs/content/robotics-r8/evidence/content-audit-after.json')
+    check('H8 R8 统一内容审计 0 BLOCKER 且规模/告警来源与基线一致',
+          aud8.get('summary', {}).get('status') == 'PASS'
+          and aud8.get('summary', {}).get('blockers') == 0
+          and aud8.get('summary', {}).get('warnings') == 102
+          and aud8.get('summary', {}).get('manualReviews') == 4
+          and aud8.get('baseline', {}).get('posts') == 114
+          and aud8.get('baseline', {}).get('papers') == 272
+          and aud8.get('baseline', {}).get('graphNodes') == 531)
+    r8_ids = [
+        'industrial-equipment-health-management-architecture',
+        'multi-sensor-condition-monitoring-health-features',
+        'rotating-machinery-vibration-envelope-order-analysis',
+        'equipment-health-index-construction-validation',
+        'industrial-time-series-anomaly-detection-unsupervised',
+        'multi-condition-equipment-health-assessment-baseline',
+        'physics-residual-model-fault-diagnosis',
+        'data-driven-fault-diagnosis-deep-learning',
+        'equipment-degradation-modeling-stochastic-process',
+        'remaining-useful-life-prediction-uncertainty',
+        'predictive-maintenance-decision-risk-cost',
+        'long-term-autonomous-equipment-health-management-case',
+    ]
+    pages8 = read_json('data/static-post-pages.json')
+    posts8 = pages8.get('posts', []) if isinstance(pages8, dict) else pages8
+    post_ids8 = {p.get('id') for p in posts8}
+    check('H9 12 篇 R8 文章均有正文、静态页与 SPA 映射',
+          len(r8_ids) == 12 and all(i in post_ids8 for i in r8_ids)
+          and all(os.path.isfile(os.path.join(ROOT, 'data', 'posts', i + '.md')) for i in r8_ids)
+          and all(os.path.isfile(os.path.join(ROOT, 'posts', i + '.html')) for i in r8_ids))
+    reg_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r8', 'CONTENT_R8_SOURCE_REGISTER.csv')
+    with open(reg_path, encoding='utf-8-sig') as f:
+        reg_rows = list(csv.DictReader(f))
+    papers_js = read('js/papers.js')
+    check('H10 R8 30 篇论文登记齐全、身份 DOI 完整且全部进入公开论文投影',
+          len(reg_rows) == 30
+          and len({r['id'] for r in reg_rows}) == 30
+          and all(r.get('doi', '').startswith('10.') and r.get('title') and r.get('year')
+                  for r in reg_rows)
+          and all(r['id'] in papers_js for r in reg_rows))
+    case_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r8', 'case', 'r8_phm_case.py')
+    res_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r8', 'case', 'r8_phm_results.json')
+    case_ok = False
+    if os.path.isfile(case_path) and os.path.isfile(res_path):
+        res = read_json('docs/content/robotics-r8/case/r8_phm_results.json')
+        agg = res.get('aggregate', {})
+        case_ok = ('synthetic' in str(res.get('dataNote', '')).lower()
+                   and res.get('settings', {}).get('seeds') == [11, 22, 33, 44, 55]
+                   and all(k in agg.get('detection', {}) for k in ('A', 'B', 'C', 'D'))
+                   and agg.get('detection', {}).get('D', {}).get('f1', {}).get('mean', 0) > 0.8
+                   and agg.get('rul', {}).get('stateSpace', {}).get('mae', {}).get('mean', 0) > 0
+                   and 'maintenance' in agg)
+    check('H11 R8 综合案例脚本与结果存在（固定 5 种子、A–D 对比、明确合成仿真）', case_ok)
+    check('H12 R8 维护演练与资源预算证据通过且正式/合成增量分离',
+          read_json('docs/content/robotics-r8/evidence/maintenance-drill.json').get('verdict') == 'PASS'
+          and read_json('docs/content/robotics-r8/evidence/resource-budget-after.json').get('status') == 'PASS'
+          and st['budget']['firstScreenJsBudgetBytes'] == 640000)
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

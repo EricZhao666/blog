@@ -1,0 +1,129 @@
+{
+  "hitRule": "Top-k 命中 = 期望集合中任一稳定 ID 出现在合并排序（discovery + 四类结果，按 score 降序、类型序、order、id 升序）的前 k 位。空期望集合 = 排序结果为空才算命中（Top-1/3/5 同时记命中或同时记未命中）。",
+  "idScheme": {
+    "post": "post:<post.id>",
+    "course": "course:<course.id>",
+    "paper": "paper:<paper.id>",
+    "material": "material:<material.id>",
+    "series": "series:<slug>",
+    "route": "route:<slug>",
+    "lab": "lab:<slug>"
+  },
+  "version": "R8-SEARCH-EVAL-1",
+  "frozenAt": "2026-12-17",
+  "authoring": "人工策展：覆盖 Content-R8 设备健康评估、故障诊断与预测性维护主题的中文、英文、缩写和混合查询；预期集合依据文章标题与工程主题定义，不参考算法实际返回。",
+  "queries": [
+    {
+      "id": "e01",
+      "category": "zh-term",
+      "query": "设备健康度",
+      "expect": [
+        "post:industrial-equipment-health-management-architecture",
+        "post:equipment-health-index-construction-validation",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "mixed",
+      "query": "健康指数 HI",
+      "expect": [
+        "post:equipment-health-index-construction-validation",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "mixed",
+      "query": "预测性维护 predictive maintenance",
+      "expect": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:predictive-maintenance-decision-risk-cost",
+        "post:industrial-equipment-health-management-architecture"
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "abbrev",
+      "query": "PHM",
+      "expect": [
+        "post:industrial-equipment-health-management-architecture",
+        "post:long-term-autonomous-equipment-health-management-case",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "zh-term",
+      "query": "振动包络谱",
+      "expect": [
+        "post:rotating-machinery-vibration-envelope-order-analysis"
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "zh-term",
+      "query": "阶次分析",
+      "expect": [
+        "post:rotating-machinery-vibration-envelope-order-analysis"
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "zh-term",
+      "query": "多工况健康评估",
+      "expect": [
+        "post:multi-condition-equipment-health-assessment-baseline",
+        "post:equipment-health-index-construction-validation"
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "zh-term",
+      "query": "故障诊断",
+      "expect": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:data-driven-fault-diagnosis-deep-learning",
+        "post:physics-residual-model-fault-diagnosis"
+      ]
+    },
+    {
+      "id": "e09",
+      "category": "en-term",
+      "query": "degradation model",
+      "expect": [
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:remaining-useful-life-prediction-uncertainty"
+      ]
+    },
+    {
+      "id": "e10",
+      "category": "abbrev",
+      "query": "RUL",
+      "expect": [
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ]
+    },
+    {
+      "id": "e11",
+      "category": "en-term",
+      "query": "remaining useful life",
+      "expect": [
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ]
+    },
+    {
+      "id": "e12",
+      "category": "zh-term",
+      "query": "维护决策优化",
+      "expect": [
+        "post:predictive-maintenance-decision-risk-cost",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ]
+    }
+  ]
+}

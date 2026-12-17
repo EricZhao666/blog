@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="明确 RUL 的统计定义、失效证据前提与不确定性来源，讨论删失数据、换件重置和区间覆盖率，并解释合成案例中名义 90% 区间欠覆盖的含义。">
+  <title>剩余使用寿命预测与不确定性量化：区间、删失与失效证据 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/remaining-useful-life-prediction-uncertainty.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="剩余使用寿命预测与不确定性量化：区间、删失与失效证据 · Eric's Notebook">
+  <meta property="og:description" content="明确 RUL 的统计定义、失效证据前提与不确定性来源，讨论删失数据、换件重置和区间覆盖率，并解释合成案例中名义 90% 区间欠覆盖的含义。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/remaining-useful-life-prediction-uncertainty.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="剩余使用寿命预测与不确定性量化：区间、删失与失效证据 · Eric's Notebook">
+  <meta name="twitter:description" content="明确 RUL 的统计定义、失效证据前提与不确定性来源，讨论删失数据、换件重置和区间覆盖率，并解释合成案例中名义 90% 区间欠覆盖的含义。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"剩余使用寿命预测与不确定性量化：区间、删失与失效证据","description":"明确 RUL 的统计定义、失效证据前提与不确定性来源，讨论删失数据、换件重置和区间覆盖率，并解释合成案例中名义 90% 区间欠覆盖的含义。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"RUL, 不确定性量化, 预测区间, 删失数据, 剩余寿命, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/remaining-useful-life-prediction-uncertainty.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">剩余使用寿命预测与不确定性量化：区间、删失与失效证据</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/RUL">RUL</a><a class="tag" href="../#/tags/%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E9%87%8F%E5%8C%96">不确定性量化</a><a class="tag" href="../#/tags/%E9%A2%84%E6%B5%8B%E5%8C%BA%E9%97%B4">预测区间</a><a class="tag" href="../#/tags/%E5%88%A0%E5%A4%B1%E6%95%B0%E6%8D%AE">删失数据</a><a class="tag" href="../#/tags/%E5%89%A9%E4%BD%99%E5%AF%BF%E5%91%BD">剩余寿命</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">明确 RUL 的统计定义、失效证据前提与不确定性来源，讨论删失数据、换件重置和区间覆盖率，并解释合成案例中名义 90% 区间欠覆盖的含义。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>剩余使用寿命（RUL）预测是设备健康管理中最容易被过度承诺的环节。一条平滑外推曲线不等于可靠的寿命预测；没有足够的失效或退化证据时，模型无法凭空知道“还能运行多少天”。本文聚焦 RUL 的统计含义、不确定性来源、评估指标与工程使用边界，避免把健康指数、故障概率和剩余寿命混为一谈。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>RUL 定义为设备从当前时刻到失效阈值（或功能不可接受状态）的剩余运行时间/周期：</p>
+<pre><code class="language-text">RUL(t) = T_fail - t,    T_fail = inf{ s &gt; t : X(s) &gt;= threshold }
+</code></pre>
+<p>适用场景：</p>
+<ul>
+<li>已有明确退化指标/物理失效阈值；</li>
+<li>有运行至失效或充分退化轨迹用于建模和验证；</li>
+<li>存在可量化的预测不确定性需求（维护窗口、备件准备）；</li>
+<li>工况与设备类型在模型适用域内。</li>
+</ul>
+<p>必须明确的边界：</p>
+<ul>
+<li>没有失效数据和明确失效阈值时，只能做“当前健康状态评估”，不能声称能准确预测具体剩余寿命；</li>
+<li>RUL 是随机变量，应给分布或区间，不应只给一个点值；</li>
+<li>维修/更换后的设备状态重置，旧 RUL 预测失效；</li>
+<li>数据驱动的端到端 RUL 模型不能自动处理工况偏移、传感器偏置和删失。</li>
+</ul>
+<h2>2. 常见 RUL 方法</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法族</th>
+<th>输入</th>
+<th>优点</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>相似性/匹配</td>
+<td>历史退化轨迹库</td>
+<td>直观、无需复杂模型</td>
+<td>需要相似历史轨迹与失效样本</td>
+</tr>
+<tr>
+<td>退化趋势/随机过程</td>
+<td>健康指数/退化特征</td>
+<td>可给首达分布</td>
+<td>模型假设强、非线性受限</td>
+</tr>
+<tr>
+<td>状态空间 + 滤波</td>
+<td>观测序列 + 退化模型</td>
+<td>在线更新、不确定性传播</td>
+<td>需要噪声与状态模型标定</td>
+</tr>
+<tr>
+<td>深度学习端到端</td>
+<td>原始/特征时序</td>
+<td>可学习复杂映射</td>
+<td>标签/跨设备泛化、置信度校准困难</td>
+</tr>
+</tbody></table></div>
+<p>深度序列模型如 LSTM、CNN 在 RUL 预测中已有研究（例如 Zheng 等 2017；Li 等 2018），但工程应用必须回答：训练标签的失效时刻如何获得？删失设备如何处理？跨设备/工况测试是否隔离？预测区间是否校准？不能因为模型能输出一个数值就认为它完成了不确定性量化。</p>
+<h2>3. 不确定性来源与传播</h2>
+<p>RUL 不确定性至少有四类：</p>
+<ol>
+<li><strong>观测噪声</strong>：测量噪声、缺失与传感器偏置；</li>
+<li><strong>状态不确定性</strong>：当前退化状态只能估计，不能直接观测；</li>
+<li><strong>参数/模型不确定性</strong>：退化速率、扩散系数、非线性形式估计误差；</li>
+<li><strong>模型结构误差</strong>：真实退化机制与假设模型不一致，且通常难以从训练数据中识别。</li>
+</ol>
+<p>状态空间方法可用后验协方差传播前两类；粒子滤波/贝叶斯方法可进一步表达非线性与参数不确定性；但模型结构误差往往导致预测区间“名义覆盖率高、实际覆盖率低”。因此必须用独立测试轨迹评价区间覆盖率与宽度，而不是只看点预测 MAE。</p>
+<p>预测区间评价指标：</p>
+<pre><code class="language-text">覆盖率 PICP = (1/N) * sum 1{ y_i in [L_i, U_i] }
+平均宽度 MPIW = (1/N) * sum (U_i - L_i)
+相对宽度 PINAW = MPIW / (max(y) - min(y))
+</code></pre>
+<p>覆盖率高但区间极宽没有决策价值；区间很窄但严重欠覆盖同样危险。</p>
+<h2>4. 删失数据与换件重置</h2>
+<ul>
+<li><strong>右删失</strong>：设备在观察期结束时仍未失效，只知道 <code>T_fail &gt; t_end</code>；不能把它标成“失效”或直接删除。生存分析/删失似然可在训练中利用这类信息；若只做普通回归，需明确删失偏差。</li>
+<li><strong>左删失/区间删失</strong>：只知道失效发生在某两次检查之间，需按区间建模或采用检查数据模型。</li>
+<li><strong>维修与换件</strong>：维修后退化过程可能重置或改变速率；必须记录维修事件、类型与确认状态，并新建退化段。把维修后数据直接拼到旧轨迹会造成 RUL 标签错乱。</li>
+<li><strong>合成轨迹</strong>：可以在已知真实失效时间下验证算法，但必须显式标注为合成仿真，不能当作真实设备验证。</li>
+</ul>
+<h2>5. 可复现示例：合成轨迹上的 RUL 与区间覆盖</h2>
+<p><code>docs/content/robotics-r8/case/r8_phm_case.py</code> 生成<strong>合成</strong>多工况运行至失效设备（每种子 12 台测试设备，5 个固定种子），比较：</p>
+<ol>
+<li><strong>线性外推基线</strong>：用最近 20 个周期退化代理的线性回归外推至失效阈值；</li>
+<li><strong>状态空间 + 首达时间</strong>：Kalman 滤波估计退化状态与斜率，用逆高斯首达时间采样得到 RUL 中位数与名义 90% 区间（5%–95% 分位数）。</li>
+</ol>
+<p>评估检查点为测试设备真实 RUL 在 10–60 周期之间的每 5 周期，结果为均值 ± 标准差（跨 5 种子）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>MAE（周期）</th>
+<th>RMSE（周期）</th>
+<th>名义 90% 区间实际覆盖率</th>
+<th>平均区间宽度（周期）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性外推</td>
+<td>19.82 ± 2.44</td>
+<td>27.80 ± 4.01</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>状态空间 + 首达分布</td>
+<td>17.89 ± 1.43</td>
+<td>24.41 ± 2.12</td>
+<td>0.828 ± 0.080</td>
+<td>59.74 ± 7.28</td>
+</tr>
+</tbody></table></div>
+<p>如何诚实解读：</p>
+<ul>
+<li>状态空间方法在合成数据上 MAE/RMSE 有所改善，但绝对误差仍接近 18 个周期，说明模型不能“准确知道”具体剩余寿命；</li>
+<li>名义 90% 区间实际覆盖仅约 82.8%，且种子间波动达 0.08，说明线性趋势模型在凸性退化与模型失配下欠覆盖；</li>
+<li>区间平均宽度约 60 周期，在 10–60 周期目标范围内很宽，不宜直接用于精确到单班的检修排程；</li>
+<li>所有结果来自合成仿真，不能外推为真实轴承/电机设备的现场精度。</li>
+</ul>
+<h2>6. 工程使用边界：RUL 不直接等于维护动作</h2>
+<p>RUL 应作为维护决策的输入之一，而不是自动停机指令：</p>
+<ul>
+<li>报告 RUL 时同时给出区间、模型版本、适用工况和最近一次模型更新；</li>
+<li>当预测区间跨度过大或退化证据不足时，输出“建议检查/继续监测”，而不是强行给点估计；</li>
+<li>RUL 很短但备用件未到/生产不允许停机时，需要风险评审与降级运行方案，而不是忽略预测；</li>
+<li>控制系统的安全联锁与 RUL 预测解耦，不能由统计模型替代安全保护。</li>
+</ul>
+<h2>7. 常见工程错误</h2>
+<ol>
+<li>把 HI 或 0–100 健康评分直接说成“剩余寿命百分比”。</li>
+<li>没有失效样本或失效阈值不明确，却输出看似精确的 RUL。</li>
+<li>只报点预测 MAE，不报区间覆盖率与区间宽度。</li>
+<li>忽略删失样本、维修重置或工况变化，导致标签错误。</li>
+<li>用测试集轨迹调整模型参数或挑选种子，造成乐观偏差。</li>
+<li>把公开数据集上的分数直接宣称适用于所有现场设备。</li>
+</ol>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-si-rul-statistical-review-2011">Si 等，2011：剩余使用寿命估计的数据驱动统计方法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-si-nonlinear-diffusion-rul-2012">Si 等，2012：基于非线性扩散退化过程的剩余寿命估计</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-orchard-particle-filter-prognosis-2009">Orchard 与 Vachtsevanos，2009：粒子滤波在线故障诊断与失效预测</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-singleton-ekf-rul-2015">Singleton 等，2015：扩展卡尔曼滤波用于轴承剩余使用寿命估计</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zheng-lstm-rul-2017">Zheng 等，2017：LSTM 剩余使用寿命估计</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-li-deep-cnn-rul-2018">Li 等，2018：深度卷积神经网络剩余使用寿命估计</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/equipment-degradation-modeling-stochastic-process.html" class="wikilink" data-wikilink="post:equipment-degradation-modeling-stochastic-process">设备性能退化建模与随机过程分析</a></li>
+<li><a href="../posts/predictive-maintenance-decision-risk-cost.html" class="wikilink" data-wikilink="post:predictive-maintenance-decision-risk-cost">预测性维护决策、风险评估及成本优化</a></li>
+<li><a href="../posts/equipment-health-index-construction-validation.html" class="wikilink" data-wikilink="post:equipment-health-index-construction-validation">设备健康指数构建、归一化及有效性评价</a></li>
+<li><a href="../posts/long-term-autonomous-equipment-health-management-case.html" class="wikilink" data-wikilink="post:long-term-autonomous-equipment-health-management-case">长期自主设备健康管理系统架构与综合案例</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="predictive-maintenance-decision-risk-cost.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">预测性维护决策、风险评估及成本优化</span></a>
+      <a class="post-nav-item post-nav-next" href="rotating-machinery-vibration-envelope-order-analysis.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">旋转机械振动分析、包络谱与阶次故障识别</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/remaining-useful-life-prediction-uncertainty">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

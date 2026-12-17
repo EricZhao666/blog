@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "title": "Content-R8 synthetic equipment-health case (R8-PHM-CASE-1)",
+  "dataNote": "All trajectories are synthetic simulations from fixed seeds. Not real factory or public-dataset measurements.",
+  "settings": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "monitorTestDevicesPerSeed": 16,
+    "failureTestDevicesPerSeed": 12,
+    "healthyBaselineDevicesPerSeed": 16,
+    "failureCalibrationDevicesPerSeed": 6,
+    "TMonitor": 200,
+    "TFailure": 230,
+    "featureWeights": {
+      "rms": 0.25,
+      "env": 0.25,
+      "kurt": 0.15,
+      "order": 0.2,
+      "temp": 0.15
+    },
+    "slowScoreAlpha": 0.25,
+    "faultThresholdD": 0.1,
+    "costs": {
+      "inspection": 40,
+      "plannedPM": 100,
+      "earlyReplacement": 150,
+      "emergencyPM": 220,
+      "failure": 1200
+    },
+    "dataSplits": "Healthy baseline, failure calibration and held-out test devices use disjoint RNG streams; seeds are evaluated separately."
+  },
+  "definitions": {
+    "faultLabel": "Synthetic fault = effective degradation d>=0.25 (until repair) OR sudden mechanical anomaly window; sensor bias/missing are data-quality nuisances, not machine faults.",
+    "detectionDelay": "First alarm at or after first labelled fault cycle minus first labelled fault cycle; averaged over devices with at least one labelled fault.",
+    "hiMonotonicity": "Fraction of non-zero cycle-to-cycle differences <= 0 on the significant-degradation segment d>=0.25 of held-out run-to-failure devices.",
+    "hiTrendability": "Mean absolute Spearman correlation between cycle index and HI over each held-out run-to-failure trajectory.",
+    "hiTrackingRmse": "RMSE between normalized HI-derived degradation proxy (1-HI/100) and hidden synthetic d.",
+    "rul": "Evaluated at held-out run-to-failure checkpoints with true RUL in [10,60] cycles every 5 cycles; linear extrapolation baseline vs Kalman linear-trend state-space + inverse-Gaussian first-passage predictive median and 5-95% interval (nominal 90% coverage; empirical coverage and interval mean width are reported, including under-coverage from linear-trend misspecification)."
+  },
+  "aggregate": {
+    "detection": {
+      "A": {
+        "fpr": {
+          "mean": 0.020212956490320445,
+          "std": 0.009324699934260433
+        },
+        "fnr": {
+          "mean": 0.6569108833097215,
+          "std": 0.02622662677535802
+        },
+        "precision": {
+          "mean": 0.9505092560435935,
+          "std": 0.028841770612741277
+        },
+        "recall": {
+          "mean": 0.34308911669027864,
+          "std": 0.026226626775357996
+        },
+        "f1": {
+          "mean": 0.5039372946869878,
+          "std": 0.032048529135748065
+        },
+        "detectionDelayMean": {
+          "mean": 41.15,
+          "std": 2.4208566407369108
+        },
+        "alarmEpisodes": {
+          "mean": 75.0,
+          "std": 3.082207001484488
+        },
+        "sensorBiasFalseCycles": {
+          "mean": 6.0,
+          "std": 7.648529270389178
+        },
+        "postRepairClearMean": {
+          "mean": 0.8,
+          "std": 0.8366600265340756
+        }
+      },
+      "B": {
+        "fpr": {
+          "mean": 0.02417814582318529,
+          "std": 0.00881563122369843
+        },
+        "fnr": {
+          "mean": 0.4124995691097853,
+          "std": 0.017016671202218035
+        },
+        "precision": {
+          "mean": 0.9665801997147293,
+          "std": 0.012355069196658122
+        },
+        "recall": {
+          "mean": 0.5875004308902148,
+          "std": 0.017016671202218045
+        },
+        "f1": {
+          "mean": 0.7306042070658383,
+          "std": 0.010914042825191126
+        },
+        "detectionDelayMean": {
+          "mean": 27.375,
+          "std": 5.578103116203572
+        },
+        "alarmEpisodes": {
+          "mean": 61.2,
+          "std": 7.694153624668538
+        },
+        "sensorBiasFalseCycles": {
+          "mean": 0.6,
+          "std": 1.3416407864998738
+        },
+        "postRepairClearMean": {
+          "mean": 0.5,
+          "std": 0.7071067811865476
+        }
+      },
+      "C": {
+        "fpr": {
+          "mean": 0.03375591407920482,
+          "std": 0.0111359875666782
+        },
+        "fnr": {
+          "mean": 0.24954088962435345,
+          "std": 0.01680056624851046
+        },
+        "precision": {
+          "mean": 0.9629417335455527,
+          "std": 0.015457999790855003
+        },
+        "recall": {
+          "mean": 0.7504591103756465,
+          "std": 0.016800566248510458
+        },
+        "f1": {
+          "mean": 0.8435099201580194,
+          "std": 0.016258978017851877
+        },
+        "detectionDelayMean": {
+          "mean": 14.1125,
+          "std": 2.354102137758683
+        },
+        "alarmEpisodes": {
+          "mean": 86.4,
+          "std": 7.3348483283569
+        },
+        "sensorBiasFalseCycles": {
+          "mean": 7.6,
+          "std": 6.985699678629192
+        },
+        "postRepairClearMean": {
+          "mean": 0.9333333333333333,
+          "std": 0.5962847939999439
+        }
+      },
+      "D": {
+        "fpr": {
+          "mean": 0.035743275794969845,
+          "std": 0.01604644069236707
+        },
+        "fnr": {
+          "mean": 0.23944627145764508,
+          "std": 0.03598355532262919
+        },
+        "precision": {
+          "mean": 0.9621272706139623,
+          "std": 0.01777144201997032
+        },
+        "recall": {
+          "mean": 0.7605537285423549,
+          "std": 0.03598355532262918
+        },
+        "f1": {
+          "mean": 0.8489681630469945,
+          "std": 0.020772890308598538
+        },
+        "detectionDelayMean": {
+          "mean": 21.7125,
+          "std": 6.1044937341273435
+        },
+        "alarmEpisodes": {
+          "mean": 45.2,
+          "std": 12.13260071048248
+        },
+        "sensorBiasFalseCycles": {
+          "mean": 0.2,
+          "std": 0.447213595499958
+        },
+        "postRepairClearMean": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      }
+    },
+    "hi": {
+      "B": {
+        "monotonicity": {
+          "mean": 0.5621613829957066,
+          "std": 0.004876042258856435
+        },
+        "trendability": {
+          "mean": 0.7813792058680148,
+          "std": 0.016273440111268418
+        },
+        "trackingRmse": {
+          "mean": 0.1263278928085298,
+          "std": 0.009040439279513465
+        }
+      },
+      "C": {
+        "monotonicity": {
+          "mean": 0.5548666721047725,
+          "std": 0.013479729487859722
+        },
+        "trendability": {
+          "mean": 0.85706586935475,
+          "std": 0.014051112881176088
+        },
+        "trackingRmse": {
+          "mean": 0.09959847267090519,
+          "std": 0.004348367411853787
+        }
+      },
+      "D": {
+        "monotonicity": {
+          "mean": 0.7364763163478776,
+          "std": 0.004643750762317655
+        },
+        "trendability": {
+          "mean": 0.8575479570720059,
+          "std": 0.02604904982910984
+        },
+        "trackingRmse": {
+          "mean": 0.08469999396142835,
+          "std": 0.012804192119020784
+        }
+      }
+    },
+    "rul": {
+      "linear": {
+        "mae": {
+          "mean": 19.816245822269607,
+          "std": 2.4345669537075985
+        },
+        "rmse": {
+          "mean": 27.796954897026932,
+          "std": 4.008370244723209
+        }
+      },
+      "stateSpace": {
+        "mae": {
+          "mean": 17.892136875882375,
+          "std": 1.4308418130536757
+        },
+        "rmse": {
+          "mean": 24.41434241439358,
+          "std": 2.1207270558713556
+        },
+        "intervalCoverage90": {
+          "mean": 0.8284750082904722,
+          "std": 0.08024242207573731
+        },
+        "intervalWidthMean": {
+          "mean": 59.73772257314325,
+          "std": 7.275330907673636
+        }
+      }
+    },
+    "maintenance": {
+      "A": {
+        "avgCostPerDevice": {
+          "mean": 132.5,
+          "std": 8.014743359029733
+        },
+        "inspection": {
+          "mean": 0.0
+        },
+        "planned": {
+          "mean": 4.2
+        },
+        "early": {
+          "mean": 7.8
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      },
+      "B": {
+        "avgCostPerDevice": {
+          "mean": 139.16666666666666,
+          "std": 6.319062870042964
+        },
+        "inspection": {
+          "mean": 0.0
+        },
+        "planned": {
+          "mean": 2.6
+        },
+        "early": {
+          "mean": 9.4
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      },
+      "C": {
+        "avgCostPerDevice": {
+          "mean": 146.66666666666669,
+          "std": 3.4860834438919834
+        },
+        "inspection": {
+          "mean": 0.0
+        },
+        "planned": {
+          "mean": 0.8
+        },
+        "early": {
+          "mean": 11.2
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      },
+      "D": {
+        "avgCostPerDevice": {
+          "mean": 108.16666666666667,
+          "std": 6.545778962218492
+        },
+        "inspection": {
+          "mean": 1.2
+        },
+        "planned": {
+          "mean": 11.0
+        },
+        "early": {
+          "mean": 1.0
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      }
+    }
+  },
+  "perSeed": [
+    {
+      "seed": 11,
+      "calibration": {
+        "aThr": 2.406487687455099,
+        "bThr": 1.128304728898812,
+        "cThr": 0.5616088481010549,
+        "dThr": 0.2927213820894778,
+        "refs": {
+          "b_score": 4.40360723886882,
+          "c_score": 6.0,
+          "d_slow": 5.09809390009166
+        },
+        "slopeMean": 0.009910562900614692,
+        "slopeVar": 2e-05
+      },
+      "detection": {
+        "A": {
+          "fpr": 0.016200294550810016,
+          "fnr": 0.6384364820846905,
+          "precision": 0.9680232558139535,
+          "recall": 0.36156351791530944,
+          "f1": 0.5264822134387351,
+          "detectionDelayMean": 40.75,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 74,
+          "sensorBiasFalseCycles": 3,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        },
+        "B": {
+          "fpr": 0.017673048600883652,
+          "fnr": 0.4250814332247557,
+          "precision": 0.9778393351800554,
+          "recall": 0.5749185667752443,
+          "f1": 0.7241025641025641,
+          "detectionDelayMean": 28.25,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 50,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        },
+        "C": {
+          "fpr": 0.03313696612665685,
+          "fnr": 0.248099891422367,
+          "precision": 0.9685314685314685,
+          "recall": 0.751900108577633,
+          "f1": 0.8465770171149145,
+          "detectionDelayMean": 13.5625,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 88,
+          "sensorBiasFalseCycles": 12,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        },
+        "D": {
+          "fpr": 0.023564064801178203,
+          "fnr": 0.24484256243213898,
+          "precision": 0.977512297962052,
+          "recall": 0.755157437567861,
+          "f1": 0.8520673813169986,
+          "detectionDelayMean": 25.75,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 32,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        }
+      },
+      "hi": {
+        "B": {
+          "monotonicity": 0.5695118098311619,
+          "trendability": 0.7687609641903023,
+          "trackingRmse": 0.13586884184059275
+        },
+        "C": {
+          "monotonicity": 0.5544642343073772,
+          "trendability": 0.8551663449737461,
+          "trackingRmse": 0.10018758523427229
+        },
+        "D": {
+          "monotonicity": 0.7425972380095208,
+          "trendability": 0.8400263421151438,
+          "trackingRmse": 0.06780414583813464
+        }
+      },
+      "rul": {
+        "linear": {
+          "mae": 22.10470903088757,
+          "rmse": 32.8044142697424,
+          "n": 121
+        },
+        "stateSpace": {
+          "mae": 16.92138949305135,
+          "rmse": 25.12271655388112,
+          "intervalCoverage90": 0.9173553719008265,
+          "intervalWidthMean": 70.25748519212675,
+          "n": 121
+        }
+      },
+      "maintenance": {
+        "A": {
+          "totalCost": 1600.0,
+          "avgCostPerDevice": 133.33333333333334,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 4,
+            "early": 8,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "B": {
+          "totalCost": 1550.0,
+          "avgCostPerDevice": 129.16666666666666,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 5,
+            "early": 7,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "C": {
+          "totalCost": 1750.0,
+          "avgCostPerDevice": 145.83333333333334,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 1,
+            "early": 11,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "D": {
+          "totalCost": 1290.0,
+          "avgCostPerDevice": 107.5,
+          "outcomes": {
+            "inspection": 1,
+            "planned": 11,
+            "early": 1,
+            "emergency": 0,
+            "failure": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "calibration": {
+        "aThr": 2.4135831731927855,
+        "bThr": 1.1485290204823584,
+        "cThr": 0.5336361834501202,
+        "dThr": 0.25453928855039926,
+        "refs": {
+          "b_score": 4.545690231857407,
+          "c_score": 6.0,
+          "d_slow": 4.970939246472225
+        },
+        "slopeMean": 0.009608033154524577,
+        "slopeVar": 2e-05
+      },
+      "detection": {
+        "A": {
+          "fpr": 0.006569343065693431,
+          "fnr": 0.6420765027322405,
+          "precision": 0.9864457831325302,
+          "recall": 0.35792349726775957,
+          "f1": 0.5252606255012029,
+          "detectionDelayMean": 41.3125,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 79,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        },
+        "B": {
+          "fpr": 0.015328467153284672,
+          "fnr": 0.4169398907103825,
+          "precision": 0.9806985294117647,
+          "recall": 0.5830601092896175,
+          "f1": 0.7313228238519535,
+          "detectionDelayMean": 31.4375,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 62,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        },
+        "C": {
+          "fpr": 0.020437956204379562,
+          "fnr": 0.23497267759562843,
+          "precision": 0.9803921568627451,
+          "recall": 0.7650273224043715,
+          "f1": 0.8594229588704726,
+          "detectionDelayMean": 13.4375,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 77,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 1.0,
+          "postRepairEvents": 1
+        },
+        "D": {
+          "fpr": 0.029197080291970802,
+          "fnr": 0.2098360655737705,
+          "precision": 0.9730820995962315,
+          "recall": 0.7901639344262295,
+          "f1": 0.8721351025331725,
+          "detectionDelayMean": 17.8125,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 44,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        }
+      },
+      "hi": {
+        "B": {
+          "monotonicity": 0.5609265431932853,
+          "trendability": 0.7715847073366385,
+          "trackingRmse": 0.12138938567864649
+        },
+        "C": {
+          "monotonicity": 0.569727058735951,
+          "trendability": 0.8379763191431682,
+          "trackingRmse": 0.09356257325160827
+        },
+        "D": {
+          "monotonicity": 0.73970114644588,
+          "trendability": 0.8230915843052674,
+          "trackingRmse": 0.08048902847375337
+        }
+      },
+      "rul": {
+        "linear": {
+          "mae": 18.754820372447423,
+          "rmse": 25.708121753091806,
+          "n": 124
+        },
+        "stateSpace": {
+          "mae": 17.530685515393163,
+          "rmse": 22.9230036324217,
+          "intervalCoverage90": 0.8225806451612904,
+          "intervalWidthMean": 57.77769133270322,
+          "n": 124
+        }
+      },
+      "maintenance": {
+        "A": {
+          "totalCost": 1550.0,
+          "avgCostPerDevice": 129.16666666666666,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 5,
+            "early": 7,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "B": {
+          "totalCost": 1650.0,
+          "avgCostPerDevice": 137.5,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 3,
+            "early": 9,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "C": {
+          "totalCost": 1800.0,
+          "avgCostPerDevice": 150.0,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 0,
+            "early": 12,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "D": {
+          "totalCost": 1290.0,
+          "avgCostPerDevice": 107.5,
+          "outcomes": {
+            "inspection": 1,
+            "planned": 11,
+            "early": 1,
+            "emergency": 0,
+            "failure": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "calibration": {
+        "aThr": 2.391628358089882,
+        "bThr": 1.0393684102491885,
+        "cThr": 0.5587278248697047,
+        "dThr": 0.2633928924985848,
+        "refs": {
+          "b_score": 4.526445983647793,
+          "c_score": 5.993414444339026,
+          "d_slow": 4.678625965328615
+        },
+        "slopeMean": 0.010053287685223974,
+        "slopeVar": 2e-05
+      },
+      "detection": {
+        "A": {
+          "fpr": 0.02746566791510612,
+          "fnr": 0.7027534418022529,
+          "precision": 0.9152215799614644,
+          "recall": 0.2972465581977472,
+          "f1": 0.44874822862541336,
+          "detectionDelayMean": 41.375,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 74,
+          "sensorBiasFalseCycles": 18,
+          "postRepairClearMean": 2.0,
+          "postRepairEvents": 1
+        },
+        "B": {
+          "fpr": 0.026217228464419477,
+          "fnr": 0.41739674593241555,
+          "precision": 0.9568345323741008,
+          "recall": 0.5826032540675845,
+          "f1": 0.7242318164138468,
+          "detectionDelayMean": 17.9375,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 66,
+          "sensorBiasFalseCycles": 3,
+          "postRepairClearMean": 1.5,
+          "postRepairEvents": 2
+        },
+        "C": {
+          "fpr": 0.03682896379525593,
+          "fnr": 0.26595744680851063,
+          "precision": 0.9521103896103896,
+          "recall": 0.7340425531914894,
+          "f1": 0.8289752650176678,
+          "detectionDelayMean": 11.125,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 87,
+          "sensorBiasFalseCycles": 14,
+          "postRepairClearMean": 1.6666666666666667,
+          "postRepairEvents": 3
+        },
+        "D": {
+          "fpr": 0.04868913857677903,
+          "fnr": 0.21589486858573217,
+          "precision": 0.941397445529677,
+          "recall": 0.7841051314142679,
+          "f1": 0.8555821099351316,
+          "detectionDelayMean": 13.25,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 64,
+          "sensorBiasFalseCycles": 1,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        }
+      },
+      "hi": {
+        "B": {
+          "monotonicity": 0.5563238011131212,
+          "trendability": 0.7964504102775399,
+          "trackingRmse": 0.12923642247528425
+        },
+        "C": {
+          "monotonicity": 0.55124929850367,
+          "trendability": 0.8611417285655824,
+          "trackingRmse": 0.10580837484096496
+        },
+        "D": {
+          "monotonicity": 0.7334781146072231,
+          "trendability": 0.8755712432883969,
+          "trackingRmse": 0.09453654566886127
+        }
+      },
+      "rul": {
+        "linear": {
+          "mae": 16.1542136999902,
+          "rmse": 22.213031044226298,
+          "n": 122
+        },
+        "stateSpace": {
+          "mae": 16.344403248365936,
+          "rmse": 21.577336485385228,
+          "intervalCoverage90": 0.7459016393442623,
+          "intervalWidthMean": 51.60090712884615,
+          "n": 122
+        }
+      },
+      "maintenance": {
+        "A": {
+          "totalCost": 1750.0,
+          "avgCostPerDevice": 145.83333333333334,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 1,
+            "early": 11,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "B": {
+          "totalCost": 1700.0,
+          "avgCostPerDevice": 141.66666666666666,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 2,
+            "early": 10,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "C": {
+          "totalCost": 1700.0,
+          "avgCostPerDevice": 141.66666666666666,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 2,
+            "early": 10,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "D": {
+          "totalCost": 1420.0,
+          "avgCostPerDevice": 118.33333333333333,
+          "outcomes": {
+            "inspection": 3,
+            "planned": 10,
+            "early": 2,
+            "emergency": 0,
+            "failure": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "calibration": {
+        "aThr": 2.403307107996479,
+        "bThr": 1.0764223570573057,
+        "cThr": 0.5525738860840718,
+        "dThr": 0.2542759260259335,
+        "refs": {
+          "b_score": 4.4008739893018465,
+          "c_score": 6.0,
+          "d_slow": 4.606464857074465
+        },
+        "slopeMean": 0.009486970708518281,
+        "slopeVar": 2e-05
+      },
+      "detection": {
+        "A": {
+          "fpr": 0.02100840336134454,
+          "fnr": 0.6484198645598194,
+          "precision": 0.9540581929555896,
+          "recall": 0.3515801354401806,
+          "f1": 0.5138144329896907,
+          "detectionDelayMean": 44.5625,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 71,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 1.0,
+          "postRepairEvents": 1
+        },
+        "B": {
+          "fpr": 0.037815126050420166,
+          "fnr": 0.38261851015801357,
+          "precision": 0.9529616724738676,
+          "recall": 0.6173814898419865,
+          "f1": 0.7493150684931507,
+          "detectionDelayMean": 31.625,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 70,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 1.0,
+          "postRepairEvents": 1
+        },
+        "C": {
+          "fpr": 0.028011204481792718,
+          "fnr": 0.23137697516930023,
+          "precision": 0.9714693295292439,
+          "recall": 0.7686230248306998,
+          "f1": 0.8582230623818524,
+          "detectionDelayMean": 14.875,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 83,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 1.0,
+          "postRepairEvents": 1
+        },
+        "D": {
+          "fpr": 0.05672268907563025,
+          "fnr": 0.22742663656884876,
+          "precision": 0.9441379310344827,
+          "recall": 0.7725733634311512,
+          "f1": 0.8497827436374923,
+          "detectionDelayMean": 23.5,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 48,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        }
+      },
+      "hi": {
+        "B": {
+          "monotonicity": 0.5603741172782837,
+          "trendability": 0.7684659918665759,
+          "trackingRmse": 0.13192207858473504
+        },
+        "C": {
+          "monotonicity": 0.5347158896936711,
+          "trendability": 0.8540753176367959,
+          "trackingRmse": 0.09921828041841128
+        },
+        "D": {
+          "monotonicity": 0.7354540017867385,
+          "trendability": 0.8619026367572307,
+          "trackingRmse": 0.10014125253726967
+        }
+      },
+      "rul": {
+        "linear": {
+          "mae": 21.730054401989154,
+          "rmse": 28.90808226949709,
+          "n": 122
+        },
+        "stateSpace": {
+          "mae": 19.867710658621952,
+          "rmse": 25.648414691324387,
+          "intervalCoverage90": 0.7540983606557377,
+          "intervalWidthMean": 55.594506937809186,
+          "n": 122
+        }
+      },
+      "maintenance": {
+        "A": {
+          "totalCost": 1500.0,
+          "avgCostPerDevice": 125.0,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 6,
+            "early": 6,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "B": {
+          "totalCost": 1700.0,
+          "avgCostPerDevice": 141.66666666666666,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 2,
+            "early": 10,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "C": {
+          "totalCost": 1750.0,
+          "avgCostPerDevice": 145.83333333333334,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 1,
+            "early": 11,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "D": {
+          "totalCost": 1290.0,
+          "avgCostPerDevice": 107.5,
+          "outcomes": {
+            "inspection": 1,
+            "planned": 11,
+            "early": 1,
+            "emergency": 0,
+            "failure": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 55,
+      "calibration": {
+        "aThr": 2.385328825844101,
+        "bThr": 1.0678849680341305,
+        "cThr": 0.5269189926335937,
+        "dThr": 0.29138827874377476,
+        "refs": {
+          "b_score": 4.873274323059664,
+          "c_score": 6.0,
+          "d_slow": 4.908553855553063
+        },
+        "slopeMean": 0.009892166279272264,
+        "slopeVar": 2e-05
+      },
+      "detection": {
+        "A": {
+          "fpr": 0.02982107355864811,
+          "fnr": 0.6528681253696038,
+          "precision": 0.9287974683544303,
+          "recall": 0.34713187463039624,
+          "f1": 0.5053809728798967,
+          "detectionDelayMean": 37.75,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 77,
+          "sensorBiasFalseCycles": 9,
+          "postRepairClearMean": 1.0,
+          "postRepairEvents": 1
+        },
+        "B": {
+          "fpr": 0.02385685884691849,
+          "fnr": 0.42046126552335894,
+          "precision": 0.9645669291338582,
+          "recall": 0.5795387344766411,
+          "f1": 0.7240487624676764,
+          "detectionDelayMean": 27.625,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 58,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        },
+        "C": {
+          "fpr": 0.05036447978793903,
+          "fnr": 0.267297457125961,
+          "precision": 0.9422053231939164,
+          "recall": 0.732702542874039,
+          "f1": 0.8243512974051896,
+          "detectionDelayMean": 17.5625,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 97,
+          "sensorBiasFalseCycles": 12,
+          "postRepairClearMean": 1.0,
+          "postRepairEvents": 4
+        },
+        "D": {
+          "fpr": 0.02054340622929092,
+          "fnr": 0.29923122412773506,
+          "precision": 0.9745065789473685,
+          "recall": 0.7007687758722649,
+          "f1": 0.8152734778121775,
+          "detectionDelayMean": 28.25,
+          "detectionDelayCount": 16,
+          "alarmEpisodes": 38,
+          "sensorBiasFalseCycles": 0,
+          "postRepairClearMean": 0.0,
+          "postRepairEvents": 0
+        }
+      },
+      "hi": {
+        "B": {
+          "monotonicity": 0.5636706435626814,
+          "trendability": 0.8016339556690175,
+          "trackingRmse": 0.11322273546339041
+        },
+        "C": {
+          "monotonicity": 0.564176879283193,
+          "trendability": 0.8769696364544574,
+          "trackingRmse": 0.09921554960926915
+        },
+        "D": {
+          "monotonicity": 0.7311510808900253,
+          "trendability": 0.8871479788939904,
+          "trackingRmse": 0.08052899728912283
+        }
+      },
+      "rul": {
+        "linear": {
+          "mae": 20.33743160603369,
+          "rmse": 29.351125148577054,
+          "n": 123
+        },
+        "stateSpace": {
+          "mae": 18.796495463979472,
+          "rmse": 26.80024070895547,
+          "intervalCoverage90": 0.9024390243902439,
+          "intervalWidthMean": 63.458022274230956,
+          "n": 123
+        }
+      },
+      "maintenance": {
+        "A": {
+          "totalCost": 1550.0,
+          "avgCostPerDevice": 129.16666666666666,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 5,
+            "early": 7,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "B": {
+          "totalCost": 1750.0,
+          "avgCostPerDevice": 145.83333333333334,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 1,
+            "early": 11,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "C": {
+          "totalCost": 1800.0,
+          "avgCostPerDevice": 150.0,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 0,
+            "early": 12,
+            "emergency": 0,
+            "failure": 0
+          }
+        },
+        "D": {
+          "totalCost": 1200.0,
+          "avgCostPerDevice": 100.0,
+          "outcomes": {
+            "inspection": 0,
+            "planned": 12,
+            "early": 0,
+            "emergency": 0,
+            "failure": 0
+          }
+        }
+      }
+    }
+  ]
+}

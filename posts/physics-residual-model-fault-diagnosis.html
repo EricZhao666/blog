@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从电机传动方程与观测器新息出发，说明残差白化、CUSUM 检验和故障隔离表，并结合合成案例讨论如何区分传感器偏置与机械故障。">
+  <title>基于物理模型与残差分析的设备故障诊断 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/physics-residual-model-fault-diagnosis.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="基于物理模型与残差分析的设备故障诊断 · Eric's Notebook">
+  <meta property="og:description" content="从电机传动方程与观测器新息出发，说明残差白化、CUSUM 检验和故障隔离表，并结合合成案例讨论如何区分传感器偏置与机械故障。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/physics-residual-model-fault-diagnosis.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="基于物理模型与残差分析的设备故障诊断 · Eric's Notebook">
+  <meta name="twitter:description" content="从电机传动方程与观测器新息出发，说明残差白化、CUSUM 检验和故障隔离表，并结合合成案例讨论如何区分传感器偏置与机械故障。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"基于物理模型与残差分析的设备故障诊断","description":"从电机传动方程与观测器新息出发，说明残差白化、CUSUM 检验和故障隔离表，并结合合成案例讨论如何区分传感器偏置与机械故障。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"物理模型, 残差分析, 故障诊断, 传感器偏置, 可解释性, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/physics-residual-model-fault-diagnosis.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">基于物理模型与残差分析的设备故障诊断</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%89%A9%E7%90%86%E6%A8%A1%E5%9E%8B">物理模型</a><a class="tag" href="../#/tags/%E6%AE%8B%E5%B7%AE%E5%88%86%E6%9E%90">残差分析</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">故障诊断</a><a class="tag" href="../#/tags/%E4%BC%A0%E6%84%9F%E5%99%A8%E5%81%8F%E7%BD%AE">传感器偏置</a><a class="tag" href="../#/tags/%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7">可解释性</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">从电机传动方程与观测器新息出发，说明残差白化、CUSUM 检验和故障隔离表，并结合合成案例讨论如何区分传感器偏置与机械故障。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>数据驱动模型擅长从历史样本中找模式，但当设备机理清楚、故障样本稀少或工况变化剧烈时，物理模型与残差分析仍然是不可替代的诊断工具。它通过比较“模型预测值”和“实测值”的一致性来判断异常，并能利用残差方向区分执行器故障、过程参数变化与传感器偏置。本文讨论模型选择、残差生成、统计检验与可解释诊断表的设计。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>适用场景：</p>
+<ul>
+<li>电机、泵、风机、传动系统等存在可建立的机理模型（电学、力学、热学或能量平衡）；</li>
+<li>故障样本稀少，难以训练深度分类器；</li>
+<li>需要在异常发生时解释“哪里不一致”，而不仅给出一个类别；</li>
+<li>需要区分传感器偏置与真实设备故障。</li>
+</ul>
+<p>需要满足的前提：</p>
+<ul>
+<li>模型结构合理，关键参数可辨识；</li>
+<li>输入与输出测量有基本校准与同步；</li>
+<li>模型误差与噪声有界，残差分布可标定；</li>
+<li>明确模型适用工况，超出适用域时不强下结论。</li>
+</ul>
+<h2>2. 从物理方程到残差</h2>
+<p>以简化直流电机传动系统为例。电枢回路与机械轴系可写为：</p>
+<pre><code class="language-text">u(t) = R i(t) + L di/dt + Ke * omega(t)
+J domega/dt = Kt * i(t) - b * omega(t) - T_load(t)
+</code></pre>
+<p>定义状态估计或测量预测后，可构造：</p>
+<pre><code class="language-text">电流方程残差：e_elec(t) = u(t) - R i(t) - L di/dt - Ke * omega(t)
+机械方程残差：e_mech(t) = J domega/dt - Kt * i(t) + b * omega(t) + T_load(t)
+</code></pre>
+<p>工程上应尽量使用滤波/状态观测器生成残差，避免直接对噪声测量做数值微分导致残差放大。例如对机械方程，可使用扩展卡尔曼滤波、Luenberger 观测器或离散状态空间预测得到新息：</p>
+<pre><code class="language-text">新息 r(k) = y(k) - C x_hat(k|k-1)
+</code></pre>
+<p>与直接方程相减相比，观测器能显式建模噪声与延迟，且残差具有可设计的统计特性。</p>
+<h2>3. 残差检验与故障隔离</h2>
+<h3>3.1 统计检验</h3>
+<p>单个残差序列可用阈值或 CUSUM/EWMA：</p>
+<pre><code class="language-text">r_white(k) = L^{-1} r(k)      （协方差白化）
+T2(k) = r_white(k)^T Sigma^{-1} r_white(k)
+CUSUM(k) = max(0, CUSUM(k-1) + r_norm(k) - drift)
+</code></pre>
+<p>协方差矩阵与阈值必须在健康训练数据上估计，并注意残差的时间相关性。直接对高度自相关残差套独立同分布阈值，会产生连续误报。</p>
+<h3>3.2 故障隔离与可区分性</h3>
+<p>残差方向与故障模式需建立可解释映射：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>异常来源</th>
+<th>电流方程残差</th>
+<th>机械方程残差</th>
+<th>速度响应一致性</th>
+<th>数据质量表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>摩擦/负载增大</td>
+<td>可能升高</td>
+<td>明显升高</td>
+<td>同电流下速度下降</td>
+<td>多传感器一致变化</td>
+</tr>
+<tr>
+<td>绕组电阻/供电异常</td>
+<td>明显升高</td>
+<td>可能间接变化</td>
+<td>与电压电流关系一致</td>
+<td>无单通道跳变</td>
+</tr>
+<tr>
+<td>电流传感器偏置</td>
+<td>单侧偏置</td>
+<td>不匹配</td>
+<td>速度与机械模型更一致</td>
+<td>单通道阶跃、其它通道正常</td>
+</tr>
+<tr>
+<td>速度传感器偏置</td>
+<td>间接残差</td>
+<td>单侧偏置</td>
+<td>与编码器/多传感器不一致</td>
+<td>单通道异常</td>
+</tr>
+</tbody></table></div>
+<p>残差必须做交叉校验。例如仅电流测量比模型高 0.8 A，而速度、温度与机械方程均未显示对应能量增加时，更可能是电流传感器偏置或校准误差，而不是摩擦突然增大；此时应触发传感器检查，而非直接给出“机械过载”诊断。</p>
+<h2>4. 参数失配与鲁棒残差</h2>
+<p>物理模型不可能完全准确，常见失配包括：</p>
+<ul>
+<li>参数随温度、磨损或批次变化；</li>
+<li>未建模摩擦、间隙、饱和与外部扰动；</li>
+<li>输入延迟与测量噪声；</li>
+<li>负载未知但可测/不可测。</li>
+</ul>
+<p>可采用：</p>
+<ul>
+<li>参数自适应观测器或双估计器；</li>
+<li>将参数不确定性纳入阈值（区间残差/集员估计）；</li>
+<li>分层诊断：先用稳健残差检测异常，再对可疑参数做假设检验；</li>
+<li>为每个故障假设保留支持/反对证据，输出置信度而非强行唯一分类。</li>
+</ul>
+<p>如 Willsky 的经典综述所概括，动态系统故障检测的核心是设计对故障敏感、对噪声和模型误差不敏感的残差生成与决策机制；没有任何单一残差对所有故障模式同时最优。</p>
+<h2>5. 可复现示例与综合案例中的偏置隔离</h2>
+<h3>5.1 解析一致性示例</h3>
+<p>在无负载、稳态条件下，若 <code>J=0.02 kg·m²</code>、<code>b=0.005 N·m·s/rad</code>、<code>Kt=0.1 N·m/A</code>，转速 <code>omega=100 rad/s</code> 时摩擦转矩为 <code>b*omega=0.5 N·m</code>，对应电流约 <code>5 A</code>。若实测电流为 <code>5.8 A</code>，有两个候选解释：</p>
+<ul>
+<li>摩擦/负载增大：机械方程预测的减速效应与温度/振动能量应同步变化；</li>
+<li>电流传感器偏置 <code>+0.8 A</code>：电压方程与机械动态看不到相应能量变化，电流残差单侧偏置而其它通道正常。</li>
+</ul>
+<p>这不是实测数据，而是用于说明残差方向与交叉校验关系的解析示例；现场诊断必须结合电压、速度、温度、振动与负载信息。</p>
+<h3>5.2 合成多工况综合案例</h3>
+<p>在 <code>docs/content/robotics-r8/case/r8_phm_case.py</code> 的<strong>合成仿真</strong>中，故障特征按工况回归建模，并对 <code>rms</code> 或 <code>temp</code> 通道施加持续 10 周期的单通道偏置。对比结果（5 个固定种子均值）：</p>
+<ul>
+<li>纯条件补偿方法 C 在偏置窗口仍产生 7.6 周期误报（每种子均值）；</li>
+<li>加入单通道跳变检测、跨通道一致性检查与保持逻辑的方法 D，将偏置窗口误报周期降至 0.2，同时综合 F1 为 0.849、检测延迟 21.71 周期（C 为 0.844、14.11 周期）。</li>
+</ul>
+<p>该案例说明：物理残差/跨通道一致性检查不一定让检测更快，但能避免把传感器偏置当成设备退化，从而减少无效维护。案例全部为合成数据，不代表真实工厂统计。</p>
+<h2>6. 方法对比与适用边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>可解释性</th>
+<th>数据需求</th>
+<th>对未知故障</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阈值/统计控制图</td>
+<td>高</td>
+<td>低</td>
+<td>取决于变量</td>
+<td>工况误报、碎片报警</td>
+</tr>
+<tr>
+<td>物理模型残差</td>
+<td>高</td>
+<td>中，需模型</td>
+<td>对未建模故障可能不敏感</td>
+<td>模型失配、参数漂移</td>
+</tr>
+<tr>
+<td>PCA/统计残差</td>
+<td>中</td>
+<td>中</td>
+<td>中</td>
+<td>线性假设、工况混合</td>
+</tr>
+<tr>
+<td>数据驱动分类/深度学习</td>
+<td>较低</td>
+<td>高，需标签</td>
+<td>通常较弱（可能强行归入已知类）</td>
+<td>跨设备泛化、不可解释</td>
+</tr>
+</tbody></table></div>
+<p>物理残差模型不要求覆盖所有故障；它最适合作为<strong>可审计的第一层证据</strong>，与数据驱动模型并行运行，在冲突时触发人工复核。</p>
+<h2>7. 常见工程错误</h2>
+<ol>
+<li>直接用含噪测量做数值微分构造残差，放大噪声并误报。</li>
+<li>模型参数来自不可信来源或在全工况拟合，却未做独立验证。</li>
+<li>所有残差使用同一阈值，未按噪声方差与时间相关性白化/标定。</li>
+<li>忽略传感器偏置，把单通道偏差解释为机械故障。</li>
+<li>模型适用域外仍强行输出诊断结论，未标记置信度与人工复核。</li>
+</ol>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-willsky-failure-detection-survey-1976">Willsky，1976：动态系统故障检测设计方法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zhao-dl-diagnosis-benchmark-2020">Zhao 等，2020：旋转机械深度学习智能诊断开源基准研究</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-lei-ml-diagnosis-roadmap-2020">Lei 等，2020：机器学习在机器故障诊断中的应用综述与路线图</a></li>
+<li>既有论文：<a href="../#/papers?kind=paper&amp;target=pub-venkatasubramanian-fdi-2003">Venkatasubramanian 等，2003：过程故障检测与诊断综述（Part I）</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-time-series-anomaly-detection-unsupervised.html" class="wikilink" data-wikilink="post:industrial-time-series-anomaly-detection-unsupervised">工业时序异常检测与无监督学习</a></li>
+<li><a href="../posts/data-driven-fault-diagnosis-deep-learning.html" class="wikilink" data-wikilink="post:data-driven-fault-diagnosis-deep-learning">数据驱动故障诊断与时序深度学习</a></li>
+<li><a href="../posts/multi-condition-equipment-health-assessment-baseline.html" class="wikilink" data-wikilink="post:multi-condition-equipment-health-assessment-baseline">多工况设备健康评估与条件基线建模</a></li>
+<li>关联 R7 专题：<a href="../posts/industrial-process-system-identification-dynamic-modeling.html" class="wikilink" data-wikilink="post:industrial-process-system-identification-dynamic-modeling">工业过程系统辨识与动态响应建模</a>、<a href="../posts/industrial-process-drift-detection-online-compensation.html" class="wikilink" data-wikilink="post:industrial-process-drift-detection-online-compensation">工业过程漂移检测与在线补偿</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="multivariable-decoupling-rga-control.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">多变量耦合分析与解耦控制：RGA、配对与工程化折中</span></a>
+      <a class="post-nav-item post-nav-next" href="pid-anti-windup-bumpless-transfer-engineering.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">PID 抗积分饱和、执行器约束与无扰切换的工程整定</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/physics-residual-model-fault-diagnosis">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

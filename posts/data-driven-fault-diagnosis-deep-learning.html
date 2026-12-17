@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="审视 CNN/TCN 在故障诊断中的工程条件，讨论标签稀缺、类别不平衡、跨设备泛化与未知故障拒识，并给出设备级隔离的特征分类基线。">
+  <title>数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/data-driven-fault-diagnosis-deep-learning.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障 · Eric's Notebook">
+  <meta property="og:description" content="审视 CNN/TCN 在故障诊断中的工程条件，讨论标签稀缺、类别不平衡、跨设备泛化与未知故障拒识，并给出设备级隔离的特征分类基线。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/data-driven-fault-diagnosis-deep-learning.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障 · Eric's Notebook">
+  <meta name="twitter:description" content="审视 CNN/TCN 在故障诊断中的工程条件，讨论标签稀缺、类别不平衡、跨设备泛化与未知故障拒识，并给出设备级隔离的特征分类基线。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障","description":"审视 CNN/TCN 在故障诊断中的工程条件，讨论标签稀缺、类别不平衡、跨设备泛化与未知故障拒识，并给出设备级隔离的特征分类基线。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"深度学习, 卷积神经网络, TCN, 迁移学习, 故障诊断, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/data-driven-fault-diagnosis-deep-learning.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">深度学习</a><a class="tag" href="../#/tags/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">卷积神经网络</a><a class="tag" href="../#/tags/TCN">TCN</a><a class="tag" href="../#/tags/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0">迁移学习</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">故障诊断</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">审视 CNN/TCN 在故障诊断中的工程条件，讨论标签稀缺、类别不平衡、跨设备泛化与未知故障拒识，并给出设备级隔离的特征分类基线。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>深度学习在轴承/齿轮故障分类、跨工况迁移和端到端特征学习上被大量研究，但工业现场真正难的不是在公开 benchmark 上把分类准确率提高几个百分点，而是标签稀缺、类别不平衡、跨设备泛化、未知故障识别以及可审计性。本文梳理 CNN/TCN 等时序模型的使用条件，并给出一个设备级隔离的合成基准流程和简单特征基线，强调“不默认复杂模型优于简单统计方法”。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>适用场景：</p>
+<ul>
+<li>有较充足的故障标注或可用的同类设备迁移数据；</li>
+<li>信号为波形/时序，人工特征难以覆盖复杂模式；</li>
+<li>需要对已知故障类别做分类，且工况范围有代表性数据；</li>
+<li>有在线监测管道可保证输入分布持续受控。</li>
+</ul>
+<p>现实约束：</p>
+<ul>
+<li>故障样本远少于健康样本，未知故障类别在训练时不存在；</li>
+<li>不同设备安装、传感器与工况导致分布偏移；</li>
+<li>标签往往来自事后检修记录，时间对齐不精确；</li>
+<li>模型上线后工况/部件变化使性能退化，需要监控和再训练。</li>
+</ul>
+<h2>2. 卷积网络与 TCN 的基本形式</h2>
+<p>一维卷积层对输入序列 (x) 做局部特征提取：</p>
+<pre><code class="language-text">y_c(t) = activation( sum_{k=0}^{K-1} w_c[k] * x(t - d*k) + b_c )
+</code></pre>
+<ul>
+<li><strong>CNN</strong>：通过多层局部卷积 + 池化学习平移不变的局部波形模式，适合冲击/调制等局部结构；</li>
+<li><strong>TCN（时间卷积网络）</strong>：使用因果卷积与扩张率 (d=2^l)，以较小层数获得大感受野，适合时序退化/分类；</li>
+<li><strong>循环网络/LSTM</strong>：适合长序列依赖，但训练与部署成本、并行性需权衡。</li>
+</ul>
+<p>端到端模型并不自动解决工况变化。若训练集包含工况与故障类别的相关性（例如某故障只在高负载下采集），模型可能学习工况捷径。常见改进是工况补偿残差输入、工况分层采样、域适应/迁移学习以及多设备验证。</p>
+<h2>3. 标签稀缺、不平衡与未知故障</h2>
+<h3>3.1 标签稀缺与弱监督</h3>
+<ul>
+<li>利用检修记录、报警日志和运行段构造弱标签，但需明确标签窗口与时间泄漏风险；</li>
+<li>半监督/自监督预训练可缓解标签不足，但需要独立验证；</li>
+<li>数据增强（加噪、时移、幅值缩放）要避免制造物理上不可能的故障模式；</li>
+<li>合成故障数据可用于方法验证，但不能替代现场真实性验证，且必须显式标注为仿真。</li>
+</ul>
+<h3>3.2 类别不平衡</h3>
+<ul>
+<li>分类阈值应按代价与召回要求调整，而不是只看总体准确率；</li>
+<li>报告每类 Recall、宏平均 F1、混淆矩阵与检测延迟；</li>
+<li>重采样/类权重需在训练折内完成，验证集保持真实分布。</li>
+</ul>
+<h3>3.3 跨设备与未知故障</h3>
+<p>跨设备泛化要求训练设备与测试设备隔离；测试设备的安装、工况或故障类型若未出现在训练集，模型可能把未知故障强行分到已知类。应增加：</p>
+<ul>
+<li>拒识/未知类机制：如基于距离、能量或置信度阈值的开集识别；</li>
+<li>人工复核：低置信度样本不自动归类；</li>
+<li>迁移学习：用源域预训练 + 目标域少量标注校准，但需验证目标域覆盖率；</li>
+<li>持续监控：输入分布漂移与类别分布变化监测。</li>
+</ul>
+<h2>4. 可复现示例：设备级隔离的特征分类基准</h2>
+<p>在讨论深度模型前，先建立简单可复现基线。以下合成基准（<strong>纯合成仿真</strong>，非公开数据或工厂实测）包含三类设备状态：健康、外圈类冲击（峭度/阶次 2 能量升高）、不平衡（阶次 1 能量升高）。每类训练集 12 台设备、测试集 6 台设备，每台 24 个周期；工况转速/负载随机变化，并给每台设备一个随机增益，模拟设备间差异。</p>
+<p>特征为 <code>rms, kurt, order1, order2, temp</code>；分类器使用标准化后的最近质心（nearest centroid），分别比较：</p>
+<ul>
+<li><strong>原始特征</strong>：直接标准化后分类；</li>
+<li><strong>工况残差特征</strong>：用健康训练集拟合线性工况回归，取残差后标准化分类。</li>
+</ul>
+<p>核心流程：</p>
+<pre><code class="language-python"># 1. 按设备划分 train/test，禁止同一设备跨集合
+# 2. 只用健康训练设备拟合 f ~ 1 + speed + load + ambient
+# 3. 对训练/测试样本计算残差特征
+# 4. 稳健标准化后使用最近质心分类
+# 5. 报告总体准确率、宏平均 F1、每类混淆矩阵
+</code></pre>
+<p>一次性固定种子（42）运行结果：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>输入特征</th>
+<th>测试准确率</th>
+<th>宏平均 F1</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始特征</td>
+<td>0.894</td>
+<td>0.893</td>
+<td>工况与设备增益干扰导致类别混淆</td>
+</tr>
+<tr>
+<td>工况残差特征</td>
+<td>0.977</td>
+<td>0.977</td>
+<td>工况变化被部分消除，简单分类器即可改善</td>
+</tr>
+</tbody></table></div>
+<p>这个例子没有训练 CNN/TCN，也不声称深度模型更差；它说明两个工程原则：</p>
+<ol>
+<li>先做工况治理与设备级隔离评估，再决定是否值得引入复杂模型；</li>
+<li>如果简单特征 + 最近质心已满足需求，深度模型的增益必须用同一隔离测试集和多种子验证来证明。</li>
+</ol>
+<p>若在此基准上继续训练 1D CNN/TCN，应至少报告：训练/验证/测试设备划分、类别不平衡处理、参数量与推理延迟、跨设备测试 F1、未知类拒识率、以及错误样本与工况的关系。</p>
+<h2>5. 深度时序模型的工程实施清单</h2>
+<ol>
+<li><strong>输入表示</strong>：原始时域窗口、频域/包络特征还是残差特征？是否做工况补偿？</li>
+<li><strong>数据切分</strong>：按设备还是按时间切分？测试设备是否与训练设备完全隔离？</li>
+<li><strong>标签对齐</strong>：故障/检修记录时间窗是否准确，是否存在未来信息泄漏？</li>
+<li><strong>基线对比</strong>：是否与阈值、统计控制图、PCA 残差、简单特征分类器对比？</li>
+<li><strong>不确定性与拒识</strong>：低置信度/分布外样本如何处理，是否允许人工复核？</li>
+<li><strong>部署约束</strong>：模型大小、延迟、边缘算力、版本管理与回滚；</li>
+<li><strong>监控</strong>：输入漂移、工况覆盖、报警率、人工复核命中率与再训练触发条件。</li>
+</ol>
+<h2>6. 典型工程案例与边界</h2>
+<p>在 <code>docs/content/robotics-r8/case/r8_phm_case.py</code> 的合成多工况案例中，组合统计方法 D（条件残差 + 偏置隔离 + 异常跳变检测 + 平滑）的检测 F1 为 0.849，接近但高于条件补偿方法 C 的 0.844；其优势更多体现在偏置窗口误报从 7.6 周期降至 0.2 周期，以及维护平均成本从 146.7 降至 108.2。该合成案例未训练深度网络，但说明工业异常诊断的收益经常来自数据质量、工况建模和决策层，而不仅是分类器结构。</p>
+<p>对公开数据集的引用边界：Zhao 等（2020）提供了旋转机械深度学习诊断的开源基准研究，Smith 与 Randall（2015）对 CWRU 轴承数据进行了基准研究；这些工作有助于方法比较，但实验台数据与现场设备在工况、噪声、故障类型与标签质量上差异明显，不能把公开数据准确率直接当成现场验收指标。</p>
+<h2>7. 常见工程错误</h2>
+<ol>
+<li>随机切分同一设备的时间窗，导致测试集泄漏，准确率虚高。</li>
+<li>只报总体准确率，不报少数故障类召回率与混淆矩阵。</li>
+<li>训练集故障只出现在特定工况，模型学习工况捷径。</li>
+<li>未设置未知故障拒识，所有异常都被强行分到已知类别。</li>
+<li>用公开数据集 benchmark 结果直接宣称现场准确率，未做跨设备验证。</li>
+<li>不保留简单基线，无法证明复杂模型的真实增益。</li>
+</ol>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-wen-cnn-fault-diagnosis-2018">Wen 等，2018：卷积神经网络数据驱动故障诊断方法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-shao-deep-transfer-diagnosis-2019">Shao 等，2019：深度迁移学习机器故障诊断</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zhao-dl-diagnosis-benchmark-2020">Zhao 等，2020：旋转机械深度学习智能诊断开源基准研究</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-lei-ml-diagnosis-roadmap-2020">Lei 等，2020：机器学习在机器故障诊断中的应用综述与路线图</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-widodo-svm-monitoring-2007">Widodo 与 Yang，2007：支持向量机在状态监测与故障诊断中的应用综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-time-series-anomaly-detection-unsupervised.html" class="wikilink" data-wikilink="post:industrial-time-series-anomaly-detection-unsupervised">工业时序异常检测与无监督学习</a></li>
+<li><a href="../posts/physics-residual-model-fault-diagnosis.html" class="wikilink" data-wikilink="post:physics-residual-model-fault-diagnosis">基于物理模型与残差分析的设备故障诊断</a></li>
+<li><a href="../posts/multi-sensor-condition-monitoring-health-features.html" class="wikilink" data-wikilink="post:multi-sensor-condition-monitoring-health-features">多传感器状态监测与健康特征工程</a></li>
+<li>关联 R7 专题：<a href="../posts/soft-sensor-quality-prediction-closed-loop-control.html" class="wikilink" data-wikilink="post:soft-sensor-quality-prediction-closed-loop-control">软测量、质量预测与闭环质量控制</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="data-driven-control-local-gain-estimation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">数据驱动控制与局部过程增益估计：从阶跃扰动到 VRFT 与 IFT</span></a>
+      <a class="post-nav-item post-nav-next" href="equipment-degradation-modeling-stochastic-process.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/data-driven-fault-diagnosis-deep-learning">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
