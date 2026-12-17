@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "phase": "M4CR",
   "branch": "perf/content-growth-decoupling",
-  "status": "LOCAL_CI_GREEN_AWAITING_REMOTE_VERIFICATION",
+  "status": "VERIFIED_IMPLEMENTATION_SHA_CI_GREEN_DOCS_ONLY_UPDATE",
   "local": {
     "aggregateGate": "M4A2_GATE_PASS (exit 0)",
     "mode": "parallel 4 shards via ci_shard_gate.py run-shard + aggregate (same commands as .github/workflows/tests.yml)",
@@ -164,5 +164,54 @@
     },
     "logs": "docs/maintenance/m4cr-growth/tests/"
   },
-  "remote": {}
+  "remote": {
+    "pushTests": {
+      "workflow": "tests",
+      "event": "push",
+      "runId": 49987983623,
+      "attempt": 1,
+      "headSha": "d6d9827dc4c34180d2f51c158447871996f25072",
+      "conclusion": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49987983623",
+      "shards": 4,
+      "registryCount": 112,
+      "mode": "parallel 4 shards + summary gate (tests.yml)"
+    },
+    "pullRequestTests": {
+      "workflow": "tests",
+      "event": "pull_request",
+      "runId": 49988031699,
+      "attempt": 1,
+      "headSha": "d6d9827dc4c34180d2f51c158447871996f25072",
+      "conclusion": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49988031699",
+      "shards": 4,
+      "registryCount": 112,
+      "mode": "parallel 4 shards + summary gate (tests.yml)"
+    },
+    "contentGate": {
+      "workflow": "content-gate",
+      "event": "pull_request",
+      "runId": 49988031812,
+      "attempt": 1,
+      "headSha": "d6d9827dc4c34180d2f51c158447871996f25072",
+      "conclusion": "success",
+      "url": "https://github.com/EricZhao666/blog/actions/runs/49988031812",
+      "actuallyExecuted": true,
+      "evidence": "结论: relevant=true（执行内容一致性/结构哈希/RSS/隔离重建）；A1-A13 全部 PASS；SUMMARY: PASS (areas=10 blockers=0 warnings=42 manualReviews=4)；A13 firstScreenJs=544319/640000 headroom=95681"
+    },
+    "frozenSearchEval": {
+      "allNoRegression": true,
+      "queries": 58,
+      "evidence": "docs/maintenance/m4cr-growth/search-invariance.json"
+    },
+    "m4b1PreservedAssertions": "49/49 PASS",
+    "m4b2RuntimeScalability": "61/61 PASS",
+    "maintenanceGovernance": "78/78 PASS",
+    "note": "实现提交 d6d9827dc4c34180d2f51c158447871996f25072 上 push tests、PR tests、content-gate 全部 success；后续仅更新 docs/maintenance/m4cr-growth/ci-status.json 的文档提交不改实现代码，最终 SHA 以 PR #70 与远端分支为准并再次等待完整 CI。"
+  },
+  "pullRequest": 70,
+  "pullRequestUrl": "https://github.com/EricZhao666/blog/pull/70",
+  "verifiedImplementationSha": "d6d9827dc4c34180d2f51c158447871996f25072",
+  "verifiedAt": "2026-12-17T06:06:42Z"
 }
