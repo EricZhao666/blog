@@ -154,6 +154,7 @@ function renderMarkdown(src) {
 }
 
 let _allPostsCache = { sig: '', list: [], byId: new Map() };
+const _userContentSig = new WeakMap();
 
 function _allPostsSignature() {
   const posts = (typeof POSTS !== 'undefined' && Array.isArray(POSTS)) ? POSTS : [];
@@ -185,7 +186,17 @@ function _allPostsSignature() {
     const tags = p.tags;
     if (Array.isArray(tags)) { h = Math.imul(h ^ tags.length, 16777619); for (let j = 0; j < tags.length; j++) add(tags[j]); }
     const c = p.content;
-    h = Math.imul(h ^ (c ? (typeof c === 'string' ? c.length : String(c).length) : 0), 16777619);
+    if (c) {
+      const s = typeof c === 'string' ? c : String(c);
+      let rec = _userContentSig.get(p);
+      if (!rec || rec.s !== s) {
+        let ch = 2166136261;
+        for (let k = 0; k < s.length; k++) ch = Math.imul(ch ^ s.charCodeAt(k), 16777619);
+        rec = { s: s, h: ch };
+        _userContentSig.set(p, rec);
+      }
+      h = Math.imul(h ^ rec.h, 16777619);
+    }
     add(p.updatedAt);
   }
   return posts.length + ':' + user.length + ':' + (h >>> 0).toString(36);
