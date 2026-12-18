@@ -1,0 +1,538 @@
+{
+  "revision": "Content-R8-R",
+  "title": "R8 synthetic PHM case — label and detection-delay repair before/after evidence",
+  "dataNote": "All before/after values come from synthetic simulations with fixed seeds 11,22,33,44,55; not real equipment or public datasets.",
+  "beforeRevision": "R8-PHM-CASE-1 (original PR #72 commit 383a549f951ae332e86bc8d78a533854c2090deb)",
+  "afterRevision": "R8-PHM-CASE-2",
+  "constants": {
+    "faultLabelD": 0.25,
+    "hiEvalMinD": 0.1,
+    "suddenAnomalyInjectionCycles": 5
+  },
+  "before": {
+    "aggregateDetectionMean": {
+      "A": {
+        "precision": 0.9505092560435935,
+        "recall": 0.34308911669027864,
+        "f1": 0.5039372946869878,
+        "fpr": 0.020212956490320445,
+        "fnr": 0.6569108833097215,
+        "detectionDelayMean": 41.15,
+        "alarmEpisodes": 75.0,
+        "sensorBiasFalseCycles": 6.0,
+        "postRepairClearMean": 0.8
+      },
+      "B": {
+        "precision": 0.9665801997147293,
+        "recall": 0.5875004308902148,
+        "f1": 0.7306042070658383,
+        "fpr": 0.02417814582318529,
+        "fnr": 0.4124995691097853,
+        "detectionDelayMean": 27.375,
+        "alarmEpisodes": 61.2,
+        "sensorBiasFalseCycles": 0.6,
+        "postRepairClearMean": 0.5
+      },
+      "C": {
+        "precision": 0.9629417335455527,
+        "recall": 0.7504591103756465,
+        "f1": 0.8435099201580194,
+        "fpr": 0.03375591407920482,
+        "fnr": 0.24954088962435345,
+        "detectionDelayMean": 14.1125,
+        "alarmEpisodes": 86.4,
+        "sensorBiasFalseCycles": 7.6,
+        "postRepairClearMean": 0.9333333333333333
+      },
+      "D": {
+        "precision": 0.9621272706139623,
+        "recall": 0.7605537285423549,
+        "f1": 0.8489681630469945,
+        "fpr": 0.035743275794969845,
+        "fnr": 0.23944627145764508,
+        "detectionDelayMean": 21.7125,
+        "alarmEpisodes": 45.2,
+        "sensorBiasFalseCycles": 0.2,
+        "postRepairClearMean": 0.0
+      }
+    }
+  },
+  "after": {
+    "aggregateDetectionMean": {
+      "A": {
+        "tp": 575.4,
+        "fp": 55.8,
+        "tn": 2056.0,
+        "fn": 512.8,
+        "precision": 0.9100595710976499,
+        "recall": 0.5271941307299627,
+        "f1": 0.6672955822914546,
+        "fpr": 0.02626949904185009,
+        "fnr": 0.4728058692700373,
+        "eventTotal": 18.2,
+        "eventDetected": 16.0,
+        "eventMissed": 2.2,
+        "episodeDetectionRate": 0.8844070961718021,
+        "conditionalDetectionDelayMean": 14.7,
+        "conditionalDetectionDelayMedian": 14.5,
+        "detectedEventDurationMean": 67.325,
+        "missedEventDurationMean": 5.0,
+        "alarmEpisodes": 75.0,
+        "matchedAlarmEpisodes": 53.2,
+        "unmatchedAlarmEpisodes": 21.8,
+        "sensorBiasWindowCycles": 96.4,
+        "sensorBiasValidNoFaultCycles": 65.0,
+        "sensorBiasFalseCycles": 20.2,
+        "sensorBiasFaultOverlapCycles": 30.4,
+        "sensorBiasFaultOverlapAlarmCycles": 24.8,
+        "postRepairClearMean": 0.8
+      },
+      "B": {
+        "tp": 978.2,
+        "fp": 83.4,
+        "tn": 2028.4,
+        "fn": 110.0,
+        "precision": 0.9214413557746008,
+        "recall": 0.899776841797477,
+        "f1": 0.9101919229124412,
+        "fpr": 0.03946388303769264,
+        "fnr": 0.10022315820252303,
+        "eventTotal": 18.2,
+        "eventDetected": 18.2,
+        "eventMissed": 0.0,
+        "episodeDetectionRate": 1.0,
+        "conditionalDetectionDelayMean": 3.7079365079365076,
+        "conditionalDetectionDelayMedian": 2.3,
+        "detectedEventDurationMean": 60.4140056022409,
+        "missedEventDurationMean": null,
+        "alarmEpisodes": 61.2,
+        "matchedAlarmEpisodes": 29.6,
+        "unmatchedAlarmEpisodes": 31.6,
+        "sensorBiasWindowCycles": 96.4,
+        "sensorBiasValidNoFaultCycles": 65.0,
+        "sensorBiasFalseCycles": 11.2,
+        "sensorBiasFaultOverlapCycles": 30.4,
+        "sensorBiasFaultOverlapAlarmCycles": 29.6,
+        "postRepairClearMean": 0.5
+      },
+      "C": {
+        "tp": 1085.8,
+        "fp": 275.6,
+        "tn": 1836.2,
+        "fn": 2.4,
+        "precision": 0.7969057130711306,
+        "recall": 0.997750771408978,
+        "f1": 0.8860198736347064,
+        "fpr": 0.13064309588977224,
+        "fnr": 0.0022492285910219903,
+        "eventTotal": 18.2,
+        "eventDetected": 18.2,
+        "eventMissed": 0.0,
+        "episodeDetectionRate": 1.0,
+        "conditionalDetectionDelayMean": 0.10765639589169,
+        "conditionalDetectionDelayMedian": 0.0,
+        "detectedEventDurationMean": 60.4140056022409,
+        "missedEventDurationMean": null,
+        "alarmEpisodes": 86.4,
+        "matchedAlarmEpisodes": 18.2,
+        "unmatchedAlarmEpisodes": 68.2,
+        "sensorBiasWindowCycles": 96.4,
+        "sensorBiasValidNoFaultCycles": 65.0,
+        "sensorBiasFalseCycles": 45.2,
+        "sensorBiasFaultOverlapCycles": 30.4,
+        "sensorBiasFaultOverlapAlarmCycles": 30.4,
+        "postRepairClearMean": 0.9333333333333333
+      },
+      "D": {
+        "tp": 1078.8,
+        "fp": 302.4,
+        "tn": 1809.4,
+        "fn": 9.4,
+        "precision": 0.7815567464546599,
+        "recall": 0.9909828769864065,
+        "f1": 0.8733895887765326,
+        "fpr": 0.1432888629054015,
+        "fnr": 0.00901712301359347,
+        "eventTotal": 18.2,
+        "eventDetected": 18.2,
+        "eventMissed": 0.0,
+        "episodeDetectionRate": 1.0,
+        "conditionalDetectionDelayMean": 0.3970121381886088,
+        "conditionalDetectionDelayMedian": 0.0,
+        "detectedEventDurationMean": 60.4140056022409,
+        "missedEventDurationMean": null,
+        "alarmEpisodes": 45.2,
+        "matchedAlarmEpisodes": 19.2,
+        "unmatchedAlarmEpisodes": 26.0,
+        "sensorBiasWindowCycles": 96.4,
+        "sensorBiasValidNoFaultCycles": 65.0,
+        "sensorBiasFalseCycles": 13.6,
+        "sensorBiasFaultOverlapCycles": 30.4,
+        "sensorBiasFaultOverlapAlarmCycles": 29.8,
+        "postRepairClearMean": 0.0
+      }
+    },
+    "pooledDetection": {
+      "A": {
+        "tp": 2877,
+        "fp": 279,
+        "tn": 10280,
+        "fn": 2564,
+        "fpr": 0.026422956719386305,
+        "fnr": 0.4712369049807021,
+        "precision": 0.9115969581749049,
+        "recall": 0.528763095019298,
+        "f1": 0.6693032453181342,
+        "eventTotal": 91,
+        "eventDetected": 80,
+        "eventMissed": 11,
+        "episodeDetectionRate": 0.8791208791208791,
+        "conditionalDetectionDelayMean": 14.7,
+        "unmatchedAlarmEpisodes": 109,
+        "matchedAlarmEpisodes": 266,
+        "alarmEpisodes": 375,
+        "sensorBiasValidNoFaultCycles": 325,
+        "sensorBiasFalseCycles": 101,
+        "sensorBiasFaultOverlapCycles": 152,
+        "sensorBiasFaultOverlapAlarmCycles": 124,
+        "eventByType": {
+          "degradation": {
+            "total": 70,
+            "detected": 70,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 14.142857142857142
+          },
+          "sudden_anomaly": {
+            "total": 11,
+            "detected": 0,
+            "missed": 11,
+            "episodeDetectionRate": 0.0,
+            "conditionalDetectionDelayMean": null
+          },
+          "degradation_with_anomaly": {
+            "total": 10,
+            "detected": 10,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 18.6
+          }
+        }
+      },
+      "B": {
+        "tp": 4891,
+        "fp": 417,
+        "tn": 10142,
+        "fn": 550,
+        "fpr": 0.039492376171985984,
+        "fnr": 0.1010843594927403,
+        "precision": 0.9214393368500376,
+        "recall": 0.8989156405072597,
+        "f1": 0.9100381430830775,
+        "eventTotal": 91,
+        "eventDetected": 91,
+        "eventMissed": 0,
+        "episodeDetectionRate": 1.0,
+        "conditionalDetectionDelayMean": 3.67032967032967,
+        "unmatchedAlarmEpisodes": 158,
+        "matchedAlarmEpisodes": 148,
+        "alarmEpisodes": 306,
+        "sensorBiasValidNoFaultCycles": 325,
+        "sensorBiasFalseCycles": 56,
+        "sensorBiasFaultOverlapCycles": 152,
+        "sensorBiasFaultOverlapAlarmCycles": 148,
+        "eventByType": {
+          "degradation": {
+            "total": 70,
+            "detected": 70,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 3.9285714285714284
+          },
+          "sudden_anomaly": {
+            "total": 11,
+            "detected": 11,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.9090909090909091
+          },
+          "degradation_with_anomaly": {
+            "total": 10,
+            "detected": 10,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 4.9
+          }
+        }
+      },
+      "C": {
+        "tp": 5429,
+        "fp": 1378,
+        "tn": 9181,
+        "fn": 12,
+        "fpr": 0.13050478264987214,
+        "fnr": 0.0022054769343870613,
+        "precision": 0.7975613339209637,
+        "recall": 0.9977945230656129,
+        "f1": 0.8865120836054865,
+        "eventTotal": 91,
+        "eventDetected": 91,
+        "eventMissed": 0,
+        "episodeDetectionRate": 1.0,
+        "conditionalDetectionDelayMean": 0.10989010989010989,
+        "unmatchedAlarmEpisodes": 341,
+        "matchedAlarmEpisodes": 91,
+        "alarmEpisodes": 432,
+        "sensorBiasValidNoFaultCycles": 325,
+        "sensorBiasFalseCycles": 226,
+        "sensorBiasFaultOverlapCycles": 152,
+        "sensorBiasFaultOverlapAlarmCycles": 152,
+        "eventByType": {
+          "degradation": {
+            "total": 70,
+            "detected": 70,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.02857142857142857
+          },
+          "sudden_anomaly": {
+            "total": 11,
+            "detected": 11,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.6363636363636364
+          },
+          "degradation_with_anomaly": {
+            "total": 10,
+            "detected": 10,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.1
+          }
+        }
+      },
+      "D": {
+        "tp": 5394,
+        "fp": 1512,
+        "tn": 9047,
+        "fn": 47,
+        "fpr": 0.14319537835022256,
+        "fnr": 0.00863811799301599,
+        "precision": 0.7810599478714162,
+        "recall": 0.991361882006984,
+        "f1": 0.8737345104073864,
+        "eventTotal": 91,
+        "eventDetected": 91,
+        "eventMissed": 0,
+        "episodeDetectionRate": 1.0,
+        "conditionalDetectionDelayMean": 0.3956043956043956,
+        "unmatchedAlarmEpisodes": 130,
+        "matchedAlarmEpisodes": 96,
+        "alarmEpisodes": 226,
+        "sensorBiasValidNoFaultCycles": 325,
+        "sensorBiasFalseCycles": 68,
+        "sensorBiasFaultOverlapCycles": 152,
+        "sensorBiasFaultOverlapAlarmCycles": 149,
+        "eventByType": {
+          "degradation": {
+            "total": 70,
+            "detected": 70,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.44285714285714284
+          },
+          "sudden_anomaly": {
+            "total": 11,
+            "detected": 11,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.0
+          },
+          "degradation_with_anomaly": {
+            "total": 10,
+            "detected": 10,
+            "missed": 0,
+            "episodeDetectionRate": 1.0,
+            "conditionalDetectionDelayMean": 0.5
+          }
+        }
+      }
+    },
+    "hi": {
+      "B": {
+        "monotonicity": {
+          "mean": 0.5621613829957066,
+          "std": 0.004876042258856435
+        },
+        "trendability": {
+          "mean": 0.7813792058680148,
+          "std": 0.016273440111268418
+        },
+        "trackingRmse": {
+          "mean": 0.1263278928085298,
+          "std": 0.009040439279513465
+        }
+      },
+      "C": {
+        "monotonicity": {
+          "mean": 0.5548666721047725,
+          "std": 0.013479729487859722
+        },
+        "trendability": {
+          "mean": 0.85706586935475,
+          "std": 0.014051112881176088
+        },
+        "trackingRmse": {
+          "mean": 0.09959847267090519,
+          "std": 0.004348367411853787
+        }
+      },
+      "D": {
+        "monotonicity": {
+          "mean": 0.7364763163478776,
+          "std": 0.004643750762317655
+        },
+        "trendability": {
+          "mean": 0.8575479570720059,
+          "std": 0.02604904982910984
+        },
+        "trackingRmse": {
+          "mean": 0.08469999396142835,
+          "std": 0.012804192119020784
+        }
+      }
+    },
+    "rul": {
+      "linear": {
+        "mae": {
+          "mean": 19.816245822269607,
+          "std": 2.4345669537075985
+        },
+        "rmse": {
+          "mean": 27.796954897026932,
+          "std": 4.008370244723209
+        }
+      },
+      "stateSpace": {
+        "mae": {
+          "mean": 17.892136875882375,
+          "std": 1.4308418130536757
+        },
+        "rmse": {
+          "mean": 24.41434241439358,
+          "std": 2.1207270558713556
+        },
+        "intervalCoverage90": {
+          "mean": 0.8284750082904722,
+          "std": 0.08024242207573731
+        },
+        "intervalWidthMean": {
+          "mean": 59.73772257314325,
+          "std": 7.275330907673636
+        }
+      }
+    },
+    "maintenance": {
+      "A": {
+        "avgCostPerDevice": {
+          "mean": 132.5,
+          "std": 8.014743359029733
+        },
+        "inspection": {
+          "mean": 0.0
+        },
+        "planned": {
+          "mean": 4.2
+        },
+        "early": {
+          "mean": 7.8
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      },
+      "B": {
+        "avgCostPerDevice": {
+          "mean": 139.16666666666666,
+          "std": 6.319062870042964
+        },
+        "inspection": {
+          "mean": 0.0
+        },
+        "planned": {
+          "mean": 2.6
+        },
+        "early": {
+          "mean": 9.4
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      },
+      "C": {
+        "avgCostPerDevice": {
+          "mean": 146.66666666666669,
+          "std": 3.4860834438919834
+        },
+        "inspection": {
+          "mean": 0.0
+        },
+        "planned": {
+          "mean": 0.8
+        },
+        "early": {
+          "mean": 11.2
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      },
+      "D": {
+        "avgCostPerDevice": {
+          "mean": 108.16666666666667,
+          "std": 6.545778962218492
+        },
+        "inspection": {
+          "mean": 1.2
+        },
+        "planned": {
+          "mean": 11.0
+        },
+        "early": {
+          "mean": 1.0
+        },
+        "emergency": {
+          "mean": 0.0
+        },
+        "failure": {
+          "mean": 0.0
+        }
+      }
+    }
+  },
+  "unchangedProof": {
+    "hiAggregateExactEqual": true,
+    "rulAggregateExactEqual": true,
+    "maintenanceAggregateExactEqual": true,
+    "hiPerSeedAllEqual": true,
+    "rulPerSeedAllEqual": true,
+    "maintenancePerSeedAllEqual": true,
+    "calibrationPerSeedAllEqual": true,
+    "note": "Repair changes only label/metric definitions and derived detection metrics; the generator RNG call order, HI scores, RUL state-space and maintenance cost are unchanged and were re-executed, not reused."
+  },
+  "boundaryTests": {
+    "file": "docs/content/robotics-r8/case/test_r8_phm_boundaries.py",
+    "cases": 12,
+    "registeredIn": "tests/test68_maintenance_governance.py H13",
+    "status": "PASS"
+  }
+}

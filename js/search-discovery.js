@@ -4,7 +4,7 @@
  * 职责边界（不新建第二份内容数据库）：
  *   1. 受控别名表：只收录机器人 / 具身智能 / 工业自动化场景里"同一概念的不同写法"，
  *      用于补召回（ROS2 ↔ ROS 2、MPC ↔ 模型预测控制、离线强化学习 ↔ IQL/CQL …）。
- *   2. 技术入口索引：从 TechNavigation 运行时模型（R1–R7 核心系列 + 扩展系列 + 三条路线）
+ *   2. 技术入口索引：从 TechNavigation 运行时模型（R1–R8 核心系列 + 扩展系列 + 三条路线）
  *      与各路由元数据（/lab/* 标题与描述）派生只读条目，条目链接即页面真实路由。
  *      内容增删后模型随之变化，因此不会留下失效入口。
  *
@@ -53,7 +53,20 @@
     { id: 'soft-sensor', terms: ['soft sensor', 'soft sensors', '软测量'] },
     { id: 'process-drift', terms: ['process drift', '过程漂移'] },
     { id: 'decoupling-control', terms: ['decoupling control', '解耦控制'] },
-    { id: 'iterative-learning', terms: ['iterative learning control', '迭代学习控制', 'ilc'] }
+    { id: 'iterative-learning', terms: ['iterative learning control', '迭代学习控制', 'ilc'] },
+    { id: 'equipment-health', terms: ['设备健康管理', 'equipment health management', 'ehm'] },
+    { id: 'health-index', terms: ['健康指数', 'health index', 'health indicator'] },
+    { id: 'phm', terms: ['phm', 'prognostics and health management', '故障预测与健康管理', '预测与健康管理'] },
+    { id: 'predictive-maintenance', terms: ['predictive maintenance', '预测性维护'] },
+    { id: 'condition-monitoring', terms: ['condition monitoring', '状态监测'] },
+    { id: 'vibration-envelope', terms: ['vibration analysis', '振动分析', 'envelope analysis', 'envelope spectrum', '包络谱', '包络解调'] },
+    { id: 'order-analysis', terms: ['order analysis', 'order tracking', '阶次分析', '阶次跟踪'] },
+    { id: 'multi-condition', terms: ['多工况', 'multi-condition', 'multi condition', '条件基线', '工况补偿'] },
+    { id: 'fault-diagnosis', terms: ['fault diagnosis', '故障诊断'] },
+    { id: 'anomaly-detection', terms: ['anomaly detection', '异常检测'] },
+    { id: 'degradation-model', terms: ['退化建模', '退化模型', 'degradation model', 'degradation modeling'] },
+    { id: 'rul', terms: ['rul', 'remaining useful life', '剩余使用寿命', '剩余寿命'] },
+    { id: 'maintenance-decision', terms: ['维护决策', '维护优化', 'maintenance decision', 'maintenance optimization'] }
   ];
 
   // 相关概念：只用于“补充召回”（低权重、不得冒充标题命中），不参与整串等价扩展。

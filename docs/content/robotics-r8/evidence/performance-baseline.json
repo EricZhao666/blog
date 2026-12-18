@@ -1,0 +1,352 @@
+{
+  "contentScale": {
+    "A": {
+      "graphNodes": 447,
+      "papers": 212,
+      "posts": 90
+    },
+    "B": {
+      "graphNodes": 1500,
+      "papers": 1000,
+      "posts": 300
+    },
+    "C": {
+      "graphNodes": 3000,
+      "papers": 2000,
+      "posts": 500
+    }
+  },
+  "m4b1": {
+    "desktop": {
+      "cls": 0.11,
+      "fcpMs": 104,
+      "firstCardMs": 102.1,
+      "lcpMs": 284,
+      "networkBytes": 3408261,
+      "networkRequests": 53,
+      "pageCssBytes": 208874,
+      "pageEncodedBytes": 839999,
+      "pageJsBytes": 631125,
+      "pageJsRequests": 4,
+      "pageRequestCount": 7,
+      "swRegisterCalledMs": 241.5,
+      "swWarmCompleteMs": 1202,
+      "tbtMs": 102
+    },
+    "mobile-slow": {
+      "cls": 0.14,
+      "fcpMs": 1788,
+      "firstCardMs": 4920.6,
+      "lcpMs": 5280,
+      "networkBytes": 3408261,
+      "networkRequests": 53,
+      "pageCssBytes": 208874,
+      "pageEncodedBytes": 839999,
+      "pageJsBytes": 631125,
+      "pageJsRequests": 4,
+      "pageRequestCount": 7,
+      "swRegisterCalledMs": 5240,
+      "swWarmCompleteMs": 24211,
+      "tbtMs": 301
+    }
+  },
+  "m4b2Runtime": {
+    "graph": {
+      "domNodes": 2501,
+      "filterMs": 0,
+      "layoutMs": 170.1,
+      "lcp": 200,
+      "listMs": 7,
+      "longTaskMax": 51,
+      "oneHopMs": 1.6,
+      "perf.edges": 2553,
+      "perf.layoutMs": 0,
+      "perf.loadMs": 67,
+      "perf.modelMs": 26,
+      "perf.nodes": 447,
+      "routeMs": 77.6,
+      "scriptMs": 28.29,
+      "searchMs": 0.1,
+      "selectMs": 0.5,
+      "taskMs": 327.23,
+      "tbt": 1,
+      "wallMs": 1123,
+      "zoomMs": 5.5
+    },
+    "home": {
+      "domNodes": 2498,
+      "layoutMs": 134.54,
+      "lcp": 188,
+      "longTaskMax": 52,
+      "renderHomeMs": 0.1,
+      "scriptMs": 18.84,
+      "taskMs": 198.97,
+      "tbt": 2,
+      "wallMs": 540
+    },
+    "knowledge": {
+      "domNodes": 219,
+      "layoutMs": 200.27,
+      "lcp": 204,
+      "longTaskMax": 51,
+      "routeMs": 70.4,
+      "scriptMs": 27.6,
+      "taskMs": 323.16,
+      "tbt": 1,
+      "wallMs": 1014
+    },
+    "lab": {
+      "domNodes": 201,
+      "layoutMs": 191.14,
+      "lcp": 600,
+      "longTaskMax": 51,
+      "routeMs": 52.6,
+      "scriptMs": 20.22,
+      "taskMs": 281.59,
+      "tbt": 1,
+      "wallMs": 807
+    },
+    "post-switch": {
+      "domNodes": 975,
+      "layoutMs": 395.27,
+      "lcp": 940,
+      "longPostMs": 177.5,
+      "longTaskMax": 132,
+      "scriptMs": 36.65,
+      "secondPostMs": 70.4,
+      "taskMs": 620.52,
+      "tbt": 85,
+      "wallMs": 1218
+    },
+    "search": {
+      "SLAM.computeColdMs": 1.6,
+      "SLAM.computeWarmMs": 0.2,
+      "SLAM.htmlColdMs": 1.7,
+      "SLAM.htmlWarmMs": 0.3,
+      "domNodes": 488,
+      "inputToResultsMs": 278,
+      "layoutMs": 203.25,
+      "lcp": 864,
+      "longTaskMax": 69,
+      "scriptMs": 32.91,
+      "taskMs": 374.76,
+      "tbt": 20,
+      "wallMs": 1087
+    },
+    "tech-nav": {
+      "domNodes": 215,
+      "layoutMs": 181.65,
+      "lcp": 196,
+      "longTaskMax": 50,
+      "routeMs": 64.9,
+      "scriptMs": 20.41,
+      "taskMs": 271.27,
+      "tbt": 0,
+      "wallMs": 776
+    }
+  },
+  "m4b2Scalability": {
+    "A": {
+      "fcpMs": 196,
+      "graphDomNodes": 2834,
+      "graphModelMs": 22,
+      "graphSelectMs": 0.9,
+      "homeDomNodes": 1941,
+      "homeRenderMs": 0.2,
+      "knowledgeSeedOk": true,
+      "lcpMs": 228,
+      "loadMs": 536,
+      "routeTechNavBuildMs": 0.4,
+      "searchColdMs": 2.1,
+      "searchWarmMs": 0.1,
+      "stats": {
+        "explicitEdges": 418,
+        "graphNodes": 447,
+        "isolated": 171,
+        "papers": 212,
+        "posts": 90,
+        "seriesEdges": 90
+      },
+      "tbtMs": 0
+    },
+    "B": {
+      "fcpMs": 92,
+      "graphDomNodes": 9078,
+      "graphModelMs": 144,
+      "graphSelectMs": 0.9,
+      "homeDomNodes": 6314,
+      "homeRenderMs": 0.5,
+      "knowledgeSeedOk": true,
+      "lcpMs": 164,
+      "loadMs": 544,
+      "routeTechNavBuildMs": 1,
+      "searchColdMs": 6,
+      "searchWarmMs": 0.3,
+      "stats": {
+        "explicitEdges": 1224,
+        "graphNodes": 1500,
+        "isolated": 699,
+        "papers": 1000,
+        "posts": 300,
+        "seriesEdges": 300
+      },
+      "tbtMs": 0
+    },
+    "C": {
+      "fcpMs": 100,
+      "graphDomNodes": 17122,
+      "graphModelMs": 403,
+      "graphSelectMs": 0.9,
+      "homeDomNodes": 10429,
+      "homeRenderMs": 0.8,
+      "knowledgeSeedOk": true,
+      "lcpMs": 180,
+      "loadMs": 554,
+      "routeTechNavBuildMs": 1.8,
+      "searchColdMs": 10.4,
+      "searchWarmMs": 0.5,
+      "stats": {
+        "explicitEdges": 2046,
+        "graphNodes": 3000,
+        "isolated": 1648,
+        "papers": 2000,
+        "posts": 500,
+        "seriesEdges": 500
+      },
+      "tbtMs": 7
+    }
+  },
+  "measurementEntry": {
+    "deterministic": "python scripts/perf_baseline.py --json ... --csv ...",
+    "note": "耗时型压力测试不纳入每次内容提交的常规门禁；常规门禁只保留确定性结构指标与既有预算/SW 契约。",
+    "runtimeAuditOnly": [
+      "node tests/perf/m4b1-measure.js",
+      "node tests/perf/m4b2-measure.js",
+      "python scripts/run_tests.py --only initial-load-performance,runtime-scalability"
+    ]
+  },
+  "phase": "M4C",
+  "schemaVersion": 1,
+  "structural": {
+    "firstScreen": {
+      "cssBytes": 207354,
+      "cssRequestCount": 2,
+      "files": [
+        {
+          "bytes": 60195,
+          "path": "js/data.js"
+        },
+        {
+          "bytes": 205,
+          "path": "js/user-posts.js"
+        },
+        {
+          "bytes": 80089,
+          "path": "js/knowledge.js"
+        },
+        {
+          "bytes": 419377,
+          "path": "js/app.js"
+        },
+        {
+          "bytes": 206498,
+          "path": "css/style.css"
+        },
+        {
+          "bytes": 856,
+          "path": "vendor/atom-one-light.min.css"
+        }
+      ],
+      "htmlBytes": 8844,
+      "jsBudgetBytes": 640000,
+      "jsBytes": 559866,
+      "jsHeadroomBytes": 80134,
+      "jsRequestCount": 4,
+      "localBytes": 776064,
+      "localRequestCount": 7
+    },
+    "graph": {
+      "bytes": 559830,
+      "explicitEdges": 1079,
+      "isolated": 147,
+      "nodes": 531,
+      "seriesEdges": 512
+    },
+    "searchIndexBytes": 869358,
+    "staticPages": {
+      "bytes": 2127417,
+      "count": 114,
+      "registered": 114
+    },
+    "sw": {
+      "assetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+      "cacheVersion": "2026-12-17-5",
+      "lists": {
+        "FIRST_SCREEN_ASSETS": {
+          "bytes": 798140,
+          "count": 7
+        },
+        "OPTIONAL_ASSETS": {
+          "bytes": 1796310,
+          "count": 31
+        },
+        "OPTIONAL_CORE": {
+          "bytes": 80041,
+          "count": 7
+        },
+        "REQUIRED_ASSETS": {
+          "bytes": 871553,
+          "count": 8
+        }
+      }
+    }
+  },
+  "swCache": {
+    "note": "来自 M4B-1 cache-footprint-optimized.json；离线行为由 sw-consistency/sw-upgrade/initial-load-performance 覆盖",
+    "optionalTotal": 30,
+    "stages": {
+      "afterGraph": {
+        "bytes": 2645913,
+        "cacheNames": [
+          "blog-2026-12-16-1",
+          "blog-rt-2026-12-16-1"
+        ],
+        "entries": 50
+      },
+      "afterLab": {
+        "bytes": 2645913,
+        "cacheNames": [
+          "blog-2026-12-16-1",
+          "blog-rt-2026-12-16-1"
+        ],
+        "entries": 50
+      },
+      "afterPost": {
+        "bytes": 2645913,
+        "cacheNames": [
+          "blog-2026-12-16-1",
+          "blog-rt-2026-12-16-1"
+        ],
+        "entries": 50
+      },
+      "afterTech": {
+        "bytes": 2645913,
+        "cacheNames": [
+          "blog-2026-12-16-1",
+          "blog-rt-2026-12-16-1"
+        ],
+        "entries": 50
+      },
+      "warmHome": {
+        "bytes": 2531522,
+        "cacheNames": [
+          "blog-2026-12-16-1",
+          "blog-rt-2026-12-16-1"
+        ],
+        "entries": 45
+      }
+    },
+    "warmPresent": 30,
+    "warmWaitMs": 1053
+  }
+}

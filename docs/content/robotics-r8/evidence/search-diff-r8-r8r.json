@@ -1,0 +1,78 @@
+[
+  {
+    "id": "e02",
+    "query": "健康指数 HI",
+    "changedFields": [
+      "total",
+      "uiTop"
+    ],
+    "beforeTop": [
+      "post:equipment-health-index-construction-validation",
+      "paper:pub-widodo-svm-monitoring-2007",
+      "paper:pub-malhi-gao-pca-feature-2004",
+      "post:industrial-equipment-health-management-architecture",
+      "post:multi-sensor-condition-monitoring-health-features"
+    ],
+    "afterTop": [
+      "post:equipment-health-index-construction-validation",
+      "paper:pub-widodo-svm-monitoring-2007",
+      "paper:pub-malhi-gao-pca-feature-2004",
+      "post:industrial-equipment-health-management-architecture",
+      "post:multi-sensor-condition-monitoring-health-features"
+    ],
+    "beforeUiTop": [
+      "post:equipment-health-index-construction-validation",
+      "post:industrial-equipment-health-management-architecture",
+      "post:multi-sensor-condition-monitoring-health-features",
+      "post:rotating-machinery-vibration-envelope-order-analysis",
+      "post:multi-condition-equipment-health-assessment-baseline"
+    ],
+    "afterUiTop": [
+      "post:equipment-health-index-construction-validation",
+      "post:industrial-equipment-health-management-architecture",
+      "post:multi-sensor-condition-monitoring-health-features",
+      "post:rotating-machinery-vibration-envelope-order-analysis",
+      "post:industrial-time-series-anomaly-detection-unsupervised"
+    ],
+    "beforeStatus": "top1",
+    "afterStatus": "top1"
+  },
+  {
+    "id": "e09",
+    "query": "degradation model",
+    "changedFields": [
+      "total",
+      "uiTop"
+    ],
+    "beforeTop": [
+      "post:equipment-degradation-modeling-stochastic-process",
+      "paper:pub-si-rul-statistical-review-2011",
+      "paper:pub-vannoortwijk-gamma-maintenance-2009",
+      "paper:pub-singleton-ekf-rul-2015",
+      "paper:pub-orchard-particle-filter-prognosis-2009"
+    ],
+    "afterTop": [
+      "post:equipment-degradation-modeling-stochastic-process",
+      "paper:pub-si-rul-statistical-review-2011",
+      "paper:pub-vannoortwijk-gamma-maintenance-2009",
+      "paper:pub-singleton-ekf-rul-2015",
+      "paper:pub-orchard-particle-filter-prognosis-2009"
+    ],
+    "beforeUiTop": [
+      "series:equipment-health",
+      "post:equipment-degradation-modeling-stochastic-process",
+      "post:industrial-closed-loop-control-architecture-engineering",
+      "post:long-term-autonomous-industrial-control-architecture",
+      "post:equipment-health-index-construction-validation"
+    ],
+    "afterUiTop": [
+      "series:equipment-health",
+      "post:equipment-degradation-modeling-stochastic-process",
+      "post:industrial-closed-loop-control-architecture-engineering",
+      "post:long-term-autonomous-industrial-control-architecture",
+      "post:industrial-time-series-anomaly-detection-unsupervised"
+    ],
+    "beforeStatus": "top1",
+    "afterStatus": "top1"
+  }
+]

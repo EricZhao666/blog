@@ -1,12 +1,12 @@
 {
-  "contentLinksBytes": 496677,
+  "contentLinksBytes": 559830,
   "firstScreen": {
     "cssBytes": 207354,
     "files": [
       {
-        "bytes": 52471,
+        "bytes": 60195,
         "path": "js/data.js",
-        "sha256": "99a0d334f9744b986927a0e9c0471cacdb37f3c0b22e87ba6cd218522f20de48"
+        "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
       },
       {
         "bytes": 205,
@@ -24,18 +24,18 @@
         "sha256": "a4d2eb994381f75baf9525b69ab8de433d7edb55ac05c349447a151ac52fe53e"
       }
     ],
-    "headroomBytes": 87858,
-    "jsBytes": 552142
+    "headroomBytes": 80134,
+    "jsBytes": 559866
   },
   "firstScreenJsBudget": 640000,
-  "graphNodes": 489,
-  "papers": 242,
+  "graphNodes": 531,
+  "papers": 272,
   "phase": "M4C",
-  "posts": 102,
-  "recordedAt": "2026-12-17",
+  "posts": 114,
+  "recordedAt": "2026-12-18",
   "schemaVersion": 1,
-  "searchIndexBytes": 745761,
-  "sitemap": 119,
-  "staticPages": 102,
-  "swCacheVersion": "2026-12-17-3"
+  "searchIndexBytes": 869358,
+  "sitemap": 131,
+  "staticPages": 114,
+  "swCacheVersion": "2026-12-17-5"
 }

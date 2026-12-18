@@ -918,21 +918,129 @@
       "id": "long-term-autonomous-industrial-control-architecture",
       "metaSha256": "1426c155e3164f45aae63dd149a24fabb46c1f9b7d30ef0e8cdfeae8eb9af5c8",
       "readingMinutes": 8
+    },
+    {
+      "contentBytes": 11273,
+      "contentChars": 4965,
+      "contentSha256": "2f7e2582b28c3b7b3c98cb435b7b247e7b1a2b772520f4d82902ddd185afbd16",
+      "file": "data/posts/industrial-equipment-health-management-architecture.md",
+      "id": "industrial-equipment-health-management-architecture",
+      "metaSha256": "24231edbf2ee373e5a5f8f5f4610c1662d3eb02c811b26b64512e5d3452dae26",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 10184,
+      "contentChars": 4932,
+      "contentSha256": "8db59d3be142bce173e3f5a128436ad724e2e93ad4b486dfcb529fed1a9a8c1b",
+      "file": "data/posts/multi-sensor-condition-monitoring-health-features.md",
+      "id": "multi-sensor-condition-monitoring-health-features",
+      "metaSha256": "b12145893f31c0b5c7469200ede071c3e7995a02b484b292b86f2caa85a9121b",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9859,
+      "contentChars": 4857,
+      "contentSha256": "c9e751b089db6cff700bce2d9fef8b13eeeeed5f0c225ef2b7223a2ba423603f",
+      "file": "data/posts/rotating-machinery-vibration-envelope-order-analysis.md",
+      "id": "rotating-machinery-vibration-envelope-order-analysis",
+      "metaSha256": "11f747561d13aedef05a0978257d80a2bf6b5808321c55bee85718875d31de85",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 8567,
+      "contentChars": 4221,
+      "contentSha256": "3d6901f5e28ddb69241e228c1abf86152352ffb503270dfdd274b409101e7fb8",
+      "file": "data/posts/equipment-health-index-construction-validation.md",
+      "id": "equipment-health-index-construction-validation",
+      "metaSha256": "63f3a0dc1c0f247369ce108816496e6121c647c7750040d748a43105e3b13733",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 11077,
+      "contentChars": 5450,
+      "contentSha256": "c02eb5a16a1fcd564c2e325bd56c043a82e669fb072fa125248f149606b60bca",
+      "file": "data/posts/industrial-time-series-anomaly-detection-unsupervised.md",
+      "id": "industrial-time-series-anomaly-detection-unsupervised",
+      "metaSha256": "fb08923a14f63b359ce4f5471f71dc796f18f6e10da6e268857864f29496fc7e",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 8223,
+      "contentChars": 4149,
+      "contentSha256": "3593a806d8ac0bdd0ce09aa175e553da6f07e5d7b9f198adcd19af555734f966",
+      "file": "data/posts/multi-condition-equipment-health-assessment-baseline.md",
+      "id": "multi-condition-equipment-health-assessment-baseline",
+      "metaSha256": "4ab551b0ea04d2690cf7904944da0aa35951ee367727be7204f1b03582b24fda",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8362,
+      "contentChars": 4020,
+      "contentSha256": "f80c6e558c59974878aaab4723c5fc7979fd1c29bf7027caec9f8be2a8ebf216",
+      "file": "data/posts/physics-residual-model-fault-diagnosis.md",
+      "id": "physics-residual-model-fault-diagnosis",
+      "metaSha256": "1101c109c89ec69afd4fe2bd5aa32e49308380c688430e2c91c3818fd3b916fe",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9059,
+      "contentChars": 4091,
+      "contentSha256": "82f316ff8d50916a4534eb099bb7e7809b9bd9ac2f5b4179ea7c71c63771d827",
+      "file": "data/posts/data-driven-fault-diagnosis-deep-learning.md",
+      "id": "data-driven-fault-diagnosis-deep-learning",
+      "metaSha256": "11a37a453d1a6665fb5885d0aa3d642bff873b70ae2fe43cfdc75fdeb2d33546",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8647,
+      "contentChars": 4211,
+      "contentSha256": "08cb18a6a6604d0840f76188862d69a5a7c5726fb46beb58b108c6907551e4af",
+      "file": "data/posts/equipment-degradation-modeling-stochastic-process.md",
+      "id": "equipment-degradation-modeling-stochastic-process",
+      "metaSha256": "d35ac70843239705e53890556c86b8bb71a99540c88b166d66c16cc50a249333",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 7988,
+      "contentChars": 3817,
+      "contentSha256": "e1c07f96fab9a7aedeb2b681bd244c812780d6e5e563d37cf0fd645e75f80ab6",
+      "file": "data/posts/remaining-useful-life-prediction-uncertainty.md",
+      "id": "remaining-useful-life-prediction-uncertainty",
+      "metaSha256": "adad378fd022bef60c8d2cf2ba484fc77d8815c60c4329bf3bc2b38adeea5861",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 9891,
+      "contentChars": 4873,
+      "contentSha256": "e310c676703a527a0ef6415743056a4ccaa591bf4ac81c9091da4ca5906fc4b4",
+      "file": "data/posts/predictive-maintenance-decision-risk-cost.md",
+      "id": "predictive-maintenance-decision-risk-cost",
+      "metaSha256": "c26bf9031d610db9bb87266c109bbc23bed425711bbcd5098539314524d81094",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 17988,
+      "contentChars": 9536,
+      "contentSha256": "bdc2abaae69534641f7d327ff0f8822c0ea17db35008572a5344ed7210691a1b",
+      "file": "data/posts/long-term-autonomous-equipment-health-management-case.md",
+      "id": "long-term-autonomous-equipment-health-management-case",
+      "metaSha256": "ccefb57cee17e6ca17bafb36b62de1d976e0e172c845a2f67cb4077bcbf9fa4e",
+      "readingMinutes": 15
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 745761,
+    "bytes": 869358,
     "path": "data/search-index.json",
-    "sha256": "be67ba3b294ef750013be9d058d65aee18bc4e6da2c1e74ef9e5787f70fde50c"
+    "sha256": "9ed4c0b0d9e45981800579a455b479be613f884d20bc159884db657e61670edb"
   },
   "source": {
-    "bytes": 52471,
-    "contentChars": 433771,
+    "bytes": 60195,
+    "contentChars": 492893,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 102,
-    "sha256": "99a0d334f9744b986927a0e9c0471cacdb37f3c0b22e87ba6cd218522f20de48"
+    "posts": 114,
+    "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
   },
   "tagOrder": [
     "具身智能",
@@ -1094,7 +1202,53 @@
     "延迟对齐",
     "置信度",
     "自主控制",
-    "长期运行"
+    "长期运行",
+    "设备健康管理",
+    "PHM",
+    "状态监测",
+    "设备健康评估",
+    "多传感器",
+    "特征工程",
+    "数据质量",
+    "数据泄漏",
+    "包络解调",
+    "阶次分析",
+    "频谱分析",
+    "旋转机械",
+    "健康指数",
+    "归一化",
+    "有效性评价",
+    "阈值标定",
+    "基线更新",
+    "无监督学习",
+    "隔离森林",
+    "自编码器",
+    "多工况",
+    "条件基线",
+    "工况补偿",
+    "健康评估",
+    "外推诊断",
+    "物理模型",
+    "残差分析",
+    "传感器偏置",
+    "可解释性",
+    "卷积神经网络",
+    "TCN",
+    "迁移学习",
+    "退化建模",
+    "Wiener过程",
+    "Gamma过程",
+    "状态空间",
+    "粒子滤波",
+    "RUL",
+    "不确定性量化",
+    "预测区间",
+    "删失数据",
+    "维护决策",
+    "成本优化",
+    "风险评估",
+    "人工复核",
+    "自主运维"
   ],
   "version": 2
 }

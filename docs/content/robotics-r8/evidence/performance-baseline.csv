@@ -1,0 +1,173 @@
+group,scenario,metric,value,unit,source,note
+structural,first-screen,jsBytes,559866,B,index.html + scripts,budget=640000 headroom=80134
+structural,first-screen,cssBytes,207354,B,index.html + styles,
+structural,first-screen,localRequestCount,7,requests,index.html,html+js+css
+structural,search,searchIndexBytes,869358,B,data/search-index.json,
+structural,graph,graphBytes,559830,B,data/content-links.json,nodes=531 explicit=1079 series=512 isolated=147
+structural,static,staticPages,114,pages,posts/*.html,bytes=2127417
+structural,sw,REQUIRED_ASSETS,871553,B,sw.js,count=8
+structural,sw,OPTIONAL_CORE,80041,B,sw.js,count=7
+structural,sw,OPTIONAL_ASSETS,1796310,B,sw.js,count=31
+structural,sw,FIRST_SCREEN_ASSETS,798140,B,sw.js,count=7
+m4b1,desktop,fcpMs,104,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,lcpMs,284,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,tbtMs,102,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,cls,0.11,value,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,firstCardMs,102.1,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,pageRequestCount,7,count,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,pageEncodedBytes,839999,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,pageJsRequests,4,count,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,pageJsBytes,631125,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,pageCssBytes,208874,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,networkRequests,53,count,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,networkBytes,3408261,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,swRegisterCalledMs,241.5,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,desktop,swWarmCompleteMs,1202,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,fcpMs,1788,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,lcpMs,5280,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,tbtMs,301,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,cls,0.14,value,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,firstCardMs,4920.6,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,pageRequestCount,7,count,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,pageEncodedBytes,839999,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,pageJsRequests,4,count,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,pageJsBytes,631125,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,pageCssBytes,208874,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,networkRequests,53,count,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,networkBytes,3408261,B,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,swRegisterCalledMs,5240,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b1,mobile-slow,swWarmCompleteMs,24211,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
+m4b2-runtime,home,wallMs,540,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,scriptMs,18.84,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,layoutMs,134.54,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,taskMs,198.97,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,tbt,2,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,longTaskMax,52,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,lcp,188,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,domNodes,2498,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,home,renderHomeMs,0.1,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,wallMs,1087,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,scriptMs,32.91,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,layoutMs,203.25,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,taskMs,374.76,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,tbt,20,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,longTaskMax,69,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,lcp,864,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,domNodes,488,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,inputToResultsMs,278,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,SLAM.computeColdMs,1.6,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,SLAM.computeWarmMs,0.2,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,SLAM.htmlColdMs,1.7,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,search,SLAM.htmlWarmMs,0.3,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,wallMs,1218,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,scriptMs,36.65,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,layoutMs,395.27,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,taskMs,620.52,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,tbt,85,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,longTaskMax,132,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,lcp,940,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,domNodes,975,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,longPostMs,177.5,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,post-switch,secondPostMs,70.4,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,wallMs,776,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,scriptMs,20.41,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,layoutMs,181.65,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,taskMs,271.27,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,tbt,0,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,longTaskMax,50,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,lcp,196,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,domNodes,215,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,tech-nav,routeMs,64.9,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,wallMs,1123,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,scriptMs,28.29,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,layoutMs,170.1,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,taskMs,327.23,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,tbt,1,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,longTaskMax,51,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,lcp,200,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,domNodes,2501,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,routeMs,77.6,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,perf.modelMs,26,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,perf.layoutMs,0,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,perf.nodes,447,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,perf.edges,2553,value,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,perf.loadMs,67,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,selectMs,0.5,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,oneHopMs,1.6,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,filterMs,0,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,searchMs,0.1,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,zoomMs,5.5,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,graph,listMs,7,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,wallMs,1014,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,scriptMs,27.6,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,layoutMs,200.27,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,taskMs,323.16,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,tbt,1,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,longTaskMax,51,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,lcp,204,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,domNodes,219,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,knowledge,routeMs,70.4,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,wallMs,807,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,scriptMs,20.22,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,layoutMs,191.14,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,taskMs,281.59,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,tbt,1,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,longTaskMax,51,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,lcp,600,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,domNodes,201,nodes,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-runtime,lab,routeMs,52.6,ms,docs/maintenance/m4b2-runtime/runtime-optimized.json,median of optimized run
+m4b2-scalability,A,stats,"{""explicitEdges"": 418, ""graphNodes"": 447, ""isolated"": 171, ""papers"": 212, ""posts"": 90, ""seriesEdges"": 90}",json,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,loadMs,536,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,lcpMs,228,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,fcpMs,196,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,tbtMs,0,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,homeDomNodes,1941,nodes,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,homeRenderMs,0.2,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,graphModelMs,22,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,graphDomNodes,2834,nodes,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,graphSelectMs,0.9,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,searchColdMs,2.1,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,searchWarmMs,0.1,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,routeTechNavBuildMs,0.4,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,A,knowledgeSeedOk,True,value,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,stats,"{""explicitEdges"": 1224, ""graphNodes"": 1500, ""isolated"": 699, ""papers"": 1000, ""posts"": 300, ""seriesEdges"": 300}",json,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,loadMs,544,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,lcpMs,164,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,fcpMs,92,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,tbtMs,0,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,homeDomNodes,6314,nodes,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,homeRenderMs,0.5,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,graphModelMs,144,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,graphDomNodes,9078,nodes,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,graphSelectMs,0.9,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,searchColdMs,6,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,searchWarmMs,0.3,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,routeTechNavBuildMs,1,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,B,knowledgeSeedOk,True,value,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,stats,"{""explicitEdges"": 2046, ""graphNodes"": 3000, ""isolated"": 1648, ""papers"": 2000, ""posts"": 500, ""seriesEdges"": 500}",json,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,loadMs,554,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,lcpMs,180,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,fcpMs,100,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,tbtMs,7,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,homeDomNodes,10429,nodes,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,homeRenderMs,0.8,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,graphModelMs,403,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,graphDomNodes,17122,nodes,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,graphSelectMs,0.9,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,searchColdMs,10.4,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,searchWarmMs,0.5,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,routeTechNavBuildMs,1.8,ms,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+m4b2-scalability,C,knowledgeSeedOk,True,value,docs/maintenance/m4b2-runtime/scalability-optimized.json,
+sw-cache,warmHome,optionalTotal,30,assets,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,warmHome,warmPresent,30,assets,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,warmHome,warmWaitMs,1053,ms,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,warmHome,cacheEntries,45,entries,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,warmHome,cacheBytes,2531522,B,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterPost,cacheEntries,50,entries,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterPost,cacheBytes,2645913,B,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterTech,cacheEntries,50,entries,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterTech,cacheBytes,2645913,B,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterGraph,cacheEntries,50,entries,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterGraph,cacheBytes,2645913,B,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterLab,cacheEntries,50,entries,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,
+sw-cache,afterLab,cacheBytes,2645913,B,docs/maintenance/m4b1-initial-load/cache-footprint-optimized.json,

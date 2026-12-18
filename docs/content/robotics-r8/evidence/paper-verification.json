@@ -1,0 +1,994 @@
+{
+  "pub-jardine-cbm-review-2006": {
+    "id": "pub-jardine-cbm-review-2006",
+    "doi": "10.1016/j.ymssp.2005.09.012",
+    "category": "PHM与状态监测体系",
+    "crossref": {
+      "title": "A review on machinery diagnostics and prognostics implementing condition-based maintenance",
+      "authors": [
+        "Andrew K.S. Jardine",
+        "Daming Lin",
+        "Dragan Banjevic"
+      ],
+      "year": 2006,
+      "date": [
+        [
+          2006,
+          10
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "20",
+      "issue": "7",
+      "page": "1483-1510",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A review on machinery diagnostics and prognostics implementing condition-based maintenance",
+      "year": 2005,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-heng-rotating-prognostics-2009": {
+    "id": "pub-heng-rotating-prognostics-2009",
+    "doi": "10.1016/j.ymssp.2008.06.009",
+    "category": "PHM与状态监测体系",
+    "crossref": {
+      "title": "Rotating machinery prognostics: State of the art, challenges and opportunities",
+      "authors": [
+        "Aiwina Heng",
+        "Sheng Zhang",
+        "Andy C.C. Tan",
+        "Joseph Mathew"
+      ],
+      "year": 2009,
+      "date": [
+        [
+          2009,
+          4
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "23",
+      "issue": "3",
+      "page": "724-739",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Rotating machinery prognostics: State of the art, challenges and opportunities",
+      "year": 2008,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-susto-ml-pdm-2015": {
+    "id": "pub-susto-ml-pdm-2015",
+    "doi": "10.1109/TII.2014.2349359",
+    "category": "PHM与状态监测体系",
+    "crossref": {
+      "title": "Machine Learning for Predictive Maintenance: A Multiple Classifier Approach",
+      "authors": [
+        "Gian Antonio Susto",
+        "Andrea Schirru",
+        "Simone Pampuri",
+        "Sean McLoone",
+        "Alessandro Beghi"
+      ],
+      "year": 2015,
+      "date": [
+        [
+          2015,
+          6
+        ]
+      ],
+      "container": "IEEE Transactions on Industrial Informatics",
+      "volume": "11",
+      "issue": "3",
+      "page": "812-820",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "Machine Learning for Predictive Maintenance: A Multiple Classifier Approach",
+      "year": 2014,
+      "abstract": "In this paper, a multiple classifier machine learning (ML) methodology for predictive maintenance (PdM) is presented. PdM is a prominent strategy for dealing with maintenance issues given the increasing need to minimize downtime and associated costs. One of the challenges with PdM is generating the so-called “health factors,” or quantitative indicators, of the status of a system associated with a given maintenance issue, and determining their relationship to operating costs and failure risk. The proposed PdM methodology allows dynamical decision rules to be adopted for maintenance management, and can be used with high-dimensional and censored data problems. This is achieved by training multiple classification modules with different prediction horizons to provide different performance tradeoffs in terms of frequency of unexpected breaks and unexploited lifetime, and then employing this information in an operating cost-based maintenance decision system to minimize expected costs. The effectiveness of the methodology is demonstrated using a simulated example and a benchmark semiconductor manufacturing maintenance problem.",
+      "open_access": "https://pure.qub.ac.uk/en/publications/d163fd27-cc41-4d1a-806b-3e2db0164bfc"
+    }
+  },
+  "pub-multimodel-pdm-survey-2020": {
+    "id": "pub-multimodel-pdm-survey-2020",
+    "doi": "10.1016/j.jmsy.2020.07.008",
+    "category": "PHM与状态监测体系",
+    "crossref": {
+      "title": "Towards multi-model approaches to predictive maintenance: A systematic literature survey on diagnostics and prognostics",
+      "authors": [
+        "Juan José Montero Jimenez",
+        "Sébastien Schwartz",
+        "Rob Vingerhoeds",
+        "Bernard Grabot",
+        "Michel Salaün"
+      ],
+      "year": 2020,
+      "date": [
+        [
+          2020,
+          7
+        ]
+      ],
+      "container": "Journal of Manufacturing Systems",
+      "volume": "56",
+      "issue": "",
+      "page": "539-557",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Towards multi-model approaches to predictive maintenance: A systematic literature survey on diagnostics and prognostics",
+      "year": 2020,
+      "abstract": "",
+      "open_access": "https://www.sciencedirect.com/science/article/am/pii/S0278612520301187"
+    }
+  },
+  "pub-randall-antoni-bearing-tutorial-2011": {
+    "id": "pub-randall-antoni-bearing-tutorial-2011",
+    "doi": "10.1016/j.ymssp.2010.07.017",
+    "category": "振动分析与信号处理",
+    "crossref": {
+      "title": "Rolling element bearing diagnostics—A tutorial",
+      "authors": [
+        "Robert B. Randall",
+        "Jérôme Antoni"
+      ],
+      "year": 2011,
+      "date": [
+        [
+          2011,
+          2
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "25",
+      "issue": "2",
+      "page": "485-520",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Rolling element bearing diagnostics—A tutorial",
+      "year": 2010,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-smith-randall-cwru-benchmark-2015": {
+    "id": "pub-smith-randall-cwru-benchmark-2015",
+    "doi": "10.1016/j.ymssp.2015.04.021",
+    "category": "振动分析与信号处理",
+    "crossref": {
+      "title": "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study",
+      "authors": [
+        "Wade A. Smith",
+        "Robert B. Randall"
+      ],
+      "year": 2015,
+      "date": [
+        [
+          2015,
+          12
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "64-65",
+      "issue": "",
+      "page": "100-131",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study",
+      "year": 2015,
+      "abstract": "",
+      "open_access": "http://handle.unsw.edu.au/1959.4/unsworks_37602"
+    }
+  },
+  "pub-antoni-spectral-kurtosis-2006": {
+    "id": "pub-antoni-spectral-kurtosis-2006",
+    "doi": "10.1016/j.ymssp.2004.09.001",
+    "category": "振动分析与信号处理",
+    "crossref": {
+      "title": "The spectral kurtosis: a useful tool for characterising non-stationary signals",
+      "authors": [
+        "Jérôme Antoni"
+      ],
+      "year": 2006,
+      "date": [
+        [
+          2006,
+          2
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "20",
+      "issue": "2",
+      "page": "282-307",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "The spectral kurtosis: a useful tool for characterising non-stationary signals",
+      "year": 2004,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-antoni-cyclic-spectral-2007": {
+    "id": "pub-antoni-cyclic-spectral-2007",
+    "doi": "10.1016/j.ymssp.2006.08.007",
+    "category": "振动分析与信号处理",
+    "crossref": {
+      "title": "Cyclic spectral analysis in practice",
+      "authors": [
+        "Jérôme Antoni"
+      ],
+      "year": 2007,
+      "date": [
+        [
+          2007,
+          2
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "21",
+      "issue": "2",
+      "page": "597-630",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Cyclic spectral analysis in practice",
+      "year": 2006,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-fyfe-munck-order-tracking-1997": {
+    "id": "pub-fyfe-munck-order-tracking-1997",
+    "doi": "10.1006/mssp.1996.0056",
+    "category": "振动分析与信号处理",
+    "crossref": {
+      "title": "ANALYSIS OF COMPUTED ORDER TRACKING",
+      "authors": [
+        "K.R. Fyfe",
+        "E.D.S. Munck"
+      ],
+      "year": 1997,
+      "date": [
+        [
+          1997,
+          3
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "11",
+      "issue": "2",
+      "page": "187-205",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "ANALYSIS OF COMPUTED ORDER TRACKING",
+      "year": 1997,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-widodo-svm-monitoring-2007": {
+    "id": "pub-widodo-svm-monitoring-2007",
+    "doi": "10.1016/j.ymssp.2006.12.007",
+    "category": "健康指数及多工况评估",
+    "crossref": {
+      "title": "Support vector machine in machine condition monitoring and fault diagnosis",
+      "authors": [
+        "Achmad Widodo",
+        "Bo-Suk Yang"
+      ],
+      "year": 2007,
+      "date": [
+        [
+          2007,
+          8
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "21",
+      "issue": "6",
+      "page": "2560-2574",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Support vector machine in machine condition monitoring and fault diagnosis",
+      "year": 2007,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-malhi-gao-pca-feature-2004": {
+    "id": "pub-malhi-gao-pca-feature-2004",
+    "doi": "10.1109/TIM.2004.834070",
+    "category": "健康指数及多工况评估",
+    "crossref": {
+      "title": "PCA-Based Feature Selection Scheme for Machine Defect Classification",
+      "authors": [
+        "A. Malhi",
+        "R.X. Gao"
+      ],
+      "year": 2004,
+      "date": [
+        [
+          2004,
+          12
+        ]
+      ],
+      "container": "IEEE Transactions on Instrumentation and Measurement",
+      "volume": "53",
+      "issue": "6",
+      "page": "1517-1525",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "PCA-Based Feature Selection Scheme for Machine Defect Classification",
+      "year": 2004,
+      "abstract": "The sensitivity of various features that are characteristic of a machine defect may vary considerably under different operating conditions. Hence it is critical to devise a systematic feature selection scheme that provides guidance on choosing the most representative features for defect classification. This paper presents a feature selection scheme based on the principal component analysis (PCA) method. The effectiveness of the scheme was verified experimentally on a bearing test bed, using both supervised and unsupervised defect classification approaches. The objective of the study was to identify the severity level of bearing defects, where no a priori knowledge on the defect conditions was available. The proposed scheme has shown to provide more accurate defect classification with fewer feature inputs than using all features initially considered relevant. The result confirms its utility as an effective tool for machine health assessment.",
+      "open_access": null
+    }
+  },
+  "pub-qiu-wavelet-bearing-prognostics-2006": {
+    "id": "pub-qiu-wavelet-bearing-prognostics-2006",
+    "doi": "10.1016/j.jsv.2005.03.007",
+    "category": "健康指数及多工况评估",
+    "crossref": {
+      "title": "Wavelet filter-based weak signature detection method and its application on rolling element bearing prognostics",
+      "authors": [
+        "Hai Qiu",
+        "Jay Lee",
+        "Jing Lin",
+        "Gang Yu"
+      ],
+      "year": 2006,
+      "date": [
+        [
+          2006,
+          2
+        ]
+      ],
+      "container": "Journal of Sound and Vibration",
+      "volume": "289",
+      "issue": "4-5",
+      "page": "1066-1090",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Wavelet filter-based weak signature detection method and its application on rolling element bearing prognostics",
+      "year": 2005,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-gebraeel-vibration-rul-2004": {
+    "id": "pub-gebraeel-vibration-rul-2004",
+    "doi": "10.1109/TIE.2004.824875",
+    "category": "健康指数及多工况评估",
+    "crossref": {
+      "title": "Residual Life Predictions From Vibration-Based Degradation Signals: A Neural Network Approach",
+      "authors": [
+        "N. Gebraeel",
+        "M. Lawley",
+        "R. Liu",
+        "V. Parmeshwaran"
+      ],
+      "year": 2004,
+      "date": [
+        [
+          2004,
+          6
+        ]
+      ],
+      "container": "IEEE Transactions on Industrial Electronics",
+      "volume": "51",
+      "issue": "3",
+      "page": "694-700",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "Residual Life Predictions From Vibration-Based Degradation Signals: A Neural Network Approach",
+      "year": 2004,
+      "abstract": "Maintenance of mechanical and rotational equipment often includes bearing inspection and/or replacement. Thus, it is important to identify current as well as future conditions of bearings to avoid unexpected failure. Most published research in this area is focused on diagnosing bearing faults. In contrast, this paper develops neural-network-based models for predicting bearing failures. An experimental setup is developed to perform accelerated bearing tests where vibration information is collected from a number of bearings that are run until failure. This information is then used to train neural network models on predicting bearing operating times. Vibration data from a set of validation bearings are then applied to these network models. Resulting predictions are then used to estimate the bearing failure time. These predictions are then compared with the actual lives of the validation bearings and errors are computed to evaluate the effectiveness of each model. For the best model, we find that 64% of predictions are within 10% of actual bearing life, while 92% of predictions are within 20% of the actual life.",
+      "open_access": null
+    }
+  },
+  "pub-generalized-health-indicator-2021": {
+    "id": "pub-generalized-health-indicator-2021",
+    "doi": "10.1016/j.measurement.2021.109165",
+    "category": "健康指数及多工况评估",
+    "crossref": {
+      "title": "A generalized health indicator for performance degradation assessment of rolling element bearings based on graph spectrum reconstruction and spectrum characterization",
+      "authors": [
+        "Xin Wang",
+        "Lingli Cui",
+        "Huaqing Wang",
+        "Hong Jiang"
+      ],
+      "year": 2021,
+      "date": [
+        [
+          2021,
+          5
+        ]
+      ],
+      "container": "Measurement",
+      "volume": "176",
+      "issue": "",
+      "page": "109165",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A generalized health indicator for performance degradation assessment of rolling element bearings based on graph spectrum reconstruction and spectrum characterization",
+      "year": 2021,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-willsky-failure-detection-survey-1976": {
+    "id": "pub-willsky-failure-detection-survey-1976",
+    "doi": "10.1016/0005-1098(76)90041-8",
+    "category": "异常检测与故障诊断",
+    "crossref": {
+      "title": "A survey of design methods for failure detection in dynamic systems",
+      "authors": [
+        "Alan S. Willsky"
+      ],
+      "year": 1976,
+      "date": [
+        [
+          1976,
+          11
+        ]
+      ],
+      "container": "Automatica",
+      "volume": "12",
+      "issue": "6",
+      "page": "601-611",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A survey of design methods for failure detection in dynamic systems",
+      "year": 1976,
+      "abstract": "",
+      "open_access": "https://ntrs.nasa.gov/api/citations/19760004259/downloads/19760004259.pdf"
+    }
+  },
+  "pub-zhao-dl-diagnosis-benchmark-2020": {
+    "id": "pub-zhao-dl-diagnosis-benchmark-2020",
+    "doi": "10.1016/j.isatra.2020.08.010",
+    "category": "异常检测与故障诊断",
+    "crossref": {
+      "title": "Deep learning algorithms for rotating machinery intelligent diagnosis: An open source benchmark study",
+      "authors": [
+        "Zhibin Zhao",
+        "Tianfu Li",
+        "Jingyao Wu",
+        "Chuang Sun",
+        "Shibin Wang",
+        "Ruqiang Yan",
+        "Xuefeng Chen"
+      ],
+      "year": 2020,
+      "date": [
+        [
+          2020,
+          12
+        ]
+      ],
+      "container": "ISA Transactions",
+      "volume": "107",
+      "issue": "",
+      "page": "224-255",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Deep learning algorithms for rotating machinery intelligent diagnosis: An open source benchmark study",
+      "year": 2020,
+      "abstract": "",
+      "open_access": "https://arxiv.org/pdf/2003.03315"
+    }
+  },
+  "pub-shao-deep-transfer-diagnosis-2019": {
+    "id": "pub-shao-deep-transfer-diagnosis-2019",
+    "doi": "10.1109/TII.2018.2864759",
+    "category": "异常检测与故障诊断",
+    "crossref": {
+      "title": "Highly Accurate Machine Fault Diagnosis Using Deep Transfer Learning",
+      "authors": [
+        "Siyu Shao",
+        "Stephen McAleer",
+        "Ruqiang Yan",
+        "Pierre Baldi"
+      ],
+      "year": 2019,
+      "date": [
+        [
+          2019,
+          4
+        ]
+      ],
+      "container": "IEEE Transactions on Industrial Informatics",
+      "volume": "15",
+      "issue": "4",
+      "page": "2446-2455",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "Highly Accurate Machine Fault Diagnosis Using Deep Transfer Learning",
+      "year": 2018,
+      "abstract": "We develop a novel deep learning framework to achieve highly accurate machine fault diagnosis using transfer learning to enable and accelerate the training of deep neural network. Compared with existing methods, the proposed method is faster to train and more accurate. First, original sensor data are converted to images by conducting a Wavelet transformation to obtain time-frequency distributions. Next, a pretrained network is used to extract lower level features. The labeled time-frequency images are then used to fine-tune the higher levels of the neural network architecture. This paper creates a machine fault diagnosis pipeline and experiments are carried out to verify the effectiveness and generalization of the pipeline on three main mechanical datasets including induction motors, gearboxes, and bearings with sizes of 6000, 9000, and 5000 time series samples, respectively. We achieve state-of-the-art results on each dataset, with most datasets showing test accuracy near 100%, and in the gearbox dataset, we achieve significant improvement from 94.8% to 99.64%. We created a repository including these datasets located at mlmechanics.ics.uci.edu.",
+      "open_access": null
+    }
+  },
+  "pub-lei-ml-diagnosis-roadmap-2020": {
+    "id": "pub-lei-ml-diagnosis-roadmap-2020",
+    "doi": "10.1016/j.ymssp.2019.106587",
+    "category": "异常检测与故障诊断",
+    "crossref": {
+      "title": "Applications of machine learning to machine fault diagnosis: A review and roadmap",
+      "authors": [
+        "Yaguo Lei",
+        "Bin Yang",
+        "Xinwei Jiang",
+        "Feng Jia",
+        "Naipeng Li",
+        "Asoke K. Nandi"
+      ],
+      "year": 2020,
+      "date": [
+        [
+          2020,
+          4
+        ]
+      ],
+      "container": "Mechanical Systems and Signal Processing",
+      "volume": "138",
+      "issue": "",
+      "page": "106587",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Applications of machine learning to machine fault diagnosis: A review and roadmap",
+      "year": 2020,
+      "abstract": "",
+      "open_access": "http://bura.brunel.ac.uk/bitstream/2438/20040/1/FullText.pdf"
+    }
+  },
+  "pub-si-rul-statistical-review-2011": {
+    "id": "pub-si-rul-statistical-review-2011",
+    "doi": "10.1016/j.ejor.2010.11.018",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "Remaining useful life estimation – A review on the statistical data driven approaches",
+      "authors": [
+        "Xiao-Sheng Si",
+        "Wenbin Wang",
+        "Chang-Hua Hu",
+        "Dong-Hua Zhou"
+      ],
+      "year": 2011,
+      "date": [
+        [
+          2011,
+          8
+        ]
+      ],
+      "container": "European Journal of Operational Research",
+      "volume": "213",
+      "issue": "1",
+      "page": "1-14",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Remaining useful life estimation – A review on the statistical data driven approaches",
+      "year": 2010,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-vannoortwijk-gamma-maintenance-2009": {
+    "id": "pub-vannoortwijk-gamma-maintenance-2009",
+    "doi": "10.1016/j.ress.2007.03.019",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "A survey of the application of gamma processes in maintenance",
+      "authors": [
+        "J.M. van Noortwijk"
+      ],
+      "year": 2009,
+      "date": [
+        [
+          2009,
+          1
+        ]
+      ],
+      "container": "Reliability Engineering &amp; System Safety",
+      "volume": "94",
+      "issue": "1",
+      "page": "2-21",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A survey of the application of gamma processes in maintenance",
+      "year": 2007,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-singleton-ekf-rul-2015": {
+    "id": "pub-singleton-ekf-rul-2015",
+    "doi": "10.1109/TIE.2014.2336616",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "Extended Kalman Filtering for Remaining-Useful-Life Estimation of Bearings",
+      "authors": [
+        "Rodney K. Singleton",
+        "Elias G. Strangas",
+        "Selin Aviyente"
+      ],
+      "year": 2015,
+      "date": [
+        [
+          2015,
+          3
+        ]
+      ],
+      "container": "IEEE Transactions on Industrial Electronics",
+      "volume": "62",
+      "issue": "3",
+      "page": "1781-1790",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "Extended Kalman Filtering for Remaining-Useful-Life Estimation of Bearings",
+      "year": 2014,
+      "abstract": "Condition-based maintenance, which includes both diagnosis and prognosis of faults, is a topic of growing interest for improving the reliability of electrical drives. Bearings constitute a large portion of failures in rotational machines. Although many techniques have been successfully applied for bearing fault diagnosis, prognosis of faults, particularly predicting the remaining useful life (RUL) of bearings, is a remaining challenge. The main reasons for this are a lack of accurate physical degradation models and limited labeled training data. In this paper, we introduce a data-driven methodology, which relies on both time and time-frequency domain features to track the evolution of bearing faults. Once features are extracted, an analytical function that best approximates the evolution of the fault is determined and used to learn the parameters of an extended Kalman filter (KF). The learned extended KF is applied to testing data to predict the RUL of bearing faults under different operating conditions. The performance of the proposed method is evaluated on PRONOSTIA experimental testbed data.",
+      "open_access": null
+    }
+  },
+  "pub-orchard-particle-filter-prognosis-2009": {
+    "id": "pub-orchard-particle-filter-prognosis-2009",
+    "doi": "10.1177/0142331208092026",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "A particle-filtering approach for on-line fault diagnosis and failure prognosis",
+      "authors": [
+        "Marcos E. Orchard",
+        "George J. Vachtsevanos"
+      ],
+      "year": 2009,
+      "date": [
+        [
+          2009,
+          6
+        ]
+      ],
+      "container": "Transactions of the Institute of Measurement and Control",
+      "volume": "31",
+      "issue": "3-4",
+      "page": "221-246",
+      "type": "journal-article",
+      "abstract": "<jats:p>This paper introduces an on-line particle-filtering (PF)-based framework for fault diagnosis and failure prognosis in non-linear, non-Gaussian systems. This framework considers the implementation of two autonomous modules. A fault detection and identification (FDI) module uses a hybrid state-space model of the plant and a PF algorithm to estimate the state probability density function (pdf) of the system and calculates the probability of a fault condition in real-time. Once the anomalous condition is detected, the available state pdf estimates are used as initial conditions in prognostic routines. The failure prognostic module, on the other hand, predicts the evolution in time of the fault indicator and computes the pdf of the remaining useful life (RUL) of the faulty subsystem, using a non-linear state-space model (with unknown time-varying parameters) and a PF algorithm that updates the current state estimate. The outcome of the prognosis module provides information about the precision and accuracy of long-term predictions, RUL expectations and 95% confidence intervals for the condition under study. Data from a seeded fault test for a UH-60 planetary gear plate are used to validate the proposed approach.</jats:p>",
+      "publisher": "SAGE Publications"
+    },
+    "openalex": {
+      "title": "A particle-filtering approach for on-line fault diagnosis and failure prognosis",
+      "year": 2009,
+      "abstract": "This paper introduces an on-line particle-filtering (PF)-based framework for fault diagnosis and failure prognosis in non-linear, non-Gaussian systems. This framework considers the implementation of two autonomous modules. A fault detection and identification (FDI) module uses a hybrid state-space model of the plant and a PF algorithm to estimate the state probability density function (pdf) of the system and calculates the probability of a fault condition in real-time. Once the anomalous condition is detected, the available state pdf estimates are used as initial conditions in prognostic routines. The failure prognostic module, on the other hand, predicts the evolution in time of the fault indicator and computes the pdf of the remaining useful life (RUL) of the faulty subsystem, using a non-linear state-space model (with unknown time-varying parameters) and a PF algorithm that updates the current state estimate. The outcome of the prognosis module provides information about the precision and accuracy of long-term predictions, RUL expectations and 95% confidence intervals for the condition under study. Data from a seeded fault test for a UH-60 planetary gear plate are used to validate the proposed approach.",
+      "open_access": null
+    }
+  },
+  "pub-zheng-lstm-rul-2017": {
+    "id": "pub-zheng-lstm-rul-2017",
+    "doi": "10.1109/ICPHM.2017.7998311",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "Long Short-Term Memory Network for Remaining Useful Life estimation",
+      "authors": [
+        "Shuai Zheng",
+        "Kosta Ristovski",
+        "Ahmed Farahat",
+        "Chetan Gupta"
+      ],
+      "year": 2017,
+      "date": [
+        [
+          2017,
+          6
+        ]
+      ],
+      "container": "2017 IEEE International Conference on Prognostics and Health Management (ICPHM)",
+      "volume": "",
+      "issue": "",
+      "page": "88-95",
+      "type": "proceedings-article",
+      "abstract": "",
+      "publisher": "IEEE"
+    },
+    "openalex": {
+      "title": "Long Short-Term Memory Network for Remaining Useful Life estimation",
+      "year": 2017,
+      "abstract": "Remaining Useful Life (RUL) of a component or a system is defined as the length from the current time to the end of the useful life. Accurate RUL estimation plays a critical role in Prognostics and Health Management(PHM). Data driven approaches for RUL estimation use sensor data and operational data to estimate RUL. Traditional regression based approaches and recent Convolutional Neural Network (CNN) approach use features created from sliding windows to build models. However, sequence information is not fully considered in these approaches. Sequence learning models such as Hidden Markov Models (HMMs) and Recurrent Neural Networks (RNNs) have flaws when modeling sequence information. HMMs are limited to discrete hidden states and are known to have issues when modeling long-term dependencies in the data. RNNs also have issues with long-term dependencies. In this work, we propose a Long Short-Term Memory (LSTM) approach for RUL estimation, which can make full use of the sensor sequence information and expose hidden patterns within sensor data with multiple operating conditions, fault and degradation models. Extensive experiments using three widely adopted Prognostics and Health Management data sets show that LSTM for RUL estimation significantly outperforms traditional approaches for RUL estimation as well as Convolutional Neural Network (CNN).",
+      "open_access": null
+    }
+  },
+  "pub-li-deep-cnn-rul-2018": {
+    "id": "pub-li-deep-cnn-rul-2018",
+    "doi": "10.1016/j.ress.2017.11.021",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "Remaining useful life estimation in prognostics using deep convolution neural networks",
+      "authors": [
+        "Xiang Li",
+        "Qian Ding",
+        "Jian-Qiao Sun"
+      ],
+      "year": 2018,
+      "date": [
+        [
+          2018,
+          4
+        ]
+      ],
+      "container": "Reliability Engineering &amp; System Safety",
+      "volume": "172",
+      "issue": "",
+      "page": "1-11",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "Remaining useful life estimation in prognostics using deep convolution neural networks",
+      "year": 2017,
+      "abstract": "",
+      "open_access": "https://www.sciencedirect.com/science/article/am/pii/S0951832017307779"
+    }
+  },
+  "pub-si-nonlinear-diffusion-rul-2012": {
+    "id": "pub-si-nonlinear-diffusion-rul-2012",
+    "doi": "10.1109/TR.2011.2182221",
+    "category": "退化建模与寿命预测",
+    "crossref": {
+      "title": "Remaining Useful Life Estimation Based on a Nonlinear Diffusion Degradation Process",
+      "authors": [
+        "Xiao-Sheng Si",
+        "Wenbin Wang",
+        "Chang-Hua Hu",
+        "Dong-Hua Zhou",
+        "Michael G. Pecht"
+      ],
+      "year": 2012,
+      "date": [
+        [
+          2012,
+          3
+        ]
+      ],
+      "container": "IEEE Transactions on Reliability",
+      "volume": "61",
+      "issue": "1",
+      "page": "50-67",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "Remaining Useful Life Estimation Based on a Nonlinear Diffusion Degradation Process",
+      "year": 2012,
+      "abstract": "Remaining useful life estimation is central to the prognostics and health management of systems, particularly for safety-critical systems, and systems that are very expensive. We present a non-linear model to estimate the remaining useful life of a system based on monitored degradation signals. A diffusion process with a nonlinear drift coefficient with a constant threshold was transformed to a linear model with a variable threshold to characterize the dynamics and nonlinearity of the degradation process. This new diffusion process contrasts sharply with existing models that use a linear drift, and also with models that use a linear drift based on transformed data that were originally nonlinear. Both existing models are based on a constant threshold. To estimate the remaining useful life, an analytical approximation to the distribution of the first hitting time of the diffusion process crossing a threshold level is obtained in a closed form by a time-space transformation under a mild assumption. The unknown parameters in the established model are estimated using the maximum likelihood estimation approach, and goodness of fit measures are applied. The usefulness of the proposed model is demonstrated by several real-world examples. The results reveal that considering nonlinearity in the degradation process can significantly improve the accuracy of remaining useful life estimation.",
+      "open_access": null
+    }
+  },
+  "pub-mccall-maintenance-survey-1965": {
+    "id": "pub-mccall-maintenance-survey-1965",
+    "doi": "10.1287/mnsc.11.5.493",
+    "category": "预测性维护与决策优化",
+    "crossref": {
+      "title": "Maintenance Policies for Stochastically Failing Equipment: A Survey",
+      "authors": [
+        "John J. McCall"
+      ],
+      "year": 1965,
+      "date": [
+        [
+          1965,
+          3
+        ]
+      ],
+      "container": "Management Science",
+      "volume": "11",
+      "issue": "5",
+      "page": "493-524",
+      "type": "journal-article",
+      "abstract": "<jats:p> This paper is a survey of scheduling policies for stochastically failing equipment. The development of these policies has relied on a variety of mathematical techniques. This reliance together with the diversity of the applications has sometimes obscured the underlying structure that is common to all these policies. The primary purpose of this survey is to identify this common structure and thereby clarify the relationships existing among the various maintenance policies. With this clarification in mind, it is hoped that the survey will provide a convenient introduction to the problems of scheduling maintenance for equipment subject to stochastic failure. </jats:p><jats:p> The second purpose of the paper is to identify both the boundary separating scheduling problems that have been solved from interesting scheduling problems awaiting solution and the boundary separating theoretical solutions already available from applications of these solutions to practical problems. The progress of future theoretical and applied research in this field will be affected by the present positions of these boundaries. Even a crude measurement of these positions should enable us to predict the direction of future research. </jats:p>",
+      "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)"
+    },
+    "openalex": {
+      "title": "Maintenance Policies for Stochastically Failing Equipment: A Survey",
+      "year": 1965,
+      "abstract": "This paper is a survey of scheduling policies for stochastically failing equipment. The development of these policies has relied on a variety of mathematical techniques. This reliance together with the diversity of the applications has sometimes obscured the underlying structure that is common to all these policies. The primary purpose of this survey is to identify this common structure and thereby clarify the relationships existing among the various maintenance policies. With this clarification in mind, it is hoped that the survey will provide a convenient introduction to the problems of scheduling maintenance for equipment subject to stochastic failure. The second purpose of the paper is to identify both the boundary separating scheduling problems that have been solved from interesting scheduling problems awaiting solution and the boundary separating theoretical solutions already available from applications of these solutions to practical problems. The progress of future theoretical and applied research in this field will be affected by the present positions of these boundaries. Even a crude measurement of these positions should enable us to predict the direction of future research.",
+      "open_access": null
+    }
+  },
+  "pub-cho-parlar-multiunit-maintenance-1991": {
+    "id": "pub-cho-parlar-multiunit-maintenance-1991",
+    "doi": "10.1016/0377-2217(91)90141-H",
+    "category": "预测性维护与决策优化",
+    "crossref": {
+      "title": "A survey of maintenance models for multi-unit systems",
+      "authors": [
+        "Danny I. Cho",
+        "Mahmut Parlar"
+      ],
+      "year": 1991,
+      "date": [
+        [
+          1991,
+          3
+        ]
+      ],
+      "container": "European Journal of Operational Research",
+      "volume": "51",
+      "issue": "1",
+      "page": "1-23",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A survey of maintenance models for multi-unit systems",
+      "year": 1991,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-alaswad-xiang-cbm-review-2017": {
+    "id": "pub-alaswad-xiang-cbm-review-2017",
+    "doi": "10.1016/j.ress.2016.08.009",
+    "category": "预测性维护与决策优化",
+    "crossref": {
+      "title": "A review on condition-based maintenance optimization models for stochastically deteriorating system",
+      "authors": [
+        "Suzan Alaswad",
+        "Yisha Xiang"
+      ],
+      "year": 2017,
+      "date": [
+        [
+          2017,
+          1
+        ]
+      ],
+      "container": "Reliability Engineering &amp; System Safety",
+      "volume": "157",
+      "issue": "",
+      "page": "54-63",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A review on condition-based maintenance optimization models for stochastically deteriorating system",
+      "year": 2016,
+      "abstract": "",
+      "open_access": null
+    }
+  },
+  "pub-dejonge-scarf-maintenance-review-2020": {
+    "id": "pub-dejonge-scarf-maintenance-review-2020",
+    "doi": "10.1016/j.ejor.2019.09.047",
+    "category": "预测性维护与决策优化",
+    "crossref": {
+      "title": "A review on maintenance optimization",
+      "authors": [
+        "Bram de Jonge",
+        "Philip A. Scarf"
+      ],
+      "year": 2020,
+      "date": [
+        [
+          2020,
+          9
+        ]
+      ],
+      "container": "European Journal of Operational Research",
+      "volume": "285",
+      "issue": "3",
+      "page": "805-824",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Elsevier BV"
+    },
+    "openalex": {
+      "title": "A review on maintenance optimization",
+      "year": 2019,
+      "abstract": "",
+      "open_access": "https://research.rug.nl/en/publications/625cfe6d-2073-48fc-95bc-a6af52ad8c3d"
+    }
+  },
+  "pub-wen-cnn-fault-diagnosis-2018": {
+    "id": "pub-wen-cnn-fault-diagnosis-2018",
+    "doi": "10.1109/TIE.2017.2774777",
+    "category": "异常检测与故障诊断",
+    "crossref": {
+      "title": "A New Convolutional Neural Network-Based Data-Driven Fault Diagnosis Method",
+      "authors": [
+        "Long Wen",
+        "Xinyu Li",
+        "Liang Gao",
+        "Yuyan Zhang"
+      ],
+      "year": 2018,
+      "date": [
+        [
+          2018,
+          7
+        ]
+      ],
+      "container": "IEEE Transactions on Industrial Electronics",
+      "volume": "65",
+      "issue": "7",
+      "page": "5990-5998",
+      "type": "journal-article",
+      "abstract": "",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+    },
+    "openalex": {
+      "title": "A New Convolutional Neural Network-Based Data-Driven Fault Diagnosis Method",
+      "year": 2017,
+      "abstract": "Fault diagnosis is vital in manufacturing system, since early detections on the emerging problem can save invaluable time and cost. With the development of smart manufacturing, the data-driven fault diagnosis becomes a hot topic. However, the traditional data-driven fault diagnosis methods rely on the features extracted by experts. The feature extraction process is an exhausted work and greatly impacts the final result. Deep learning (DL) provides an effective way to extract the features of raw data automatically. Convolutional neural network (CNN) is an effective DL method. In this study, a new CNN based on LeNet-5 is proposed for fault diagnosis. Through a conversion method converting signals into two-dimensional (2-D) images, the proposed method can extract the features of the converted 2-D images and eliminate the effect of handcrafted features. The proposed method which is tested on three famous datasets, including motor bearing dataset, self-priming centrifugal pump dataset, and axial piston hydraulic pump dataset, has achieved prediction accuracy of 99.79%, 99.481%, and 100%, respectively. The results have been compared with other DL and traditional methods, including adaptive deep CNN, sparse filter, deep belief network, and support vector machine. The comparisons show that the proposed CNN-based data-driven fault diagnosis method has achieved significant improvements.",
+      "open_access": null
+    }
+  }
+}

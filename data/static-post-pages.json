@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 102,
+  "total": 114,
   "posts": [
     {
       "id": "3d-reconstruction-dust3r-mast3r-vggt",
@@ -173,7 +173,26 @@
       "source": "data/posts/data-driven-control-local-gain-estimation.md",
       "sourceSha256": "5548a819dfe123b6b1036afc562576c223571fc0990b7134250d3a9890343c72",
       "metaSha256": "4c02538801eaca2b91f5155fe2859e2b1bcc0363084307ae70f6bc81db87f5dd",
-      "htmlSha256": "e5921e99f928231f125b81cbf4e4132aec8615eaa26a9c14aaa24b5a654a431a"
+      "htmlSha256": "c69fca4644cb2825e4ac8b24d5e00120f91d15415213cdea40f5e8881c08bc77"
+    },
+    {
+      "id": "data-driven-fault-diagnosis-deep-learning",
+      "rel": "posts/data-driven-fault-diagnosis-deep-learning.html",
+      "title": "数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障",
+      "date": "2026-12-17",
+      "tags": [
+        "深度学习",
+        "卷积神经网络",
+        "TCN",
+        "迁移学习",
+        "故障诊断",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/data-driven-fault-diagnosis-deep-learning.md",
+      "sourceSha256": "82f316ff8d50916a4534eb099bb7e7809b9bd9ac2f5b4179ea7c71c63771d827",
+      "metaSha256": "11a37a453d1a6665fb5885d0aa3d642bff873b70ae2fe43cfdc75fdeb2d33546",
+      "htmlSha256": "51fd6bcb4a260e120b035a2ba347a89acdd532f4fddc9880261e23c2c111aa65"
     },
     {
       "id": "deep-learning-in-slam",
@@ -274,6 +293,25 @@
       "htmlSha256": "12e98af51b37a627c234a237d5f87f68ad25eef155da686a7810845967a33e37"
     },
     {
+      "id": "equipment-degradation-modeling-stochastic-process",
+      "rel": "posts/equipment-degradation-modeling-stochastic-process.html",
+      "title": "设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间",
+      "date": "2026-12-17",
+      "tags": [
+        "退化建模",
+        "Wiener过程",
+        "Gamma过程",
+        "状态空间",
+        "粒子滤波",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/equipment-degradation-modeling-stochastic-process.md",
+      "sourceSha256": "08cb18a6a6604d0840f76188862d69a5a7c5726fb46beb58b108c6907551e4af",
+      "metaSha256": "d35ac70843239705e53890556c86b8bb71a99540c88b166d66c16cc50a249333",
+      "htmlSha256": "ddb0a6f9a9be2a90c87b3813a54c900f2cc4cb1e24356b84b3f2d1820a70e10f"
+    },
+    {
       "id": "equipment-health-fault-diagnosis-predictive-maintenance",
       "rel": "posts/equipment-health-fault-diagnosis-predictive-maintenance.html",
       "title": "设备健康管理、故障诊断与预测性维护",
@@ -290,6 +328,25 @@
       "sourceSha256": "611a4d11d7d1fc4671e61b79a02b4d5a967bfceed6b04c3c0d4de473b93db06b",
       "metaSha256": "6ea7b146cb87fff67b9b81ba48c7f1c4b8bc9e1d7de41c7d0746adb3c93f6adb",
       "htmlSha256": "b6bd0f063893c6b93998c57688a1558142652294a5deb447d1fde8033a51a0b0"
+    },
+    {
+      "id": "equipment-health-index-construction-validation",
+      "rel": "posts/equipment-health-index-construction-validation.html",
+      "title": "设备健康指数构建、归一化及有效性评价",
+      "date": "2026-12-17",
+      "tags": [
+        "健康指数",
+        "归一化",
+        "有效性评价",
+        "阈值标定",
+        "基线更新",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/equipment-health-index-construction-validation.md",
+      "sourceSha256": "3d6901f5e28ddb69241e228c1abf86152352ffb503270dfdd274b409101e7fb8",
+      "metaSha256": "63f3a0dc1c0f247369ce108816496e6121c647c7750040d748a43105e3b13733",
+      "htmlSha256": "fcb798d187a9c7442fd0ea571b486138f15866deff4a445e4132b9142c4ede26"
     },
     {
       "id": "evaluating-vla-benchmarks-generalization-real-robot",
@@ -428,7 +485,7 @@
       "source": "data/posts/industrial-closed-loop-control-architecture-engineering.md",
       "sourceSha256": "59f548e8daab6a17cbc2ce32e01cf68e763d16b70e75c725a13102445da47771",
       "metaSha256": "8f81110974d7d95a8d3232b4df2630b88fc55aaddc1517f6778829bc0960602e",
-      "htmlSha256": "598b0540149f30e794f6e465926c13cda5d98631a41138e1c99b58b691d6931e"
+      "htmlSha256": "5675a8c9db9714b3cff3b6089062a8a09c7996f54fa3fd7650fb2ee0811e0fcb"
     },
     {
       "id": "industrial-digital-twin-discrete-event-simulation",
@@ -447,6 +504,25 @@
       "sourceSha256": "f24b55a6c36b00e4133b5e49d7dd79376fc4b36dca0408ac7534426be96142da",
       "metaSha256": "c535fe7e551877ec8907f38f9285979b13e0cd0552223c2c9ffa6af9e90eeada",
       "htmlSha256": "f33848f20bab8df044ae7fabadc90e8712e6750f22fcb7b61d9e88731f8ab64b"
+    },
+    {
+      "id": "industrial-equipment-health-management-architecture",
+      "rel": "posts/industrial-equipment-health-management-architecture.html",
+      "title": "工业设备健康管理系统架构：从状态监测到预测性维护",
+      "date": "2026-12-17",
+      "tags": [
+        "设备健康管理",
+        "PHM",
+        "状态监测",
+        "系统架构",
+        "预测性维护",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/industrial-equipment-health-management-architecture.md",
+      "sourceSha256": "2f7e2582b28c3b7b3c98cb435b7b247e7b1a2b772520f4d82902ddd185afbd16",
+      "metaSha256": "24231edbf2ee373e5a5f8f5f4610c1662d3eb02c811b26b64512e5d3452dae26",
+      "htmlSha256": "fd251f27a88806385202a4a2e002e5312aca52569725860c87718c8c00f27a1f"
     },
     {
       "id": "industrial-machine-vision-calibration-inspection",
@@ -483,7 +559,7 @@
       "source": "data/posts/industrial-mpc-multi-constraint-optimization.md",
       "sourceSha256": "2caed3df26e0ffabd8894505757a8b4c4597bd1252c8ec2247948d0a836e0e6e",
       "metaSha256": "030844e7ab7e97b77538d16c932b4d87b5fc9f0f67a44e807c832aec179cae26",
-      "htmlSha256": "765ba792d2ab76764d04cf949c1974478034278fe73475b6f7013f22e9bff0c0"
+      "htmlSha256": "ec643cc6b5e4548a7d235aa6b97554e3ae1c199d38354aa70db00c42d54e44d0"
     },
     {
       "id": "industrial-process-drift-detection-online-compensation",
@@ -521,7 +597,7 @@
       "source": "data/posts/industrial-process-system-identification-dynamic-modeling.md",
       "sourceSha256": "15007a86873d0a14e0e3e9e9c7d5e4e04263daa7d537f46292e7aefdb75762cc",
       "metaSha256": "0b249b77599bb51d82d2ceb473c7f0eac2df04c8e42aa66470712e3e5909ca93",
-      "htmlSha256": "e1ec1c5f8c1755e61a3688cb925031ad40f7508277c8513bb2dcfa24ca6265c7"
+      "htmlSha256": "17cdb281b4a640981b077097534cbb2147f786991b7fb141c54508ab688479c9"
     },
     {
       "id": "industrial-protocols-it-ot-convergence",
@@ -576,6 +652,25 @@
       "htmlSha256": "688cfe9360bb630a39526f9f3a0203a32bc5bfa5f47f06e2a7bd8c08b6850543"
     },
     {
+      "id": "industrial-time-series-anomaly-detection-unsupervised",
+      "rel": "posts/industrial-time-series-anomaly-detection-unsupervised.html",
+      "title": "工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器",
+      "date": "2026-12-17",
+      "tags": [
+        "异常检测",
+        "无监督学习",
+        "隔离森林",
+        "自编码器",
+        "PCA",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/industrial-time-series-anomaly-detection-unsupervised.md",
+      "sourceSha256": "c02eb5a16a1fcd564c2e325bd56c043a82e669fb072fa125248f149606b60bca",
+      "metaSha256": "fb08923a14f63b359ce4f5471f71dc796f18f6e10da6e268857864f29496fc7e",
+      "htmlSha256": "2a7a2603595e3322a37cedbf834f97c76148c41fcb7dfa924b92c341a4def7c6"
+    },
+    {
       "id": "iql-cql-offline-robot-rl",
       "rel": "posts/iql-cql-offline-robot-rl.html",
       "title": "IQL、CQL 与离线机器人强化学习",
@@ -608,7 +703,26 @@
       "source": "data/posts/iterative-learning-run-to-run-control.md",
       "sourceSha256": "53510db558522748528a21df58c7dc9acdfa21d588f0cffc58d2f5f817c5a4db",
       "metaSha256": "49f5059f2e4a678aa13808c04eb9aa456ed65c9cd911791399ccb8ef1e456316",
-      "htmlSha256": "23a02616ecb9d2bf7664b79a24ee8b65b5baf73467164456d472cdd153249b01"
+      "htmlSha256": "f98b29fe589609a3cd6ea4d40d897e64fec8df149ddee246cfea5bd5ebf4ffdd"
+    },
+    {
+      "id": "long-term-autonomous-equipment-health-management-case",
+      "rel": "posts/long-term-autonomous-equipment-health-management-case.html",
+      "title": "长期自主设备健康管理系统架构与综合案例",
+      "date": "2026-12-17",
+      "tags": [
+        "自主运维",
+        "长期运行",
+        "综合案例",
+        "系统架构",
+        "预测性维护",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/long-term-autonomous-equipment-health-management-case.md",
+      "sourceSha256": "bdc2abaae69534641f7d327ff0f8822c0ea17db35008572a5344ed7210691a1b",
+      "metaSha256": "ccefb57cee17e6ca17bafb36b62de1d976e0e172c845a2f67cb4077bcbf9fa4e",
+      "htmlSha256": "8760f27b74540df7ece36574164681e4de3a46d6d6b23695448a2b3a8257c7f9"
     },
     {
       "id": "long-term-autonomous-industrial-control-architecture",
@@ -627,7 +741,7 @@
       "source": "data/posts/long-term-autonomous-industrial-control-architecture.md",
       "sourceSha256": "72b40dc81d3eac691d826d98d237b0757d9cbafb3e6dfbdbe040582627d67c6b",
       "metaSha256": "1426c155e3164f45aae63dd149a24fabb46c1f9b7d30ef0e8cdfeae8eb9af5c8",
-      "htmlSha256": "05f52f7c8dc7eb524242158ccb1cfae64d92af09bbfa6e51823ea8406002fa5b"
+      "htmlSha256": "0aa0d078c23ab754de20a179995b638f1d4c0dbe5cab71981ab56ffcefa3a32e"
     },
     {
       "id": "lvi-sam-and-fast-livo2-tightly-coupled",
@@ -679,6 +793,44 @@
       "htmlSha256": "20c86cf4399bafae9d983f34a10da65418d7e406a48981d351261b64ae988469"
     },
     {
+      "id": "multi-condition-equipment-health-assessment-baseline",
+      "rel": "posts/multi-condition-equipment-health-assessment-baseline.html",
+      "title": "多工况设备健康评估与条件基线建模",
+      "date": "2026-12-17",
+      "tags": [
+        "多工况",
+        "条件基线",
+        "工况补偿",
+        "健康评估",
+        "外推诊断",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/multi-condition-equipment-health-assessment-baseline.md",
+      "sourceSha256": "3593a806d8ac0bdd0ce09aa175e553da6f07e5d7b9f198adcd19af555734f966",
+      "metaSha256": "4ab551b0ea04d2690cf7904944da0aa35951ee367727be7204f1b03582b24fda",
+      "htmlSha256": "e486ff720b274d6b050037b38e74b13e22674f40657e2722fb65d9e9a54577c6"
+    },
+    {
+      "id": "multi-sensor-condition-monitoring-health-features",
+      "rel": "posts/multi-sensor-condition-monitoring-health-features.html",
+      "title": "多传感器状态监测与健康特征工程：同步、缺失、泄漏与特征选择",
+      "date": "2026-12-17",
+      "tags": [
+        "多传感器",
+        "特征工程",
+        "状态监测",
+        "数据质量",
+        "数据泄漏",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/multi-sensor-condition-monitoring-health-features.md",
+      "sourceSha256": "8db59d3be142bce173e3f5a128436ad724e2e93ad4b486dfcb529fed1a9a8c1b",
+      "metaSha256": "b12145893f31c0b5c7469200ede071c3e7995a02b484b292b86f2caa85a9121b",
+      "htmlSha256": "5feb649f8a7b58056bb1948ee435b6673a57fb5d2f72d98c62329f2fcc7d0314"
+    },
+    {
       "id": "multivariable-decoupling-rga-control",
       "rel": "posts/multivariable-decoupling-rga-control.html",
       "title": "多变量耦合分析与解耦控制：RGA、配对与工程化折中",
@@ -696,7 +848,7 @@
       "source": "data/posts/multivariable-decoupling-rga-control.md",
       "sourceSha256": "4b988f1d85762a383343fd0f4ffcb8d5d2b4e4cfc66b28f1c68df263f783adb9",
       "metaSha256": "78a65ce25ce4edbdd6980c5097a277926912a615639d3a56f8cb2a12f79a21c0",
-      "htmlSha256": "6a5ee263d89454302a53d9038fc8ed0e7afacf47aa9ee7165eb25d6c4672dc99"
+      "htmlSha256": "4df8f6a35492649af3cd589faa883fab0e0dc5b505b2e9c52708d3ea97f49774"
     },
     {
       "id": "nav2-behavior-tree-navigation",
@@ -783,6 +935,25 @@
       "htmlSha256": "5ff51a9a3f88e982fb99aa0b58342e412db889763f61270ecccd42f51c231f18"
     },
     {
+      "id": "physics-residual-model-fault-diagnosis",
+      "rel": "posts/physics-residual-model-fault-diagnosis.html",
+      "title": "基于物理模型与残差分析的设备故障诊断",
+      "date": "2026-12-17",
+      "tags": [
+        "物理模型",
+        "残差分析",
+        "故障诊断",
+        "传感器偏置",
+        "可解释性",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/physics-residual-model-fault-diagnosis.md",
+      "sourceSha256": "f80c6e558c59974878aaab4723c5fc7979fd1c29bf7027caec9f8be2a8ebf216",
+      "metaSha256": "1101c109c89ec69afd4fe2bd5aa32e49308380c688430e2c91c3818fd3b916fe",
+      "htmlSha256": "2785d3617fe2b41d487fffdb043bcaef8f1731cca6bb995618d54e600910a4ce"
+    },
+    {
       "id": "pid-anti-windup-bumpless-transfer-engineering",
       "rel": "posts/pid-anti-windup-bumpless-transfer-engineering.html",
       "title": "PID 抗积分饱和、执行器约束与无扰切换的工程整定",
@@ -799,7 +970,7 @@
       "source": "data/posts/pid-anti-windup-bumpless-transfer-engineering.md",
       "sourceSha256": "615fa62687595928d6189585356e0a74bead70cde0e5f8f5b333e32351936817",
       "metaSha256": "141c5af506ea2ddc10db480066a30fe30afa4e7ddff9c2a3abd0b707e0021a77",
-      "htmlSha256": "0dae30ed1da5d8cff68e3440ac6b3f1e4bf5aefbb748ca62f345a0496c3a5307"
+      "htmlSha256": "dab2fd438376eae361c2ceaf431e8b85f8cff57decec242a767b9771a949faeb"
     },
     {
       "id": "planar-grasp-detection-ggcnn-grconvnet",
@@ -853,6 +1024,25 @@
       "htmlSha256": "73ad94a37debc745259e7c2c8194c2d41d40a5782b788ddb298858e46bbdbe64"
     },
     {
+      "id": "predictive-maintenance-decision-risk-cost",
+      "rel": "posts/predictive-maintenance-decision-risk-cost.html",
+      "title": "预测性维护决策、风险评估及成本优化",
+      "date": "2026-12-17",
+      "tags": [
+        "预测性维护",
+        "维护决策",
+        "成本优化",
+        "风险评估",
+        "人工复核",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/predictive-maintenance-decision-risk-cost.md",
+      "sourceSha256": "e310c676703a527a0ef6415743056a4ccaa591bf4ac81c9091da4ca5906fc4b4",
+      "metaSha256": "c26bf9031d610db9bb87266c109bbc23bed425711bbcd5098539314524d81094",
+      "htmlSha256": "bf8d0993a12f4468be7fdcd2e899a1120ede7722bebfa1f8b3bdcf01ce69256e"
+    },
+    {
       "id": "production-scheduling-resource-allocation",
       "rel": "posts/production-scheduling-resource-allocation.html",
       "title": "生产调度、资源分配与组合优化",
@@ -869,6 +1059,25 @@
       "sourceSha256": "d2938be050a4fc90668b06998a37e3f82a1a9b99045bed804c73036ffe5dadc0",
       "metaSha256": "a51d30ef3b943d9fa32fae1a29828d09463b10812f3583508d785c6b849270ff",
       "htmlSha256": "09af630e12cfcfe720ea0f2d3f211298646a90fc0e853b8bc8bab9c5bce282b6"
+    },
+    {
+      "id": "remaining-useful-life-prediction-uncertainty",
+      "rel": "posts/remaining-useful-life-prediction-uncertainty.html",
+      "title": "剩余使用寿命预测与不确定性量化：区间、删失与失效证据",
+      "date": "2026-12-17",
+      "tags": [
+        "RUL",
+        "不确定性量化",
+        "预测区间",
+        "删失数据",
+        "剩余寿命",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/remaining-useful-life-prediction-uncertainty.md",
+      "sourceSha256": "e1c07f96fab9a7aedeb2b681bd244c812780d6e5e563d37cf0fd645e75f80ab6",
+      "metaSha256": "adad378fd022bef60c8d2cf2ba484fc77d8815c60c4329bf3bc2b38adeea5861",
+      "htmlSha256": "36159a703b978199bc8c58316eb5da5fe740666059a3b3b6ea34e545da10179f"
     },
     {
       "id": "rgbd-pointcloud-open3d-processing",
@@ -1448,6 +1657,25 @@
       "htmlSha256": "87d2649752b0bf3ca3015d09fbf97567f9560df045d08e593824cc094370f808"
     },
     {
+      "id": "rotating-machinery-vibration-envelope-order-analysis",
+      "rel": "posts/rotating-machinery-vibration-envelope-order-analysis.html",
+      "title": "旋转机械振动分析、包络谱与阶次故障识别",
+      "date": "2026-12-17",
+      "tags": [
+        "振动分析",
+        "包络解调",
+        "阶次分析",
+        "频谱分析",
+        "旋转机械",
+        "设备健康评估"
+      ],
+      "series": "设备健康评估与预测性维护系列",
+      "source": "data/posts/rotating-machinery-vibration-envelope-order-analysis.md",
+      "sourceSha256": "c9e751b089db6cff700bce2d9fef8b13eeeeed5f0c225ef2b7223a2ba423603f",
+      "metaSha256": "11f747561d13aedef05a0978257d80a2bf6b5808321c55bee85718875d31de85",
+      "htmlSha256": "5517c4a7446c9399a9d4543039918979ba0eafa4cb84500be9589ead98973f71"
+    },
+    {
       "id": "safety-supervisory-control-fault-degradation",
       "rel": "posts/safety-supervisory-control-fault-degradation.html",
       "title": "安全约束、监督控制与故障降级：控制权交接与重启恢复",
@@ -1464,7 +1692,7 @@
       "source": "data/posts/safety-supervisory-control-fault-degradation.md",
       "sourceSha256": "0254e44da3b6b87b1b41b3f4f9d634ad9a6130714797da97fed735d519ce2a8f",
       "metaSha256": "edb3a3d2f0436a20b9942ee8e3dbf4d88bc8c8cb0827afac23f664aaebafee22",
-      "htmlSha256": "d5d08a6abb741317deb2b8bf2b9c1f5cadd2e49d374b0cb595c1fffdf3478f83"
+      "htmlSha256": "6647cf642f90f8006b60858842209de97612ae82fd49a2b95446f0be0677e0c8"
     },
     {
       "id": "segment-anything-sam-to-sam3",

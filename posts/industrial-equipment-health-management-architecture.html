@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。">
+  <title>工业设备健康管理系统架构：从状态监测到预测性维护 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-equipment-health-management-architecture.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业设备健康管理系统架构：从状态监测到预测性维护 · Eric's Notebook">
+  <meta property="og:description" content="区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-equipment-health-management-architecture.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业设备健康管理系统架构：从状态监测到预测性维护 · Eric's Notebook">
+  <meta name="twitter:description" content="区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业设备健康管理系统架构：从状态监测到预测性维护","description":"区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"设备健康管理, PHM, 状态监测, 系统架构, 预测性维护, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-equipment-health-management-architecture.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业设备健康管理系统架构：从状态监测到预测性维护</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E7%AE%A1%E7%90%86">设备健康管理</a><a class="tag" href="../#/tags/PHM">PHM</a><a class="tag" href="../#/tags/%E7%8A%B6%E6%80%81%E7%9B%91%E6%B5%8B">状态监测</a><a class="tag" href="../#/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">系统架构</a><a class="tag" href="../#/tags/%E9%A2%84%E6%B5%8B%E6%80%A7%E7%BB%B4%E6%8A%A4">预测性维护</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>设备健康管理（EHM）不是“接几路振动传感器 + 训练一个异常检测模型”的同义词。它是一条从测量、数据质量、状态评估、故障诊断、退化预测到维护执行的闭环链，最终需要输出可解释的设备健康度、异常证据与维护建议，而不是一个不可追溯的故障标签。链条上任何一段缺少契约，后面再复杂的模型也无法形成可审计的工程决策。本文给出面向工业现场的 EHM 分层架构，重点说明数据层、模型层与维护执行层之间必须划清的责任边界。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>典型适用场景包括：</p>
+<ul>
+<li>旋转机械、电机、泵、风机、压缩机等连续运行设备的状态监测与检修安排；</li>
+<li>多工况产线中，设备转速、负载与环境温度频繁变化，固定阈值频繁误报；</li>
+<li>已有 SCADA/PLC、振动监测和人工点检数据，但缺少统一健康视图与闭环处置；</li>
+<li>需要区分传感器故障、工况扰动、真实早期退化与突发机械异常。</li>
+</ul>
+<p>不适用的场景同样需要明确：</p>
+<ul>
+<li>设备失效机理完全未知、没有历史失效或维修记录，却要求输出绝对剩余寿命天数；</li>
+<li>传感器无安装规范、无校准记录，且没有数据质量标记；</li>
+<li>希望模型直接驱动停机或自动更换部件，绕过既有安全联锁和维修审批。</li>
+</ul>
+<p>本文讨论的是<strong>系统架构与职责划分</strong>；信号分析、健康指数、退化建模与维护决策分别由本系列后续专题展开，综合数值验证见《长期自主设备健康管理系统架构与综合案例》。</p>
+<h2>2. 分层架构与数据契约</h2>
+<p>推荐把 EHM 拆成五个逻辑层，每层有明确的输入、输出和失败模式：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>主要职责</th>
+<th>关键输出</th>
+<th>典型失败模式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>感知与边缘层</td>
+<td>采集振动、温度、转速、负载、电流、工艺量</td>
+<td>带时间戳和质量字的原始/特征流</td>
+<td>采样混叠、安装松动、时钟漂移、丢包</td>
+</tr>
+<tr>
+<td>数据治理层</td>
+<td>时间对齐、缺失标记、工况标签、传感器有效性检查</td>
+<td>可用于建模的宽表/时序片段</td>
+<td>前视泄漏、坏值覆盖、标签错位</td>
+</tr>
+<tr>
+<td>健康评估层</td>
+<td>工况补偿、健康指数（HI）、异常检测、故障诊断</td>
+<td>当前健康状态、证据与置信度</td>
+<td>工况误判为退化、传感器偏置误报</td>
+</tr>
+<tr>
+<td>预测与决策层</td>
+<td>退化状态估计、RUL 分布、风险与维护成本优化</td>
+<td>RUL 区间、维护窗口建议</td>
+<td>无失效证据外推、相关性冒充因果</td>
+</tr>
+<tr>
+<td>监督与执行层</td>
+<td>人工复核、工单、维修确认、状态重置与审计</td>
+<td>已批准维护动作与闭环记录</td>
+<td>未确认维修即重置基线、权限越界</td>
+</tr>
+</tbody></table></div>
+<p>数据契约至少应显式包含：</p>
+<ol>
+<li><strong>时间基准</strong>：采集时钟与设备时钟的偏差上限，统一 UTC 或工厂时钟；</li>
+<li><strong>质量状态</strong>：<code>VALID / MISSING / SUSPECT_BIAS / OUT_OF_RANGE / STALE</code>，不能只用 <code>NaN</code> 隐式表达；</li>
+<li><strong>工况上下文</strong>：转速、负载、环境温度、启停状态和配方/批次标识；</li>
+<li><strong>测量链元数据</strong>：传感器位置、方向、量程、采样率、滤波/抗混叠配置与校准日期；</li>
+<li><strong>事件记录</strong>：故障报警、人工点检、维修类型、更换部件、试运行与复位确认。</li>
+</ol>
+<p>这些字段比“模型结构”更决定系统能否长期运行。没有质量状态，算法无法区分“设备变坏”和“传感器偏置”；没有维修事件，健康指数会在更换部件后长期停留在低值；没有转速与负载，固定阈值会把高负载正常工况当成故障。</p>
+<h2>3. 关键边界：监测、诊断、预测与维护不是同一件事</h2>
+<p>工程上最容易混淆的四组概念：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>回答什么</th>
+<th>主要输出</th>
+<th>不应直接回答什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>异常检测</td>
+<td>当前观测是否偏离正常基线</td>
+<td>异常分数、报警</td>
+<td>具体故障类型</td>
+</tr>
+<tr>
+<td>故障诊断</td>
+<td>异常由什么机理/部位引起</td>
+<td>故障类别或候选集</td>
+<td>未来剩余寿命</td>
+</tr>
+<tr>
+<td>退化评估与预测</td>
+<td>退化处于什么状态、何时接近失效</td>
+<td>退化状态、RUL 分布</td>
+<td>立即执行停机</td>
+</tr>
+<tr>
+<td>维护决策</td>
+<td>何时采取何种维护动作、代价如何</td>
+<td>维护窗口、工单建议</td>
+<td>替代安全联锁</td>
+</tr>
+</tbody></table></div>
+<p>架构上应允许它们共享特征与数据，但不要用一个模型输出包打天下。例如，传感器单通道偏置应被质量层标记为 <code>SUSPECT_BIAS</code> 并隔离，而不是进入退化模型；突发冲击可能只是短时外部扰动，应触发检查工单而不是直接判定轴承寿命只剩固定天数。</p>
+<p>此外，<strong>控制响应确认与质量结果确认不同</strong>：R7 过程控制解决的是执行器是否按指令动作、过程是否回到设定值；EHM 解决的是设备状态是否退化、何时需要维护。两者可以通过停机窗口、降级运行策略和维护后能力验证发生联系，但不能互相替代。例如设备预测 RUL 偏低时，控制层可以切换到保守工况，但是否停机仍由维护决策与安全审批决定。</p>
+<h2>4. 从状态监测到预测性维护的闭环流程</h2>
+<p>一个可落地的闭环通常包含以下步骤：</p>
+<ol>
+<li><strong>建立设备与测点台账</strong>：定义关键部件、故障模式、可观测信号与传感器安装位置；</li>
+<li><strong>建立正常工况基线</strong>：在确认健康的设备与工况覆盖范围内采集基线，记录工况范围；</li>
+<li><strong>在线状态评估</strong>：先做工况补偿与数据质量检查，再计算 HI、检测慢漂移与突发异常；</li>
+<li><strong>诊断与证据聚合</strong>：输出故障候选、证据特征、模型置信度和数据缺口；</li>
+<li><strong>退化与 RUL 预测</strong>：仅在拥有足够失效/退化证据与适用域覆盖时给出预测区间；</li>
+<li><strong>维护决策与人工确认</strong>：结合风险、成本、停机窗口、备件与人工复核生成工单；</li>
+<li><strong>维修后验证与状态重置</strong>：确认维修完成、试运行合格、传感器重新校准后，才允许重置退化状态与基线；</li>
+<li><strong>持续监控与审计</strong>：跟踪误报、漏报、检测延迟、维修后复发与模型漂移。</li>
+</ol>
+<p>其中第 7 步经常被忽略。若维修后不重置状态，模型会把旧退化延续到新部件；若未经验证就自动重置，则可能掩盖未修复故障。重置应由“维修工单 + 试运行确认 + 数据质量检查”共同触发，并保留前后版本记录。</p>
+<h2>5. 运行角色与权限边界</h2>
+<p>EHM 系统的输出应按风险分级，而不是直接生成不可撤销动作：</p>
+<ul>
+<li><strong>观察级</strong>：趋势变化、轻微偏离，仅记录并提高监测频率；</li>
+<li><strong>预警级</strong>：持续异常或 HI 下降，通知工程师复核，可建议点检；</li>
+<li><strong>维护建议级</strong>：退化趋势明确且满足模型适用条件，给出维护窗口与备件建议；</li>
+<li><strong>强制停机级</strong>：只由独立安全仪表系统（SIS）或设备保护逻辑触发，不由统计模型直接决定。</li>
+</ul>
+<p>任何自动维护决策都应保留人工审查入口、审批权限和回滚机制。模型可以计算经济最优窗口，但不能绕过安全联锁；预测结果也不应被解释为真实故障概率，除非概率校准有独立验证证据。</p>
+<h2>6. 可复现示例：合成多工况设备的数据与评估框架</h2>
+<p>本系列综合案例提供了一套纯标准库 Python 合成多工况设备仿真，明确标注为<strong>仿真数据</strong>而非工厂实测。数据包含转速与负载变化、环境温度、振动特征缓慢退化、突发异常、单通道传感器偏置、连续数据缺失以及维修后状态恢复。评估按设备级隔离训练与测试，并使用 5 个固定随机种子。故障标签统一为“退化过程活动且 <code>d &gt;= 0.25</code>”或“实际 5 周期突发机械异常注入窗口”；传感器偏置和缺失不算机械故障；事件级检出只允许事件 <code>[start, end]</code> 内的报警匹配，未检出事件不排除出分母；HI 评价分段使用独立的 <code>0.10</code> 阈值。四类方法在这套合成数据上的汇总结果如下（均值，详见综合案例文章）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>点级 F1</th>
+<th>事件检出率</th>
+<th>条件平均检测延迟（仅已检出事件，周期）</th>
+<th>HI 单调性</th>
+<th>RUL MAE（周期）</th>
+<th>维护平均成本（成本单位）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 固定阈值</td>
+<td>0.667</td>
+<td>0.884</td>
+<td>14.70</td>
+<td>—</td>
+<td>—</td>
+<td>132.5</td>
+</tr>
+<tr>
+<td>B 不考虑工况的 HI</td>
+<td>0.910</td>
+<td>1.000</td>
+<td>3.71</td>
+<td>0.562</td>
+<td>—</td>
+<td>139.2</td>
+</tr>
+<tr>
+<td>C 工况补偿 HI</td>
+<td>0.886</td>
+<td>1.000</td>
+<td>0.108</td>
+<td>0.555</td>
+<td>—</td>
+<td>146.7</td>
+</tr>
+<tr>
+<td>D 补偿 + 异常识别 + 退化预测</td>
+<td>0.873</td>
+<td>1.000</td>
+<td>0.397</td>
+<td>0.736</td>
+<td>17.9</td>
+<td>108.2</td>
+</tr>
+</tbody></table></div>
+<p>这张表的目的不是宣布某个方法“全面胜出”，而是展示架构分层的价值：修复故障标签和事件级口径后，B 的点级 F1 最高，D 的点级 F1 并不高于 C（0.873 对 0.886），事件检出率也不能单独证明报警质量；D 的价值在于把告警片段从 C 的 86.4 降至 45.2、偏置有效无故障窗口误报从 45.2 降至 13.6、改善 HI 与 RUL，并用 RUL 决定维护时机，使综合维护成本从 146.7 降至 108.2。同时 D 的条件平均延迟略高于 C，这是需要如实报告的权衡。</p>
+<h2>7. 常见工程错误与安全边界</h2>
+<ol>
+<li><strong>先训练模型后补数据契约</strong>：缺少质量字和工况标签，后续无法追溯误报原因。</li>
+<li><strong>用健康指数直接代表剩余寿命百分比</strong>：HI 是相对退化指标，不是寿命比例或真实故障概率。</li>
+<li><strong>把维修后数据继续当成退化样本</strong>：未重置状态会污染趋势与寿命模型。</li>
+<li><strong>缺失值直接置零或前向填充且不记录</strong>：可能制造“突然恢复健康”的假象，应标记缺失并在建模时显式处理。</li>
+<li><strong>将报警等同于换件决策</strong>：报警只说明需要检查或评估，维护动作要结合风险、成本与人工确认。</li>
+<li><strong>用相关曲线替代物理机理</strong>：统计相关可能来自共同工况，必须结合机理、特征可解释性与反例验证。</li>
+</ol>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-jardine-cbm-review-2006">Jardine 等，2006：基于状态维护的机械诊断与预测综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-heng-rotating-prognostics-2009">Heng 等，2009：旋转机械预测学的最新技术、挑战与机会</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-susto-ml-pdm-2015">Susto 等，2015：面向预测性维护的多分类器机器学习方法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-multimodel-pdm-survey-2020">Montero Jimenez 等，2020：诊断与预测多模型系统综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/equipment-health-fault-diagnosis-predictive-maintenance.html" class="wikilink" data-wikilink="post:equipment-health-fault-diagnosis-predictive-maintenance">设备健康管理、故障诊断与预测性维护（入门总览）</a></li>
+<li><a href="../posts/multi-sensor-condition-monitoring-health-features.html" class="wikilink" data-wikilink="post:multi-sensor-condition-monitoring-health-features">多传感器状态监测与健康特征工程</a></li>
+<li><a href="../posts/predictive-maintenance-decision-risk-cost.html" class="wikilink" data-wikilink="post:predictive-maintenance-decision-risk-cost">预测性维护决策、风险评估及成本优化</a></li>
+<li><a href="../posts/long-term-autonomous-equipment-health-management-case.html" class="wikilink" data-wikilink="post:long-term-autonomous-equipment-health-management-case">长期自主设备健康管理系统架构与综合案例</a></li>
+<li>关联 R7 专题：<a href="../posts/long-term-autonomous-industrial-control-architecture.html" class="wikilink" data-wikilink="post:long-term-autonomous-industrial-control-architecture">长期自主工业控制系统架构</a>、<a href="../posts/industrial-process-drift-detection-online-compensation.html" class="wikilink" data-wikilink="post:industrial-process-drift-detection-online-compensation">工业过程漂移检测与在线补偿</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-closed-loop-control-architecture-engineering.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业闭环控制系统工程架构：从测量链到执行器与安全接管</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-mpc-multi-constraint-optimization.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业模型预测控制：多约束优化、可行性恢复与在线实施</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-equipment-health-management-architecture">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

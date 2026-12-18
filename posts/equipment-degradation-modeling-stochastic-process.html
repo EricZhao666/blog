@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="介绍 Wiener 首达分布、Gamma 单调退化过程、Kalman/粒子滤波与维修重置，区分失效、删失和合成轨迹，并总结合成案例的状态空间 RUL 结果。">
+  <title>设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/equipment-degradation-modeling-stochastic-process.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间 · Eric's Notebook">
+  <meta property="og:description" content="介绍 Wiener 首达分布、Gamma 单调退化过程、Kalman/粒子滤波与维修重置，区分失效、删失和合成轨迹，并总结合成案例的状态空间 RUL 结果。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/equipment-degradation-modeling-stochastic-process.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间 · Eric's Notebook">
+  <meta name="twitter:description" content="介绍 Wiener 首达分布、Gamma 单调退化过程、Kalman/粒子滤波与维修重置，区分失效、删失和合成轨迹，并总结合成案例的状态空间 RUL 结果。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间","description":"介绍 Wiener 首达分布、Gamma 单调退化过程、Kalman/粒子滤波与维修重置，区分失效、删失和合成轨迹，并总结合成案例的状态空间 RUL 结果。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"退化建模, Wiener过程, Gamma过程, 状态空间, 粒子滤波, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/equipment-degradation-modeling-stochastic-process.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E9%80%80%E5%8C%96%E5%BB%BA%E6%A8%A1">退化建模</a><a class="tag" href="../#/tags/Wiener%E8%BF%87%E7%A8%8B">Wiener过程</a><a class="tag" href="../#/tags/Gamma%E8%BF%87%E7%A8%8B">Gamma过程</a><a class="tag" href="../#/tags/%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4">状态空间</a><a class="tag" href="../#/tags/%E7%B2%92%E5%AD%90%E6%BB%A4%E6%B3%A2">粒子滤波</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">介绍 Wiener 首达分布、Gamma 单调退化过程、Kalman/粒子滤波与维修重置，区分失效、删失和合成轨迹，并总结合成案例的状态空间 RUL 结果。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>设备性能退化很少是光滑确定性的直线：磨损速率、冲击发生时刻、工况与测量噪声都具有随机性。退化建模的目标不是画一条“预测会坏的线”，而是用随机过程描述退化状态随时间的演化，并在给定观测下推断当前退化状态与未来失效时间的分布。本文介绍 Wiener 过程、Gamma 过程、状态空间模型与滤波方法，并强调失效数据、删失数据与合成轨迹的区别。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>适用场景：</p>
+<ul>
+<li>拥有设备退化指标/健康指数的时间序列；</li>
+<li>部分设备运行至失效，部分设备在观察期结束时仍未失效（右删失）；</li>
+<li>存在维修/更换导致的退化状态重置；</li>
+<li>需要量化预测不确定性，而非只给单点剩余寿命。</li>
+</ul>
+<p>需要明确的边界：</p>
+<ul>
+<li>没有足够失效或退化证据时，无法可靠估计模型参数，更无法声称能准确预测具体 RUL；</li>
+<li>退化指标本身是构造值（如 0–100 HI）时，必须说明其与物理失效阈值的关系；</li>
+<li>模型适用域外推、维修后状态重置和工况变化会改变退化过程，不能直接沿用原参数。</li>
+</ul>
+<h2>2. Wiener 退化过程</h2>
+<p>一维 Wiener 过程常写为带线性漂移的布朗运动：</p>
+<pre><code class="language-text">X(t) = X(0) + mu * t + sigma * B(t)
+</code></pre>
+<p>其中 <code>mu</code> 为平均退化速率，<code>sigma</code> 为扩散系数，<code>B(t)</code> 为标准布朗运动。若失效阈值在 <code>X(0)=0</code> 时为 <code>w</code>，首次穿越时间 <code>T</code> 服从逆高斯分布：</p>
+<pre><code class="language-text">f_T(t) = w / sqrt(2*pi*sigma^2*t^3) * exp( -(w - mu*t)^2 / (2*sigma^2*t) )
+E[T] = w / mu
+</code></pre>
+<p>逆高斯分布的特点：均值由 <code>w/mu</code> 决定，方差与扩散项相关；适合非单调退化观测，但对单调退化过程可能不够贴合。在线观测更新可用 Kalman 滤波或粒子滤波估计当前状态和漂移参数；若 <code>mu</code> 也随时间漂移，需扩展为随机斜率状态空间模型，并用过程噪声描述未建模变化。</p>
+<h2>3. Gamma 退化过程</h2>
+<p>Gamma 过程是单调非减的随机过程：增量独立且服从 Gamma 分布：</p>
+<pre><code class="language-text">X(t) - X(s) ~ Gamma( alpha * (t - s), beta ),  t &gt; s
+</code></pre>
+<p>其中形状参数按时间增量线性增长，尺度参数为 <code>beta</code>。Gamma 过程适合磨损、腐蚀、裂纹长度等单调退化量；首次穿越阈值的时间分布通常没有像逆高斯那样简洁的闭式，需要数值积分/蒙特卡洛或近似方法。van Noortwijk 的综述系统梳理了 Gamma 过程在退化建模与检查维护中的应用，但也提醒模型选择需结合退化单调性、个体差异和检查数据特点。</p>
+<h2>4. 状态空间模型与滤波</h2>
+<p>状态空间形式：</p>
+<pre><code class="language-text">x(k+1) = f(x(k)) + w(k),   w ~ N(0, Q)
+y(k)   = h(x(k)) + v(k),   v ~ N(0, R)
+</code></pre>
+<ul>
+<li><strong>Kalman 滤波</strong>：线性高斯模型的最优递推估计，可扩展为 EKF/UKF 处理非线性；</li>
+<li><strong>粒子滤波</strong>：用带权粒子近似任意非线性/非高斯后验，适合首达时间、非线性退化与多模态分布，但计算量与粒子退化需要管理；</li>
+<li><strong>在线 RUL</strong>：在给定观测 <code>y(0:k)</code> 后，对当前状态后验采样并向前传播/求首达阈值时间分布，得到 RUL 中位数与预测区间。</li>
+</ul>
+<p>Singleton 等（2015）研究了扩展卡尔曼滤波在轴承 RUL 估计中的应用；Orchard 与 Vachtsevanos（2009）给出了粒子滤波用于在线故障诊断与失效预测的框架。两者都强调状态空间模型与观测噪声建模，而非只拟合一条经验直线。</p>
+<h2>5. 数据证据：失效、删失与合成轨迹</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>能提供的信息</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>运行至失效轨迹</td>
+<td>完整寿命与退化路径</td>
+<td>样本量小却过度宣称泛化能力</td>
+</tr>
+<tr>
+<td>右删失轨迹</td>
+<td>至少健康运行到观察结束</td>
+<td>把删失当失效或直接删除</td>
+</tr>
+<tr>
+<td>维修后轨迹</td>
+<td>重置后的新退化过程</td>
+<td>不区分维修前后状态，混合拟合</td>
+</tr>
+<tr>
+<td>纯合成轨迹</td>
+<td>可控验证算法</td>
+<td>伪装成真实设备数据或真实结果</td>
+</tr>
+</tbody></table></div>
+<p>若训练集中绝大多数是健康/删失样本，模型只能估计“观察期内未失效”的概率，不能凭空给出准确的绝对 RUL。报告结果时应同时说明事件数、删失比例、阈值定义与不确定性覆盖。</p>
+<h2>6. 可复现示例：合成退化轨迹上的状态空间 RUL</h2>
+<p><code>docs/content/robotics-r8/case/r8_phm_case.py</code> 提供<strong>合成仿真</strong>（非真实设备数据），其中每个种子包含 12 台运行至失效的测试设备，隐藏退化按非线性函数演化，并叠加工况、噪声、突发异常与传感器偏置。方法 D 使用工况补偿、偏置隔离与平滑后的退化分数作为观测，建立二维线性趋势状态空间模型：</p>
+<pre><code class="language-text">x(k+1) = x(k) + b(k) + w(k)
+b(k+1) = b(k) + v(k)
+y(k)   = x(k) + e(k)
+</code></pre>
+<p>用 Kalman 滤波递推状态后验，再对状态/斜率后验采样并把未来退化视为带漂移布朗运动，用逆高斯首达时间抽样得到 RUL 中位数与 90% 预测区间（5%–95% 分位数）。在 5 个固定随机种子、测试真实 RUL 位于 10–60 周期检查点上的对比：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>RUL MAE（周期）</th>
+<th>RUL RMSE（周期）</th>
+<th>90% 预测区间覆盖率</th>
+<th>平均区间宽度（周期）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性外推基线</td>
+<td>19.82</td>
+<td>27.80</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>状态空间 + 首达分布</td>
+<td>17.89</td>
+<td>24.41</td>
+<td>0.828</td>
+<td>59.74</td>
+</tr>
+</tbody></table></div>
+<p>关键观察：</p>
+<ul>
+<li>状态空间方法在合成数据上降低了 MAE/RMSE，但改善幅度有限，说明退化曲线非线性与模型失配仍然限制精度；</li>
+<li>名义 90% 区间实际覆盖率约 82.8%，存在欠覆盖，说明线性趋势模型在凸性退化下过于自信；工程上应报告实际覆盖率，不能把名义置信度当保证；</li>
+<li>该结果是合成仿真结论，不代表真实轴承或工厂设备的 RUL 精度。</li>
+</ul>
+<h2>7. 维修重置与模型生命周期</h2>
+<p>维修或更换部件后，退化过程通常发生重置：</p>
+<ul>
+<li>若记录到维修事件与试运行确认，应在新状态下重新初始化退化状态与观测更新，而不是沿用旧后验；</li>
+<li>不同维修类型（清洁、润滑、更换轴承、整机大修）对退化速率的改变不同，应分别建模或至少保留维修类型协变量；</li>
+<li>若没有维修证据而观测突然回到健康值，应优先检查传感器偏置/数据质量问题，避免把坏数据当成“恢复”；</li>
+<li>模型参数应版本化，设备大修或工况扩展后重新验证适用性。</li>
+</ul>
+<h2>8. 方法对比与常见工程错误</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>单调退化</th>
+<th>噪声/波动容忍</th>
+<th>首达分布</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性回归外推</td>
+<td>可强制</td>
+<td>低</td>
+<td>需额外假设</td>
+<td>简单基线/短期</td>
+</tr>
+<tr>
+<td>Wiener 过程</td>
+<td>否（允许波动）</td>
+<td>高</td>
+<td>逆高斯闭式</td>
+<td>非单调观测、状态空间</td>
+</tr>
+<tr>
+<td>Gamma 过程</td>
+<td>是</td>
+<td>中</td>
+<td>数值/近似</td>
+<td>磨损/腐蚀等单调退化</td>
+</tr>
+<tr>
+<td>粒子滤波</td>
+<td>取决于状态模型</td>
+<td>高</td>
+<td>粒子近似</td>
+<td>非线性/非高斯</td>
+</tr>
+</tbody></table></div>
+<p>常见错误：</p>
+<ol>
+<li>用极少量失效样本估计退化速率与方差，却不报告样本量与删失比例。</li>
+<li>把构造的健康指数直接当物理退化量，未验证其与失效阈值的关系。</li>
+<li>对明显非单调/多阶段退化强行套单一直线漂移模型，且不检查残差。</li>
+<li>忽略维修后的状态重置，或把维修后数据混入故障模型。</li>
+<li>只报 RUL 点预测，不报预测区间、覆盖率与失效证据范围。</li>
+</ol>
+<h2>9. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-si-rul-statistical-review-2011">Si 等，2011：剩余使用寿命估计的数据驱动统计方法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-si-nonlinear-diffusion-rul-2012">Si 等，2012：基于非线性扩散退化过程的剩余寿命估计</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-vannoortwijk-gamma-maintenance-2009">van Noortwijk，2009：Gamma 过程在维护中的应用综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-singleton-ekf-rul-2015">Singleton 等，2015：扩展卡尔曼滤波用于轴承剩余使用寿命估计</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-orchard-particle-filter-prognosis-2009">Orchard 与 Vachtsevanos，2009：粒子滤波在线故障诊断与失效预测</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/remaining-useful-life-prediction-uncertainty.html" class="wikilink" data-wikilink="post:remaining-useful-life-prediction-uncertainty">剩余使用寿命预测与不确定性量化</a></li>
+<li><a href="../posts/equipment-health-index-construction-validation.html" class="wikilink" data-wikilink="post:equipment-health-index-construction-validation">设备健康指数构建、归一化及有效性评价</a></li>
+<li><a href="../posts/predictive-maintenance-decision-risk-cost.html" class="wikilink" data-wikilink="post:predictive-maintenance-decision-risk-cost">预测性维护决策、风险评估及成本优化</a></li>
+<li>关联 R7 专题：<a href="../posts/iterative-learning-run-to-run-control.html" class="wikilink" data-wikilink="post:iterative-learning-run-to-run-control">迭代学习控制与 Run-to-Run Control</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="data-driven-fault-diagnosis-deep-learning.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障</span></a>
+      <a class="post-nav-item post-nav-next" href="equipment-health-index-construction-validation.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">设备健康指数构建、归一化及有效性评价</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/equipment-degradation-modeling-stochastic-process">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

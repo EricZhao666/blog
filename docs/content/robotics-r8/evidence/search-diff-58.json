@@ -1,0 +1,70 @@
+[
+  {
+    "id": "q13",
+    "query": "预测性维护",
+    "beforeTop": [
+      "post:equipment-health-fault-diagnosis-predictive-maintenance",
+      "paper:pub-saxena-cmapss-2008",
+      "paper:pub-lee-phm-rotary-2014",
+      "paper:pub-lei-rul-review-2018",
+      "paper:pub-grieves-digital-twin-2017"
+    ],
+    "afterTop": [
+      "post:predictive-maintenance-decision-risk-cost",
+      "post:industrial-equipment-health-management-architecture",
+      "post:equipment-health-fault-diagnosis-predictive-maintenance",
+      "series:equipment-health",
+      "paper:pub-susto-ml-pdm-2015"
+    ],
+    "beforeUiTop": [
+      "post:equipment-health-fault-diagnosis-predictive-maintenance",
+      "post:robot-testing-rosbag2-diagnostics",
+      "post:digital-twin-manufacturing",
+      "post:industrial-robot-smart-manufacturing-panorama",
+      "paper:pub-saxena-cmapss-2008"
+    ],
+    "afterUiTop": [
+      "series:equipment-health",
+      "post:predictive-maintenance-decision-risk-cost",
+      "post:industrial-equipment-health-management-architecture",
+      "post:equipment-health-fault-diagnosis-predictive-maintenance",
+      "post:long-term-autonomous-equipment-health-management-case"
+    ],
+    "beforeStatus": "top1",
+    "afterStatus": "top3"
+  },
+  {
+    "id": "q53",
+    "query": "卡尔曼滤波",
+    "beforeTop": [
+      "lab:kalman-filter",
+      "post:fast-lio2-vs-lio-sam-math-architecture",
+      "course:本科课程|自主移动机器人",
+      "post:slam-overview-filtering-to-graph",
+      "post:lvi-sam-and-fast-livo2-tightly-coupled"
+    ],
+    "afterTop": [
+      "lab:kalman-filter",
+      "post:fast-lio2-vs-lio-sam-math-architecture",
+      "course:本科课程|自主移动机器人",
+      "post:slam-overview-filtering-to-graph",
+      "post:equipment-degradation-modeling-stochastic-process"
+    ],
+    "beforeUiTop": [
+      "lab:kalman-filter",
+      "post:fast-lio2-vs-lio-sam-math-architecture",
+      "post:slam-overview-filtering-to-graph",
+      "post:lvi-sam-and-fast-livo2-tightly-coupled",
+      "post:equipment-health-fault-diagnosis-predictive-maintenance"
+    ],
+    "afterUiTop": [
+      "lab:kalman-filter",
+      "post:fast-lio2-vs-lio-sam-math-architecture",
+      "post:slam-overview-filtering-to-graph",
+      "post:equipment-degradation-modeling-stochastic-process",
+      "post:lvi-sam-and-fast-livo2-tightly-coupled"
+    ],
+    "beforeStatus": "top1",
+    "afterStatus": "top1"
+  }
+]

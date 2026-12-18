@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。">
+  <title>工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-time-series-anomaly-detection-unsupervised.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器 · Eric's Notebook">
+  <meta property="og:description" content="比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-time-series-anomaly-detection-unsupervised.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器 · Eric's Notebook">
+  <meta name="twitter:description" content="比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器","description":"比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"zh-CN","keywords":"异常检测, 无监督学习, 隔离森林, 自编码器, PCA, 设备健康评估","articleSection":"设备健康评估与预测性维护系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-time-series-anomaly-detection-unsupervised.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月17日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 设备健康评估与预测性维护系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B">异常检测</a><a class="tag" href="../#/tags/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0">无监督学习</a><a class="tag" href="../#/tags/%E9%9A%94%E7%A6%BB%E6%A3%AE%E6%9E%97">隔离森林</a><a class="tag" href="../#/tags/%E8%87%AA%E7%BC%96%E7%A0%81%E5%99%A8">自编码器</a><a class="tag" href="../#/tags/PCA">PCA</a><a class="tag" href="../#/tags/%E8%AE%BE%E5%A4%87%E5%81%A5%E5%BA%B7%E8%AF%84%E4%BC%B0">设备健康评估</a></div>
+        </div>
+        <p class="course-notes-summary">比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>工业设备异常检测的难点不是“找一个无监督算法”，而是定义什么算异常、如何处理时间相关性与工况变化、如何评价没有标签的报警质量。复杂深度学习模型并不默认优于简单统计方法；相反，在标签稀缺、工况多变的现场，阈值、统计控制图与多变量残差往往更容易验证和运维。本文比较主流异常检测方法并给出合成多工况示例。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>异常检测回答：“当前观测是否偏离该设备在相似工况下的正常模式？”它不直接回答故障类型或剩余寿命。常见场景包括：</p>
+<ul>
+<li>设备正常运行数据充足、故障样本稀缺；</li>
+<li>需要尽早发现缓变漂移或突发冲击；</li>
+<li>多传感器之间存在相关性，单变量阈值容易漏报或误报；</li>
+<li>需要为人工复核与后续诊断提供线索。</li>
+</ul>
+<p>前提条件：</p>
+<ul>
+<li>健康基线覆盖实际工况范围；</li>
+<li>数据质量可区分缺失、偏置、饱和与真实机械异常；</li>
+<li>评估能用设备级/时间隔离，而不是只报训练集重构误差。</li>
+</ul>
+<h2>2. 异常的类型与可检测性</h2>
+<p>工程上至少有四类“异常”，处理方式不同：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>例子</th>
+<th>是否设备故障</th>
+<th>检测思路</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>缓变退化</td>
+<td>磨损、污染、润滑劣化</td>
+<td>是</td>
+<td>条件残差趋势 + 慢变统计量/CUSUM</td>
+</tr>
+<tr>
+<td>突发机械异常</td>
+<td>冲击、卡滞、裂纹扩展</td>
+<td>是（需检查）</td>
+<td>多特征跳变/包络峭度 + 短时确认</td>
+</tr>
+<tr>
+<td>传感器偏置/故障</td>
+<td>通道漂移、校准偏移</td>
+<td>否（数据质量问题）</td>
+<td>单通道跳变与跨通道一致性检查</td>
+</tr>
+<tr>
+<td>工况/环境变化</td>
+<td>高负载、高转速、环境升温</td>
+<td>否</td>
+<td>条件基线补偿 + 覆盖度判断</td>
+</tr>
+</tbody></table></div>
+<p>如果把后两类都当“设备异常”，系统会产生大量无意义报警；如果把它们完全删除再建模，又会丢失真实故障线索。正确做法是分流并保留审计证据。</p>
+<h2>3. 主要方法及适用边界</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>原理</th>
+<th>优点</th>
+<th>局限</th>
+<th>适用条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>固定阈值</td>
+<td>单变量上下限</td>
+<td>简单、可解释</td>
+<td>工况变化下误报/漏报高</td>
+<td>工况稳定或作为兜底</td>
+</tr>
+<tr>
+<td>SPC 控制图（EWMA/CUSUM）</td>
+<td>统计过程控制</td>
+<td>对缓变小漂移敏感</td>
+<td>需要稳定基线与相关性处理</td>
+<td>单变量或残差序列</td>
+</tr>
+<tr>
+<td>PCA / 多变量残差</td>
+<td>相关结构降维，用 SPE/T² 监测</td>
+<td>可解释、工业成熟</td>
+<td>线性假设；工况需分层/补偿</td>
+<td>多变量相关性强、健康数据充足</td>
+</tr>
+<tr>
+<td>Isolation Forest</td>
+<td>随机分割孤立异常点</td>
+<td>无需标签、可处理高维</td>
+<td>对时间相关与工况变化敏感；解释弱</td>
+<td>横截面特征、训练含少数异常也可</td>
+</tr>
+<tr>
+<td>One-Class SVM</td>
+<td>学习正常边界</td>
+<td>小样本、非线性</td>
+<td>核与参数敏感、扩展性受限</td>
+<td>正常样本较集中</td>
+</tr>
+<tr>
+<td>Autoencoder</td>
+<td>重构误差</td>
+<td>可学非线性相关</td>
+<td>可能把异常也重构好；需阈值与正则</td>
+<td>数据量大、有代表性正常数据</td>
+</tr>
+<tr>
+<td>CNN / TCN</td>
+<td>端到端时序特征/分类</td>
+<td>自动特征、适合波形</td>
+<td>标签需求、跨设备泛化与可解释挑战</td>
+<td>标注数据充分且设备工况覆盖好</td>
+</tr>
+</tbody></table></div>
+<h3>3.1 统计过程控制与多变量残差</h3>
+<p>EWMA 统计量：</p>
+<pre><code class="language-text">z(t) = lambda * x(t) + (1 - lambda) * z(t-1)
+UCL = mu_0 + L * sigma_0 * sqrt(lambda / (2 - lambda))
+</code></pre>
+<p>CUSUM 双边形式：</p>
+<pre><code class="language-text">C+(t) = max(0, C+(t-1) + (x(t) - mu_0) - K)
+C-(t) = max(0, C-(t-1) - (x(t) - mu_0) - K)
+</code></pre>
+<p>当 <code>C+</code> 或 <code>C-</code> 超过决策限 <code>H</code> 报警。它们适合检测条件残差中的微小持续偏移，但需要对时间相关性与多重比较做阈值校准。</p>
+<p>PCA 模型保留主成分，定义 Hotelling (T^2) 与 SPE（Q 统计量）：</p>
+<pre><code class="language-text">T^2(t) = z(t)^T Lambda^{-1} z(t)
+SPE(t) = || (I - P P^T) z(t) ||^2
+</code></pre>
+<p>其中 <code>z(t)</code> 应为工况补偿后的残差或分层建模结果；直接对原始工况混合数据建 PCA，主成分可能主要解释转速/负载变化而非异常。</p>
+<h3>3.2 Isolation Forest 与 One-Class SVM</h3>
+<ul>
+<li>Isolation Forest 通过随机阈值切分估计样本“容易被孤立”的程度，适合横截面多特征样本；但把时间序列当成独立点会破坏时序含义，建议先构造滞后/滑窗特征。</li>
+<li>One-Class SVM 在特征空间估计正常样本包络，适合正常样本有限且较集中的情形；核函数与 <code>nu</code> 对结果影响明显，数据量大时训练成本高。</li>
+<li>两者输出是异常分数而非故障概率，必须用与运行相同条件的数据校准阈值。</li>
+</ul>
+<h3>3.3 Autoencoder 与深度时序模型</h3>
+<p>Autoencoder 学习健康数据的低维重构，以重构误差作为异常分数；常见误区包括：</p>
+<ul>
+<li>训练数据混入未标注故障或传感器偏置，模型学会把它们重构为“正常”；</li>
+<li>阈值只在训练集上选，未考虑时间相关性与工况覆盖；</li>
+<li>把重构误差直接当作故障概率或诊断结果；</li>
+<li>忽略模型在工况外样本上的不可信性。</li>
+</ul>
+<p>CNN/TCN 更适合有标注的故障分类或波形特征学习。没有标签时，它们同样只是异常分数生成器，仍需基线、阈值、工况处理和人工复核，不应默认优于统计基线。</p>
+<h2>4. 可复现示例：合成多工况设备上的检测对比</h2>
+<p>完整脚本见 <code>docs/content/robotics-r8/case/r8_phm_case.py</code>（<strong>合成仿真</strong>，非真实工厂数据）。数据包含转速/负载/环境温度变化、缓慢退化、突发机械异常、单通道传感器偏置、连续缺失与维修后恢复。四个方法定义：</p>
+<ul>
+<li><strong>A 固定阈值</strong>：原始振动 RMS 超阈值连续确认；</li>
+<li><strong>B 无工况补偿 HI</strong>：标准化原始特征加权融合后阈值；</li>
+<li><strong>C 工况补偿 HI</strong>：条件回归残差加权融合后阈值；</li>
+<li><strong>D 组合方法</strong>：工况补偿 + 单通道偏置隔离 + 突发多特征跳变检测 + 平滑慢变分数。</li>
+</ul>
+<p>5 个固定种子、每种子 16 台监测测试设备的点级结果（均值；故障标签统一为退化过程活动且 <code>d &gt;= 0.25</code>，或实际 5 周期突发异常注入窗口；传感器偏置与缺失不算故障）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>FPR</th>
+<th>FNR</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 固定阈值</td>
+<td>0.026</td>
+<td>0.473</td>
+<td>0.910</td>
+<td>0.527</td>
+<td>0.667</td>
+</tr>
+<tr>
+<td>B 无补偿 HI</td>
+<td>0.039</td>
+<td>0.100</td>
+<td>0.921</td>
+<td>0.900</td>
+<td>0.910</td>
+</tr>
+<tr>
+<td>C 补偿 HI</td>
+<td>0.131</td>
+<td>0.002</td>
+<td>0.797</td>
+<td>0.998</td>
+<td>0.886</td>
+</tr>
+<tr>
+<td>D 组合方法</td>
+<td>0.143</td>
+<td>0.009</td>
+<td>0.782</td>
+<td>0.991</td>
+<td>0.873</td>
+</tr>
+</tbody></table></div>
+<p>事件级与告警片段结果（每种子均值；每种子平均 18.2 个事件，5 种子合计 91 个：退化 70、纯突发异常 11、退化与异常重叠合并 10；事件窗口内出现报警才算检出，重叠的退化+突发异常合并为一个 <code>degradation_with_anomaly</code> 事件）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>检出/未检出（每种子）</th>
+<th>事件检出率</th>
+<th>条件平均检测延迟（仅已检出事件，周期）</th>
+<th>未匹配告警片段/种子</th>
+<th>偏置有效无故障窗口误报周期</th>
+<th>告警片段数/种子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 固定阈值</td>
+<td>16.0 / 2.2</td>
+<td>0.884</td>
+<td>14.70</td>
+<td>21.8</td>
+<td>20.2</td>
+<td>75.0</td>
+</tr>
+<tr>
+<td>B 无补偿 HI</td>
+<td>18.2 / 0.0</td>
+<td>1.000</td>
+<td>3.71</td>
+<td>31.6</td>
+<td>11.2</td>
+<td>61.2</td>
+</tr>
+<tr>
+<td>C 补偿 HI</td>
+<td>18.2 / 0.0</td>
+<td>1.000</td>
+<td>0.108</td>
+<td>68.2</td>
+<td>45.2</td>
+<td>86.4</td>
+</tr>
+<tr>
+<td>D 组合方法</td>
+<td>18.2 / 0.0</td>
+<td>1.000</td>
+<td>0.397</td>
+<td>26.0</td>
+<td>13.6</td>
+<td>45.2</td>
+</tr>
+</tbody></table></div>
+<p>结果说明：</p>
+<ol>
+<li>简单固定阈值在工况变化下点级漏报较多（F1 0.667），并且漏掉全部 11 个纯突发异常事件（0/11），但 70 个退化事件全部可在事件窗口内检出，事件检出率 0.884、条件平均延迟 14.70 周期，仍是必要兜底基线；</li>
+<li>无补偿 HI 的点级 F1 最高（0.910），召回与精确率较均衡；但它的 HI 单调性和跟踪误差较差（见健康指数文章），说明点级分类表现不能单独作为健康指数质量证据；</li>
+<li>工况补偿 C 的召回 0.998、事件检出率 1.000、条件延迟 0.108 周期，但补偿会在退化尚未达到 0.25 阈值前提前报警，这些周期计为点级 FP，使 FPR 达 0.131、Precision 仅 0.797；C 也无法识别单通道偏置，偏置有效无故障窗口误报 45.2 周期/种子；</li>
+<li>D 的偏置隔离把有效无故障窗口误报从 C 的 45.2 降到 13.6、告警片段从 86.4 降到 45.2、未匹配告警片段从 68.2 降到 26.0，但其点级 F1（0.873）低于 C（0.886）、FPR（0.143）略高于 C（0.131）、条件延迟（0.397 周期）也略高于 C——复杂组合并非每个指标都胜出；</li>
+<li>点级 F1 不能代替事件级检出率，事件级检出率同样不能代替点级误报评估；所有结果均来自可控合成仿真，不能直接宣称真实设备上的精度。</li>
+</ol>
+<h2>5. 评价与参数选择</h2>
+<p>无监督异常检测常用的评价方式：</p>
+<ul>
+<li>有合成/标注故障时同时报告点级 FPR、FNR、Precision、Recall、F1、混淆矩阵，以及事件总数、已检出/未检出事件、事件检出率、条件平均检测延迟、未匹配告警片段；</li>
+<li>无标签时报告报警率、持续时长、人工复核命中率、按工况分层的稳定性；</li>
+<li>用连续确认（如连续 2 周期）降低碎片化误报，但会牺牲检测延迟；</li>
+<li>阈值在独立健康验证数据上标定，并按工况分层检查覆盖率。</li>
+</ul>
+<p>参数选择的工程顺序建议：</p>
+<ol>
+<li>先确定数据质量与工况补偿方案；</li>
+<li>选简单基线（阈值/SPC/PCA）建立可比较指标；</li>
+<li>再尝试更复杂模型，并用设备级/时间隔离验证是否真的改善；</li>
+<li>保留模型版本、特征版本和阈值标定数据，便于审计。</li>
+</ol>
+<h2>6. 常见工程错误</h2>
+<ol>
+<li>用训练集重构误差阈值评估测试性能，忽略时间相关与工况偏移。</li>
+<li>把单通道偏置或缺失当成设备异常，产生大量无效报警与停机建议。</li>
+<li>把多个高度相关特征重复加权，使某个物理量主导异常分数。</li>
+<li>在无标签数据上直接选择复杂深度模型，未与阈值、SPC、PCA 做公平比较。</li>
+<li>只报准确率或 F1，不报告检测延迟、误报周期和维护代价。</li>
+</ol>
+<h2>7. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-willsky-failure-detection-survey-1976">Willsky，1976：动态系统故障检测设计方法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zhao-dl-diagnosis-benchmark-2020">Zhao 等，2020：旋转机械深度学习智能诊断开源基准研究</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-lei-ml-diagnosis-roadmap-2020">Lei 等，2020：机器学习在机器故障诊断中的应用综述与路线图</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-wen-cnn-fault-diagnosis-2018">Wen 等，2018：卷积神经网络数据驱动故障诊断方法</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/multi-sensor-condition-monitoring-health-features.html" class="wikilink" data-wikilink="post:multi-sensor-condition-monitoring-health-features">多传感器状态监测与健康特征工程</a></li>
+<li><a href="../posts/data-driven-fault-diagnosis-deep-learning.html" class="wikilink" data-wikilink="post:data-driven-fault-diagnosis-deep-learning">数据驱动故障诊断与时序深度学习</a></li>
+<li><a href="../posts/physics-residual-model-fault-diagnosis.html" class="wikilink" data-wikilink="post:physics-residual-model-fault-diagnosis">基于物理模型与残差分析的设备故障诊断</a></li>
+<li>关联 R7 专题：<a href="../posts/industrial-process-drift-detection-online-compensation.html" class="wikilink" data-wikilink="post:industrial-process-drift-detection-online-compensation">工业过程漂移检测与在线补偿</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-process-system-identification-dynamic-modeling.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业过程系统辨识与动态响应建模：从阶跃试验到可验证模型</span></a>
+      <a class="post-nav-item post-nav-next" href="iterative-learning-run-to-run-control.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">迭代学习控制与 Run-to-Run Control：从批次迭代到逐件质量收敛</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-time-series-anomaly-detection-unsupervised">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
