@@ -1,0 +1,61 @@
+{
+  "comparedTo": "Content-R9 evidence",
+  "pairs": [
+    {
+      "pair": "eval-58",
+      "current": "docs/maintenance/m5a-reliability/search-eval-58-m5a.json",
+      "baseline": "docs/content/robotics-r9/evidence/search-eval-58-r9.json",
+      "rows": 58,
+      "baselineRows": 58,
+      "sameOverall": true,
+      "sameRecallNoResult": true,
+      "changedRows": [],
+      "identicalAllRows": true
+    },
+    {
+      "pair": "eval-r7",
+      "current": "docs/maintenance/m5a-reliability/search-eval-r7-m5a.json",
+      "baseline": "docs/content/robotics-r9/evidence/search-eval-r7-r9.json",
+      "rows": 12,
+      "baselineRows": 12,
+      "sameOverall": true,
+      "sameRecallNoResult": true,
+      "changedRows": [],
+      "identicalAllRows": true
+    },
+    {
+      "pair": "eval-r8",
+      "current": "docs/maintenance/m5a-reliability/search-eval-r8-m5a.json",
+      "baseline": "docs/content/robotics-r9/evidence/search-eval-r8-r9.json",
+      "rows": 12,
+      "baselineRows": 12,
+      "sameOverall": true,
+      "sameRecallNoResult": true,
+      "changedRows": [],
+      "identicalAllRows": true
+    },
+    {
+      "pair": "eval-r9",
+      "current": "docs/maintenance/m5a-reliability/search-eval-r9-m5a.json",
+      "baseline": "docs/content/robotics-r9/evidence/search-eval-r9-r9.json",
+      "rows": 12,
+      "baselineRows": 12,
+      "sameOverall": true,
+      "sameRecallNoResult": true,
+      "changedRows": [],
+      "identicalAllRows": true
+    },
+    {
+      "pair": "dom-58",
+      "current": "docs/maintenance/m5a-reliability/search-dom-58-m5a.json",
+      "baseline": "docs/content/robotics-r9/evidence/search-dom-r9.json",
+      "rows": 58,
+      "baselineRows": 58,
+      "sameOverall": true,
+      "sameRecallNoResult": true,
+      "changedRows": [],
+      "identicalAllRows": true
+    }
+  ],
+  "noUnexplainedRegress": true
+}

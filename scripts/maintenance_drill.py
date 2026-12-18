@@ -37,8 +37,8 @@ import split_posts as sp  # noqa: E402
 import content_audit as ca  # noqa: E402
 import resource_budget as rb  # noqa: E402
 
-DRILL_DATE = '2026-12-17'
-DRILL_NEW_SW_VERSION = '2026-12-18-2'
+DRILL_DATE = '2026-12-18'
+DRILL_NEW_SW_VERSION = '2026-12-18-3'
 COPY_DIRS = ('js', 'data', 'posts', 'notes', 'css', 'vendor', 'icons')
 COPY_FILES = ('index.html', 'sw.js', 'feed.xml', 'sitemap.xml', 'manifest.json',
               'robots.txt', '404.html')

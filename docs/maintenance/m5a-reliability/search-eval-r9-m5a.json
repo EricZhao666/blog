@@ -1,0 +1,1123 @@
+{
+  "label": "m5a",
+  "root": "D:\\workfunny\\blog",
+  "generatedAt": "2026-12-18T07:44:03.113Z",
+  "evalVersion": "R9-SEARCH-EVAL-1",
+  "contract": "M3BR-EVAL-1",
+  "dataReady": true,
+  "techNavigationLoaded": true,
+  "discoverySupported": true,
+  "overall": {
+    "internal": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 0.9167,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.1667,
+      "top3": 0.8333,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 0.9167,
+      "top5": 1
+    }
+  },
+  "byCategory": {
+    "zh-term": {
+      "count": 3,
+      "internal": {
+        "count": 3,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 3,
+        "top1": 0.3333,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 3,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "abbrev": {
+      "count": 3,
+      "internal": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 3,
+        "top1": 0,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "mixed": {
+      "count": 5,
+      "internal": {
+        "count": 5,
+        "top1": 0.8,
+        "top3": 0.8,
+        "top5": 1
+      },
+      "ui": {
+        "count": 5,
+        "top1": 0.2,
+        "top3": 0.6,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 5,
+        "top1": 0.8,
+        "top3": 0.8,
+        "top5": 1
+      }
+    },
+    "en-term": {
+      "count": 1,
+      "internal": {
+        "count": 1,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 1,
+        "top1": 0,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 1,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    }
+  },
+  "recall": {
+    "recalled": 12,
+    "unrecalled": 0,
+    "rankedLow": 0
+  },
+  "noResult": {
+    "count": 0,
+    "passed": 0,
+    "rows": []
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "e01",
+      "category": "zh-term",
+      "query": "生产调度",
+      "expect": [
+        "post:industrial-production-scheduling-system-architecture",
+        "post:production-scheduling-resource-allocation",
+        "post:job-shop-flexible-job-shop-modeling",
+        "series:industrial-scheduling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 22,
+      "discoveryCount": 0,
+      "top": [
+        "post:production-scheduling-resource-allocation",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "uiTop": [
+        "post:production-scheduling-resource-allocation",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "scores": [
+        {
+          "id": "post:production-scheduling-resource-allocation",
+          "score": 5562,
+          "fields": [
+            "title",
+            "tags"
+          ]
+        },
+        {
+          "id": "post:industrial-production-scheduling-system-architecture",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:job-shop-flexible-job-shop-modeling",
+          "score": 4575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:mixed-integer-programming-production-scheduling",
+          "score": 3074,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:multi-equipment-production-logistics-scheduling-case",
+          "score": 3074,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "abbrev",
+      "query": "JSSP",
+      "expect": [
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 13,
+      "discoveryCount": 1,
+      "top": [
+        "post:job-shop-flexible-job-shop-modeling",
+        "paper:pub-dauzere-peres-fjsp-review-2023",
+        "paper:pub-manne-jobshop-milp-1960",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:reinforcement-learning-hybrid-production-scheduling"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:reinforcement-learning-hybrid-production-scheduling",
+        "post:cp-sat-constraint-programming-scheduling"
+      ],
+      "scores": [
+        {
+          "id": "post:job-shop-flexible-job-shop-modeling",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-dauzere-peres-fjsp-review-2023",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-manne-jobshop-milp-1960",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:mixed-integer-programming-production-scheduling",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:reinforcement-learning-hybrid-production-scheduling",
+          "score": 2043,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "abbrev",
+      "query": "FJSP",
+      "expect": [
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:reinforcement-learning-hybrid-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 1,
+      "top": [
+        "post:job-shop-flexible-job-shop-modeling",
+        "paper:pub-dauzere-peres-fjsp-review-2023",
+        "post:reinforcement-learning-hybrid-production-scheduling",
+        "series:industrial-scheduling",
+        "post:cp-sat-constraint-programming-scheduling"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:reinforcement-learning-hybrid-production-scheduling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:mixed-integer-programming-production-scheduling"
+      ],
+      "scores": [
+        {
+          "id": "post:job-shop-flexible-job-shop-modeling",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-dauzere-peres-fjsp-review-2023",
+          "score": 4312,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:reinforcement-learning-hybrid-production-scheduling",
+          "score": 2044,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:industrial-scheduling",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:cp-sat-constraint-programming-scheduling",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "abbrev",
+      "query": "MILP",
+      "expect": [
+        "post:mixed-integer-programming-production-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:cp-sat-constraint-programming-scheduling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 14,
+      "discoveryCount": 1,
+      "top": [
+        "post:mixed-integer-programming-production-scheduling",
+        "paper:pub-manne-jobshop-milp-1960",
+        "paper:pub-wagner-machine-scheduling-ilp-1959",
+        "paper:pub-baptiste-lepape-constraint-decomposition-2000",
+        "paper:pub-ku-beck-mip-jobshop-2016"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:industrial-production-scheduling-system-architecture"
+      ],
+      "scores": [
+        {
+          "id": "post:mixed-integer-programming-production-scheduling",
+          "score": 5399,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-manne-jobshop-milp-1960",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-wagner-machine-scheduling-ilp-1959",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-baptiste-lepape-constraint-decomposition-2000",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-ku-beck-mip-jobshop-2016",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "mixed",
+      "query": "CP-SAT 约束规划",
+      "expect": [
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 15,
+      "discoveryCount": 1,
+      "top": [
+        "post:cp-sat-constraint-programming-scheduling",
+        "paper:pub-dacol-teppan-industrial-cp-2022",
+        "paper:pub-manne-jobshop-milp-1960",
+        "paper:pub-wagner-machine-scheduling-ilp-1959",
+        "paper:pub-baptiste-lepape-constraint-decomposition-2000"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling"
+      ],
+      "scores": [
+        {
+          "id": "post:cp-sat-constraint-programming-scheduling",
+          "score": 5573,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-dacol-teppan-industrial-cp-2022",
+          "score": 4300,
+          "fields": [
+            "title",
+            "category",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-manne-jobshop-milp-1960",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-wagner-machine-scheduling-ilp-1959",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-baptiste-lepape-constraint-decomposition-2000",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "mixed",
+      "query": "AGV 调度",
+      "expect": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "post:agv-amr-factory-logistics",
+        "post:real-time-heuristic-production-dispatching",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 5,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 26,
+      "discoveryCount": 4,
+      "top": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "lab:agv-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:agv-amr-factory-logistics",
+        "route:industrial"
+      ],
+      "uiTop": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial",
+        "series:industrial-scheduling",
+        "post:agv-rgv-multi-vehicle-coordination"
+      ],
+      "scores": [
+        {
+          "id": "post:agv-rgv-multi-vehicle-coordination",
+          "score": 4575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "lab:agv-scheduling",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:multi-equipment-production-logistics-scheduling-case",
+          "score": 3073,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:agv-amr-factory-logistics",
+          "score": 3073,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "route:industrial",
+          "score": 3062,
+          "fields": [
+            "terms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "mixed",
+      "query": "RGV 多车协同",
+      "expect": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "series:industrial-scheduling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 1,
+      "top": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "series:industrial-scheduling",
+        "post:real-time-heuristic-production-dispatching",
+        "post:finite-buffer-production-logistics-optimization",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:agv-rgv-multi-vehicle-coordination",
+        "post:real-time-heuristic-production-dispatching",
+        "post:finite-buffer-production-logistics-optimization",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "scores": [
+        {
+          "id": "post:agv-rgv-multi-vehicle-coordination",
+          "score": 4573,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "series:industrial-scheduling",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:real-time-heuristic-production-dispatching",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:finite-buffer-production-logistics-optimization",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multi-equipment-production-logistics-scheduling-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "zh-term",
+      "query": "有限缓冲区",
+      "expect": [
+        "post:finite-buffer-production-logistics-optimization",
+        "post:production-bottleneck-identification-capacity",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:agv-rgv-multi-vehicle-coordination"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 7,
+      "discoveryCount": 1,
+      "top": [
+        "post:finite-buffer-production-logistics-optimization",
+        "series:industrial-scheduling",
+        "post:production-bottleneck-identification-capacity",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:job-shop-flexible-job-shop-modeling"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:finite-buffer-production-logistics-optimization",
+        "post:production-bottleneck-identification-capacity",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:job-shop-flexible-job-shop-modeling"
+      ],
+      "scores": [
+        {
+          "id": "post:finite-buffer-production-logistics-optimization",
+          "score": 5575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "series:industrial-scheduling",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:production-bottleneck-identification-capacity",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multi-equipment-production-logistics-scheduling-case",
+          "score": 1013,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:job-shop-flexible-job-shop-modeling",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "category": "mixed",
+      "query": "rolling horizon 滚动时域",
+      "expect": [
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:discrete-event-simulation-production-digital-twin"
+      ],
+      "status": "top5",
+      "internalRank": 5,
+      "internalPresent": true,
+      "uiRank": 4,
+      "uiPresent": true,
+      "legacyRank": 5,
+      "hit1": false,
+      "hit3": false,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": false,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": false,
+      "legacyHit5": true,
+      "total": 7,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-elkamel-rolling-horizon-reactive-1999",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:real-time-heuristic-production-dispatching",
+        "post:rolling-horizon-dynamic-rescheduling"
+      ],
+      "uiTop": [
+        "post:mixed-integer-programming-production-scheduling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:real-time-heuristic-production-dispatching",
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:discrete-event-simulation-production-digital-twin"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-elkamel-rolling-horizon-reactive-1999",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:mixed-integer-programming-production-scheduling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:cp-sat-constraint-programming-scheduling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:real-time-heuristic-production-dispatching",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:rolling-horizon-dynamic-rescheduling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "category": "en-term",
+      "query": "discrete event simulation",
+      "expect": [
+        "post:discrete-event-simulation-production-digital-twin",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 3,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 18,
+      "discoveryCount": 2,
+      "top": [
+        "post:discrete-event-simulation-production-digital-twin",
+        "paper:pub-morabito-des-digital-twin-2021",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:smart-manufacturing-joint-simulation-case"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "lab:agv-scheduling",
+        "post:discrete-event-simulation-production-digital-twin",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "scores": [
+        {
+          "id": "post:discrete-event-simulation-production-digital-twin",
+          "score": 5311,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-morabito-des-digital-twin-2021",
+          "score": 4511,
+          "fields": [
+            "title",
+            "category",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:industrial-digital-twin-discrete-event-simulation",
+          "score": 4300,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:multi-equipment-production-logistics-scheduling-case",
+          "score": 3000,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:smart-manufacturing-joint-simulation-case",
+          "score": 3000,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "category": "mixed",
+      "query": "生产瓶颈 bottleneck",
+      "expect": [
+        "post:production-bottleneck-identification-capacity",
+        "post:finite-buffer-production-logistics-optimization",
+        "post:production-scheduling-resource-allocation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 12,
+      "discoveryCount": 1,
+      "top": [
+        "post:production-bottleneck-identification-capacity",
+        "paper:pub-adams-shifting-bottleneck-1988",
+        "paper:pub-li-data-driven-bottleneck-2009",
+        "paper:pub-roser-nakano-bottleneck-comparison-2015",
+        "paper:pub-kumbhar-digital-twin-bottleneck-2022"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:production-bottleneck-identification-capacity",
+        "post:finite-buffer-production-logistics-optimization",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:job-shop-flexible-job-shop-modeling"
+      ],
+      "scores": [
+        {
+          "id": "post:production-bottleneck-identification-capacity",
+          "score": 4311,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-adams-shifting-bottleneck-1988",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-li-data-driven-bottleneck-2009",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-roser-nakano-bottleneck-comparison-2015",
+          "score": 4300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-kumbhar-digital-twin-bottleneck-2022",
+          "score": 4300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "category": "zh-term",
+      "query": "动态重调度",
+      "expect": [
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:real-time-heuristic-production-dispatching",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 10,
+      "discoveryCount": 1,
+      "top": [
+        "paper:pub-vieira-rescheduling-framework-2003",
+        "post:rolling-horizon-dynamic-rescheduling",
+        "series:industrial-scheduling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:cp-sat-constraint-programming-scheduling"
+      ],
+      "uiTop": [
+        "series:industrial-scheduling",
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:real-time-heuristic-production-dispatching"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-vieira-rescheduling-framework-2003",
+          "score": 5300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:rolling-horizon-dynamic-rescheduling",
+          "score": 4512,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:industrial-scheduling",
+          "score": 2000,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:mixed-integer-programming-production-scheduling",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:cp-sat-constraint-programming-scheduling",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    }
+  ]
+}

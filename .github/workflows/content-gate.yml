@@ -99,6 +99,11 @@ jobs:
         if: steps.scope.outputs.relevant == 'true'
         run: python scripts/content_audit.py --ci
 
+      # M5A：README 内容统计与实时内容清单一致性（5 项：规模表/系列/套件数/搜索评测/图谱）。
+      - name: README 统计一致性（check_readme_stats --check）
+        if: steps.scope.outputs.relevant == 'true'
+        run: python scripts/check_readme_stats.py --check
+
       - name: 隔离重建（release_candidate）
         if: steps.scope.outputs.relevant == 'true'
         run: python scripts/release_candidate.py --sha "${{ github.sha }}" --work-dir "$RUNNER_TEMP/rc"

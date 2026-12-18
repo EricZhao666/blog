@@ -1,0 +1,14 @@
+== M4C resource budget ==
+首屏 JS: 576380 B / 预算 640000 B (剩余 63620 B)
+  js  js/data.js             67525 B
+  js  js/user-posts.js         205 B
+  js  js/knowledge.js        80089 B
+  js  js/app.js             428561 B
+首屏 CSS: 208859 B
+搜索索引: 1005104 B | 图谱数据: 630956 B (nodes=573)
+SW CACHE_VERSION: 2026-12-18-2 | 基线: 2026-12-18-2 | assetDigest: c41e328d0bafbbaf
+  REQUIRED_ASSETS      count=8   bytes=889572  
+  OPTIONAL_CORE        count=7   bytes=81683   
+  OPTIONAL_ASSETS      count=31  bytes=1900489 
+  FIRST_SCREEN_ASSETS  count=7   bytes=816159  
+SUMMARY: PASS (blockers=0)

@@ -1,10 +1,10 @@
 {
   "assetCount": 46,
-  "assetDigest": "c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23",
-  "cacheVersion": "2026-12-18-1",
+  "assetDigest": "ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd",
+  "cacheVersion": "2026-12-18-2",
   "listStats": {
     "FIRST_SCREEN_ASSETS": {
-      "bytes": 805470,
+      "bytes": 816404,
       "count": 7,
       "missing": 0
     },
@@ -19,7 +19,7 @@
       "missing": 0
     },
     "REQUIRED_ASSETS": {
-      "bytes": 878883,
+      "bytes": 889817,
       "count": 8,
       "missing": 0
     }
@@ -27,5 +27,5 @@
   "phase": "M4C",
   "recordedAt": "2026-12-18",
   "schemaVersion": 1,
-  "totalBytes": 2861055
+  "totalBytes": 2871989
 }
