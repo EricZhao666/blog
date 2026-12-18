@@ -1,14 +1,14 @@
 group,scenario,metric,value,unit,source,note
-structural,first-screen,jsBytes,639599,B,index.html + scripts,budget=640000 headroom=401
+structural,first-screen,jsBytes,567196,B,index.html + scripts,budget=640000 headroom=72804
 structural,first-screen,cssBytes,207354,B,index.html + styles,
 structural,first-screen,localRequestCount,7,requests,index.html,html+js+css
-structural,search,searchIndexBytes,622371,B,data/search-index.json,
-structural,graph,graphBytes,430349,B,data/content-links.json,nodes=447 explicit=827 series=380 isolated=147
-structural,static,staticPages,90,pages,posts/*.html,bytes=1596055
-structural,sw,REQUIRED_ASSETS,951234,B,sw.js,count=8
-structural,sw,OPTIONAL_CORE,77868,B,sw.js,count=7
-structural,sw,OPTIONAL_ASSETS,1523079,B,sw.js,count=30
-structural,sw,FIRST_SCREEN_ASSETS,877873,B,sw.js,count=7
+structural,search,searchIndexBytes,1005104,B,data/search-index.json,
+structural,graph,graphBytes,630956,B,data/content-links.json,nodes=573 explicit=1195 series=578 isolated=147
+structural,static,staticPages,126,pages,posts/*.html,bytes=2403210
+structural,sw,REQUIRED_ASSETS,878883,B,sw.js,count=8
+structural,sw,OPTIONAL_CORE,81683,B,sw.js,count=7
+structural,sw,OPTIONAL_ASSETS,1900489,B,sw.js,count=31
+structural,sw,FIRST_SCREEN_ASSETS,805470,B,sw.js,count=7
 m4b1,desktop,fcpMs,104,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
 m4b1,desktop,lcpMs,284,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median
 m4b1,desktop,tbtMs,102,ms,docs/maintenance/m4b1-initial-load/comparison.json,cold-home optimized median

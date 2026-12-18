@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="比较 Big-M 析取、网络与时间索引 MILP 建模的紧致性，给出 JSSP 示例、求解状态解释与工业规模下的分解边界。">
+  <title>混合整数规划与生产系统优化：从 Big-M 到时间索引模型 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/mixed-integer-programming-production-scheduling.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="混合整数规划与生产系统优化：从 Big-M 到时间索引模型 · Eric's Notebook">
+  <meta property="og:description" content="比较 Big-M 析取、网络与时间索引 MILP 建模的紧致性，给出 JSSP 示例、求解状态解释与工业规模下的分解边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/mixed-integer-programming-production-scheduling.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="混合整数规划与生产系统优化：从 Big-M 到时间索引模型 · Eric's Notebook">
+  <meta name="twitter:description" content="比较 Big-M 析取、网络与时间索引 MILP 建模的紧致性，给出 JSSP 示例、求解状态解释与工业规模下的分解边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"混合整数规划与生产系统优化：从 Big-M 到时间索引模型","description":"比较 Big-M 析取、网络与时间索引 MILP 建模的紧致性，给出 JSSP 示例、求解状态解释与工业规模下的分解边界。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"生产调度, MILP, 组合优化, 数学建模, 求解器, 优化","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/mixed-integer-programming-production-scheduling.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">混合整数规划与生产系统优化：从 Big-M 到时间索引模型</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E8%B0%83%E5%BA%A6">生产调度</a><a class="tag" href="../#/tags/MILP">MILP</a><a class="tag" href="../#/tags/%E7%BB%84%E5%90%88%E4%BC%98%E5%8C%96">组合优化</a><a class="tag" href="../#/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1">数学建模</a><a class="tag" href="../#/tags/%E6%B1%82%E8%A7%A3%E5%99%A8">求解器</a><a class="tag" href="../#/tags/%E4%BC%98%E5%8C%96">优化</a></div>
+        </div>
+        <p class="course-notes-summary">比较 Big-M 析取、网络与时间索引 MILP 建模的紧致性，给出 JSSP 示例、求解状态解释与工业规模下的分解边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>混合整数规划（Mixed Integer Programming，MILP）是生产调度最经典的精确建模工具。但“能写出模型”和“能在有限时间内得到可用排程”是两回事：同一个 JSSP，用松散 Big-M 写出的模型在几十道工序上可能连可行解都找不到，换成紧致的时间索引模型却能在同样预算内给出更强下界；反过来，时间索引模型变量数随规划时域线性增长，长时域又可能内存爆炸。本文比较几类调度 MILP 建模、求解状态语义与工程分解边界。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>MILP 适合以下调度子问题：</p>
+<ul>
+<li>班次级或滚动窗口内的工序排序与设备分配（数十到数百道工序）；</li>
+<li>交期与延迟成本、换型成本、加班成本、能耗与碳排的联合优化；</li>
+<li>带释放时间、时间窗、冻结区间的有限产能排程；</li>
+<li>需要可证明下界或最优性间隙的场景；</li>
+<li>与库存、运输、人员排班耦合的中等规模生产计划。</li>
+</ul>
+<p>不适合直接把整周、上千道工序、随机故障与全部物流细节塞进一个 MILP 再期待秒级求解。工程上应先问：问题需要多快回答？允许 <code>FEASIBLE</code> 还是必须证明 <code>OPTIMAL</code>？哪些约束是真正硬约束？如果只需要毫秒级派工，实时启发式或 CP-SAT 单点决策更合适；如果要做周计划，分解或时间索引模型更合适。</p>
+<h2>2. 三类常见建模</h2>
+<h3>2.1 Big-M 析取模型</h3>
+<p>以 JSSP 为例，<code>y_ab in {0,1}</code> 表示同一设备上工序 <code>a</code> 是否先于 <code>b</code>：</p>
+<pre><code class="language-text">S_a + p_a &lt;= S_b + M * (1 - y_ab)
+S_b + p_b &lt;= S_a + M * y_ab
+</code></pre>
+<p>优点是变量数少、与析取图一一对应；缺点是线性松弛弱：当 <code>y</code> 取分数时，<code>M</code> 让两条约束几乎都不起作用。收紧 <code>M</code> 的方式包括：用每个工序的最早开工/最晚完工界计算最小常数、删除不可能同机的工序对、利用工序先后传递闭包加有效不等式。Manne 1960 年的模型、Ku 与 Beck 2016 年的计算分析都表明，模型形式与常数选择会显著影响分支定界性能。</p>
+<h3>2.2 时间索引模型</h3>
+<p>将时间离散为槽 <code>t=0,1,..,T-1</code>，定义 <code>x_i,tin {0,1}</code> 表示工序 <code>i</code> 是否在时刻 <code>t</code> 开工，或 <code>z_i,t</code> 表示工序在 <code>t</code> 是否占用设备。以单机或并行机为例：</p>
+<pre><code class="language-text">sum_t x_i,t = 1                          (每道工序开工一次)
+sum_i sum_{tau=t-p_i+1..t} x_i,tau &lt;= 1  (每个时刻设备最多一道工序)
+S_i = sum_t t * x_i,t
+</code></pre>
+<p>这种模型线性松弛通常比 Big-M 紧，容易加入时间窗、分时电价、能耗与人员约束；代价是变量数约为 <code>O(|O|cdot T)</code>，取整时间粒度还要小心：若加工时间不是网格倍数，要么放大时间单位，要么引入非网格约束。</p>
+<h3>2.3 网络流与析取图紧凑模型</h3>
+<p>柔性作业车间还常用网络流或带设备分配变量的紧凑模型。核心是减少对称解、避免对所有设备对都写大常数约束。例如只在可能共享设备且时间窗重叠的工序对之间建立析取关系，并加入“同一工件工序不可重叠”的传递约束。模型越大，越需要预处理：固定必然先后、删除不可行设备、合并等价设备、把冻结任务固定到具体时间窗。</p>
+<h2>3. 目标函数与 ε-约束</h2>
+<p>多目标调度常用两类处理：</p>
+<ul>
+<li><strong>加权和</strong>：<code>minimize w1*Cmax + w2*sum(T_j) + w3*Setup + w4*WIP</code>。实现简单，但权重缩放敏感，不同量纲（分钟、件数、成本）要先归一化；</li>
+<li><strong>ε-约束/分层目标</strong>：先最小化交期违约数，再在允许范围内优化 makespan，再最小化换型。更容易表达业务优先级，但需要多轮求解或单模型多目标支持。</li>
+</ul>
+<p>不要在没有冻结权重和实例集的情况下宣称“某模型多目标更优”。目标权重改变会改变解的结构；论文里的结论必须说明权重、时间限制、实例来源和是否允许改变硬约束。</p>
+<h2>4. 求解状态下不能混淆的语义</h2>
+<p>工业调度里最常见的错误是把求解器返回的状态写成结论：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>求解器状态</th>
+<th>严格含义</th>
+<th>工程写法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OPTIMAL</code></td>
+<td>在给定模型、实例、参数与时间限制内，已证明当前目标值最优（或达到 gap 阈值）</td>
+<td>可写“模型内最优”，同时给出 gap 与模型边界</td>
+</tr>
+<tr>
+<td><code>FEASIBLE</code></td>
+<td>找到了满足所有模型约束的解，但未证明最优</td>
+<td>只能写“可行解”，不能写“最优排程”</td>
+</tr>
+<tr>
+<td><code>INFEASIBLE</code></td>
+<td>在模型约束下无可行解</td>
+<td>必须检查模型是否过约束、输入是否冲突，再回退规则</td>
+</tr>
+<tr>
+<td><code>UNBOUNDED</code></td>
+<td>目标无界，通常是建模错误</td>
+<td>修复模型，不得下发</td>
+</tr>
+<tr>
+<td><code>TIMEOUT</code></td>
+<td>在时间预算内未完成搜索</td>
+<td>返回当前可行解时必须标注 <code>FEASIBLE</code>，否则回退安全策略</td>
+</tr>
+</tbody></table></div>
+<p>即便状态是 <code>OPTIMAL</code>，也只证明“在这个数学模型中、在给定候选任务和约束下最优”。真实产线还存在模型未表达的设备故障、人员状态、质量返工和物流随机性；模型最优不等于真实生产最优。合成案例中的收益也不能直接写成工厂收益，见第 12 篇的边界说明。</p>
+<h2>5. 一个可复现的 4 工序小例子</h2>
+<p>两台设备、两个工件，每个工件两道工序：</p>
+<ul>
+<li>J1：M1(3) → M2(2)，交期 8；</li>
+<li>J2：M2(2) → M1(4)，交期 7。</li>
+</ul>
+<p>按“先到先排”可得：J1 在 M1 0–3、M2 3–5；J2 在 M2 0–2、M1 4–8，最大完工时间 8，J1 延迟 0、J2 延迟 1。若把 J2 的 M2 工序稍早完成、M1 从 2 开始，需要检查 M1 上 J1 是否结束于 3，无法重叠；交换顺序让 J2 在 M1 0–4、J1 在 M1 4–7，则 J2 在 M2 0–2 后可在 M1 0–4 完成，总完工 7、J1 延迟 0。这个手算例子说明：目标从 makespan 8 改到 7 只改变了一个析取方向；但如果没有显式检查工件先后与设备互斥，看似更优的 6 是不可行的。</p>
+<p>代码层面应把模型构建与结果校验分开：</p>
+<pre><code class="language-python">def solve_schedule(instance, time_limit_s=10.0):
+    model = build_mip(instance)       # 变量、约束、目标
+    status, objective, actions = run_solver(model, time_limit_s)
+    report = {
+        "status": status,              # OPTIMAL / FEASIBLE / INFEASIBLE / TIMEOUT
+        "objective": objective,
+        "actions": actions,
+    }
+    if status in ("TIME_LIMIT", "TIMEOUT") and actions:
+        report["status"] = "FEASIBLE"
+    violations = verify_physical_constraints(instance, actions)
+    report["physicalViolations"] = violations
+    if violations or not actions:
+        report["fallback"] = "dispatch_by_rule"
+    return report
+</code></pre>
+<p>独立校验器是 MILP 交付的必需件：检查每道工序恰好一次、工件先后、设备互斥、释放时间、冻结区间与缓冲区约束。它不能复用模型里的同一套表达式，否则模型写错时校验也会一起错。</p>
+<h2>6. 工业规模下的分解与混合</h2>
+<p>当模型规模超过单次 MILP 的舒适区，常用分解策略：</p>
+<ol>
+<li><strong>时间分解</strong>：滚动时域，每次只优化未来窗口并冻结执行中任务；</li>
+<li><strong>设备/单元分解</strong>：按瓶颈设备或制造单元拆分，协调共享资源（车辆、模具、人员）；</li>
+<li><strong>问题分解</strong>：先分配设备/批次，再排每台设备顺序；每层单独 MILP 或 CP；</li>
+<li><strong>MILP + CP 混合</strong>：MILP 处理线性成本与库存，CP 处理复杂时序与逻辑约束；</li>
+<li><strong>原始启发式 + 局部搜索</strong>：用 MILP 产生初始解，再用邻域交换改进，保留可行性与时间预算。</li>
+</ol>
+<p>分解不是免费的：子问题独立最优不保证全局最优，需要在边界上传递资源可用时间与目标权重，或者用协调层做迭代。工程报告应说明分解后的近似性质，不要把它称为全局最优。</p>
+<h2>7. 计算复杂度与实时性边界</h2>
+<p>JSSP/FJSP 均为 NP-hard，MILP 求解器在最坏情况下需要指数时间。工程上要明确三个时间量：</p>
+<ul>
+<li><strong>建模时间</strong>：模型构建与校验耗时，通常应小于求解预算的显著部分；</li>
+<li><strong>求解时间</strong>：受时间限制控制，必须可中断；超时回退；</li>
+<li><strong>验证与下发时间</strong>：独立约束校验、冲突检测与通信耗时。</li>
+</ul>
+<p>实时调度（秒级甚至毫秒级）通常不适合在线求解完整 MILP，除非规模很小或问题结构特殊；此时应保留 MILP 做离线/班次优化，在线用规则或轻量 CP 做派工，并把 MILP 结果作为参考界或回退策略。</p>
+<h2>8. 常见工程错误</h2>
+<ol>
+<li><strong>Big-M 取值随意</strong>：松弛极弱、数值不稳定，分支定界性能崩溃；</li>
+<li><strong>用容量聚合取代互斥</strong>：<code>sum p &lt;= m*T</code> 允许同机重叠；</li>
+<li><strong>把换型时间塞进加工时间</strong>：依赖顺序的换型被错误均摊；</li>
+<li><strong>忽略时间索引粒度</strong>：非网格加工时间被四舍五入，排程不可执行；</li>
+<li><strong>把 FEASIBLE 润色成最优</strong>：结论失真；</li>
+<li><strong>模型与校验共享同一错误逻辑</strong>：看似零违规，实则缺少约束；</li>
+<li><strong>无界/不可行未区分并直接下发</strong>：可能输出空计划或异常计划；</li>
+<li><strong>不报告时间预算与实例规模</strong>：结果无法复现，也无法判断是否可在线使用。</li>
+</ol>
+<h2>9. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-wagner-machine-scheduling-ilp-1959">Wagner，1959：机器调度的整数线性规划模型</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-manne-jobshop-milp-1960">Manne，1960：作业车间调度的离散线性规划</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ku-beck-mip-jobshop-2016">Ku 与 Beck，2016：JSSP 混合整数模型的计算分析</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-dacol-teppan-industrial-cp-2022">Da Col 与 Teppan，2022：工业规模作业车间约束规划</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/job-shop-flexible-job-shop-modeling.html" class="wikilink" data-wikilink="post:job-shop-flexible-job-shop-modeling">车间生产调度建模：JSSP 与 FJSP</a></li>
+<li><a href="../posts/cp-sat-constraint-programming-scheduling.html" class="wikilink" data-wikilink="post:cp-sat-constraint-programming-scheduling">CP-SAT 约束规划与工业调度</a></li>
+<li><a href="../posts/rolling-horizon-dynamic-rescheduling.html" class="wikilink" data-wikilink="post:rolling-horizon-dynamic-rescheduling">滚动时域优化与动态重调度</a></li>
+<li><a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a></li>
+<li>关联 R7：<a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业 MPC 多约束优化</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="job-shop-flexible-job-shop-modeling.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标</span></a>
+      <a class="post-nav-item post-nav-next" href="multi-equipment-production-logistics-scheduling-case.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">多设备协同生产物流调度综合案例：A–D 策略的同输入对照</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/mixed-integer-programming-production-scheduling">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

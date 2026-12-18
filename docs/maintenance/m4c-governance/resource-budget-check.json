@@ -1,5 +1,15 @@
 {
-  "attribution": [],
+  "attribution": [
+    {
+      "attribution": "人工审查",
+      "baselineBytes": 1005016,
+      "category": "人工审查",
+      "currentBytes": 1005104,
+      "deltaBytes": 88,
+      "evidence": "内容规模/派生数据变化（posts 126→126）",
+      "resource": "data/search-index.json"
+    }
+  ],
   "attributionCategories": [
     "功能新增",
     "内容自然增长",
@@ -12,8 +22,8 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 559866,
-    "headroomBytes": 80134,
+    "firstScreenJsBytes": 567196,
+    "headroomBytes": 72804,
     "overBudget": false
   },
   "findings": [],
@@ -21,13 +31,13 @@
     "cssBytes": 207354,
     "cssRequestCount": 2,
     "htmlBytes": 8844,
-    "jsBytes": 559866,
+    "jsBytes": 567196,
     "jsRequestCount": 4,
     "scripts": [
       {
-        "bytes": 60195,
+        "bytes": 67525,
         "path": "js/data.js",
-        "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
+        "sha256": "f5b51fee965aeffaca1bef83031c7680fe3c96b1aa67ec35cb45f8938ed93355"
       },
       {
         "bytes": 205,
@@ -59,15 +69,15 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 798140,
+    "bytes": 805470,
     "count": 7,
     "missing": 0
   },
   "graph": {
     "file": {
-      "bytes": 559830,
+      "bytes": 630956,
       "path": "data/content-links.json",
-      "sha256": "8dcaa33922d5ab56823c76751f3fbd916fb721c767821d80900c8523c8582f63"
+      "sha256": "e5ef16fb1ed0f8b69139c4e3a47df6bf41ef7ad7e3e6f35dd3c3469eea4ec2b5"
     },
     "stats": {
       "byType": {
@@ -75,11 +85,11 @@
         "lib": 6,
         "material": 74,
         "note": 14,
-        "paper": 272,
-        "post": 114,
+        "paper": 302,
+        "post": 126,
         "project": 6
       },
-      "explicitEdges": 1079,
+      "explicitEdges": 1195,
       "invalidWikilinks": 0,
       "isolated": 147,
       "isolatedKeys": [
@@ -231,62 +241,62 @@
         "project:defect-inspection",
         "project:slam-agv"
       ],
-      "nodes": 531,
-      "seriesEdges": 512,
+      "nodes": 573,
+      "seriesEdges": 578,
       "unresolved": 0
     }
   },
   "optionalAssets": {
-    "bytes": 1796310,
+    "bytes": 1900489,
     "count": 31,
     "missing": 0
   },
   "optionalCore": {
-    "bytes": 80041,
+    "bytes": 81683,
     "count": 7,
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 871553,
+    "bytes": 878883,
     "count": 8,
     "missing": 0
   },
   "root": "D:\\workfunny\\blog",
   "searchIndex": {
-    "bytes": 869358,
+    "bytes": 1005104,
     "path": "data/search-index.json",
-    "sha256": "9ed4c0b0d9e45981800579a455b479be613f884d20bc159884db657e61670edb"
+    "sha256": "4b09c8cd5bb6788a8f6d9c7638bc4c4d75884b5456ae06247318fe8bc89eba18"
   },
   "status": "PASS",
   "sw": {
     "assetDigest": {
       "assetCount": 46,
-      "digest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+      "digest": "c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23",
       "missing": [],
-      "totalBytes": 2747904
+      "totalBytes": 2861055
     },
     "baseline": {
       "assetCount": 46,
-      "assetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
-      "cacheVersion": "2026-12-17-5",
+      "assetDigest": "c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23",
+      "cacheVersion": "2026-12-18-1",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 798140,
+          "bytes": 805470,
           "count": 7,
           "missing": 0
         },
         "OPTIONAL_ASSETS": {
-          "bytes": 1796310,
+          "bytes": 1900489,
           "count": 31,
           "missing": 0
         },
         "OPTIONAL_CORE": {
-          "bytes": 80041,
+          "bytes": 81683,
           "count": 7,
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 871553,
+          "bytes": 878883,
           "count": 8,
           "missing": 0
         }
@@ -294,27 +304,27 @@
       "phase": "M4C",
       "recordedAt": "2026-12-18",
       "schemaVersion": 1,
-      "totalBytes": 2747904
+      "totalBytes": 2861055
     },
-    "cacheVersion": "2026-12-17-5",
+    "cacheVersion": "2026-12-18-1",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 798140,
+        "bytes": 805470,
         "count": 7,
         "missing": 0
       },
       "OPTIONAL_ASSETS": {
-        "bytes": 1796310,
+        "bytes": 1900489,
         "count": 31,
         "missing": 0
       },
       "OPTIONAL_CORE": {
-        "bytes": 80041,
+        "bytes": 81683,
         "count": 7,
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 871553,
+        "bytes": 878883,
         "count": 8,
         "missing": 0
       }

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "before": "docs/content/robotics-r8/evidence/search-dom-r8r.json",
+  "after": "docs/content/robotics-r9/evidence/search-dom-r9.json",
+  "overallBefore": {
+    "default": {
+      "count": 56,
+      "top1": 0.875,
+      "top3": 0.9107,
+      "top5": 0.9821
+    },
+    "viewport": {
+      "count": 56,
+      "top1": 0.875,
+      "top3": 0.9107,
+      "top5": 0.9821
+    },
+    "expanded": {
+      "count": 56,
+      "top1": 0.875,
+      "top3": 0.9107,
+      "top5": 0.9821
+    },
+    "viewportNotVisible": [
+      "q39"
+    ]
+  },
+  "overallAfter": {
+    "default": {
+      "count": 56,
+      "top1": 0.8393,
+      "top3": 0.9107,
+      "top5": 0.9821
+    },
+    "viewport": {
+      "count": 56,
+      "top1": 0.8393,
+      "top3": 0.9107,
+      "top5": 0.9821
+    },
+    "expanded": {
+      "count": 56,
+      "top1": 0.8393,
+      "top3": 0.9107,
+      "top5": 0.9821
+    },
+    "viewportNotVisible": [
+      "q39"
+    ]
+  },
+  "rowChanges": [
+    {
+      "id": "q33",
+      "query": "RGV",
+      "changed": {
+        "defaultRank": {
+          "before": 1,
+          "after": 2
+        },
+        "viewportRank": {
+          "before": 1,
+          "after": 2
+        },
+        "expandedRank": {
+          "before": 1,
+          "after": 2
+        },
+        "defaultTop1": {
+          "before": true,
+          "after": false
+        }
+      },
+      "defaultBefore": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "defaultAfter": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ]
+    },
+    {
+      "id": "q36",
+      "query": "AGV 调度",
+      "changed": {
+        "defaultRank": {
+          "before": 1,
+          "after": 2
+        },
+        "viewportRank": {
+          "before": 1,
+          "after": 2
+        },
+        "expandedRank": {
+          "before": 1,
+          "after": 2
+        },
+        "defaultTop1": {
+          "before": true,
+          "after": false
+        }
+      },
+      "defaultBefore": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial",
+        "post:agv-amr-factory-logistics",
+        "post:smart-manufacturing-joint-simulation-case"
+      ],
+      "defaultAfter": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial",
+        "series:industrial-scheduling"
+      ]
+    }
+  ]
+}

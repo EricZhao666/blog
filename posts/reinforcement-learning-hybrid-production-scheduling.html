@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="梳理 DRL 求解 JSSP/FJSP 的状态表示、动作与奖励设计，讨论约束不可满足、泛化与仿真到现场差距，并给出与启发式/CP 的组合架构。">
+  <title>强化学习与混合智能调度：图状态、动作空间与安全回退 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/reinforcement-learning-hybrid-production-scheduling.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="强化学习与混合智能调度：图状态、动作空间与安全回退 · Eric's Notebook">
+  <meta property="og:description" content="梳理 DRL 求解 JSSP/FJSP 的状态表示、动作与奖励设计，讨论约束不可满足、泛化与仿真到现场差距，并给出与启发式/CP 的组合架构。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/reinforcement-learning-hybrid-production-scheduling.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="强化学习与混合智能调度：图状态、动作空间与安全回退 · Eric's Notebook">
+  <meta name="twitter:description" content="梳理 DRL 求解 JSSP/FJSP 的状态表示、动作与奖励设计，讨论约束不可满足、泛化与仿真到现场差距，并给出与启发式/CP 的组合架构。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"强化学习与混合智能调度：图状态、动作空间与安全回退","description":"梳理 DRL 求解 JSSP/FJSP 的状态表示、动作与奖励设计，讨论约束不可满足、泛化与仿真到现场差距，并给出与启发式/CP 的组合架构。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"强化学习, 智能调度, 图神经网络, DRL, 混合智能, 调度规则","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/reinforcement-learning-hybrid-production-scheduling.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">强化学习与混合智能调度：图状态、动作空间与安全回退</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0">强化学习</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E8%B0%83%E5%BA%A6">智能调度</a><a class="tag" href="../#/tags/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">图神经网络</a><a class="tag" href="../#/tags/DRL">DRL</a><a class="tag" href="../#/tags/%E6%B7%B7%E5%90%88%E6%99%BA%E8%83%BD">混合智能</a><a class="tag" href="../#/tags/%E8%B0%83%E5%BA%A6%E8%A7%84%E5%88%99">调度规则</a></div>
+        </div>
+        <p class="course-notes-summary">梳理 DRL 求解 JSSP/FJSP 的状态表示、动作与奖励设计，讨论约束不可满足、泛化与仿真到现场差距，并给出与启发式/CP 的组合架构。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>强化学习（Reinforcement Learning，RL）给调度带来一种诱人的承诺：不需要为每个场景手写规则，让智能体在仿真中自己学会“怎么派工”。但在真实生产系统里，调度动作受硬约束限制，训练分布与现场分布不同，错误动作成本高且不可随意试错。RL 更适合作为混合调度架构中的一个组件，而不是替代约束检查、仿真验证和安全回退的“黑盒大脑”。本文梳理 DRL 调度建模、常用网络结构、混合架构与部署边界。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>RL 调度可尝试解决：</p>
+<ul>
+<li>作业车间/柔性作业车间中，按当前状态反复选择下一道工序或设备；</li>
+<li>动态到达、插单或故障下的在线派工；</li>
+<li>多车/多资源系统的实时任务分配；</li>
+<li>规则参数自适应（如动态优先级权重随工况调整）；</li>
+<li>与调度仿真器结合，为大规模实例学习近似策略。</li>
+</ul>
+<p>它的优势是推理时可做到毫秒级（一次前向计算），适合求解器来不及的在线场景；缺点是训练成本高、泛化难、约束满足需要显式处理、结果可解释性弱。以下情况不应优先用 RL：问题规模小且 CP-SAT 能在预算内稳定求解；业务规则频繁变化且没有稳定仿真器；没有可靠约束检查与回退机制；无法承担训练、版本管理与再训练成本。</p>
+<h2>2. MDP/序列决策建模</h2>
+<p>调度 RL 通常建模为马尔可夫决策过程或部分可观测决策过程：</p>
+<ul>
+<li><strong>状态 <code>s_t</code></strong>：当前时间、待加工工序集合、各设备可用时间与负载、车辆位置/状态、缓冲区占用、物料与载具库存、剩余交期或优先级；</li>
+<li><strong>动作 <code>a_t</code></strong>：选择可执行的 <code>(设备/车辆, 工序/任务)</code> 对，或选择一条派工规则；动作空间必须有可行性掩码（mask），禁止选择违反载荷、缓冲、故障或物料约束的动作；</li>
+<li><strong>奖励 <code>r_t</code></strong>：常以目标增量为负成本，例如 <code>-ΔCmax</code>、<code>-Δ总延迟</code>、<code>-Δ缺料停机时间</code>、<code>-Δ在制品</code>；稀疏奖励（只在完工时给）训练困难，可加入势函数塑形，但势函数不能引入目标偏差；</li>
+<li><strong>转移 <code>P(s_{t+1}|s_t,a_t)</code></strong>：由生产物流仿真器给出，包含随机故障、运输时间与需求变化；</li>
+<li><strong>策略 <code>π_θ(a_t|s_t)</code></strong>：输出动作分布或每个候选动作的得分。</li>
+</ul>
+<p>一个常见误区是把“单步局部奖励最优”当作“排程全局最优”。若奖励只惩罚当前等待或缺料，智能体可能通过耗尽载具、制造在制品或牺牲后期交期换取短视收益。奖励设计必须与最终评价指标一致，并同时在独立仿真场景中检验。</p>
+<h2>3. 状态表示与网络结构</h2>
+<h3>3.1 手工特征 + MLP</h3>
+<p>把队列长度、设备剩余加工时间、车辆距离、缺料时间等拼成定长向量，用全连接网络输出动作分数。优点是工程简单、可解释；缺点是固定维数难以处理不同任务/设备数量，泛化受限。</p>
+<h3>3.2 图神经网络（GNN）</h3>
+<p>把工序/设备/车辆表示为节点，先后约束与资源关系表示为边，用图神经网络聚合邻居信息，再对候选操作打分。这类结构对 JSSP/FJSP 的析取图或异构图有自然对应：</p>
+<ul>
+<li>节点特征：工序加工时间、释放/交期、设备当前可用时间、缓冲区占用；</li>
+<li>边特征：工件先后、候选设备、共享资源关系；</li>
+<li>输出：每个可行动作的得分，经 mask 后采样或取最大。</li>
+</ul>
+<p>Zhang 等（2020）提出基于图神经网络与 PPO 的学习调度方法，把调度状态表示为析取图并学习构造调度；Song 等（2022/2023）研究 GNN + DRL 求解柔性作业车间；Luo（2020）把 DRL 用于带新任务插入的动态 FJSP。它们分别给出了特定实例与实验设置下的结果，不能理解为跨所有车间通用。</p>
+<h3>3.3 多智能体与规则选择</h3>
+<p>另一条路线不让每个派工都从零选动作，而是让 RL 在少量候选规则（FIFO、SPT、缺料优先、复合优先级）之间切换，或调整规则权重。这种“规则选择型 RL”动作空间小、可解释性更好，即使策略异常也能回退到固定规则，适合工业落地。</p>
+<h2>4. 混合智能调度架构</h2>
+<p>推荐把 RL 放在“建议层”，保留独立的安全与约束层：</p>
+<pre><code class="language-text">状态快照 -&gt; 特征/图构建 -&gt; DRL 策略（推理） -&gt; 动作可行性 mask
+        -&gt; 物理约束闸门 -&gt; 调度指令
+        -&gt; 若模型不可用/超时/违规：回退到规则或 CP-SAT 可行解
+</code></pre>
+<p>关键设计：</p>
+<ol>
+<li><strong>动作掩码</strong>：由独立约束模块计算可行动作集合，RL 只能在可行集合中选；mask 不能复用训练代码里的假设，否则约束漏检；</li>
+<li><strong>影子模式</strong>：上线初期 RL 只输出建议，不直接控制现场；记录与生产规则选择的差异、预测收益与实际结果；</li>
+<li><strong>安全回退</strong>：推理超时、输入缺失、分布外状态或置信度低时回退到确定性规则；回退次数必须监控；</li>
+<li><strong>CP-SAT/启发式混合</strong>：小规模或需要最优性证明时用 CP-SAT；在线高频决策用 RL 策略；RL 结果可由 CP 做局部可行性修复；</li>
+<li><strong>可复现实验协议</strong>：固定训练/验证/测试实例集、随机种子、训练预算、特征版本与硬件；同一实例集比较规则、CP-SAT 与 RL，报告时间预算、可行率、目标和方差</li>
+<li><strong>状态版本化</strong>：特征定义变化后旧模型不再可靠，需按版本管理并记录兼容性。</li>
+</ol>
+<h2>5. 训练与评价中的常见陷阱</h2>
+<ul>
+<li><strong>训练/测试泄漏</strong>：同一实例或同一随机轨迹的变形出现在训练与测试中，性能虚高；应按订单/场景/时间划分；</li>
+<li><strong>只报平均目标不报尾部</strong>：调度现场关心最差交期与缺料风险，均值和方差、P95/P99 都要报告；</li>
+<li><strong>忽略推理时间</strong>：神经网络推理在嵌入式控制器或高并发下可能超预算；必须测量 P95；</li>
+<li><strong>用训练奖励代替业务指标</strong>：训练 reward 与完成产量、交期、缺料停机率、未完成任务数不一致；</li>
+<li><strong>忽视约束可行率</strong>：策略输出不可行动作比例、回退次数、物理违规次数必须为零（或明确处理）；</li>
+<li><strong>分布外工况</strong>：新产品、设备降级、车辆故障会改变状态分布；需要持续监控与再训练机制；</li>
+<li><strong>把仿真收益写成现场收益</strong>：sim-to-real 差距包括传感器噪声、执行延迟、人工干预与设备差异。</li>
+</ul>
+<h2>6. 复杂度与适用边界</h2>
+<p>DRL 训练阶段需要大量仿真交互，计算成本远高于传统规则；推理阶段一次前向计算通常是毫秒级，但图构建、特征提取与动作 mask 可能成为瓶颈。适用边界：</p>
+<ul>
+<li>问题规模大、变化快、规则难以手工覆盖，且有高保真仿真器与充足离线数据；</li>
+<li>能够接受近似策略，并保留安全回退与人工监督；</li>
+<li>评价目标稳定，不会频繁改变奖励/约束；</li>
+<li>对比基准必须包含简单启发式与精确求解器（在可解规模上），否则无法证明 RL 的价值。</li>
+</ul>
+<p>在可解的小规模实例上，RL 若无法稳定优于 CP-SAT 的限时可行解，或无法在动态扰动下优于动态优先级规则，就应如实报告。不能用“训练了很多步”替代可复现的对比证据。</p>
+<h2>7. 可复现实验骨架</h2>
+<pre><code class="language-python">def evaluate_policy(env_factory, agent, instances, seeds, time_budget_ms=4.0):
+    results = []
+    for inst in instances:
+        for seed in seeds:
+            env = env_factory(inst, seed)          # 同一实例与种子轨迹
+            state = env.reset()
+            done = False
+            while not done:
+                feasible = env.feasible_actions()  # 独立约束 mask
+                if not feasible:
+                    action = env.safe_fallback(state)
+                else:
+                    t0 = time.perf_counter()
+                    score = agent.score(state)
+                    mask_scores = {a: score[a] for a in feasible}
+                    action = max(mask_scores, key=lambda a: (mask_scores[a], str(a)))
+                    elapsed_ms = (time.perf_counter() - t0) * 1000
+                    if elapsed_ms &gt; time_budget_ms:
+                        action = env.safe_fallback(state)
+                state, reward, done, info = env.step(action)
+            results.append(env.metrics())
+    return aggregate(results)
+</code></pre>
+<p>这个骨架把约束 mask、安全回退、推理计时和独立评价暴露出来；任何一项缺失，RL 结果都不足以进入生产比较。</p>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-zhang-learning-dispatch-jsp-2020">Zhang 等，2020：基于深度强化学习的学习调度</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-song-fjsp-gnn-drl-2022">Song 等，2022：基于图神经网络与深度强化学习的 FJSP</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-luo-dynamic-fjsp-drl-2020">Luo，2020：新任务插入下动态 FJSP 的深度强化学习</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-dacol-teppan-industrial-cp-2022">Da Col 与 Teppan，2022：工业规模作业车间约束规划</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/job-shop-flexible-job-shop-modeling.html" class="wikilink" data-wikilink="post:job-shop-flexible-job-shop-modeling">车间调度建模：JSSP 与 FJSP</a></li>
+<li><a href="../posts/cp-sat-constraint-programming-scheduling.html" class="wikilink" data-wikilink="post:cp-sat-constraint-programming-scheduling">CP-SAT 约束规划与工业调度</a></li>
+<li><a href="../posts/real-time-heuristic-production-dispatching.html" class="wikilink" data-wikilink="post:real-time-heuristic-production-dispatching">工业实时启发式调度</a></li>
+<li><a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a></li>
+<li>关联 R3：<a href="../posts/rl-from-mdp-to-ppo.html" class="wikilink" data-wikilink="post:rl-from-mdp-to-ppo">从 MDP 到 PPO</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="real-time-heuristic-production-dispatching.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业实时启发式调度：FIFO、SPT、EDD 与缺料风险优先</span></a>
+      <a class="post-nav-item post-nav-next" href="rolling-horizon-dynamic-rescheduling.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">滚动时域优化与动态重调度：事件触发、冻结任务与稳定性</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/reinforcement-learning-hybrid-production-scheduling">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

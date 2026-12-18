@@ -133,6 +133,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/agv-rgv-multi-vehicle-coordination.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/arm-trajectory-planning.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -146,6 +152,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/camera-model-calibration-geometry.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/cp-sat-constraint-programming-scheduling.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -182,6 +194,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/digital-twin-manufacturing.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/discrete-event-simulation-production-digital-twin.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -224,6 +242,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/fast-lio2-vs-lio-sam-math-architecture.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/finite-buffer-production-logistics-optimization.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -301,6 +325,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-production-scheduling-system-architecture.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/industrial-protocols-it-ot-convergence.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -337,6 +367,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/job-shop-flexible-job-shop-modeling.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/long-term-autonomous-equipment-health-management-case.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -355,6 +391,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/mixed-integer-programming-production-scheduling.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/ml-fundamentals-overview.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -368,6 +410,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/multi-condition-equipment-health-assessment-baseline.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/multi-equipment-production-logistics-scheduling-case.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -451,7 +499,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/production-bottleneck-identification-capacity.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/production-scheduling-resource-allocation.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/real-time-heuristic-production-dispatching.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/reinforcement-learning-hybrid-production-scheduling.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -644,6 +710,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/robotics-textbook-notes.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/rolling-horizon-dynamic-rescheduling.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "before": "docs/content/robotics-r8/evidence/search-eval-58-r8r.json",
+  "after": "docs/content/robotics-r9/evidence/search-eval-58-r9.json",
+  "overallBefore": {
+    "internal": {
+      "count": 56,
+      "top1": 0.875,
+      "top3": 0.9821,
+      "top5": 1
+    },
+    "ui": {
+      "count": 56,
+      "top1": 0.6429,
+      "top3": 0.8393,
+      "top5": 0.9286
+    },
+    "legacy": {
+      "count": 58,
+      "top1": 0.8793,
+      "top3": 0.9828,
+      "top5": 1
+    }
+  },
+  "overallAfter": {
+    "internal": {
+      "count": 56,
+      "top1": 0.8393,
+      "top3": 0.9821,
+      "top5": 1
+    },
+    "ui": {
+      "count": 56,
+      "top1": 0.6429,
+      "top3": 0.8393,
+      "top5": 0.9286
+    },
+    "legacy": {
+      "count": 58,
+      "top1": 0.8448,
+      "top3": 0.9828,
+      "top5": 1
+    }
+  },
+  "rowChanges": [
+    {
+      "id": "q14",
+      "query": "数字孪生",
+      "changed": {},
+      "topBefore": [
+        "post:digital-twin-manufacturing",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "paper:pub-saxena-cmapss-2008",
+        "paper:pub-lee-phm-rotary-2014",
+        "paper:pub-lei-rul-review-2018"
+      ],
+      "topAfter": [
+        "post:digital-twin-manufacturing",
+        "paper:pub-grieves-digital-twin-2017",
+        "paper:pub-tao-digital-twin-industry-2019",
+        "paper:pub-kritzinger-digital-twin-review-2018",
+        "post:industrial-digital-twin-discrete-event-simulation"
+      ],
+      "uiTopBefore": [
+        "series:industrial",
+        "post:digital-twin-manufacturing",
+        "post:industrial-digital-twin-discrete-event-simulation"
+      ],
+      "uiTopAfter": [
+        "series:industrial",
+        "post:digital-twin-manufacturing",
+        "post:industrial-digital-twin-discrete-event-simulation"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "生产调度",
+      "changed": {},
+      "topBefore": [
+        "post:production-scheduling-resource-allocation",
+        "paper:pub-johnson-flowshop-1954",
+        "paper:pub-panwalkar-scheduling-rules-1977",
+        "paper:pub-graham-scheduling-survey-1979",
+        "paper:pub-vis-agv-survey-2006"
+      ],
+      "topAfter": [
+        "post:production-scheduling-resource-allocation",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ],
+      "uiTopBefore": [
+        "post:production-scheduling-resource-allocation",
+        "post:robot-policy-learning-roadmap",
+        "post:smart-manufacturing-joint-simulation-case"
+      ],
+      "uiTopAfter": [
+        "post:production-scheduling-resource-allocation",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:job-shop-flexible-job-shop-modeling"
+      ]
+    },
+    {
+      "id": "q30",
+      "query": "AGV",
+      "changed": {},
+      "topBefore": [
+        "post:agv-amr-factory-logistics",
+        "lab:agv-scheduling",
+        "paper:pub-li-drl-agv-jsp-2025",
+        "paper:pub-vis-agv-survey-2006",
+        "route:industrial"
+      ],
+      "topAfter": [
+        "post:agv-amr-factory-logistics",
+        "post:agv-rgv-multi-vehicle-coordination",
+        "lab:agv-scheduling",
+        "paper:pub-qiu-agv-scheduling-survey-2002",
+        "paper:pub-singh-agv-battery-matheuristic-2021"
+      ],
+      "uiTopBefore": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial"
+      ],
+      "uiTopAfter": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial"
+      ]
+    },
+    {
+      "id": "q31",
+      "query": "OEE",
+      "changed": {},
+      "topBefore": [
+        "lab:oee-analysis",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama",
+        "post:long-term-autonomous-industrial-control-architecture"
+      ],
+      "topAfter": [
+        "lab:oee-analysis",
+        "post:production-bottleneck-identification-capacity",
+        "post:industrial-robot-smart-manufacturing-panorama",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTopBefore": [
+        "lab:oee-analysis",
+        "route:industrial",
+        "post:industrial-robot-smart-manufacturing-panorama"
+      ],
+      "uiTopAfter": [
+        "lab:oee-analysis",
+        "route:industrial",
+        "post:production-bottleneck-identification-capacity"
+      ]
+    },
+    {
+      "id": "q33",
+      "query": "RGV",
+      "changed": {
+        "internalRank": {
+          "before": 1,
+          "after": 2
+        },
+        "legacyRank": {
+          "before": 1,
+          "after": 2
+        },
+        "hit1": {
+          "before": true,
+          "after": false
+        },
+        "legacyHit1": {
+          "before": true,
+          "after": false
+        },
+        "status": {
+          "before": "top1",
+          "after": "top3"
+        }
+      },
+      "topBefore": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "topAfter": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "lab:agv-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "paper:pub-li-rmgv-biobjective-2024",
+        "route:industrial"
+      ],
+      "uiTopBefore": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "post:robotics-embodied-ai-panorama"
+      ],
+      "uiTopAfter": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial-scheduling"
+      ]
+    },
+    {
+      "id": "q36",
+      "query": "AGV 调度",
+      "changed": {
+        "internalRank": {
+          "before": 1,
+          "after": 2
+        },
+        "legacyRank": {
+          "before": 1,
+          "after": 2
+        },
+        "hit1": {
+          "before": true,
+          "after": false
+        },
+        "legacyHit1": {
+          "before": true,
+          "after": false
+        },
+        "status": {
+          "before": "top1",
+          "after": "top3"
+        }
+      },
+      "topBefore": [
+        "lab:agv-scheduling",
+        "post:agv-amr-factory-logistics",
+        "route:industrial",
+        "series:industrial",
+        "paper:pub-vis-agv-survey-2006"
+      ],
+      "topAfter": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "lab:agv-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:agv-amr-factory-logistics",
+        "route:industrial"
+      ],
+      "uiTopBefore": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial"
+      ],
+      "uiTopAfter": [
+        "lab:agv-scheduling",
+        "route:industrial",
+        "series:industrial"
+      ]
+    },
+    {
+      "id": "q38",
+      "query": "离线 RL",
+      "changed": {},
+      "topBefore": [
+        "paper:pub-iql-2021",
+        "post:iql-cql-offline-robot-rl",
+        "paper:pub-cql-2020",
+        "series:learning",
+        "series:rl"
+      ],
+      "topAfter": [
+        "paper:pub-iql-2021",
+        "post:iql-cql-offline-robot-rl",
+        "paper:pub-cql-2020",
+        "series:learning",
+        "series:rl"
+      ],
+      "uiTopBefore": [
+        "series:learning",
+        "series:rl",
+        "post:iql-cql-offline-robot-rl"
+      ],
+      "uiTopAfter": [
+        "series:learning",
+        "series:rl",
+        "post:iql-cql-offline-robot-rl"
+      ]
+    }
+  ]
+}

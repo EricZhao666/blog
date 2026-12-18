@@ -4447,5 +4447,594 @@
     ],
     "summary": "提出卷积神经网络数据驱动故障诊断方法；摘要报告将信号转换为二维/序列表示后用于故障分类的框架。",
     "retrievedAt": "2026-12-17"
+  },
+  {
+    "id": "pub-garey-flowshop-jobshop-complexity-1976",
+    "title": "The Complexity of Flowshop and Jobshop Scheduling",
+    "authors": "Michael R. Garey, D. S. Johnson, Ravi Sethi",
+    "year": 1976,
+    "date": "1976-05-01",
+    "venue": "Mathematics of Operations Research, 1(2), 117–129",
+    "url": "https://doi.org/10.1287/moor.1.2.117",
+    "doi": "10.1287/moor.1.2.117",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "生产调度理论与建模",
+    "collections": [
+      "生产调度理论与建模",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "NP-complete problems form an extensive equivalence class of combinatorial problems for which no nonenumerative algorithms are known. Our first result shows that determining a shortest-length schedule in an m-machine flowshop is NP-complete for m ≥ 3. (For m = 2, there is an efficient algorithm for finding such schedules.) The second result shows that determining a minimum mean-flow-time schedule in an m-machine flowshop is NP-complete for every m ≥ 2. Finally we show that the shortest-length schedule problem for an m-machine jobshop is NP-complete for every m ≥ 2. Our results are strong in that they hold whether the problem size is measured by number of tasks, number of bits required to express the task lengths, or by the sum of the task lengths."
+  },
+  {
+    "id": "pub-adams-shifting-bottleneck-1988",
+    "title": "The Shifting Bottleneck Procedure for Job Shop Scheduling",
+    "authors": "Joseph Adams, Egon Balas, Daniel Joseph Zawack",
+    "year": 1988,
+    "date": "1988-03-01",
+    "venue": "Management Science, 34(3), 391–401",
+    "url": "https://doi.org/10.1287/mnsc.34.3.391",
+    "doi": "10.1287/mnsc.34.3.391",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "生产调度理论与建模",
+    "collections": [
+      "生产调度理论与建模",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "We describe an approximation method for solving the minimum makespan problem of job shop scheduling. It sequences the machines one by one, successively, taking each time the machine identified as a bottleneck among the machines not yet sequenced. Every time after a new machine is sequenced, all previously established sequences are locally reoptimized. Both the bottleneck identification and the local reoptimization procedures are based on repeatedly solving certain one-machine scheduling problems. Besides this straight version of the Shifting Bottleneck Procedure, we have also implemented a version that applies the procedure to the nodes of a partial search tree. Computational testing shows that our approach yields consistently better results than other procedures discussed in the literature. A high point of our computational testing occurred when the enumerative version of the Shifting Bottleneck Procedure found in a little over five minutes an optimal schedule to a notorious ten machines/ten jobs problem on which many algorithms have been run for hours without finding an optimal solution."
+  },
+  {
+    "id": "pub-carlier-pinson-jobshop-1989",
+    "title": "An Algorithm for Solving the Job-Shop Problem",
+    "authors": "Jacques Carlier, Éric Pinson",
+    "year": 1989,
+    "date": "1989-02-01",
+    "venue": "Management Science, 35(2), 164–176",
+    "url": "https://doi.org/10.1287/mnsc.35.2.164",
+    "doi": "10.1287/mnsc.35.2.164",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "生产调度理论与建模",
+    "collections": [
+      "生产调度理论与建模",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "In this paper, we propose a branch and bound method for solving the job-shop problem. It is based on one-machine scheduling problems and is made more efficient by several propositions which limit the search tree by using immediate selections. It solved for the first time the famous 10 × 10 job-shop problem proposed by Muth and Thompson in 1963."
+  },
+  {
+    "id": "pub-brucker-schlie-multipurpose-1990",
+    "title": "Job-shop scheduling with multi-purpose machines",
+    "authors": "Peter Brucker, R. Schlie",
+    "year": 1990,
+    "date": "1990-12-01",
+    "venue": "Computing, 45(4), 369–375",
+    "url": "https://doi.org/10.1007/BF02238804",
+    "doi": "10.1007/BF02238804",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "生产调度理论与建模",
+    "collections": [
+      "生产调度理论与建模",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-dauzere-peres-fjsp-review-2023",
+    "title": "The flexible job shop scheduling problem: A review",
+    "authors": "Stéphane Dauzère-Pérès, Junwen Ding, Liji Shen, Karim Tamssaouet",
+    "year": 2023,
+    "date": "2023-05-23",
+    "venue": "European Journal of Operational Research, 314(2), 409–432",
+    "url": "https://doi.org/10.1016/j.ejor.2023.05.017",
+    "doi": "10.1016/j.ejor.2023.05.017",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "生产调度理论与建模",
+    "collections": [
+      "生产调度理论与建模",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "The flexible job shop scheduling problem (FJSP) is an NP-hard combinatorial optimization problem, which has wide applications in the real world. The complexity and relevance of the FJSP have led to numerous research works on its modeling and resolution. This paper reviews some of the research of the past 30 years on the problem, by presenting and classifying the different criteria, constraints, configurations and solution approaches that have been considered. Recent emerging topics on complex shop scheduling, multi-criteria optimization and uncertain and dynamic environments are discussed. Finally, future research opportunities are proposed."
+  },
+  {
+    "id": "pub-manne-jobshop-milp-1960",
+    "title": "On the Job-Shop Scheduling Problem",
+    "authors": "Alan Sussmann Manne",
+    "year": 1960,
+    "date": "1960-04-01",
+    "venue": "Operations Research, 8(2), 219–223",
+    "url": "https://doi.org/10.1287/opre.8.2.219",
+    "doi": "10.1287/opre.8.2.219",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "MILP与约束规划",
+    "collections": [
+      "MILP与约束规划",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "This is a proposal for the application of discrete linear programming to the typical job-shop scheduling problem—one that involves both sequencing restrictions and also noninterference constraints for individual pieces of equipment. Thus far, no attempt has been made to establish the computational feasibility of the approach in the case of large-scale realistic problems. This formulation seems, however, to involve considerably fewer variables than two other recent proposals [Bowman, E. H. 1959. The schedule-sequencing problem. Opns Res. 7 621–624; Wagner, H. 1959. An integer linear-programming model for machine scheduling. Naval Res. Log. Quart. (June).], and on these grounds may be worth some computer experimentation."
+  },
+  {
+    "id": "pub-wagner-machine-scheduling-ilp-1959",
+    "title": "An integer linear-programming model for machine scheduling",
+    "authors": "Harvey M. Wagner",
+    "year": 1959,
+    "date": "1959-06-01",
+    "venue": "Naval Research Logistics Quarterly, 6(2), 131–140",
+    "url": "https://doi.org/10.1002/nav.3800060205",
+    "doi": "10.1002/nav.3800060205",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "MILP与约束规划",
+    "collections": [
+      "MILP与约束规划",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-baptiste-lepape-constraint-decomposition-2000",
+    "title": "Constraint Propagation and Decomposition Techniques for Highly Disjunctive and Highly Cumulative Project Scheduling Problems",
+    "authors": "Philippe Baptiste, Claude Le Pape",
+    "year": 2000,
+    "date": "2000-01-01",
+    "venue": "Constraints, 5(1-2), 119–139",
+    "url": "https://doi.org/10.1023/A:1009822502231",
+    "doi": "10.1023/A:1009822502231",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "MILP与约束规划",
+    "collections": [
+      "MILP与约束规划",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-ku-beck-mip-jobshop-2016",
+    "title": "Mixed Integer Programming models for job shop scheduling: A computational analysis",
+    "authors": "Wen-Yang Ku, J. Christopher Beck",
+    "year": 2016,
+    "date": "2016-04-10",
+    "venue": "Computers & Operations Research, 73, 165–173",
+    "url": "https://doi.org/10.1016/j.cor.2016.04.006",
+    "doi": "10.1016/j.cor.2016.04.006",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "MILP与约束规划",
+    "collections": [
+      "MILP与约束规划",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-dacol-teppan-industrial-cp-2022",
+    "title": "Industrial-size job shop scheduling with constraint programming",
+    "authors": "Giacomo Da Col, Erich Teppan",
+    "year": 2022,
+    "date": "2022-01-01",
+    "venue": "Operations Research Perspectives, 9, 100249",
+    "url": "https://doi.org/10.1016/j.orp.2022.100249",
+    "doi": "10.1016/j.orp.2022.100249",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "MILP与约束规划",
+    "collections": [
+      "MILP与约束规划",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "The job shop scheduling problem is one of the most studied optimization problems to this day and it becomes more and more important in the light of the fourth industrial revolution (Industry 4.0) that aims at fully automated production processes. For a long time exact methods like constraint programming had problems to solve real large-scale problem instances and methods of choice were to be found in the area of (meta-) heuristics. However, developments during the last decade improved the performance of state-of-the-art constraint solvers dramatically, to the point that they can be applied also on large-scale instances. The presented work’s main target is to elaborate the performance of state-of-the-art constraint solvers with respect to industrial-size job shop scheduling problem instances. To this end, we analyze and compare the performance of two cutting-edge constraint solvers: OR-Tools, an open-source solver developed by Google and recurrent winner of the MiniZinc Challenge, and CP Optimizer, a proprietary constraint solver from IBM targeted at industrial optimization problems. In order to reflect real-world industrial scenarios with heavy workloads like found in the semi-conductor domain, we use novel benchmarks that comprise up to one million operations to be scheduled on up to one thousand machines. The comparison is based on the best makespan (i.e. completion time) achieved and the time required to solve the problem instances. We test the solvers on single-core and quad-core configurations."
+  },
+  {
+    "id": "pub-qiu-agv-scheduling-survey-2002",
+    "title": "Scheduling and routing algorithms for AGVs: A survey",
+    "authors": "Ling Qiu, Wen-Jing Hsu, Shell-Ying Huang, Han Wang",
+    "year": 2002,
+    "date": "2002-01-01",
+    "venue": "International Journal of Production Research, 40(3), 745–760",
+    "url": "https://doi.org/10.1080/00207540110091712",
+    "doi": "10.1080/00207540110091712",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "AGV与RGV物流调度",
+    "collections": [
+      "AGV与RGV物流调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Automated guided vehicles (AGVs) are now becoming popular in automated materials handling systems, flexible manufacturing systems and even container handling applications. In the past few decades, much research has been devoted to the technology of AGV systems and rapid progress has been witnessed. As one of the enabling technologies, scheduling and routing of AGVs have attracted considerable attention. Many algorithms for the scheduling and routing of AGVs have been proposed. However, most of the existing results are applicable to systems with a small number of AGVs, offering a low degree of concurrency. With a drastically increased number of AGVs in recent applications (e.g. in the order of a hundred in a container handling system), efficient algorithms are needed to resolve the increased contention of resources (e.g. path, loading and unloading buffers) among AGVs. This survey paper first gives an account of the emergence of the problem of AGV scheduling and routing. It then differentiates it from several related problems and classifies major existing algorithms for the problem. Finally, the paper points out fertile areas for future study of AGV scheduling and routing."
+  },
+  {
+    "id": "pub-desaulniers-agv-exact-2003",
+    "title": "Dispatching and Conflict-Free Routing of Automated Guided Vehicles: An Exact Approach",
+    "authors": "Guy Desaulniers, André Langevin, Diane Riopel, Bryan Villeneuve",
+    "year": 2003,
+    "date": "2003-10-01",
+    "venue": "International Journal of Flexible Manufacturing Systems, 15(4), 309–331",
+    "url": "https://doi.org/10.1023/B:FLEX.0000036032.41757.3D",
+    "doi": "10.1023/B:FLEX.0000036032.41757.3D",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "AGV与RGV物流调度",
+    "collections": [
+      "AGV与RGV物流调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-correa-agv-hybrid-2007",
+    "title": "Scheduling and routing of automated guided vehicles: A hybrid approach",
+    "authors": "Ayoub Insa Corréa, André Langevin, Louis-Martin Rousseau",
+    "year": 2005,
+    "date": "2005-10-04",
+    "venue": "Computers & Operations Research, 34(6), 1688–1707",
+    "url": "https://doi.org/10.1016/j.cor.2005.07.004",
+    "doi": "10.1016/j.cor.2005.07.004",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "AGV与RGV物流调度",
+    "collections": [
+      "AGV与RGV物流调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-singh-agv-battery-matheuristic-2021",
+    "title": "A matheuristic for AGV scheduling with battery constraints",
+    "authors": "Nitish Singh, Quang-Vinh Dang, Alp Akçay, Ivo Adan, Tugce Martagan",
+    "year": 2021,
+    "date": "2021-08-14",
+    "venue": "European Journal of Operational Research, 298(3), 855–873",
+    "url": "https://doi.org/10.1016/j.ejor.2021.08.008",
+    "doi": "10.1016/j.ejor.2021.08.008",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "AGV与RGV物流调度",
+    "collections": [
+      "AGV与RGV物流调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "This paper considers the problem of scheduling automated guided vehicles (AGVs) with battery constraints. Each transport request involves a soft time window, and the AGV fleet used to service those requests is heterogeneous with a diverse set of capabilities and travel costs. In contrast to the existing literature, each transport request may require different AGV material handling capabilities (such as lift loads, tow loads, or handle loads with a mounted robot arm), and the AGV batteries can be recharged partially under consideration of a critical battery threshold. The problem is to assign the transport and charging requests to AGVs, sequence the requests, and determine their starting times and the recharging durations of the AGVs with the objective of minimizing a weighted sum of the tardiness costs of transport requests and travel costs of AGVs. A mixed-integer linear programming model is formulated. We also propose a new matheuristic that makes use of an adaptive large neighborhood search algorithm and a linear program to solve industry-size instances. We illustrate the efficacy of our approach with an industry case study using real-world data."
+  },
+  {
+    "id": "pub-xin-fjsp-agv-coscheduling-2023",
+    "title": "Simultaneous Scheduling of Processing Machines and Automated Guided Vehicles via a Multi-View Modeling-Based Hybrid Algorithm",
+    "authors": "Bin Xin, Sai Lu, Qing Wang, Fang Yi Deng, Xiang Dong Shi, Jun Sheng Cheng, Yuhang Kang",
+    "year": 2023,
+    "date": "2023-08-11",
+    "venue": "IEEE Transactions on Automation Science and Engineering, 21(3), 4753–4767",
+    "url": "https://doi.org/10.1109/TASE.2023.3301656",
+    "doi": "10.1109/TASE.2023.3301656",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "AGV与RGV物流调度",
+    "collections": [
+      "AGV与RGV物流调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "The flexible job-shop co-scheduling problem (FJCSP) for processing machines and automated guided vehicles (AGVs) in a flexible manufacturing system (FMS) has attracted more attention with the aim of improving production efficiency. In FMS, AGVs in charge of transporting jobs realize the flexible linkage of operations between different processing machines. The added interdependence between transporting and processing tasks brings more difficulties than the traditional flexible job-shop scheduling problem (FJSP). In this paper, the mathematical model of FJCSP is formulated to minimize the makespan. Considering the feature similarity of FJCSP with FJSP and AGV-routing problem in different cases, a multi-view modeling-based hybrid algorithm consisting of an estimation of distribution algorithm (EDA) and an ant colony optimization (ACO) is proposed. In EDA, a probability model abstracts the information in superior solutions about the operation sequencing and the rule selection for scheduling machines and AGVs. In ACO, a job-path pheromone model and an AGV-path pheromone model are designed to jointly select the job-machine-AGV combination with shorter processing time and transportation time. In the proposed hybrid algorithm, EDA and ACO generate solutions independently and achieve cooperation by sharing elites. An adaptive parameter is designed to regulate the use of the two methods to adapt to the varying demands of multi-view modeling in different cases and search stages. Furthermore, a local search with a three-layer operator based on the critical path method is proposed to balance exploration and exploitation in solution space. Finally, computational experiments involving a case study verified the advantage of the multi-view modeling-based hybrid algorithm in comparison with the state-of-the-art approaches. Note to Practitioners—This paper was motivated by the optimization problem of scheduling machines and automated guided vehicles (AGVs) in flexible manufacturing system (FMS). In FMS with AGVs, the transportation stages for jobs by AGVs significantly impact the overall production efficiency of the FMS and cannot be overlooked. This paper suggested a hybrid evolutionary algorithm using an estimation of distribution algorithm (EDA), an ant colony optimization (ACO) and a local search algorithm based on the critical path method. In the proposed hybrid algorithm, an adaptive parameter is introduced to regulate the utilization of EDA and ACO in generating a new population. This paper presents a mathematical characterization of the scheduling problem and subsequently outlines the step-by-step design of the hybrid algorithm. Computational experiments, including a case study, demonstrate that the hybrid algorithm exhibits adaptability to various instances and outperforms state-of-the-art approaches."
+  },
+  {
+    "id": "pub-li-rmgv-biobjective-2024",
+    "title": "Bi-Objective Circular Multi-Rail-Guided Vehicle Scheduling Optimization Considering Multi-Type Entry and Delivery Tasks: A Combined Genetic Algorithm and Symmetry Algorithm",
+    "authors": "Xinlin Li, Xuzhen Wu, Peipei Wang, Yalu Xu, Yue Gao, Yiyang Chen",
+    "year": 2024,
+    "date": "2024-09-13",
+    "venue": "Symmetry, 16(9), 1205",
+    "url": "https://doi.org/10.3390/sym16091205",
+    "doi": "10.3390/sym16091205",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "AGV与RGV物流调度",
+    "collections": [
+      "AGV与RGV物流调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Circular rail-guided vehicles (RGVs) are widely used in automated warehouses, and their efficiency directly determines the transportation efficiency of the entire system. The congestion frequency of RGVs greatly increases when facing dense multi-type entry and delivery tasks, affecting overall transportation efficiency. This article focuses on the RGV scheduling problem of multi-type parallel transportation tasks in a real-world automated warehouse, considering maximizing efficiency while reducing energy consumption and thus establishing the RGV scheduling optimization model. At the same time, an improved genetic algorithm (GA) based on symmetry selection function and offspring population structure symmetry is proposed to solve the above RGV scheduling problem, achieving the model solution. The case study demonstrates the superiority of the proposed method in breaking local optima and achieving bi-objective optimization in genetic algorithms."
+  },
+  {
+    "id": "pub-vieira-rescheduling-framework-2003",
+    "title": "Rescheduling Manufacturing Systems: A Framework of Strategies, Policies, and Methods",
+    "authors": "Guilherme Ernani Vieira, Jeffrey W. Herrmann, Edward Lin",
+    "year": 2003,
+    "date": "2003-01-01",
+    "venue": "Journal of Scheduling, 6(1), 39–62",
+    "url": "https://doi.org/10.1023/A:1022235519958",
+    "doi": "10.1023/A:1022235519958",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "动态调度与滚动优化",
+    "collections": [
+      "动态调度与滚动优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-aytug-uncertain-production-schedules-2003",
+    "title": "Executing production schedules in the face of uncertainties: A review and some future directions",
+    "authors": "Haldun Aytuğ, Mark Lawley, Kenneth N. McKay, S. Mohan, Reha Uzsoy",
+    "year": 2003,
+    "date": "2003-11-24",
+    "venue": "European Journal of Operational Research, 161(1), 86–110",
+    "url": "https://doi.org/10.1016/j.ejor.2003.08.027",
+    "doi": "10.1016/j.ejor.2003.08.027",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "动态调度与滚动优化",
+    "collections": [
+      "动态调度与滚动优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-ouelhadj-dynamic-scheduling-survey-2008",
+    "title": "A survey of dynamic scheduling in manufacturing systems",
+    "authors": "Djamila Ouelhadj, Sanja Petrović",
+    "year": 2008,
+    "date": "2008-10-28",
+    "venue": "Journal of Scheduling, 12(4), 417–431",
+    "url": "https://doi.org/10.1007/s10951-008-0090-8",
+    "doi": "10.1007/s10951-008-0090-8",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "动态调度与滚动优化",
+    "collections": [
+      "动态调度与滚动优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-elkamel-rolling-horizon-reactive-1999",
+    "title": "A ROLLING HORIZON HEURISTIC FOR REACTIVE SCHEDULING OF BATCH PROCESS OPERATIONS",
+    "authors": "Ali Elkamel, Atul Mohindra",
+    "year": 1999,
+    "date": "1999-08-01",
+    "venue": "Engineering Optimization, 31(6), 763–792",
+    "url": "https://doi.org/10.1080/03052159908941396",
+    "doi": "10.1080/03052159908941396",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "动态调度与滚动优化",
+    "collections": [
+      "动态调度与滚动优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Batch chemical plants are dynamic processing facilities where static production schedules can rarely be adhered to due to market and operating uncertainties. On-line schedule modification of a prior; timing assignments and resource allocations in response to unantipicated disruptions is done through a decomposition heuristic that uses a rolling horizon implementation policy. An attempt is made to minimize the impact of the disruptions on the original schedule near the point of each deviation while exploiting the combinatorial flexibility of task and resource reassignments in future scheduling time windows. The problem is addressed as a multiobjective optimization problem involving completion time criteria, relative customer importance, and production cost considerations. A rigorous analysis of problem sensitive parameters, including penalty weights and subhorizon length, is conducted. A model plant case study is performed. Variations on storage availability and task flexibility are investigated in an attempt to characterize dominant effects of the weighting parameters. Results indicate that user preference can serve as a strong guide for obtaining near optimal reactive scheduling solutions. It is shown that the combinatories can be controlled and that costly and inefficient full scale rescheduling of multipurpose production facilities can be avoided."
+  },
+  {
+    "id": "pub-negri-digital-twin-cps-2017",
+    "title": "A Review of the Roles of Digital Twin in CPS-based Production Systems",
+    "authors": "Elisa Negri, Luca Fumagalli, Marco Macchi",
+    "year": 2017,
+    "date": "2017-01-01",
+    "venue": "Procedia Manufacturing, 11, 939–948",
+    "url": "https://doi.org/10.1016/j.promfg.2017.07.198",
+    "doi": "10.1016/j.promfg.2017.07.198",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "离散事件仿真与数字孪生",
+    "collections": [
+      "离散事件仿真与数字孪生",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "The Digital Twin (DT) is one of the main concepts associated to the Industry 4.0 wave. This term is more and more used in industry and research initiatives; however, the scientific literature does not provide a unique definition of this concept. The paper aims at analyzing the definitions of the DT concept in scientific literature, retracing it from the initial conceptualization in the aerospace field, to the most recent interpretations in the manufacturing domain and more specifically in Industry 4.0 and smart manufacturing research. DT provides virtual representations of systems along their lifecycle. Optimizations and decisions making would then rely on the same data that are updated in real-time with the physical system, through synchronization enabled by sensors. The paper also proposes the definition of DT for Industry 4.0 manufacturing, elaborated by the European H2020 project MAYA, as a contribution to the research discussion about DT concept."
+  },
+  {
+    "id": "pub-kritzinger-digital-twin-review-2018",
+    "title": "Digital Twin in manufacturing: A categorical literature review and classification",
+    "authors": "Werner Kritzinger, Matthias Karner, Georg Traar, Jan Henjes, Wilfried Sihn",
+    "year": 2018,
+    "date": "2018-01-01",
+    "venue": "IFAC-PapersOnLine, 51(11), 1016–1022",
+    "url": "https://doi.org/10.1016/j.ifacol.2018.08.474",
+    "doi": "10.1016/j.ifacol.2018.08.474",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "离散事件仿真与数字孪生",
+    "collections": [
+      "离散事件仿真与数字孪生",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "The Digital Twin (DT) is commonly known as a key enabler for the digital transformation, however, in literature is no common understanding concerning this term. It is used slightly different over the disparate disciplines. The aim of this paper is to provide a categorical literature review of the DT in manufacturing and to classify existing publication according to their level of integration of the DT. Therefore, it is distinct between Digital Model (DM), Digital Shadow (DS) and Digital Twin. The results are showing, that literature concerning the highest development stage, the DT, is scarce, whilst there is more literature about DM and DS."
+  },
+  {
+    "id": "pub-jones-digital-twin-review-2020",
+    "title": "Characterising the Digital Twin: A systematic literature review",
+    "authors": "David Jones, Chris M. Snider, Aydin Nassehi, Jason Yon, Ben James Hicks",
+    "year": 2020,
+    "date": "2020-03-09",
+    "venue": "CIRP Journal of Manufacturing Science and Technology, 29, 36–52",
+    "url": "https://doi.org/10.1016/j.cirpj.2020.02.002",
+    "doi": "10.1016/j.cirpj.2020.02.002",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "离散事件仿真与数字孪生",
+    "collections": [
+      "离散事件仿真与数字孪生",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "While there has been a recent growth of interest in the Digital Twin, a variety of definitions employed across industry and academia remain. There is a need to consolidate research such to maintain a common understanding of the topic and ensure future research efforts are to be based on solid foundations. Through a systematic literature review and a thematic analysis of 92 Digital Twin publications from the last ten years, this paper provides a characterisation of the Digital Twin, identification of gaps in knowledge, and required areas of future research. In characterising the Digital Twin, the state of the concept, key terminology, and associated processes are identified, discussed, and consolidated to produce 13 characteristics (Physical Entity/Twin; Virtual Entity/Twin; Physical Environment; Virtual Environment; State; Realisation; Metrology; Twinning; Twinning Rate; Physical-to-Virtual Connection/Twinning; Virtual-to-Physical Connection/Twinning; Physical Processes; and Virtual Processes) and a complete framework of the Digital Twin and its process of operation. Following this characterisation, seven knowledge gaps and topics for future research focus are identified: Perceived Benefits; Digital Twin across the Product Life-Cycle; Use-Cases; Technical Implementations; Levels of Fidelity; Data Ownership; and Integration between Virtual Entities; each of which are required to realise the Digital Twin."
+  },
+  {
+    "id": "pub-morabito-des-digital-twin-2021",
+    "title": "A Discrete Event Simulation Based Approach for Digital Twin Implementation",
+    "authors": "Lucrezia Morabito, Massimo Ippolito, Erica Pastore, Arianna Alfieri, Francesca Montagna",
+    "year": 2021,
+    "date": "2021-01-01",
+    "venue": "IFAC-PapersOnLine, 54(1), 414–419",
+    "url": "https://doi.org/10.1016/j.ifacol.2021.08.164",
+    "doi": "10.1016/j.ifacol.2021.08.164",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "离散事件仿真与数字孪生",
+    "collections": [
+      "离散事件仿真与数字孪生",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Nowadays, manufacturing companies need to improve their production monitoring and prediction to be more flexible and re-configurable. To do so, the digitization of the manufacturing environment is a very critical issue. This paper proposes an approach to develop digital twins in this environment. Digital twins are virtual systems, real time connected with their physical counterpart, which replicate exactly their behaviour. Discrete event simulation models, connected in real-time with their real system counterparts, are developed in this work. Two industrial use cases are analysed, to show the benefits that this promising technology can bring to the manufacturing industry."
+  },
+  {
+    "id": "pub-li-data-driven-bottleneck-2009",
+    "title": "Data driven bottleneck detection of manufacturing systems",
+    "authors": "Lin Li, Qing Chang, Jun Ni",
+    "year": 2009,
+    "date": "2009-06-30",
+    "venue": "International Journal of Production Research, 47(18), 5019–5036",
+    "url": "https://doi.org/10.1080/00207540701881860",
+    "doi": "10.1080/00207540701881860",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "瓶颈分析与生产优化",
+    "collections": [
+      "瓶颈分析与生产优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Bottlenecks within a production line significantly reduce the productivity. Quick and correct identification of the bottleneck locations can lead to an improvement in the operation management of utilising finite manufacturing resources, increasing the system throughput, and minimising the total cost of production. Most of the current bottleneck detection schemes focus on the long-term bottleneck detection problem and an analytical or simulation model is usually needed. Due to recent developments, short-term process control and quick decision making on the plant floor have emerged as important qualities for operation management. This research proposes a new data driven method for throughput bottleneck detection in both the short and long term. The method utilises the production line blockage and starvation probabilities and buffer content records to identify the production constraints without building an analytical or simulation model. The method has been verified both analytically and by simulation. An industrial case study has also been used in order to demonstrate the implementation and validate the efficiency of the proposed bottleneck detection method."
+  },
+  {
+    "id": "pub-roser-nakano-bottleneck-comparison-2015",
+    "title": "A Quantitative Comparison of Bottleneck Detection Methods in Manufacturing Systems with Particular Consideration for Shifting Bottlenecks",
+    "authors": "Christoph Roser, Masaru Nakano",
+    "year": 2015,
+    "date": "2015-08-18",
+    "venue": "IFIP Advances in Information and Communication Technology, AICT-460(Part II), 273–281",
+    "url": "https://doi.org/10.1007/978-3-319-22759-7_32",
+    "doi": "10.1007/978-3-319-22759-7_32",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "瓶颈分析与生产优化",
+    "collections": [
+      "瓶颈分析与生产优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-kumbhar-digital-twin-bottleneck-2022",
+    "title": "A digital twin based framework for detection, diagnosis, and improvement of throughput bottlenecks",
+    "authors": "Mahesh Kumbhar, Amos H.C. Ng, Sunith Bandaru",
+    "year": 2022,
+    "date": "2022-12-13",
+    "venue": "Journal of Manufacturing Systems, 66, 92–106",
+    "url": "https://doi.org/10.1016/j.jmsy.2022.11.016",
+    "doi": "10.1016/j.jmsy.2022.11.016",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "瓶颈分析与生产优化",
+    "collections": [
+      "瓶颈分析与生产优化",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Digitalization through Industry 4.0 technologies is one of the essential steps for the complete collaboration, communication, and integration of heterogeneous resources in a manufacturing organization towards improving manufacturing performance. One of the ways is to measure the effective utilization of critical resources, also known as bottlenecks. Finding such critical resources in a manufacturing system has been a significant focus of manufacturing research for several decades. However, finding a bottleneck in a complex manufacturing system is difficult due to the interdependencies and interactions of many resources. In this work, a digital twin framework is developed to detect, diagnose, and improve bottleneck resources using utilization-based bottleneck analysis, process mining, and diagnostic analytics. Unlike existing bottleneck detection methods, this novel approach is capable of directly utilizing enterprise data from multiple levels, namely production planning, process execution, and asset monitoring, to generate event-log which can be fed into a digital twin. This enables not only the detection and diagnosis of bottleneck resources, but also validation of various what-if improvement scenarios. The digital twin itself is generated through process mining techniques, which can extract the main process map from a complex system. The results show that the utilization can detect both sole and shifting bottlenecks in a complex manufacturing system. Diagnosing and managing bottleneck resources through the proposed approach yielded a minimum throughput improvement of 10% in a real factory setting. The concept of a custom digital twin for a specific context and goal opens many new possibilities for studying the strong interaction of multi-source data and decision-making in a manufacturing system. This methodology also has the potential to be exploited for multi-objective optimization of bottleneck resources."
+  },
+  {
+    "id": "pub-zhang-learning-dispatch-jsp-2020",
+    "title": "Learning to Dispatch for Job Shop Scheduling via Deep Reinforcement Learning",
+    "authors": "Cong Zhang, Wen Wu Song, Zhiguang Cao, Jie Zhang, Puay Siew Tan, Chi Xu",
+    "year": 2020,
+    "date": "2020-12-06",
+    "venue": "Advances in Neural Information Processing Systems (NeurIPS), 33, 1621–1632, 33, 1621–1632",
+    "url": "https://doi.org/10.48550/arXiv.2010.12367",
+    "doi": "10.48550/arXiv.2010.12367",
+    "arxivId": "2010.12367",
+    "type": "conferencePaper",
+    "category": "强化学习与混合调度",
+    "collections": [
+      "强化学习与混合调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Priority dispatching rule (PDR) is widely used for solving real-world Job-shop scheduling problem (JSSP). However, the design of effective PDRs is a tedious task, requiring a myriad of specialized knowledge and often delivering limited performance. In this paper, we propose to automatically learn PDRs via an end-to-end deep reinforcement learning agent. We exploit the disjunctive graph representation of JSSP, and propose a Graph Neural Network based scheme to embed the states encountered during solving. The resulting policy network is size-agnostic, effectively enabling generalization on large-scale instances. Experiments show that the agent can learn high-quality PDRs from scratch with elementary raw features, and demonstrates strong performance against the best existing PDRs. The learned policies also perform well on much larger instances that are unseen in training."
+  },
+  {
+    "id": "pub-song-fjsp-gnn-drl-2022",
+    "title": "Flexible Job-Shop Scheduling via Graph Neural Network and Deep Reinforcement Learning",
+    "authors": "Wen Wu Song, Xinyang Chen, Qiqiang Li, Zhiguang Cao",
+    "year": 2022,
+    "date": "2022-07-11",
+    "venue": "IEEE Transactions on Industrial Informatics, 19(2), 1600–1610",
+    "url": "https://doi.org/10.1109/TII.2022.3189725",
+    "doi": "10.1109/TII.2022.3189725",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "强化学习与混合调度",
+    "collections": [
+      "强化学习与混合调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18",
+    "abstract": "Recently, deep reinforcement learning (DRL) has been applied to learn priority dispatching rules (PDRs) for solving complex scheduling problems. However, the existing works face challenges in dealing with flexibility, which allows an operation to be scheduled on one out of multiple machines and is often required in practice. Such one-to-many relationship brings additional complexity in both decision making and state representation. This article considers the well-known flexible job-shop scheduling problem and addresses these issues by proposing a novel DRL method to learn high-quality PDRs end to end. The operation selection and the machine assignment are combined as a composite decision. Moreover, based on a novel heterogeneous graph representation of scheduling states, a heterogeneous-graph-neural-network-based architecture is proposed to capture complex relationships among operations and machines. Experiments show that the proposed method outperforms traditional PDRs and is computationally efficient, even on instances of larger scales and different properties unseen in training."
+  },
+  {
+    "id": "pub-luo-dynamic-fjsp-drl-2020",
+    "title": "Dynamic scheduling for flexible job shop with new job insertions by deep reinforcement learning",
+    "authors": "Shu Luo",
+    "year": 2020,
+    "date": "2020-03-05",
+    "venue": "Applied Soft Computing, 91, 106208",
+    "url": "https://doi.org/10.1016/j.asoc.2020.106208",
+    "doi": "10.1016/j.asoc.2020.106208",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "强化学习与混合调度",
+    "collections": [
+      "强化学习与混合调度",
+      "工业智能调度与生产系统优化",
+      "工业机器人与智能制造"
+    ],
+    "retrievedAt": "2026-12-18"
   }
 ]

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "before": "docs/content/robotics-r8/evidence/search-eval-r7-r8r.json",
+  "after": "docs/content/robotics-r9/evidence/search-eval-r7-r9.json",
+  "overallBefore": {
+    "internal": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    }
+  },
+  "overallAfter": {
+    "internal": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    }
+  },
+  "rowChanges": [
+    {
+      "id": "r05",
+      "query": "模型预测控制 多约束",
+      "changed": {},
+      "topBefore": [
+        "post:industrial-mpc-multi-constraint-optimization",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:pid-anti-windup-bumpless-transfer-engineering",
+        "post:multivariable-decoupling-rga-control",
+        "post:iterative-learning-run-to-run-control"
+      ],
+      "topAfter": [
+        "post:industrial-mpc-multi-constraint-optimization",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ],
+      "uiTopBefore": [
+        "post:industrial-mpc-multi-constraint-optimization",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ],
+      "uiTopAfter": [
+        "post:industrial-mpc-multi-constraint-optimization",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:rolling-horizon-dynamic-rescheduling"
+      ]
+    }
+  ]
+}

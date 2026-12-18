@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从单车派工走向多车协同：统一建模任务分配、路径冲突、有限载荷、空载回收与充电约束，并说明死锁、饥饿和通信延迟的工程处理。">
+  <title>AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/agv-rgv-multi-vehicle-coordination.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒 · Eric's Notebook">
+  <meta property="og:description" content="从单车派工走向多车协同：统一建模任务分配、路径冲突、有限载荷、空载回收与充电约束，并说明死锁、饥饿和通信延迟的工程处理。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/agv-rgv-multi-vehicle-coordination.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒 · Eric's Notebook">
+  <meta name="twitter:description" content="从单车派工走向多车协同：统一建模任务分配、路径冲突、有限载荷、空载回收与充电约束，并说明死锁、饥饿和通信延迟的工程处理。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒","description":"从单车派工走向多车协同：统一建模任务分配、路径冲突、有限载荷、空载回收与充电约束，并说明死锁、饥饿和通信延迟的工程处理。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"AGV, RGV, 多车协同, 生产物流, 调度, 防死锁","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/agv-rgv-multi-vehicle-coordination.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/AGV">AGV</a><a class="tag" href="../#/tags/RGV">RGV</a><a class="tag" href="../#/tags/%E5%A4%9A%E8%BD%A6%E5%8D%8F%E5%90%8C">多车协同</a><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E7%89%A9%E6%B5%81">生产物流</a><a class="tag" href="../#/tags/%E8%B0%83%E5%BA%A6">调度</a><a class="tag" href="../#/tags/%E9%98%B2%E6%AD%BB%E9%94%81">防死锁</a></div>
+        </div>
+        <p class="course-notes-summary">从单车派工走向多车协同：统一建模任务分配、路径冲突、有限载荷、空载回收与充电约束，并说明死锁、饥饿和通信延迟的工程处理。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>当产线只有一台搬运车时，调度问题近似“选下一个任务”；当车队变成两台、四台甚至更多，问题立刻变成任务分配、路径冲突、共享装卸点、有限载荷与空载回收的耦合优化。很多项目只做了“最近车优先”，却忽略了车辆之间会互相堵、共享堆垛机会排队、空载具回收不及时会导致满车无法装货。本文聚焦多车协同调度层的建模与工程约束；导航、SLAM 与单车路径规划不在本文展开。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>AGV（自动导引车）与 RGV（有轨制导车辆）在调度层的差异：</p>
+<ul>
+<li>AGV 路径通常可动态选择，交叉口、单行通道、装卸点与充电位是共享资源；</li>
+<li>RGV 多沿固定轨道或环路运行，轨道区段容量与避碰规则更刚性，常出现在自动化仓储和环形输送场景。</li>
+</ul>
+<p>共同问题包括：</p>
+<ol>
+<li>将运输任务分配给哪辆车、何时执行；</li>
+<li>车辆走哪条路径、如何避免同刻占用同一区段或交叉口；</li>
+<li>装卸点、堆垛机、充电位如何排队；</li>
+<li>单车载荷有限时，大任务是否需要拆分或多次运输；</li>
+<li>空载具如何回收、空载行驶如何减少；</li>
+<li>任务重复派发、车辆故障、通信延迟与死锁如何处理；</li>
+<li>任务完成时间与生产设备缺料风险如何耦合。</li>
+</ol>
+<p>典型场景包括机加工单元物料补给、装配线边仓配送、自动化立体库出入库、卷料/托盘搬运与环形 RGV 分拣。既有概览 <a href="../posts/agv-amr-factory-logistics.html" class="wikilink" data-wikilink="post:agv-amr-factory-logistics">AGV/AMR 工厂物流</a> 已讨论车队规模与派车规则基础，本文进一步给出多车协同的约束与算法接口。</p>
+<h2>2. 多车协同模型</h2>
+<p>设运输任务集合 <code>R</code>，车辆集合 <code>V</code>，位置节点集合 <code>N</code>，路径边集合 <code>E</code>。任务 <code>r</code> 有起点 <code>o_r</code>、终点 <code>d_r</code>、载荷 <code>q_r</code>、释放时间 <code>rel_r</code>、截止时间 <code>due_r</code>。决策变量可分层：</p>
+<ul>
+<li>分配变量 <code>x_{r,v} ∈ {0,1}</code>：任务 <code>r</code> 是否由车辆 <code>v</code> 执行；</li>
+<li>路径/时序变量：车辆 <code>v</code> 到达节点 <code>n</code> 的时刻 <code>T_{v,n}</code> 与占用路径区段 <code>e</code> 的时间窗；</li>
+<li>载荷约束：<code>sum</code> 或单车执行时 <code>q_r &lt;= cap_v</code>；</li>
+<li>任务先后：同一车辆执行的任务序列满足时间与位置衔接；</li>
+<li>路径冲突：同一有向区段/交叉口/装卸位在同一时刻最多允许规定数量的车辆占用；</li>
+<li>共享资源：堆垛机、充电桩、提升机的服务区间互斥或容量受限；</li>
+<li>空载具守恒：空载具数量 = 初始空载具 + 回收入库量 - 发出量，任何时刻不得为负，也不得凭空生成。</li>
+</ul>
+<p>一个简化的时间窗冲突约束写作：对共享区段 <code>e</code> 上任意两辆车的占用区间 <code>[a1,b1]</code>、<code>[a2,b2]</code>，要求 <code>b1 &lt;= a2</code> 或 <code>b2 &lt;= a1</code>（若区段容量为 1）；若区段允许双向通行，还要加入方向切换清空时间。实际求解时可用时间扩展图、冲突图着色或 CP-SAT 的 <code>NoOverlap</code> 表达。</p>
+<h2>3. 任务生命周期与物理约束</h2>
+<p>每个运输任务必须走完整状态机，而不是“派发即完成”：</p>
+<p><code>PENDING → ASSIGNED → EN_ROUTE_PICKUP → LOADING → EN_ROUTE_DROPOFF → UNLOADING → COMPLETED</code></p>
+<p>若发生故障或取消，只能从未开始物理动作的状态取消；已经开始装载或行驶的任务不能凭空取消，必须执行安全停车、卸载或回收流程。物理约束清单：</p>
+<ul>
+<li><strong>载具守恒</strong>：每个实体载具在任意时刻只处于一个位置或状态（仓库满载、仓库空载、车辆运输中、设备缓冲、堆垛机处理中）；</li>
+<li><strong>载荷限制</strong>：车辆单次载荷不得超过额定容量，超载任务必须拒绝或拆分；</li>
+<li><strong>缓冲容量</strong>：目标设备预留进料位后仍不得超过缓冲区上限；</li>
+<li><strong>共享资源互斥</strong>：堆垛机同一时刻只执行一个取/放动作，交叉口/轨道区段容量受限；</li>
+<li><strong>物料可用性</strong>：车辆到达设备前物料必须已存在或已到达，不得使用“尚未到达”的物料；</li>
+<li><strong>防重复运输</strong>：同一任务只能分配给一辆车，任务完成只能结算一次；</li>
+<li><strong>故障期间限制</strong>：车辆故障或充电期间不得接受新任务，已开始动作按安全策略完成或暂停。</li>
+</ul>
+<p>这些约束看似基础，但在仿真和真实调度系统中一旦漏掉，就会产生“产量更高”的假象：重复结算、超载运输、超容量入库或凭空生成空载具都会让指标虚高。</p>
+<h2>4. 冲突避免与死锁</h2>
+<p>多车系统最危险的状态不是“慢”，而是死锁：两辆车互相等待对方占据的资源，或所有缓冲位被占满导致装卸无法进行。常见防死锁方法：</p>
+<ol>
+<li><strong>资源预留/预约表</strong>：车辆进入交叉口、单行区段或装卸位前先申请时间窗预约；申请失败则等待或改道；</li>
+<li><strong>原子取放</strong>：装卸动作要么成功改变资源状态，要么完全不改变，不能“半占用”；</li>
+<li><strong>资源顺序偏序</strong>：为共享资源规定统一申请顺序，破坏循环等待条件；</li>
+<li><strong>超时与恢复</strong>：等待超过阈值触发重规划或人工介入，而不是无限阻塞；</li>
+<li><strong>容量预留</strong>：向设备送料前先预留缓冲区槽位，避免车到了却无法卸货；</li>
+<li><strong>死锁检测</strong>：周期性构建等待图，发现环后按优先级回滚未开始的任务。</li>
+</ol>
+<p>对于固定轨道 RGV，轨道区段容量和避碰距离可以直接建模为区段占用时间窗；对于自由路径 AGV，还需要考虑路径长度不确定性、定位误差与通信延迟。本文不展开定位算法，但调度层必须给配送任务预留时间不确定性裕量，不能承诺精确到秒的到达时刻。</p>
+<h2>5. 实现骨架：派工与路径预约</h2>
+<pre><code class="language-python">def assign_transport_tasks(now, vehicles, pending, reservations):
+    actions = []
+    used_vehicles, used_tasks = set(), set()
+    for task in sorted(pending, key=lambda t: t.priority_key(now)):
+        if task.status != "PENDING":
+            continue
+        best = None
+        for v in vehicles:
+            if v.id in used_vehicles or not v.available(now):
+                continue
+            if task.payload &gt; v.capacity:
+                continue
+            if not task.destination_buffer.can_reserve(task):
+                continue
+            route = plan_route(v.pos, task.origin, task.destination, now)
+            if route is None:
+                continue
+            if not reservations.can_reserve(v.id, route, now):
+                continue
+            cost = route.distance + 0.5 * route.wait_time + task.urgency(now)
+            if best is None or cost &lt; best[0]:
+                best = (cost, v, route)
+        if best is None:
+            continue
+        _, v, route = best
+        reservations.reserve(v.id, route, now)
+        task.mark_assigned(v.id)
+        used_vehicles.add(v.id)
+        used_tasks.add(task.id)
+        actions.append((v.id, task.id, route))
+    return actions
+</code></pre>
+<p>这里的核心是 <strong>reservation</strong>：分配车辆的同时预约路径和缓冲区槽位；任务取消或车辆故障时释放预约，避免幽灵占位。派工函数必须只做“可行才分配”，而不是先分配后在执行层再补救。</p>
+<h2>6. 计算复杂度与算法选择</h2>
+<p>多车调度可以分解为三层：</p>
+<ul>
+<li><strong>任务分配层</strong>：指派问题/匹配问题，规模为 <code>|R| × |V|</code>，可用匈牙利算法、贪心或 MILP；</li>
+<li><strong>路径与冲突层</strong>：带时间窗的最短路或时间扩展图，冲突约束可用 CP-SAT/预约表/优先级规划；</li>
+<li><strong>执行层</strong>：车辆控制器按轨迹行驶，调度器只负责下发与确认，不直接控制电机。</li>
+</ul>
+<p>整体问题通常 NP-hard，尤其当任务分配与路径冲突耦合时。工程上常用“分层 + 滚动修复”：分钟级/秒级重排任务分配，毫秒级预约路径，冲突时局部等待或改道。若必须精确求解，应限制车辆数、关键区段和时间窗，并明确时间预算；超时回退到预约表 + 规则派工。</p>
+<p>文献提供了多条可验证路线：Qiu 等综述了 AGV 调度与路径算法；Desaulniers 等给出带时间窗与冲突约束的精确调度/路径模型；Corréa 等提出 CP 与 MIP 混合方法；Singh 等研究带电池约束的 AGV 调度 matheuristic；Xin 等研究加工设备与 AGV 联合调度；Li 等研究环形多 RGV 双目标调度。它们的具体实例、假设与结果不能直接互相比较，必须说明模型边界。</p>
+<h2>7. 常见工程错误</h2>
+<ol>
+<li><strong>把车辆当无限容量</strong>：未检查 <code>payload</code> 或未拆分超载任务；</li>
+<li><strong>只做路径最短，不看共享资源冲突</strong>：多车同时到达同一交叉口/堆垛机；</li>
+<li><strong>派发时不做缓冲槽位预留</strong>：车到达后无法卸货，形成阻塞；</li>
+<li><strong>忽略空载具回收</strong>：仓库没有空载具可用，满车运输任务排队；</li>
+<li><strong>车辆故障期间继续派单</strong>：出现物理上无法执行的任务；</li>
+<li><strong>任务完成重复结算</strong>：同一运输任务被两次计为完成；</li>
+<li><strong>等待时间不计未完成任务</strong>：造成“平均等待很短”的假象；</li>
+<li><strong>把仿真中的吞吐提升直接写为现场收益</strong>：现场存在定位误差、人工干预、通信延迟与安全降速。</li>
+</ol>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-qiu-agv-scheduling-survey-2002">Qiu 等，2002：AGV 调度与路径算法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-desaulniers-agv-exact-2003">Desaulniers 等，2003：AGV 调度与无冲突路径的精确方法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-correa-agv-hybrid-2007">Corréa 等，2005：AGV 调度与路径的混合方法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-singh-agv-battery-matheuristic-2021">Singh 等，2021：带电池约束的 AGV 调度 matheuristic</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-xin-fjsp-agv-coscheduling-2023">Xin 等，2023：加工设备与 AGV 联合调度</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-li-rmgv-biobjective-2024">Li 等，2024：环形多 RGV 双目标调度</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/agv-amr-factory-logistics.html" class="wikilink" data-wikilink="post:agv-amr-factory-logistics">AGV/AMR 工厂物流（R6 概览）</a></li>
+<li><a href="../posts/finite-buffer-production-logistics-optimization.html" class="wikilink" data-wikilink="post:finite-buffer-production-logistics-optimization">有限缓冲区与生产物流优化</a></li>
+<li><a href="../posts/real-time-heuristic-production-dispatching.html" class="wikilink" data-wikilink="post:real-time-heuristic-production-dispatching">工业实时启发式调度</a></li>
+<li><a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a></li>
+<li>关联 R6：<a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与资源分配</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <span class="post-nav-item post-nav-empty"></span>
+      <a class="post-nav-item post-nav-next" href="cp-sat-constraint-programming-scheduling.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/agv-rgv-multi-vehicle-coordination">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

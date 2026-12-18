@@ -1026,21 +1026,129 @@
       "id": "long-term-autonomous-equipment-health-management-case",
       "metaSha256": "ccefb57cee17e6ca17bafb36b62de1d976e0e172c845a2f67cb4077bcbf9fa4e",
       "readingMinutes": 15
+    },
+    {
+      "contentBytes": 13485,
+      "contentChars": 6306,
+      "contentSha256": "39ec0aacf6316e5a62452e851dead5bf5837edfcadeffe19df3b466932e2da02",
+      "file": "data/posts/industrial-production-scheduling-system-architecture.md",
+      "id": "industrial-production-scheduling-system-architecture",
+      "metaSha256": "b0522a594d27b139c791afe6b5e5d5c6d08c35f35f8d24e8c5324b3a2c0043aa",
+      "readingMinutes": 10
+    },
+    {
+      "contentBytes": 11152,
+      "contentChars": 5589,
+      "contentSha256": "3779c60c046015aa0aa2ec54bd0bc0d02ce8f18b96afd0a702c26ed62bc53986",
+      "file": "data/posts/job-shop-flexible-job-shop-modeling.md",
+      "id": "job-shop-flexible-job-shop-modeling",
+      "metaSha256": "dae729ce8b61b5e1a046fa3398bed8a112490276ffbffc3a0d7c04a78922326d",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 10246,
+      "contentChars": 5110,
+      "contentSha256": "ea072e6d04161c0f24b83966df29fcf52d95083d5b54b7da915740d03827ba00",
+      "file": "data/posts/mixed-integer-programming-production-scheduling.md",
+      "id": "mixed-integer-programming-production-scheduling",
+      "metaSha256": "efc53a8d1d63ac5bc414b222ced5845ae717ae97f9a2f5594e867dd9ba00638c",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9918,
+      "contentChars": 5839,
+      "contentSha256": "96d6fd8e67ec4e972a6b27fd0badc369895ee573d26f68b53b4d17d799e985b3",
+      "file": "data/posts/cp-sat-constraint-programming-scheduling.md",
+      "id": "cp-sat-constraint-programming-scheduling",
+      "metaSha256": "5de91c388c69f8ed916848c782cabf147242311048ebd26234a23dfd03448bd9",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9435,
+      "contentChars": 5273,
+      "contentSha256": "5b6fbc108b6127fcdaf627d16d9910ac7811e6fca676771e6e6567aaabed8202",
+      "file": "data/posts/real-time-heuristic-production-dispatching.md",
+      "id": "real-time-heuristic-production-dispatching",
+      "metaSha256": "af75b4270b807553d3302a14abe9e695e6b093c8d6edaea033c2d1a012f70309",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 10474,
+      "contentChars": 5413,
+      "contentSha256": "100064c068e7a1f9e9f12bfbb0fbcf0ff0846dac4a194b80b92f16eb472d3f63",
+      "file": "data/posts/agv-rgv-multi-vehicle-coordination.md",
+      "id": "agv-rgv-multi-vehicle-coordination",
+      "metaSha256": "3297f42430083727c98a1bb0ffa9369676c71e9e2aa7c5c8ad27a20ed0bc6198",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9209,
+      "contentChars": 4380,
+      "contentSha256": "92f6d997978707248ad8f102b817eb9880304baf10fcaca1470b044971bb5f38",
+      "file": "data/posts/finite-buffer-production-logistics-optimization.md",
+      "id": "finite-buffer-production-logistics-optimization",
+      "metaSha256": "806ab068ab1263daf017dd33d8db0a7aec73b2847461c7df9f27cc8d11defa59",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9677,
+      "contentChars": 4998,
+      "contentSha256": "d8cff079c37ef57a40d1d443d2e5427ef23dcbce9ab454f1ee63b212c37153c4",
+      "file": "data/posts/rolling-horizon-dynamic-rescheduling.md",
+      "id": "rolling-horizon-dynamic-rescheduling",
+      "metaSha256": "b5f04d29ed81cd818a5e2e4d17c4f5fce3e1b706dff117a08d2d38921b744c67",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 10374,
+      "contentChars": 5100,
+      "contentSha256": "5ef0e9011114d2e242861af568d35c6d5e75c56e62912df889a21b1ffc420a76",
+      "file": "data/posts/discrete-event-simulation-production-digital-twin.md",
+      "id": "discrete-event-simulation-production-digital-twin",
+      "metaSha256": "752a811fb393818d7995fb64a39936acee578bbb19738692b2e2b0364d62c96e",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 10478,
+      "contentChars": 5092,
+      "contentSha256": "eb993d9cadd058d8feea242c602cd33bfd259af72d1f1df1c2e023aeedfd4541",
+      "file": "data/posts/production-bottleneck-identification-capacity.md",
+      "id": "production-bottleneck-identification-capacity",
+      "metaSha256": "1afce9c66860b25ab5d4fecffaea1f5afe8ba0ab1be69d745412e418d5a1f2d0",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 9629,
+      "contentChars": 4787,
+      "contentSha256": "067e5df3645586d8408775bfb2edbd188fe44169a89a11f4e5a524a238dbeee7",
+      "file": "data/posts/reinforcement-learning-hybrid-production-scheduling.md",
+      "id": "reinforcement-learning-hybrid-production-scheduling",
+      "metaSha256": "4212f946f5f840f366b73d5fa357351a4d74639a8f29ff2402057dd67633ab2e",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 19123,
+      "contentChars": 9922,
+      "contentSha256": "b666cc78c3ae830d36139ae61488026e00df8f944a94544620139eacfaf3feb1",
+      "file": "data/posts/multi-equipment-production-logistics-scheduling-case.md",
+      "id": "multi-equipment-production-logistics-scheduling-case",
+      "metaSha256": "6698c039364cc507fb195251c2009aca53fb521a32c6af21b25836ca83ed9f74",
+      "readingMinutes": 15
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 869358,
+    "bytes": 1005104,
     "path": "data/search-index.json",
-    "sha256": "9ed4c0b0d9e45981800579a455b479be613f884d20bc159884db657e61670edb"
+    "sha256": "4b09c8cd5bb6788a8f6d9c7638bc4c4d75884b5456ae06247318fe8bc89eba18"
   },
   "source": {
-    "bytes": 60195,
-    "contentChars": 492893,
+    "bytes": 67525,
+    "contentChars": 560702,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 114,
-    "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
+    "posts": 126,
+    "sha256": "f5b51fee965aeffaca1bef83031c7680fe3c96b1aa67ec35cb45f8938ed93355"
   },
   "tagOrder": [
     "具身智能",
@@ -1248,7 +1356,41 @@
     "成本优化",
     "风险评估",
     "人工复核",
-    "自主运维"
+    "自主运维",
+    "APS",
+    "MES",
+    "动态调度",
+    "JSSP",
+    "FJSP",
+    "数学建模",
+    "MILP",
+    "求解器",
+    "CP-SAT",
+    "约束规划",
+    "OR-Tools",
+    "启发式算法",
+    "缺料风险",
+    "生产物流",
+    "RGV",
+    "多车协同",
+    "防死锁",
+    "有限缓冲区",
+    "在制品",
+    "阻塞与饥饿",
+    "CONWIP",
+    "滚动时域",
+    "重调度",
+    "计划稳定性",
+    "同刻事件",
+    "生产瓶颈",
+    "系统吞吐量",
+    "设备利用率",
+    "约束理论",
+    "生产优化",
+    "智能调度",
+    "图神经网络",
+    "DRL",
+    "混合智能"
   ],
   "version": 2
 }

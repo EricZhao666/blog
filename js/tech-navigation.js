@@ -1,7 +1,7 @@
 /**
  * 技术导航（M3A）
  *
- * 目标：为现有 R1–R8 八个工业控制与机器人技术系列提供统一入口，并给出三条有明确
+ * 目标：为现有 R1–R9 九个工业控制与机器人技术系列提供统一入口，并给出三条有明确
  * 阶段目标的学习路线。本模块只做“编排 + 渲染”，不复制文章库：
  *
  *   - 系列、文章、数量、顺序：全部来自运行时传入的 POSTS（权威元数据）；
@@ -93,11 +93,20 @@
       positioning: '从多传感器状态监测、振动包络与阶次分析、健康指数、异常检测和多工况基线，延伸到物理残差诊断、时序深度学习、退化建模、RUL 不确定性、维护决策与长期自主 EHM 架构。',
       prereq: ['概率统计与信号处理基础', 'Python 数据分析基础', 'R6 的设备健康与 SPC 基础、R7 的过程建模与监督控制基础'],
       outcomes: ['建立带工况补偿和数据质量门控的健康指数与异常检测流程', '区分异常检测、故障诊断、退化评估与 RUL 预测的证据边界', '把预测不确定性接入人工复核、维修窗口与安全联锁边界'],
+      nextReason: 'R9 把调度建模、约束优化、AGV/RGV 协同、滚动重调度与离散事件仿真接到同一智能制造知识体系。'
+    },
+    {
+      slug: 'industrial-scheduling',
+      code: 'R9',
+      name: '工业智能调度与生产系统优化系列',
+      positioning: '面向多品种混线与生产物流：从 JSSP/FJSP 建模、MILP 与 CP-SAT、实时启发式、AGV/RGV 多车协同、有限缓冲区、滚动时域重调度，到离散事件仿真、瓶颈识别、强化学习与 A–D 同输入综合案例。',
+      prereq: ['线性代数、概率统计与 Python 基础', '组合优化或运筹学基础', 'R6 的产线、OEE 与基础调度概览，R8 的设备健康与故障意识'],
+      outcomes: ['建立可执行的 JSSP/FJSP/物流约束模型并区分可行解与最优解', '在实时预算内组合启发式、约束优化与安全回退', '用同一物理执行器、外生轨迹与冻结指标比较调度策略，如实报告不利场景'],
       nextReason: ''
     }
   ];
 
-  // 非 R1–R8 的既有系列：不抢主入口，但保持完整可访问。
+  // 非 R1–R9 的既有系列：不抢主入口，但保持完整可访问。
   const EXTRA_SERIES = [
     {
       slug: 'slam',
@@ -335,10 +344,28 @@
           articleIds: ['physics-residual-model-fault-diagnosis', 'data-driven-fault-diagnosis-deep-learning', 'equipment-degradation-modeling-stochastic-process', 'remaining-useful-life-prediction-uncertainty', 'predictive-maintenance-decision-risk-cost', 'long-term-autonomous-equipment-health-management-case'],
           labs: [{ href: '#/lab/oee-analysis', label: 'OEE 生产效率实验室' }, { href: '#/lab/spc-analysis', label: 'SPC 过程控制实验室' }],
           caseIds: ['long-term-autonomous-equipment-health-management-case']
+        },
+        {
+          title: '生产调度建模与调度系统',
+          goal: '建立生产调度系统分层契约，掌握 JSSP/FJSP、MILP、CP-SAT 与实时启发式派工的建模、求解预算和回退边界。',
+          prereq: '组合优化或运筹学基础；完成前面产线、控制与设备健康阶段。',
+          note: '求解器返回 FEASIBLE 不等于全局最优；实时派工必须有物理可行性闸门与回退规则。',
+          articleIds: ['industrial-production-scheduling-system-architecture', 'job-shop-flexible-job-shop-modeling', 'mixed-integer-programming-production-scheduling', 'cp-sat-constraint-programming-scheduling', 'real-time-heuristic-production-dispatching'],
+          labs: [{ href: '#/lab/agv-scheduling', label: 'AGV/RGV 调度实验室' }, { href: '#/lab/oee-analysis', label: 'OEE 生产效率实验室' }]
+        },
+        {
+          title: '物流协同、动态重调度与生产优化',
+          goal: '把有限缓冲区、AGV/RGV、多设备协同、动态重调度、离散事件仿真、瓶颈分析与强化学习接入同一套同输入仿真评价。',
+          prereq: '完成生产调度建模阶段；理解事件驱动仿真与约束优化基础。',
+          note: '同输入、同物理约束、冻结指标是策略比较前提；合成收益不是现场收益，不利场景必须如实保留。',
+          articleIds: ['agv-rgv-multi-vehicle-coordination', 'finite-buffer-production-logistics-optimization', 'rolling-horizon-dynamic-rescheduling', 'discrete-event-simulation-production-digital-twin', 'production-bottleneck-identification-capacity', 'reinforcement-learning-hybrid-production-scheduling', 'multi-equipment-production-logistics-scheduling-case'],
+          labs: [{ href: '#/lab/agv-scheduling', label: 'AGV/RGV 调度实验室' }, { href: '#/lab/oee-analysis', label: 'OEE 生产效率实验室' }],
+          caseIds: ['multi-equipment-production-logistics-scheduling-case']
         }
       ],
-      caseIds: ['smart-manufacturing-joint-simulation-case', 'long-term-autonomous-industrial-control-architecture', 'long-term-autonomous-equipment-health-management-case'],
+      caseIds: ['smart-manufacturing-joint-simulation-case', 'long-term-autonomous-industrial-control-architecture', 'long-term-autonomous-equipment-health-management-case', 'multi-equipment-production-logistics-scheduling-case'],
       extensions: [
+        { label: 'R9 · 工业智能调度与生产系统优化系列', href: '#/tech/series/industrial-scheduling', note: '把调度建模、约束优化、物流协同与仿真评价接到同一产线优化体系。' },
         { label: 'R8 · 设备健康评估与预测性维护系列', href: '#/tech/series/equipment-health', note: '把设备状态监测、诊断、RUL 与维护决策接入长期自主架构。' },
         { label: 'R7 · 工业闭环控制与过程优化系列', href: '#/tech/series/process-control', note: '把闭环优化展开为辨识、约束、监督与逐件质量闭环。' },
         { label: 'R3 · 机器人学习与策略训练系列', href: '#/tech/series/learning', note: '补上工业 AI 与 VLA 的学习方法。' },

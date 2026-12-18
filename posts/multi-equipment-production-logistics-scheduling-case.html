@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="完整呈现 R9 合成生产物流仿真：7 类场景 × 5 固定种子、A–D 四策略、预冻结指标、物理约束验证与真实结果，包括 D 在紧资源场景下劣于 A 的反例。">
+  <title>多设备协同生产物流调度综合案例：A–D 策略的同输入对照 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/multi-equipment-production-logistics-scheduling-case.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="多设备协同生产物流调度综合案例：A–D 策略的同输入对照 · Eric's Notebook">
+  <meta property="og:description" content="完整呈现 R9 合成生产物流仿真：7 类场景 × 5 固定种子、A–D 四策略、预冻结指标、物理约束验证与真实结果，包括 D 在紧资源场景下劣于 A 的反例。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/multi-equipment-production-logistics-scheduling-case.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="多设备协同生产物流调度综合案例：A–D 策略的同输入对照 · Eric's Notebook">
+  <meta name="twitter:description" content="完整呈现 R9 合成生产物流仿真：7 类场景 × 5 固定种子、A–D 四策略、预冻结指标、物理约束验证与真实结果，包括 D 在紧资源场景下劣于 A 的反例。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"多设备协同生产物流调度综合案例：A–D 策略的同输入对照","description":"完整呈现 R9 合成生产物流仿真：7 类场景 × 5 固定种子、A–D 四策略、预冻结指标、物理约束验证与真实结果，包括 D 在紧资源场景下劣于 A 的反例。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"综合案例, 生产调度, 生产物流, AGV, RGV, 离散事件仿真","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/multi-equipment-production-logistics-scheduling-case.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">多设备协同生产物流调度综合案例：A–D 策略的同输入对照</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 15 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E8%B0%83%E5%BA%A6">生产调度</a><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E7%89%A9%E6%B5%81">生产物流</a><a class="tag" href="../#/tags/AGV">AGV</a><a class="tag" href="../#/tags/RGV">RGV</a><a class="tag" href="../#/tags/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F">离散事件仿真</a></div>
+        </div>
+        <p class="course-notes-summary">完整呈现 R9 合成生产物流仿真：7 类场景 × 5 固定种子、A–D 四策略、预冻结指标、物理约束验证与真实结果，包括 D 在紧资源场景下劣于 A 的反例。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>前十一篇分别讨论了调度架构、JSSP/FJSP 建模、MILP、CP-SAT、实时启发式、AGV/RGV 协同、有限缓冲区、滚动时域、离散事件仿真、瓶颈识别与强化学习。本篇把这些概念落到一个<strong>纯合成</strong>的生产物流离散事件案例：4 台异构生产设备、2 台运输车辆、1 个共享仓库堆垛机、有限实体载具池与有限缓冲区，在 7 类场景 × 5 个固定种子下比较 A–D 四种调度策略。所有结果来自可复现脚本，不代表任何工厂现场收益。</p>
+<h2>1. 数据性质与实验目标</h2>
+<p><strong>数据性质：SYNTHETIC_DISCRETE_EVENT_SIMULATION。</strong> 所有需求轨迹、加工时间、故障、车辆不可用与运输波动均为合成外生事件，不使用任何企业内部设备参数、专有调度策略或未经授权的生产数据。</p>
+<p>实验目标不是证明某个策略“最优”，而是：</p>
+<ol>
+<li>在相同物理执行器、初始条件、外部扰动与指标口径下比较 A–D；</li>
+<li>检验所有有效结果是否满足物理约束；</li>
+<li>检查复杂滚动优化相对简单启发式的收益、代价与不利场景；</li>
+<li>为 KPI 定义、事件结算、冻结任务与回退机制提供可复现代码与边界测试证据。</li>
+</ol>
+<h2>2. 合成物理系统</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生产设备</td>
+<td>4 台异构设备（M0–M3），基础加工时间 26/30/34/38 s，随外生轨迹波动</td>
+</tr>
+<tr>
+<td>运输车辆</td>
+<td>2 台，载荷上限 1 个实体载具，装卸各 6 s</td>
+</tr>
+<tr>
+<td>共享资源</td>
+<td>1 个仓库堆垛机，基准周期 16 s；场景 S2/S4/S7 分别为 17/34/18 s</td>
+</tr>
+<tr>
+<td>实体载具</td>
+<td>默认 10 个；S7 紧资源场景 6 个；每个载具含 4 个物料单位</td>
+</tr>
+<tr>
+<td>设备缓冲区</td>
+<td>默认容量 3 个载具槽位；S7 为 2</td>
+</tr>
+<tr>
+<td>距离/行驶时间</td>
+<td>仓库到 4 台设备单程 16/22/28/34 s，设备间最短 10 s，按场景乘数波动</td>
+</tr>
+<tr>
+<td>时间窗口</td>
+<td>预热 3600 s，仿真结束 32400 s，有效统计窗口 28800 s（8 h）</td>
+</tr>
+<tr>
+<td>运输任务</td>
+<td><code>FULL_TO_MACHINE</code>（满料送设备）与 <code>EMPTY_FROM_MACHINE</code>（空载具回收）</td>
+</tr>
+<tr>
+<td>随机种子</td>
+<td>101、202、303、404、505（固定，不挑选有利种子）</td>
+</tr>
+</tbody></table></div>
+<p>生产设备消耗到达的满料载具中的物料单位，按需求积压持续加工；当物料耗尽且无可用满料时进入缺料状态（饥饿），设备故障时中断加工并在修复后按剩余时间恢复；设备缓冲区满时阻止继续入库并可能造成上游阻塞；空载具需要车辆从设备回收到仓库，才能参与下一次满料周转。所有事件按固定优先级与递增序号排序，统计边界为 <code>T_warmup &lt; t_complete &lt;= T_end</code>。</p>
+<h2>3. 七类场景</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>主要变化</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1_normal</td>
+<td>默认需求、运输、故障与堆垛机能力</td>
+<td>基准运行</td>
+</tr>
+<tr>
+<td>S2_high_load</td>
+<td>更高生产需求、堆垛机周期 17 s</td>
+<td>高负荷压力</td>
+</tr>
+<tr>
+<td>S3_travel_volatility</td>
+<td>运输时间波动加剧</td>
+<td>物流不确定性</td>
+</tr>
+<tr>
+<td>S4_stacker_degraded</td>
+<td>堆垛机周期 34 s</td>
+<td>共享资源能力下降/瓶颈转移</td>
+</tr>
+<tr>
+<td>S5_vehicle_outage</td>
+<td>单车短时不可用</td>
+<td>车队鲁棒性</td>
+</tr>
+<tr>
+<td>S6_demand_shift</td>
+<td>需求动态变化</td>
+<td>需求扰动适应</td>
+</tr>
+<tr>
+<td>S7_tight_resources</td>
+<td>6 载具、缓冲区容量 2、堆垛机 18 s</td>
+<td>有限资源紧耦合与反例</td>
+</tr>
+</tbody></table></div>
+<p>每种场景 5 个固定种子，4 个策略共 <code>7 × 5 × 4 = 140</code> 次独立运行，全部共享同一物理仿真执行器与同一套场景外生轨迹。场景轨迹在运行策略前按种子预生成，不同策略使用同一需求、加工时间、故障与运输时间序列；策略只改变其选择行为，不改变物理规则与设备能力。</p>
+<h2>4. A–D 策略定义</h2>
+<ul>
+<li><strong>A（FIFO 基准）</strong>：按运输任务创建时间先进先出派车，不做缺料风险或距离优化；</li>
+<li><strong>B（最短预计缺料时间优先）</strong>：优先向预计最早缺料的设备补料，并在空载具回收需求出现时按规则响应；</li>
+<li><strong>C（动态复合优先级）</strong>：综合考虑预计缺料风险、车辆到任务起点空驶距离、堆垛机/车辆资源竞争、任务等待时间与载具池压力，使用冻结权重计算优先级；</li>
+<li><strong>D（滚动时域约束优化）</strong>：在每次派工决策时，对未来小窗口内车辆—任务组合做有限深度的分支定界约束优化，目标为加权缺料惩罚、空驶、等待与任务完成时间；保留冻结的在途任务，求解预算 4 ms；超时、无可行解或搜索失败时<strong>回退到 C</strong> 并记录回退次数。</li>
+</ul>
+<p>D 的优化器是标准库实现的确定性滚动约束优化，不依赖第三方 MILP/CP-SAT 求解器；所有状态 <code>OPTIMAL</code> 仅表示在候选集合、搜索深度与目标函数定义的替代模型内搜索完成，<code>FEASIBLE</code> 表示在预算内找到可行滚动动作，<strong>不表示真实生产系统全局最优</strong>。正式脚本与环境依赖见第 9 节。</p>
+<h2>5. 预冻结指标定义</h2>
+<p>正式实验前已冻结唯一指标规范 <code>metrics_spec.json</code>（schemaVersion 1，specId <code>R9-SCHEDULING-METRICS-FREEZE-1</code>），要点如下：</p>
+<ul>
+<li><strong>完成产量</strong>：<code>(T_warmup, T_end]</code> 内 <code>JOB_COMPLETE</code> 结算的生产数量，每个 job ID 最多结算一次；</li>
+<li><strong>吞吐量</strong>：完成产量 / 有效窗口小时数（8 h）；窗口非正时为空值；</li>
+<li><strong>缺料停机率</strong>：<code>starvationDowntimeSec / (numMachines × effectiveWindowSec)</code>，分母为 4 × 28800 s；同时报告以设备可用时间为分母的辅助指标；</li>
+<li><strong>运输完成率</strong>：<code>completedTransportTasks / eligibleTransportTasks</code>；分母包含窗口开始时的在途/待执行任务与窗口内新建任务，未完成任务保留在分母；</li>
+<li><strong>空载运输比例</strong>：无载具空驶时间 / 总车辆行驶时间；回收空载具回仓库属于有效载货（<code>EMPTY_RETURN</code>），不计为空驶；</li>
+<li><strong>车辆/堆垛机利用率</strong>：忙碌时间除以对应可用时间；车辆故障不计入忙碌；</li>
+<li><strong>全部任务平均等待</strong>：所有合格运输任务从创建到冷却/完成的平均，未完成任务等待截断到 <code>T_end</code> 并纳入分母；另单独报告仅完成任务的条件平均，不能替代全部任务平均；</li>
+<li><strong>调度耗时</strong>：单次调度决策墙钟均值与 P95；</li>
+<li><strong>优化器指标</strong>：超时率、超时次数、不可行次数与安全回退次数分开报告；</li>
+<li><strong>未完成任务数</strong>：结束时仍在途/待执行的运输任务与未完成生产需求/在制任务；</li>
+<li><strong>约束违规数</strong>：运行中与运行后独立校验的物理违规总数，有效结果必须为 0。</li>
+</ul>
+<p>聚合规则同样冻结：每个（场景，策略）对 5 个种子计算均值与样本标准差（ddof=1）；合并计数按分子求和除以分母求和，并同时报告相对百分比变化与百分点变化（pp）。所有零分母与空任务情况按规范返回空值或计数 0，不制造虚假数值。</p>
+<h2>6. 物理约束与独立边界测试</h2>
+<p>所有策略必须通过 11 类物理不变量校验：载具守恒、库存非负、设备缓冲区容量上限、车辆载荷不超限、堆垛机互斥、任务不重复分配/运输、生产完工不重复结算、不使用未到达物料、设备故障期间不执行禁止操作、不取消已执行物理动作、结束时正确保留未完成任务。140 次正式运行合计 <strong>0 次约束违规</strong>。</p>
+<p>正式实验前的独立边界测试位于 <code>docs/content/robotics-r9/case/test_r9_scheduling_boundaries.py</code>，共 17 项（覆盖规定 16 项并额外包含全部任务等待截断检查），直接调用实际仿真与指标函数验证：</p>
+<ol>
+<li>单任务单设备手工可验证结果；</li>
+<li>两任务竞争同一共享资源；</li>
+<li>缓冲区满时拒绝继续入库；</li>
+<li>库存不足时禁止虚假生产；</li>
+<li>实体载具不足时禁止无限供应；</li>
+<li>空载具回收后恢复供应能力；</li>
+<li>车辆载荷超限时拒绝任务；</li>
+<li>设备故障停机与缺料停机正确区分；</li>
+<li>同时刻事件按优先级与序号正确排序；</li>
+<li>重复生产完工事件被拒绝并记录违规；</li>
+<li>仿真结束时未完成任务不计入完成量；</li>
+<li>无任务与零分母处理正确；</li>
+<li>优化器超时触发安全回退且输出物理可行动作；</li>
+<li>重调度不取消已执行任务；</li>
+<li>相同外部事件轨迹下策略结果可复现；</li>
+<li>按种子平均与合并统计可独立复算；</li>
+<li>未完成任务的等待截断到 <code>T_end</code> 并纳入全部任务平均。</li>
+</ol>
+<p>17 项全部通过；测试不是检查报告字符串，而是对仿真状态、任务集合、计数与数值公式做断言。</p>
+<h2>7. A–D 实验结果</h2>
+<h3>7.1 总体描述（7 场景 × 5 种子，按种子均值）</h3>
+<p>下表把 35 个运行放在一起做描述性汇总，混合了不同场景，因此标准差较大；策略结论应以分场景表和不利场景为准，不能只看这张混合平均值。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>指标（35 次运行）</th>
+<th align="right">A FIFO</th>
+<th align="right">B 缺料优先</th>
+<th align="right">C 动态复合</th>
+<th align="right">D 滚动优化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完成产量（件，均值±样本标准差）</td>
+<td align="right">1707.6±218.6</td>
+<td align="right">1894.9±174.1</td>
+<td align="right">1914.1±180.6</td>
+<td align="right">1917.0±220.7</td>
+</tr>
+<tr>
+<td>吞吐量（件/h）</td>
+<td align="right">213.45</td>
+<td align="right">236.86</td>
+<td align="right">239.27</td>
+<td align="right">239.63</td>
+</tr>
+<tr>
+<td>缺料停机率（%）</td>
+<td align="right">45.86</td>
+<td align="right">40.99</td>
+<td align="right">40.49</td>
+<td align="right">42.16</td>
+</tr>
+<tr>
+<td>运输完成率（%）</td>
+<td align="right">98.89</td>
+<td align="right">98.89</td>
+<td align="right">98.89</td>
+<td align="right">99.35</td>
+</tr>
+<tr>
+<td>空载运输比例（%）</td>
+<td align="right">29.16</td>
+<td align="right">17.20</td>
+<td align="right">14.74</td>
+<td align="right">20.46</td>
+</tr>
+<tr>
+<td>车辆利用率（%）</td>
+<td align="right">99.04</td>
+<td align="right">99.11</td>
+<td align="right">99.10</td>
+<td align="right">98.71</td>
+</tr>
+<tr>
+<td>堆垛机利用率（%）</td>
+<td align="right">54.74</td>
+<td align="right">60.93</td>
+<td align="right">61.51</td>
+<td align="right">61.19</td>
+</tr>
+<tr>
+<td>平均设备缓冲载具数</td>
+<td align="right">5.63</td>
+<td align="right">7.42</td>
+<td align="right">7.32</td>
+<td align="right">4.63</td>
+</tr>
+<tr>
+<td>全部任务平均等待（s）</td>
+<td align="right">268.9</td>
+<td align="right">268.5</td>
+<td align="right">266.7</td>
+<td align="right">143.7</td>
+</tr>
+<tr>
+<td>未完成运输任务（均值）</td>
+<td align="right">9.34</td>
+<td align="right">10.51</td>
+<td align="right">10.54</td>
+<td align="right">6.23</td>
+</tr>
+<tr>
+<td>调度耗时均值（ms）</td>
+<td align="right">0.0036</td>
+<td align="right">0.0052</td>
+<td align="right">0.0062</td>
+<td align="right">0.1934</td>
+</tr>
+<tr>
+<td>调度耗时 P95（ms）</td>
+<td align="right">0.0206</td>
+<td align="right">0.0274</td>
+<td align="right">0.0321</td>
+<td align="right">1.3428</td>
+</tr>
+</tbody></table></div>
+<p>总体描述中，B/C/D 的完成产量都明显高于 A，但 C 的缺料停机率（40.49%）最低，而不是 D（42.16%）；D 的全部任务平均等待最低（143.7 s）且未完成运输任务最少（6.23），但这是总体混合值，必须结合场景反例阅读。D 的计算耗时均值为 C 的约 31 倍（0.1934 vs 0.0062 ms），仍为毫秒级。</p>
+<h3>7.2 分场景完成产量（5 种子均值，件/8h）</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+<th>场景观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1_normal</td>
+<td align="right">1783.8</td>
+<td align="right">2026.8</td>
+<td align="right">2051.0</td>
+<td align="right">2120.2</td>
+<td>D 最高，C 次之</td>
+</tr>
+<tr>
+<td>S2_high_load</td>
+<td align="right">1748.0</td>
+<td align="right">1980.4</td>
+<td align="right">2005.6</td>
+<td align="right">2062.0</td>
+<td>D 最高</td>
+</tr>
+<tr>
+<td>S3_travel_volatility</td>
+<td align="right">1549.2</td>
+<td align="right">1787.2</td>
+<td align="right">1798.4</td>
+<td align="right">1796.2</td>
+<td>C 略高于 D，B 接近</td>
+</tr>
+<tr>
+<td>S4_stacker_degraded</td>
+<td align="right">1315.0</td>
+<td align="right">1526.8</td>
+<td align="right">1533.8</td>
+<td align="right">1457.0</td>
+<td>B/C 优于 D，C 最高</td>
+</tr>
+<tr>
+<td>S5_vehicle_outage</td>
+<td align="right">1698.2</td>
+<td align="right">1908.8</td>
+<td align="right">1919.6</td>
+<td align="right">1975.8</td>
+<td>D 最高</td>
+</tr>
+<tr>
+<td>S6_demand_shift</td>
+<td align="right">1800.4</td>
+<td align="right">2031.2</td>
+<td align="right">2054.4</td>
+<td align="right">2081.4</td>
+<td>D 最高</td>
+</tr>
+<tr>
+<td>S7_tight_resources</td>
+<td align="right">2058.8</td>
+<td align="right">2002.8</td>
+<td align="right">2036.2</td>
+<td align="right">1926.6</td>
+<td>A 最高，D 最低</td>
+</tr>
+</tbody></table></div>
+<p>结论必须如实表述：<strong>D 并非所有场景最优，也没有全面优于 C。</strong> D 在 S1/S2/S5/S6 四个场景产量最高；在 S3 被 C 以 2.2 件（约 0.1%）略微超过；在 S4 堆垛机降级场景比 C 低 5.0%（1457.0 vs 1533.8），比 B 低 4.6%；在 S7 紧资源场景比 A 低 6.42%（配对比较 5 个种子全部为负，A 胜 5、平 0、负 0）。在 S4，B/C 相对 A 的吞吐提升分别为 16.11%/16.64%，D 仅 10.80%，且 D 缺料停机率 55.64% 高于 C 的 50.77%。</p>
+<h3>7.3 S7 反例：等待更短不等于吞吐更高</h3>
+<p>S7 紧资源场景的细节值得单独看：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>指标（S7，5 种子均值）</th>
+<th align="right">A</th>
+<th align="right">B</th>
+<th align="right">C</th>
+<th align="right">D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完成产量（件）</td>
+<td align="right">2058.8</td>
+<td align="right">2002.8</td>
+<td align="right">2036.2</td>
+<td align="right">1926.6</td>
+</tr>
+<tr>
+<td>相对 A 产量变化</td>
+<td align="right">—</td>
+<td align="right">-2.72%</td>
+<td align="right">-1.10%</td>
+<td align="right">-6.42%</td>
+</tr>
+<tr>
+<td>缺料停机率（%）</td>
+<td align="right">36.21</td>
+<td align="right">38.05</td>
+<td align="right">37.12</td>
+<td align="right">42.81</td>
+</tr>
+<tr>
+<td>相对 A 缺料停机率变化（pp）</td>
+<td align="right">—</td>
+<td align="right">+1.85</td>
+<td align="right">+0.92</td>
+<td align="right">+6.60</td>
+</tr>
+<tr>
+<td>空载运输比例（%）</td>
+<td align="right">12.2</td>
+<td align="right">15.0</td>
+<td align="right">12.2</td>
+<td align="right">23.2</td>
+</tr>
+<tr>
+<td>全部任务平均等待（s）</td>
+<td align="right">142.5</td>
+<td align="right">156.3</td>
+<td align="right">152.1</td>
+<td align="right">110.2</td>
+</tr>
+<tr>
+<td>运输完成率（%）</td>
+<td align="right">99.4</td>
+<td align="right">99.3</td>
+<td align="right">99.3</td>
+<td align="right">99.4</td>
+</tr>
+</tbody></table></div>
+<p>D 把全部任务平均等待从 A 的 142.5 s 降到 110.2 s，但完成产量反而下降 132.2 件/8h，缺料停机率上升 6.60 个百分点，空载比例从 12.2% 升到 23.2%。一个可能机制是：在载具池与缓冲区都很紧时，D 的局部滚动目标更偏向快速响应等待任务，改变了载具周转与空载回收节奏，使空载行驶增加、可用满载具减少，进而抬高缺料停机。这个机制目前只是基于合成仿真的假设，尚未通过现场数据或消融实验证明；但它清楚说明<strong>用等待时间或局部目标代替系统吞吐是危险的</strong>，也说明复杂优化器部署前必须做场景分层验收与回退设计。</p>
+<h3>7.4 D 优化器求解状态与回退</h3>
+<p>在 35 次 D 运行（7 场景 × 5 种子）中，优化器共调用 34434 次：</p>
+<ul>
+<li><code>OPTIMAL</code>（替代模型候选搜索完成）32553 次；</li>
+<li><code>FEASIBLE</code>（预算内找到可行滚动动作）1012 次；</li>
+<li><code>TIMEOUT</code> 0 次，超时率 0.0；</li>
+<li><code>INFEASIBLE</code>（当前约束/候选下无可行滚动动作）869 次；</li>
+<li>安全回退 869 次，全部由 <code>INFEASIBLE</code> 触发并回退到 C；其中 S7 场景每种子平均回退 159.8 次（5 种子共 799 次），占回退总数的大部分。</li>
+</ul>
+<p>这些状态按原样记录，没有把 <code>FEASIBLE</code> 写成“全局最优”，也没有把回退次数隐藏。值得注意的是：D 的总体表现受 S7 拖累，而 S7 恰好是回退与紧约束最密集的场景；这说明“优化器覆盖率”和“策略实际效果”要分开分析。</p>
+<h2>8. 独立复算与一致性</h2>
+<p>正式结果文件 <code>case/r9_scheduling_results.json</code> 包含每个（场景，策略，种子）的原始分子/分母与汇总。为检查脚本内聚合逻辑，另行用独立脚本从 <code>perSeed</code> 原始记录复算关键指标（不调用案例中的聚合函数）：</p>
+<ul>
+<li>分场景 5 种子均值与样本标准差；</li>
+<li>合并完成产量 = 各运行完成产量求和；</li>
+<li>合并缺料停机率 = 分子求和 / 分母求和（4 × 28800 × 5 s 等）；</li>
+<li>合并全部任务平均等待 = 分子 <code>allTasksWaitTimeSumSec</code> 求和 / <code>eligibleTransportTasks</code> 求和；</li>
+<li>合并空载比例 = <code>emptyTravelTimeSec</code> 求和 / <code>totalVehicleTravelTimeSec</code> 求和；</li>
+<li>相对 A 的百分比变化与百分点变化。</li>
+</ul>
+<p>复算结果与结果 JSON 中 <code>perSeedSummary</code>、<code>pooled</code> 与 <code>deltasVsA</code> 在浮点舍入误差内一致（详见证据文件 <code>evidence/independent-recompute.json</code>）。独立校验还确认：140 次运行的 <code>constraintViolations</code> 全为 0，任务等待分母 <code>eligibleTransportTasks</code> 与已完成任务数加未完成任务数一致，全部任务平均等待与已完成任务条件平均等待均由对应分子/分母复算，空载比例分母与分子口径与规格一致。</p>
+<h2>9. 复现方式与依赖</h2>
+<p>综合案例只依赖 Python 标准库（正式运行环境 Python 3.13.16），不需要安装 MILP/CP-SAT 第三方包。全部场景、种子与策略由单个脚本生成：</p>
+<pre><code class="language-bash">python docs/content/robotics-r9/case/r9_scheduling_case.py \
+  --out docs/content/robotics-r9/case/r9_scheduling_results.json
+</code></pre>
+<p>独立边界测试：</p>
+<pre><code class="language-bash">python docs/content/robotics-r9/case/test_r9_scheduling_boundaries.py
+</code></pre>
+<p>相关文件：</p>
+<ul>
+<li>脚本：<code>docs/content/robotics-r9/case/r9_scheduling_case.py</code></li>
+<li>预冻结指标：<code>docs/content/robotics-r9/case/metrics_spec.json</code></li>
+<li>结果：<code>docs/content/robotics-r9/case/r9_scheduling_results.json</code></li>
+<li>边界测试：<code>docs/content/robotics-r9/case/test_r9_scheduling_boundaries.py</code></li>
+<li>实验配置、种子、场景参数与完整每种子记录均包含在结果 JSON 的 <code>settings</code>、<code>environment</code> 与 <code>scenarios</code> 字段中。</li>
+</ul>
+<p>复现注意：结果含运行时测量字段（<code>wallClockSec</code>、调度耗时），不同机器上会有轻微波动；目标产量、缺料率、守恒校验与事件顺序应为确定性一致。若修改事件优先级、统计边界、场景参数或策略权重，必须重新冻结指标规范并重新运行全部场景与种子，不得只重跑有利种子。</p>
+<h2>10. 适用边界与部署前证据</h2>
+<p>本案例是合成仿真验证，不是现场验证。可以做：</p>
+<ul>
+<li>验证调度策略在同一物理规则下的相对表现；</li>
+<li>发现指标口径与物理约束漏洞；</li>
+<li>生成可复现的基线，用于后续算法对比。</li>
+</ul>
+<p>不能直接声称：</p>
+<ul>
+<li>任何策略在真实工厂可提升同样百分比产量；</li>
+<li>D 或 C 是全局最优调度算法；</li>
+<li>合成场景覆盖了真实现场全部扰动与约束。</li>
+</ul>
+<p>现场部署前至少需要补充：现场设备/车辆/堆垛机能力标定与分布拟合；历史数据回放与影子模式验证；安全联锁与人工接管流程；通信延迟、定位误差与故障率测量；不同产品组合与班次下的再验证；以及对调度变更权限与回滚的审计机制。</p>
+<h2>11. 常见工程错误与检查清单</h2>
+<ol>
+<li><strong>策略使用不同设备能力或初始条件</strong>：任何优化收益无效；</li>
+<li><strong>外部扰动未共享</strong>：不同策略抽到不同轨迹，比较不公平；</li>
+<li><strong>只报均值与有利种子</strong>：必须报告均值、离散程度、最差场景与全部固定种子结果；</li>
+<li><strong>把 FEASIBLE 写成全局最优</strong>：混淆求解状态与业务结论；</li>
+<li><strong>未完成任务排除出等待时间分母</strong>：全部任务平均与条件平均混用；</li>
+<li><strong>空载具回收误计为空载行驶</strong>：空载比例口径失真；</li>
+<li><strong>重复结算或超容量入库</strong>：物理约束违规使结果无效；</li>
+<li><strong>重调度取消已执行动作</strong>：冻结任务进入模型并独立校验；</li>
+<li><strong>优化器超时无回退</strong>：实时预算与安全回退必须记录；</li>
+<li><strong>把合成收益写成现场收益</strong>：部署前补齐标定、影子运行与现场验证。</li>
+</ol>
+<h2>12. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-vieira-rescheduling-framework-2003">Vieira 等，2003：制造系统重调度框架</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ouelhadj-dynamic-scheduling-survey-2008">Ouelhadj 与 Petrović，2008：制造系统动态调度综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-qiu-agv-scheduling-survey-2002">Qiu 等，2002：AGV 调度与路径算法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-li-data-driven-bottleneck-2009">Li、Chang 与 Ni，2009：数据驱动制造系统瓶颈检测</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-kumbhar-digital-twin-bottleneck-2022">Kumbhar 等，2022：数字孪生驱动的吞吐瓶颈检测与改善</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-production-scheduling-system-architecture.html" class="wikilink" data-wikilink="post:industrial-production-scheduling-system-architecture">智能制造生产调度系统架构</a></li>
+<li><a href="../posts/job-shop-flexible-job-shop-modeling.html" class="wikilink" data-wikilink="post:job-shop-flexible-job-shop-modeling">车间生产调度建模：JSSP 与 FJSP</a></li>
+<li><a href="../posts/rolling-horizon-dynamic-rescheduling.html" class="wikilink" data-wikilink="post:rolling-horizon-dynamic-rescheduling">滚动时域优化与动态重调度</a></li>
+<li><a href="../posts/finite-buffer-production-logistics-optimization.html" class="wikilink" data-wikilink="post:finite-buffer-production-logistics-optimization">有限缓冲区与生产物流优化</a></li>
+<li><a href="../posts/agv-rgv-multi-vehicle-coordination.html" class="wikilink" data-wikilink="post:agv-rgv-multi-vehicle-coordination">AGV/RGV 多车协同调度</a></li>
+<li><a href="../posts/discrete-event-simulation-production-digital-twin.html" class="wikilink" data-wikilink="post:discrete-event-simulation-production-digital-twin">离散事件仿真与生产数字孪生</a></li>
+<li>关联 R6：<a href="../posts/smart-manufacturing-joint-simulation-case.html" class="wikilink" data-wikilink="post:smart-manufacturing-joint-simulation-case">智能制造联合仿真综合案例</a>；关联 R7：<a href="../posts/long-term-autonomous-industrial-control-architecture.html" class="wikilink" data-wikilink="post:long-term-autonomous-industrial-control-architecture">长期自主工业控制系统架构</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="mixed-integer-programming-production-scheduling.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">混合整数规划与生产系统优化：从 Big-M 到时间索引模型</span></a>
+      <a class="post-nav-item post-nav-next" href="production-bottleneck-identification-capacity.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">生产瓶颈识别与设备能力优化：从利用率到系统吞吐</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/multi-equipment-production-logistics-scheduling-case">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

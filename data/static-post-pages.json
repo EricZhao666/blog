@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 114,
+  "total": 126,
   "posts": [
     {
       "id": "3d-reconstruction-dust3r-mast3r-vggt",
@@ -88,7 +88,7 @@
       "source": "data/posts/adaptive-control-online-parameter-estimation.md",
       "sourceSha256": "d1859d3289a9e6598da261db454489d9da2253b8f3c6c8bfaff7470a4ea77594",
       "metaSha256": "4df7a40add116c78e35729a34fac21716aaa8b631013c11dd7ed19a52d3b1d34",
-      "htmlSha256": "103feafd4023444abc56a0908a18e54bedaa316ba7b4116f047d8c67c5c3fade"
+      "htmlSha256": "978dcc136455f1fdfcd2825a609ca33e14a7a7831ee4808dd93322911854ec49"
     },
     {
       "id": "agv-amr-factory-logistics",
@@ -107,6 +107,25 @@
       "sourceSha256": "f6db05798707c67cb1ee1e4a8b9d63b87f89be1476b91415e9ddf46ed6f7cb9c",
       "metaSha256": "4585a9400d585a95c70ffb1a44263e3e9c68fe9c54f71a2dd6fb15267d1e6626",
       "htmlSha256": "5bbd901cb900c2a6b0ce6cb858eb89ffb39231b68318887af3244ff5d47fb01c"
+    },
+    {
+      "id": "agv-rgv-multi-vehicle-coordination",
+      "rel": "posts/agv-rgv-multi-vehicle-coordination.html",
+      "title": "AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒",
+      "date": "2026-12-18",
+      "tags": [
+        "AGV",
+        "RGV",
+        "多车协同",
+        "生产物流",
+        "调度",
+        "防死锁"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/agv-rgv-multi-vehicle-coordination.md",
+      "sourceSha256": "100064c068e7a1f9e9f12bfbb0fbcf0ff0846dac4a194b80b92f16eb472d3f63",
+      "metaSha256": "3297f42430083727c98a1bb0ffa9369676c71e9e2aa7c5c8ad27a20ed0bc6198",
+      "htmlSha256": "368fd2c447da2b4e198a094b8e14c92a9e9ee45fe4dcc502db85bfefc0ccc671"
     },
     {
       "id": "arm-trajectory-planning",
@@ -155,6 +174,25 @@
       "sourceSha256": "45a0738ebec2c6efa91d99d3fbd8edc8418b317399d57f470fca46d5c8a733af",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
       "htmlSha256": "1bb855ed3471f8887374edf0f2eb0028f82bb44f5552bff93cb06ab3c4b72519"
+    },
+    {
+      "id": "cp-sat-constraint-programming-scheduling",
+      "rel": "posts/cp-sat-constraint-programming-scheduling.html",
+      "title": "CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算",
+      "date": "2026-12-18",
+      "tags": [
+        "生产调度",
+        "CP-SAT",
+        "约束规划",
+        "OR-Tools",
+        "求解器",
+        "作业车间"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/cp-sat-constraint-programming-scheduling.md",
+      "sourceSha256": "96d6fd8e67ec4e972a6b27fd0badc369895ee573d26f68b53b4d17d799e985b3",
+      "metaSha256": "5de91c388c69f8ed916848c782cabf147242311048ebd26234a23dfd03448bd9",
+      "htmlSha256": "666b1ca8d47a0df01300426e63cf24527d0f1d56ced4a5b2e6f897a28bf4da69"
     },
     {
       "id": "data-driven-control-local-gain-estimation",
@@ -258,6 +296,25 @@
       "sourceSha256": "c335f77ca7426397365630ed6e8e42e8253d3274e5119197e75d65ff519dbae6",
       "metaSha256": "373aa1a763aa04cf5429ae376ddeb924dba8bf42739e7532b13bc86f07725d24",
       "htmlSha256": "fcffd746bd05066dd90ec8b609528560859228da5fe62c1d4f8ce28effaefefb"
+    },
+    {
+      "id": "discrete-event-simulation-production-digital-twin",
+      "rel": "posts/discrete-event-simulation-production-digital-twin.html",
+      "title": "离散事件仿真与生产数字孪生：事件排序、状态机与验证标定",
+      "date": "2026-12-18",
+      "tags": [
+        "离散事件仿真",
+        "数字孪生",
+        "事件日历",
+        "模型验证",
+        "同刻事件",
+        "仿真时钟"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/discrete-event-simulation-production-digital-twin.md",
+      "sourceSha256": "5ef0e9011114d2e242861af568d35c6d5e75c56e62912df889a21b1ffc420a76",
+      "metaSha256": "752a811fb393818d7995fb64a39936acee578bbb19738692b2e2b0364d62c96e",
+      "htmlSha256": "76edaf204cfd26f1145d08faca2e94bdaf9ce145e551b64e8eb0a79afea2f695"
     },
     {
       "id": "droid-slam-to-vggt-slam-learned-3d",
@@ -381,6 +438,25 @@
       "sourceSha256": "6f7a37ccd374001fe0ca5e1bf4153ead1fe52a659528add8633ad86a21d908ce",
       "metaSha256": "df17af3580f5fb6336219cf19675f257d974cf9eb8e263499812a0655766fec3",
       "htmlSha256": "882e38a25e036ec623d3a92b22c9ec158654820866d795f907994519de455635"
+    },
+    {
+      "id": "finite-buffer-production-logistics-optimization",
+      "rel": "posts/finite-buffer-production-logistics-optimization.html",
+      "title": "有限缓冲区与生产物流优化：阻塞、饥饿与在制品控制",
+      "date": "2026-12-18",
+      "tags": [
+        "生产物流",
+        "有限缓冲区",
+        "在制品",
+        "阻塞与饥饿",
+        "CONWIP",
+        "载具管理"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/finite-buffer-production-logistics-optimization.md",
+      "sourceSha256": "92f6d997978707248ad8f102b817eb9880304baf10fcaca1470b044971bb5f38",
+      "metaSha256": "806ab068ab1263daf017dd33d8db0a7aec73b2847461c7df9f27cc8d11defa59",
+      "htmlSha256": "d528ed1ca34da9e4111b44645416b053b37599b95445f2502ee784a07b15b0c4"
     },
     {
       "id": "flow-matching-robot-actions",
@@ -600,6 +676,25 @@
       "htmlSha256": "17cdb281b4a640981b077097534cbb2147f786991b7fb141c54508ab688479c9"
     },
     {
+      "id": "industrial-production-scheduling-system-architecture",
+      "rel": "posts/industrial-production-scheduling-system-architecture.html",
+      "title": "智能制造生产调度系统架构：从订单到设备执行的闭环",
+      "date": "2026-12-18",
+      "tags": [
+        "生产调度",
+        "系统架构",
+        "APS",
+        "MES",
+        "动态调度",
+        "智能制造"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/industrial-production-scheduling-system-architecture.md",
+      "sourceSha256": "39ec0aacf6316e5a62452e851dead5bf5837edfcadeffe19df3b466932e2da02",
+      "metaSha256": "b0522a594d27b139c791afe6b5e5d5c6d08c35f35f8d24e8c5324b3a2c0043aa",
+      "htmlSha256": "57604884d78e20ccf0781ce101e3cdd538fd77d5d02fb5d38e0dd63b29ea035d"
+    },
+    {
       "id": "industrial-protocols-it-ot-convergence",
       "rel": "posts/industrial-protocols-it-ot-convergence.html",
       "title": "工业通信协议与 IT/OT 融合",
@@ -706,6 +801,25 @@
       "htmlSha256": "f98b29fe589609a3cd6ea4d40d897e64fec8df149ddee246cfea5bd5ebf4ffdd"
     },
     {
+      "id": "job-shop-flexible-job-shop-modeling",
+      "rel": "posts/job-shop-flexible-job-shop-modeling.html",
+      "title": "车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标",
+      "date": "2026-12-18",
+      "tags": [
+        "生产调度",
+        "JSSP",
+        "FJSP",
+        "作业车间",
+        "组合优化",
+        "数学建模"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/job-shop-flexible-job-shop-modeling.md",
+      "sourceSha256": "3779c60c046015aa0aa2ec54bd0bc0d02ce8f18b96afd0a702c26ed62bc53986",
+      "metaSha256": "dae729ce8b61b5e1a046fa3398bed8a112490276ffbffc3a0d7c04a78922326d",
+      "htmlSha256": "d1daf63848f473b9f88c3d76562f9b1f2608e994e5e28120642f842eca69e8ae"
+    },
+    {
       "id": "long-term-autonomous-equipment-health-management-case",
       "rel": "posts/long-term-autonomous-equipment-health-management-case.html",
       "title": "长期自主设备健康管理系统架构与综合案例",
@@ -760,6 +874,25 @@
       "htmlSha256": "799ab4771cfe5915eacc9aaa2135b36f7e7e7d282a2383bfd45f64ffefa17656"
     },
     {
+      "id": "mixed-integer-programming-production-scheduling",
+      "rel": "posts/mixed-integer-programming-production-scheduling.html",
+      "title": "混合整数规划与生产系统优化：从 Big-M 到时间索引模型",
+      "date": "2026-12-18",
+      "tags": [
+        "生产调度",
+        "MILP",
+        "组合优化",
+        "数学建模",
+        "求解器",
+        "优化"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/mixed-integer-programming-production-scheduling.md",
+      "sourceSha256": "ea072e6d04161c0f24b83966df29fcf52d95083d5b54b7da915740d03827ba00",
+      "metaSha256": "efc53a8d1d63ac5bc414b222ced5845ae717ae97f9a2f5594e867dd9ba00638c",
+      "htmlSha256": "5358581abb49c91d68fb47f7a8878a66317cb661091e900980f25ade2364dd44"
+    },
+    {
       "id": "ml-fundamentals-overview",
       "rel": "posts/ml-fundamentals-overview.html",
       "title": "机器学习入门：从线性回归到深度学习",
@@ -810,6 +943,25 @@
       "sourceSha256": "3593a806d8ac0bdd0ce09aa175e553da6f07e5d7b9f198adcd19af555734f966",
       "metaSha256": "4ab551b0ea04d2690cf7904944da0aa35951ee367727be7204f1b03582b24fda",
       "htmlSha256": "e486ff720b274d6b050037b38e74b13e22674f40657e2722fb65d9e9a54577c6"
+    },
+    {
+      "id": "multi-equipment-production-logistics-scheduling-case",
+      "rel": "posts/multi-equipment-production-logistics-scheduling-case.html",
+      "title": "多设备协同生产物流调度综合案例：A–D 策略的同输入对照",
+      "date": "2026-12-18",
+      "tags": [
+        "综合案例",
+        "生产调度",
+        "生产物流",
+        "AGV",
+        "RGV",
+        "离散事件仿真"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/multi-equipment-production-logistics-scheduling-case.md",
+      "sourceSha256": "b666cc78c3ae830d36139ae61488026e00df8f944a94544620139eacfaf3feb1",
+      "metaSha256": "6698c039364cc507fb195251c2009aca53fb521a32c6af21b25836ca83ed9f74",
+      "htmlSha256": "02f60a8c21fff96651b550700cb12ce31977c06227267c2bc998b61464de5054"
     },
     {
       "id": "multi-sensor-condition-monitoring-health-features",
@@ -1043,6 +1195,25 @@
       "htmlSha256": "bf8d0993a12f4468be7fdcd2e899a1120ede7722bebfa1f8b3bdcf01ce69256e"
     },
     {
+      "id": "production-bottleneck-identification-capacity",
+      "rel": "posts/production-bottleneck-identification-capacity.html",
+      "title": "生产瓶颈识别与设备能力优化：从利用率到系统吞吐",
+      "date": "2026-12-18",
+      "tags": [
+        "生产瓶颈",
+        "系统吞吐量",
+        "设备利用率",
+        "约束理论",
+        "OEE",
+        "生产优化"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/production-bottleneck-identification-capacity.md",
+      "sourceSha256": "eb993d9cadd058d8feea242c602cd33bfd259af72d1f1df1c2e023aeedfd4541",
+      "metaSha256": "1afce9c66860b25ab5d4fecffaea1f5afe8ba0ab1be69d745412e418d5a1f2d0",
+      "htmlSha256": "a4ba1e994c32cb7e04eaf7a5665f1288370badc5fe57ec3ea469dbba1e61ab82"
+    },
+    {
       "id": "production-scheduling-resource-allocation",
       "rel": "posts/production-scheduling-resource-allocation.html",
       "title": "生产调度、资源分配与组合优化",
@@ -1059,6 +1230,44 @@
       "sourceSha256": "d2938be050a4fc90668b06998a37e3f82a1a9b99045bed804c73036ffe5dadc0",
       "metaSha256": "a51d30ef3b943d9fa32fae1a29828d09463b10812f3583508d785c6b849270ff",
       "htmlSha256": "09af630e12cfcfe720ea0f2d3f211298646a90fc0e853b8bc8bab9c5bce282b6"
+    },
+    {
+      "id": "real-time-heuristic-production-dispatching",
+      "rel": "posts/real-time-heuristic-production-dispatching.html",
+      "title": "工业实时启发式调度：FIFO、SPT、EDD 与缺料风险优先",
+      "date": "2026-12-18",
+      "tags": [
+        "生产调度",
+        "派工规则",
+        "启发式算法",
+        "实时调度",
+        "缺料风险",
+        "生产物流"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/real-time-heuristic-production-dispatching.md",
+      "sourceSha256": "5b6fbc108b6127fcdaf627d16d9910ac7811e6fca676771e6e6567aaabed8202",
+      "metaSha256": "af75b4270b807553d3302a14abe9e695e6b093c8d6edaea033c2d1a012f70309",
+      "htmlSha256": "4d024220d350f8a51f0d8cfb94dba57d047ff73ebd2ab1de29c9bc0909a2de31"
+    },
+    {
+      "id": "reinforcement-learning-hybrid-production-scheduling",
+      "rel": "posts/reinforcement-learning-hybrid-production-scheduling.html",
+      "title": "强化学习与混合智能调度：图状态、动作空间与安全回退",
+      "date": "2026-12-18",
+      "tags": [
+        "强化学习",
+        "智能调度",
+        "图神经网络",
+        "DRL",
+        "混合智能",
+        "调度规则"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/reinforcement-learning-hybrid-production-scheduling.md",
+      "sourceSha256": "067e5df3645586d8408775bfb2edbd188fe44169a89a11f4e5a524a238dbeee7",
+      "metaSha256": "4212f946f5f840f366b73d5fa357351a4d74639a8f29ff2402057dd67633ab2e",
+      "htmlSha256": "7d0baef8312e6178b228e341334d71ae5dcb8cf52e071af46e429a3bf4f887ee"
     },
     {
       "id": "remaining-useful-life-prediction-uncertainty",
@@ -1604,6 +1813,25 @@
       "sourceSha256": "8b8eb69d6f476a1aad9088e44cd8293068369d42551dbd93d4ce7d572b1abef7",
       "metaSha256": "5e78d57bcfbf4ae6cd565a42d564296e52dba0f505cc6e1dada5fc69fb2f9cda",
       "htmlSha256": "242f2b81dbfdef9c7e922ba143e75a3cd21fcafefe61f95a686ed74c22f0a74f"
+    },
+    {
+      "id": "rolling-horizon-dynamic-rescheduling",
+      "rel": "posts/rolling-horizon-dynamic-rescheduling.html",
+      "title": "滚动时域优化与动态重调度：事件触发、冻结任务与稳定性",
+      "date": "2026-12-18",
+      "tags": [
+        "动态调度",
+        "滚动时域",
+        "重调度",
+        "计划稳定性",
+        "调度对比",
+        "约束优化"
+      ],
+      "series": "工业智能调度与生产系统优化系列",
+      "source": "data/posts/rolling-horizon-dynamic-rescheduling.md",
+      "sourceSha256": "d8cff079c37ef57a40d1d443d2e5427ef23dcbce9ab454f1ee63b212c37153c4",
+      "metaSha256": "b5f04d29ed81cd818a5e2e4d17c4f5fce3e1b706dff117a08d2d38921b744c67",
+      "htmlSha256": "355ee7c80e7a3bd81043c3e7df443933bb484395dac78a3b4bdda5449dfe5779"
     },
     {
       "id": "ros2-control-hardware-interface",
