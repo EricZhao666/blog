@@ -43,6 +43,7 @@ const _legacyClientIds = new Set();
 const _clientVersions = new Map();
 let _legacyLoaded = false;
 let _legacyLoadPromise = null;
+let _activationGate = null;
 let _serverVersionProbe = { at: 0, version: null, promise: null };
 
 function loadLegacyClients() {
@@ -114,6 +115,14 @@ function classifyExistingClients() {
   }).catch(function () { return []; });
 }
 
+// 激活/接管窗口：新 SW 在 activate 中完成 classifyExistingClients 之前，
+// 版本敏感请求必须等待分类结果，避免旧页面在新 SW 刚接管、尚未记录 legacy 标记的
+// 窗口里静默拿到新版本延迟资源。该等待有界（分类查询 400ms 超时），不会无限阻塞。
+function waitForActivationClassification() {
+  if (!_activationGate) return Promise.resolve();
+  return _activationGate.then(function () {}, function () {});
+}
+
 function notifyClient(clientId, payload) {
   if (!clientId) return;
   try {
@@ -175,6 +184,8 @@ function fetchServerVersion() {
 // 旧版本已缓存的资源仍可通过离线缓存路径使用；拿不到安全资源时由页面给出刷新提示。
 function guardVersionSensitive(e, url, factory) {
   return loadLegacyClients().then(function () {
+    return waitForActivationClassification();
+  }).then(function () {
     if (!isVersionSensitivePath(url.pathname)) return factory();
     if (e.clientId && _legacyClientIds.has(e.clientId)) {
       notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
@@ -348,12 +359,27 @@ self.addEventListener('install', function (e) {
         return caches.delete(CACHE).then(function () { throw err; });
       });
     }).then(function () {
+      // M5A：安装阶段即预分类现存窗口版本并写入当前版本缓存；
+      // 这样新 SW 一接管客户端（哪怕 activate 回调尚未执行/正在等待握手），
+      // 版本敏感请求也已能识别旧窗口并阻止混版资源。
+      return classifyExistingClients();
+    }).then(function () {
       return self.skipWaiting();
     })
   );
 });
 
 self.addEventListener('activate', function (e) {
+  let releaseGate = null;
+  _activationGate = new Promise(function (resolve) { releaseGate = resolve; });
+  const openGate = function () {
+    if (releaseGate) {
+      const fn = releaseGate;
+      releaseGate = null;
+      _activationGate = null;
+      fn();
+    }
+  };
   e.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
@@ -371,7 +397,11 @@ self.addEventListener('activate', function (e) {
         return null;
       }));
     }).then(function () {
+      openGate();
       return self.clients.claim();
+    }, function (err) {
+      openGate();
+      throw err;
     }).then(function () {
       // 首次安装时首屏请求还没被 SW 接管，navigate 分支拿不到，
       // 所以预热必须在 activate 阶段补一次（已有副本会被跳过）。

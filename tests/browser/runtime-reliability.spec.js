@@ -261,7 +261,7 @@ async function setHash(page, hash, wait = 420) {
           resolve(!!ev.data && ev.data.type === 'APP_VERSION' && ev.data.version === expectedVersion);
         };
         try { ctrl.postMessage({ type: 'GET_SW_VERSION' }, [ch.port2]); } catch (err) { clearTimeout(timer); resolve(false); }
-      }), SW_VERSION, { timeout: 15000 }).catch(() => {});
+      }), SW_VERSION, { timeout: 15000, polling: 100 }).catch(() => {});
       const legacyFetch = await legacyPage.evaluate(async () => {
         const r = await fetch('js/tech-navigation.js');
         const text = await r.text();
