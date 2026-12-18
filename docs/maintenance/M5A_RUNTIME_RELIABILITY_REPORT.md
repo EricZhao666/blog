@@ -3,8 +3,8 @@
 > 基线：`bf132bad4b900863a89d6a75788e8f5fa8d61dd8`（PR #73 Content-R9 已合并后的最新 `main`）
 > 分支：`fix/runtime-reliability-and-sw-consistency`
 > 日期：2026-12-18
-> 验收标记：本地检查与修复后浏览器回归通过，待最终远程 CI 验收（M5A_PR_READY 暂未标记）
-> CI 验证：待最终提交的 push tests / PR tests / content-gate 实际成功后回填（详见 7.2 与第 10 节）
+> 验收标记：**M5A_PR_READY**
+> 代码与测试验证提交：`0380cc162a6183ef8996d1fad014081b0bdffbbf`（push tests `50264608078`、PR tests `50264615122`、content-gate `50264615115` 全部实际执行并成功；详见 7.2 与第 10 节）
 
 ## 1. 摘要与基线核查
 
@@ -170,8 +170,8 @@ M5A 选择新增独立正式套件 `tests/browser/runtime-reliability.spec.js`�
 | 真实 DOM 评测（58 条与 R9 领域） | DOM 58 结果与 Content-R9 证据逐行一致；DOM R9 12 条无重复/空结果正确，Top5 100% | `search-dom-58-m5a.json`、`search-dom-r9-m5a.json` |
 | README 统计一致性 | `README_STATS: PASS (5/5)` | `readme-stats-check.json/.log` |
 | 维护治理专项 `test68_maintenance_governance.py` | 156 项 PASS / 0 FAIL（含 113 套、四分片、当前基线、M5A 报告/矩阵/证据与契约） | `full-regression-summary.json/.md` |
-| 完整本地回归（113 套） | `PASS 113 / FAIL 0 / SKIP 0 / BLOCKED 0`（四分片 shard 0=29、1=27、2=28、3=29；`runtime-reliability` 64/64 PASS；总耗时 2064.2s，本地四分片并行） | `full-regression-summary.json/.md`、`local-shards/`、`full-regression-aggregate.log` |
-| 远程 CI（push tests / PR tests / content-gate） | 待最终提交的 push tests / PR tests / content-gate 实际成功结果回填 | PR #74 checks |
+| 完整本地回归（113 套，历史基线执行） | `PASS 113 / FAIL 0 / SKIP 0 / BLOCKED 0`（四分片 shard 0=29、1=27、2=28、3=29；`runtime-reliability` 64/64 PASS；总耗时 2064.2s，本地四分片并行）；最终代码提交 `0380cc1` 由远程 PR tests 四分片完整重跑全部 113 套并全绿 | `full-regression-summary.json/.md`、`local-shards/`、`full-regression-aggregate.log`、`ci-evidence.json` |
+| 远程 CI（push tests / PR tests / content-gate） | 全部成功：push tests run [#50264608078](https://github.com/EricZhao666/blog/actions/runs/50264608078)（shard plan + shard 0/1/2/3 + 汇总门禁）；PR tests run [#50264615122](https://github.com/EricZhao666/blog/actions/runs/50264615122)（shard plan + shard 0/1/2/3 + 汇总门禁）；content-gate run [#50264615115](https://github.com/EricZhao666/blog/actions/runs/50264615115)（`relevant=true`，实际执行内容一致性/结构哈希/RSS/静态页/内容审计/README 统计一致性与隔离重建，`README_STATS: PASS (5/5)`） | PR #74 checks、`ci-evidence.json` |
 
 ### 7.3 资源与 SW 基线变化
 
@@ -196,11 +196,11 @@ M5A 选择新增独立正式套件 `tests/browser/runtime-reliability.spec.js`�
   - 修复后浏览器验证：`runtime-reliability.log`
   - 审计/预算/基线：`content-audit-after.json/.log`、`resource-budget-after.json/.log`、`sw-baseline.json`、`resource-baseline.json`、`readme-stats-check.json/.log`、`static-posts-check.log`
   - 演练与搜索：`maintenance-drill.json/.md/.log`、`search-eval-58-m5a.json`、`search-eval-r7-m5a.json`、`search-eval-r8-m5a.json`、`search-eval-r9-m5a.json`、`search-dom-58-m5a.json`、`search-dom-r9-m5a.json`、`search-compare-m5a.json`
-  - 分片与回归：`shard-plan.json`、`full-regression-summary.json/.md`、`full-regression-aggregate.log`、`local-shards/`（四片原始报告与封签）
+  - 分片与回归：`shard-plan.json`、`full-regression-summary.json/.md`、`full-regression-aggregate.log`、`local-shards/`（四片原始报告与封签）、`ci-evidence.json`（最终代码验证提交的 push tests / PR tests / content-gate 与 13 项 check-runs 证据）
 - `README.md`、`docs/maintenance/MAINTENANCE_GUIDE.md`、`M4C_RESOURCE_BUDGET.csv`、`docs/maintenance/m4c-governance/{sw-baseline,resource-baseline,resource-budget-check}.json`、`tests/test68_maintenance_governance.py`、`scripts/check_readme_stats.py`、`scripts/maintenance_drill.py` 已同步。
 
 ## 10. 验收结论
 
-本地验收结论：M5A-1～M5A-5 的实现、真实浏览器 64 项测试、既有 SW/功能回归、113 套完整四分片回归（历史基线执行）、内容审计、资源预算、静态页一致性、SW 清单一致性、维护演练与搜索评测均已通过；当前等待最终提交的远程 CI（push tests、PR tests、content-gate）全部实际执行成功后更新为 `M5A_PR_READY`。
+验收结论：**M5A_PR_READY**。M5A-1～M5A-5 的实现、真实浏览器 64 项测试、既有 SW/功能回归、113 套完整四分片回归（本地历史基线 + 最终提交远程四分片全量重跑）、内容审计、资源预算、静态页一致性、SW 清单一致性、维护演练与搜索评测均已通过；远程 CI 对代码与测试验证提交 `0380cc162a6183ef8996d1fad014081b0bdffbbf` 的 push tests（run `50264608078`）、PR tests（run `50264615122`）、content-gate（run `50264615115`，`relevant=true` 且 `README_STATS: PASS (5/5)`）全部实际执行成功，证据固化于 `ci-evidence.json`。后续文档回填提交仅修改 `docs/maintenance/`，不改变已验收代码、测试与资源基线，PR #74 的最终状态以其 HEAD 的 checks 为准。
 
-`M5A_PR_READY` 仅在全部本地检查、113 套完整四分片回归、远程 push tests、PR tests、content-gate 全部实际执行并成功后标记；当前待最终 CI 证据回填。
+`M5A_PR_READY` 仅在全部本地检查、113 套完整回归、远程 push tests、PR tests、content-gate 全部实际执行并成功后写入；当前所有门禁均满足。
