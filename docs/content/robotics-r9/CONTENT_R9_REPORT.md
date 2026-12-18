@@ -226,7 +226,7 @@
 ## 9. CI 与交付
 
 - 测试与治理证据：`evidence/full-regression-summary.json`（112/112 PASS）、`evidence/performance-baseline.json/.csv`（172 行）、`maintenance-drill.json/.md`、`resource-budget-after.json`、`content-audit-after.json`、`paper-verification.json`、`independent-recompute.json`、搜索/ DOM 前后证据与差异文件齐备。
-- CI：PR 创建后对最终 SHA 执行 `tests.yml`（push tests、PR tests、四分片）与 `content-gate.yml`（实际执行内容门禁）；最终 `R9_PR_READY` 仅在本地与远程 SHA 一致、工作树干净、上述三个检查全部 success 后标记（实际运行结果见 PR 状态及交付回复）。
+- CI（最终内容提交 `c136defc70c73234d7ab095c0f8d3f65776861f3`）：push tests run `50231897947` **success**（四分片 test shard 0–3 + shard plan + 汇总）；PR tests run `50231947936` **success**（四分片 test shard 0–3 + shard plan + 汇总）；content-gate run `50231947884` **success**（实际执行 `content / python-3.12`，非跳过）。本地与远程 SHA 一致，工作树干净；本报告仅补充 CI 记录，随后以纯文档提交更新，不改变任何内容、脚本、资源或 SW，新 SHA 按同一门禁再次核验。PR：[https://github.com/EricZhao666/blog/pull/73](https://github.com/EricZhao666/blog/pull/73)（独立 PR，未合并，未推送 main，未修改 Pages）。
 - 未解决问题 / 人工审查：
   1. 11 篇新增论文无可用开放摘要，保留为非阻断 WARNING，未编造；
   2. 图谱孤立节点仍 147（历史课程/材料现状），未开展大规模历史清理（符合开发边界）；
@@ -237,4 +237,4 @@
 
 ## 10. 交付结论
 
-Content-R9 的 12 篇文章、30 篇论文、可复现综合案例（140 次运行 0 违规）、17/17 独立边界测试、独立复算、R9 搜索评测、知识体系集成、审计 0 BLOCKER、资源预算与 SW 基线及维护治理证据均已落地；最终验收状态以最终 SHA 的 CI 三门禁与本地/远程一致性核验为准。当前成功状态目标：`R9_PR_READY`。
+Content-R9 的 12 篇文章、30 篇论文、可复现综合案例（140 次运行 0 违规）、17/17 独立边界测试、独立复算、R9 搜索评测、知识体系集成、审计 0 BLOCKER、资源预算与 SW 基线及维护治理证据均已落地；本地完整回归 112/112 通过，最终提交的 push tests、PR tests、content-gate 全部 success，本地与远程 SHA 一致，工作树干净。交付状态：**`R9_PR_READY`**（PR #73，等待人工审核合并，未自动合并）。
