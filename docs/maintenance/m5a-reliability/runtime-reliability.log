@@ -1,0 +1,72 @@
+PASS R0 SW CACHE_VERSION 为规范版本号  (2026-12-18-2)
+PASS R0 app.js APP_VERSION 与 SW CACHE_VERSION 一致  (2026-12-18-2 / 2026-12-18-2)
+PASS R0 离线兜底首页地址按 scope 计算且不再写死 ./
+PASS R0 app.js 所有路由解码集中经 safeDecodeURIComponent 包装  (1)
+浏览器: chrome 159.0.8154.108
+SW 版本: 2026-12-18-2 / V1 fixture: 2026-12-17-9
+PASS A1 V1 页面被 V1 SW 接管并完成渲染  (controlled=true cards=126)
+PASS A1 V1 缓存名包含 V1 版本  (blog-2026-12-17-9,blog-rt-2026-12-17-9)
+PASS A1 V1 页面草稿与学习进度已写入本地  ({"key":"post:smart-manufacturing-joint-simulation-case","type":"post","refId":"smart-manufacturing-joint-simulation-case","title":"M5A seed","fav":1,"favAt":179)
+PASS A1 第二个 V1 标签页同样被旧 SW 接管
+PASS A1 无握手旧页面被 V1 SW 接管
+PASS A1 部署 V2 后新 SW 完成安装并接管页面  (true)
+PASS A1 激活后只保留 V2 版本缓存，V1 缓存已清理  (blog-2026-12-18-2)
+PASS A1 V1 页面未被自动刷新（受控刷新而非强制刷新）  ({"build":"v1","stamp":"v1-session-stay","bannerVisible":true,"bannerReason":"update-ready"})
+PASS A1 更新通知不自动丢草稿/进度：横幅出现且提示保留本地数据  ({"visible":true,"reason":"update-ready","text":"站点已发布新版本。刷新页面即可使用最新内容；当前页面不会自动刷新，本地草稿与学习数据会保留。立即刷新稍后"})
+PASS A1 更新通知阶段草稿与学习进度/收藏保持原样  ({"key":"post:smart-manufacturing-joint-simulation-case","type":"post","refId":"smart-manufacturing-joint-simulation-case)
+PASS A1 用户拒绝刷新：点击稍后不重载页面且本地数据保留  ({"hidden":true,"stamp":"v1-session-stay","draft":"{\"mode\":\"new\",\"id\":\"\",\"title\":\"新增草稿标题 M5A\",\"date\":\"\",\)
+PASS A1 无握手旧页面延迟资源被新 SW 受控拒绝（503 + 版本头）  ({"status":503,"mismatch":"1","body":"{\"error\":\"client_version_mismatch\",\"version\":\"2026-12-18-2\"}","mark":null})
+PASS A1 V1 页面首次打开编辑器被阻止混版并提示可恢复刷新  ({"build":"v1","lazy":null,"editorLoaded":false,"bannerVisible":true,"bannerReason":"version-mismatch","text":"⚠️\n\n编辑器数据加载失败，请检查网络后重试\n\n点击重试"})
+PASS A1 V1 页面进入知识中心仍能挂载（不因版本保护假死）  ({"build":"v1","mounted":true,"bannerVisible":true})
+PASS A1 V1 页面首次打开技术导航（延迟加载）被隔离并提示刷新  ({"build":"v1","lazy":null,"loaded":false,"bannerVisible":true,"reason":"version-mismatch","text":"⚠️\n\n技术导航数据加载失败，请检查网络后重试\n\n点击重试"})
+PASS A1 V1 页面首次打开实验室被隔离（未执行 V2 脚本）  ({"build":"v1","lazy":null,"demoLoaded":false,"bannerVisible":true,"reason":"version-mismatch"})
+PASS A1 多标签页分别处于不同生命周期：旧标签页同样被隔离  ({"p2Banner":{"stamp":"v1-session-p2","visible":true},"p2Blocked":{"stamp":"v1-session-p2","build":"v1","mark":null,"loaded":false,"visible":true,"reason":"version-mismatch"}})
+PASS A1 新标签页 V2 布局延迟模块正常加载且不显示版本错误  ({"controlled":true,"build":"v2","appVersion":"2026-12-18-2","mark":"v2","loaded":true,"bannerVisible":false})
+PASS A1 新标签页升级后旧标签页仍保持隔离状态  ({"stamp":"v1-session-stay","build":"v1","mark":null})
+PASS A1 旧标签页刷新后进入 V2 且学习进度/收藏/草稿保留  ({"build":"v2","knowledge":"{\"key\":\"post:smart-manufacturing-joint-simulation-case\",\"type\":\"post\",\"refId\":\"smart-manufacturing-j"})
+PASS A1 点击立即刷新后旧页面进入 V2  ({"build":"v2","appVersion":"2026-12-18-2"})
+PASS A1 刷新后编辑器真实恢复未保存草稿（草稿不丢）  (未保存草稿内容 M5A-EDIT-MARK)
+PASS A1 新旧缓存不长期共存：仅当前版本 CACHE/CACHE_RT 且运行期缓存有上限  (caches=blog-2026-12-18-2,blog-rt-2026-12-18-2 rt=41)
+PASS A1 双版本/多标签页阶段无未捕获页面错误
+PASS A2 新版本安装前 V1 正常工作且只有 V1 缓存  (blog-2026-12-17-9,blog-rt-2026-12-17-9)
+PASS A2 断网状态下旧版离线首页仍可刷新使用
+PASS A2 新版安装失败：失败版本缓存清理、旧版本缓存与页面保留  ({"caches":["blog-2026-12-17-9","blog-rt-2026-12-17-9"],"installing":false,"waiting":false,"active":true,"build":"v1","banner":false})
+PASS A2 新版本安装失败窗口期旧页面延迟模块被版本隔离（不静默取新资源）  ({"build":"v1","mark":null,"loaded":false,"bannerVisible":true,"reason":"version-mismatch"})
+PASS A2 失败窗口期后旧页面仍能恢复首页导航
+PASS A2 故障恢复后重试升级成功并清理旧缓存  (blog-2026-12-18-2,blog-rt-2026-12-18-2)
+PASS A2 恢复后刷新进入 V2，延迟模块与离线恢复路径正常  ({"build":"v2","mark":"v2","loaded":true,"bannerVisible":false})
+PASS A2 失败/离线/恢复阶段无未捕获页面错误
+PASS B1 统一安全解码入口存在并覆盖英文/中文/Unicode/单独 %/不完整/非法 UTF-8/双重编码  ({"has":true,"cn":"中文","ascii":"abc-123","emoji":"🚀","lonePercent":"FAIL","badUtf8":"FAIL","badHex":"FAIL","doubleEncodedOnce":"%2F","slash":"/","empty":"FAIL"})
+PASS B1 路由测试样本准备成功  ({"tag":"生产调度","courseId":"本科课程|机器人与自动化-(CS422)","postId":"industrial-production-scheduling-system-architecture"})
+PASS B2 正常课程路由（含编码 ID）可渲染  ({"detail":true,"text":"返回课程列表\n机器人与自动化 (CS422)\n☆\n收藏\n⏱\n待读\n📂 机器人与自动化\n📅 大三\n📝 3.0 千字 · 约 5 分钟\n机器人学基础课程，涵盖机器人运动学、动力学建模与控制。从坐标变换到正逆运动学求)
+PASS B2 正常中文/Unicode 标签路由可渲染  (生产调度)
+PASS B2 正常文章深链渲染且不报错  (5154)
+PASS B3 非法编码/不存在 ID 全部进入受控状态且无未捕获异常  ([])
+PASS B4 非法课程编码后知识中心正常挂载  ({"km":true,"text":"📚 知识库\n🕸️ 知识图谱\n导出 JSON\n导入 JSON\n批量管理\n收藏 0 · 待读 0 · 阅读中 0 · 已完成 0\n🧭 学习路线进度\n\n三条现有"})
+PASS B5 非法路由直接深链接为受控错误页  (🔎
+
+页面不存在或链接无效
+
+返回首页)
+PASS B5 非法路由后可恢复正常导航
+PASS B5 浏览器后退回非法路由仍受控不崩  (#/course/%E0%A4%A)
+PASS B5 浏览器前进恢复正常路由
+PASS B6 不存在全局吞错：真实未捕获异常仍暴露给页面错误通道  (m5a-uncaught-probe)
+PASS B7 正常功能回归：首页渲染文章卡片  (126)
+PASS B7 正常功能回归：文章正文可读  (5135)
+PASS B7 正常功能回归：论文页可渲染  (302)
+PASS B7 路由阶段除故意探针外无其他未捕获错误
+PASS C1 合法 HTTPS/HTTP/DOI/混合大小写/前导空白链接保留为安全外链（target=_blank + noopener）  ([])
+PASS C2 javascript:/data:/vbscript:/控制字符/编码变体等不安全论文链接降级为不可点击文本  ([])
+PASS C2 论文页 DOM 中不存在可执行的不安全协议锚点  (0)
+PASS C3 safeExternalUrl 白名单规则覆盖协议大小写/前导空白/控制字符/编码变体/空值/非法 URL  ([{"input":"\"\"","out":""}])
+PASS C4 站内相对链接不加 target，外部链接 target=_blank 且 rel=noopener  ([{"tag":"A","href":"https://workbuddy.cn","target":"_blank","rel":"noopener"},{"tag":"A","href":"https://github.com/EricZhao666","target":"_blank","rel":"noopener"},{"tag":"A","href":"#/about","target":null,"rel":null}])
+PASS C5 外部链接阶段无页面异常且未执行不安全脚本
+PASS D1 /blog 项目子路径离线嵌套路由兜底页返回 scope 根 /blog/（非 posts/）  ({"offline":"1","href":"/blog/","resolved":"http://127.0.0.1:52501/blog/","text":"当前离线\n\n这个页面还没有离线副本，联网后重试。\n\n返回首页"})
+PASS D1 离线兜底页点击返回首页可打开缓存首页
+PASS D1 notes/ 静态页面离线兜底同样返回 scope 根  ({"offline":"1","href":"/blog/","resolved":"http://127.0.0.1:52501/blog/"})
+PASS D1 SPA hash 深链接在离线状态下可加载缓存外壳
+PASS D2 根目录部署离线嵌套路由兜底页返回 /，不硬编码个人 Pages 域名  ({"offline":"1","href":"/","resolved":"http://127.0.0.1:51443/","hardcoded":false})
+PASS D2 根目录部署离线点击返回首页可打开缓存首页
+
+共 64 项，PASS 64，FAIL 0

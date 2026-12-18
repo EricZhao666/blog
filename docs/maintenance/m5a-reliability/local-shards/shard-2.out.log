@@ -1,0 +1,222 @@
+== M4A-2 shard 2 (shard-2) ==
+  濂椾欢鏁? 28锛涢璁? 428.7s锛涜鍒掓憳瑕? da6440b70711
+== 杩愯鍣?==
+  鍒嗙粍: full锛涘浠? 28锛泈orkers: 1锛堣姹傦級
+== 鐜 ==
+  Python 3.13.16 (C:\Users\13392\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\python.exe)
+  Node 22.23.2 (C:\Users\13392\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\node.EXE)
+  jsdom 宸插氨缁?
+  playwright 宸插氨缁紙娴忚鍣ㄩ€氶亾: chrome锛?
+
+== 璇硶妫€鏌?==
+  js\agv-scheduling-demo.js    OK
+  js\agv-scheduling.js         OK
+  js\app.js                    OK
+  js\codefiles.js              OK
+  js\content-links.js          OK
+  js\course-notes.js           OK
+  js\courses.js                OK
+  js\data.js                   OK
+  js\editor.js                 OK
+  js\graph-demo.js             OK
+  js\hand-eye-calibration-demo.js OK
+  js\hand-eye-calibration.js   OK
+  js\kalman-calculation.js     OK
+  js\kalman-demo.js            OK
+  js\knowledge-graph.js        OK
+  js\knowledge.js              OK
+  js\learning-progress.js      OK
+  js\learning-stats.js         OK
+  js\motion-profile-demo.js    OK
+  js\motion-profile.js         OK
+  js\note-slugs.js             OK
+  js\oee-calculation.js        OK
+  js\oee-demo.js               OK
+  js\papers.js                 OK
+  js\path-planning-demo.js     OK
+  js\path-planning.js          OK
+  js\pid-demo.js               OK
+  js\pid-simulation.js         OK
+  js\post-slugs.js             OK
+  js\projects.js               OK
+  js\related.js                OK
+  js\robot-demo.js             OK
+  js\robot-kinematics.js       OK
+  js\search-discovery.js       OK
+  js\spc-calculation.js        OK
+  js\spc-demo.js               OK
+  js\tech-navigation.js        OK
+  js\user-posts.js             OK
+  gen_notes_pages.js           OK
+  gen_post_pages.js            OK
+  sw.js                        OK
+  tests\audit.js               OK
+  tests\test10.js              OK
+  tests\test11.js              OK
+  tests\test14.js              OK
+  tests\test16.js              OK
+  tests\test18.js              OK
+  tests\test20_publish_search.js OK
+  tests\test24_publish_queue.js OK
+  tests\test32_editor_export.js OK
+  tests\test35_editor_update.js OK
+  tests\test36_editor_toolbar.js OK
+  tests\test37_editor_images.js OK
+  tests\test38_draft_history.js OK
+  tests\test39_search_ranking.js OK
+  tests\test40_search_sources.js OK
+  tests\test41_search_filters.js OK
+  tests\test42_search_history.js OK
+  tests\test43_reading_tools.js OK
+  tests\test44_image_lightbox.js OK
+  tests\test46_inline_handlers.js OK
+  tests\test51_knowledge_store.js OK
+  tests\test52_related_content.js OK
+  tests\test53_knowledge_management.js OK
+  tests\test54_learning_stats.js OK
+  tests\test55_personalized_home.js OK
+  tests\test56_robot_kinematics.js OK
+  tests\test57_pid_control.js  OK
+  tests\test58_oee_math.js     OK
+  tests\test59_content_links.js OK
+  tests\test6.js               OK
+  tests\test60_knowledge_graph.js OK
+  tests\test61_spc_math.js     OK
+  tests\test62_kalman_math.js  OK
+  tests\test63_path_planning_math.js OK
+  tests\test64_motion_profile_math.js OK
+  tests\test65_agv_scheduling_math.js OK
+  tests\test66_hand_eye_calibration_math.js OK
+  tests\test7.js               OK
+  tests\test8.js               OK
+  tests\test9.js               OK
+  scripts\add_descriptions.js  OK
+  scripts\eval_graph.js        OK
+  scripts\eval_related.js      OK
+  scripts\sitemap.js           OK
+  gen_feed.py                  OK
+  scan_codefiles.py            OK
+  tests\test12.py              OK
+  tests\test13.py              OK
+  tests\test15.py              OK
+  tests\test17.py              OK
+  tests\test19_data_lifecycle.py OK
+  tests\test21_papers_id_registry.py OK
+  tests\test22_registry_consistency.py OK
+  tests\test23_content_build.py OK
+  tests\test25_release_pipeline.py OK
+  tests\test26_queue_processor.py OK
+  tests\test27_content_workflow.py OK
+  tests\test28_candidate_state.py OK
+  tests\test29_workflow_activation.py OK
+  tests\test30_workflow_gating.py OK
+  tests\test31_gate_contract.py OK
+  tests\test33_import_post.py  OK
+  tests\test34_post_update.py  OK
+  tests\test45_image_assets.py OK
+  tests\test47_runner_infrastructure.py OK
+  tests\test48_port_isolation.py OK
+  tests\test49_content_build_lock.py OK
+  tests\test50_parallel_scheduler.py OK
+  tests\test67_ci_shard_gate.py OK
+  tests\test68_maintenance_governance.py OK
+  scripts\build_content.py     OK
+  scripts\candidate_pr.py      OK
+  scripts\check_images.py      OK
+  scripts\check_readme_stats.py OK
+  scripts\check_static_posts.py OK
+  scripts\ci_shard_gate.py     OK
+  scripts\ci_shard_plan.py     OK
+  scripts\content_audit.py     OK
+  scripts\content_growth_drill.py OK
+  scripts\content_links.py     OK
+  scripts\content_state.py     OK
+  scripts\gate_scope.py        OK
+  scripts\import_post.py       OK
+  scripts\maintenance_drill.py OK
+  scripts\papers_id_registry.py OK
+  scripts\perf_baseline.py     OK
+  scripts\process_content_queue.py OK
+  scripts\public_papers.py     OK
+  scripts\release_candidate.py OK
+  scripts\resource_budget.py   OK
+  scripts\run_tests.py         OK
+  scripts\scan_courses.py      OK
+  scripts\scan_papers.py       OK
+  scripts\split_posts.py       OK
+
+== 娴嬭瘯 == 鍏?28 濂?
+  [1/28] test9 (jsdom) 寮€濮?15:52:42
+  [1/28] test9      PASS    10.5s  鍓╀綑 27  Batch 1锛氳矾鐢?鎼滅储/鎳掑姞杞?
+  [2/28] test10 (jsdom) 寮€濮?15:52:53
+  [2/28] test10     PASS     5.7s  鍓╀綑 26  B8A锛氬鍑轰笉鑱旂綉/涓嶅啓鍘嗗彶锛屽け璐ヤ繚鐣欒崏绋?
+  [3/28] test20 (jsdom) 寮€濮?15:52:58
+  [3/28] test20     PASS    11.8s (24/24)  鍓╀綑 25  B6C锛氬彂甯冧笌鎼滅储涓€鑷存€э紙鍚寜闇€鍔犺浇涓庡揩閫熷垏鎹級
+  [4/28] test22 (python) 寮€濮?15:53:10
+  [4/28] test22     PASS     2.8s (22/22)  鍓╀綑 24  B7B2.1锛氱湡瀹?Registry 涓?js/papers.js 涓€鑷存€э紙74 鏉?/ 鏃犵浜鸿矾寰勶級
+  [5/28] test25 (python) 寮€濮?15:53:13
+  [5/28] test25     PASS    27.6s (17/17)  鍓╀綑 23  B7C3A锛氬彂甯冨€欓€夐椄闂紙闅旂閲嶅缓 / 杩囨湡浜х墿 / 澶辫触鍗虫棤鏍囪锛?
+  [6/28] test27 (python) 寮€濮?15:53:41
+  [6/28] test27     PASS     8.1s (23/23)  鍓╀綑 22  B7C3B锛氬€欓€?PR 涓庡伐浣滄祦濂戠害锛堟潈闄?澶嶇敤/杩囨湡/瀹屾暣鎬э級
+  [7/28] test32 (jsdom) 寮€濮?15:53:49
+  [7/28] test32     PASS     4.9s (42/42)  鍓╀綑 21  B8A锛氱紪杈戝櫒瀵煎嚭濂戠害锛圲TF-8/浠ｇ爜鍧?鐗规畩瀛楃/绌烘鏂?閲嶅 ID锛?
+  [8/28] test34 (python) 寮€濮?15:53:54
+[heartbeat] test34 浠嶅湪杩愯 30s
+[heartbeat] test34 浠嶅湪杩愯 60s
+  [8/28] test34     PASS    74.3s (82/82)  鍓╀綑 20  B8B1锛氬凡鏈夋枃绔犳洿鏂帮紙鐗堟湰鏍￠獙/閿佸畾/鍥炴粴/id 涓嶅彉/鍏朵粬鏂囩珷涓嶅彉锛?
+  [9/28] test36 (jsdom) 寮€濮?15:55:08
+  [9/28] test36     PASS     9.8s (87/87)  鍓╀綑 19  B8B2锛歁arkdown 宸ュ叿鏍?/ 蹇嵎閿?/ 鍘熺敓鎾ら攢 / 鐘舵€佹爮
+  [10/28] test37 (jsdom) 寮€濮?15:55:18
+  [10/28] test37     PASS     7.1s (66/66)  鍓╀綑 18  B8B2锛氬浘鐗囨彃鍏ヤ笌棰勮锛堝崗璁櫧鍚嶅崟/鏈湴鏂囦欢/浠呴瑙堟彁绀?鍑€鍖栵級
+  [11/28] test39 (jsdom) 寮€濮?15:55:25
+  [11/28] test39     PASS     3.2s (37/37)  鍓╀綑 17  B8C1锛氱粺涓€缁撴灉妯″瀷 / 鐩稿叧鎬ц瘎鍒?/ 涓枃娣峰悎 / XSS / 绋冲畾娣遍摼
+  [12/28] test40 (jsdom) 寮€濮?15:55:28
+  [12/28] test40     PASS    19.1s (35/35)  鍓╀綑 16  B8C1锛氬鏁版嵁婧愭寜闇€鍔犺浇 / 澶辫触鎭㈠ / 绔炴€?/ IME / 鍘嗗彶鎭㈠
+  [13/28] test41 (jsdom) 寮€濮?15:55:47
+  [13/28] test41     PASS     7.7s (44/44)  鍓╀綑 15  B8C2锛氬垎绫荤瓫閫?/ 鎺掑簭 / 鎶樺彔 / 閿洏瀵艰埅 / 瀹夊叏涓庣ǔ瀹氭繁閾?
+  [14/28] test45 (python) 寮€濮?15:55:55
+  [14/28] test45     PASS     2.6s (73/73)  鍓╀綑 14  B8D2B锛氬浘鐗囪祫婧愬瓨鍦ㄦ€?/ 璺緞瀹夊叏 / 澶у皬鍐?/ Pages 瀛愯矾寰?
+  [15/28] feed-check (python) 寮€濮?15:55:58
+  [15/28] feed-check PASS     0.2s  鍓╀綑 13  B6C锛歊SS 浜х墿涓庢暟鎹竴鑷达紙--check锛?
+  [16/28] browser (browser) 寮€濮?15:55:58
+[heartbeat] browser 浠嶅湪杩愯 30s
+  [16/28] browser    PASS    41.9s (37/37)  鍓╀綑 12  B4锛氱湡瀹?Chromium 涓嬬殑 SW 瀹夎 / 绂荤嚎 / 鏇存柊 / 瀹归噺
+  [17/28] search-ux (browser) 寮€濮?15:56:40
+  [17/28] search-ux  PASS    18.0s (30/30)  鍓╀綑 11  B8C1锛氱湡瀹?Chromium 涓嬪洓绫诲懡涓?/ XSS / 绋冲畾娣遍摼 / 绔炴€?/ 绉诲姩绔?/ 鎬ц兘
+  [18/28] search-discovery (browser) 寮€濮?15:56:58
+  [18/28] search-discovery PASS    22.9s (73/73)  鍓╀綑 10  M3B锛氱湡瀹?Chromium 涓嬫湳璇埆鍚嶅彫鍥?绮剧‘鏍囬涓嶉€€鍖?绯诲垪璺嚎瀹為獙瀹ゅ叆鍙ｇ湡瀹炶烦杞?绱㈠紩澶辫触闄嶇骇/XSS/閿洏/绉诲姩绔?鑰楁椂
+  [19/28] image-lightbox (browser) 寮€濮?15:57:20
+  [19/28] image-lightbox PASS    15.9s (34/34)  鍓╀綑 9  B8D2A锛氱湡瀹?Chromium 涓嬪浘鐗囨斁澶?/ 鐒︾偣 / 婊氬姩閿佸畾 / 绉诲姩绔?/ SW
+  [20/28] knowledge-management (browser) 寮€濮?15:57:36
+  [20/28] knowledge-management PASS    22.7s  鍓╀綑 8  B9A2锛氬垎绫荤瓫閫変笌杩佺Щ/鎵归噺鑼冨洿/瀵煎叆棰勮涓庢牎楠?鐪熷疄 IDB v1鈫抳2 杩佺Щ/鍙屾爣绛惧悓姝?绉诲姩绔繁鑹?绂荤嚎
+  [21/28] learning-stats (jsdom) 寮€濮?15:57:59
+  [21/28] learning-stats PASS     0.1s  鍓╀綑 7  B9E锛氬涔犵粺璁″彛寰勶紙鍘婚噸/宸叉祻瑙?瀹屾垚鐜囧垎姣?澶氭柟鍚?鍒嗙被/瑙勬ā/杈撳叆涓嶅彲鍙?涓嶆敮鎸侀」锛?
+  [22/28] path-planning-math (jsdom) 寮€濮?15:57:59
+  [22/28] path-planning-math PASS     0.2s  鍓╀綑 6  B9C2C锛氳矾寰勮鍒掓暟瀛︼紙浠ｄ环瀹氫箟/绌胯瑙勫垯/鍥涘叓閭诲煙/Dijkstra 鎵嬬畻/A* 鍚彂閫傜敤鎬?鍙噰绾充笌涓€鑷?杩囨湡鏉＄洰/鍥炴斁鑷唇/BFS 涓?Bellman-Ford 鐙珛楠岃瘉/娴偣姣旇緝锛?
+  [23/28] motion-profile-math (jsdom) 寮€濮?15:57:59
+  [23/28] motion-profile-math PASS     0.1s  鍓╀綑 5  B9C2D锛氭褰笌涓冩 S 鏇茬嚎鏁板锛堜笁娈?浜屾/涓冩/鍏/浜旀/鍥涙/闆朵綅绉婚€€鍖栥€佽竟鐣岃繛缁€с€佺害鏉熸弧瓒炽€佸弽鍚戜綅绉汇€佹湭淇缁堢偣娈嬪樊銆侀潪娉曡緭鍏ワ級
+  [24/28] agv-scheduling-math (jsdom) 寮€濮?15:57:59
+  [24/28] agv-scheduling-math PASS     0.4s  鍓╀綑 4  B9C2E锛欰GV/RGV 绂绘暎浜嬩欢浠跨湡鏁板锛堢嫭绔嬫墜绠?璧勬簮瀹堟亽/鏁呴殰鎭㈠/浜嬩欢杈圭晫/涓夌瓥鐣?鍏钩瀵圭収/缁熻瀹堟亽/50缁勯殢鏈?闀挎湡鍥炴敹锛?
+  [25/28] hand-eye-calibration (browser) 寮€濮?15:58:00
+  [25/28] hand-eye-calibration PASS    10.6s  鍓╀綑 3  B9C2F锛氭墜鐪兼爣瀹氬疄楠屽楠屾敹锛堣矾鐢变簰閾?涓ょ閰嶇疆/6鍦烘櫙/鍙傛暟涓庨潪娉曞け鏁?鐭╅樀涓庤宸?閫愪綅濮?涓夌淮瑙嗚/390-768-1440/娣辫壊/閿洏/绂荤嚎/鍙岃剼鏈檷绾?涓夊紩鎿庯級
+  [26/28] wikilink-version-consistency (browser) 寮€濮?15:58:11
+[heartbeat] wikilink-version-consistency 浠嶅湪杩愯 30s
+[heartbeat] wikilink-version-consistency 浠嶅湪杩愯 60s
+  [26/28] wikilink-version-consistency PASS    83.6s (17/17)  鍓╀綑 2  M2C-R锛歐ikiLink 瑙ｆ瀽浼樺厛绾с€丏1 鏃?POSTS+鏃у浘璋?鏂版鏂囥€丏2 绂荤嚎杞湪绾裤€丏3 鍒锋柊瀹堝崼銆佺储寮曞け璐ャ€佸叏绔?90 绡囧疄闄呮覆鏌撲笌闈欐€侀〉閾炬帴瀹¤
+  [27/28] initial-load-performance (browser) 寮€濮?15:59:34
+  [27/28] initial-load-performance PASS    17.6s (49/49)  鍓╀綑 1  M4B-1锛氶灞忚祫婧愰泦鍚堜笌浣撶Н銆佹寜闇€鍔犺浇銆佸姩鎬佽剼鏈け璐ラ噸璇曘€佸揩閫熻矾鐢便€丼W 鏈夌晫棰勭儹涓庣绾?鍏煎/SEO/绉诲姩绔?
+  [28/28] maintenance-governance (python) 寮€濮?15:59:52
+[heartbeat] maintenance-governance 浠嶅湪杩愯 30s
+  [28/28] maintenance-governance PASS    46.5s (156/156)  鍓╀綑 0  M4C锛氱粺涓€鍐呭瀹¤/璧勬簮棰勭畻涓?SW 鐗堟湰鍩虹嚎/娌荤悊鏂囨。浜や粯/闅旂鏁呴殰娉ㄥ叆/娴嬭瘯鍥涘垎鐗囪鐩栧绾?
+
+== 姹囨€?==
+  PASS 28 / FAIL 0 / SKIP 0 / BLOCKED 0
+  缁撹: PASS
+  鎬昏€楁椂: 483.6s锛堢幆澧?0.2s / 璇硶 7.3s锛?
+  娴嬭瘯闃舵 wall: 476.1s锛涘浠剁疮璁? 476.1s锛涘苟琛岄噸鍙? 0.0s
+  workers: 璇锋眰 1 / 瀹為檯宄板€?1锛涘苟琛岄厤瀵? 鏃?
+  鍒嗙被鑰楁椂: browser 233.2s / jsdom 80.8s / python 162.1s
+  Top 5 鏈€鎱? wikilink-version-consistency 83.6s, test34 74.3s, maintenance-governance 46.5s, browser 41.9s, test25 27.6s
+  鎶ュ憡: docs\maintenance\m5a-reliability\local-shards\shard-2.raw.md
+  JSON: docs\maintenance\m5a-reliability\local-shards\shard-2.raw.json
+  灏佺: D:\workfunny\blog\docs\maintenance\m5a-reliability\local-shards\out-2\shard-report.json锛坮unner exit=0锛?

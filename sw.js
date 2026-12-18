@@ -181,11 +181,20 @@ function guardVersionSensitive(e, url, factory) {
       return versionMismatchResponse();
     }
     const clientVersion = e.clientId && _clientVersions.get(e.clientId);
-    if (!clientVersion) return factory();
     return fetchServerVersion().then(function (serverVersion) {
-      if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
-      notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
-      return versionMismatchResponse();
+      if (clientVersion) {
+        if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
+        notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+        return versionMismatchResponse();
+      }
+      // 无握手旧页面（或尚未登记版本的窗口）仍由旧 SW 控制时：
+      // 一旦服务器版本已与当前 SW 不兼容，也不能把新版本资源交给旧页面。
+      // 离线时 serverVersion 为 null，继续走既有离线缓存 factory()。
+      if (serverVersion && !versionCompatible(CACHE_VERSION, serverVersion)) {
+        notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'sw-stale' });
+        return versionMismatchResponse();
+      }
+      return factory();
     });
   });
 }

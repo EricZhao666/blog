@@ -250,7 +250,18 @@ async function setHash(page, hash, wait = 420) {
         afterLater.hidden && afterLater.stamp === 'v1-session-stay' && afterLater.draft === seed.draftNew,
         JSON.stringify(afterLater).slice(0, 120));
 
-      // 无握手旧页面：新 SW 下延迟资源返回受控 503，不混版
+      // 无握手旧页面：先等待新 SW 已接管该窗口，再验证延迟资源返回受控 503，不混版
+      await legacyPage.waitForFunction(expectedVersion => new Promise(resolve => {
+        const ctrl = navigator.serviceWorker && navigator.serviceWorker.controller;
+        if (!ctrl) return resolve(false);
+        const ch = new MessageChannel();
+        const timer = setTimeout(() => resolve(false), 300);
+        ch.port1.onmessage = ev => {
+          clearTimeout(timer);
+          resolve(!!ev.data && ev.data.type === 'APP_VERSION' && ev.data.version === expectedVersion);
+        };
+        try { ctrl.postMessage({ type: 'GET_SW_VERSION' }, [ch.port2]); } catch (err) { clearTimeout(timer); resolve(false); }
+      }), SW_VERSION, { timeout: 15000 }).catch(() => {});
       const legacyFetch = await legacyPage.evaluate(async () => {
         const r = await fetch('js/tech-navigation.js');
         const text = await r.text();
