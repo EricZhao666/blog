@@ -100,11 +100,11 @@ function assertModel() {
   const { posts, graph } = loadFixtures();
   const model = TN.buildModel(posts, graph);
 
-  assert.equal(model.core.length, 8, '必须正好组织 R1–R8 八个核心技术系列');
-  assert.deepEqual(model.core.map(series => series.code), ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8']);
+  assert.equal(model.core.length, 9, '必须正好组织 R1–R9 九个核心技术系列');
+  assert.deepEqual(model.core.map(series => series.code), ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']);
   assert.equal(model.stats.posts, posts.length, '模型文章总数必须等于权威 POSTS');
   assert.equal(model.routes.length, 3, '必须正好三条学习路线');
-  pass('八个核心系列与三条路线，文章总数动态等于 POSTS(' + posts.length + ')');
+  pass('九个核心系列与三条路线，文章总数动态等于 POSTS(' + posts.length + ')');
 
   const knownIds = new Set(posts.map(post => post.id));
   for (const series of model.core) {
@@ -270,7 +270,7 @@ function assertLinkResilience() {
   const withoutR2 = posts.filter(post => post.series !== '机器人视觉与操作系列');
   const noR2 = TN.buildModel(withoutR2, graph);
   const idsNoR2 = new Set(withoutR2.map(post => post.id));
-  assert.equal(noR2.core.length, 7, '移除 R2 后核心系列应为 7 个');
+  assert.equal(noR2.core.length, 8, '移除 R2 后核心系列应为 8 个');
   assert.equal(noR2.bySlug.vision, undefined, '已移除的系列不得仍可路由');
 
   const r1 = noR2.bySlug.embodied;
@@ -469,11 +469,11 @@ async function main() {
       }
       await page.locator('.tn-page[data-tn-view="hub"]').waitFor();
       assert.equal(await page.evaluate(() => location.hash), '#/tech', '从首页一键进入技术导航');
-      assert.equal(await page.locator('[data-tn-series]').count(), 8, '技术导航必须展示八个核心系列');
+      assert.equal(await page.locator('[data-tn-series]').count(), 9, '技术导航必须展示九个核心系列');
       assert.equal(await page.locator('.nav-link[data-route="/tech"].active').count(), 1, '技术导航导航项必须高亮');
-      assert.ok((await page.locator('.tn-summary').innerText()).includes('8 个核心技术系列'), '概览必须动态显示系列数');
+      assert.ok((await page.locator('.tn-summary').innerText()).includes('9 个核心技术系列'), '概览必须动态显示系列数');
       await assertNoOverflow(page, '技术导航首页 ' + viewport.width + 'px');
-      pass('首页一键进入技术导航，八系列齐全（' + viewport.width + 'px）');
+      pass('首页一键进入技术导航，九系列齐全（' + viewport.width + 'px）');
 
       for (const series of model.core) await inspectSeries(page, base, series, viewport);
 

@@ -1,0 +1,142 @@
+{
+  "hitRule": "Top-k 命中 = 期望集合中任一稳定 ID 出现在合并排序（discovery + 四类结果，按 score 降序、类型序、order、id 升序）的前 k 位。空期望集合 = 排序结果为空才算命中（Top-1/3/5 同时记命中或同时记未命中）。",
+  "idScheme": {
+    "post": "post:<post.id>",
+    "course": "course:<course.id>",
+    "paper": "paper:<paper.id>",
+    "material": "material:<material.id>",
+    "series": "series:<slug>",
+    "route": "route:<slug>",
+    "lab": "lab:<slug>"
+  },
+  "version": "R9-SEARCH-EVAL-1",
+  "frozenAt": "2026-12-18",
+  "authoring": "人工策展：覆盖 Content-R9 工业智能调度与生产系统优化主题的中文、英文、缩写和混合查询；预期集合依据文章标题与工程主题定义，不参考算法实际返回。",
+  "queries": [
+    {
+      "id": "e01",
+      "category": "zh-term",
+      "query": "生产调度",
+      "expect": [
+        "post:industrial-production-scheduling-system-architecture",
+        "post:production-scheduling-resource-allocation",
+        "post:job-shop-flexible-job-shop-modeling",
+        "series:industrial-scheduling"
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "abbrev",
+      "query": "JSSP",
+      "expect": [
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:mixed-integer-programming-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "abbrev",
+      "query": "FJSP",
+      "expect": [
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:reinforcement-learning-hybrid-production-scheduling",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "abbrev",
+      "query": "MILP",
+      "expect": [
+        "post:mixed-integer-programming-production-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:cp-sat-constraint-programming-scheduling"
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "mixed",
+      "query": "CP-SAT 约束规划",
+      "expect": [
+        "post:cp-sat-constraint-programming-scheduling",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:mixed-integer-programming-production-scheduling"
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "mixed",
+      "query": "AGV 调度",
+      "expect": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "post:agv-amr-factory-logistics",
+        "post:real-time-heuristic-production-dispatching",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "mixed",
+      "query": "RGV 多车协同",
+      "expect": [
+        "post:agv-rgv-multi-vehicle-coordination",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "series:industrial-scheduling"
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "zh-term",
+      "query": "有限缓冲区",
+      "expect": [
+        "post:finite-buffer-production-logistics-optimization",
+        "post:production-bottleneck-identification-capacity",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:agv-rgv-multi-vehicle-coordination"
+      ]
+    },
+    {
+      "id": "e09",
+      "category": "mixed",
+      "query": "rolling horizon 滚动时域",
+      "expect": [
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:multi-equipment-production-logistics-scheduling-case",
+        "post:discrete-event-simulation-production-digital-twin"
+      ]
+    },
+    {
+      "id": "e10",
+      "category": "en-term",
+      "query": "discrete event simulation",
+      "expect": [
+        "post:discrete-event-simulation-production-digital-twin",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ]
+    },
+    {
+      "id": "e11",
+      "category": "mixed",
+      "query": "生产瓶颈 bottleneck",
+      "expect": [
+        "post:production-bottleneck-identification-capacity",
+        "post:finite-buffer-production-logistics-optimization",
+        "post:production-scheduling-resource-allocation"
+      ]
+    },
+    {
+      "id": "e12",
+      "category": "zh-term",
+      "query": "动态重调度",
+      "expect": [
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:real-time-heuristic-production-dispatching",
+        "post:industrial-production-scheduling-system-architecture",
+        "post:multi-equipment-production-logistics-scheduling-case"
+      ]
+    }
+  ]
+}

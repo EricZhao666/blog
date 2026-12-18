@@ -1,0 +1,1064 @@
+{
+  "phase": "Content-R9",
+  "verdict": "PASS",
+  "passed": 112,
+  "failed": 0,
+  "skipped": 0,
+  "blocked": [],
+  "wallSeconds": 1580.8,
+  "suiteCount": 112,
+  "suites": [
+    {
+      "name": "audit",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 26.55
+    },
+    {
+      "name": "test6",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 6.31
+    },
+    {
+      "name": "test7",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 6.82
+    },
+    {
+      "name": "test8",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 3.3
+    },
+    {
+      "name": "test9",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 10.27
+    },
+    {
+      "name": "test10",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 5.19
+    },
+    {
+      "name": "test11",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 8.9
+    },
+    {
+      "name": "test12",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "dur": 0.77
+    },
+    {
+      "name": "test13",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        40,
+        40,
+        0
+      ],
+      "dur": 1.21
+    },
+    {
+      "name": "test14",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 5.86
+    },
+    {
+      "name": "test15",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        32,
+        32,
+        0
+      ],
+      "dur": 3.99
+    },
+    {
+      "name": "test16",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        20,
+        20,
+        0
+      ],
+      "dur": 1.55
+    },
+    {
+      "name": "test17",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        11,
+        11,
+        0
+      ],
+      "dur": 2.17
+    },
+    {
+      "name": "test18",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        18,
+        18,
+        0
+      ],
+      "dur": 0.14
+    },
+    {
+      "name": "split-check",
+      "kind": "python",
+      "ok": true,
+      "counts": null,
+      "dur": 0.18
+    },
+    {
+      "name": "test19",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        36,
+        36,
+        0
+      ],
+      "dur": 7.79
+    },
+    {
+      "name": "test20",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        24,
+        24,
+        0
+      ],
+      "dur": 10.96
+    },
+    {
+      "name": "test21",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        42,
+        42,
+        0
+      ],
+      "dur": 2.72
+    },
+    {
+      "name": "test22",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        22,
+        22,
+        0
+      ],
+      "dur": 1.94
+    },
+    {
+      "name": "test23",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        48,
+        48,
+        0
+      ],
+      "dur": 6.77
+    },
+    {
+      "name": "test24",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        22,
+        22,
+        0
+      ],
+      "dur": 2.12
+    },
+    {
+      "name": "test25",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        17,
+        17,
+        0
+      ],
+      "dur": 19.87
+    },
+    {
+      "name": "test26",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        32,
+        32,
+        0
+      ],
+      "dur": 30.26
+    },
+    {
+      "name": "test27",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        23,
+        23,
+        0
+      ],
+      "dur": 5.53
+    },
+    {
+      "name": "test28",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        19,
+        19,
+        0
+      ],
+      "dur": 11.54
+    },
+    {
+      "name": "test29",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        18,
+        18,
+        0
+      ],
+      "dur": 0.32
+    },
+    {
+      "name": "test30",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        16,
+        16,
+        0
+      ],
+      "dur": 0.06
+    },
+    {
+      "name": "test31",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        56,
+        56,
+        0
+      ],
+      "dur": 5.05
+    },
+    {
+      "name": "test32",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        42,
+        42,
+        0
+      ],
+      "dur": 4.28
+    },
+    {
+      "name": "test33",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        95,
+        95,
+        0
+      ],
+      "dur": 36.45
+    },
+    {
+      "name": "test34",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        82,
+        82,
+        0
+      ],
+      "dur": 46.5
+    },
+    {
+      "name": "test35",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        78,
+        78,
+        0
+      ],
+      "dur": 10.6
+    },
+    {
+      "name": "test36",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        87,
+        87,
+        0
+      ],
+      "dur": 8.22
+    },
+    {
+      "name": "test37",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        66,
+        66,
+        0
+      ],
+      "dur": 5.63
+    },
+    {
+      "name": "test38",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "dur": 9.62
+    },
+    {
+      "name": "test39",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "dur": 2.74
+    },
+    {
+      "name": "test40",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        35,
+        35,
+        0
+      ],
+      "dur": 18.09
+    },
+    {
+      "name": "test41",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        44,
+        44,
+        0
+      ],
+      "dur": 7.26
+    },
+    {
+      "name": "test42",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        29,
+        29,
+        0
+      ],
+      "dur": 12.39
+    },
+    {
+      "name": "test43",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        40,
+        40,
+        0
+      ],
+      "dur": 10.58
+    },
+    {
+      "name": "test44",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        29,
+        29,
+        0
+      ],
+      "dur": 6.37
+    },
+    {
+      "name": "test45",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        73,
+        73,
+        0
+      ],
+      "dur": 2.08
+    },
+    {
+      "name": "inline-handlers",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        17,
+        17,
+        0
+      ],
+      "dur": 9.41
+    },
+    {
+      "name": "runner-infrastructure",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        18,
+        18,
+        0
+      ],
+      "dur": 5.84
+    },
+    {
+      "name": "port-isolation",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        12,
+        12,
+        0
+      ],
+      "dur": 0.61
+    },
+    {
+      "name": "build-lock",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "dur": 2.46
+    },
+    {
+      "name": "parallel-scheduler",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        27,
+        27,
+        0
+      ],
+      "dur": 20.37
+    },
+    {
+      "name": "knowledge-store",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 2.15
+    },
+    {
+      "name": "image-check",
+      "kind": "python",
+      "ok": true,
+      "counts": null,
+      "dur": 0.15
+    },
+    {
+      "name": "content-check",
+      "kind": "python",
+      "ok": true,
+      "counts": null,
+      "dur": 0.56
+    },
+    {
+      "name": "feed-check",
+      "kind": "python",
+      "ok": true,
+      "counts": null,
+      "dur": 0.1
+    },
+    {
+      "name": "static-posts-check",
+      "kind": "python",
+      "ok": true,
+      "counts": null,
+      "dur": 0.16
+    },
+    {
+      "name": "browser",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "dur": 38.72
+    },
+    {
+      "name": "sw-consistency",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        37,
+        37,
+        0
+      ],
+      "dur": 94.52
+    },
+    {
+      "name": "sw-upgrade",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        25,
+        25,
+        0
+      ],
+      "dur": 24.55
+    },
+    {
+      "name": "mobile-notes",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        224,
+        224,
+        0
+      ],
+      "dur": 18.94
+    },
+    {
+      "name": "course-seo",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        45,
+        45,
+        0
+      ],
+      "dur": 15.75
+    },
+    {
+      "name": "papers-deeplink",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        63,
+        63,
+        0
+      ],
+      "dur": 45.1
+    },
+    {
+      "name": "editor-ux",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        66,
+        66,
+        0
+      ],
+      "dur": 11.72
+    },
+    {
+      "name": "editor-history",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        39,
+        39,
+        0
+      ],
+      "dur": 15.88
+    },
+    {
+      "name": "search-ux",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        30,
+        30,
+        0
+      ],
+      "dur": 16.9
+    },
+    {
+      "name": "search-interaction",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        56,
+        56,
+        0
+      ],
+      "dur": 17.07
+    },
+    {
+      "name": "search-discovery",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        73,
+        73,
+        0
+      ],
+      "dur": 20.98
+    },
+    {
+      "name": "search-best-match",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        47,
+        47,
+        0
+      ],
+      "dur": 53.15
+    },
+    {
+      "name": "learning-connections",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 24.61
+    },
+    {
+      "name": "learning-progress",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        96,
+        96,
+        0
+      ],
+      "dur": 28.39
+    },
+    {
+      "name": "reading-experience",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        47,
+        47,
+        0
+      ],
+      "dur": 20.54
+    },
+    {
+      "name": "image-lightbox",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        34,
+        34,
+        0
+      ],
+      "dur": 14.34
+    },
+    {
+      "name": "ui-refresh",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "dur": 31.43
+    },
+    {
+      "name": "performance-accessibility",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        59,
+        59,
+        0
+      ],
+      "dur": 51.89
+    },
+    {
+      "name": "knowledge-center",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 32.39
+    },
+    {
+      "name": "related-content",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.08
+    },
+    {
+      "name": "related-reading",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 6.9
+    },
+    {
+      "name": "project-detail",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 15.08
+    },
+    {
+      "name": "knowledge-import",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.17
+    },
+    {
+      "name": "knowledge-management",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 20.15
+    },
+    {
+      "name": "learning-stats",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.08
+    },
+    {
+      "name": "learning-analytics",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 21.85
+    },
+    {
+      "name": "personalized-home",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 9.19
+    },
+    {
+      "name": "home-experience",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 22.96
+    },
+    {
+      "name": "robot-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        50,
+        50,
+        0
+      ],
+      "dur": 0.08
+    },
+    {
+      "name": "robot-kinematics",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 13.57
+    },
+    {
+      "name": "pid-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.13
+    },
+    {
+      "name": "pid-control",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 15.57
+    },
+    {
+      "name": "oee-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.07
+    },
+    {
+      "name": "oee-analysis",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 14.46
+    },
+    {
+      "name": "spc-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.15
+    },
+    {
+      "name": "spc-analysis",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 20.92
+    },
+    {
+      "name": "kalman-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.09
+    },
+    {
+      "name": "kalman-filter",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 17.53
+    },
+    {
+      "name": "path-planning-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.13
+    },
+    {
+      "name": "path-planning",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 22.0
+    },
+    {
+      "name": "motion-profile-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.1
+    },
+    {
+      "name": "motion-profile",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 10.0
+    },
+    {
+      "name": "agv-scheduling-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.44
+    },
+    {
+      "name": "agv-scheduling",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 7.97
+    },
+    {
+      "name": "hand-eye-calibration-math",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": [
+        64,
+        64,
+        0
+      ],
+      "dur": 0.29
+    },
+    {
+      "name": "hand-eye-calibration",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 8.33
+    },
+    {
+      "name": "content-links",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 12.36
+    },
+    {
+      "name": "knowledge-graph",
+      "kind": "jsdom",
+      "ok": true,
+      "counts": null,
+      "dur": 0.41
+    },
+    {
+      "name": "graph-experience",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 18.79
+    },
+    {
+      "name": "robot-learning-content",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        65,
+        65,
+        0
+      ],
+      "dur": 4.82
+    },
+    {
+      "name": "robot-motion-control-content",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        61,
+        61,
+        0
+      ],
+      "dur": 6.92
+    },
+    {
+      "name": "robot-software-simulation-content",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        64,
+        64,
+        0
+      ],
+      "dur": 4.62
+    },
+    {
+      "name": "industrial-robotics-manufacturing-content",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        71,
+        71,
+        0
+      ],
+      "dur": 28.39
+    },
+    {
+      "name": "wikilink-version-consistency",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        17,
+        17,
+        0
+      ],
+      "dur": 75.12
+    },
+    {
+      "name": "tech-navigation",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        90,
+        90,
+        0
+      ],
+      "dur": 8.38
+    },
+    {
+      "name": "static-posts-seo",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        60,
+        60,
+        0
+      ],
+      "dur": 128.87
+    },
+    {
+      "name": "ci-shard-gate",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        77,
+        77,
+        0
+      ],
+      "dur": 2.89
+    },
+    {
+      "name": "initial-load-performance",
+      "kind": "browser",
+      "ok": true,
+      "counts": [
+        49,
+        49,
+        0
+      ],
+      "dur": 12.04
+    },
+    {
+      "name": "runtime-scalability",
+      "kind": "browser",
+      "ok": true,
+      "counts": null,
+      "dur": 30.24
+    },
+    {
+      "name": "maintenance-governance",
+      "kind": "python",
+      "ok": true,
+      "counts": [
+        149,
+        149,
+        0
+      ],
+      "dur": 25.21
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="建立 JSSP/FJSP 的析取图与混合整数模型，区分设备分配、工序先后、资源互斥与运输约束，并讨论 makespan、延迟与多目标的冲突。">
+  <title>车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/job-shop-flexible-job-shop-modeling.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标 · Eric's Notebook">
+  <meta property="og:description" content="建立 JSSP/FJSP 的析取图与混合整数模型，区分设备分配、工序先后、资源互斥与运输约束，并讨论 makespan、延迟与多目标的冲突。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/job-shop-flexible-job-shop-modeling.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标 · Eric's Notebook">
+  <meta name="twitter:description" content="建立 JSSP/FJSP 的析取图与混合整数模型，区分设备分配、工序先后、资源互斥与运输约束，并讨论 makespan、延迟与多目标的冲突。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标","description":"建立 JSSP/FJSP 的析取图与混合整数模型，区分设备分配、工序先后、资源互斥与运输约束，并讨论 makespan、延迟与多目标的冲突。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"生产调度, JSSP, FJSP, 作业车间, 组合优化, 数学建模","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/job-shop-flexible-job-shop-modeling.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E8%B0%83%E5%BA%A6">生产调度</a><a class="tag" href="../#/tags/JSSP">JSSP</a><a class="tag" href="../#/tags/FJSP">FJSP</a><a class="tag" href="../#/tags/%E4%BD%9C%E4%B8%9A%E8%BD%A6%E9%97%B4">作业车间</a><a class="tag" href="../#/tags/%E7%BB%84%E5%90%88%E4%BC%98%E5%8C%96">组合优化</a><a class="tag" href="../#/tags/%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1">数学建模</a></div>
+        </div>
+        <p class="course-notes-summary">建立 JSSP/FJSP 的析取图与混合整数模型，区分设备分配、工序先后、资源互斥与运输约束，并讨论 makespan、延迟与多目标的冲突。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>调度算法写得再复杂，如果模型把工艺先后、设备互斥、运输时间或有限缓冲漏掉，求解器只会更高效地产出不可执行计划。作业车间调度问题（Job Shop Scheduling Problem，JSSP）和柔性作业车间调度问题（Flexible Job Shop Scheduling Problem，FJSP）是制造调度的两个基础模型：前者每道工序的设备已确定，只需排序；后者还要为每道工序选择设备。理解两者的建模差异，是选择 MILP、CP-SAT、启发式与仿真器的前提。</p>
+<p>本文建立 JSSP/FJSP 的统一记号，给出析取图与混合整数模型，并说明目标冲突和适用边界。与 <a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与资源分配</a> 的概览相比，本文聚焦数学定义与建模细节；与后续 MILP 与 CP-SAT 专题相比，本文不展开求解器实现。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>JSSP 描述 <code>n</code> 个工件在 <code>m</code> 台设备上加工，每个工件有固定的工序路线，每道工序必须在指定设备上加工指定时长，同一设备同一时刻只能加工一道工序。它适用于工艺路线已固化、设备选择有限的场景，例如某些冲压—焊接—涂装线或标准件机加线。</p>
+<p>FJSP 允许每道工序在一组可选设备上加工，不同设备可能加工时间不同。它更接近真实柔性产线：同型号或能力重叠的设备可以互相替代，但换型时间、精度能力、能耗与运输距离可能不同。它适用于多品种混线、可重入制造与带并行机的车间。</p>
+<p>两类问题都不包含所有现场细节。以下因素必须显式说明是否进入模型：</p>
+<ul>
+<li>设备故障与计划外停机（可建模为可用时间窗，或在动态调度层处理）；</li>
+<li>运输时间与 AGV/RGV 占用（单机独立假设会忽略物流瓶颈）；</li>
+<li>有限缓冲区、阻塞与饥饿；</li>
+<li>换型时间、批处理、人员与模具约束；</li>
+<li>交期、释放时间、工序间最小等待时间；</li>
+<li>多目标与计划稳定性。</li>
+</ul>
+<p>如果模型不含某个因素，就不要在结论里声称优化了该因素。</p>
+<h2>2. 统一记号与假设</h2>
+<p>设工件集合 <code>J={1,..,n}</code>，设备集合 <code>M={1,..,m}</code>。工件 <code>j</code> 的第 <code>k</code> 道工序记为 <code>O_jk</code>，工序集合为 <code>O</code>。基本假设如下：</p>
+<ol>
+<li>每台设备同一时刻最多加工一道工序；</li>
+<li>每个工件同一时刻至多有一道工序在加工，且工序按给定路线顺序执行；</li>
+<li>工序一旦开始不可中断（non-preemptive）；</li>
+<li>加工时间 <code>p_jk</code> 已知且确定；FJSP 中在设备 <code>i</code> 上加工时间为 <code>p_jki</code>；</li>
+<li>所有工件在 <code>t=0</code> 或各自释放时间 <code>r_j</code> 可开工；</li>
+<li>不考虑随机故障时，模型给出的是确定性基准排程。</li>
+</ol>
+<p>对每道工序定义开始时间 <code>S_jk</code>，完工时间 <code>C_jk=S_jk+p_jk</code>。JSSP 的目标通常是最小化最大完工时间：</p>
+<p><code>Cmax = max_j max_k C_jk</code></p>
+<p>FJSP 还需要为每个工序选择设备，定义分配变量 <code>x_jki in {0,1}</code>，表示工序 <code>O_jk</code> 是否在设备 <code>i</code> 上加工。</p>
+<h2>3. 析取图模型</h2>
+<p>JSSP 可以用析取图 <code>G=(V,E)</code> 表示。顶点是工序，连同源点 <code>s</code> 与汇点 <code>t</code>；合取弧表示同一工件的工序先后关系 <code>O_jk-&gt; O_j,k+1</code>，权值为加工时间；每对需要同一设备的工序之间有一条无向析取边，调度就是为每条析取边定向，使得结果有向无环，且最长路径长度最小。</p>
+<p>在无环定向 <code>D</code> 下，调度长度等于从源点到汇点的最长路径：</p>
+<p><code>Cmax(D) = longest_path(D)</code></p>
+<p>这个表达带来两个直接结论：</p>
+<ul>
+<li><strong>可行性等价于无环</strong>：若定向产生环，则出现 <code>S_a+p_ale S_b</code> 与 <code>S_b+p_ble S_a</code> 的矛盾，排程不可执行；</li>
+<li><strong>关键路径决定改进空间</strong>：最长路径上的工序决定 makespan；不在关键路径上的局部交换可能不改变目标。</li>
+</ul>
+<p>析取图也解释了邻域搜索为何有效：交换同一设备上相邻的两道关键工序，可能缩短最长路径，也可能制造新环或把关键路径转移到别处。禁忌搜索、模拟退火和移动瓶颈法都在这个结构上做文章。</p>
+<h2>4. JSSP 的混合整数规划模型</h2>
+<p>令二元变量 <code>y_ab in {0,1}</code> 表示共享同一设备的工序 <code>a,b</code> 的先后关系：<code>y_ab=1</code> 表示 <code>a</code> 在 <code>b</code> 之前。用大常数 <code>M</code> 写出析取约束：</p>
+<pre><code class="language-text">S_a + p_a &lt;= S_b + M * (1 - y_ab)
+S_b + p_b &lt;= S_a + M * y_ab
+S_b &gt;= S_a + p_a            (若 a -&gt; b 为同一工件先后工序)
+S_a &gt;= r_a                  (释放时间)
+Cmax &gt;= S_a + p_a           (对所有工序)
+y_ab in {0, 1}, S_a &gt;= 0
+</code></pre>
+<p>这是 Manne 在 1960 年提出的经典析取模型思路。它的优点是结构直观、容易加入交期与释放时间；缺点是 <code>M</code> 取值过松会让线性松弛很弱，分支定界规模稍大就困难。工程建模时应在保持逻辑等价的前提下尽量收紧 <code>M</code>，例如用时间上界 <code>M=T_max</code> 与每个工件/设备的最早最晚开工界推导最小可行 <code>M</code>，而不是随手写一个 <code>10^6</code>。</p>
+<p>目标函数常见形式：</p>
+<ul>
+<li>最大完工时间：<code>minimize Cmax</code>；</li>
+<li>总延迟：<code>minimize sum_j max(0, C_j - d_j)</code>；</li>
+<li>加权延迟与换型：<code>minimize w1*Cmax + w2*sum(w_j*T_j) + w3*sum(setup)</code>；</li>
+<li>分层目标：先保证交期满足率，再优化 makespan，再最小化换型。</li>
+</ul>
+<p>多目标之间会冲突。缩短 makespan 可能让某些非瓶颈设备频繁切换品种，增加换型和在制品；按交期优先可能让瓶颈设备反复切换，反而拉长整体完工。必须把权重/优先级冻结在实验协议中，并用敏感性分析说明结论是否稳健。</p>
+<h2>5. FJSP 的扩展模型</h2>
+<p>FJSP 为每道工序增加设备分配变量 <code>x_jki</code>，基本约束变为：</p>
+<pre><code class="language-text">sum_i x_jki = 1                              (每道工序选一台设备)
+S_jk &gt;= S_j,k-1 + sum_i p_j,k-1,i * x_j,k-1,i  (工件工序先后)
+S_jk &gt;= r_j                                (释放时间)
+# 同一设备 i 上的两道工序 a,b 不能重叠：
+S_a + p_ai &lt;= S_b + M*(3 - y_ab - x_ai - x_bi)
+S_b + p_bi &lt;= S_a + M*(2 + y_ab - x_ai - x_bi)
+</code></pre>
+<p>其中 <code>x_ai</code> 与 <code>x_bi</code> 同时为 1 时，两个析取约束才真正生效；否则大常数放松。这是最常见的线性化方式，但约束数量随设备数和工序对快速增长，且 <code>M</code> 较大时松弛弱。更好的建模往往减少对称性：只对同一设备上可能同时加工的工序对建约束，按设备能力剪枝候选分配，并把相同设备的对称解打破。</p>
+<p>FJSP 的工程难点不只在求解规模，还在分配与排序的耦合：</p>
+<ul>
+<li>把工序分给最快设备会挤占瓶颈，导致整体变差；</li>
+<li>换型时间依赖前后工序品种，不能只按单个工序的加工时间选设备；</li>
+<li>设备精度/夹具兼容性通常是硬约束，不是目标函数里的软惩罚；</li>
+<li>运输时间与有限缓冲区会让“设备可用”不等于“工序可开工”。</li>
+</ul>
+<h2>6. 可复现的小规模示例</h2>
+<p>考虑 3 个工件、3 台设备、每个工件三道工序，一个可行 JSSP 实例：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>工件</th>
+<th>工序路线（设备, 时长）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>J1</td>
+<td>(M1, 3) → (M2, 2) → (M3, 4)</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>(M2, 2) → (M1, 4) → (M3, 3)</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>(M3, 4) → (M1, 2) → (M2, 3)</td>
+</tr>
+</tbody></table></div>
+<p>手工排程：先让 J1 走 M1(0–3)、M2(3–5)、M3(5–9)；J2 在 M2(0–2)、M1(3–7)、M3(9–12)；J3 在 M3(0–4)、M1(7–10)、M2(10–13)。该排程最大完工时间为 13。把 J3 的 M1 工序提前到 M1(4–6) 可以把 J3 完工提前到 10，但会推迟 J1 在 M2 的开工，必须检查关键路径；这类交换正是析取图邻域搜索的基本动作。</p>
+<p>FJSP 则在表中为每道工序列出可选设备与对应时长，例如 <code>(M1:3, M3:5)</code>。注意：没有运行具体求解器就不能声称该实例的最优值；若用启发式得到 13，只能报告“该规则得到可行解 13”，与最优下界比较后再谈差距。</p>
+<h2>7. 计算复杂度与实时性</h2>
+<p>JSSP 在一般规模下是 NP-hard：Garey、Johnson 与 Sethi 证明了 3 台及以上设备的 flowshop 与 jobshop 决策问题具有 NP-complete 结构；FJSP 因额外包含设备分配选择，复杂度和建模规模更高。精确求解方向中，Carlier 与 Pinson 的分支定界以及 Adams、Balas 与 Zawack 的转移瓶颈法都是经典方法，但它们解决的是特定规模与假设下的确定性实例，不能直接保证现场大规模问题在预算内求解。工程含义是：</p>
+<ul>
+<li>小规模、强约束、有交期与冻结区间的问题适合 CP-SAT/MILP 在秒级预算内求可行或最优；</li>
+<li>大规模车间需要分解、滚动窗口、邻域搜索或派工规则；</li>
+<li>“求解时间上限”必须作为算法接口的一部分，超时必须回退，不能阻塞现场；</li>
+<li>基准测试应同时报告实例规模、时间预算、求解状态和目标值，而不是只报平均 makespan。</li>
+</ul>
+<h2>8. 常见建模错误</h2>
+<ol>
+<li><strong>把机器互斥写成平均产能约束</strong>：<code>sum p &lt;= capacity</code> 允许工序重叠，得到的不是可执行排程；</li>
+<li><strong>析取约束漏掉同一工件先后</strong>：工件工序会倒序执行；</li>
+<li><strong>用固定运输时间代替资源占用</strong>：AGV 搬运任务之间也会互相冲突，见第 6 篇；</li>
+<li><strong>把释放时间设为零忽略物料到达</strong>：出现“尚未到料就开始加工”的虚假产量；</li>
+<li><strong>把换型时间并入加工时间</strong>：换型依赖前后顺序，不能简单相加；</li>
+<li><strong>只报最优目标不报可行性</strong>：求解器状态为 <code>INFEASIBLE</code> 或超时返回启发式解却被写成最优；</li>
+<li><strong>把设备利用率作为唯一目标</strong>：会导致非瓶颈设备过度生产、在制品堆积与阻塞；</li>
+<li><strong>忽略冻结任务</strong>：动态场景下把已开始任务的开始时间重排，会产生物理上不可执行的计划。</li>
+</ol>
+<h2>9. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-garey-flowshop-jobshop-complexity-1976">Garey、Johnson 与 Sethi，1976：Flowshop 与 Jobshop 调度复杂度</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-manne-jobshop-milp-1960">Manne，1960：作业车间调度的线性规划模型</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-adams-shifting-bottleneck-1988">Adams、Balas 与 Zawack，1988：作业车间调度的转移瓶颈方法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-carlier-pinson-jobshop-1989">Carlier 与 Pinson，1989：作业车间问题的分支定界求解算法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-brucker-schlie-multipurpose-1990">Brucker 与 Schlie，1990：多用途设备作业车间调度</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-dauzere-peres-fjsp-review-2023">Dauzère-Pérès 等，2023：柔性作业车间调度综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与资源分配（基础概览）</a></li>
+<li><a href="../posts/mixed-integer-programming-production-scheduling.html" class="wikilink" data-wikilink="post:mixed-integer-programming-production-scheduling">混合整数规划与生产系统优化</a></li>
+<li><a href="../posts/cp-sat-constraint-programming-scheduling.html" class="wikilink" data-wikilink="post:cp-sat-constraint-programming-scheduling">CP-SAT 约束规划与工业调度</a></li>
+<li><a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a></li>
+<li>关联 R7：<a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业模型预测控制与多约束优化</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-production-scheduling-system-architecture.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">智能制造生产调度系统架构：从订单到设备执行的闭环</span></a>
+      <a class="post-nav-item post-nav-next" href="mixed-integer-programming-production-scheduling.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">混合整数规划与生产系统优化：从 Big-M 到时间索引模型</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/job-shop-flexible-job-shop-modeling">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

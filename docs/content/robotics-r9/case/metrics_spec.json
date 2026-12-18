@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "specId": "R9-SCHEDULING-METRICS-FREEZE-1",
+  "frozenAt": "2026-12-18",
+  "dataNature": "SYNTHETIC_DISCRETE_EVENT_SIMULATION",
+  "timeUnit": "seconds",
+  "simulationWindow": {
+    "warmupSec": 3600.0,
+    "endSec": 32400.0,
+    "effectiveWindowSec": 28800.0,
+    "effectiveWindowHours": 8.0,
+    "completionBoundary": "T_WARMUP < t_complete <= T_END",
+    "unfinishedRule": "Tasks/jobs not completed by T_END are retained in unfinished counts and NEVER counted as completed; waiting times of unfinished tasks are truncated at T_END and included in allTasksWaitTimeMeanSec."
+  },
+  "seeds": [101, 202, 303, 404, 505],
+  "strategies": ["A", "B", "C", "D"],
+  "scenarios": [
+    "S1_normal",
+    "S2_high_load",
+    "S3_travel_volatility",
+    "S4_stacker_degraded",
+    "S5_vehicle_outage",
+    "S6_demand_shift",
+    "S7_tight_resources"
+  ],
+  "eventPriorityOrder": [
+    "0: WARMUP_END",
+    "1: MACHINE_REPAIR",
+    "2: MACHINE_BREAKDOWN",
+    "3: JOB_COMPLETE",
+    "4: STACKER_COMPLETE",
+    "5: VEHICLE_ARRIVE_UNLOAD",
+    "6: DEMAND_CHANGE",
+    "7: VEHICLE_RECOVER",
+    "8: VEHICLE_OUTAGE",
+    "9: DISPATCH_TICK",
+    "10: SIM_END"
+  ],
+  "metrics": {
+    "completedProduction": {
+      "definition": "Count of production jobs with completion timestamp in (T_WARMUP, T_END], each job_id settled at most once.",
+      "zeroDenominatorRule": "Integer count >= 0"
+    },
+    "throughputPerHour": {
+      "definition": "completedProduction / (effectiveWindowSec / 3600.0)",
+      "zeroDenominatorRule": "null if effectiveWindowSec <= 0"
+    },
+    "starvationDowntimeSec": {
+      "definition": "Sum over machines of time in [T_WARMUP, T_END] where machine is UP (not in breakdown), IDLE (not processing), has pending demand > 0, and units_at_machine == 0.",
+      "zeroDenominatorRule": "Float >= 0.0"
+    },
+    "starvationRate": {
+      "definition": "starvationDowntimeSec / (numMachines * effectiveWindowSec)",
+      "secondaryDefinition": "starvationRateOverUpTime = starvationDowntimeSec / totalMachineUpTimeSec",
+      "zeroDenominatorRule": "null if denominator <= 0"
+    },
+    "transportCompletionRate": {
+      "definition": "completedTransportTasks / eligibleTransportTasks, where eligibleTransportTasks = (tasks active/pending at T_WARMUP) + (tasks created in (T_WARMUP, T_END]) = completedTransportTasks + unfinishedTransportTasks.",
+      "zeroDenominatorRule": "null if eligibleTransportTasks == 0"
+    },
+    "emptyTravelRatio": {
+      "definition": "emptyDeadheadTravelTimeSec / totalVehicleTravelTimeSec within [T_WARMUP, T_END]. Note: carrying an empty carrier back to warehouse is a productive EMPTY_RETURN loaded leg; deadheading without any carrier is emptyTravel.",
+      "zeroDenominatorRule": "null if totalVehicleTravelTimeSec <= 0"
+    },
+    "vehicleUtilization": {
+      "definition": "vehicleBusyTimeSec / (numVehicles * effectiveWindowSec), where busy excludes idle and vehicle outage.",
+      "zeroDenominatorRule": "null if numVehicles * effectiveWindowSec <= 0"
+    },
+    "stackerUtilization": {
+      "definition": "stackerBusyTimeSec / effectiveWindowSec",
+      "zeroDenominatorRule": "null if effectiveWindowSec <= 0"
+    },
+    "avgMachineBufferCarriers": {
+      "definition": "Time-weighted mean of total carriers (full + empty) at all machines over [T_WARMUP, T_END].",
+      "zeroDenominatorRule": "null if effectiveWindowSec <= 0"
+    },
+    "peakMachineBufferCarriers": {
+      "definition": "Maximum simultaneous carriers at all machines during [T_WARMUP, T_END].",
+      "zeroDenominatorRule": "Integer >= 0"
+    },
+    "avgWarehouseFullCarriers": {
+      "definition": "Time-weighted mean of full carriers in warehouse over [T_WARMUP, T_END].",
+      "zeroDenominatorRule": "null if effectiveWindowSec <= 0"
+    },
+    "peakWarehouseFullCarriers": {
+      "definition": "Maximum simultaneous full carriers in warehouse during [T_WARMUP, T_END].",
+      "zeroDenominatorRule": "Integer >= 0"
+    },
+    "allTasksWaitTimeMeanSec": {
+      "definition": "Mean waiting time over ALL eligibleTransportTasks (including unfinished tasks truncated at T_END). Never excludes unfinished tasks.",
+      "zeroDenominatorRule": "null if eligibleTransportTasks == 0"
+    },
+    "completedTasksWaitTimeMeanSec": {
+      "definition": "Conditional mean waiting time over completedTransportTasks only (reported separately from allTasksWaitTimeMeanSec).",
+      "zeroDenominatorRule": "null if completedTransportTasks == 0"
+    },
+    "schedulerComputeTimeMeanMs": {
+      "definition": "Mean wall-clock milliseconds per scheduler decision call.",
+      "zeroDenominatorRule": "null if schedulerCalls == 0"
+    },
+    "schedulerComputeTimeP95Ms": {
+      "definition": "95th percentile wall-clock milliseconds across scheduler decision calls.",
+      "zeroDenominatorRule": "null if schedulerCalls == 0"
+    },
+    "optimizerTimeoutRate": {
+      "definition": "optimizerTimeouts / optimizerCalls (for Strategy D; 0.0 / null if 0 calls).",
+      "zeroDenominatorRule": "null if optimizerCalls == 0"
+    },
+    "optimizerFallbackCount": {
+      "definition": "Total times optimizer triggered safety fallback (on TIMEOUT or INFEASIBLE).",
+      "zeroDenominatorRule": "Integer >= 0"
+    },
+    "unfinishedTransportTasks": {
+      "definition": "Count of eligibleTransportTasks not completed by T_END.",
+      "zeroDenominatorRule": "Integer >= 0"
+    },
+    "unfinishedProductionJobs": {
+      "definition": "Count of production jobs in progress or queued at T_END.",
+      "zeroDenominatorRule": "Integer >= 0"
+    },
+    "constraintViolations": {
+      "definition": "Count of physical constraint violations detected during run and post-run verification.",
+      "zeroDenominatorRule": "Must be 0 for valid results"
+    }
+  },
+  "aggregationRules": {
+    "perSeedMeanStd": "Arithmetic mean and sample standard deviation (ddof=1) across the 5 seeds per (scenario, strategy).",
+    "pooled": "Sum of numerators across 5 seeds divided by sum of denominators across 5 seeds.",
+    "comparisonDelta": "Report both relative percentage change ((X - A) / A * 100%) and absolute percentage-point change (pp = (rate_X - rate_A) * 100) for rate metrics."
+  },
+  "physicalConstraints": [
+    "carrier_conservation",
+    "nonnegative_inventory",
+    "buffer_capacity_limit",
+    "vehicle_payload_limit",
+    "stacker_mutual_exclusion",
+    "no_duplicate_transport_task",
+    "no_duplicate_job_settlement",
+    "no_unarrived_material_consumption",
+    "no_forbidden_ops_during_breakdown",
+    "no_cancelling_started_physical_actions",
+    "preserve_unfinished_at_end"
+  ]
+}

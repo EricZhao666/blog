@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "before": "docs/content/robotics-r8/evidence/search-eval-r8-r8r.json",
+  "after": "docs/content/robotics-r9/evidence/search-eval-r8-r9.json",
+  "overallBefore": {
+    "internal": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 0.9167,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 0.9167,
+      "top5": 1
+    }
+  },
+  "overallAfter": {
+    "internal": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 0.9167,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 0.9167,
+      "top5": 1
+    }
+  },
+  "rowChanges": []
+}

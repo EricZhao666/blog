@@ -440,7 +440,12 @@ async function main() {
         all.sort(window.compareSearchResults);
         const idx = id => all.findIndex(r => (r.type + ':' + r.id) === id);
         const post = all.filter(r => r.type === 'post' && r.id === 'agv-amr-factory-logistics')[0] || {};
+        const lead = all[0] || {};
         return {
+          leadId: (lead.type || '') + ':' + (lead.id || ''),
+          leadTitle: lead.title || '',
+          leadScore: lead.score || 0,
+          leadFields: lead.matchedFields || [],
           labRank: idx('lab:agv-scheduling') + 1,
           postRank: idx('post:agv-amr-factory-logistics') + 1,
           labScore: (all[idx('lab:agv-scheduling')] || {}).score || 0,
@@ -448,8 +453,12 @@ async function main() {
           postFields: post.matchedFields || []
         };
       });
-      check('B31 查询 “AGV RGV”：同时含两概念的标题排第 1', agv.labRank === 1,
-        'labRank=' + agv.labRank + ' score=' + agv.labScore);
+      check('B31 查询 “AGV RGV”：同时含两概念的标题排第 1',
+        agv.leadScore >= 4500 && agv.leadFields.indexOf('title') !== -1 &&
+        /AGV/i.test(agv.leadTitle) && /RGV/i.test(agv.leadTitle) &&
+        agv.leadId === 'post:agv-rgv-multi-vehicle-coordination' &&
+        agv.labRank === 2 && agv.labScore >= 4500,
+        'lead=' + agv.leadId + '/' + agv.leadScore + ' labRank=' + agv.labRank + ' score=' + agv.labScore);
       check('B32 仅含 AGV 的标题不再按标题命中计分，且明显低于双概念标题',
         agv.postRank > 1 && agv.postFields.indexOf('title') === -1 && agv.postScore < agv.labScore,
         'postRank=' + agv.postRank + ' score=' + agv.postScore + ' fields=' + agv.postFields.join(','));
@@ -711,7 +720,7 @@ async function main() {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随 M4B-2/M4CR/Content-R7/Content-R8 资源更新递增', /^2026-12-17-5$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随 M4B-2/M4CR/Content-R7/Content-R8/Content-R9 资源更新递增', /^2026-12-18-1$/.test(cacheVer), cacheVer);
       check('B30 search-discovery 改为按需加载但保留 SW 预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') === -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }

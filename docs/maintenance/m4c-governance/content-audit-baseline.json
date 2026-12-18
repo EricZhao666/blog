@@ -1,16 +1,26 @@
 {
   "baseline": {
-    "attribution": [],
+    "attribution": [
+      {
+        "attribution": "人工审查",
+        "baselineBytes": 1005016,
+        "category": "人工审查",
+        "currentBytes": 1005104,
+        "deltaBytes": 88,
+        "evidence": "内容规模/派生数据变化（posts 126→126）",
+        "resource": "data/search-index.json"
+      }
+    ],
     "courseCount": 45,
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 639599,
-    "firstScreenJsHeadroomBytes": 401,
-    "fixtureScanFiles": 124,
-    "graphExplicitEdges": 827,
+    "firstScreenJsBytes": 567196,
+    "firstScreenJsHeadroomBytes": 72804,
+    "fixtureScanFiles": 160,
+    "graphExplicitEdges": 1195,
     "graphIsolated": 147,
-    "graphNodes": 447,
-    "graphSeriesEdges": 380,
-    "idsDigest": "c41e88df8d500032f1e66d8bc947b4f5c1a86f881adf3a62d1868f13aeec2c87",
+    "graphNodes": 573,
+    "graphSeriesEdges": 578,
+    "idsDigest": "cac1e0e5c1f300d9c7a7953ad33243e3e9175d5928065f01947ca8719e9a202c",
     "labSlugs": [
       "agv-scheduling",
       "hand-eye-calibration",
@@ -24,25 +34,25 @@
     ],
     "materialCount": 74,
     "materials": 74,
-    "paperCount": 212,
-    "paperIdsSha256": "ce4455f88b28c45b70314746acad823143a739d93c15bffdee49b68366587831",
-    "papers": 212,
-    "postCount": 90,
-    "postIdsSha256": "4ce0504ea47bd28346b138821f09c408b984adf31ad151c38f1aa1ba46b0c612",
-    "posts": 90,
+    "paperCount": 302,
+    "paperIdsSha256": "a972f7d7ef8c3ecf5bed26ea3c02db9d0f17067a486b34946c465479bfb9a0ba",
+    "papers": 302,
+    "postCount": 126,
+    "postIdsSha256": "70deae344b87e709f8b0235300d36ae34d59b758fbe946858df7c47b70d727b2",
+    "posts": 126,
     "routes": 3,
     "searchEvalCases": 58,
-    "sitemap": 107,
-    "staticPages": 90,
-    "swAssetDigest": "cca32c456912aa3c362777fc5f6ddf39618d4e92f7bc5c00d5eb74c512b138e5",
-    "swVersion": "2026-12-17-1"
+    "sitemap": 143,
+    "staticPages": 126,
+    "swAssetDigest": "c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23",
+    "swVersion": "2026-12-18-1"
   },
   "checks": [
     {
       "area": "A1 稳定 ID 唯一性·正文↔索引",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "posts=90",
+      "note": "posts=126",
       "status": "PASS",
       "warnings": 0
     },
@@ -50,7 +60,7 @@
       "area": "A2/A3/A4 元数据·分类标签系列·日期",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "posts=90，已登记系列=8",
+      "note": "posts=126，已登记系列=11",
       "status": "PASS",
       "warnings": 0
     },
@@ -66,9 +76,9 @@
       "area": "A7 论文标识与 DOI 重复检查",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "papers=212 materials=74 duplicateGroups=0",
+      "note": "papers=302 materials=74 duplicateGroups=0",
       "status": "WARN",
-      "warnings": 41
+      "warnings": 112
     },
     {
       "area": "A6 内部链接与引用目标有效性",
@@ -90,7 +100,7 @@
       "area": "A10 学习路线引用有效性",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "routes=3 coreSeries=6 extraSeries=2",
+      "note": "routes=3 coreSeries=9 extraSeries=2",
       "status": "PASS",
       "warnings": 0
     },
@@ -98,7 +108,7 @@
       "area": "A11 静态页面·RSS·sitemap·派生一致性",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "staticPages=90 sitemap=107",
+      "note": "staticPages=126 sitemap=143",
       "status": "PASS",
       "warnings": 0
     },
@@ -106,7 +116,7 @@
       "area": "A12 测试 fixture 与正式内容隔离",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "scanned=124 files",
+      "note": "scanned=160 files",
       "status": "PASS",
       "warnings": 0
     },
@@ -114,7 +124,7 @@
       "area": "A13 资源预算与 SW 版本清单",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "firstScreenJs=639599/640000 headroom=401",
+      "note": "firstScreenJs=567196/640000 headroom=72804",
       "status": "PASS",
       "warnings": 0
     }
@@ -490,6 +500,645 @@
       "severity": "WARNING"
     },
     {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-astrom-selftuning-regulators-1973",
+      "message": "论文缺少非阻断元数据 abstract: pub-astrom-selftuning-regulators-1973",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-ljung-recursive-stochastic-1977",
+      "message": "论文缺少非阻断元数据 abstract: pub-ljung-recursive-stochastic-1977",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-narendra-valavani-direct-adaptive-1978",
+      "message": "论文缺少非阻断元数据 abstract: pub-narendra-valavani-direct-adaptive-1978",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-ioannou-tsakalis-robust-adaptive-1986",
+      "message": "论文缺少非阻断元数据 abstract: pub-ioannou-tsakalis-robust-adaptive-1986",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-vahidi-rls-forgetting-2005",
+      "message": "论文缺少非阻断元数据 abstract: pub-vahidi-rls-forgetting-2005",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-morari-lee-mpc-1999",
+      "message": "论文缺少非阻断元数据 abstract: pub-morari-lee-mpc-1999",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-qin-badgwell-mpc-survey-2003",
+      "message": "论文缺少非阻断元数据 abstract: pub-qin-badgwell-mpc-survey-2003",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-rawlings-muske-stability-1993",
+      "message": "论文缺少非阻断元数据 abstract: pub-rawlings-muske-stability-1993",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-kothare-robust-mpc-lmi-1996",
+      "message": "论文缺少非阻断元数据 abstract: pub-kothare-robust-mpc-lmi-1996",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-kothare-antiwindup-1994",
+      "message": "论文缺少非阻断元数据 abstract: pub-kothare-antiwindup-1994",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-pannocchia-rawlings-offset-free-2003",
+      "message": "论文缺少非阻断元数据 abstract: pub-pannocchia-rawlings-offset-free-2003",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-hjalmarsson-ift-1998",
+      "message": "论文缺少非阻断元数据 abstract: pub-hjalmarsson-ift-1998",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-campi-vrft-2002",
+      "message": "论文缺少非阻断元数据 abstract: pub-campi-vrft-2002",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-hou-wang-data-driven-survey-2013",
+      "message": "论文缺少非阻断元数据 abstract: pub-hou-wang-data-driven-survey-2013",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-depersis-tesi-data-driven-2020",
+      "message": "论文缺少非阻断元数据 abstract: pub-depersis-tesi-data-driven-2020",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-coulson-deepc-2019",
+      "message": "论文缺少非阻断元数据 abstract: pub-coulson-deepc-2019",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-arimoto-ilc-1984",
+      "message": "论文缺少非阻断元数据 abstract: pub-arimoto-ilc-1984",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-bristow-ilc-survey-2006",
+      "message": "论文缺少非阻断元数据 abstract: pub-bristow-ilc-survey-2006",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-sachs-r2r-1995",
+      "message": "论文缺少非阻断元数据 abstract: pub-sachs-r2r-1995",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-castillo-r2r-review-1997",
+      "message": "论文缺少非阻断元数据 abstract: pub-castillo-r2r-review-1997",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-page-cusum-1954",
+      "message": "论文缺少非阻断元数据 abstract: pub-page-cusum-1954",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-roberts-ewma-1959",
+      "message": "论文缺少非阻断元数据 abstract: pub-roberts-ewma-1959",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-venkatasubramanian-fdi-2003",
+      "message": "论文缺少非阻断元数据 abstract: pub-venkatasubramanian-fdi-2003",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-jelali-cpa-2006",
+      "message": "论文缺少非阻断元数据 abstract: pub-jelali-cpa-2006",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-zhang-jiang-ftc-review-2008",
+      "message": "论文缺少非阻断元数据 abstract: pub-zhang-jiang-ftc-review-2008",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-seto-simplex-1998",
+      "message": "论文缺少非阻断元数据 abstract: pub-seto-simplex-1998",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-ames-cbf-qp-2017",
+      "message": "论文缺少非阻断元数据 abstract: pub-ames-cbf-qp-2017",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-kadlec-soft-sensors-2009",
+      "message": "论文缺少非阻断元数据 abstract: pub-kadlec-soft-sensors-2009",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-ge-process-ml-2017",
+      "message": "论文缺少非阻断元数据 abstract: pub-ge-process-ml-2017",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-kresta-multivariate-spc-1991",
+      "message": "论文缺少非阻断元数据 abstract: pub-kresta-multivariate-spc-1991",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-jardine-cbm-review-2006",
+      "message": "论文缺少非阻断元数据 abstract: pub-jardine-cbm-review-2006",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-heng-rotating-prognostics-2009",
+      "message": "论文缺少非阻断元数据 abstract: pub-heng-rotating-prognostics-2009",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-susto-ml-pdm-2015",
+      "message": "论文缺少非阻断元数据 abstract: pub-susto-ml-pdm-2015",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-multimodel-pdm-survey-2020",
+      "message": "论文缺少非阻断元数据 abstract: pub-multimodel-pdm-survey-2020",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-randall-antoni-bearing-tutorial-2011",
+      "message": "论文缺少非阻断元数据 abstract: pub-randall-antoni-bearing-tutorial-2011",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-smith-randall-cwru-benchmark-2015",
+      "message": "论文缺少非阻断元数据 abstract: pub-smith-randall-cwru-benchmark-2015",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-antoni-spectral-kurtosis-2006",
+      "message": "论文缺少非阻断元数据 abstract: pub-antoni-spectral-kurtosis-2006",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-antoni-cyclic-spectral-2007",
+      "message": "论文缺少非阻断元数据 abstract: pub-antoni-cyclic-spectral-2007",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-fyfe-munck-order-tracking-1997",
+      "message": "论文缺少非阻断元数据 abstract: pub-fyfe-munck-order-tracking-1997",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-widodo-svm-monitoring-2007",
+      "message": "论文缺少非阻断元数据 abstract: pub-widodo-svm-monitoring-2007",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-malhi-gao-pca-feature-2004",
+      "message": "论文缺少非阻断元数据 abstract: pub-malhi-gao-pca-feature-2004",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-qiu-wavelet-bearing-prognostics-2006",
+      "message": "论文缺少非阻断元数据 abstract: pub-qiu-wavelet-bearing-prognostics-2006",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-gebraeel-vibration-rul-2004",
+      "message": "论文缺少非阻断元数据 abstract: pub-gebraeel-vibration-rul-2004",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-generalized-health-indicator-2021",
+      "message": "论文缺少非阻断元数据 abstract: pub-generalized-health-indicator-2021",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-willsky-failure-detection-survey-1976",
+      "message": "论文缺少非阻断元数据 abstract: pub-willsky-failure-detection-survey-1976",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-zhao-dl-diagnosis-benchmark-2020",
+      "message": "论文缺少非阻断元数据 abstract: pub-zhao-dl-diagnosis-benchmark-2020",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-shao-deep-transfer-diagnosis-2019",
+      "message": "论文缺少非阻断元数据 abstract: pub-shao-deep-transfer-diagnosis-2019",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-lei-ml-diagnosis-roadmap-2020",
+      "message": "论文缺少非阻断元数据 abstract: pub-lei-ml-diagnosis-roadmap-2020",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-si-rul-statistical-review-2011",
+      "message": "论文缺少非阻断元数据 abstract: pub-si-rul-statistical-review-2011",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-vannoortwijk-gamma-maintenance-2009",
+      "message": "论文缺少非阻断元数据 abstract: pub-vannoortwijk-gamma-maintenance-2009",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-singleton-ekf-rul-2015",
+      "message": "论文缺少非阻断元数据 abstract: pub-singleton-ekf-rul-2015",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-orchard-particle-filter-prognosis-2009",
+      "message": "论文缺少非阻断元数据 abstract: pub-orchard-particle-filter-prognosis-2009",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-zheng-lstm-rul-2017",
+      "message": "论文缺少非阻断元数据 abstract: pub-zheng-lstm-rul-2017",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-li-deep-cnn-rul-2018",
+      "message": "论文缺少非阻断元数据 abstract: pub-li-deep-cnn-rul-2018",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-si-nonlinear-diffusion-rul-2012",
+      "message": "论文缺少非阻断元数据 abstract: pub-si-nonlinear-diffusion-rul-2012",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-mccall-maintenance-survey-1965",
+      "message": "论文缺少非阻断元数据 abstract: pub-mccall-maintenance-survey-1965",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-cho-parlar-multiunit-maintenance-1991",
+      "message": "论文缺少非阻断元数据 abstract: pub-cho-parlar-multiunit-maintenance-1991",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-alaswad-xiang-cbm-review-2017",
+      "message": "论文缺少非阻断元数据 abstract: pub-alaswad-xiang-cbm-review-2017",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-dejonge-scarf-maintenance-review-2020",
+      "message": "论文缺少非阻断元数据 abstract: pub-dejonge-scarf-maintenance-review-2020",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-wen-cnn-fault-diagnosis-2018",
+      "message": "论文缺少非阻断元数据 abstract: pub-wen-cnn-fault-diagnosis-2018",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-brucker-schlie-multipurpose-1990",
+      "message": "论文缺少非阻断元数据 abstract: pub-brucker-schlie-multipurpose-1990",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-wagner-machine-scheduling-ilp-1959",
+      "message": "论文缺少非阻断元数据 abstract: pub-wagner-machine-scheduling-ilp-1959",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-baptiste-lepape-constraint-decomposition-2000",
+      "message": "论文缺少非阻断元数据 abstract: pub-baptiste-lepape-constraint-decomposition-2000",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-ku-beck-mip-jobshop-2016",
+      "message": "论文缺少非阻断元数据 abstract: pub-ku-beck-mip-jobshop-2016",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-desaulniers-agv-exact-2003",
+      "message": "论文缺少非阻断元数据 abstract: pub-desaulniers-agv-exact-2003",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-correa-agv-hybrid-2007",
+      "message": "论文缺少非阻断元数据 abstract: pub-correa-agv-hybrid-2007",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-vieira-rescheduling-framework-2003",
+      "message": "论文缺少非阻断元数据 abstract: pub-vieira-rescheduling-framework-2003",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-aytug-uncertain-production-schedules-2003",
+      "message": "论文缺少非阻断元数据 abstract: pub-aytug-uncertain-production-schedules-2003",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-ouelhadj-dynamic-scheduling-survey-2008",
+      "message": "论文缺少非阻断元数据 abstract: pub-ouelhadj-dynamic-scheduling-survey-2008",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-roser-nakano-bottleneck-comparison-2015",
+      "message": "论文缺少非阻断元数据 abstract: pub-roser-nakano-bottleneck-comparison-2015",
+      "severity": "WARNING"
+    },
+    {
+      "code": "PAPER_MISSING_OPTIONAL_META",
+      "detail": {
+        "field": "abstract"
+      },
+      "location": "js/papers.js#pub-luo-dynamic-fjsp-drl-2020",
+      "message": "论文缺少非阻断元数据 abstract: pub-luo-dynamic-fjsp-drl-2020",
+      "severity": "WARNING"
+    },
+    {
       "code": "GRAPH_ISOLATED_NODES",
       "location": "data/content-links.json",
       "message": "图谱存在 147 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）",
@@ -510,7 +1159,7 @@
     {
       "code": "MANUAL_BUDGET_REVIEW",
       "location": "manual",
-      "message": "首屏 JS 预算 640,000 B，当前剩余 401 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
+      "message": "首屏 JS 预算 640,000 B，当前剩余 72804 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
       "severity": "MANUAL_REVIEW"
     },
     {
@@ -527,6 +1176,6 @@
     "blockers": 0,
     "manualReviews": 4,
     "status": "PASS",
-    "warnings": 42
+    "warnings": 113
   }
 }

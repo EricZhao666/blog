@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从订单池、有限产能排程到派工与执行反馈，拆解生产调度系统的分层职责、时间尺度、数据契约与故障回退，并说明静态排程与动态调度的边界。">
+  <title>智能制造生产调度系统架构：从订单到设备执行的闭环 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-production-scheduling-system-architecture.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="智能制造生产调度系统架构：从订单到设备执行的闭环 · Eric's Notebook">
+  <meta property="og:description" content="从订单池、有限产能排程到派工与执行反馈，拆解生产调度系统的分层职责、时间尺度、数据契约与故障回退，并说明静态排程与动态调度的边界。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-production-scheduling-system-architecture.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="智能制造生产调度系统架构：从订单到设备执行的闭环 · Eric's Notebook">
+  <meta name="twitter:description" content="从订单池、有限产能排程到派工与执行反馈，拆解生产调度系统的分层职责、时间尺度、数据契约与故障回退，并说明静态排程与动态调度的边界。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"智能制造生产调度系统架构：从订单到设备执行的闭环","description":"从订单池、有限产能排程到派工与执行反馈，拆解生产调度系统的分层职责、时间尺度、数据契约与故障回退，并说明静态排程与动态调度的边界。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"生产调度, 系统架构, APS, MES, 动态调度, 智能制造","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-production-scheduling-system-architecture.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">智能制造生产调度系统架构：从订单到设备执行的闭环</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 10 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E8%B0%83%E5%BA%A6">生产调度</a><a class="tag" href="../#/tags/%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">系统架构</a><a class="tag" href="../#/tags/APS">APS</a><a class="tag" href="../#/tags/MES">MES</a><a class="tag" href="../#/tags/%E5%8A%A8%E6%80%81%E8%B0%83%E5%BA%A6">动态调度</a><a class="tag" href="../#/tags/%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0">智能制造</a></div>
+        </div>
+        <p class="course-notes-summary">从订单池、有限产能排程到派工与执行反馈，拆解生产调度系统的分层职责、时间尺度、数据契约与故障回退，并说明静态排程与动态调度的边界。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>很多“智能调度”项目最后退化成一个 Excel 宏：计划员导入订单，脚本算出一张甘特图，再打印出来发到群里；现场设备状态、物料到位时间和车辆占用并没有进入下一轮决策。问题不在优化算法不够先进，而在调度系统缺少分层职责、时间尺度与数据契约。本文给出面向制造现场的生产调度系统架构，明确计划、排程、派工与执行反馈的边界，并说明什么时候该用精确优化，什么时候该用实时启发式。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>生产调度系统至少要回答三个不同时间尺度的问题：</p>
+<ol>
+<li><strong>计划层（天—周）</strong>：接哪些订单、什么时候投料、主资源产能如何分配；</li>
+<li><strong>排程层（小时—班次）</strong>：在有限设备、模具、人员和物料条件下，给出可执行的工序顺序与开始时间；</li>
+<li><strong>派工与执行层（秒—分钟）</strong>：设备空出来或物料到达后，决定下一辆车、下一台设备执行哪个任务。</li>
+</ol>
+<p>典型适用场景包括多品种小批量金工车间、汽车零部件机加与装配线、3C 电子混线生产、带 AGV/RGV 搬运的柔性制造单元。它们的共同点是：设备异构、工序存在先后约束、共享资源互斥、缓冲区有限，而且订单、设备故障与运输时间会持续扰动计划。</p>
+<p>不适用于本架构的情况也需要先说出来：单件定制且工艺路线完全不确定的项目型生产，需要先解决工艺规划而不是调度；设备没有联网、状态靠人工口述的现场，先补数据采集与工单闭环；如果只追求“算法演示”，把求解器输出的甘特图当现场指令，则可能掩盖大量不可执行约束。</p>
+<p>本文讨论系统架构与职责边界；JSSP/FJSP 数学建模、MILP、CP-SAT、实时启发式、AGV 协同和滚动重调度分别在本系列后续专题展开。与既有概览文章 <a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与资源分配</a> 相比，本文重点放在系统分层、接口契约与失败回退。</p>
+<h2>2. 分层架构与时间尺度</h2>
+<p>推荐把调度系统拆成五层，并规定每层的输入、输出与最迟响应时间：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>决策对象</th>
+<th>典型周期</th>
+<th>核心输出</th>
+<th>主要失败模式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>订单与需求层</td>
+<td>订单优先级、交期、数量</td>
+<td>天/周</td>
+<td>可承诺订单与需求窗口</td>
+<td>销售承诺脱离产能、插单无记录</td>
+</tr>
+<tr>
+<td>有限产能排程层</td>
+<td>工序开工时间、设备分配</td>
+<td>小时/班次</td>
+<td>基准排程与交期风险</td>
+<td>无限产能假设、忽略换型与运输</td>
+</tr>
+<tr>
+<td>滚动重调度层</td>
+<td>窗口内任务重排、冻结任务</td>
+<td>分钟/事件</td>
+<td>新派工序列与变更清单</td>
+<td>取消已执行动作、计划抖动</td>
+</tr>
+<tr>
+<td>现场派工执行层</td>
+<td>车辆/设备下一任务选择</td>
+<td>秒/分钟</td>
+<td>可执行派工指令</td>
+<td>约束检查缺失、死锁与饥饿</td>
+</tr>
+<tr>
+<td>执行反馈层</td>
+<td>完工、异常、物料与质量事件</td>
+<td>秒</td>
+<td>状态更新与偏差事件</td>
+<td>重复结算、时间戳漂移、反馈延迟</td>
+</tr>
+</tbody></table></div>
+<p>层与层之间要用明确的数据契约连接，而不是共享一张随时被覆盖的 Excel 表：</p>
+<ul>
+<li><strong>任务身份</strong>：订单、批次、工序、搬运任务使用稳定 ID，状态只能沿 <code>PENDING → ASSIGNED → EXECUTING → COMPLETED/CANCELLED</code> 迁移；</li>
+<li><strong>资源身份与能力</strong>：设备型号、可用工位、加工时间分布、模具/载具兼容性、车辆载具容量与速度；</li>
+<li><strong>时间契约</strong>：计划时间、最早可开工时间、冻结截止时间、实际开始/结束时间分别记录，不能用同一个字段混用；</li>
+<li><strong>事件语义</strong>：设备故障、物料到达、车辆到达、完工事件带来源时间戳与幂等键，接收端必须能拒绝重复消息；</li>
+<li><strong>决策记录</strong>：每次排程或派工记录使用的输入快照、策略/求解器版本、目标权重、求解状态与回退原因。</li>
+</ul>
+<p>没有这些契约，所谓“在线重调度”就只是用最新一行数据重跑脚本，既无法复现，也无法判断计划为何变化。</p>
+<h2>3. 调度对象的数学模型骨架</h2>
+<p>无论采用规则还是求解器，现场调度问题可以用同一个骨架表达。设工序集合为 <code>O</code>，工序 <code>i</code> 的开工时间为 <code>S_i</code>，加工时间为 <code>p_i</code>，完工时间为 <code>C_i=S_i+p_i</code>，交期为 <code>d_i</code>。基本约束包括：</p>
+<ul>
+<li>工序先后：同一工件的相邻工序 <code>i &lt; j</code> 满足 <code>S_j &gt;= C_i + tau_ij</code>，其中 <code>tau_ij</code> 为工序间搬运或等待时间；</li>
+<li>资源互斥：同一设备 <code>m</code> 上任意两道不同工序 <code>i,j</code> 不能重叠，即 <code>S_j &gt;= C_i</code> 或 <code>S_i &gt;= C_j</code>；</li>
+<li>设备分配（柔性作业车间）：每道工序只能选择一个可行设备，且所选设备的能力与工序匹配；</li>
+<li>时间窗与冻结：已开始执行的工序或运输任务不可被重调度取消，其开始时间与车辆分配作为固定区间进入下一轮优化。</li>
+</ul>
+<p>目标函数通常不是单一的。常见目标包括最大完工时间 <code>C_max=max_i C_i</code>、总延迟 <code>sum_i max(0,C_i-d_i)</code>、换型次数、在制品库存与计划变更成本。工程上可用加权和或分层目标表达：</p>
+<p><code>minimize w1 * Cmax + w2 * sum(Tardiness) + w3 * ChangeCost + w4 * WIP</code></p>
+<p>但权重不是“调参魔法”：权重改变会改变策略行为，必须冻结在实验配置中并报告敏感性。更关键的是，设备利用率最大化并不等于生产效率最大化。若瓶颈前堆满在制品、瓶颈后频繁缺料，非瓶颈设备的高利用率只会制造库存和阻塞；第 10 篇会专门讨论瓶颈识别。</p>
+<h2>4. 静态排程、动态调度与执行反馈</h2>
+<p>静态排程假设所有加工时间、到达时间和资源可用性已知且不变，一次求出整个班次的计划。它适合作为基准计划，但不能直接当作现场控制器。动态调度至少要处理三类扰动：</p>
+<ol>
+<li><strong>资源扰动</strong>：设备故障、降级、操作员缺勤、共享堆垛机或车辆短时不可用；</li>
+<li><strong>需求扰动</strong>：插单、取消、交期变更、工艺路线调整；</li>
+<li><strong>物流扰动</strong>：运输时间波动、缓冲区满、载具不足或回收不及时。</li>
+</ol>
+<p>常见机制是“周期触发 + 事件触发”的滚动时域：每 <code>H</code> 分钟或用事件（设备故障、缺料、任务完成）触发一次重调度，只优化未来窗口 <code>[t, t+L]</code>，冻结已经开始的物理动作，只对尚未执行的分配做调整。重调度输出两份东西：新的可执行派工序列，以及相对上一版计划的变更清单。变更成本要计入目标或至少被监控，否则现场会出现“计划每五分钟变一次、班组不再相信系统”的稳定性灾难。</p>
+<p>执行反馈必须闭环回到调度状态，而不是只写日志。例如设备上报 <code>JOB_COMPLETE</code> 时，系统要完成幂等结算、扣减在制品并触发下一次派工；物料未到达时，设备不得开始加工；车辆任务完成后才能释放载具并允许下一任务分配。第 9 篇会把离散事件仿真中的事件排序与防重复结算规则展开。</p>
+<h2>5. 算法选型：精确优化与实时启发式并存</h2>
+<p>一个可落地的架构通常同时保留两层算法：</p>
+<ul>
+<li><strong>离线/准在线优化层</strong>：用 MILP 或 CP-SAT 在秒级到分钟级预算内求解有限规模子问题，用于班组排程或滚动窗口优化；求解器返回 <code>OPTIMAL</code> 只表示在给定模型、候选集合与时间预算内找到并证明了最优，返回 <code>FEASIBLE</code> 只表示可行，不能写成“已证明全局最优”；</li>
+<li><strong>在线安全派工层</strong>：用 FIFO、SPT、EDD、缺料风险优先或动态复合优先级在毫秒级完成派工，并设置硬约束过滤与回退策略。优化器超时、无可行解、输入数据过期或求解结果违反物理约束时，必须自动回退到确定性规则，记录回退次数与原因。</li>
+</ul>
+<p>求解器与物理系统之间还需要“可行性闸门”：任何候选派工在下发前都要检查车辆是否空闲且可用、载荷是否超限、任务是否仍为待执行、目标缓冲区是否有预留容量、共享资源是否互斥、物料是否已经到达。数学模型的约束写漏了，求解器仍会“最优”地输出物理上不可能执行的计划；因此模型约束与执行前检查必须双层防守。</p>
+<h2>6. 可复现的工程骨架（伪代码）</h2>
+<pre><code class="language-python">def scheduling_cycle(now, state, horizon, budget_ms):
+    snapshot = state.freeze_snapshot(now)          # 输入快照，保证可复现
+    frozen = snapshot.inflight_tasks(now)          # 已开始执行，禁止取消
+    pending = snapshot.pending_tasks(now)
+
+    candidate = optimizer.solve(
+        pending=pending, frozen=frozen,
+        horizon=horizon, time_limit_ms=budget_ms,
+    )  # 返回 status: OPTIMAL / FEASIBLE / TIMEOUT / INFEASIBLE
+    if candidate.status in ("TIMEOUT", "INFEASIBLE") or not candidate.actions:
+        actions = heuristic.dispatch(snapshot, pending, rule="stockout_risk")
+        fallback_reason = candidate.status
+    else:
+        actions = candidate.actions
+        fallback_reason = None
+
+    safe_actions = [a for a in actions if physical_gate_ok(snapshot, a)]
+    record_decision(now, snapshot.digest, candidate.status, fallback_reason, safe_actions)
+    return safe_actions
+</code></pre>
+<p>这段骨架的重点不是某个求解器，而是四个契约：输入快照、冻结区间、状态判定与物理闸门。没有这四样，算法结果无法复现，也无法审计。</p>
+<h2>7. 典型工程案例：多设备协同生产物流</h2>
+<p>本系列综合案例构造了一个纯合成的生产物流系统：4 台异构生产设备、2 台运输车辆、1 个共享仓库堆垛机、有限实体载具池、有限设备缓冲区，叠加设备故障、运输时间波动、堆垛机能力下降、车辆短时不可用和需求变化。四类策略共享同一个离散事件执行器、同一组外生事件轨迹和同一套指标定义：</p>
+<ul>
+<li>A：FIFO 基准；</li>
+<li>B：最短预计缺料时间优先；</li>
+<li>C：综合缺料风险、距离、资源竞争与等待时间的动态优先级；</li>
+<li>D：滚动时域约束优化，超时或无可行解时回退到 C。</li>
+</ul>
+<p>在 7 类场景 × 5 个固定种子、共 140 次运行中，所有策略的物理约束违规均为 0。结果显示，复杂优化并非在每个场景都最好：在正常、高负荷、车辆故障和需求变化场景中 D 的完成产量较高；在运输波动与堆垛机降级场景中 B/C 与 D 接近甚至更好；在缓冲区和载具紧张的 S7 场景中，A 的完成产量反而最高，D 比 A 低约 6.42%。这些数字只来自合成仿真，不是工厂现场收益；它们说明调度系统必须保留“简单规则回退”和“按场景验收”，而不能预设复杂算法全面胜出。完整协议、约束与指标见 <a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a>。</p>
+<h2>8. 常见工程错误与验收清单</h2>
+<ol>
+<li><strong>把静态排程结果直接下发设备</strong>：设备故障、物料未到或车辆占用时，计划立即失效；</li>
+<li><strong>求解器输出不做物理可行性检查</strong>：模型漏掉缓冲区预留、载荷或共享资源互斥，导致不可执行指令；</li>
+<li><strong>把 FEASIBLE 写成全局最优</strong>：没有最优性证明，也没有说明模型边界；</li>
+<li><strong>为追求利用率最大化而堆高在制品</strong>：局部设备利用率上升，系统吞吐与交期可能恶化；</li>
+<li><strong>重调度取消已执行的搬运或加工</strong>：物理动作不可撤销，必须冻结并进入下一轮优化；</li>
+<li><strong>用条件平均掩盖未完成任务</strong>：只统计已完成任务的等待时间会天然好看，必须同时报告全部任务平均、未完成数和分母；</li>
+<li><strong>把仿真验证当作现场验证</strong>：仿真通过只证明模型内部自洽，现场部署前还要做数据标定、影子运行与人工确认。</li>
+</ol>
+<p>上线前至少检查：输入快照是否可复现；冻结任务是否被保留；求解状态与回退是否记录；物理约束是否零违规；指标口径是否在实验前冻结；不利场景是否如实报告；异常时是否能退回确定性规则并保持安全。</p>
+<h2>9. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-qiu-agv-scheduling-survey-2002">Qiu 等，2002：AGV 调度与路径算法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-vieira-rescheduling-framework-2003">Vieira 等，2003：制造系统重调度框架</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-aytug-uncertain-production-schedules-2003">Aytuğ 等，2003：不确定环境下的生产计划执行综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ouelhadj-dynamic-scheduling-survey-2008">Ouelhadj 与 Petrović，2008：制造系统动态调度综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-dacol-teppan-industrial-cp-2022">Da Col 与 Teppan，2022：工业规模作业车间约束规划</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与资源分配（基础概览）</a></li>
+<li><a href="../posts/smart-production-line.html" class="wikilink" data-wikilink="post:smart-production-line">从传统产线到智能产线</a></li>
+<li><a href="../posts/industrial-ai-closed-loop-process-optimization.html" class="wikilink" data-wikilink="post:industrial-ai-closed-loop-process-optimization">工业 AI 闭环过程优化</a></li>
+<li><a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a></li>
+<li>关联 R7/R8：<a href="../posts/long-term-autonomous-industrial-control-architecture.html" class="wikilink" data-wikilink="post:long-term-autonomous-industrial-control-architecture">长期自主工业控制系统架构</a>、<a href="../posts/industrial-equipment-health-management-architecture.html" class="wikilink" data-wikilink="post:industrial-equipment-health-management-architecture">工业设备健康管理系统架构</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="finite-buffer-production-logistics-optimization.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">有限缓冲区与生产物流优化：阻塞、饥饿与在制品控制</span></a>
+      <a class="post-nav-item post-nav-next" href="job-shop-flexible-job-shop-modeling.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">车间生产调度建模：JSSP 与 FJSP 的变量、约束与目标</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-production-scheduling-system-architecture">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

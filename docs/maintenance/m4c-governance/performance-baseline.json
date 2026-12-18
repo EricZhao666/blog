@@ -233,7 +233,7 @@
       "cssRequestCount": 2,
       "files": [
         {
-          "bytes": 44648,
+          "bytes": 67525,
           "path": "js/data.js"
         },
         {
@@ -245,7 +245,7 @@
           "path": "js/knowledge.js"
         },
         {
-          "bytes": 514657,
+          "bytes": 419377,
           "path": "js/app.js"
         },
         {
@@ -257,45 +257,45 @@
           "path": "vendor/atom-one-light.min.css"
         }
       ],
-      "htmlBytes": 8792,
+      "htmlBytes": 8844,
       "jsBudgetBytes": 640000,
-      "jsBytes": 639599,
-      "jsHeadroomBytes": 401,
+      "jsBytes": 567196,
+      "jsHeadroomBytes": 72804,
       "jsRequestCount": 4,
-      "localBytes": 855745,
+      "localBytes": 783394,
       "localRequestCount": 7
     },
     "graph": {
-      "bytes": 430349,
-      "explicitEdges": 827,
+      "bytes": 630956,
+      "explicitEdges": 1195,
       "isolated": 147,
-      "nodes": 447,
-      "seriesEdges": 380
+      "nodes": 573,
+      "seriesEdges": 578
     },
-    "searchIndexBytes": 622371,
+    "searchIndexBytes": 1005104,
     "staticPages": {
-      "bytes": 1596055,
-      "count": 90,
-      "registered": 90
+      "bytes": 2403210,
+      "count": 126,
+      "registered": 126
     },
     "sw": {
-      "assetDigest": "cca32c456912aa3c362777fc5f6ddf39618d4e92f7bc5c00d5eb74c512b138e5",
-      "cacheVersion": "2026-12-17-1",
+      "assetDigest": "c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23",
+      "cacheVersion": "2026-12-18-1",
       "lists": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 877873,
+          "bytes": 805470,
           "count": 7
         },
         "OPTIONAL_ASSETS": {
-          "bytes": 1523079,
-          "count": 30
+          "bytes": 1900489,
+          "count": 31
         },
         "OPTIONAL_CORE": {
-          "bytes": 77868,
+          "bytes": 81683,
           "count": 7
         },
         "REQUIRED_ASSETS": {
-          "bytes": 951234,
+          "bytes": 878883,
           "count": 8
         }
       }

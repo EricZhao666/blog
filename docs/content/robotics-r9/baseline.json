@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "phase": "Content-R9",
+  "recordedAt": "2026-12-18",
+  "posts": 126,
+  "papers": 302,
+  "materials": 74,
+  "courses": 45,
+  "graphNodes": 573,
+  "graphExplicitEdges": 1195,
+  "graphSeriesEdges": 578,
+  "graphIsolated": 147,
+  "staticPages": 126,
+  "sitemap": 143,
+  "searchEvalCases": 58,
+  "r7SearchEvalCases": 12,
+  "r8SearchEvalCases": 12,
+  "r9SearchEvalCases": 12,
+  "postIdsSha256": "70deae344b87e709f8b0235300d36ae34d59b758fbe946858df7c47b70d727b2",
+  "paperIdsSha256": "a972f7d7ef8c3ecf5bed26ea3c02db9d0f17067a486b34946c465479bfb9a0ba",
+  "idsDigest": "cac1e0e5c1f300d9c7a7953ad33243e3e9175d5928065f01947ca8719e9a202c",
+  "firstScreenJsBytes": 567196,
+  "firstScreenJsBudgetBytes": 640000,
+  "firstScreenJsHeadroomBytes": 72804,
+  "firstScreenCssBytes": 207354,
+  "firstScreenHtmlBytes": 8844,
+  "firstScreenAllCriticalBytes": 783394,
+  "firstScreenJsRequestCount": 4,
+  "firstScreenTotalRequestCount": 7,
+  "searchIndexBytes": 1005104,
+  "contentLinksBytes": 630956,
+  "swVersion": "2026-12-18-1",
+  "swAssetDigest": "c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23",
+  "swAssetCount": 46,
+  "swTotalBytes": 2861055,
+  "suites": 112,
+  "auditSummary": {
+    "areas": 10,
+    "blockers": 0,
+    "warnings": 113,
+    "manualReviews": 4,
+    "status": "PASS"
+  },
+  "newPosts": 12,
+  "newPapers": 30,
+  "drill": {
+    "verdict": "PASS",
+    "simulatedAdditions": {
+      "newPaperCategory": "内容治理演练",
+      "newTags": [
+        "内容治理演练",
+        "Content-R7"
+      ],
+      "papers": 30,
+      "posts": 12,
+      "routeAssociations": 12
+    },
+    "delta": {
+      "graphNodes": 42,
+      "papers": 30,
+      "posts": 12,
+      "sitemap": 12,
+      "staticPages": 12
+    },
+    "faultInjection": {
+      "allDetected": true,
+      "cases": [
+        {
+          "detected": true,
+          "expectedCodes": [
+            "CONTENT_DUPLICATE_ID"
+          ],
+          "index": 1,
+          "injection": {
+            "injected": "duplicate post id content-drill-post-01 in js/data.js",
+            "location": "js/data.js"
+          },
+          "key": "duplicate_id",
+          "label": "重复 ID",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 2,
+            "matched": true,
+            "matchedCodes": [
+              "CONTENT_DUPLICATE_ID"
+            ],
+            "matchedFindings": [
+              {
+                "code": "CONTENT_DUPLICATE_ID",
+                "location": "js/data.js[138]",
+                "message": "文章 id 重复: content-drill-post-01（首次出现在 index=126）",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "INTERNAL_LINK_INVALID"
+          ],
+          "index": 2,
+          "injection": {
+            "injected": "unresolved wikilink + markdown link",
+            "location": "post:content-drill-post-01"
+          },
+          "key": "invalid_internal_ref",
+          "label": "无效内部引用",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 7,
+            "matched": true,
+            "matchedCodes": [
+              "INTERNAL_LINK_INVALID"
+            ],
+            "matchedFindings": [
+              {
+                "code": "INTERNAL_LINK_INVALID",
+                "location": "post:content-drill-post-01",
+                "message": "内部链接/引用目标无效（unresolved-target）: #/post/missing-target-xyz",
+                "severity": "BLOCKER"
+              },
+              {
+                "code": "INTERNAL_LINK_INVALID",
+                "location": "post:content-drill-post-01",
+                "message": "内部链接/引用目标无效（unresolved-target）: [[post:content-drill-missing-target]]",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "POST_MISSING_BODY"
+          ],
+          "index": 3,
+          "injection": {
+            "injected": "delete body file",
+            "location": "data/posts/content-drill-post-05.md"
+          },
+          "key": "missing_body",
+          "label": "缺失正文",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 2,
+            "matched": true,
+            "matchedCodes": [
+              "POST_MISSING_BODY"
+            ],
+            "matchedFindings": [
+              {
+                "code": "POST_MISSING_BODY",
+                "location": "data/posts/content-drill-post-05.md",
+                "message": "文章元数据存在但缺少正文文件: data/posts/content-drill-post-05.md",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "PAPER_DUPLICATE_IDENTIFIER"
+          ],
+          "index": 4,
+          "injection": {
+            "injected": "duplicate paper title/title-key (pub-drill-paper-01 / 02)",
+            "location": "js/papers.js"
+          },
+          "key": "duplicate_paper",
+          "label": "重复论文",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 5,
+            "matched": true,
+            "matchedCodes": [
+              "PAPER_DUPLICATE_IDENTIFIER"
+            ],
+            "matchedFindings": [
+              {
+                "code": "PAPER_DUPLICATE_IDENTIFIER",
+                "location": "js/papers.js",
+                "message": "论文标识重复 title:contentr7演练论文01治理契约与确定性构建: pub-drill-paper-01, pub-drill-paper-02",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "ROUTE_INVALID_TARGET"
+          ],
+          "index": 5,
+          "injection": {
+            "injected": "route articleIds + 'route-missing-target-xyz'",
+            "location": "js/tech-navigation.js#fundamentals"
+          },
+          "key": "invalid_route_target",
+          "label": "无效学习路线目标",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 2,
+            "matched": true,
+            "matchedCodes": [
+              "ROUTE_INVALID_TARGET"
+            ],
+            "matchedFindings": [
+              {
+                "code": "ROUTE_INVALID_TARGET",
+                "location": "js/tech-navigation.js#fundamentals/空间描述与运动学.articleIds",
+                "message": "学习路线引用了不存在的文章 id: route-missing-target-xyz（空间描述与运动学.articleIds）",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "STATIC_PAGE_MISSING"
+          ],
+          "index": 6,
+          "injection": {
+            "injected": "delete static post page",
+            "location": "posts/content-drill-post-03.html"
+          },
+          "key": "static_page_missing",
+          "label": "静态页面遗漏",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 1,
+            "matched": true,
+            "matchedCodes": [
+              "STATIC_PAGE_MISSING"
+            ],
+            "matchedFindings": [
+              {
+                "code": "STATIC_PAGE_MISSING",
+                "location": "posts/content-drill-post-03.html",
+                "message": "缺少静态页文件: posts/content-drill-post-03.html",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "SITEMAP_MISMATCH"
+          ],
+          "index": 7,
+          "injection": {
+            "injected": "remove sitemap url entry",
+            "location": "sitemap.xml",
+            "removed": "content-drill-post-12"
+          },
+          "key": "sitemap_inconsistent",
+          "label": "sitemap 不一致",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 1,
+            "matched": true,
+            "matchedCodes": [
+              "SITEMAP_MISMATCH"
+            ],
+            "matchedFindings": [
+              {
+                "code": "SITEMAP_MISMATCH",
+                "location": "sitemap.xml",
+                "message": "sitemap 缺少 1 条（期望 155 / 实际 154）: ['https://ericzhao666.github.io/blog/posts/content-drill-post-12.html']",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "SW_VERSION_MISMATCH"
+          ],
+          "index": 8,
+          "injection": {
+            "injected": "sw.js CACHE_VERSION '2026-12-17-9' (baseline remains '2026-12-18-2')",
+            "location": "sw.js"
+          },
+          "key": "sw_version_mismatch",
+          "label": "SW 版本不一致",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 1,
+            "matched": true,
+            "matchedCodes": [
+              "SW_VERSION_MISMATCH"
+            ],
+            "matchedFindings": [
+              {
+                "code": "SW_VERSION_MISMATCH",
+                "location": "sw.js",
+                "message": "CACHE_VERSION 与基线不一致: sw.js='2026-12-17-9'，基线='2026-12-18-2'",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "FIXTURE_CONTAMINATION"
+          ],
+          "index": 9,
+          "injection": {
+            "injected": "add key 'syn-post-0001' to search-index",
+            "location": "data/search-index.json"
+          },
+          "key": "fixture_contamination",
+          "label": "合成数据污染正式产物",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 2,
+            "matched": true,
+            "matchedCodes": [
+              "FIXTURE_CONTAMINATION"
+            ],
+            "matchedFindings": [
+              {
+                "code": "FIXTURE_CONTAMINATION",
+                "location": "data/search-index.json:1",
+                "message": "正式产物中发现测试 fixture 标记 'syn-post-': 分析实验室](#/lab/spc-analysis)。\",\"syn-post-0001\":\"# 合成压力测试：隔离演练污染样本\",\"urdf-xacro-srd",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        },
+        {
+          "detected": true,
+          "expectedCodes": [
+            "RESOURCE_BUDGET_EXCEEDED"
+          ],
+          "index": 10,
+          "injection": {
+            "afterJsBytes": 651042,
+            "beforeJsBytes": 572524,
+            "deltaBytes": 78518,
+            "findingMessage": "首屏 JS 651042 B 超出预算 640000 B（超出 11042 B）；脚本: js/data.js=72853, js/user-posts.js=205, js/knowledge.js=80089, js/app.js=419377, js/drill-bloat-extra.js=78518",
+            "injected": "add oversized eager script js/drill-bloat-extra.js to index.html",
+            "location": "index.html",
+            "overBytesAfter": 11042,
+            "overBytesBefore": -67476
+          },
+          "key": "budget_overrun",
+          "label": "首屏资源预算超限",
+          "result": {
+            "auditStatus": "FAIL",
+            "blockers": 2,
+            "matched": true,
+            "matchedCodes": [
+              "RESOURCE_BUDGET_EXCEEDED"
+            ],
+            "matchedFindings": [
+              {
+                "code": "RESOURCE_BUDGET_EXCEEDED",
+                "location": "index.html",
+                "message": "首屏 JS 651042 B 超出预算 640000 B（超出 11042 B）；脚本: js/data.js=72853, js/user-posts.js=205, js/knowledge.js=80089, js/app.js=419377, js/drill-bloat-extra.js=78518",
+                "severity": "BLOCKER"
+              }
+            ]
+          }
+        }
+      ],
+      "detected": 10,
+      "total": 10
+    },
+    "formalContentUnchanged": true
+  },
+  "notes": [
+    "Content-R9 正式基线：126 文章 / 302 论文 / 573 图谱节点 / 126 静态文章页 / 143 sitemap / 58 条冻结搜索评测 + 12 条 R7 + 12 条 R8 + 12 条 R9 领域评测。",
+    "首屏 JS 567,196 B / 预算 640,000 B / 剩余 72,804 B；js/data.js 67,525 + js/user-posts.js 205 + js/knowledge.js 80,089 + js/app.js 419,377。",
+    "Content-R9 生产静态资源（js/data.js、js/papers.js、js/post-slugs.js、js/tech-navigation.js、js/search-discovery.js、sw.js 等）发生变化，SW CACHE_VERSION 从 2026-12-17-5 递增为 2026-12-18-1。",
+    "图谱显式边 1195（+116）、系列边 578（+66）、孤立节点保持 147；新增 11 篇论文无可用摘要以 WARNING 记录，未编造摘要。",
+    "旧 M4C / M4CR / Content-R7 / Content-R8 基线文件作为历史证据保留，不随 Content-R9 改写。"
+  ]
+}

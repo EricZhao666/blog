@@ -4,7 +4,7 @@
  * 职责边界（不新建第二份内容数据库）：
  *   1. 受控别名表：只收录机器人 / 具身智能 / 工业自动化场景里"同一概念的不同写法"，
  *      用于补召回（ROS2 ↔ ROS 2、MPC ↔ 模型预测控制、离线强化学习 ↔ IQL/CQL …）。
- *   2. 技术入口索引：从 TechNavigation 运行时模型（R1–R8 核心系列 + 扩展系列 + 三条路线）
+ *   2. 技术入口索引：从 TechNavigation 运行时模型（R1–R9 核心系列 + 扩展系列 + 三条路线）
  *      与各路由元数据（/lab/* 标题与描述）派生只读条目，条目链接即页面真实路由。
  *      内容增删后模型随之变化，因此不会留下失效入口。
  *
@@ -66,13 +66,28 @@
     { id: 'anomaly-detection', terms: ['anomaly detection', '异常检测'] },
     { id: 'degradation-model', terms: ['退化建模', '退化模型', 'degradation model', 'degradation modeling'] },
     { id: 'rul', terms: ['rul', 'remaining useful life', '剩余使用寿命', '剩余寿命'] },
-    { id: 'maintenance-decision', terms: ['维护决策', '维护优化', 'maintenance decision', 'maintenance optimization'] }
+    { id: 'maintenance-decision', terms: ['维护决策', '维护优化', 'maintenance decision', 'maintenance optimization'] },
+    { id: 'production-scheduling', terms: ['生产调度', 'production scheduling', 'manufacturing scheduling'] },
+    { id: 'jssp', terms: ['jssp', 'job shop scheduling problem', 'job-shop scheduling problem', '作业车间调度'] },
+    { id: 'fjsp', terms: ['fjsp', 'flexible job shop scheduling problem', 'flexible job-shop scheduling problem', '柔性作业车间调度'] },
+    { id: 'milp', terms: ['milp', 'mixed integer linear programming', 'mixed-integer linear programming', '混合整数线性规划', '混合整数规划'] },
+    { id: 'cp-sat', terms: ['cp-sat', 'cpsat', 'constraint programming', '约束规划', '约束规划求解'] },
+    { id: 'rolling-horizon', terms: ['滚动时域', '滚动时域优化', 'rolling horizon', 'rolling-horizon'] },
+    { id: 'rescheduling', terms: ['动态重调度', '重调度', 'dynamic rescheduling', 'rescheduling'] },
+    { id: 'discrete-event-simulation', terms: ['离散事件仿真', 'discrete event simulation', 'discrete-event simulation'] },
+    { id: 'digital-twin', terms: ['数字孪生', 'digital twin', 'digital-twin'] },
+    { id: 'finite-buffer', terms: ['有限缓冲区', '有限缓冲', 'finite buffer', 'finite-buffer', 'limited buffer'] },
+    { id: 'bottleneck', terms: ['生产瓶颈', '瓶颈识别', 'bottleneck', 'bottleneck detection'] },
+    { id: 'multi-vehicle', terms: ['多车协同', 'multi-vehicle', 'multi vehicle', 'multi-vehicle coordination'] },
+    { id: 'dispatching-rule', terms: ['派工规则', '启发式调度', 'dispatching rule', 'dispatch rule', 'heuristic scheduling'] }
   ];
 
   // 相关概念：只用于“补充召回”（低权重、不得冒充标题命中），不参与整串等价扩展。
   // 典型：AGV↔RGV 是两种不同的物流装备；IQL↔CQL 是两种不同的离线 RL 算法。
   const RELATED_PAIRS = [
     ['agv', 'rgv'],
+    ['rolling-horizon', 'rescheduling'],
+    ['jssp', 'fjsp'],
     ['offline-rl', 'iql'],
     ['offline-rl', 'cql'],
     ['iql', 'cql'],

@@ -55,10 +55,23 @@ def grab(text, name):
     i = text.index(key) + len(key)
     assert text[i] == '[', text[i:i + 20]
     depth = 0
+    in_string = False
+    escaped = False
     for j in range(i, len(text)):
-        if text[j] == '[':
+        ch = text[j]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == '\\':
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == '[':
             depth += 1
-        elif text[j] == ']':
+        elif ch == ']':
             depth -= 1
             if depth == 0:
                 return json.loads(text[i:j + 1])

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="用区间变量、NoOverlap 与 Cumulative 建模车间调度，讲清可行性传播、目标下界、时间预算、回退策略，以及 FEASIBLE 不等于全局最优。">
+  <title>CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/cp-sat-constraint-programming-scheduling.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script>
+    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算 · Eric's Notebook">
+  <meta property="og:description" content="用区间变量、NoOverlap 与 Cumulative 建模车间调度，讲清可行性传播、目标下界、时间预算、回退策略，以及 FEASIBLE 不等于全局最优。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/cp-sat-constraint-programming-scheduling.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算 · Eric's Notebook">
+  <meta name="twitter:description" content="用区间变量、NoOverlap 与 Cumulative 建模车间调度，讲清可行性传播、目标下界、时间预算、回退策略，以及 FEASIBLE 不等于全局最优。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算","description":"用区间变量、NoOverlap 与 Cumulative 建模车间调度，讲清可行性传播、目标下界、时间预算、回退策略，以及 FEASIBLE 不等于全局最优。","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"zh-CN","keywords":"生产调度, CP-SAT, 约束规划, OR-Tools, 求解器, 作业车间","articleSection":"工业智能调度与生产系统优化系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/cp-sat-constraint-programming-scheduling.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">CP-SAT 约束规划与工业调度：区间变量、累积约束与求解预算</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月18日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 工业智能调度与生产系统优化系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E7%94%9F%E4%BA%A7%E8%B0%83%E5%BA%A6">生产调度</a><a class="tag" href="../#/tags/CP-SAT">CP-SAT</a><a class="tag" href="../#/tags/%E7%BA%A6%E6%9D%9F%E8%A7%84%E5%88%92">约束规划</a><a class="tag" href="../#/tags/OR-Tools">OR-Tools</a><a class="tag" href="../#/tags/%E6%B1%82%E8%A7%A3%E5%99%A8">求解器</a><a class="tag" href="../#/tags/%E4%BD%9C%E4%B8%9A%E8%BD%A6%E9%97%B4">作业车间</a></div>
+        </div>
+        <p class="course-notes-summary">用区间变量、NoOverlap 与 Cumulative 建模车间调度，讲清可行性传播、目标下界、时间预算、回退策略，以及 FEASIBLE 不等于全局最优。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>车间调度里有大量“区间不能重叠”“某些工序必须由某类设备完成”“同一时刻最多几个操作员”这类逻辑约束。用混合整数规划写当然可以，但往往需要大常数和大量成对约束；约束规划（Constraint Programming，CP）用区间变量和全局约束直接表达这些结构，尤其适合工序排序、资源累积、时间窗与可选任务。Google OR-Tools 的 CP-SAT 是工业界常用的开源 CP-SAT 求解器之一。本文说明它适合什么问题、如何建模、怎样正确处理时间预算与求解状态，避免把 <code>FEASIBLE</code> 当作全局最优。</p>
+<h2>1. 工程问题与适用场景</h2>
+<p>CP-SAT 适合以下调度问题：</p>
+<ul>
+<li>作业车间/柔性作业车间的中等规模排程，特别是带复杂逻辑约束与时间窗；</li>
+<li>需要同时决定“做不做、何时做、用哪台设备、由谁做”的可选任务；</li>
+<li>带累积资源（人员、模具、AGV、功率）的调度；</li>
+<li>多目标分层或需要在短时间内返回可行解的场景；</li>
+<li>与规则引擎、滚动时域、仿真器耦合的在线/准在线决策。</li>
+</ul>
+<p>不适合把它当作万能实时控制器：求解时间随问题和模型波动，时间预算内可能只返回 <code>FEASIBLE</code> 或 <code>UNKNOWN</code>。现场派工仍应保留毫秒级安全回退规则。</p>
+<p>依赖与复现说明：示例使用 Python 与 <code>ortools</code> 的 CP-SAT 接口；安装方式通常为 <code>pip install ortools</code>。不同 OR-Tools 版本的 API 与默认搜索参数可能变化，复现时应固定版本并在报告中记录。本文示例是建模骨架，不声称特定版本的性能数字。</p>
+<h2>2. 核心变量与全局约束</h2>
+<p>CP-SAT 调度的三个基本构件：</p>
+<ol>
+<li><strong>区间变量</strong> <code>NewIntervalVar(start, size, end, name)</code>：表示一段不可中断的占用时间，满足 <code>end = start + size</code>；可选任务使用 <code>NewOptionalIntervalVar</code> 并配合布尔 presence 变量；</li>
+<li><strong><code>AddNoOverlap(intervals)</code></strong>：同一设备上的工序区间两两不重叠，直接对应设备互斥；</li>
+<li><strong><code>AddCumulative(intervals, demands, capacity)</code></strong>：同一时刻总需求不超过容量，对应人员、模具、缓冲位或功率等累积资源。</li>
+</ol>
+<p>工件工序先后用线性约束 <code>start[next] &gt;= end[prev]</code> 表达；释放时间用 <code>start &gt;= release</code>；交期用 <code>end &lt;= due</code> 或对延迟变量 <code>tardiness &gt;= end - due</code> 做目标。FJSP 的设备选择可用可选区间：每道工序在每个候选设备上建一个可选区间，并约束这些 presence 之和为 1；也可用整数分配变量加条件约束。</p>
+<h2>3. 可运行建模骨架（JSSP）</h2>
+<pre><code class="language-python">from ortools.sat.python import cp_model
+
+def solve_jssp(jobs, machines, time_limit_s=5.0, seed=0):
+    # jobs: list[list[(machine_idx, duration, release, due)]]
+    model = cp_model.CpModel()
+    horizon = sum(d for job in jobs for _, d, _, _ in job)
+    starts, ends, intervals_by_machine = {}, {}, {m: [] for m in range(machines)}
+    ends_all, tardy_vars = [], []
+
+    for j, job in enumerate(jobs):
+        prev_end = None
+        for k, (m, dur, rel, due) in enumerate(job):
+            s = model.NewIntVar(rel, horizon, f"s_{j}_{k}")
+            e = model.NewIntVar(rel + dur, horizon, f"e_{j}_{k}")
+            iv = model.NewIntervalVar(s, dur, e, f"iv_{j}_{k}")
+            starts[(j, k)], ends[(j, k)] = s, e
+            intervals_by_machine[m].append(iv)
+            if prev_end is not None:
+                model.Add(s &gt;= prev_end)
+            prev_end = e
+            ends_all.append(e)
+            tardy = model.NewIntVar(0, max(0, horizon - due), f"t_{j}_{k}")
+            model.Add(tardy &gt;= e - due)
+            tardy_vars.append(tardy)
+
+    for m, ivs in intervals_by_machine.items():
+        model.AddNoOverlap(ivs)
+
+    cmax = model.NewIntVar(0, horizon, "cmax")
+    model.AddMaxEquality(cmax, ends_all)
+    # 示例分层/加权目标：makespan 优先，其次总延迟
+    model.Minimize(cmax * (len(tardy_vars) + 1) + sum(tardy_vars))
+
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = time_limit_s
+    solver.parameters.num_search_workers = 1   # 单线程更利于确定性复现
+    solver.parameters.random_seed = seed
+    status = solver.Solve(model)
+
+    status_name = solver.StatusName(status)
+    if status_name not in ("OPTIMAL", "FEASIBLE"):
+        return {"status": status_name, "actions": [], "objective": None}
+
+    actions = []
+    for (j, k), s in starts.items():
+        actions.append({"job": j, "op": k, "start": solver.Value(s), "end": solver.Value(ends[(j, k)])})
+    return {
+        "status": status_name,
+        "objective": solver.ObjectiveValue(),
+        "bestBound": solver.BestObjectiveBound(),
+        "actions": sorted(actions, key=lambda a: (a["start"], a["job"], a["op"])),
+    }
+</code></pre>
+<p>这段代码只覆盖 JSSP 基本模型。加上 FJSP 时，为每道工序建立候选设备可选区间、加入 presence 和分配约束；加上人员/模具时，把对应区间传入 <code>AddCumulative</code>；加上冻结任务时，把已开始工序的 <code>start</code> 与 <code>end</code> 固定为已知区间，并禁止重分配。模型层面必须包含物理约束，不能只靠模型外的“看起来合理”。</p>
+<h2>4. 求解预算、状态与回退</h2>
+<p>CP-SAT 的求解状态必须原样进入结果记录：</p>
+<ul>
+<li><code>OPTIMAL</code>：在给定模型、时间预算与参数下证明当前目标最优；<code>BestObjectiveBound</code> 可用于检查下界，但要注意优化目标经过加权缩放；</li>
+<li><code>FEASIBLE</code>：找到可行解但未证明最优。只能写“可行排程”，不能写“全局最优”；</li>
+<li><code>INFEASIBLE</code>：模型约束不可满足，先检查是否时间窗冲突、冻结区间冲突、资源容量或数据错误，再回退；</li>
+<li><code>UNKNOWN</code>：时间预算内未找到可行解，可能是模型难或预算太短；</li>
+<li><code>MODEL_INVALID</code>：模型构造错误，必须修复而不是继续运行。</li>
+</ul>
+<p>时间预算要按现场周期设定。例如派工周期为 200 ms，就不能给求解器 5 秒预算；可以设 50–100 ms 并保留回退规则。生产排程若允许秒级，可设 1–5 秒并记录 <code>FEASIBLE/OPTIMAL</code> 比例。固定 <code>num_search_workers=1</code> 与 <code>random_seed</code> 有助于复现，但并行搜索会更快且结果可能不同；复现协议必须固定线程数，不能只固定随机种子。</p>
+<h2>5. 一个可复现的小例子与验证</h2>
+<p>考虑 2 台设备、2 个工件，每个工件两道工序：J1 为 M1(3)→M2(2)，J2 为 M2(2)→M1(4)，释放时间均为 0，交期分别 8 与 7。上面的模型可得到 makespan 7 的排程：J2 的 M2(0–2) 与 M1(0–4)，J1 的 M1(4–7) 与 M2(4–6) 或类似可行安排。这里数值只是说明模型行为，不代表任何工厂性能；实际运行应记录求解器版本、状态、目标值和独立校验结果。</p>
+<p>建模后必须有独立校验器检查：</p>
+<ol>
+<li>每道工序恰好出现一次且被分配到可行设备；</li>
+<li>同一工件的工序顺序与最小间隔满足；</li>
+<li>同一设备上的区间不重叠；</li>
+<li>累积资源任意时刻不超过容量；</li>
+<li>冻结任务未被移动或重新分配；</li>
+<li>释放时间、交期、缓冲区预留与车辆载荷等硬约束满足。</li>
+</ol>
+<p>校验器不能只检查目标值，也不能复用模型内部的表达式。模型与校验同时漏掉某个约束的情况非常常见，必须用独立事件扫描或边界测试发现。</p>
+<h2>6. 计算复杂度与性能边界</h2>
+<p>车间调度是 NP-hard 问题；CP-SAT 的优势在于传播与学习能力强，但最坏情况下仍可能指数爆炸。影响性能的关键因素：</p>
+<ul>
+<li><strong>模型规模</strong>：工序数、候选设备数、时间窗宽度与可选区间数量；</li>
+<li><strong>对称性</strong>：等价设备、等价工件会产生大量对称解，需要通过对称破缺或合并候选降低成本；</li>
+<li><strong>目标结构</strong>：强时间窗与紧约束可能让可行域缩小，反而更容易；松约束加复杂目标容易使上下界接近缓慢；</li>
+<li><strong>时间离散化</strong>：CP-SAT 使用整数时间单位；若工艺时间有小数，要统一缩放（如秒×10），并在输出时还原，避免取整导致不可执行；</li>
+<li><strong>全局约束实现</strong>：<code>AddNoOverlap</code>、<code>AddCumulative</code> 通常比手工布尔成对约束更高效。</li>
+</ul>
+<h2>7. 常见工程错误</h2>
+<ol>
+<li><strong>把 <code>FEASIBLE</code> 写成全局最优</strong>：忽略最优性间隙与模型边界；</li>
+<li><strong>时间窗口硬编码过窄</strong>：包含冻结任务后模型直接 <code>INFEASIBLE</code>；</li>
+<li><strong>没有回退策略</strong>：求解器超时导致现场停摆；</li>
+<li><strong>可选区间漏加 <code>OnlyEnforceIf</code></strong>：未选设备也被计入占用或目标；</li>
+<li><strong>时间缩放不一致</strong>：分钟、秒、毫秒混用；</li>
+<li><strong>多线程结果不可复现却只固定 seed</strong>：没有固定搜索线程数；</li>
+<li><strong>模型约束与现场物理检查不一致</strong>：例如模型不含缓冲区容量或载荷；</li>
+<li><strong>把模型最优当现场最优</strong>：现场存在模型未表达的不确定性与执行约束。</li>
+</ol>
+<h2>8. 参考论文与关联文章</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-baptiste-lepape-constraint-decomposition-2000">Baptiste 与 Le Pape，2000：高度析取与累积调度问题的约束传播和分解</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-dacol-teppan-industrial-cp-2022">Da Col 与 Teppan，2022：工业规模作业车间调度中的约束规划</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ku-beck-mip-jobshop-2016">Ku 与 Beck，2016：JSSP 混合整数模型的计算分析</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/job-shop-flexible-job-shop-modeling.html" class="wikilink" data-wikilink="post:job-shop-flexible-job-shop-modeling">车间调度建模：JSSP 与 FJSP</a></li>
+<li><a href="../posts/mixed-integer-programming-production-scheduling.html" class="wikilink" data-wikilink="post:mixed-integer-programming-production-scheduling">混合整数规划与生产系统优化</a></li>
+<li><a href="../posts/rolling-horizon-dynamic-rescheduling.html" class="wikilink" data-wikilink="post:rolling-horizon-dynamic-rescheduling">滚动时域优化与动态重调度</a></li>
+<li><a href="../posts/multi-equipment-production-logistics-scheduling-case.html" class="wikilink" data-wikilink="post:multi-equipment-production-logistics-scheduling-case">多设备协同生产物流调度综合案例</a></li>
+<li>关联 R6：<a href="../posts/production-scheduling-resource-allocation.html" class="wikilink" data-wikilink="post:production-scheduling-resource-allocation">生产调度与资源分配</a>。</li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="agv-rgv-multi-vehicle-coordination.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">AGV/RGV 多车协同调度：任务分配、路径冲突与载具守恒</span></a>
+      <a class="post-nav-item post-nav-next" href="discrete-event-simulation-production-digital-twin.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">离散事件仿真与生产数字孪生：事件排序、状态机与验证标定</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/cp-sat-constraint-programming-scheduling">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (btn) {
+          btn.textContent = dark ? '☀️' : '🌙';
+          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+      }
+      sync();
+      if (btn) btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('menuToggle');
+      var nav = document.getElementById('siteNav');
+      if (!btn || !nav) return;
+      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+      function isOpen() { return nav.classList.contains('open'); }
+      function setOpen(open, focusBtn) {
+        nav.classList.toggle('open', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && focusBtn) btn.focus();
+      }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
+      });
+      document.addEventListener('click', function (e) {
+        if (!isOpen()) return;
+        if (nav.contains(e.target) || btn.contains(e.target)) return;
+        setOpen(false);
+      });
+      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+        else if (mq.addListener) mq.addListener(onBreakpoint);
+      }
+      window.addEventListener('resize', onBreakpoint);
+    })();
+  </script>
+  <script src="../vendor/highlight.min.js"></script>
+  <script>
+    (function () {
+      if (!window.hljs) return;
+      var blocks = document.querySelectorAll('pre code');
+      for (var i = 0; i < blocks.length; i++) {
+        var el = blocks[i];
+        var cls = el.className || '';
+        var pos = cls.indexOf('language-');
+        if (pos !== -1) {
+          var lang = cls.slice(pos + 9).split(' ')[0];
+          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
+        }
+        try { hljs.highlightElement(el); } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
