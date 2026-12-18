@@ -29,7 +29,10 @@ SEEDS = (11, 22, 33, 44, 55)
 T_MONITOR = 200
 T_FAILURE = 230
 ALPHA_SLOW = 0.25
-MIN_FAULT_D = 0.10
+FAULT_LABEL_D = 0.25
+HI_EVAL_MIN_D = 0.10
+SUDDEN_ANOMALY_LEN = 5
+EVENT_TYPES = ("degradation", "sudden_anomaly", "degradation_with_anomaly")
 
 
 def mean(values):
@@ -94,6 +97,28 @@ def sigmoid_spike(t, start, duration):
     return 1.0 if start <= t < start + duration else 0.0
 
 
+def classify_cycle(d_value, degradation_active, sudden_anomaly_active,
+                   fault_threshold=FAULT_LABEL_D, hi_eval_threshold=HI_EVAL_MIN_D):
+    """Classify one synthetic cycle into mutually documented label concepts.
+
+    degradation_onset is active while the degradation process is in effect
+    (t >= t0 and before any confirmed repair reset).  detectable_degradation
+    requires the synthetic degradation state to reach FAULT_LABEL_D.  The HI
+    evaluation mask uses the independent HI_EVAL_MIN_D threshold and is never
+    mixed with the fault-label threshold.
+    """
+    onset = bool(degradation_active)
+    detectable = bool(degradation_active and d_value >= fault_threshold)
+    anomaly = bool(sudden_anomaly_active)
+    return {
+        "degradation_onset": onset,
+        "detectable_degradation": detectable,
+        "sudden_anomaly": anomaly,
+        "fault_label": detectable or anomaly,
+        "hi_eval_eligible": bool(degradation_active and d_value >= hi_eval_threshold),
+    }
+
+
 def generate_device(rng, mode="monitor", faulty=True):
     """Generate one synthetic machine trajectory.
 
@@ -112,7 +137,7 @@ def generate_device(rng, mode="monitor", faulty=True):
     anomaly_len = 0
     if faulty and rng.random() < 0.35:
         anomaly_start = rng.randint(25, t_len - 18)
-        anomaly_len = 5
+        anomaly_len = SUDDEN_ANOMALY_LEN
 
     rms_bias_start = None
     temp_bias_start = None
@@ -128,8 +153,15 @@ def generate_device(rng, mode="monitor", faulty=True):
     rows = []
     true_d = []
     repair_flags = []
-    slow_label = []
-    anomaly_label = []
+    degradation_onset_label = []
+    detectable_label = []
+    sudden_label = []
+    hi_eval_label = []
+    fault_label = []
+    rms_bias_label = []
+    temp_bias_label = []
+    sensor_bias_label = []
+    missing_all_label = []
     dval = 0.0
     for t in range(t_len):
         speed = 1000.0 + 300.0 * math.sin(2 * math.pi * t / 50.0 + p1) + 150.0 * math.sin(2 * math.pi * t / 17.0 + p2)
@@ -148,6 +180,9 @@ def generate_device(rng, mode="monitor", faulty=True):
         else:
             dval = 0.0
 
+        anomaly_active = bool(
+            anomaly_start is not None and anomaly_start <= t < anomaly_start + anomaly_len
+        )
         an_spike = sigmoid_spike(t, anomaly_start, anomaly_len) if anomaly_start is not None else 0.0
         rms = 0.9 + 0.0008 * speed + 0.006 * load + 0.8 * (dval ** 1.3) + rng.gauss(0, 0.12)
         env = 0.25 + 0.00025 * speed + 0.003 * load + 0.9 * (dval ** 1.1) + rng.gauss(0, 0.10)
@@ -159,9 +194,11 @@ def generate_device(rng, mode="monitor", faulty=True):
             kurt += 3.6
             env += 1.25
             order += 0.85
-        if rms_bias_start is not None and rms_bias_start <= t < rms_bias_start + 10:
+        rms_bias_active = bool(rms_bias_start is not None and rms_bias_start <= t < rms_bias_start + 10)
+        temp_bias_active = bool(temp_bias_start is not None and temp_bias_start <= t < temp_bias_start + 10)
+        if rms_bias_active:
             rms += 0.62
-        if temp_bias_start is not None and temp_bias_start <= t < temp_bias_start + 10:
+        if temp_bias_active:
             temp += 6.5
         row = {
             "speed": speed,
@@ -180,16 +217,28 @@ def generate_device(rng, mode="monitor", faulty=True):
                 row[name] = None
 
         is_repair = repair_at is not None and t == repair_at
-        eff_d = dval
-        slow_fault = bool(faulty and t >= t0 and (repair_at is None or t < repair_at))
-        if faulty and repair_at is not None and t >= repair_at:
-            slow_fault = False
-        anomaly_fault = bool(anomaly_start is not None and anomaly_start <= t < anomaly_start + 8)
+        # Repair reset clears the old degradation process: onset and
+        # detectable-degradation labels are false at and after repair_at.
+        degradation_active = bool(
+            faulty and t >= t0 and (repair_at is None or t < repair_at)
+        )
+        labels_t = classify_cycle(
+            dval if degradation_active else 0.0,
+            degradation_active,
+            anomaly_active,
+        )
         rows.append(row)
         true_d.append(min(1.0, dval))
         repair_flags.append(is_repair)
-        slow_label.append(slow_fault)
-        anomaly_label.append(anomaly_fault)
+        degradation_onset_label.append(labels_t["degradation_onset"])
+        detectable_label.append(labels_t["detectable_degradation"])
+        sudden_label.append(labels_t["sudden_anomaly"])
+        hi_eval_label.append(labels_t["hi_eval_eligible"])
+        fault_label.append(labels_t["fault_label"])
+        rms_bias_label.append(rms_bias_active)
+        temp_bias_label.append(temp_bias_active)
+        sensor_bias_label.append(rms_bias_active or temp_bias_active)
+        missing_all_label.append(all(row[name] is None for name in FEATURES))
 
     t_fail = None
     if faulty and mode == "failure":
@@ -199,7 +248,6 @@ def generate_device(rng, mode="monitor", faulty=True):
                 break
         if t_fail is None:
             t_fail = t_len - 1
-    fault_label = [s or a for s, a in zip(slow_label, anomaly_label)]
     fault_start = None
     for t, f in enumerate(fault_label):
         if f:
@@ -209,9 +257,15 @@ def generate_device(rng, mode="monitor", faulty=True):
         "rows": rows,
         "true_d": true_d,
         "repair_flags": repair_flags,
+        "degradation_onset": degradation_onset_label,
+        "detectable_degradation": detectable_label,
+        "sudden_anomaly": sudden_label,
+        "hi_eval_eligible": hi_eval_label,
         "fault_label": fault_label,
-        "slow_label": slow_label,
-        "anomaly_label": anomaly_label,
+        "rms_bias_label": rms_bias_label,
+        "temp_bias_label": temp_bias_label,
+        "sensor_bias_label": sensor_bias_label,
+        "missing_all_label": missing_all_label,
         "t_fail": t_fail,
         "fault_start": fault_start,
         "t0": t0 if faulty and t0 < t_len else None,
@@ -219,6 +273,7 @@ def generate_device(rng, mode="monitor", faulty=True):
         "rms_bias_start": rms_bias_start,
         "temp_bias_start": temp_bias_start,
         "anomaly_start": anomaly_start,
+        "anomaly_len": anomaly_len,
         "dropout_start": dropout_start,
     }
 
@@ -426,7 +481,8 @@ def alarms_for_scores(scores, cal):
     return out
 
 
-def classify_metrics(device, alarms):
+def point_confusion(device, alarms):
+    """Cycle-level confusion matrix against the union fault_label."""
     labels = device["fault_label"]
     tp = fp = tn = fn = 0
     for a, y in zip(alarms, labels):
@@ -438,27 +494,203 @@ def classify_metrics(device, alarms):
             fp += 1
         else:
             tn += 1
-    # Detection delay on first fault episode: first alarm at/after fault_start.
-    delay = None
-    fs = device["fault_start"]
-    if fs is not None:
-        for t in range(fs, len(alarms)):
-            if alarms[t]:
-                delay = t - fs
-                break
-    return tp, fp, tn, fn, delay
+    return {"tp": tp, "fp": fp, "tn": tn, "fn": fn}
+
+
+def alarm_episode_ranges(alarms):
+    """Maximal contiguous alarm=True runs as half-open-free [start, end] ranges."""
+    ranges = []
+    active = False
+    start = None
+    for i, a in enumerate(alarms):
+        if a and not active:
+            start = i
+            active = True
+        elif not a and active:
+            ranges.append({"start": start, "end": i - 1})
+            active = False
+    if active:
+        ranges.append({"start": start, "end": len(alarms) - 1})
+    return ranges
 
 
 def alarm_episodes(alarms):
-    episodes = []
-    active = False
-    for i, a in enumerate(alarms):
-        if a and not active:
-            episodes.append(i)
-            active = True
-        elif not a:
-            active = False
-    return episodes
+    return [ep["start"] for ep in alarm_episode_ranges(alarms)]
+
+
+def segment_fault_events(device):
+    """Segment contiguous union fault_label cycles into disjoint events.
+
+    Attribution policy for overlapping mechanisms: any contiguous fault_label
+    segment containing both detectable_degradation and sudden_anomaly cycles is
+    a single event with event_type='degradation_with_anomaly'.  It is counted
+    once, not as two separate events.  Segments containing only one mechanism
+    are typed 'degradation' or 'sudden_anomaly'.
+    """
+    labels = device["fault_label"]
+    n = len(labels)
+    events = []
+    t = 0
+    while t < n:
+        if not labels[t]:
+            t += 1
+            continue
+        start = t
+        while t + 1 < n and labels[t + 1]:
+            t += 1
+        end = t
+        deg_cycles = sum(1 for i in range(start, end + 1) if device["detectable_degradation"][i])
+        anom_cycles = sum(1 for i in range(start, end + 1) if device["sudden_anomaly"][i])
+        if deg_cycles and anom_cycles:
+            event_type = "degradation_with_anomaly"
+        elif deg_cycles:
+            event_type = "degradation"
+        else:
+            event_type = "sudden_anomaly"
+        events.append({
+            "event_type": event_type,
+            "start": start,
+            "end": end,
+            "duration": end - start + 1,
+            "degradation_cycles": deg_cycles,
+            "sudden_anomaly_cycles": anom_cycles,
+        })
+        t += 1
+    return events
+
+
+def match_events_to_alarms(events, alarms):
+    """Match alarm cycles to disjoint fault events inside [start, end].
+
+    Only cycles inside an event's own valid window [start, end] can match that
+    event.  The first alarm=True cycle in the window is the detection time and
+    detection_delay = first_detection_time - start (always >= 0).  Alarms that
+    occur after an event ends never count for that event.  An alarm run that
+    already started before the event and remains active inside the window is
+    matched at the first cycle of the window (delay 0); its pre-event cycles
+    remain point-level false positives and the run is not counted as a new
+    unmatched episode.  A run entirely outside every event is an unmatched
+    alarm episode.  Undetected events keep detected=False,
+    first_detection_time=None and detection_delay=None (never silently dropped).
+    """
+    episodes = alarm_episode_ranges(alarms)
+    matched = []
+    for ev in events:
+        first = None
+        for t in range(ev["start"], ev["end"] + 1):
+            if alarms[t]:
+                first = t
+                break
+        rec = dict(ev)
+        if first is not None:
+            rec.update({
+                "detected": True,
+                "first_detection_time": first,
+                "detection_delay": first - ev["start"],
+            })
+        else:
+            rec.update({
+                "detected": False,
+                "first_detection_time": None,
+                "detection_delay": None,
+            })
+        matched.append(rec)
+    matched_episodes = 0
+    for ep in episodes:
+        if any(not (ep["end"] < ev["start"] or ep["start"] > ev["end"]) for ev in events):
+            matched_episodes += 1
+    summary = {
+        "alarmEpisodes": len(episodes),
+        "matchedAlarmEpisodes": matched_episodes,
+        "unmatchedAlarmEpisodes": len(episodes) - matched_episodes,
+    }
+    return matched, summary
+
+
+def summarize_event_results(events):
+    """Aggregate event-level metrics from per-event detection records."""
+    def block(rows):
+        total = len(rows)
+        detected_rows = [e for e in rows if e["detected"]]
+        missed_rows = [e for e in rows if not e["detected"]]
+        det = len(detected_rows)
+        delays = [e["detection_delay"] for e in detected_rows]
+        return {
+            "total": total,
+            "detected": det,
+            "missed": total - det,
+            "episodeDetectionRate": (det / total) if total else None,
+            "conditionalDetectionDelayMean": mean(delays) if delays else None,
+            "conditionalDetectionDelayMedian": statistics.median(delays) if delays else None,
+            "conditionalDetectionDelayMin": min(delays) if delays else None,
+            "conditionalDetectionDelayMax": max(delays) if delays else None,
+            "conditionalDetectionDelaySum": sum(delays),
+            "detectedEventDurationMean": (
+                mean([e["duration"] for e in detected_rows]) if detected_rows else None
+            ),
+            "missedEventDurationMean": (
+                mean([e["duration"] for e in missed_rows]) if missed_rows else None
+            ),
+        }
+    overall = block(events)
+    by_type = {}
+    for etype in EVENT_TYPES:
+        subset = [e for e in events if e["event_type"] == etype]
+        by_type[etype] = block(subset)
+    return {
+        "eventTotal": overall["total"],
+        "eventDetected": overall["detected"],
+        "eventMissed": overall["missed"],
+        "episodeDetectionRate": overall["episodeDetectionRate"],
+        "conditionalDetectionDelayMean": overall["conditionalDetectionDelayMean"],
+        "conditionalDetectionDelayMedian": overall["conditionalDetectionDelayMedian"],
+        "conditionalDetectionDelayMin": overall["conditionalDetectionDelayMin"],
+        "conditionalDetectionDelayMax": overall["conditionalDetectionDelayMax"],
+        "conditionalDetectionDelaySum": overall["conditionalDetectionDelaySum"],
+        "detectedEventDurationMean": overall["detectedEventDurationMean"],
+        "missedEventDurationMean": overall["missedEventDurationMean"],
+        "eventByType": by_type,
+    }
+
+
+def bias_alarm_metrics(device, alarms):
+    """Alarm counts inside sensor-bias windows, separated from fault overlap.
+
+    Only valid no-fault cycles (inside a bias window, fault_label=False and
+    not an all-channel missing cycle) are eligible to be called bias-window
+    false alarms.  Bias cycles overlapping a labelled fault are reported in
+    separate overlap counters and never double-counted as false positives.
+    """
+    bias = device.get("sensor_bias_label") or [False] * len(alarms)
+    missing = device.get("missing_all_label") or [False] * len(alarms)
+    window_cycles = 0
+    valid_no_fault = 0
+    false_cycles = 0
+    overlap_cycles = 0
+    overlap_alarm_cycles = 0
+    missing_excluded = 0
+    for t, in_bias in enumerate(bias):
+        if not in_bias:
+            continue
+        window_cycles += 1
+        if device["fault_label"][t]:
+            overlap_cycles += 1
+            if alarms[t]:
+                overlap_alarm_cycles += 1
+        elif missing[t]:
+            missing_excluded += 1
+        else:
+            valid_no_fault += 1
+            if alarms[t]:
+                false_cycles += 1
+    return {
+        "sensorBiasWindowCycles": window_cycles,
+        "sensorBiasFaultOverlapCycles": overlap_cycles,
+        "sensorBiasFaultOverlapAlarmCycles": overlap_alarm_cycles,
+        "sensorBiasMissingExcludedCycles": missing_excluded,
+        "sensorBiasValidNoFaultCycles": valid_no_fault,
+        "sensorBiasFalseCycles": false_cycles,
+    }
 
 
 def hi_from_score(score, ref):
@@ -495,8 +727,9 @@ def hi_metrics(device, scores, cal):
     for method, key in (("B", "b_score"), ("C", "c_score"), ("D", "d_slow")):
         hi = [hi_from_score(v, cal["refs"][key]) for v in scores[key][:t_fail]]
         ds = [clip(100.0 * (1.0 - v / (cal["refs"][key] or 1.0)), 0.0, 100.0) for v in scores[key][:t_fail]]
-        # Monotonicity is evaluated on the significant-degradation segment.
-        idxs = [i for i, d in enumerate(true_d) if d >= MIN_FAULT_D and i < len(hi)]
+        # Monotonicity is evaluated on the significant-degradation segment,
+        # using the dedicated HI evaluation threshold (not the fault-label D).
+        idxs = [i for i, d in enumerate(true_d) if d >= HI_EVAL_MIN_D and i < len(hi)]
         mono = 0.0
         if len(idxs) >= 3:
             diffs = [hi[i + 1] - hi[i] for i in range(idxs[0], idxs[-1])]
@@ -718,27 +951,43 @@ def run_seed(seed):
     fail_devices = [generate_device(random.Random(60000 + seed * 100 + i), mode="failure", faulty=True)
                     for i in range(12)]
 
-    # Detection metrics on monitor trajectories.
-    agg = {m: {"tp": 0, "fp": 0, "tn": 0, "fn": 0, "delays": [], "episodes": 0, "bias_false": 0} for m in "ABCD"}
+    # Detection metrics on monitor trajectories: point-level confusion and
+    # event-level detection are kept separate.
+    agg = {
+        m: {
+            "tp": 0, "fp": 0, "tn": 0, "fn": 0,
+            "event_results": [],
+            "alarmEpisodes": 0, "matchedAlarmEpisodes": 0, "unmatchedAlarmEpisodes": 0,
+            "sensorBiasWindowCycles": 0, "sensorBiasFaultOverlapCycles": 0,
+            "sensorBiasFaultOverlapAlarmCycles": 0, "sensorBiasMissingExcludedCycles": 0,
+            "sensorBiasValidNoFaultCycles": 0, "bias_false": 0,
+        } for m in "ABCD"
+    }
     post_repair_clear = {m: [] for m in "ABCD"}
-    for dev in test_devices:
+    event_catalogue = []
+    for dev_idx, dev in enumerate(test_devices):
         scores = score_series(dev, cal["model"])
         alarms = alarms_for_scores(scores, cal)
+        base_events = segment_fault_events(dev)
+        method_events = {}
         for method in "ABCD":
-            tp, fp, tn, fn, delay = classify_metrics(dev, alarms[method])
-            agg[method]["tp"] += tp
-            agg[method]["fp"] += fp
-            agg[method]["tn"] += tn
-            agg[method]["fn"] += fn
-            if delay is not None:
-                agg[method]["delays"].append(delay)
-            agg[method]["episodes"] += len(alarm_episodes(alarms[method]))
-            # False alarm cycles overlapping a known sensor-bias window.
-            if dev["rms_bias_start"] is not None:
-                lo = dev["rms_bias_start"]
-                hi = lo + 10
-                agg[method]["bias_false"] += sum(1 for t in range(lo, min(hi, len(alarms[method])))
-                                                 if alarms[method][t] and not dev["fault_label"][t])
+            matched_events, alarm_summary = match_events_to_alarms(base_events, alarms[method])
+            method_events[method] = matched_events
+            cm = point_confusion(dev, alarms[method])
+            for k in ("tp", "fp", "tn", "fn"):
+                agg[method][k] += cm[k]
+            agg[method]["event_results"].extend(matched_events)
+            agg[method]["alarmEpisodes"] += alarm_summary["alarmEpisodes"]
+            agg[method]["matchedAlarmEpisodes"] += alarm_summary["matchedAlarmEpisodes"]
+            agg[method]["unmatchedAlarmEpisodes"] += alarm_summary["unmatchedAlarmEpisodes"]
+            bm = bias_alarm_metrics(dev, alarms[method])
+            for k in ("sensorBiasWindowCycles", "sensorBiasFaultOverlapCycles",
+                      "sensorBiasFaultOverlapAlarmCycles", "sensorBiasMissingExcludedCycles",
+                      "sensorBiasValidNoFaultCycles", "sensorBiasFalseCycles"):
+                if k == "sensorBiasFalseCycles":
+                    agg[method]["bias_false"] += bm[k]
+                else:
+                    agg[method][k] += bm[k]
             # Recovery: cycles from repair until alarm clears if active at repair.
             ra = dev["repair_at"]
             if ra is not None and alarms[method][ra]:
@@ -748,6 +997,18 @@ def run_seed(seed):
                         clear = t - ra
                         break
                 post_repair_clear[method].append(clear)
+        for idx, ev in enumerate(base_events):
+            rec = {"device": dev_idx}
+            rec.update(ev)
+            rec["detection_by_method"] = {}
+            for method in "ABCD":
+                ev_m = method_events[method][idx]
+                rec["detection_by_method"][method] = {
+                    "detected": ev_m["detected"],
+                    "first_detection_time": ev_m["first_detection_time"],
+                    "detection_delay": ev_m["detection_delay"],
+                }
+            event_catalogue.append(rec)
 
     detection = {}
     for method in "ABCD":
@@ -755,19 +1016,31 @@ def run_seed(seed):
         prec = d["tp"] / (d["tp"] + d["fp"]) if (d["tp"] + d["fp"]) else 0.0
         rec = d["tp"] / (d["tp"] + d["fn"]) if (d["tp"] + d["fn"]) else 0.0
         f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
+        ev = summarize_event_results(d["event_results"])
         detection[method] = {
+            "tp": d["tp"],
+            "fp": d["fp"],
+            "tn": d["tn"],
+            "fn": d["fn"],
             "fpr": d["fp"] / (d["fp"] + d["tn"]) if (d["fp"] + d["tn"]) else 0.0,
             "fnr": d["fn"] / (d["fn"] + d["tp"]) if (d["fn"] + d["tp"]) else 0.0,
             "precision": prec,
             "recall": rec,
             "f1": f1,
-            "detectionDelayMean": mean(d["delays"]),
-            "detectionDelayCount": len(d["delays"]),
-            "alarmEpisodes": d["episodes"],
+            "alarmEpisodes": d["alarmEpisodes"],
+            "matchedAlarmEpisodes": d["matchedAlarmEpisodes"],
+            "unmatchedAlarmEpisodes": d["unmatchedAlarmEpisodes"],
+            "sensorBiasWindowCycles": d["sensorBiasWindowCycles"],
+            "sensorBiasFaultOverlapCycles": d["sensorBiasFaultOverlapCycles"],
+            "sensorBiasFaultOverlapAlarmCycles": d["sensorBiasFaultOverlapAlarmCycles"],
+            "sensorBiasMissingExcludedCycles": d["sensorBiasMissingExcludedCycles"],
+            "sensorBiasValidNoFaultCycles": d["sensorBiasValidNoFaultCycles"],
             "sensorBiasFalseCycles": d["bias_false"],
+            "sensorBiasNoFaultAlarmCycles": d["bias_false"],
             "postRepairClearMean": mean(post_repair_clear[method]),
             "postRepairEvents": len(post_repair_clear[method]),
         }
+        detection[method].update(ev)
 
     # HI quality on run-to-failure test devices.
     hi_collect = {m: {"monotonicity": [], "trendability": [], "trackingRmse": []} for m in "BCD"}
@@ -788,29 +1061,105 @@ def run_seed(seed):
             "refs": cal["refs"], "slopeMean": cal["slope_mean"], "slopeVar": cal["slope_var"],
         },
         "detection": detection,
+        "faultEvents": event_catalogue,
         "hi": hi_quality,
         "rul": {"linear": rul["linear"], "stateSpace": rul["stateSpace"]},
         "maintenance": maintenance,
     }
 
 
-def summarize(rows):
-    keys = {
-        "detection": ["fpr", "fnr", "precision", "recall", "f1", "detectionDelayMean",
-                      "alarmEpisodes", "sensorBiasFalseCycles", "postRepairClearMean"],
-        "hi": ["monotonicity", "trendability", "trackingRmse"],
-        "rul": ["mae", "rmse", "intervalCoverage90", "intervalWidthMean"],
-        "cost": ["avgCostPerDevice"],
+def _mean_std(values):
+    nums = [v for v in values if isinstance(v, (int, float))]
+    return {
+        "mean": mean(nums) if nums else None,
+        "std": std(nums) if len(nums) > 1 else 0.0,
     }
-    out = {"detection": {}, "hi": {}, "rul": {}, "maintenance": {}}
+
+
+def summarize(rows):
+    detection_keys = [
+        "tp", "fp", "tn", "fn", "fpr", "fnr", "precision", "recall", "f1",
+        "eventTotal", "eventDetected", "eventMissed", "episodeDetectionRate",
+        "conditionalDetectionDelayMean", "conditionalDetectionDelayMedian",
+        "conditionalDetectionDelayMin", "conditionalDetectionDelayMax",
+        "detectedEventDurationMean", "missedEventDurationMean",
+        "alarmEpisodes", "matchedAlarmEpisodes", "unmatchedAlarmEpisodes",
+        "sensorBiasWindowCycles", "sensorBiasFaultOverlapCycles",
+        "sensorBiasFaultOverlapAlarmCycles", "sensorBiasMissingExcludedCycles",
+        "sensorBiasValidNoFaultCycles", "sensorBiasFalseCycles",
+        "postRepairClearMean", "postRepairEvents",
+    ]
+    event_type_keys = [
+        "total", "detected", "missed", "episodeDetectionRate",
+        "conditionalDetectionDelayMean", "conditionalDetectionDelayMedian",
+        "detectedEventDurationMean", "missedEventDurationMean",
+    ]
+    out = {
+        "detection": {}, "pooledDetection": {}, "hi": {}, "rul": {}, "maintenance": {},
+    }
     for m in "ABCD":
         out["detection"][m] = {}
-        for k in keys["detection"]:
-            vals = [r["detection"][m][k] for r in rows]
-            out["detection"][m][k] = {"mean": mean(vals), "std": std(vals)}
+        for k in detection_keys:
+            vals = [r["detection"][m].get(k) for r in rows]
+            out["detection"][m][k] = _mean_std(vals)
+        out["detection"][m]["eventByType"] = {}
+        for etype in EVENT_TYPES:
+            out["detection"][m]["eventByType"][etype] = {}
+            for k in event_type_keys:
+                vals = [r["detection"][m]["eventByType"][etype].get(k) for r in rows]
+                out["detection"][m]["eventByType"][etype][k] = _mean_std(vals)
+
+        # Pooled counts over all fixed seeds (sum of counts, ratios from sums).
+        rs = [r["detection"][m] for r in rows]
+        tp = sum(r["tp"] for r in rs)
+        fp = sum(r["fp"] for r in rs)
+        tn = sum(r["tn"] for r in rs)
+        fn = sum(r["fn"] for r in rs)
+        prec = tp / (tp + fp) if (tp + fp) else None
+        rec = tp / (tp + fn) if (tp + fn) else None
+        f1 = (2 * prec * rec / (prec + rec)) if (prec and rec) else None
+        ev_total = sum(r["eventTotal"] for r in rs)
+        ev_det = sum(r["eventDetected"] for r in rs)
+        ev_miss = sum(r["eventMissed"] for r in rs)
+        delay_sum = sum(r["conditionalDetectionDelaySum"] for r in rs)
+        by_type = {}
+        for etype in EVENT_TYPES:
+            t_rows = [r["eventByType"][etype] for r in rs]
+            t_total = sum(x["total"] for x in t_rows)
+            t_det = sum(x["detected"] for x in t_rows)
+            t_miss = sum(x["missed"] for x in t_rows)
+            t_dsum = sum(x["conditionalDetectionDelaySum"] for x in t_rows)
+            by_type[etype] = {
+                "total": t_total,
+                "detected": t_det,
+                "missed": t_miss,
+                "episodeDetectionRate": (t_det / t_total) if t_total else None,
+                "conditionalDetectionDelayMean": (t_dsum / t_det) if t_det else None,
+            }
+        out["pooledDetection"][m] = {
+            "tp": tp, "fp": fp, "tn": tn, "fn": fn,
+            "fpr": (fp / (fp + tn)) if (fp + tn) else None,
+            "fnr": (fn / (fn + tp)) if (fn + tp) else None,
+            "precision": prec,
+            "recall": rec,
+            "f1": f1,
+            "eventTotal": ev_total,
+            "eventDetected": ev_det,
+            "eventMissed": ev_miss,
+            "episodeDetectionRate": (ev_det / ev_total) if ev_total else None,
+            "conditionalDetectionDelayMean": (delay_sum / ev_det) if ev_det else None,
+            "unmatchedAlarmEpisodes": sum(r["unmatchedAlarmEpisodes"] for r in rs),
+            "matchedAlarmEpisodes": sum(r["matchedAlarmEpisodes"] for r in rs),
+            "alarmEpisodes": sum(r["alarmEpisodes"] for r in rs),
+            "sensorBiasValidNoFaultCycles": sum(r["sensorBiasValidNoFaultCycles"] for r in rs),
+            "sensorBiasFalseCycles": sum(r["sensorBiasFalseCycles"] for r in rs),
+            "sensorBiasFaultOverlapCycles": sum(r["sensorBiasFaultOverlapCycles"] for r in rs),
+            "sensorBiasFaultOverlapAlarmCycles": sum(r["sensorBiasFaultOverlapAlarmCycles"] for r in rs),
+            "eventByType": by_type,
+        }
     for m in "BCD":
         out["hi"][m] = {}
-        for k in keys["hi"]:
+        for k in ("monotonicity", "trendability", "trackingRmse"):
             vals = [r["hi"][m][k] for r in rows]
             out["hi"][m][k] = {"mean": mean(vals), "std": std(vals)}
     for method in ("linear", "stateSpace"):
@@ -833,8 +1182,9 @@ def main():
     args = ap.parse_args()
     per_seed = [run_seed(seed) for seed in SEEDS]
     payload = {
-        "schemaVersion": 1,
-        "title": "Content-R8 synthetic equipment-health case (R8-PHM-CASE-1)",
+        "schemaVersion": 2,
+        "title": "Content-R8 synthetic equipment-health case (R8-PHM-CASE-2)",
+        "repairRevision": "Content-R8-R: unified fault labels, exact 5-cycle anomaly window, event-level detection matching and bias/fault overlap separation.",
         "dataNote": "All trajectories are synthetic simulations from fixed seeds. Not real factory or public-dataset measurements.",
         "settings": {
             "seeds": list(SEEDS),
@@ -846,15 +1196,29 @@ def main():
             "TFailure": T_FAILURE,
             "featureWeights": dict(zip(FEATURES, WEIGHTS)),
             "slowScoreAlpha": ALPHA_SLOW,
-            "faultThresholdD": MIN_FAULT_D,
+            "faultLabelD": FAULT_LABEL_D,
+            "hiEvalMinD": HI_EVAL_MIN_D,
+            "suddenAnomalyInjectionCycles": SUDDEN_ANOMALY_LEN,
             "costs": {"inspection": 40, "plannedPM": 100, "earlyReplacement": 150,
                       "emergencyPM": 220, "failure": 1200},
             "dataSplits": "Healthy baseline, failure calibration and held-out test devices use disjoint RNG streams; seeds are evaluated separately.",
         },
         "definitions": {
-            "faultLabel": "Synthetic fault = effective degradation d>=0.25 (until repair) OR sudden mechanical anomaly window; sensor bias/missing are data-quality nuisances, not machine faults.",
-            "detectionDelay": "First alarm at or after first labelled fault cycle minus first labelled fault cycle; averaged over devices with at least one labelled fault.",
-            "hiMonotonicity": "Fraction of non-zero cycle-to-cycle differences <= 0 on the significant-degradation segment d>=0.25 of held-out run-to-failure devices.",
+            "labelConstants": "FAULT_LABEL_D=0.25 is the synthetic detectable-degradation fault-label threshold; HI_EVAL_MIN_D=0.10 is a separate HI evaluation-only threshold; SUDDEN_ANOMALY_LEN=5 cycles is the exact synthetic anomaly injection duration.",
+            "degradation_onset": "Degradation process active: t>=t0 and before any repair reset; cleared at repair_at (not itself a fault label).",
+            "detectable_degradation": "Synthetic degradation state reaches d>=FAULT_LABEL_D=0.25 while the degradation process is active and before repair; false at and after repair_at.",
+            "sudden_anomaly": "Sudden mechanical anomaly label is true only for the exact injected window [anomaly_start, anomaly_start+5) matching the injected signal.",
+            "sensor_bias": "Single-channel rms/temp step disturbance for 10 cycles: data-quality nuisance, never a mechanical fault label; counted separately and excluded from fault overlap attribution.",
+            "missing_data": "Missing values (random gaps and 6-cycle contiguous dropout): data-quality nuisance, never a mechanical fault label.",
+            "failure": "Run-to-failure terminal condition d>=1.0 on failure trajectories; used only as the RUL endpoint, distinct from degradation onset, the 0.25 fault label, and sudden anomaly.",
+            "faultLabel": "fault_label = detectable_degradation OR sudden_anomaly; repair reset clears degradation labels; sensor bias and missing data are not faults.",
+            "faultEvents": "Contiguous fault_label cycles are segmented into disjoint events with event_type, start, end, duration, detected, first_detection_time, detection_delay. Overlapping/contiguous degradation and sudden-anomaly labels form one event type 'degradation_with_anomaly' (counted once, no double counting).",
+            "alarmEpisodeMatching": "Alarm episode = maximal contiguous alarm=True run. An event [start,end] is detected iff at least one alarm=True cycle lies inside its own valid window [start,end]; first_detection_time is the first such cycle and delay = first_detection_time - start (>=0). Alarms starting after event end never count for that event. An alarm episode overlapping any event window is matched (including a run that started before start and is active inside: it matches at start with delay 0, pre-start cycles stay point-level FP); an episode not overlapping any event is an Unmatched Alarm Episode. Undetected events keep detected=False, first_detection_time=null, detection_delay=null.",
+            "pointMetrics": "Cycle-level TP/FP/TN/FN/P/R/F1/FPR/FNR against the union fault_label. Alarm cycles on unlabeled cycles are point-level FP, including trailing cycles of an alarm run crossing an event boundary; a cross-boundary continuous run is one matched alarm episode, not a new unmatched episode.",
+            "eventMetrics": "Episode Detection Rate = detected events / total events; Missed Episodes = undetected events; Conditional Detection Delay = mean delay over detected events only (undetected events are reported, never silently dropped or assigned a hidden penalty); Unmatched Alarm Episodes = alarm episodes whose onset lies outside every event window.",
+            "conditionalDetectionDelay": "Reported only conditional on detection, together with total/detected/missed event counts and by-type breakdown; no timeout-censored or penalized delay is mixed into this mean.",
+            "sensorBiasFalseAlarmRule": "Bias-window false alarms are counted only on valid no-fault cycles (inside union of rms/temp bias windows, fault_label=False, not all-channel missing). Bias cycles overlapping fault are reported separately as overlap counters and never counted as bias false positives.",
+            "hiMonotonicity": "Fraction of non-zero cycle-to-cycle differences <=0 on the significant-degradation segment d>=HI_EVAL_MIN_D=0.10 of held-out run-to-failure devices (HI evaluation threshold is independent of the 0.25 fault-label threshold).",
             "hiTrendability": "Mean absolute Spearman correlation between cycle index and HI over each held-out run-to-failure trajectory.",
             "hiTrackingRmse": "RMSE between normalized HI-derived degradation proxy (1-HI/100) and hidden synthetic d.",
             "rul": "Evaluated at held-out run-to-failure checkpoints with true RUL in [10,60] cycles every 5 cycles; linear extrapolation baseline vs Kalman linear-trend state-space + inverse-Gaussian first-passage predictive median and 5-95% interval (nominal 90% coverage; empirical coverage and interval mean width are reported, including under-coverage from linear-trend misspecification).",

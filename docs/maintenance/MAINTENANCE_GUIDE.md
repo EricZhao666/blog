@@ -13,7 +13,7 @@
 | 当前内容基线（2026-12-17 Content-R8） | 114 篇文章、272 篇论文、74 份学习资料、45 门课程、14 篇笔记、531 个图谱节点、114 个静态文章页、131 条 sitemap、58 条冻结搜索评测 + 12 条 R7 领域评测 + 12 条 R8 领域评测 | 机器可读证据：`docs/content/robotics-r8/baseline.json`（M4C 历史快照保留在 `m4c-governance/baseline.json`，M4CR 历史快照保留在 `m4cr-growth/baseline.json`，Content-R7 快照保留在 `robotics-r7/baseline.json`） |
 | 测试套件 | `scripts/run_tests.py` 的 `TESTS` 注册表（当前 **112 套**；Content-R8 在既有 `maintenance-governance`、搜索/导航/运行时/静态页测试中补充断言，未新增套件） | 以 `python scripts/ci_shard_plan.py --mode parallel --shards 4` 输出为准 |
 | 首屏 JS 预算 | **640,000 B 硬门禁**；当前 **559,866 B**，剩余 **80,134 B**（Content-R8 内容自然增长 +7,724 B；预算未调整） | 门禁：`tests/browser/initial-load-performance.spec.js`；结构化记录：`docs/maintenance/M4C_RESOURCE_BUDGET.csv` |
-| SW 缓存版本 | `CACHE_VERSION=2026-12-17-4`（Content-R8 修改生产静态资源 `js/data.js`、`js/search-discovery.js`、`js/tech-navigation.js` 等，按契约从 `2026-12-17-3` 递增） | 基线：`docs/maintenance/m4c-governance/sw-baseline.json`（当前值）；`docs/maintenance/m4cr-growth/sw-baseline.json` 保留为 M4CR 历史证据 |
+| SW 缓存版本 | `CACHE_VERSION=2026-12-17-5`（Content-R8 从 `2026-12-17-3` 递增至 `2026-12-17-4`；Content-R8-R 修正 4 篇文章 `readingMinutes` 元数据使 `js/data.js` 内容哈希变化，按契约再递增至 `2026-12-17-5`，首屏字节仍 559,866 B） | 基线：`docs/maintenance/m4c-governance/sw-baseline.json`（当前值）；`docs/maintenance/m4cr-growth/sw-baseline.json` 保留为 M4CR 历史证据 |
 | 发布流程 | 本指南第 3 节的 Content-R 14 步流程 | 辅助命令默认不 commit / 不 push / 不合并 PR / 不改 Pages |
 | 历史阶段记录 | M4A/M4B/M4C/M4CR 等阶段报告、`docs/maintenance/m4b1-initial-load/`、`docs/maintenance/m4b2-runtime/`、`docs/maintenance/m4c-governance/`、`docs/maintenance/m4cr-growth/`、`docs/performance/`、`docs/content/robotics-r1/`…`robotics-r7/` | 只作阶段验收与追溯证据，数字可能已过时 |
 
@@ -52,7 +52,7 @@
 6. **更新知识图谱与学习路线**：补正文中的 `[[post:...]]` / `[[paper:...]]` / 站内链接；更新 `js/tech-navigation.js` 的 `CORE_SERIES` / `EXTRA_SERIES` / `ROUTES` 中系列顺序、学习路线阶段 `articleIds`、论文/实验室入口；按需更新实验室关联入口（不改实验室算法）。
 7. **更新搜索相关产物**：运行 `python scripts/public_papers.py --sync` → `python scripts/build_content.py --sync` → `node gen_post_pages.js --sync`（三者顺序执行，`build_content --sync` 生成 `js/data.js` 派生块、`data/search-index.json`、`data/posts/manifest.json`、`feed.xml`、`data/content-links.json`）。
 8. **生成静态文章页、RSS 与 sitemap**：确认 `posts/<id>.html`、`data/static-post-pages.json`、`js/post-slugs.js`、`feed.xml`、`sitemap.xml` 已同步；运行 `python scripts/check_static_posts.py --check`、`node gen_post_pages.js --check`、`python gen_feed.py --check`。
-9. **检查 SW 版本及资源清单**：运行 `python scripts/resource_budget.py --check`。内容型发布若只引起既有内容数据增长且不修改生产静态代码路径，按历史契约可不改版本；但 Content-R8 修改了 `js/search-discovery.js`、`js/tech-navigation.js` 等生产静态资源，已按契约将 `CACHE_VERSION` 递增为 `2026-12-17-4` 并通过 `python scripts/resource_budget.py --record-sw-baseline` 重记 `sw-baseline.json`。当前首屏 JS 余量 80,134 B，按每 12 篇文章约 +5,000–8,000 B 估算可持续扩展；编辑器模块（`js/editor.js`）保持按需加载，不得重新塞回首屏。
+9. **检查 SW 版本及资源清单**：运行 `python scripts/resource_budget.py --check`。内容型发布若只引起既有内容数据增长且不修改生产静态代码路径，按历史契约可不改版本；Content-R8 曾将 `CACHE_VERSION` 递增为 `2026-12-17-4`，Content-R8-R 因修正案例文章 `readingMinutes` 元数据改变 `js/data.js` 内容哈希（首屏字节不变），按契约再递增为 `2026-12-17-5`，并运行 `python scripts/resource_budget.py --record-sw-baseline` 重记 `sw-baseline.json`。当前首屏 JS 余量 80,134 B，按每 12 篇文章约 +5,000–8,000 B 估算可持续扩展；编辑器模块（`js/editor.js`）保持按需加载，不得重新塞回首屏。
 10. **执行内容审计**：运行 `python scripts/content_audit.py --ci`，要求 `blockers=0`；查看 WARNING 与 MANUAL_REVIEW（外链可达性、主题重复、预算审批），逐项记录处理结论。
 11. **执行定向测试**：按 `docs/maintenance/M4C_TEST_MATRIX.csv` 选择模块对应套件（M4CR 内容/增长演练见第 8 节），例如：
     - 内容/构建：`python scripts/run_tests.py --only content-check static-posts-check feed-check`
@@ -111,7 +111,7 @@
 
 ### 5.2 搜索索引
 
-- 生成：`python scripts/build_content.py --sync` 重建 `data/search-index.json`（当前 745,761 B）；只读校验 `python scripts/split_posts.py --check` / `build_content.py --check`。
+- 生成：`python scripts/build_content.py --sync` 重建 `data/search-index.json`（当前 869,358 B）；只读校验 `python scripts/split_posts.py --check` / `build_content.py --check`。
 - 搜索发现别名：`js/search-discovery.js`（纯数据、无 DOM；Content-R8 追加设备健康/PHM/RUL/振动包络等术语别名组，R1–R8 注释更新）；修改后跑 `search-discovery`、`search-best-match`、`search-ux`。
 - 冻结评测：58 条基线在 `docs/maintenance/m3b-search-discovery/search-eval-set.json`（Content-R8 未改写期望；仅 q13「预测性维护」由新专题文章成为 Top1、旧总览保持 Top3，逐条证据见 `docs/content/robotics-r8/evidence/search-diff-58.json`；Top3/Top5 命中零退步）；R7 领域 12 条在 `docs/content/robotics-r7/search-eval-r7.json`（R8 后零变化）；R8 领域 12 条在 `docs/content/robotics-r8/search-eval-r8.json`；M4B-1/M4B-2 搜索快照保留在 `docs/maintenance/m4b1-initial-load/search-eval-*.json`、`docs/maintenance/m4b2-runtime/search-eval-*.json`；任何搜索改动必须保持冻结评测无退步。
 
@@ -126,7 +126,7 @@
 ## 6. SW 更新与缓存版本
 
 - 权威：`sw.js` 四个清单（Content-R8 当前值）：`REQUIRED_ASSETS`（8 项 / 871,553 B，安装阻塞）、`OPTIONAL_CORE`（7 项 / 80,041 B）、`OPTIONAL_ASSETS`（31 项 / 1,796,310 B，含 M4CR 新增 `./js/editor.js`）、`FIRST_SCREEN_ASSETS`（7 项 / 798,140 B，分类视图，允许与 REQUIRED/OPTIONAL 重叠）。资源重复只检查 `REQUIRED vs OPTIONAL_CORE vs OPTIONAL_ASSETS` 互斥。
-- 版本：`CACHE_VERSION=2026-12-17-4`；任何生产静态资源的**路径/内容/清单变化**必须按既有契约递增 `CACHE_VERSION` 并运行 `python scripts/resource_budget.py --record-sw-baseline` 记录新基线；Content-R8 因修改生产静态资源（`js/data.js`、`js/search-discovery.js`、`js/tech-navigation.js` 等）从 `2026-12-17-3` 递增至 `2026-12-17-4`，M4CR 与 Content-R7 历史证据保留。
+- 版本：`CACHE_VERSION=2026-12-17-5`；任何生产静态资源的**路径/内容/清单变化**必须按既有契约递增 `CACHE_VERSION` 并运行 `python scripts/resource_budget.py --record-sw-baseline` 记录新基线；Content-R8 从 `2026-12-17-3` 递增至 `2026-12-17-4`，Content-R8-R 因 `js/data.js` 的 `readingMinutes` 元数据修正递增至 `2026-12-17-5`，M4CR 与 Content-R7 历史证据保留。
 - 校验：`python scripts/resource_budget.py --check`（版本、四清单计数/字节/摘要、资源存在性、基线一致性；当前全资产 46 项 / 2,747,904 B，digest 前缀 `d9c8bb9bad7ea174`，完整值见 `docs/maintenance/m4c-governance/sw-baseline.json` 与 `docs/content/robotics-r8/baseline.json`）；`content_audit.py` A13 汇总；浏览器侧由 `browser`、`sw-consistency`、`sw-upgrade`、`wikilink-version-consistency`、`initial-load-performance`、`runtime-scalability` 守护。
 - 严禁为凑体积删减离线覆盖资源或功能；SW 资源失败降级契约见 `docs/specifications/SW_CORRECTNESS_VALIDATION.md`。
 
@@ -191,7 +191,7 @@
 - **M4CR 归因与解耦结果**：把仅 `/editor` 使用且首屏执行的编辑器/草稿历史代码拆至按需 `js/editor.js`（97,475 B），`js/app.js` 514,657→419,377 B（-95,280 B），首屏 JS 639,599→544,319 B（-95,280 B）；SW `CACHE_VERSION` 递增为 `2026-12-17-2`，全缓存 46 项 / 2,554,480 B。归因类别为“资源调度变化”（首屏↔按需，非删功能）。
 - **M4CR 内容增长实测**：A 90/212 → 544,319 B；B R7 102/242 → 549,611 B（+5,292）；C R8 114/272 → 554,867 B（+10,548）；D R12 162/392 → 575,891 B（+31,572）；E 300/1000 → 636,371 B（+92,052，余量 3,629 B）。五场景均 ≤ 640,000 B 且离线首页成功。**优化目标中“内容增长导致首屏 JS 增量降低≥80%”未达成**：增量仍来自 `js/data.js` 内容元数据，本阶段通过降低基线而非改变增量斜率来释放增长空间。
 - **Content-R7 内容增长实测**：新增 12 篇文章 + 30 篇论文（含 4 篇既有文章补充 R7 延伸链接与标签），`js/data.js` 44,648→52,471 B（+7,823 B，内容自然增长：12 篇元数据、标签顺序、既有文章标签/摘要更新），首屏 JS 544,319→552,142 B，剩余 87,858 B；预算仍 640,000 B。搜索索引 622,371→745,761 B，图谱 430,349→496,677 B（489 节点 / 963 显式边 / 446 系列边），均为内容自然增长。SW `CACHE_VERSION` 因生产静态资源修改递增为 `2026-12-17-3`，全资产 46 项 / 2,652,013 B。五规模 M4CR 演练结果保留于 `docs/maintenance/m4cr-growth/`，Content-R7 见 `docs/content/robotics-r7/CONTENT_R7_REPORT.md`。
-- **Content-R8 内容增长实测**：新增 12 篇设备健康评估与预测性维护文章 + 30 篇 Crossref 核验论文，`js/data.js` 52,471→60,195 B（+7,724 B，内容自然增长：12 篇元数据与新增标签），首屏 JS 552,142→559,866 B，剩余 80,134 B；预算仍 640,000 B。搜索索引 745,761→859,670 B，图谱 496,677→559,830 B（531 节点 / 1,079 显式边 / 512 系列边 / 147 孤立节点），均为内容自然增长。SW `CACHE_VERSION` 因生产静态资源修改递增为 `2026-12-17-4`，全资产 46 项 / 2,747,904 B，digest `d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101`。隔离演练的合成增量（12 文章 + 30 论文，首屏 JS +5,328 B 至 565,194 B）单独记录于 `docs/content/robotics-r8/evidence/maintenance-drill.json`，不与正式内容增长混用。报告见 `docs/content/robotics-r8/CONTENT_R8_REPORT.md`。
+- **Content-R8 内容增长实测**：新增 12 篇设备健康评估与预测性维护文章 + 30 篇 Crossref 核验论文，`js/data.js` 52,471→60,195 B（+7,724 B，内容自然增长：12 篇元数据与新增标签），首屏 JS 552,142→559,866 B，剩余 80,134 B；预算仍 640,000 B。搜索索引 745,761→859,670 B（Content-R8-R 案例正文修订后 869,358 B，+9,688 B），图谱 496,677→559,830 B（531 节点 / 1,079 显式边 / 512 系列边 / 147 孤立节点），均为内容自然增长。SW `CACHE_VERSION` R8 递增为 `2026-12-17-4`，R8-R 因 `readingMinutes` 元数据修正递增为 `2026-12-17-5`，全资产 46 项 / 2,747,904 B，digest `bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c`。隔离演练的合成增量（12 文章 + 30 论文，首屏 JS +5,328 B 至 565,194 B）单独记录于 `docs/content/robotics-r8/evidence/maintenance-drill.json`，不与正式内容增长混用。报告见 `docs/content/robotics-r8/CONTENT_R8_REPORT.md`；R8-R 综合案例故障标签与检测延迟口径修复见 `docs/content/robotics-r8/CONTENT_R8R_REPAIR_REPORT.md` 与 `docs/content/robotics-r8/evidence/case-repair-before-after.json`。
 
 ---
 
@@ -260,7 +260,7 @@
 | M4C 长期维护治理（历史） | [M4C_GOVERNANCE_REPORT.md](M4C_GOVERNANCE_REPORT.md)、`M4C_GOVERNANCE_MATRIX.csv`、`M4C_RESOURCE_BUDGET.csv`、`M4C_TEST_MATRIX.csv`、`m4c-governance/` | 长期治理契约与 M4C 历史证据（资源矩阵 CSV 已按 M4CR 当前值更新） |
 | **M4CR 首屏资源增长解耦（历史）** | [M4CR_CONTENT_GROWTH_REPORT.md](M4CR_CONTENT_GROWTH_REPORT.md)、`m4cr-growth/` | 历史基线 544,319 B、预算 640,000 B、SW `2026-12-17-2`、A–E 五规模演练与搜索零退步证据 |
 | Content-R7 工业闭环控制 | [CONTENT_R7_REPORT.md](../content/robotics-r7/CONTENT_R7_REPORT.md)、`docs/content/robotics-r7/` | 历史基线 102 文章 / 242 论文 / 489 图谱节点 / 552,142 B 首屏 / SW `2026-12-17-3`；30 篇论文 Crossref 核验、12 条 R7 搜索评测与隔离演练证据 |
-| **Content-R8 设备健康评估与预测性维护（当前）** | [CONTENT_R8_REPORT.md](../content/robotics-r8/CONTENT_R8_REPORT.md)、`docs/content/robotics-r8/` | 当前基线 114 文章 / 272 论文 / 531 图谱节点 / 559,866 B 首屏 / SW `2026-12-17-4`；30 篇论文 Crossref 核验、12 条 R8 搜索评测、合成综合案例与隔离演练证据 |
+| **Content-R8 设备健康评估与预测性维护（当前）** | [CONTENT_R8_REPORT.md](../content/robotics-r8/CONTENT_R8_REPORT.md)、`docs/content/robotics-r8/` | 当前基线 114 文章 / 272 论文 / 531 图谱节点 / 559,866 B 首屏 / SW `2026-12-17-5`；30 篇论文 Crossref 核验、12 条 R8 搜索评测、合成综合案例与隔离演练证据；Content-R8-R 案例口径修复 |
 
 ---
 

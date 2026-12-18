@@ -6,7 +6,7 @@
       {
         "bytes": 60195,
         "path": "js/data.js",
-        "sha256": "ead9a4937e28567b69e42597cdc01601f9d9c1d4401bb2e0c350721cf48a573c"
+        "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
       },
       {
         "bytes": 205,
@@ -32,10 +32,10 @@
   "papers": 272,
   "phase": "M4C",
   "posts": 114,
-  "recordedAt": "2026-12-17",
+  "recordedAt": "2026-12-18",
   "schemaVersion": 1,
-  "searchIndexBytes": 859670,
+  "searchIndexBytes": 869358,
   "sitemap": 131,
   "staticPages": 114,
-  "swCacheVersion": "2026-12-17-4"
+  "swCacheVersion": "2026-12-17-5"
 }

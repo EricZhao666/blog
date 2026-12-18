@@ -272,15 +272,15 @@
       "nodes": 531,
       "seriesEdges": 512
     },
-    "searchIndexBytes": 859670,
+    "searchIndexBytes": 869358,
     "staticPages": {
-      "bytes": 2116103,
+      "bytes": 2127417,
       "count": 114,
       "registered": 114
     },
     "sw": {
-      "assetDigest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
-      "cacheVersion": "2026-12-17-4",
+      "assetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+      "cacheVersion": "2026-12-17-5",
       "lists": {
         "FIRST_SCREEN_ASSETS": {
           "bytes": 798140,

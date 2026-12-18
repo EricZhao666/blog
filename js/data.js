@@ -1012,7 +1012,7 @@ const POSTS = [
     excerpt: '区分监测、诊断、预测与维护决策的边界，给出分层架构、数据质量门控和长期运行闭环，并汇总合成多工况综合案例的四方法结果。',
     series: '设备健康评估与预测性维护系列',
     seriesOrder: 1,
-    readingMinutes: 8
+    readingMinutes: 9
   },
   {
     id: 'multi-sensor-condition-monitoring-health-features',
@@ -1052,7 +1052,7 @@ const POSTS = [
     excerpt: '比较阈值、EWMA/CUSUM、PCA 残差、孤立森林、单类 SVM 与自编码器的适用条件，强调异常检测不等于故障诊断并用合成案例说明数据质量门控。',
     series: '设备健康评估与预测性维护系列',
     seriesOrder: 5,
-    readingMinutes: 8
+    readingMinutes: 9
   },
   {
     id: 'multi-condition-equipment-health-assessment-baseline',
@@ -1062,7 +1062,7 @@ const POSTS = [
     excerpt: '讨论多工况下正常基线建模、分层/聚类风险、杠杆值外推与条件残差，对比无补偿、条件补偿及偏置隔离方法的合成结果。',
     series: '设备健康评估与预测性维护系列',
     seriesOrder: 6,
-    readingMinutes: 6
+    readingMinutes: 7
   },
   {
     id: 'physics-residual-model-fault-diagnosis',
@@ -1122,7 +1122,7 @@ const POSTS = [
     excerpt: '整合长期自主设备健康管理架构，完整呈现合成多工况综合案例的数据协议、5 种子检测/HI/RUL/维护成本结果、失败模式与可复现边界。',
     series: '设备健康评估与预测性维护系列',
     seriesOrder: 12,
-    readingMinutes: 10
+    readingMinutes: 15
   }
 ];
 

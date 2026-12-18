@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "phase": "Content-R8",
-  "recordedAt": "2026-12-17",
+  "recordedAt": "2026-12-18",
   "posts": 114,
   "papers": 272,
   "materials": 74,
@@ -26,11 +26,11 @@
   "firstScreenAllCriticalBytes": 776064,
   "firstScreenJsRequestCount": 4,
   "firstScreenTotalRequestCount": 7,
-  "searchIndexBytes": 859670,
+  "searchIndexBytes": 869358,
   "contentLinksBytes": 559830,
   "papersJsBytes": 199800,
-  "swVersion": "2026-12-17-4",
-  "swAssetDigest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
+  "swVersion": "2026-12-17-5",
+  "swAssetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
   "swAssetCount": 46,
   "swTotalBytes": 2747904,
   "suites": 112,
@@ -48,6 +48,8 @@
     "首屏 JS 559,866 B / 预算 640,000 B / 剩余 80,134 B；js/data.js 60,195 + js/user-posts.js 205 + js/knowledge.js 80,089 + js/app.js 419,377。",
     "生产静态资源（js/data.js、js/search-discovery.js、js/tech-navigation.js、sw.js 等）发生变化，SW CACHE_VERSION 由 2026-12-17-3 递增为 2026-12-17-4。",
     "图谱显式边 1079（+116）、系列边 512（+66）、孤立节点保持 147；新增内容产生的摘要缺失 WARNING 未编造摘要补齐。",
-    "旧 M4C / M4CR / Content-R7 基线文件作为历史证据保留，不随 Content-R8 改写。"
-  ]
+    "旧 M4C / M4CR / Content-R7 基线文件作为历史证据保留，不随 Content-R8 改写。",
+    "Content-R8-R 修复案例标签/事件口径并更新相关文章正文，搜索索引由 859670 变为 869358 B；同步修正 4 篇文章 readingMinutes 元数据（js/data.js 内容哈希变化但首屏字节不变），按契约将 SW CACHE_VERSION 从 2026-12-17-4 递增为 2026-12-17-5，全资产 46 项/2,747,904 B。"
+  ],
+  "r8rRepair": "Content-R8-R case labels/event metrics; content IDs unchanged; SW precache assets unchanged (search index is runtime data)"
 }

@@ -920,18 +920,18 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 10652,
-      "contentChars": 4660,
-      "contentSha256": "513bb7916b3109af0c8a57389807a8385f77f89f98adc76f447cf0f83550e087",
+      "contentBytes": 11273,
+      "contentChars": 4965,
+      "contentSha256": "2f7e2582b28c3b7b3c98cb435b7b247e7b1a2b772520f4d82902ddd185afbd16",
       "file": "data/posts/industrial-equipment-health-management-architecture.md",
       "id": "industrial-equipment-health-management-architecture",
-      "metaSha256": "d0f546ce53e40c4290255e2fd55cf314cdf11201092ccbb39e6bb9d31d30857c",
-      "readingMinutes": 8
+      "metaSha256": "24231edbf2ee373e5a5f8f5f4610c1662d3eb02c811b26b64512e5d3452dae26",
+      "readingMinutes": 9
     },
     {
-      "contentBytes": 9663,
-      "contentChars": 4699,
-      "contentSha256": "f9a8681689e6f4a12aef267e7cf0a26c27349f5fdef25af4b518953e5d6fbe60",
+      "contentBytes": 10184,
+      "contentChars": 4932,
+      "contentSha256": "8db59d3be142bce173e3f5a128436ad724e2e93ad4b486dfcb529fed1a9a8c1b",
       "file": "data/posts/multi-sensor-condition-monitoring-health-features.md",
       "id": "multi-sensor-condition-monitoring-health-features",
       "metaSha256": "b12145893f31c0b5c7469200ede071c3e7995a02b484b292b86f2caa85a9121b",
@@ -947,45 +947,45 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 8189,
-      "contentChars": 4027,
-      "contentSha256": "3ab152ed7eb974045de29d8a6f0c602f1b3674b0e435ac87016fef3aad86f9b0",
+      "contentBytes": 8567,
+      "contentChars": 4221,
+      "contentSha256": "3d6901f5e28ddb69241e228c1abf86152352ffb503270dfdd274b409101e7fb8",
       "file": "data/posts/equipment-health-index-construction-validation.md",
       "id": "equipment-health-index-construction-validation",
       "metaSha256": "63f3a0dc1c0f247369ce108816496e6121c647c7750040d748a43105e3b13733",
       "readingMinutes": 7
     },
     {
-      "contentBytes": 9363,
-      "contentChars": 4588,
-      "contentSha256": "cf54c344937ab47bb2490db57b9afbc6cb3f32a44c03f22e36cb8562b2bd3b61",
+      "contentBytes": 11077,
+      "contentChars": 5450,
+      "contentSha256": "c02eb5a16a1fcd564c2e325bd56c043a82e669fb072fa125248f149606b60bca",
       "file": "data/posts/industrial-time-series-anomaly-detection-unsupervised.md",
       "id": "industrial-time-series-anomaly-detection-unsupervised",
-      "metaSha256": "b046aaedc1a439f982e025183737fb6edf1089b28e83233b5e8a7270e67602b5",
-      "readingMinutes": 8
+      "metaSha256": "fb08923a14f63b359ce4f5471f71dc796f18f6e10da6e268857864f29496fc7e",
+      "readingMinutes": 9
     },
     {
-      "contentBytes": 7490,
-      "contentChars": 3774,
-      "contentSha256": "1598c51556d55f99b8ae301cd433ba65ea3b51c74e52f489b74d0d106c520a88",
+      "contentBytes": 8223,
+      "contentChars": 4149,
+      "contentSha256": "3593a806d8ac0bdd0ce09aa175e553da6f07e5d7b9f198adcd19af555734f966",
       "file": "data/posts/multi-condition-equipment-health-assessment-baseline.md",
       "id": "multi-condition-equipment-health-assessment-baseline",
-      "metaSha256": "84202ab5523c6de819ae047e98c1558bd7a60c247ad5d7e103f69b61f2d650f9",
-      "readingMinutes": 6
+      "metaSha256": "4ab551b0ea04d2690cf7904944da0aa35951ee367727be7204f1b03582b24fda",
+      "readingMinutes": 7
     },
     {
-      "contentBytes": 8115,
-      "contentChars": 3919,
-      "contentSha256": "334d26b5b2421946913ef6fee52bc4e3d830db03a323b06229a14b04d619eb54",
+      "contentBytes": 8362,
+      "contentChars": 4020,
+      "contentSha256": "f80c6e558c59974878aaab4723c5fc7979fd1c29bf7027caec9f8be2a8ebf216",
       "file": "data/posts/physics-residual-model-fault-diagnosis.md",
       "id": "physics-residual-model-fault-diagnosis",
       "metaSha256": "1101c109c89ec69afd4fe2bd5aa32e49308380c688430e2c91c3818fd3b916fe",
       "readingMinutes": 7
     },
     {
-      "contentBytes": 8736,
-      "contentChars": 3942,
-      "contentSha256": "4d9943e6545ae4bc6d46423d22dcd731cb6d19ff64be03fdd42445257f16d4ea",
+      "contentBytes": 9059,
+      "contentChars": 4091,
+      "contentSha256": "82f316ff8d50916a4534eb099bb7e7809b9bd9ac2f5b4179ea7c71c63771d827",
       "file": "data/posts/data-driven-fault-diagnosis-deep-learning.md",
       "id": "data-driven-fault-diagnosis-deep-learning",
       "metaSha256": "11a37a453d1a6665fb5885d0aa3d642bff873b70ae2fe43cfdc75fdeb2d33546",
@@ -1019,28 +1019,28 @@
       "readingMinutes": 8
     },
     {
-      "contentBytes": 12882,
-      "contentChars": 6808,
-      "contentSha256": "0be190f712bcf8452038167496df411c82ab402195353e9915ff2b8e8c984702",
+      "contentBytes": 17988,
+      "contentChars": 9536,
+      "contentSha256": "bdc2abaae69534641f7d327ff0f8822c0ea17db35008572a5344ed7210691a1b",
       "file": "data/posts/long-term-autonomous-equipment-health-management-case.md",
       "id": "long-term-autonomous-equipment-health-management-case",
-      "metaSha256": "7ca69713ad5f7881eedf975eff46be72f9ba63d2c145447ddcefeff0f16bc2f4",
-      "readingMinutes": 10
+      "metaSha256": "ccefb57cee17e6ca17bafb36b62de1d976e0e172c845a2f67cb4077bcbf9fa4e",
+      "readingMinutes": 15
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 859670,
+    "bytes": 869358,
     "path": "data/search-index.json",
-    "sha256": "033f7bdefff22d7dc64297f26d6d61c3058248e7f502a1990779f89a693f1fb5"
+    "sha256": "9ed4c0b0d9e45981800579a455b479be613f884d20bc159884db657e61670edb"
   },
   "source": {
     "bytes": 60195,
-    "contentChars": 487946,
+    "contentChars": 492893,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 114,
-    "sha256": "ead9a4937e28567b69e42597cdc01601f9d9c1d4401bb2e0c350721cf48a573c"
+    "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
   },
   "tagOrder": [
     "具身智能",

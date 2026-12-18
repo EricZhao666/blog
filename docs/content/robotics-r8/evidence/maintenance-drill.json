@@ -220,7 +220,7 @@
         ],
         "index": 8,
         "injection": {
-          "injected": "sw.js CACHE_VERSION '2026-12-17-9' (baseline remains '2026-12-17-5')",
+          "injected": "sw.js CACHE_VERSION '2026-12-17-9' (baseline remains '2026-12-17-6')",
           "location": "sw.js"
         },
         "key": "sw_version_mismatch",
@@ -236,7 +236,7 @@
             {
               "code": "SW_VERSION_MISMATCH",
               "location": "sw.js",
-              "message": "CACHE_VERSION 与基线不一致: sw.js='2026-12-17-9'，基线='2026-12-17-5'",
+              "message": "CACHE_VERSION 与基线不一致: sw.js='2026-12-17-9'，基线='2026-12-17-6'",
               "severity": "BLOCKER"
             }
           ]
@@ -346,8 +346,8 @@
       "searchEvalCases": 58,
       "sitemap": 131,
       "staticPages": 114,
-      "swAssetDigest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
-      "swVersion": "2026-12-17-4"
+      "swAssetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+      "swVersion": "2026-12-17-5"
     },
     "before": {
       "attribution": [],
@@ -384,8 +384,8 @@
       "searchEvalCases": 58,
       "sitemap": 131,
       "staticPages": 114,
-      "swAssetDigest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
-      "swVersion": "2026-12-17-4"
+      "swAssetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+      "swVersion": "2026-12-17-5"
     },
     "unchanged": true
   },
@@ -468,9 +468,9 @@
           },
           {
             "attribution": "内容自然增长",
-            "baselineBytes": 859670,
+            "baselineBytes": 869358,
             "category": "内容自然增长",
-            "currentBytes": 867916,
+            "currentBytes": 877604,
             "deltaBytes": 8246,
             "evidence": "内容规模/派生数据变化（posts 114→126）",
             "resource": "data/search-index.json"
@@ -518,8 +518,8 @@
         "searchEvalCases": 58,
         "sitemap": 143,
         "staticPages": 126,
-        "swAssetDigest": "98bfbbd6fac0d73436093bf475c238fdcabd38499efd3bbbe4d5c134cbefdc26",
-        "swVersion": "2026-12-17-5"
+        "swAssetDigest": "bc883993ba3b1d29326c658b0e6202f50ed88d47f009170062b95328388aed66",
+        "swVersion": "2026-12-17-6"
       },
       "blockers": [],
       "resource": {
@@ -535,9 +535,9 @@
           },
           {
             "attribution": "内容自然增长",
-            "baselineBytes": 859670,
+            "baselineBytes": 869358,
             "category": "内容自然增长",
-            "currentBytes": 867916,
+            "currentBytes": 877604,
             "deltaBytes": 8246,
             "evidence": "内容规模/派生数据变化（posts 114→126）",
             "resource": "data/search-index.json"
@@ -557,7 +557,7 @@
         "headroomBytes": 74806,
         "overBudget": false,
         "status": "PASS",
-        "swVersion": "2026-12-17-5"
+        "swVersion": "2026-12-17-6"
       },
       "summary": {
         "areas": 10,
@@ -610,8 +610,8 @@
         "searchEvalCases": 58,
         "sitemap": 131,
         "staticPages": 114,
-        "swAssetDigest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
-        "swVersion": "2026-12-17-4"
+        "swAssetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+        "swVersion": "2026-12-17-5"
       },
       "codes": [],
       "summary": {
@@ -642,7 +642,7 @@
       [
         "public_papers --sync",
         {
-          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\public_papers.py --public-json C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated\\data\\papers\\public-papers.json --papers-js C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated\\js\\papers.js --sync",
+          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\public_papers.py --public-json C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated\\data\\papers\\public-papers.json --papers-js C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated\\js\\papers.js --sync",
           "code": 0,
           "output": "同步完成: Zotero 32 篇 + 公开增补 270 篇（去重跳过 0 篇）= 共 302 篇论文，74 份学习资料\n"
         }
@@ -650,45 +650,45 @@
       [
         "build_content --sync",
         {
-          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\build_content.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated --sync --now 2026-12-17T00:00:00+00:00",
+          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\build_content.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated --sync --now 2026-12-17T00:00:00+00:00",
           "code": 0,
-          "output": "重建：文章 126 篇（内置 126 + 旧编辑器 0），正文 492708 字符\n  待更新 5 个文件\n    data/content-links.json            606684 B\n    data/posts/manifest.json            53747 B\n    data/search-index.json             867916 B\n    feed.xml                            69484 B\n    js/data.js                          65523 B\nOK: 已写入 5 个文件（id 集合 126 篇，feed 126 条）\n提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml\n"
+          "output": "重建：文章 126 篇（内置 126 + 旧编辑器 0），正文 497655 字符\n  待更新 5 个文件\n    data/content-links.json            606684 B\n    data/posts/manifest.json            53749 B\n    data/search-index.json             877604 B\n    feed.xml                            69484 B\n    js/data.js                          65523 B\nOK: 已写入 5 个文件（id 集合 126 篇，feed 126 条）\n提示: 本条命令不生成静态文章页；如正文或元数据有变化，请运行 node gen_post_pages.js --sync 更新 posts/ 与 sitemap.xml\n"
         }
       ],
       [
         "gen_post_pages --sync",
         {
-          "cmd": "node D:\\workfunny\\blog\\gen_post_pages.js --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated --out-dir C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated --sync --now 2026-12-17",
+          "cmd": "node D:\\workfunny\\blog\\gen_post_pages.js --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated --out-dir C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated --sync --now 2026-12-17",
           "code": 0,
-          "output": "重建：文章 126 篇（全量策略）\n  产物: 126 个静态页 / 2182 KB HTML / sitemap 143 条 / 生成耗时 2.4s\nOK: 已写入 129 个文件（清理过期入口 0 个）\n"
+          "output": "重建：文章 126 篇（全量策略）\n  产物: 126 个静态页 / 2193 KB HTML / sitemap 143 条 / 生成耗时 2.4s\nOK: 已写入 129 个文件（清理过期入口 0 个）\n"
         }
       ],
       [
         "record-sw-baseline (isolated)",
         {
-          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\resource_budget.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated --record-sw-baseline --now 2026-12-17",
+          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\resource_budget.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated --record-sw-baseline --now 2026-12-17",
           "code": 0,
-          "output": "已写入 C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated\\docs\\maintenance\\m4c-governance\\sw-baseline.json（CACHE_VERSION=2026-12-17-5 assetDigest=98bfbbd6fac0d734）\n"
+          "output": "已写入 C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated\\docs\\maintenance\\m4c-governance\\sw-baseline.json（CACHE_VERSION=2026-12-17-6 assetDigest=bc883993ba3b1d29）\n"
         }
       ],
       [
         "content_audit (isolated)",
         {
-          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\content_audit.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated",
+          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\content_audit.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated",
           "code": 0,
-          "output": "OPTIONAL_META js/papers.js#pub-antoni-cyclic-spectral-2007: 论文缺少非阻断元数据 abstract: pub-antoni-cyclic-spectral-2007\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-fyfe-munck-order-tracking-1997: 论文缺少非阻断元数据 abstract: pub-fyfe-munck-order-tracking-1997\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-widodo-svm-monitoring-2007: 论文缺少非阻断元数据 abstract: pub-widodo-svm-monitoring-2007\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-malhi-gao-pca-feature-2004: 论文缺少非阻断元数据 abstract: pub-malhi-gao-pca-feature-2004\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-qiu-wavelet-bearing-prognostics-2006: 论文缺少非阻断元数据 abstract: pub-qiu-wavelet-bearing-prognostics-2006\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-gebraeel-vibration-rul-2004: 论文缺少非阻断元数据 abstract: pub-gebraeel-vibration-rul-2004\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-generalized-health-indicator-2021: 论文缺少非阻断元数据 abstract: pub-generalized-health-indicator-2021\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-willsky-failure-detection-survey-1976: 论文缺少非阻断元数据 abstract: pub-willsky-failure-detection-survey-1976\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zhao-dl-diagnosis-benchmark-2020: 论文缺少非阻断元数据 abstract: pub-zhao-dl-diagnosis-benchmark-2020\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-shao-deep-transfer-diagnosis-2019: 论文缺少非阻断元数据 abstract: pub-shao-deep-transfer-diagnosis-2019\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-lei-ml-diagnosis-roadmap-2020: 论文缺少非阻断元数据 abstract: pub-lei-ml-diagnosis-roadmap-2020\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-si-rul-statistical-review-2011: 论文缺少非阻断元数据 abstract: pub-si-rul-statistical-review-2011\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-vannoortwijk-gamma-maintenance-2009: 论文缺少非阻断元数据 abstract: pub-vannoortwijk-gamma-maintenance-2009\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-singleton-ekf-rul-2015: 论文缺少非阻断元数据 abstract: pub-singleton-ekf-rul-2015\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-orchard-particle-filter-prognosis-2009: 论文缺少非阻断元数据 abstract: pub-orchard-particle-filter-prognosis-2009\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zheng-lstm-rul-2017: 论文缺少非阻断元数据 abstract: pub-zheng-lstm-rul-2017\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-li-deep-cnn-rul-2018: 论文缺少非阻断元数据 abstract: pub-li-deep-cnn-rul-2018\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-si-nonlinear-diffusion-rul-2012: 论文缺少非阻断元数据 abstract: pub-si-nonlinear-diffusion-rul-2012\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-mccall-maintenance-survey-1965: 论文缺少非阻断元数据 abstract: pub-mccall-maintenance-survey-1965\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-cho-parlar-multiunit-maintenance-1991: 论文缺少非阻断元数据 abstract: pub-cho-parlar-multiunit-maintenance-1991\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-alaswad-xiang-cbm-review-2017: 论文缺少非阻断元数据 abstract: pub-alaswad-xiang-cbm-review-2017\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-dejonge-scarf-maintenance-review-2020: 论文缺少非阻断元数据 abstract: pub-dejonge-scarf-maintenance-review-2020\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-wen-cnn-fault-diagnosis-2018: 论文缺少非阻断元数据 abstract: pub-wen-cnn-fault-diagnosis-2018\n[WARNING] GRAPH_ISOLATED_NODES data/content-links.json: 图谱存在 165 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）\n[MANUAL_REVIEW] MANUAL_EXTERNAL_LINKS manual: 外部链接可达性按契约不做 CI 强门禁（避免依赖实时外网稳定性）；发布前人工抽查新增外链。\n[MANUAL_REVIEW] MANUAL_TOPIC_DUPLICATION manual: 主题重复/观点重复无法由确定性规则完全判定；Content-R 新增前需人工检索既有标题与摘要（脚本仅查精确重复与标识冲突）。\n[MANUAL_REVIEW] MANUAL_BUDGET_REVIEW manual: 首屏 JS 预算 640,000 B，当前剩余 74806 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。\n[MANUAL_REVIEW] MANUAL_RELEASE_EVIDENCE manual: PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。\nSUMMARY: PASS (areas=10 blockers=0 warnings=104 manualReviews=4)\nBASELINE: posts=126 papers=302 graphNodes=573 staticPages=126 sitemap=143 eval=58 sw=2026-12-17-5 firstScreenJs=565194/640000 headroom=74806\n"
+          "output": "OPTIONAL_META js/papers.js#pub-antoni-cyclic-spectral-2007: 论文缺少非阻断元数据 abstract: pub-antoni-cyclic-spectral-2007\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-fyfe-munck-order-tracking-1997: 论文缺少非阻断元数据 abstract: pub-fyfe-munck-order-tracking-1997\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-widodo-svm-monitoring-2007: 论文缺少非阻断元数据 abstract: pub-widodo-svm-monitoring-2007\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-malhi-gao-pca-feature-2004: 论文缺少非阻断元数据 abstract: pub-malhi-gao-pca-feature-2004\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-qiu-wavelet-bearing-prognostics-2006: 论文缺少非阻断元数据 abstract: pub-qiu-wavelet-bearing-prognostics-2006\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-gebraeel-vibration-rul-2004: 论文缺少非阻断元数据 abstract: pub-gebraeel-vibration-rul-2004\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-generalized-health-indicator-2021: 论文缺少非阻断元数据 abstract: pub-generalized-health-indicator-2021\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-willsky-failure-detection-survey-1976: 论文缺少非阻断元数据 abstract: pub-willsky-failure-detection-survey-1976\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zhao-dl-diagnosis-benchmark-2020: 论文缺少非阻断元数据 abstract: pub-zhao-dl-diagnosis-benchmark-2020\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-shao-deep-transfer-diagnosis-2019: 论文缺少非阻断元数据 abstract: pub-shao-deep-transfer-diagnosis-2019\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-lei-ml-diagnosis-roadmap-2020: 论文缺少非阻断元数据 abstract: pub-lei-ml-diagnosis-roadmap-2020\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-si-rul-statistical-review-2011: 论文缺少非阻断元数据 abstract: pub-si-rul-statistical-review-2011\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-vannoortwijk-gamma-maintenance-2009: 论文缺少非阻断元数据 abstract: pub-vannoortwijk-gamma-maintenance-2009\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-singleton-ekf-rul-2015: 论文缺少非阻断元数据 abstract: pub-singleton-ekf-rul-2015\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-orchard-particle-filter-prognosis-2009: 论文缺少非阻断元数据 abstract: pub-orchard-particle-filter-prognosis-2009\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zheng-lstm-rul-2017: 论文缺少非阻断元数据 abstract: pub-zheng-lstm-rul-2017\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-li-deep-cnn-rul-2018: 论文缺少非阻断元数据 abstract: pub-li-deep-cnn-rul-2018\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-si-nonlinear-diffusion-rul-2012: 论文缺少非阻断元数据 abstract: pub-si-nonlinear-diffusion-rul-2012\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-mccall-maintenance-survey-1965: 论文缺少非阻断元数据 abstract: pub-mccall-maintenance-survey-1965\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-cho-parlar-multiunit-maintenance-1991: 论文缺少非阻断元数据 abstract: pub-cho-parlar-multiunit-maintenance-1991\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-alaswad-xiang-cbm-review-2017: 论文缺少非阻断元数据 abstract: pub-alaswad-xiang-cbm-review-2017\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-dejonge-scarf-maintenance-review-2020: 论文缺少非阻断元数据 abstract: pub-dejonge-scarf-maintenance-review-2020\n[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-wen-cnn-fault-diagnosis-2018: 论文缺少非阻断元数据 abstract: pub-wen-cnn-fault-diagnosis-2018\n[WARNING] GRAPH_ISOLATED_NODES data/content-links.json: 图谱存在 165 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）\n[MANUAL_REVIEW] MANUAL_EXTERNAL_LINKS manual: 外部链接可达性按契约不做 CI 强门禁（避免依赖实时外网稳定性）；发布前人工抽查新增外链。\n[MANUAL_REVIEW] MANUAL_TOPIC_DUPLICATION manual: 主题重复/观点重复无法由确定性规则完全判定；Content-R 新增前需人工检索既有标题与摘要（脚本仅查精确重复与标识冲突）。\n[MANUAL_REVIEW] MANUAL_BUDGET_REVIEW manual: 首屏 JS 预算 640,000 B，当前剩余 74806 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。\n[MANUAL_REVIEW] MANUAL_RELEASE_EVIDENCE manual: PR 正文、交付报告与 CI 证据需人工核对一致（自动化只保证本地审计与门禁结果可复现）。\nSUMMARY: PASS (areas=10 blockers=0 warnings=104 manualReviews=4)\nBASELINE: posts=126 papers=302 graphNodes=573 staticPages=126 sitemap=143 eval=58 sw=2026-12-17-6 firstScreenJs=565194/640000 headroom=74806\n"
         }
       ],
       [
         "resource_budget --check (isolated)",
         {
-          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\resource_budget.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated --json C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-rhffmpl2\\isolated-resource-check.json",
+          "cmd": "C:\\Users\\13392\\AppData\\Local\\DoubaoWork\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\python\\python.exe D:\\workfunny\\blog\\scripts\\resource_budget.py --root C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated --json C:\\Users\\13392\\AppData\\Local\\Temp\\m4c-drill-p0c_1d8a\\isolated-resource-check.json",
           "code": 0,
-          "output": "== M4C resource budget ==\n首屏 JS: 565194 B / 预算 640000 B (剩余 74806 B)\n  js  js/data.js             65523 B\n  js  js/user-posts.js         205 B\n  js  js/knowledge.js        80089 B\n  js  js/app.js             419377 B\n首屏 CSS: 207354 B\n搜索索引: 867916 B | 图谱数据: 606684 B (nodes=573)\nSW CACHE_VERSION: 2026-12-17-5 | 基线: 2026-12-17-5 | assetDigest: 98bfbbd6fac0d734\n  REQUIRED_ASSETS      count=8   bytes=876881  \n  OPTIONAL_CORE        count=7   bytes=80041   \n  OPTIONAL_ASSETS      count=31  bytes=1861045 \n  FIRST_SCREEN_ASSETS  count=7   bytes=803468  \n-- 资源变更归因 --\n  [内容自然增长] js/data.js +5328 B: 文章数 114→126\n  [内容自然增长] data/search-index.json +8246 B: 内容规模/派生数据变化（posts 114→126）\n  [内容自然增长] data/content-links.json +46854 B: 内容规模/派生数据变化（posts 114→126）\nSUMMARY: PASS (blockers=0)\n"
+          "output": "== M4C resource budget ==\n首屏 JS: 565194 B / 预算 640000 B (剩余 74806 B)\n  js  js/data.js             65523 B\n  js  js/user-posts.js         205 B\n  js  js/knowledge.js        80089 B\n  js  js/app.js             419377 B\n首屏 CSS: 207354 B\n搜索索引: 877604 B | 图谱数据: 606684 B (nodes=573)\nSW CACHE_VERSION: 2026-12-17-6 | 基线: 2026-12-17-6 | assetDigest: bc883993ba3b1d29\n  REQUIRED_ASSETS      count=8   bytes=876881  \n  OPTIONAL_CORE        count=7   bytes=80041   \n  OPTIONAL_ASSETS      count=31  bytes=1861045 \n  FIRST_SCREEN_ASSETS  count=7   bytes=803468  \n-- 资源变更归因 --\n  [内容自然增长] js/data.js +5328 B: 文章数 114→126\n  [内容自然增长] data/search-index.json +8246 B: 内容规模/派生数据变化（posts 114→126）\n  [内容自然增长] data/content-links.json +46854 B: 内容规模/派生数据变化（posts 114→126）\nSUMMARY: PASS (blockers=0)\n"
         }
       ]
     ],
-    "swVersionAfter": "2026-12-17-5"
+    "swVersionAfter": "2026-12-17-6"
   },
   "verdict": "PASS"
 }

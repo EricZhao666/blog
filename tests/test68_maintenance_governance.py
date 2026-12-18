@@ -8,7 +8,7 @@
   - 资源预算：首屏 JS 559,866B / 640,000B / 剩余 80,134B，不擅自放宽；SW 版本与资源清单/基线一致；
   - M4CR 契约：js/editor.js 按需加载、五规模 A–E 隔离演练、58 条搜索零退步、M4CR 基线证据与报告；
   - Content-R7 契约：12 篇过程控制文章 / 30 篇核验论文、58 条冻结搜索零退步、12 条 R7 领域评测、552,142B 首屏与 SW 2026-12-17-3；
-  - Content-R8 契约：12 篇设备健康评估与预测性维护文章 / 30 篇 Crossref 核验论文、114/272/531/114/131 规模、12 条 R8 领域评测、合成综合案例可复现、559,866B 首屏与 SW 2026-12-17-4；
+  - Content-R8 契约：12 篇设备健康评估与预测性维护文章 / 30 篇 Crossref 核验论文、114/272/531/114/131 规模、12 条 R8 领域评测、合成综合案例可复现、559,866B 首屏与 SW 2026-12-17-5；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
   - 测试治理：112 套注册表、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
@@ -21,6 +21,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -376,7 +377,7 @@ def main():
               and r8ev.get('firstScreenJsBytes') == 559866
               and r8ev.get('firstScreenJsBudgetBytes') == 640000
               and r8ev.get('firstScreenJsHeadroomBytes') == 80134
-              and r8ev.get('swVersion') == '2026-12-17-4')
+              and r8ev.get('swVersion') == '2026-12-17-5')
 
     audit_ev_path = os.path.join(ROOT, 'docs', 'maintenance', 'm4c-governance', 'content-audit-baseline.json')
     check('B4 统一审计报告证据存在且 PASS', os.path.isfile(audit_ev_path) and
@@ -393,13 +394,13 @@ def main():
           ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and [f['bytes'] for f in st['firstScreen']['scripts']] == [60195, 205, 80089, 419377]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 207,354 B；搜索索引 859,670 B；图谱数据 559,830 B',
+    check('C3 首屏 CSS 207,354 B；搜索索引 869,358 B；图谱数据 559,830 B',
           st['firstScreen']['cssBytes'] == 207354
-          and st['searchIndex']['bytes'] == 859670
+          and st['searchIndex']['bytes'] == 869358
           and st['graph']['file']['bytes'] == 559830)
-    check('C4 SW 版本基线一致（2026-12-17-4）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-17-4'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-4'
+    check('C4 SW 版本基线一致（2026-12-17-5）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-17-5'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-17-5'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
@@ -416,7 +417,7 @@ def main():
           defer_scripts == ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and "js/editor.js" in idx_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-17-4'" in sw_src)
+          and "CACHE_VERSION = '2026-12-17-5'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -653,7 +654,7 @@ def main():
         check('F19 M4CR 报告包含“%s”' % kw_name, all(k in m4cr_report for k in kws),
               [k for k in kws if k not in m4cr_report])
     check('F20 维护指南更新为 R8 当前值并保留 M4CR/Content-R7 历史报告引用',
-          '559,866' in guide and '80,134' in guide and '2026-12-17-4' in guide
+          '559,866' in guide and '80,134' in guide and '2026-12-17-5' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
           and 'Content-R7' in guide and 'Content-R8' in guide)
     check('F21 M4CR 未新增独立测试套件（仍 112 套）且四分片不变',
@@ -736,7 +737,7 @@ def main():
             ('覆盖与知识关联', ['覆盖', '图谱', '531']),
             ('综合案例与仿真边界', ['综合案例', '合成', '仿真']),
             ('搜索评测前后对比', ['搜索评测', '58', '12']),
-            ('规模与资源变化', ['首屏', '559,866', '2026-12-17-4']),
+            ('规模与资源变化', ['首屏', '559,866', '2026-12-17-5']),
             ('测试与 CI', ['测试', 'CI', '112']),
             ('未解决与人工审查', ['未解决', '人工审查']),
         ]:
@@ -836,6 +837,90 @@ def main():
           read_json('docs/content/robotics-r8/evidence/maintenance-drill.json').get('verdict') == 'PASS'
           and read_json('docs/content/robotics-r8/evidence/resource-budget-after.json').get('status') == 'PASS'
           and st['budget']['firstScreenJsBudgetBytes'] == 640000)
+    boundary_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r8', 'case', 'test_r8_phm_boundaries.py')
+    proc = subprocess.run([sys.executable, boundary_path], cwd=ROOT, capture_output=True,
+                          text=True, encoding='utf-8', errors='replace', timeout=120)
+    boundary_out = (proc.stdout or '') + '\n' + (proc.stderr or '')
+    check('H13 R8-R 综合案例 12 项独立边界测试全部通过',
+          proc.returncode == 0 and 'Ran 12 tests' in boundary_out and 'OK' in boundary_out,
+          extra=(boundary_out.strip().splitlines()[-1] if boundary_out.strip() else 'no output'))
+    case_res2 = read_json('docs/content/robotics-r8/case/r8_phm_results.json')
+    settings2 = case_res2.get('settings', {})
+    agg2 = case_res2.get('aggregate', {})
+    pooled2 = agg2.get('pooledDetection', {})
+    events_ok = True
+    try:
+        for seed_rec in case_res2.get('perSeed', []):
+            for ev in seed_rec.get('faultEvents', []):
+                for k in ('event_type', 'start', 'end', 'duration', 'detection_by_method'):
+                    events_ok = events_ok and k in ev
+                for m in 'ABCD':
+                    dm = ev['detection_by_method'][m]
+                    if dm['detected']:
+                        events_ok = events_ok and ev['start'] <= dm['first_detection_time'] <= ev['end']
+                        events_ok = events_ok and dm['detection_delay'] == dm['first_detection_time'] - ev['start']
+                    else:
+                        events_ok = events_ok and dm['first_detection_time'] is None and dm['detection_delay'] is None
+    except Exception:
+        events_ok = False
+    check('H14 R8-R 案例结果采用统一 0.25/0.10/5 常量并输出事件级与点级分离指标',
+          case_res2.get('schemaVersion') == 2
+          and settings2.get('faultLabelD') == 0.25
+          and settings2.get('hiEvalMinD') == 0.10
+          and settings2.get('suddenAnomalyInjectionCycles') == 5
+          and 'faultThresholdD' not in settings2
+          and all(m in pooled2 for m in 'ABCD')
+          and all(k in pooled2['D'] for k in ('tp', 'fp', 'tn', 'fn', 'precision', 'recall', 'f1',
+                                              'eventTotal', 'eventDetected', 'eventMissed',
+                                              'episodeDetectionRate', 'conditionalDetectionDelayMean',
+                                              'unmatchedAlarmEpisodes'))
+          and all(et in pooled2['D'].get('eventByType', {})
+                  for et in ('degradation', 'sudden_anomaly', 'degradation_with_anomaly'))
+          and events_ok)
+    evid = read_json('docs/content/robotics-r8/evidence/case-repair-before-after.json')
+    repair_md = read('docs/content/robotics-r8/CONTENT_R8R_REPAIR_REPORT.md')
+    unchanged = evid.get('unchangedProof', {})
+    check('H15 R8-R 修复报告、前后证据与统一常量一致（12 项边界测试、未受影响指标重跑证明）',
+          evid.get('constants') == {'faultLabelD': 0.25, 'hiEvalMinD': 0.1,
+                                    'suddenAnomalyInjectionCycles': 5}
+          and evid.get('boundaryTests', {}).get('cases') == 12
+          and evid.get('boundaryTests', {}).get('status') == 'PASS'
+          and all(unchanged.get(k) is True for k in (
+              'hiAggregateExactEqual', 'rulAggregateExactEqual',
+              'maintenanceAggregateExactEqual', 'hiPerSeedAllEqual',
+              'rulPerSeedAllEqual', 'maintenancePerSeedAllEqual',
+              'calibrationPerSeedAllEqual'))
+          and all(s in repair_md for s in ('0.25', '0.10', '5 周期', '事件级',
+                                            '边界测试 12/12 PASS', '未检出')))
+    ev58_old = read_json('docs/content/robotics-r8/evidence/search-eval-after.json')
+    ev58_new = read_json('docs/content/robotics-r8/evidence/search-eval-58-r8r.json')
+    evr7_old = read_json('docs/content/robotics-r8/evidence/search-eval-r7-after.json')
+    evr7_new = read_json('docs/content/robotics-r8/evidence/search-eval-r7-r8r.json')
+    evr8_old = read_json('docs/content/robotics-r8/evidence/search-eval-r8-after.json')
+    evr8_new = read_json('docs/content/robotics-r8/evidence/search-eval-r8-r8r.json')
+    dom_old = read_json('docs/content/robotics-r8/evidence/search-dom-after.json')
+    dom_new = read_json('docs/content/robotics-r8/evidence/search-dom-r8r.json')
+    r8_ui_changes = read_json('docs/content/robotics-r8/evidence/search-diff-r8-r8r.json')
+    r8_no_regress = True
+    for x, y in zip(evr8_old.get('rows', []), evr8_new.get('rows', [])):
+        r8_no_regress = (r8_no_regress and x.get('top') == y.get('top')
+                         and x.get('status') == y.get('status')
+                         and x.get('uiTop', [])[:3] == y.get('uiTop', [])[:3])
+    check('H16 R8-R 搜索评测无实质退步（58/R7 逐行一致，R8 internal/Top3 命中不变，DOM 一致）',
+          ev58_old.get('rows') == ev58_new.get('rows')
+          and ev58_old.get('overall') == ev58_new.get('overall')
+          and read_json('docs/content/robotics-r8/evidence/search-diff-58-r8r.json') == []
+          and evr7_old.get('rows') == evr7_new.get('rows')
+          and evr7_old.get('overall') == evr7_new.get('overall')
+          and evr8_old.get('overall') == evr8_new.get('overall')
+          and r8_no_regress
+          and read_json('docs/content/robotics-r8/evidence/search-diff-r7.json') == []
+          and sorted(d.get('id') for d in r8_ui_changes) == ['e02', 'e09']
+          and all(set(d.get('changedFields', [])) <= {'uiTop', 'total'}
+                  and 'uiTop' in d.get('changedFields', []) for d in r8_ui_changes)
+          and dom_old.get('rows') == dom_new.get('rows')
+          and dom_old.get('overall') == dom_new.get('overall')
+          and dom_old.get('byCategory') == dom_new.get('byCategory'))
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

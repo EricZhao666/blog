@@ -27,7 +27,7 @@
       {
         "bytes": 60195,
         "path": "js/data.js",
-        "sha256": "ead9a4937e28567b69e42597cdc01601f9d9c1d4401bb2e0c350721cf48a573c"
+        "sha256": "676a92add7258eaeaef1387cd7ba6e42b8c45cb139af3a54f057d7d7fc7d9885"
       },
       {
         "bytes": 205,
@@ -253,22 +253,22 @@
   },
   "root": "D:\\workfunny\\blog",
   "searchIndex": {
-    "bytes": 859670,
+    "bytes": 869358,
     "path": "data/search-index.json",
-    "sha256": "033f7bdefff22d7dc64297f26d6d61c3058248e7f502a1990779f89a693f1fb5"
+    "sha256": "9ed4c0b0d9e45981800579a455b479be613f884d20bc159884db657e61670edb"
   },
   "status": "PASS",
   "sw": {
     "assetDigest": {
       "assetCount": 46,
-      "digest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
+      "digest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
       "missing": [],
       "totalBytes": 2747904
     },
     "baseline": {
       "assetCount": 46,
-      "assetDigest": "d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101",
-      "cacheVersion": "2026-12-17-4",
+      "assetDigest": "bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c",
+      "cacheVersion": "2026-12-17-5",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
           "bytes": 798140,
@@ -292,11 +292,11 @@
         }
       },
       "phase": "M4C",
-      "recordedAt": "2026-12-17",
+      "recordedAt": "2026-12-18",
       "schemaVersion": 1,
       "totalBytes": 2747904
     },
-    "cacheVersion": "2026-12-17-4",
+    "cacheVersion": "2026-12-17-5",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
         "bytes": 798140,

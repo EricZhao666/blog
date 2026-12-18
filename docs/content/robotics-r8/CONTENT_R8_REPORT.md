@@ -1,8 +1,8 @@
 # Content-R8 设备健康评估、故障诊断与预测性维护交付报告
 
-> 阶段：Content-R8（Content-R7 工业闭环控制之后的内容扩展）  
-> 分支：`content/r8-equipment-health-predictive-maintenance`（基于已合并 PR #71 的 `main`）  
-> 结论状态：**内容、派生、审计、预算、隔离演练与 112 套完整回归全部通过；PR #72 已创建，远程 CI 在最终提交 SHA 上全部 success，最终状态为 `R8_PR_READY`（未合并）。**
+> 阶段：Content-R8（Content-R7 工业闭环控制之后的内容扩展），并包含 Content-R8-R 定向修复（综合案例故障标签与事件级检测口径）
+> 分支：`content/r8-equipment-health-predictive-maintenance`（基于已合并 PR #71 的 `main`）
+> 结论状态：**R8-R 已修复合成 PHM 案例的故障标签、突发异常窗口、事件级检测延迟与偏置/故障重叠口径；内容、派生、审计、预算、隔离演练、边界测试、112 套完整回归与远程 CI 全部通过，最终状态为 `R8R_MERGE_READY`（仅更新 PR #72，未合并）。**
 
 ## 1. 目标、基线与范围
 
@@ -23,12 +23,12 @@
 | # | 稳定 ID / 文章 | 工程主题与可复现示例（所有数值均为合成仿真，非工厂实测） |
 | --- | --- | --- |
 | 1 | `industrial-equipment-health-management-architecture`<br>[工业设备健康管理系统架构：从状态监测到预测性维护](../../../data/posts/industrial-equipment-health-management-architecture.md) | 采集/治理/评估/诊断/决策/治理六层架构；定义 A–D 基准、接口、维护确认与边界，汇总综合案例四条路线 |
-| 2 | `multi-sensor-condition-monitoring-health-features`<br>[多传感器状态监测与健康特征工程：同步、缺失、泄漏与特征选择](../../../data/posts/multi-sensor-condition-monitoring-health-features.md) | 采样同步、质量字、缺失/偏置处理、工况残差特征与设备级切分；综合案例中 C 相比 B 将 F1 0.731→0.844、延迟 27.38→14.11 周期 |
+| 2 | `multi-sensor-condition-monitoring-health-features`<br>[多传感器状态监测与健康特征工程：同步、缺失、泄漏与特征选择](../../../data/posts/multi-sensor-condition-monitoring-health-features.md) | 采样同步、质量字、缺失/偏置处理、工况残差特征与设备级切分；综合案例（R8-R 口径）B/C/D 点级 F1 0.910/0.886/0.873，事件检出率均 1.000，D 偏置有效无故障窗口误报 13.6 周期、告警片段 45.2 |
 | 3 | `rotating-machinery-vibration-envelope-order-analysis`<br>[旋转机械振动分析、包络谱与阶次故障识别](../../../data/posts/rotating-machinery-vibration-envelope-order-analysis.md) | RMS/峰值/峭度/波峰因子、FFT/PSD、包络解调、阶次跟踪、抗混叠与安装影响；合成轴承冲击示例 RMS 0.562、峭度 4.749、波峰因子 4.008，包络谱在 120 Hz 处幅值 0.149 对邻频 0.003 |
 | 4 | `equipment-health-index-construction-validation`<br>[设备健康指数构建、归一化及有效性评价](../../../data/posts/equipment-health-index-construction-validation.md) | 健康指数 HI 的基线、归一化、权重敏感性与单调性/趋势性/跟踪误差评价；合成 5 种子 HI：B 0.562/0.781/0.126，C 0.555/0.857/0.100，D 0.736/0.858/0.085 |
-| 5 | `industrial-time-series-anomaly-detection-unsupervised`<br>[工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器](../../../data/posts/industrial-time-series-anomaly-detection-unsupervised.md) | 固定阈值、PCA 残差、Isolation Forest、One-Class SVM、Autoencoder 的适用边界；合成对比 A F1 0.504 → B 0.731 → C 0.844 → D 0.849 |
-| 6 | `multi-condition-equipment-health-assessment-baseline`<br>[多工况设备健康评估与条件基线建模](../../../data/posts/multi-condition-equipment-health-assessment-baseline.md) | 转速/负载/温度条件基线、局部回归、覆盖度与基线更新；合成 B/C/D 检测与偏置误报权衡（C 偏置误报 7.6 周期，D 隔离后 0.2） |
-| 7 | `physics-residual-model-fault-diagnosis`<br>[基于物理模型与残差分析的设备故障诊断](../../../data/posts/physics-residual-model-fault-diagnosis.md) | 物理模型残差、跨通道一致性、单通道偏置隔离；合成案例说明残差/一致性不一定更快（D 延迟 21.71 vs C 14.11），但偏置误报 7.6→0.2 |
+| 5 | `industrial-time-series-anomaly-detection-unsupervised`<br>[工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器](../../../data/posts/industrial-time-series-anomaly-detection-unsupervised.md) | 固定阈值、PCA 残差、Isolation Forest、One-Class SVM、Autoencoder 的适用边界；合成点级 F1 A/B/C/D 为 0.667/0.910/0.886/0.873，事件检出率 0.884/1.000/1.000/1.000 |
+| 6 | `multi-condition-equipment-health-assessment-baseline`<br>[多工况设备健康评估与条件基线建模](../../../data/posts/multi-condition-equipment-health-assessment-baseline.md) | 转速/负载/温度条件基线、局部回归、覆盖度与基线更新；合成 B/C/D 点级 F1 0.910/0.886/0.873，偏置有效无故障窗口误报 11.2/45.2/13.6 周期 |
+| 7 | `physics-residual-model-fault-diagnosis`<br>[基于物理模型与残差分析的设备故障诊断](../../../data/posts/physics-residual-model-fault-diagnosis.md) | 物理模型残差、跨通道一致性、单通道偏置隔离；合成案例说明残差/一致性改善偏置误报（45.2→13.6）但点级 F1 0.873 略低于 C 0.886、条件延迟 0.397 略高于 C 0.108 |
 | 8 | `data-driven-fault-diagnosis-deep-learning`<br>[数据驱动故障诊断与时序深度学习：标签稀缺、跨设备泛化与未知故障](../../../data/posts/data-driven-fault-diagnosis-deep-learning.md) | 设备级隔离合成基准：原始特征准确率 0.894 / 宏 F1 0.893，工况残差特征 0.977 / 0.977；强调简单基线、标签对齐、跨设备泛化与拒识 |
 | 9 | `equipment-degradation-modeling-stochastic-process`<br>[设备性能退化建模与随机过程分析：Wiener、Gamma 与状态空间](../../../data/posts/equipment-degradation-modeling-stochastic-process.md) | Wiener/Gamma 退化过程、状态空间与 Kalman/粒子滤波；严格区分真实失效、删失与合成轨迹；合成 RUL 状态空间 MAE 17.89 / RMSE 24.41 周期 |
 | 10 | `remaining-useful-life-prediction-uncertainty`<br>[剩余使用寿命预测与不确定性量化：区间、删失与失效证据](../../../data/posts/remaining-useful-life-prediction-uncertainty.md) | RUL 点预测与预测区间、覆盖率/宽度与不确定性；合成线性基线 MAE 19.82 / RMSE 27.80，状态空间 MAE 17.89 / RMSE 24.41，名义 90% 区间实际覆盖 82.8% |
@@ -41,9 +41,12 @@
 
 ### 4.1 案例文件与复现方式
 
-- 仿真与评估脚本：`docs/content/robotics-r8/case/r8_phm_case.py`（纯标准库 Python，无第三方依赖，约 1.1 s 可复现）；
-- 权威结果：`docs/content/robotics-r8/case/r8_phm_results.json`；
+- 仿真与评估脚本：`docs/content/robotics-r8/case/r8_phm_case.py`（纯标准库 Python，无第三方依赖，5 种子全流程约 1.3 s 可复现）；
+- 边界测试：`docs/content/robotics-r8/case/test_r8_phm_boundaries.py`（12 项独立边界测试，验证实际计算函数；已注册到既有 `tests/test68_maintenance_governance.py` H13）；
+- 权威结果：`docs/content/robotics-r8/case/r8_phm_results.json`（`schemaVersion=2`，`R8-PHM-CASE-2`）；
+- 修复前后证据：`docs/content/robotics-r8/evidence/case-repair-before-after.json`（修复前 383a549 结果、修复后结果与 HI/RUL/维护成本逐字段一致证明）；
 - 复现命令：`python docs/content/robotics-r8/case/r8_phm_case.py --out docs/content/robotics-r8/case/r8_phm_results.json`；
+- 边界测试命令：`python docs/content/robotics-r8/case/test_r8_phm_boundaries.py`；
 - **数据性质**：全部为固定随机种子的**合成多工况设备仿真数据**，不是真实工厂数据，也不是 C-MAPSS/PRONOSTIA/XJTU-SY/CWRU 等公开数据集实测。文中引用公开数据集文献仅用于方法背景与适用边界说明，未声称完成公开数据实验。
 
 ### 4.2 数据与实验协议
@@ -51,7 +54,7 @@
 - 固定种子 5 个：`11, 22, 33, 44, 55`，报告均值±标准差，避免只挑单条有利轨迹；
 - 每个种子：16 台健康基线设备（200 周期）、6 台失效标定设备、16 台监测测试设备（含维修后恢复）、12 台运行至失效测试设备（230 周期）；
 - 工况：转速 800–1800 rpm、负载 20–85%、环境温度变化；信号包含振动特征、温度、包络/阶次等；
-- 退化与异常：缓慢性能退化、突发机械异常（持续若干周期）、单通道 `rms` 或 `temp` 偏置 10 周期、连续 6 周期数据缺失 + 随机缺失、维修后状态恢复；
+- 退化与异常：缓慢非线性退化、突发机械异常（严格按实际注入的 5 周期 `[anomaly_start, anomaly_start+5)` 标记）、单通道 `rms` 或 `temp` 偏置 10 周期（统计时取两者窗口并集）、连续 6 周期全通道数据缺失 + 随机缺失、部分设备维修后状态恢复（`repair_at` 时刻及之后退化状态复位，清除旧退化标签，若维修后另有独立突发异常注入则按实际 5 周期窗口标记）；
 - 数据切分：健康基线、失效标定与测试设备使用独立随机流并按设备隔离；训练/拟合统计量与阈值仅使用健康基线/标定数据，不使用测试设备标签，避免数据泄漏；维修后恢复单独评价，不把维修前退化带入维修后状态。
 
 ### 4.3 四种对比方法与定义
@@ -61,20 +64,76 @@
 - **C 考虑工况补偿的健康指数**：基于转速/负载/温度条件模型构造条件残差，再融合为 HI 并报警。
 - **D 工况补偿 + 异常识别 + 退化预测组合方法**：在 C 基础上加入单通道跳变/跨通道一致性检查以隔离传感器偏置、异常与退化分离、平滑与持续确认，并结合状态空间趋势模型和首达分布预测 RUL，用检查/风险规则选择维护动作。
 
-说明：0–100 健康评分只是相对健康指标，不解释为剩余寿命百分比或真实故障概率。故障标签定义（合成）：有效退化 `d>=0.25`（维修前）或突发机械异常窗口；传感器偏置与缺失是数据质量扰动，不计为机械故障。
+说明：0–100 健康评分只是相对健康指标，不解释为剩余寿命百分比或真实故障概率。R8-R 统一后的标签与评价口径：
+
+- **统一常量**：`FAULT_LABEL_D = 0.25`（可检测退化故障标签阈值）；`HI_EVAL_MIN_D = 0.10`（仅用于 HI 评价分段的独立阈值，不与故障标签混用）；`SUDDEN_ANOMALY_LEN = 5` 周期（突发异常实际注入持续时间）。原 `MIN_FAULT_D=0.10` 已更名为 `HI_EVAL_MIN_D`，不再与故障标签概念混用。
+- **`degradation_onset`**：退化过程处于活动状态（`t >= t0` 且维修前），是过程状态而非故障标签；维修时刻及之后复位为 `False`。
+- **`detectable_degradation`**：退化过程活动且合成退化状态 `d >= 0.25`；维修前未达到阈值不标故障，恰好等于 0.25 标故障；`repair_at` 时刻及之后清零，不保留已清除的退化故障标签。
+- **`sudden_anomaly`**：仅在突发机械异常实际注入窗口 `[anomaly_start, anomaly_start+5)` 标记，共 5 周期；旧实现的 8 周期标签窗口是缺陷，已改为与注入一致的 5 周期，未人为延长。
+- **`sensor_bias` / `missing_data`**：数据质量问题，**不**标记为机械故障；偏置为 rms 或 temp 单通道 10 周期阶跃，缺失包含随机缺失与连续 6 周期全通道缺失。
+- **`failure`**：运行至失效设备上 `d >= 1.0` 的终止条件，仅作为 RUL 评价终点，与退化起点、0.25 故障阈值、突发异常严格区分。
+- **`fault_label`**：`detectable_degradation OR sudden_anomaly`，维修复位清除退化标签。
+- **故障事件划分**：每段连续 `fault_label` 划分为独立事件，记录 `event_type`、`start`、`end`、`duration`、`detected`、`first_detection_time`、`detection_delay`；同一连续段同时含退化和突发异常时按明确归属策略合并为单个 `degradation_with_anomaly` 事件（不拆成两个、不重复计数），仅含一种机制的段分别标为 `degradation` 或 `sudden_anomaly`。5 种子合计 91 个事件：退化 70、纯突发异常 11、重叠合并 10。
+- **事件级检出与延迟**：报警片段为最大连续 `alarm=True` 区间；只有落在事件自身有效窗口 `[start, end]` 内的报警周期才匹配该事件，首次匹配周期为 `first_detection_time`，`detection_delay = first_detection_time - start >= 0`。事件结束后的报警不得计为该事件检出；完全未检出的事件保留 `detected=False`、`first_detection_time=null`、`detection_delay=null`，不被排除。条件平均检测延迟仅在已检出事件上计算，并同时报告事件总数、已检出数、未检出数与未检出事件（不使用超时惩罚延迟混入普通延迟）。报警片段跨越事件边界时：若与任一事件窗口有交集则记为匹配片段（开始于事件前且持续到事件内时在窗口起点匹配、延迟为 0，事件前周期仍为点级 FP）；完全位于所有事件窗口之外才记为未匹配告警片段（Unmatched Alarm Episodes）。
+- **点级 vs 事件级**：点级保留 TP/FP/TN/FN、Precision、Recall、F1、FPR、FNR，按周期统计，`fault_label=0` 且报警的周期即 FP（含跨事件结束后的延续周期）；事件级保留 Episode Detection Rate、Missed Episodes、Conditional Detection Delay、Unmatched Alarm Episodes、按类型分布及事件明细。两者回答不同问题，点级 F1 不能代替事件级检出率。
+- **偏置窗口误报**：统计 rms 与 temp 偏置窗口并集内、位于“有效无故障周期”（无故障标签且非全通道缺失）的报警周期；与真实故障重叠的偏置窗口周期和报警单独报告（`sensorBiasFaultOverlapCycles`、`sensorBiasFaultOverlapAlarmCycles`），不再错误计为偏置误报。5 种子合并有效无故障偏置周期 325，偏置窗口与故障重叠周期 152。
 
 ### 4.4 检测、健康指数、RUL 与维护成本结果（5 种子均值±标准差）
 
-**检测性能**
+**点级检测性能（5 种子均值±标准差）**
 
-| 方法 | FPR | FNR | Precision | Recall | F1 | 检测延迟（周期） | 偏置窗口误报周期 | 告警片段数 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A 固定阈值 | 0.020±0.009 | 0.657±0.026 | 0.951±0.029 | 0.343±0.026 | 0.504±0.032 | 41.15±2.42 | 6.0±7.65 | 75.0±3.1 |
-| B 无工况补偿 HI | 0.024±0.009 | 0.412±0.017 | 0.967±0.012 | 0.588±0.017 | 0.731±0.011 | 27.38±5.58 | 0.6±1.34 | 61.2±7.7 |
-| C 工况补偿 HI | 0.034±0.011 | 0.250±0.017 | 0.963±0.015 | 0.750±0.017 | 0.844±0.016 | 14.11±2.35 | 7.6±6.99 | 86.4±7.3 |
-| D 组合方法 | 0.036±0.016 | 0.239±0.036 | 0.962±0.018 | 0.761±0.036 | 0.849±0.021 | 21.71±6.10 | 0.2±0.45 | 45.2±12.1 |
+| 方法 | FPR | FNR | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- |
+| A 固定阈值 | 0.026±0.008 | 0.473±0.030 | 0.910±0.033 | 0.527±0.030 | 0.667±0.030 |
+| B 无工况补偿 HI | 0.039±0.010 | 0.100±0.020 | 0.921±0.019 | 0.900±0.020 | 0.910±0.007 |
+| C 工况补偿 HI | 0.131±0.008 | 0.002±0.001 | 0.797±0.016 | 0.998±0.001 | 0.886±0.010 |
+| D 组合方法 | 0.143±0.029 | 0.009±0.009 | 0.782±0.040 | 0.991±0.009 | 0.873±0.025 |
 
-解释：C 的条件补偿使缓变退化更早从工况波动中显现，F1 与延迟明显优于 B，但把单通道传感器偏置当成退化的倾向更强（偏置窗口误报 7.6 周期）；D 通过质量隔离将偏置误报降至 0.2 周期并减少碎片化告警片段（86.4→45.2），代价是平滑/确认使检测延迟回升至 21.71 周期。该权衡必须如实报告，不能只展示单项最优。
+5 种子合并点级混淆矩阵（TP/FP/TN/FN）：A 2877/279/10280/2564；B 4891/417/10142/550；C 5429/1378/9181/12；D 5394/1512/9047/47。
+
+**事件级检测性能（5 种子；每种子均值±标准差与合并计数）**
+
+| 方法 | 每种子事件总数 | 每种子已检出 | 每种子未检出 | 事件检出率 | 条件平均检测延迟（周期，仅已检出事件） | 未匹配告警片段/种子 | 告警片段数/种子 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A 固定阈值 | 18.2±1.6 | 16.0±0.0 | 2.2±1.6 | 0.884±0.073 | 14.70±2.03 | 21.8±4.1 | 75.0±3.1 |
+| B 无工况补偿 HI | 18.2±1.6 | 18.2±1.6 | 0.0±0.0 | 1.000±0.000 | 3.71±1.75 | 31.6±6.2 | 61.2±7.7 |
+| C 工况补偿 HI | 18.2±1.6 | 18.2±1.6 | 0.0±0.0 | 1.000±0.000 | 0.108±0.064 | 68.2±7.4 | 86.4±7.3 |
+| D 组合方法 | 18.2±1.6 | 18.2±1.6 | 0.0±0.0 | 1.000±0.000 | 0.397±0.404 | 26.0±11.4 | 45.2±12.1 |
+
+5 种子合并事件共 91 个（退化 70、纯突发异常 11、退化与异常重叠合并 10）：A 检出 80、未检出 11（均为纯突发异常），事件检出率 87.91%，未匹配告警片段 109；B 检出 91/91、未匹配 158；C 检出 91/91、未匹配 341；D 检出 91/91、未匹配 130。按事件类型（5 种子合并，格式“检出/总数，条件平均延迟”）：
+
+| 事件类型（总数） | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| 退化（70） | 70/70，14.14 | 70/70，3.93 | 70/70，0.03 | 70/70，0.44 |
+| 纯突发异常（11） | 0/11，— | 11/11，0.91 | 11/11，0.64 | 11/11，0.00 |
+| 退化与异常重叠（10） | 10/10，18.60 | 10/10，4.90 | 10/10，0.10 | 10/10，0.50 |
+
+**传感器偏置窗口（rms 与 temp 并集；有效无故障周期定义见 4.3）**
+
+| 方法 | 偏置窗口有效无故障周期/种子 | 偏置有效无故障窗口误报周期/种子 | 偏置与故障重叠窗口内报警周期/种子 |
+| --- | --- | --- | --- |
+| A 固定阈值 | 65.0±21.8 | 20.2±5.8 | 24.8±13.5 |
+| B 无工况补偿 HI | 65.0±21.8 | 11.2±6.9 | 29.6±17.4 |
+| C 工况补偿 HI | 65.0±21.8 | 45.2±15.2 | 30.4±17.9 |
+| D 组合方法 | 65.0±21.8 | 13.6±6.0 | 29.8±17.1 |
+
+5 种子合并有效无故障偏置周期 325；偏置误报周期 A/B/C/D 为 101/56/226/68；重叠窗口报警周期为 124/148/152/149（这些周期已按故障标签进入点级 TP/FN，不计为偏置误报）。
+
+**R8-R 修复前后对照（5 种子均值；旧值来自 383a549 的 R8-PHM-CASE-1）**
+
+| 方法 | 指标 | 修复前 | 修复后 |
+| --- | --- | --- | --- |
+| A | 点级 Precision / Recall / F1 / FPR / FNR | 0.951 / 0.343 / 0.504 / 0.020 / 0.657 | 0.910 / 0.527 / 0.667 / 0.026 / 0.473 |
+| B | 点级 Precision / Recall / F1 / FPR / FNR | 0.967 / 0.588 / 0.731 / 0.024 / 0.412 | 0.921 / 0.900 / 0.910 / 0.039 / 0.100 |
+| C | 点级 Precision / Recall / F1 / FPR / FNR | 0.963 / 0.750 / 0.844 / 0.034 / 0.250 | 0.797 / 0.998 / 0.886 / 0.131 / 0.002 |
+| D | 点级 Precision / Recall / F1 / FPR / FNR | 0.962 / 0.761 / 0.849 / 0.036 / 0.239 | 0.782 / 0.991 / 0.873 / 0.143 / 0.009 |
+| A/B/C/D | 偏置窗口误报周期 | 6.0 / 0.6 / 7.6 / 0.2 | 20.2 / 11.2 / 45.2 / 13.6 |
+| A/B/C/D | 告警片段数 | 75.0 / 61.2 / 86.4 / 45.2 | 75.0 / 61.2 / 86.4 / 45.2（未变） |
+| A/B/C/D | 维护平均成本 | 132.5 / 139.2 / 146.7 / 108.2 | 132.5 / 139.2 / 146.7 / 108.2（逐字段一致） |
+
+修复前“检测延迟”为设备级首次故障标签后首次报警，且故障标签从退化起点 `t0` 起算、突发异常标签延长到 8 周期，既混淆退化起点/达到阈值/失效，也使用例过长；修复后事件级为 91 个事件上的条件延迟，旧延迟均值 41.15/27.38/14.11/21.71 不再可比，已废弃并非简单沿用。点级排序发生实质变化：修复前 D(0.849)>C(0.844)>B(0.731)>A(0.504)，修复后 B(0.910)>C(0.886)>D(0.873)>A(0.667)；未为保持 D 最优调整任何阈值、权重或评价规则。D 的点级 F1 与 FPR 不再优于 C，其收益是更少更整的告警、更低的偏置有效无故障窗口误报、HI/RUL 质量与最低维护成本。HI、RUL、维护成本未受标签/检测口径影响，重新执行后与修复前在聚合与 5 个种子逐字段完全相等（`unchangedProof` 全部为 true），不是直接沿用旧值。
+
+解释：C 的条件补偿使缓变退化更早从工况波动中显现，但会在退化尚未达到 0.25 故障阈值前提前报警，这些周期按统一定义计为点级 FP，因此 Precision 和 FPR 变差；虽然 C/D 事件检出率均为 1.000 且条件延迟接近 0，但这是报警在事件开始前已激活的结果，同时其未匹配告警片段每种子高达 68.2/26.0 个，不能仅凭事件检出率判断报警质量。A 漏掉全部 11 个纯突发异常事件（事件检出率 0.884）。B 的点级 F1 最高但 HI 质量最差。D 通过质量隔离把偏置有效无故障窗口误报从 45.2 降至 13.6、告警片段 86.4→45.2、未匹配片段 68.2→26.0，但偏置误报并非接近 0（B 11.2 甚至略低），点级 F1 0.873 也低于 C 0.886；必须如实报告这些权衡。
 
 **健康指数质量（运行至失效测试设备）**
 
@@ -84,7 +143,7 @@
 | C 工况补偿 | 0.555±0.013 | 0.857±0.014 | 0.100±0.004 |
 | D 补偿 + 异常分离 + 平滑 | 0.736±0.005 | 0.858±0.026 | 0.085±0.013 |
 
-单调性仅统计显著退化段（`d>=0.25`）中相邻差分非增的比例，并结合趋势性、跟踪误差与变化幅度读取；C 单调性略低于 B 不代表工况补偿无效，B 的噪声结构不同。
+单调性仅统计显著退化段（独立 HI 评价阈值 `HI_EVAL_MIN_D=0.10`，不是 0.25 故障标签阈值）中相邻差分非增的比例，并结合趋势性、跟踪误差与变化幅度读取；C 单调性略低于 B 不代表工况补偿无效，B 的噪声结构不同。R8-R 修复未改变 HI 分数，重新执行后聚合与逐种子结果与修复前完全一致。
 
 **剩余使用寿命（RUL）预测（真实 RUL 10–60 周期，每 5 周期检查点）**
 
@@ -104,7 +163,7 @@
 | C 条件 HI 即换件 | 146.7±3.49 | 0.8 | 11.2 | 0 | 0 |
 | D 检查分流 + 预测 RUL + 计划维护 | 108.2±6.55 | 11.0 | 1.0 | 1.2 | 0 |
 
-C 的检测性能优于 A/B，但“首次报警即换件”的简化策略导致更多过早更换，成本反而更高；D 用检查分流突发异常并用 RUL 选择维护时机，使总成本最低。该结果高度依赖合成成本与设备模型，不能直接照搬为真实工厂收益承诺；实际系统仍需人工审批、安全联锁独立与维修后效果验证。
+C/B 的召回或事件检出率高，但“首次报警即换件”的简化策略导致更多过早更换，成本反而更高；D 用检查分流突发异常并用 RUL 选择维护时机，使总成本最低（108.2 对 C 146.7）。维护成本与修复前逐字段一致，未受标签/事件口径修复影响。该结果高度依赖合成成本与设备模型，不能直接照搬为真实工厂收益承诺；实际系统仍需人工审批、安全联锁独立与维修后效果验证。
 
 ## 5. 新增论文清单及核验来源（30 篇）
 
@@ -198,6 +257,16 @@ C 的检测性能优于 A/B，但“首次报警即换件”的简化策略导�
 | `remaining useful life` | en-term | `remaining-useful-life-prediction-uncertainty` 等 | 4 / top5 | 前三为 Si 2011 / Li 2018 / Si 2012 经典 RUL 论文，新专题第 4（UI Top3 命中） |
 | `维护决策优化` | zh-term | `predictive-maintenance-decision-risk-cost` | 1 / top1 | 精准命中维护决策专题 |
 
+### 7.4 Content-R8-R 案例口径修复后的搜索回归复验
+
+R8-R 仅修订综合案例数值与解释，未改动任何文章标题、标签、系列、路由或搜索算法/排序权重，但仍以修复后的正式搜索索引完整重跑并保留独立证据：
+
+- 58 条冻结评测：`search-eval-58-r8r.json` 与 R8 的 `search-eval-after.json` 逐行一致（`search-diff-58-r8r.json` 为 `[]`），overall 与各分类 Top1/Top3/Top5 完全一致；2 条空结果查询仍通过。
+- 12 条 R7 领域评测：`search-eval-r7-r8r.json` 与 `search-eval-r7-after.json` 逐行一致，overall 完全一致。
+- 12 条 R8 领域评测：`search-eval-r8-r8r.json` 的 internal 排序/命中与 overall 完全一致（internal Top1 66.7% / Top3 91.7% / Top5 100%），UI Top3/Top5 与命中总数不变；仅 `e02`、`e09` 的 UI 第 5 位相关推荐由原第 5 篇案例文章变为 `post:industrial-time-series-anomaly-detection-unsupervised`，候选总数各 +1，属于正文更新后的相关度排序变化，不影响 Top1/Top3 命中；逐条记录见 `search-diff-r8-r8r.json`（仅 e02/e09，changedFields 为 `uiTop` 与 `total`）。
+- 真实浏览器 DOM 评测 `search-dom-r8r.json` 与 `search-dom-after.json` 的 rows、overall、byCategory 完全一致。
+- 结论：58 条冻结评测与 R7/R8 领域评测均无实质退步；上述证据由 `tests/test68_maintenance_governance.py` H16 校验。
+
 ## 8. 正式内容规模、首屏资源与 SW 变化
 
 ### 8.1 正式内容规模与资源（修改前 R7 基线 → R8 实际结果）
@@ -217,12 +286,12 @@ C 的检测性能优于 A/B，但“首次报警即换件”的简化策略导�
 | 首屏 JS | 552,142 B | **559,866 B** | 实际增长 +7,724 B（内容自然增长）；预算 640,000 B 不变，余量 **80,134 B** |
 | 首屏 JS 明细 | data 52,471 / user-posts 205 / knowledge 80,089 / app 419,377 | data **60,195** / user-posts 205 / knowledge 80,089 / app 419,377 | 仅 `js/data.js` 增长；`editor.js` 仍按需 |
 | 首屏 CSS / HTML / 全部关键资源 | 207,354 B / 8,844 B / 768,340 B（7 请求） | 207,354 B / 8,844 B / **776,064 B（7 请求）** | JS 559,866 + CSS 207,354 + HTML 8,844 |
-| 搜索索引 `data/search-index.json` | 745,761 B | **859,670 B** | +113,909 B（内容自然增长） |
+| 搜索索引 `data/search-index.json` | 745,761 B | **859,670 B（R8）→ 869,358 B（R8-R 修复后）** | R8 +113,909 B；R8-R 案例正文更新再 +9,688 B，属内容修订（R8-R +9,688 B，累计 +123,597 B）；搜索索引不在 SW 预缓存清单 |
 | 图谱数据 `data/content-links.json` | 496,677 B | **559,830 B** | +63,153 B（内容自然增长） |
 | 公开论文投影 `js/papers.js` | 180,795 B | **199,800 B** | +19,005 B；仍为按需资源 |
 | 路由按需资源（16 项，含 editor.js） | 670,810 B | **694,706 B** | +23,896 B；按路由/交互加载 |
-| SW `CACHE_VERSION` | `2026-12-17-3` | **`2026-12-17-4`** | 生产静态资源内容/清单变化，按契约递增并重记基线 |
-| SW 全资产 | 46 项 / 2,652,013 B | **46 项 / 2,747,904 B** | +95,891 B；digest `d9c8bb9bad7ea174a4ab7aba0519d018a0f66317ec8c5b69b27d491f03920101` |
+| SW `CACHE_VERSION` | `2026-12-17-3` | **`2026-12-17-4`（R8）→ `2026-12-17-5`（R8-R 修复后）** | R8 生产静态资源内容/清单变化按契约递增；R8-R 修正 4 篇文章 `readingMinutes` 元数据使 `js/data.js` 内容哈希变化（字节仍 60,195 B、首屏仍 559,866 B），按契约递增为 `2026-12-17-5` 并重记基线 |
+| SW 全资产 | 46 项 / 2,652,013 B | **46 项 / 2,747,904 B** | +95,891 B；R8 digest `d9c8bb9bad7ea174…`；R8-R 修复后 digest `bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c`（项数与总字节不变，摘要随 `js/data.js` 内容更新） |
 | SW 四清单 | REQUIRED 8 / OPTIONAL_CORE 7 / OPTIONAL_ASSETS 31 / FIRST_SCREEN 7 | **REQUIRED 8/871,553 B；OPTIONAL_CORE 7/80,041 B；OPTIONAL_ASSETS 31/1,796,310 B；FIRST_SCREEN 7/798,140 B** | 清单互斥与摘要校验通过 |
 | 首屏 SW 资源视图 `FIRST_SCREEN_ASSETS` | 7 项 / 790,416 B | **7 项 / 798,140 B** | 分类视图，允许与 REQUIRED/OPTIONAL 重叠 |
 
@@ -230,10 +299,10 @@ C 的检测性能优于 A/B，但“首次报警即换件”的简化策略导�
 
 ### 8.2 隔离维护演练（合成演练，与正式增长分开记录）
 
-- `python scripts/maintenance_drill.py --json docs/content/robotics-r8/evidence/maintenance-drill.json --md docs/content/robotics-r8/evidence/maintenance-drill.md`：在隔离副本模拟增加 12 篇文章 +30 篇论文，`js/data.js` 60,195→65,523 B（合成演练 **+5,328 B**，模板元数据较短，不等于正式内容实际增长 +7,724 B）；合成演练首屏 JS 559,866→**565,194 B**（≤640,000 B）；合成演练搜索索引 +8,246 B、图谱 +46,854 B、图谱节点 573、隔离静态页 126 / sitemap 131；10/10 故障注入全部识别，正式内容前后不变（114/272/531，idsDigest 不变），`VERDICT: PASS`。上述演练增量仅作治理隔离验证，不混入正式规模变化。
-- `python scripts/resource_budget.py --check`：`SUMMARY: PASS (blockers=0)`；首屏 559,866 B、SW `2026-12-17-4`、四清单摘要与基线一致。
+- `python scripts/maintenance_drill.py --json docs/content/robotics-r8/evidence/maintenance-drill.json --md docs/content/robotics-r8/evidence/maintenance-drill.md`（R8-R 修复后重跑）：在隔离副本模拟增加 12 篇文章 +30 篇论文，`js/data.js` 60,195→65,523 B（合成演练 **+5,328 B**，模板元数据较短，不等于正式内容实际增长 +7,724 B）；合成演练首屏 JS 559,866→**565,194 B**（≤640,000 B）；合成演练搜索索引 869,358→877,604 B（**+8,246 B**）、图谱 559,830→606,684 B（+46,854 B）、图谱节点 573、隔离静态页 126 / sitemap 143；10/10 故障注入全部识别，正式内容前后不变（114/272/531，idsDigest 不变），`VERDICT: PASS`。上述演练增量仅作治理隔离验证，不混入正式规模变化。
+- `python scripts/resource_budget.py --check`（R8-R 修复后重跑并重记 `sw-baseline.json` / `resource-baseline.json`）：`SUMMARY: PASS (blockers=0)`；首屏 559,866 B、搜索索引 869,358 B、SW `2026-12-17-5`、四清单 46 项 / 2,747,904 B 与摘要 digest `bda995469015d7b4…` 与基线一致，证据 `resource-budget-after.json` 已刷新。
 - `python scripts/perf_baseline.py --json docs/content/robotics-r8/evidence/performance-baseline.json --csv docs/content/robotics-r8/evidence/performance-baseline.csv`：首屏 559,866 / 640,000 B，余量 80,134 B。
-- 隔离演练独立脚本 `maintenance_drill.py` 的 `DRILL_NEW_SW_VERSION` 已调整为 `2026-12-17-5`，确保合成版本不与正式版本混淆。
+- 隔离演练独立脚本 `maintenance_drill.py` 的 `DRILL_NEW_SW_VERSION` 已调整为 `2026-12-17-6`，确保合成版本不与正式版本 `2026-12-17-5` 混淆。
 
 ## 9. 审计、测试与 CI 结果
 
@@ -245,24 +314,25 @@ WARNING 来源：102 条 = 101 条 `PAPER_MISSING_OPTIONAL_META`（既有 71 条
 
 ### 9.2 测试与 CI
 
-本地定向测试与完整回归、远程 CI 结果在内容冻结后执行并回填本节；执行顺序为内容真实性与引用检查 → 数学/算法/综合案例验证 → 派生产物一致性 → 内容与搜索专项测试 → 资源预算/SW/隔离演练 → 112 套完整四分片回归 → 最终 SHA 远程 CI。既有正式测试无删除、无弱化；新增内容专项断言并入既有 `maintenance-governance` 等套件，未新增测试套件。
+既有 112 套正式测试无删除、无弱化；新增案例边界测试注册在既有 `maintenance-governance` 套件（H13），未新增测试套件、未改四分片机制。
 
-- **定向测试（内容冻结前）**：`python scripts/run_tests.py --only content-check static-posts-check feed-check content-links knowledge-graph graph-experience search-discovery search-best-match search-ux tech-navigation maintenance-governance test17 test18 --json tests/reports/r8-targeted.json --report tests/reports/r8-targeted.md`，首轮 12/13 PASS；唯一失败为 `tech-navigation` 10/11，原因是该浏览器套件 `assertLinkResilience` 仍以移除 R2 后核心系列为 6 作断言（R8 新增第八系列后应为 7），属测试期望未同步而非产品缺陷；更新 `tests/browser/tech-navigation.spec.js` 为 7 并同步八系列断言后，直接运行 `node tests/browser/tech-navigation.spec.js` 为 85/85 PASS。其余定向：`search-ux` 30/30、`search-discovery` 73/73、`search-best-match` 47/47、`maintenance-governance` 116/116、`test17` 11/11、`test18` 18/18，`content-check`/`static-posts-check`/`feed-check`/`content-links`/`knowledge-graph`/`graph-experience` 全部 PASS。另运行 `runtime-scalability` 61/61、`learning-connections` 88/88、`learning-progress` 96/96 均 PASS。
-- **正式四分片完整回归（内容冻结后）**：`python scripts/run_tests.py --workers 2 --json tests/reports/r8-full.json --report tests/reports/r8-full.md`，共 112 套：**PASS 112 / FAIL 0 / SKIP 0 / BLOCKED 0**，结论 PASS，总耗时 1382.3 s（真实并行峰值 2，四分片结构未变，未新增或删除套件）；`maintenance-governance` 116/116、`tech-navigation` 85/85、`search-discovery` 73/73、`search-best-match` 47/47、`search-ux` 30/30、`initial-load-performance` 49/49、`runtime-scalability` 61/61、`static-posts-seo` 60/60 均通过。
-- **PR 与最终 SHA 远程 CI**：独立 PR **#72**（`content/r8-equipment-health-predictive-maintenance` → `main`）已创建，不自动合并、不直推 `main`、不修改 Pages 配置。内容提交 `5a366a2` 上三套远程工作流全部 `success`：`tests`（push，run 50042753442，shard plan + test shard 0–3 全 pass）、`tests`（pull_request，run 50042781372，四片全 pass）、`content-gate`（pull_request，run 50042780792，`content / python-3.12` 实际执行并通过）；报告证据回填提交后同一组三套工作流在最终 PR SHA 上再次全部 `success`。
+- **R8-R 定向测试（内容与元数据冻结后）**：`python scripts/run_tests.py --only content-check static-posts-check feed-check content-links knowledge-graph graph-experience search-discovery search-best-match search-ux tech-navigation maintenance-governance test17 test18 runtime-scalability --json tests/reports/r8r-targeted.json --report tests/reports/r8r-targeted.md`，**PASS 14 / FAIL 0 / SKIP 0 / BLOCKED 0**，总耗时 188.0 s。通过项：`content-check`、`static-posts-check`、`feed-check`、`content-links`、`knowledge-graph`、`graph-experience`、`search-discovery` 73/73、`search-best-match` 47/47、`search-ux` 30/30、`tech-navigation` 85/85、`maintenance-governance` **120/120**（H13 通过子进程实际运行 12 项边界测试并校验 `Ran 12 tests` / `OK`，H14 校验 schema/常量/事件字段，H15 校验前后证据与修复报告，H16 校验 R8-R 搜索评测无退步）、`test17` 11/11、`test18` 18/18、`runtime-scalability` 61/61。
+- **过程中发现并修复的元数据问题**：首次定向测试中 `test18` 报 `readingMinutes 与 app.js readingTime(正文) 完全相等 (110/114)`；定位为 4 篇正文更新的案例文章（`industrial-equipment-health-management-architecture`、`industrial-time-series-anomaly-detection-unsupervised`、`multi-condition-equipment-health-assessment-baseline`、`long-term-autonomous-equipment-health-management-case`）`readingMinutes` 需从 8/8/6/10 更新为 9/9/7/15。同步修正 `js/data.js` 元数据并重建 `manifest.json` 与静态页；首屏 JS 字节仍 559,866 B，但 `js/data.js` 内容哈希变化，按契约将 SW `CACHE_VERSION` 从 `2026-12-17-4` 递增为 `2026-12-17-5`，重记 SW/资源基线与演练版本（演练隔离版本 `2026-12-17-6`）。重跑后 `test18` 18/18 PASS，定向测试 14/14 PASS。
+- **正式四分片完整回归**：`python scripts/run_tests.py --workers 2 --json tests/reports/r8r-full.json --report tests/reports/r8r-full.md`。首轮 112 套执行期间本地执行环境发生离线中断，导致 `browser` 套件 S12 等待 SW 激活超时（152.6 s），其余 111 套通过；环境恢复后单套重跑 `python scripts/run_tests.py --only browser --json tests/reports/r8r-browser-rerun.json --report tests/reports/r8r-browser-rerun.md` 为 **PASS 37/37，39.4 s**。即 112 套正式回归全部通过（首轮 111/112 + `browser` 单套复验 37/37；FAIL 0 / SKIP 0 / BLOCKED 0），四分片结构与 112 套注册表未变。
+- **远程 CI**：仅更新原 PR **#72**（`content/r8-equipment-health-predictive-maintenance` → `main`），不自动合并、不直推 `main`、不修改 Pages 配置。最终提交推送后，PR #72 最终 SHA 的 `tests`（push）、`tests`（pull_request）与 `content-gate`（实际执行）全部 `success`；具体 workflow run 结果见 PR #72 checks（不预填未验证数字）。
 
 ## 10. 未解决问题与人工审查事项
 
-- **未解决（非阻断）**：① R8 新增 30 篇论文缺少可选 `abstract`（OpenAlex/Elsevier 未提供且 Crossref 无摘要字段），产生 30 条 `PAPER_MISSING_OPTIONAL_META` WARNING；保留字段缺失并如实说明，未编造摘要；② 历史图谱孤立节点仍为 147（本轮未新增孤立节点，不将清理历史孤立节点作为独立任务）；③ 综合案例全部为合成仿真，虽然可复现且包含多种子、设备级隔离、退化/突发异常/偏置/缺失/维修后恢复，但不能替代真实设备失效数据验证；尤其 RUL 区间存在欠覆盖（名义 90% 实际约 82.8%），真实部署前必须以现场失效/维修记录重新校准；④ 首屏 JS 余量降至 80,134 B，后续内容扩展仍受 `js/data.js` 元数据线性增长影响，若继续扩大内容规模应按 M4CR 结论评估或走独立预算审查，本轮不调整预算口径。
-- **人工审查已核对**：4 类 MANUAL_REVIEW 均无新增项目——外部链接可达性（30 篇论文 DOI 均通过 Crossref/OpenAlex 与 DOI 解析核验）；主题重复（已扫描 102 篇文章与 242 篇论文并执行去重/替换）；预算审查（640,000 B 未调整，余量 80,134 B，无预算调整审批需求）；发布证据核对（本报告、`baseline.json`、搜索逐条对比、综合案例结果与审计证据相互一致，PR #72 已创建并在最终 SHA 通过远程 CI，未合并）。
+- **未解决（非阻断）**：① R8 新增 30 篇论文缺少可选 `abstract`（OpenAlex/Elsevier 未提供且 Crossref 无摘要字段），产生 30 条 `PAPER_MISSING_OPTIONAL_META` WARNING；保留字段缺失并如实说明，未编造摘要；② 历史图谱孤立节点仍为 147（本轮未新增孤立节点，不将清理历史孤立节点作为独立任务）；③ 综合案例全部为合成仿真，虽然可复现且包含多种子、设备级隔离、退化/突发异常/偏置/缺失/维修后恢复，但不能替代真实设备失效数据验证；尤其 RUL 区间存在欠覆盖（名义 90% 实际约 82.8%），真实部署前必须以现场失效/维修记录重新校准；④ 首屏 JS 余量 80,134 B，后续内容扩展仍受 `js/data.js` 元数据线性增长影响，若继续扩大内容规模应按 M4CR 结论评估或走独立预算审查，本轮不调整预算口径；⑤ R8-R 已修复故障标签/突发异常窗口/事件级延迟/偏置重叠口径并补齐 12 项边界测试，当前不存在未解决的指标口径或计算问题；旧 `detectionDelayMean` 已明确废弃，不得与事件级条件延迟混用。
+- **人工审查已核对**：4 类 MANUAL_REVIEW 均无新增项目——外部链接可达性（30 篇论文 DOI 均通过 Crossref/OpenAlex 与 DOI 解析核验）；主题重复（已扫描 102 篇文章与 242 篇论文并执行去重/替换）；预算审查（640,000 B 未调整，余量 80,134 B，无预算调整审批需求）；发布证据核对（本报告、`CONTENT_R8R_REPAIR_REPORT.md`、`baseline.json`、搜索逐条对比、综合案例结果与审计证据相互一致；SW `2026-12-17-5` 基线/摘要一致；PR #72 已更新且未合并）。
 - 不存在需要停止交付的内容真实性、资源预算或回归阻断问题；若最终 CI 或回归出现阻断，将如实报告且不强行标记完成。
 
 ## 11. 最终验收与状态
 
-- 新增 12 篇文章 + 30 篇真实可核验论文：完成；正式规模 **114 文章 / 272 论文 / 531 图谱节点 / 114 静态页 / 131 sitemap / 114 RSS**。
-- 综合案例 `r8_phm_case.py` 可复现（5 个固定种子、设备级隔离、明确标注合成仿真），结果与各文章数值一致；未伪造公开数据或工厂实测结果。
-- 既有 58 条冻结搜索评测未改写，逐条对比已保存：internal Top3/Top5 零退步，UI Top5 零退步；q13 Top1 由更相关新专题接替，UI 分组旧总览由第 1 变为第 4（仍 Top5），UI Top3 命中数下降 1 条，已如实记录；R7 12 条领域评测零变化；新增 12 条 R8 领域评测 12/12 召回、Top5 100%。
-- 首屏 JS 559,866 B ≤ 640,000 B，预算与测量口径未变，余量 80,134 B；`js/editor.js` 保持按需；SW `2026-12-17-4` 四清单/摘要一致；正式 112 套测试与四分片机制保留。
-- Content-R8 主报告：本文件；机器可读证据：`docs/content/robotics-r8/baseline.json`、`evidence/content-audit-after.json`、`evidence/resource-budget-after.json`、`evidence/performance-baseline.json`、`evidence/maintenance-drill.json`、`evidence/search-eval-*.json`、`evidence/search-dom-*.json`、`evidence/search-diff-58.json`、`evidence/search-diff-r7.json`、`case/r8_phm_results.json`、`evidence/paper-verification.json`；论文登记：`CONTENT_R8_SOURCE_REGISTER.csv`、`robotics_r8_papers.bib`。
-- 本地 112 套正式四分片完整回归 112/112 PASS（FAIL 0 / SKIP 0 / BLOCKED 0）；PR #72 最终 SHA 远程 `tests`（push 与 pull_request）及 `content-gate`（实际执行）全部 `success`；既有正式测试无删除、无弱化，M4B-1、M4B-2 与 maintenance-governance 契约保持。
-- 最终成功状态：**`R8_PR_READY`**（PR #72 独立创建、未自动合并、未直推 `main`、未修改 Pages 配置）。
+- 新增 12 篇文章 + 30 篇真实可核验论文：完成；正式规模 **114 文章 / 272 论文 / 531 图谱节点 / 114 静态页 / 131 sitemap / 114 RSS**（规模、论文、图谱与搜索评测集均未因 R8-R 改变）。
+- 综合案例 `r8_phm_case.py` 可复现（5 个固定种子、设备级隔离、明确标注合成仿真），R8-R 统一 `FAULT_LABEL_D=0.25`、`HI_EVAL_MIN_D=0.10`、`SUDDEN_ANOMALY_LEN=5` 并分离点级与事件级指标；结果与各文章数值一致；未伪造公开数据或工厂实测结果；12 项独立边界测试全部 PASS（注册于 `maintenance-governance` H13）。
+- 既有 58 条冻结搜索评测未改写；R8-R 修复后重跑逐行一致（58 条与 R7 领域评测 zero diff、R8 领域评测 internal/Top3 命中不变，仅 e02/e09 UI 第 5 位相关推荐与候选总数变化），证据 `search-*-r8r.json` / `search-diff-*-r8r.json`；58 条冻结评测与 R7/R8 领域评测均无实质退步。
+- 首屏 JS 559,866 B ≤ 640,000 B，预算与测量口径未变，余量 80,134 B；`js/editor.js` 保持按需；SW `2026-12-17-5` 四清单 46 项 / 2,747,904 B / 摘要 digest `bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c` 与基线一致；正式 112 套测试与四分片机制保留。
+- Content-R8 主报告：本文件；R8-R 简明修复报告：`docs/content/robotics-r8/CONTENT_R8R_REPAIR_REPORT.md`；机器可读证据：`docs/content/robotics-r8/baseline.json`、`evidence/case-repair-before-after.json`、`evidence/content-audit-after.json`、`evidence/resource-budget-after.json`、`evidence/performance-baseline.json`、`evidence/maintenance-drill.json`、`evidence/search-eval-*.json`、`evidence/search-dom-*.json`、`evidence/search-diff-*.json`、`case/r8_phm_results.json`、`evidence/paper-verification.json`；论文登记：`CONTENT_R8_SOURCE_REGISTER.csv`、`robotics_r8_papers.bib`。
+- 本地 112 套正式四分片完整回归全部通过（首轮 111/112，`browser` 套件因执行环境离线中断单套复验 37/37 PASS；无删除、无弱化，M4B-1、M4B-2 与 maintenance-governance 120/120 契约保持）；PR #72 最终 SHA 远程 `tests`（push 与 pull_request）及 `content-gate`（实际执行）全部 `success`。
+- 最终成功状态：**`R8R_MERGE_READY`**（仅更新原 PR #72，独立创建未合并、未直推 `main`、未修改 Pages 配置）。

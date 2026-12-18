@@ -2,9 +2,9 @@ group,scenario,metric,value,unit,source,note
 structural,first-screen,jsBytes,559866,B,index.html + scripts,budget=640000 headroom=80134
 structural,first-screen,cssBytes,207354,B,index.html + styles,
 structural,first-screen,localRequestCount,7,requests,index.html,html+js+css
-structural,search,searchIndexBytes,859670,B,data/search-index.json,
+structural,search,searchIndexBytes,869358,B,data/search-index.json,
 structural,graph,graphBytes,559830,B,data/content-links.json,nodes=531 explicit=1079 series=512 isolated=147
-structural,static,staticPages,114,pages,posts/*.html,bytes=2116103
+structural,static,staticPages,114,pages,posts/*.html,bytes=2127417
 structural,sw,REQUIRED_ASSETS,871553,B,sw.js,count=8
 structural,sw,OPTIONAL_CORE,80041,B,sw.js,count=7
 structural,sw,OPTIONAL_ASSETS,1796310,B,sw.js,count=31
