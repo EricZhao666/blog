@@ -8964,3 +8964,50 @@ mark.search-hit {
   content-visibility: auto;
   contain-intrinsic-size: auto 200px;
 }
+
+/* ============================================ M5A：版本更新提示与链接安全降级 ============================================ */
+#appUpdateBanner {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 320;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  width: max-content;
+  max-width: min(92vw, 620px);
+  padding: 10px 14px;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #7c2d12;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .18);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+#appUpdateBanner[hidden] { display: none; }
+#appUpdateBanner .app-update-text { flex: 1 1 280px; min-width: 0; }
+#appUpdateBanner button {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid #d97706;
+  border-radius: 6px;
+  background: #fff;
+  color: #7c2d12;
+  font: inherit;
+  cursor: pointer;
+}
+#appUpdateBanner button:hover { background: #ffedd5; }
+#appUpdateBanner #appUpdateReload { background: #d97706; color: #fff; }
+#appUpdateBanner #appUpdateReload:hover { background: #b45309; }
+[data-theme="dark"] #appUpdateBanner {
+  background: #3b2608;
+  color: #fde68a;
+  border-color: #b45309;
+}
+[data-theme="dark"] #appUpdateBanner button { background: #4a3110; color: #fde68a; border-color: #d97706; }
+[data-theme="dark"] #appUpdateBanner #appUpdateReload { background: #d97706; color: #fff; }
+.paper-pdf-link-disabled,
+.link-card-disabled { opacity: .65; cursor: not-allowed; text-decoration: none; }

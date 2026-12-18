@@ -10,8 +10,11 @@
 //   - 其他页面导航 / 静态笔记页：network-first（保证内容及时更新），失败回退缓存
 //   - vendor / 静态资源：stale-while-revalidate（先快后新）
 //   - 第三方（giscus 等）：不拦截
+//   - M5A 旧客户端隔离：新 SW 激活时优先判定现存页面版本；旧页面/未知页面
+//     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
+//     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-18-1';
+const CACHE_VERSION = '2026-12-18-2';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -23,6 +26,191 @@ const RUNTIME_CACHE_CAP = 120;
 const NAV_TIMEOUT_MS = 150;
 // 一次导航的决策缓存时间：同一文档的子资源沿用导航时的决策
 const NAV_MODE_TTL = 15000;
+
+// ---------------------------------------------------------------- M5A 版本一致性
+// 版本兼容判定：正常发布要求完全相等；测试服务器用 -t2 后缀模拟 SW 发布，
+// 此时同一份 app.js（APP_VERSION 为基版本）仍视为兼容。生产治理禁止带后缀版本。
+function versionCompatible(clientVersion, swVersion) {
+  if (!clientVersion || !swVersion) return false;
+  if (clientVersion === swVersion) return true;
+  return swVersion.indexOf(clientVersion + '-') === 0;
+}
+
+const LEGACY_META_KEY = new URL('__m5a_legacy_clients__', self.location.href).href;
+const LEGACY_QUERY_TIMEOUT = 400;
+const VERSION_PROBE_TTL = 0;
+const _legacyClientIds = new Set();
+const _clientVersions = new Map();
+let _legacyLoaded = false;
+let _legacyLoadPromise = null;
+let _serverVersionProbe = { at: 0, version: null, promise: null };
+
+function loadLegacyClients() {
+  if (_legacyLoaded) return Promise.resolve();
+  if (_legacyLoadPromise) return _legacyLoadPromise;
+  _legacyLoadPromise = caches.open(CACHE).then(function (cache) {
+    return cache.match(LEGACY_META_KEY);
+  }).then(function (resp) {
+    return resp ? resp.json() : [];
+  }).then(function (ids) {
+    if (Array.isArray(ids)) ids.forEach(function (id) { if (id) _legacyClientIds.add(String(id)); });
+  }).catch(function () {}).then(function () {
+    _legacyLoaded = true;
+    _legacyLoadPromise = null;
+  });
+  return _legacyLoadPromise;
+}
+
+function saveLegacyClients() {
+  const body = JSON.stringify(Array.from(_legacyClientIds));
+  return caches.open(CACHE).then(function (cache) {
+    return cache.put(LEGACY_META_KEY, new Response(body, {
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    }));
+  }).catch(function () {});
+}
+
+function queryClientVersion(client) {
+  return new Promise(function (resolve) {
+    let settled = false;
+    const channel = new MessageChannel();
+    const finish = function (version) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(version || null);
+    };
+    const timer = setTimeout(function () { finish(null); }, LEGACY_QUERY_TIMEOUT);
+    channel.port1.onmessage = function (ev) {
+      const data = ev.data || {};
+      if (data.type === 'APP_VERSION') finish(typeof data.version === 'string' ? data.version : null);
+    };
+    try {
+      client.postMessage({ type: 'GET_APP_VERSION' }, [channel.port2]);
+    } catch (err) {
+      finish(null);
+    }
+  });
+}
+
+function classifyExistingClients() {
+  return self.clients.matchAll({ includeUncontrolled: true, type: 'window' }).then(function (list) {
+    return Promise.all(list.map(function (client) {
+      return queryClientVersion(client).then(function (version) {
+        return { client: client, version: version };
+      });
+    }));
+  }).then(function (rows) {
+    _legacyClientIds.clear();
+    rows.forEach(function (row) {
+      if (versionCompatible(row.version, CACHE_VERSION)) {
+        _clientVersions.set(row.client.id, row.version);
+      } else {
+        _legacyClientIds.add(row.client.id);
+      }
+    });
+    _legacyLoaded = true;
+    return saveLegacyClients().then(function () { return rows; });
+  }).catch(function () { return []; });
+}
+
+function notifyClient(clientId, payload) {
+  if (!clientId) return;
+  try {
+    self.clients.get(clientId).then(function (client) {
+      if (client) client.postMessage(payload);
+    }).catch(function () {});
+  } catch (err) {}
+}
+
+function versionMismatchResponse() {
+  return new Response(JSON.stringify({
+    error: 'client_version_mismatch',
+    version: CACHE_VERSION
+  }), {
+    status: 503,
+    statusText: 'Version Mismatch',
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-App-Version-Mismatch': '1'
+    }
+  });
+}
+
+function isVersionSensitivePath(pathname) {
+  let scope = '/';
+  try { scope = new URL(self.registration.scope).pathname; } catch (err) {}
+  if (pathname.indexOf(scope) !== 0) return false;
+  const rel = pathname.slice(scope.length);
+  return rel === '' || rel === 'index.html' || rel.indexOf('js/') === 0 ||
+    rel.indexOf('css/') === 0 || rel.indexOf('vendor/') === 0 ||
+    rel.indexOf('data/') === 0 || rel.indexOf('posts/') === 0 || rel.indexOf('notes/') === 0;
+}
+
+function fetchServerVersion() {
+  const now = Date.now();
+  if (_serverVersionProbe.promise) return _serverVersionProbe.promise;
+  if (now - _serverVersionProbe.at < VERSION_PROBE_TTL) {
+    return Promise.resolve(_serverVersionProbe.version);
+  }
+  const probe = fetch(new URL('./sw.js', self.registration.scope), { cache: 'no-store' })
+    .then(function (resp) { return resp && resp.ok ? resp.text() : ''; })
+    .then(function (text) {
+      const m = /const\s+CACHE_VERSION\s*=\s*['"]([^'"]+)['"]/.exec(text || '');
+      const version = m ? m[1] : null;
+      _serverVersionProbe = { at: Date.now(), version: version, promise: null };
+      return version;
+    }).catch(function () {
+      _serverVersionProbe = { at: 0, version: null, promise: null };
+      return null;
+    });
+  _serverVersionProbe.promise = probe;
+  return probe;
+}
+
+// 版本敏感资源保护：
+//   1) 新 SW 接管时记录的旧客户端（含没有版本握手的老页面）一律拒绝新资源；
+//   2) 旧 SW 仍控制页面但服务器已发布新 sw.js 时，对已知版本的旧页面拒绝拉取新资源。
+// 旧版本已缓存的资源仍可通过离线缓存路径使用；拿不到安全资源时由页面给出刷新提示。
+function guardVersionSensitive(e, url, factory) {
+  return loadLegacyClients().then(function () {
+    if (!isVersionSensitivePath(url.pathname)) return factory();
+    if (e.clientId && _legacyClientIds.has(e.clientId)) {
+      notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+      return versionMismatchResponse();
+    }
+    const clientVersion = e.clientId && _clientVersions.get(e.clientId);
+    if (!clientVersion) return factory();
+    return fetchServerVersion().then(function (serverVersion) {
+      if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
+      notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+      return versionMismatchResponse();
+    });
+  });
+}
+
+self.addEventListener('message', function (e) {
+  const data = e.data || {};
+  if (data.type === 'CLIENT_HELLO') {
+    const id = e.source && e.source.id;
+    const version = typeof data.version === 'string' ? data.version : '';
+    if (!id || !version) return;
+    _clientVersions.set(id, version);
+    loadLegacyClients().then(function () {
+      if (versionCompatible(version, CACHE_VERSION)) {
+        if (_legacyClientIds.delete(id)) return saveLegacyClients();
+      } else if (!_legacyClientIds.has(id)) {
+        _legacyClientIds.add(id);
+        return saveLegacyClients();
+      }
+    }).catch(function () {});
+  } else if (data.type === 'GET_SW_VERSION' && e.ports && e.ports[0]) {
+    e.ports[0].postMessage({ type: 'APP_VERSION', version: CACHE_VERSION });
+  } else if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 // 必需资源：缺任何一个都不能宣称"离线安装成功"。
 // 这些文件缺失时页面根本跑不起来，所以安装失败比"装上一个残缺版本"更安全。
@@ -174,6 +362,15 @@ self.addEventListener('activate', function (e) {
         return caches.delete(k);
       }));
     }).then(function () {
+      // M5A：在 claim 之前判定现存窗口页面版本并记录旧客户端；
+      // 这样 V1 页面即使未刷新，也不会拿到 V2 的延迟加载资源。
+      return classifyExistingClients();
+    }).then(function (rows) {
+      return Promise.all((rows || []).map(function (row) {
+        try { row.client.postMessage({ type: 'SW_ACTIVATED', version: CACHE_VERSION }); } catch (err) {}
+        return null;
+      }));
+    }).then(function () {
       return self.clients.claim();
     }).then(function () {
       // 首次安装时首屏请求还没被 SW 接管，navigate 分支拿不到，
@@ -302,6 +499,17 @@ function cacheUrl(key) {
 }
 
 // 离线兜底页：用于"没缓存过的页面"。绝不能拿首页顶替，否则会显示成别的页面。
+// M5A：返回首页链接按 SW scope 计算（项目子路径/根目录/自定义 scope 均适用），
+// 不能写死相对路径 `./` —— 嵌套路由（posts/、notes/）会解析到错误目录。
+function offlineHomeHref() {
+  try {
+    const url = new URL('./', self.registration.scope);
+    return url.pathname.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  } catch (err) {
+    return './';
+  }
+}
+
 function offlineResponse() {
   return new Response(
     '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">' +
@@ -310,7 +518,7 @@ function offlineResponse() {
     'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;' +
     'background:#f8f9fb;color:#1e293b}main{text-align:center;padding:24px}a{color:#2563eb}</style>' +
     '</head><body data-offline="1"><main><h1>当前离线</h1>' +
-    '<p>这个页面还没有离线副本，联网后重试。</p><p><a href="./">返回首页</a></p></main></body></html>',
+    '<p>这个页面还没有离线副本，联网后重试。</p><p><a href="' + offlineHomeHref() + '" data-offline-home="1">返回首页</a></p></main></body></html>',
     { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/html; charset=utf-8' } }
   );
 }
@@ -552,13 +760,21 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate') {
     // 预取交给 waitUntil 跟踪：SW 被终止前浏览器会等它完成
     try { e.waitUntil(warmOptionalAssets()); } catch (err) { /* 老浏览器忽略 */ }
-    if (isAppShell(url.pathname)) {
-      e.respondWith(shellNavigate(req, e));
-      return;
-    }
-    // 静态笔记页（notes/*.html）按自身 URL 缓存，否则离线打开首页会变成笔记页
-    e.respondWith(
-      fetch(req).then(function (resp) {
+    // 导航会载入新版本文档：先解除该窗口的旧客户端隔离，再按既有策略响应。
+    const navWork = loadLegacyClients().then(function () {
+      let changed = false;
+      [e.clientId, e.resultingClientId].forEach(function (id) {
+        if (!id) return;
+        _clientVersions.delete(id);
+        if (_legacyClientIds.delete(id)) changed = true;
+      });
+      return changed ? saveLegacyClients() : null;
+    }).then(function () {
+      if (isAppShell(url.pathname)) {
+        return shellNavigate(req, e);
+      }
+      // 静态笔记页（notes/*.html）按自身 URL 缓存，否则离线打开首页会变成笔记页
+      return fetch(req).then(function (resp) {
         if (resp && resp.ok) {
           // 用 waitUntil 跟踪写缓存：否则 SW 可能在写入完成前被回收
           try { e.waitUntil(putRuntime(req, resp.clone())); } catch (err) {}
@@ -569,15 +785,16 @@ self.addEventListener('fetch', function (e) {
           if (cached) return cached;
           return offlineResponse();
         });
-      })
-    );
+      });
+    });
+    e.respondWith(navWork);
     return;
   }
 
   // 2) vendor 静态资源：stale-while-revalidate
   if (isVendor(url.pathname)) {
-    e.respondWith(
-      matchAny(req).then(function (cached) {
+    e.respondWith(guardVersionSensitive(e, url, function () {
+      return matchAny(req).then(function (cached) {
         const network = fetch(req).then(function (resp) {
           if (resp && resp.ok) {
             try { e.waitUntil(putRuntime(req, resp.clone())); } catch (err) {}
@@ -585,15 +802,17 @@ self.addEventListener('fetch', function (e) {
           return resp;
         }).catch(function () { return cached; });
         return cached || network;
-      })
-    );
+      });
+    }));
     return;
   }
 
   // 3) 首屏资源：跟随本次导航的决策（网络优先 / 同版本缓存）
   const key = firstScreenKey(url.pathname);
   if (key) {
-    e.respondWith(firstScreenResponse(req, key, e));
+    e.respondWith(guardVersionSensitive(e, url, function () {
+      return firstScreenResponse(req, key, e);
+    }));
     return;
   }
 
@@ -602,8 +821,8 @@ self.addEventListener('fetch', function (e) {
   //   版本一致性仍由 CACHE_VERSION 换代保证（发版时整个 RT 缓存一起换掉），
   //   后台回填保证第二次打开就是新内容。
   if (isPostData(url.pathname)) {
-    e.respondWith(
-      matchAny(req).then(function (cached) {
+    e.respondWith(guardVersionSensitive(e, url, function () {
+      return matchAny(req).then(function (cached) {
         const network = fetch(req).then(function (resp) {
           if (resp && resp.ok) {
             try { e.waitUntil(putRuntime(req, resp.clone())); } catch (err) {}
@@ -611,27 +830,27 @@ self.addEventListener('fetch', function (e) {
           return resp;
         }).catch(function () { return cached; });
         return cached || network;
-      })
-    );
+      });
+    }));
     return;
   }
 
   // 3.8) 可选预热资源被页面按需请求：与后台预热共享同一在途请求，避免重复下载。
   if (OPTIONAL_ASSET_URLS.has(url.href)) {
-    e.respondWith(
-      fetchOptionalAsset(req.url).then(function (resp) {
+    e.respondWith(guardVersionSensitive(e, url, function () {
+      return fetchOptionalAsset(req.url).then(function (resp) {
         if (resp && resp.ok) return resp;
         return matchAny(req).then(function (cached) { return cached || resp; });
       }).catch(function () {
         return matchAny(req).then(function (cached) { return cached || Response.error(); });
-      })
-    );
+      });
+    }));
     return;
   }
 
   // 4) 其他同源资源（HTML/CSS/JS/数据）：network-first，失败回退缓存
-  e.respondWith(
-    fetch(req).then(function (resp) {
+  e.respondWith(guardVersionSensitive(e, url, function () {
+    return fetch(req).then(function (resp) {
       if (resp && resp.ok) {
         try { e.waitUntil(putRuntime(req, resp.clone())); } catch (err) {}
       }
@@ -641,6 +860,6 @@ self.addEventListener('fetch', function (e) {
         if (cached) return cached;
         return Response.error();
       });
-    })
-  );
+    });
+  }));
 });

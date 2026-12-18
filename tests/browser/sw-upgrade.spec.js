@@ -76,6 +76,11 @@ function buildOldSite(dest) {
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')
     .replace(/CACHE_VERSION = '[^']+'/, "CACHE_VERSION = '" + OLD_CACHE_VERSION + "'");
   fs.writeFileSync(path.join(dest, 'sw.js'), sw, 'utf8');
+  // M5A：旧页面的 APP_VERSION 必须与旧 SW 对齐，避免把旧页面误判成当前版本
+  const appPath = path.join(dest, 'js', 'app.js');
+  const appSrc = fs.readFileSync(appPath, 'utf8')
+    .replace(/const APP_VERSION = '[^']+';/, "const APP_VERSION = '" + OLD_CACHE_VERSION + "';");
+  fs.writeFileSync(appPath, appSrc, 'utf8');
   return posts.length;
 }
 

@@ -1,0 +1,23 @@
+id,module,requirement,suite,assertion,level,status,evidence
+M5A-1-01,SW 版本一致性,V1 页面未刷新时服务器部署 V2，旧页面首次打开编辑器/知识中心/实验室/技术导航延迟模块,runtime-reliability,A1 双版本与三旧/新标签页；旧页面延迟模块隔离,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log；before-fix-repro.json
+M5A-1-02,SW 版本一致性,多标签页分别处于 V1/V2/未握手不同生命周期,runtime-reliability,A1 多标签页独立握手与隔离、新标签页 V2 正常,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-1-03,本地数据保护,更新通知/延迟刷新/受控刷新期间草稿、学习进度、收藏和其他本地数据不丢失,runtime-reliability,A1 草稿+Knowledge 进度收藏保留；稍后延迟刷新；flushDraft(true) 后刷新恢复,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-1-04,SW 安装失败与恢复,新版本安装期间断网或必需资源 500 失败，旧页面与旧缓存保持可用，恢复后升级,runtime-reliability,A2 必需资源 500 原子回退、离线旧首页、失败窗口期隔离、恢复升级,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-1-05,缓存容量与清理,新旧缓存共存期间仅保留当前版本缓存，运行期缓存有界 <=120,runtime-reliability,A1 缓存清单与 RT 上限检查,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-1-06,既有保护机制保留,M2C 原子安装、M4B-1 有界预热、M4B-2 与 M4C-R 编辑器按需加载不被破坏,sw / sw-consistency / sw-upgrade / sw-snapshot-unit / initial-load-performance / runtime-scalability,既有套件回归 + M5A R0/A1/A2,真实浏览器+单元,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log；完整回归摘要
+M5A-1-07,SW 离线首页 scope,GitHub Pages /blog 子路径、根目录部署、posts/notes 静态页、SPA hash、离线深链接,runtime-reliability,D1/D2 离线兜底返回 scope 根，点击回离线首页，不硬编码域名,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-2-01,路由安全解码,正常英文/中文/Unicode 路由、正常课程/文章深链接与不存在 ID 受控处理,runtime-reliability,B1–B4,真实浏览器+单元,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-2-02,路由安全解码,单独 %、不完整编码、非法 UTF-8、双重编码等非法路由不得产生未捕获异常,runtime-reliability,B1–B7，含 #/course/%E0%A4%A 复现对照,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log；before-fix-repro.json
+M5A-2-03,路由安全解码,非法路由不阻断知识中心挂载，不破坏前进/后退/深链接后恢复导航，不全局吞异常,runtime-reliability,B5 恢复导航、知识中心挂载；B6 错误吞没探针,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-2-04,路由安全解码,js/app.js 全部 decodeURIComponent 统一经 safeDecodeURIComponent,runtime-reliability,R0 静态契约 + B 组原语/路由矩阵,静态+真实浏览器,PASS,tests/browser/runtime-reliability.spec.js
+M5A-3-01,外部链接协议,合法 HTTP/HTTPS、DOI、混合大小写、前导空白外链保留 target=_blank rel=noopener,runtime-reliability,C1/C3/C4 合法协议矩阵与 DOM 属性,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-3-02,外部链接协议,javascript:/data:/vbscript:/控制字符/编码变体/反斜杠/协议相对/空值/非法 URL 禁用或降级,runtime-reliability,C1/C2/C3 恶意外链注入、DOM 无危险锚点、safeExternalUrl 20 例矩阵,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log；before-fix-repro.json
+M5A-3-03,外部链接协议,区分站内 #/ 相对链接与外部链接，复用 safeExternalUrl，不以 HTML 转义替代协议验证,runtime-reliability,C4 内外链渲染与 target/rel、R0 静态契约,真实浏览器+静态,PASS,tests/browser/runtime-reliability.spec.js
+M5A-4-01,离线兜底首页,/blog 项目子路径离线嵌套 posts/notes 返回 /blog/ 并可点击回离线首页,runtime-reliability,D1,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-4-02,离线兜底首页,根目录部署离线嵌套返回 /，不硬编码个人 Pages 域名/仓库路径,runtime-reliability,D2,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-4-03,离线兜底首页,SPA hash 路由离线深链接可加载缓存外壳,runtime-reliability,D1 SPA hash 离线深链接,真实浏览器,PASS,docs/maintenance/m5a-reliability/runtime-reliability.log
+M5A-5-01,文档与基线同步,README 内容规模/系列/测试/搜索/图谱统计与实时内容清单一致,maintenance-governance / check_readme_stats.py,README_STATS 5/5 + test68 J,确定性,PASS,docs/maintenance/m5a-reliability/readme-stats-check.json
+M5A-5-02,文档与基线同步,维护指南明确 SW 发布更新流程、版本一致性约束、路由错误契约、外链安全契约、M5B–M5E 待办,maintenance-governance,test68 F20/J3,确定性,PASS,docs/maintenance/MAINTENANCE_GUIDE.md
+REG-01,回归与四分片,保留全部 112 套既有正式测试并新增独立运行可靠性套件，总数 113，四分片机制不变,run_tests / ci_shard_plan.py,113 套注册表；shard-plan 4 片无遗漏重复,确定性,PASS,docs/maintenance/m5a-reliability/shard-plan.json
+REG-02,内容与资源治理,内容审计、资源预算、静态页一致性、SW 清单一致性、维护演练、搜索评测全部通过/零退步,content_audit / resource_budget / check_static_posts / maintenance_drill / search-eval/search-dom-eval,"0 blocker；576,380/640,000 B；126 静态页/143 sitemap；58+R7+R8+R9 与 R9 逐行一致；10/10 故障注入",真实浏览器+确定性,PASS,docs/maintenance/m5a-reliability/ 对应 JSON/日志
+CI-01,远程 CI 门禁,最终 PR 的 push tests、PR tests、content-gate 全部实际执行成功,GitHub Actions tests.yml / content-gate.yml,待推送后记录 run id 与结论,远程 CI,PENDING,待 PR 提交后记录

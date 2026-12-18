@@ -1,7 +1,7 @@
 {
   "contentLinksBytes": 630956,
   "firstScreen": {
-    "cssBytes": 207354,
+    "cssBytes": 208859,
     "files": [
       {
         "bytes": 67525,
@@ -19,13 +19,13 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 419377,
+        "bytes": 428561,
         "path": "js/app.js",
-        "sha256": "a4d2eb994381f75baf9525b69ab8de433d7edb55ac05c349447a151ac52fe53e"
+        "sha256": "ed0870280b37ed84e500c437e96b6e336bc3eebbd3e36c636b24d0b5e3564e41"
       }
     ],
-    "headroomBytes": 72804,
-    "jsBytes": 567196
+    "headroomBytes": 63620,
+    "jsBytes": 576380
   },
   "firstScreenJsBudget": 640000,
   "graphNodes": 573,
@@ -37,5 +37,5 @@
   "searchIndexBytes": 1005104,
   "sitemap": 143,
   "staticPages": 126,
-  "swCacheVersion": "2026-12-18-1"
+  "swCacheVersion": "2026-12-18-2"
 }

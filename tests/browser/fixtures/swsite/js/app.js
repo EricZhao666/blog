@@ -15,4 +15,18 @@
   };
   window.__rendered = true;
   el.textContent = 'rendered v' + window.__versions.html;
+
+  // M5A：响应 SW 版本握手（合成站点在加载时注入当前 SW 版本，模拟同版本页面）
+  if ('serviceWorker' in navigator && navigator.serviceWorker.addEventListener) {
+    navigator.serviceWorker.addEventListener('message', function (ev) {
+      var data = ev.data || {};
+      if (data.type === 'GET_APP_VERSION') {
+        var port = ev.ports && ev.ports[0];
+        if (port) port.postMessage({ type: 'APP_VERSION', version: window.__APP_VERSION__ || '' });
+      }
+      if (data.type === 'GET_SW_VERSION' && ev.ports && ev.ports[0]) {
+        ev.ports[0].postMessage({ type: 'APP_VERSION', version: window.__APP_VERSION__ || '' });
+      }
+    });
+  }
 })();

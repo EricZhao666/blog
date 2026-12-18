@@ -47,6 +47,15 @@ function createVersionServer(opts) {
       : state.latencyMs;
   }
 
+  function currentSwVersion() {
+    try {
+      const text = fs.readFileSync(swPath, 'utf8');
+      const m = /const CACHE_VERSION = '([^']+)'/.exec(text);
+      if (!m) return '';
+      return state.swTag ? m[1] + '-' + state.swTag : m[1];
+    } catch (err) { return ''; }
+  }
+
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(req.url.split('?')[0]);
     if (urlPath.indexOf(prefix) !== 0) {
@@ -94,7 +103,8 @@ function createVersionServer(opts) {
         return res.end('not found');
       }
       const raw = fs.readFileSync(file, 'utf8');
-      body = Buffer.from(raw.split('{{ver}}').join(String(state.version)), 'utf8');
+      body = Buffer.from(raw.split('{{ver}}').join(String(state.version))
+        .split('{{swver}}').join(currentSwVersion()), 'utf8');
     }
 
     state.bytes[rel] = (state.bytes[rel] || 0) + body.length;

@@ -11,25 +11,25 @@
 | 功能 | 说明 |
 | --- | --- |
 | [技术文章](https://ericzhao666.github.io/blog/) | 机器人、具身智能、机器学习、控制与智能制造的技术笔记及研究记录 |
-| [技术导航](https://ericzhao666.github.io/blog/#/tech) | R1–R6 六个机器人技术系列、技术全景、论文与案例入口，以及三条系统化学习路线 |
-| [课程与笔记](https://ericzhao666.github.io/blog/#/courses) | 课程目录、学科笔记及独立静态课程页面 |
-| [论文与学习资料](https://ericzhao666.github.io/blog/#/papers) | 论文、课件与相关技术学习资源 |
+| [技术导航](https://ericzhao666.github.io/blog/#/tech) | R1–R9 九个机器人技术系列、技术全景、论文与案例入口，以及三条系统化学习路线 |
+| [课程与笔记](https://ericzhao666.github.io/blog/#/courses) | 45 门课程目录、学科笔记、14 篇静态课程笔记及独立静态课程页面 |
+| [论文与学习资料](https://ericzhao666.github.io/blog/#/papers) | 302 篇论文、74 份课件与相关技术学习资源 |
 | [代码与文件库](https://ericzhao666.github.io/blog/#/code) | 工程代码、脚本和项目文件索引 |
 | [工程项目](https://ericzhao666.github.io/blog/#/projects) | 机器人视觉抓取、SLAM、缺陷检测、数字孪生等项目展示 |
-| 全文搜索与内容导航 | 关键词检索、分类、标签、归档、相关阅读及跨内容类型推荐 |
+| 全文搜索与内容导航 | 关键词检索、分类、标签、归档、相关阅读及跨内容类型推荐；保留 58 条冻结搜索评测及 R7/R8/R9 各 12 条领域评测 |
 | [知识中心](https://ericzhao666.github.io/blog/#/knowledge) | 收藏、待读、阅读历史、阅读进度、分类、批量管理与 JSON 导入导出 |
 | [知识图谱](https://ericzhao666.github.io/blog/#/graph) | 内容节点、显式引用、系列关联、反向链接及推断关系 |
 | 学习统计与个性化首页 | 继续阅读、学习记录与统计、个人内容入口 |
 
 ### 内容规模
 
-截至 **2026 年 12 月 10 日（M3A 技术导航快照）**：
+当前内容基线（**2026-12-18，M5A 运行可靠性加固后**，内容规模与 Content-R9 一致）：
 
-| 文章 | 课程 | 静态笔记页 | 论文 | 学习资料 | 代码库 | 工程项目 | 工程实验 |
+| 文章 | 论文 | 静态文章页 | 课程 | 学习资料 | 工程实验 | 图谱节点 | sitemap |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 90 | 45 | 15 | 212 | 74 | 6 | 6 | 9 |
+| 126 | 302 | 126 | 45 | 74 | 9 | 573 | 143 |
 
-代码库索引覆盖 7,799 个文件，知识图谱包含 447 个节点。技术导航覆盖 R1–R6 六个核心系列（68 篇文章）与 3 条学习路线；交付记录见 [M3A 报告](docs/maintenance/M3A_TECH_NAVIGATION_REPORT.md)。
+另含 14 篇静态课程笔记、6 个工程项目与代码/文件库入口。知识图谱包含 573 个节点（1,195 条显式边、578 条系列关联边、147 个历史孤立节点）。技术导航覆盖 R1–R9 九个核心系列与 3 条学习路线。上述统计由 `python scripts/check_readme_stats.py --check` 对照内容清单自动校验，避免内容批次升级后 README 与机器基线漂移。
 
 ## 02 · 九大交互式工程实验室
 
@@ -51,14 +51,15 @@
 
 ## 03 · 技术特点与工程质量
 
-- **轻量前端**：原生 JavaScript、HTML、CSS，采用 SPA 与预渲染静态笔记页，无需后端服务。
+- **轻量前端**：原生 JavaScript、HTML、CSS，采用 SPA 与预渲染静态文章页，无需后端服务；首屏 JS 576,380 B / 预算 640,000 B（余量 63,620 B），编辑器模块 `js/editor.js` 与路由模块按需加载。
 - **本地知识管理**：IndexedDB 持久化、跨标签同步、JSON 导入导出；存储不可用时明确降级至非持久化内存状态。
 - **内容关联**：显式内链、同系列、标签及跨类型推荐，知识图谱区分显式关系和推断关系。
 - **交互工程计算**：数学模块与界面分离，支持独立数值验证、边界检测及可视化。
-- **响应式与离线访问**：深浅主题、移动端布局、按需加载、Service Worker 缓存与版本升级；已缓存页面支持离线访问。
-- **持续质量保障**：Python 内容一致性门禁、JavaScript 数学和单元测试、Playwright 浏览器测试及 GitHub Actions。
+- **响应式与离线访问**：深浅主题、移动端布局、按需加载、Service Worker 缓存与版本升级；版本更新采用“新 SW 立即激活 + 旧客户端资源隔离 + 用户确认后受控刷新”，离线兜底首页按注册 scope 解析，兼容项目子路径与根目录部署。
+- **安全路由与外部链接**：所有路由参数经统一 `safeDecodeURIComponent` 解码，非法编码进入受控未找到页面；动态外部链接统一经 `safeExternalUrl` 校验，仅允许 HTTP/HTTPS，不安全协议降级为普通文本。
+- **持续质量保障**：Python 内容一致性门禁、JavaScript 数学和单元测试、Playwright 真实浏览器测试（Chromium、Firefox、WebKit）及 GitHub Actions；当前 **113 套正式回归**（M5A 新增第 113 套 `runtime-reliability`，四分片机制保持不变）。
 
-Batch 9 最终发布时，**96 套正式回归全部通过**，完成 Chromium、Firefox、WebKit 验证及线上冒烟验收。M3A 技术导航加入后，正式回归为 **104 套**（新增 `tech-navigation` 专项，M3A-R 后 75 项断言）。网站通过 GitHub Pages 发布。
+> 历史阶段记录：Batch 9 结项时 96 套回归、M3A 后 104 套、Content-R9 时 112 套均保留在对应历史报告与证据目录中；当前门禁以 113 套为准。
 
 ## 04 · 仓库结构
 
@@ -69,13 +70,14 @@ blog/
 ├── js/                # 站点功能、数据索引、数学与交互模块
 ├── css/               # 响应式样式与主题
 ├── data/              # 正文 Markdown、搜索与内容关联索引
+├── posts/             # 预渲染静态文章页
 ├── notes/             # 静态课程笔记
 ├── icons/             # 站点图标
 ├── vendor/            # 本地前端依赖
 ├── scripts/           # 内容构建、导入、检查与测试运行器
 ├── tests/             # 数学、单元、浏览器及性能测试
 ├── docs/              # 架构、规范、实验数学与历史研发资料
-└── sw.js              # 离线缓存与版本管理
+└── sw.js              # 离线缓存、版本管理与旧客户端隔离
 ```
 
 ## 05 · 开发与文档
@@ -86,20 +88,22 @@ blog/
 npm ci
 npx playwright install chromium firefox webkit
 python scripts/build_content.py --check
+python scripts/check_readme_stats.py --check
 python scripts/run_tests.py --workers 1
 ```
 
 系统依赖、文章发布流程及维护契约请参见：
 
 - [文档中心](docs/README.md)
-- [架构与维护指南](docs/maintenance/BLOG_ARCHITECTURE_AND_MAINTENANCE.md)
+- [长期维护指南](docs/maintenance/MAINTENANCE_GUIDE.md)
+- [M5A 运行可靠性、Service Worker 版本一致性与路由安全加固报告](docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md)
+- [Content-R9 内容扩展报告](docs/content/robotics-r9/CONTENT_R9_REPORT.md)
 - [完整开发指南（原 README）](docs/maintenance/DEVELOPMENT_GUIDE.md)
 - [实验室数学说明](docs/labs/)
-- [Batch 9 最终验收报告](docs/batches/batch-9/BATCH9_FINAL_REPORT.md)
-- [线上发布验收记录](docs/batches/batch-9/BATCH9_RELEASE_SMOKE_REPORT.md)
+- [历史架构文档（Batch 9 快照，仅追溯）](docs/maintenance/BLOG_ARCHITECTURE_AND_MAINTENANCE.md)
 
 ## 项目状态
 
-Batch 9 已于 2026 年 12 月 1 日正式结项（`B9_CLOSED`），项目进入稳定维护与持续内容积累阶段。
+Batch 9 已于 2026 年 12 月 1 日结项（`B9_CLOSED`）；Content-R1 至 Content-R9 内容扩展已合并，当前进入 M5A 运行可靠性加固后的稳定维护阶段。M5B–M5E 待处理事项见长期维护指南。
 
 **[访问 Eric's Notebook](https://ericzhao666.github.io/blog/)**
