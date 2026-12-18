@@ -12,8 +12,8 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 576380,
-    "headroomBytes": 63620,
+    "firstScreenJsBytes": 576625,
+    "headroomBytes": 63375,
     "overBudget": false
   },
   "findings": [],
@@ -21,7 +21,7 @@
     "cssBytes": 208859,
     "cssRequestCount": 2,
     "htmlBytes": 8844,
-    "jsBytes": 576380,
+    "jsBytes": 576625,
     "jsRequestCount": 4,
     "scripts": [
       {
@@ -40,9 +40,9 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 428561,
+        "bytes": 428806,
         "path": "js/app.js",
-        "sha256": "ed0870280b37ed84e500c437e96b6e336bc3eebbd3e36c636b24d0b5e3564e41"
+        "sha256": "1049e2a659d2a55354b25c744a182141658761e273d75e6b1d5a54ec771b93c9"
       }
     ],
     "styles": [
@@ -59,7 +59,7 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 816159,
+    "bytes": 816404,
     "count": 7,
     "missing": 0
   },
@@ -247,7 +247,7 @@
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 889572,
+    "bytes": 889817,
     "count": 8,
     "missing": 0
   },
@@ -261,17 +261,17 @@
   "sw": {
     "assetDigest": {
       "assetCount": 46,
-      "digest": "c41e328d0bafbbaffce9af813cb2c25ecfddde222cb5c84c745204bff97b06fb",
+      "digest": "ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd",
       "missing": [],
-      "totalBytes": 2871744
+      "totalBytes": 2871989
     },
     "baseline": {
       "assetCount": 46,
-      "assetDigest": "c41e328d0bafbbaffce9af813cb2c25ecfddde222cb5c84c745204bff97b06fb",
+      "assetDigest": "ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd",
       "cacheVersion": "2026-12-18-2",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 816159,
+          "bytes": 816404,
           "count": 7,
           "missing": 0
         },
@@ -286,7 +286,7 @@
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 889572,
+          "bytes": 889817,
           "count": 8,
           "missing": 0
         }
@@ -294,12 +294,12 @@
       "phase": "M4C",
       "recordedAt": "2026-12-18",
       "schemaVersion": 1,
-      "totalBytes": 2871744
+      "totalBytes": 2871989
     },
     "cacheVersion": "2026-12-18-2",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 816159,
+        "bytes": 816404,
         "count": 7,
         "missing": 0
       },
@@ -314,7 +314,7 @@
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 889572,
+        "bytes": 889817,
         "count": 8,
         "missing": 0
       }

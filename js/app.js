@@ -9562,7 +9562,10 @@ function ensureAppUpdateBanner() {
 }
 
 function showAppUpdateBanner(reason, version) {
-  _appUpdateReason = reason === 'version-mismatch' ? 'version-mismatch' : 'update-ready';
+  const normalizedReason = reason === 'version-mismatch' ? 'version-mismatch' : 'update-ready';
+  // 用户已点“稍后”：普通更新提示不再重复弹出；仅真正发生版本不一致拒绝时重新提示。
+  if (normalizedReason === 'update-ready' && _appUpdateDismissed) return;
+  _appUpdateReason = normalizedReason;
   _appUpdateDismissed = false;
   if (!document.body) {
     document.addEventListener('DOMContentLoaded', function () {

@@ -8,7 +8,7 @@
   [PASS] A10 学习路线引用有效性                                        blockers=0 warnings=0 manual=0 (routes=3 coreSeries=9 extraSeries=2)
   [PASS] A11 静态页面·RSS·sitemap·派生一致性                           blockers=0 warnings=0 manual=0 (staticPages=126 sitemap=143)
   [PASS] A12 测试 fixture 与正式内容隔离                               blockers=0 warnings=0 manual=0 (scanned=160 files)
-  [PASS] A13 资源预算与 SW 版本清单                                    blockers=0 warnings=0 manual=0 (firstScreenJs=576380/640000 headroom=63620)
+  [PASS] A13 资源预算与 SW 版本清单                                    blockers=0 warnings=0 manual=0 (firstScreenJs=576625/640000 headroom=63375)
 -- findings --
 [WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-4: 论文缺少非阻断元数据 venue: paper-4
 [WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-5: 论文缺少非阻断元数据 venue: paper-5
@@ -124,4 +124,4 @@
 [WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-luo-dynamic-fjsp-drl-2020: 论文缺少非阻断元数据 abstract: pub-luo-dynamic-fjsp-drl-2020
 [WARNING] GRAPH_ISOLATED_NODES data/content-links.json: 图谱存在 147 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）
 SUMMARY: PASS (areas=10 blockers=0 warnings=113 manualReviews=4)
-BASELINE: posts=126 papers=302 graphNodes=573 staticPages=126 sitemap=143 eval=58 sw=2026-12-18-2 firstScreenJs=576380/640000 headroom=63620
+BASELINE: posts=126 papers=302 graphNodes=573 staticPages=126 sitemap=143 eval=58 sw=2026-12-18-2 firstScreenJs=576625/640000 headroom=63375

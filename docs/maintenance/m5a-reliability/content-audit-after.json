@@ -3,8 +3,8 @@
     "attribution": [],
     "courseCount": 45,
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 576380,
-    "firstScreenJsHeadroomBytes": 63620,
+    "firstScreenJsBytes": 576625,
+    "firstScreenJsHeadroomBytes": 63375,
     "fixtureScanFiles": 160,
     "graphExplicitEdges": 1195,
     "graphIsolated": 147,
@@ -34,7 +34,7 @@
     "searchEvalCases": 58,
     "sitemap": 143,
     "staticPages": 126,
-    "swAssetDigest": "c41e328d0bafbbaffce9af813cb2c25ecfddde222cb5c84c745204bff97b06fb",
+    "swAssetDigest": "ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd",
     "swVersion": "2026-12-18-2"
   },
   "checks": [
@@ -114,7 +114,7 @@
       "area": "A13 资源预算与 SW 版本清单",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "firstScreenJs=576380/640000 headroom=63620",
+      "note": "firstScreenJs=576625/640000 headroom=63375",
       "status": "PASS",
       "warnings": 0
     }
@@ -1149,7 +1149,7 @@
     {
       "code": "MANUAL_BUDGET_REVIEW",
       "location": "manual",
-      "message": "首屏 JS 预算 640,000 B，当前剩余 63620 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
+      "message": "首屏 JS 预算 640,000 B，当前剩余 63375 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
       "severity": "MANUAL_REVIEW"
     },
     {

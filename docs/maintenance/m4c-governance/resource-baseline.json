@@ -19,13 +19,13 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 428561,
+        "bytes": 428806,
         "path": "js/app.js",
-        "sha256": "ed0870280b37ed84e500c437e96b6e336bc3eebbd3e36c636b24d0b5e3564e41"
+        "sha256": "1049e2a659d2a55354b25c744a182141658761e273d75e6b1d5a54ec771b93c9"
       }
     ],
-    "headroomBytes": 63620,
-    "jsBytes": 576380
+    "headroomBytes": 63375,
+    "jsBytes": 576625
   },
   "firstScreenJsBudget": 640000,
   "graphNodes": 573,

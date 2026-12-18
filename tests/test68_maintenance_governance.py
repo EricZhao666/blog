@@ -404,14 +404,14 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 576,380 B / 预算 640,000 B / 剩余 63,620 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 576380
+    check('C1 首屏 JS 576,625 B / 预算 640,000 B / 剩余 63,375 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 576625
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 63620)
+          and st['budget']['headroomBytes'] == 63375)
     check('C2 首屏脚本集合为 4 个且字节与 M5A 基线一致（editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [67525, 205, 80089, 428561]
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [67525, 205, 80089, 428806]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
     check('C3 首屏 CSS 208,859 B；搜索索引 1,005,104 B；图谱数据 630,956 B',
           st['firstScreen']['cssBytes'] == 208859
@@ -566,10 +566,10 @@ def main():
     need_cats = ['首页关键JS', '首页关键CSS', '路由专属资源', '搜索索引', '知识图谱数据',
                  '实验室按需资源', 'SW 首次安装与预热', '正式缓存体积']
     joined_cats = ' '.join(budget_cats).replace(' ', '')
-    check('F6 资源预算 CSV 覆盖 8 类资源且记录 576380/640000/63620',
+    check('F6 资源预算 CSV 覆盖 8 类资源且记录 576625/640000/63375',
           all(c.replace(' ', '') in joined_cats for c in need_cats)
-          and any(r.get('current_bytes') == '576380' and r.get('budget_bytes') == '640000'
-                  and r.get('headroom_bytes') == '63620' for r in rb_rows)
+          and any(r.get('current_bytes') == '576625' and r.get('budget_bytes') == '640000'
+                  and r.get('headroom_bytes') == '63375' for r in rb_rows)
           and any(r.get('path') == 'js/editor.js' and r.get('current_bytes') == '97475' for r in rb_rows),
           sorted(budget_cats))
     attrib_text = read('docs/maintenance/M4C_RESOURCE_BUDGET.csv')
@@ -673,7 +673,7 @@ def main():
         check('F19 M4CR 报告包含“%s”' % kw_name, all(k in m4cr_report for k in kws),
               [k for k in kws if k not in m4cr_report])
     check('F20 维护指南更新为 M5A 当前值并保留 R9/M4CR/Content-R7/R8 历史值引用',
-          '576,380' in guide and '63,620' in guide and '2026-12-18-2' in guide
+          '576,625' in guide and '63,375' in guide and '2026-12-18-2' in guide
           and '567,196' in guide and '72,804' in guide and '2026-12-18-1' in guide
           and '559,866' in guide and '80,134' in guide and '2026-12-17-5' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
