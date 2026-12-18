@@ -3,7 +3,8 @@
 > 基线：`bf132bad4b900863a89d6a75788e8f5fa8d61dd8`（PR #73 Content-R9 已合并后的最新 `main`）
 > 分支：`fix/runtime-reliability-and-sw-consistency`
 > 日期：2026-12-18
-> 验收标记：本地完整回归通过，待远程 CI 验收（M5A_PR_READY 暂未标记）
+> 验收标记：**M5A_PR_READY**
+> CI 验证提交：`7367ccfeddd77e441a0c18239d0ac4d5fbfd201c`（push tests `50256104825`、PR tests `50256111213`、content-gate `50256111349` 全部成功；详见 7.2 与第 10 节）
 
 ## 1. 摘要与基线核查
 
@@ -168,7 +169,7 @@ M5A 选择新增独立正式套件 `tests/browser/runtime-reliability.spec.js`�
 | README 统计一致性 | `README_STATS: PASS (5/5)` | `readme-stats-check.json/.log` |
 | 维护治理专项 `test68_maintenance_governance.py` | 156 项 PASS / 0 FAIL（含 113 套、四分片、当前基线、M5A 报告/矩阵/证据与契约） | `full-regression-summary.json/.md` |
 | 完整本地回归（113 套） | `PASS 113 / FAIL 0 / SKIP 0 / BLOCKED 0`（四分片 shard 0=29、1=27、2=28、3=29；`runtime-reliability` 64/64 PASS；总耗时 2064.2s，本地四分片并行） | `full-regression-summary.json/.md`、`local-shards/`、`full-regression-aggregate.log` |
-| 远程 CI（push tests / PR tests / content-gate） | {{CI_EVIDENCE}} | PR checks / GitHub Actions run IDs |
+| 远程 CI（push tests / PR tests / content-gate） | 全部 success：push tests run [#50256104825](https://github.com/EricZhao666/blog/actions/runs/50256104825)（shard plan + shard 0/1/2/3 + 汇总门禁）；PR tests run [#50256111213](https://github.com/EricZhao666/blog/actions/runs/50256111213)（shard plan + shard 0/1/2/3 + 汇总门禁）；content-gate run [#50256111349](https://github.com/EricZhao666/blog/actions/runs/50256111349)（`relevant=true`，实际执行内容一致性/结构哈希/RSS/静态页/内容审计/README 统计一致性与隔离重建，`README_STATS: PASS (5/5)`） | PR #74 checks / GitHub Actions run 50256104825、50256111213、50256111349 |
 
 ### 7.3 资源与 SW 基线变化
 
@@ -180,6 +181,7 @@ M5A 选择新增独立正式套件 `tests/browser/runtime-reliability.spec.js`�
 - 本阶段未发现阻断性未解决问题；真实浏览器 64 项、SW 既有套件、内容审计、资源预算、静态页、维护演练与搜索评测均通过。
 - **已知设计权衡**：未刷新旧页面在隔离期间无法加载新版延迟模块（返回受控 503 并显示更新提示），需由用户确认后刷新恢复；这是为了避免静默混版、同时不自动刷新导致草稿/学习状态风险的有意设计。无 JS 的纯旧页面无法显示横幅时仍保持资源隔离，不会获得错误混版资源。
 - **版本探测成本**：对已知版本客户端在每次版本敏感请求前探测服务器 `sw.js`（`VERSION_PROBE_TTL=0` 单飞，离线失败不缓存），换取服务器部署后旧页面能及时感知；后续若需要降低请求频率可在 M5B+ 评估，但需重新验证一致性窗口。
+- **CI 稳定性整改记录**：首次推送 `f32bf72` 的远程 CI 暴露两处问题并已修复：① `.gitignore` 的 `*.log` 规则使 3 个证据日志未进入提交（J4 缺失 `before-fix-repro.log`/`runtime-reliability.log`/`static-posts-check.log`），已通过 `git add -f` 将 `docs/maintenance/m5a-reliability/` 及 `local-shards/` 下全部证据日志纳入版本控制；② `runtime-reliability` A1“无握手旧页面延迟资源被新 SW 受控拒绝”在 CI 偶发命中仍由 V1 SW 控制的时间窗而返回 200，已在断言前显式等待 `legacyPage` 的 controller 经 `GET_SW_VERSION` 返回当前 `SW_VERSION` 后再发起请求，确保验证新 SW 的旧客户端隔离（503 + `X-App-Version-Mismatch: 1` 断言未削弱）；生产代码与 `f32bf72` 一致，`sw-upgrade` 25/25 与 `runtime-reliability` 64/64 本地复测通过。最终代码/测试/证据提交 `7367ccf` 的 push tests、PR tests、content-gate 全部实际执行成功。
 - **范围约束保留**：严格 CSP、`eval/new Function` 大规模替换、GitHub Pages 发布配置、分支/证据清理、147 个历史孤立节点、正式内容新增与搜索算法调整均未在 M5A 实施，留待 M5B–M5E（见维护指南第 15 节）。
 - WARNING/MANUAL_REVIEW 保持既有内容现状（113 warnings、4 manual reviews，包含 147 个历史孤立节点与历史论文可选元数据缺失），未伪造元数据或批量改内容。
 
@@ -197,6 +199,6 @@ M5A 选择新增独立正式套件 `tests/browser/runtime-reliability.spec.js`�
 
 ## 10. 验收结论
 
-本地验收结论：M5A-1～M5A-5 的实现、真实浏览器 64 项测试、既有 SW/功能回归、113 套完整四分片回归、内容审计、资源预算、静态页一致性、SW 清单一致性、维护演练与搜索评测均已通过；M5A 标记仍待远程 CI（push tests、PR tests、content-gate）全部实际执行成功后更新为 `M5A_PR_READY`。
+验收结论：**M5A_PR_READY**。M5A-1～M5A-5 的实现、真实浏览器 64 项测试、既有 SW/功能回归、113 套完整四分片回归、内容审计、资源预算、静态页一致性、SW 清单一致性、维护演练与搜索评测均已通过；远程 CI 对验证提交 `7367ccfeddd77e441a0c18239d0ac4d5fbfd201c` 的 push tests（run `50256104825`）、PR tests（run `50256111213`）、content-gate（run `50256111349`，`relevant=true` 且 `README_STATS: PASS (5/5)`）全部实际执行成功，PR #74 的最终文档回填提交仅修改 `docs/maintenance/` 报告/矩阵/证据日志，不改变已验收代码与测试。
 
-`M5A_PR_READY` 仅在全部本地检查、113 套完整回归、远程 push tests、PR tests、content-gate 全部实际执行并成功后标记；当前草稿待最终证据回填。
+验收标记 `M5A_PR_READY` 仅在全部本地检查、113 套完整回归、远程 push tests、PR tests、content-gate 全部实际执行并成功后写入；当前所有门禁均满足。
