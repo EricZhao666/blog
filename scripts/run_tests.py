@@ -286,6 +286,8 @@ TESTS = [
      'desc': 'B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启'},
     {'name': 'sw-upgrade', 'file': 'tests/browser/sw-upgrade.spec.js', 'kind': 'browser',
      'desc': 'B6C：旧版安装 → 新版部署 / 安装失败回退 / 多标签页 / 混部'},
+    {'name': 'runtime-reliability', 'file': 'tests/browser/runtime-reliability.spec.js', 'kind': 'browser',
+     'desc': 'M5A：真实 Chromium 下 SW 双版本/延迟加载隔离、草稿保留、更新失败离线恢复、安全路由解码、外链协议、离线首页路径与回归'},
     {'name': 'mobile-notes', 'file': 'tests/browser/mobile-notes.spec.js', 'kind': 'browser',
      'desc': 'B7A：静态笔记移动端菜单 / 键盘 / 断点 / 深色 / 无溢出'},
     {'name': 'course-seo', 'file': 'tests/browser/course-seo.spec.js', 'kind': 'browser',

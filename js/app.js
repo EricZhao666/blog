@@ -5,6 +5,30 @@
 // ============================================
 // Config
 // ============================================
+// M5A：页面运行版本，必须与 sw.js 的 CACHE_VERSION 一致（治理测试守护）。
+// 旧页面通过它向 SW 声明自己的版本，避免跨版本混用延迟加载资源。
+const APP_VERSION = '2026-12-18-2';
+window.__APP_VERSION__ = APP_VERSION;
+
+// M5A-2：统一安全路由解码入口。非法百分号编码/UTF-8 不得抛出未捕获异常；
+// 失败时返回 fallback（路由入口传 null 或 '' 进入受控的未找到/错误状态）。
+function safeDecodeURIComponent(value, fallback) {
+  if (value == null) return fallback === undefined ? null : fallback;
+  const raw = String(value);
+  try {
+    return decodeURIComponent(raw);
+  } catch (err) {
+    return fallback === undefined ? null : fallback;
+  }
+}
+
+function renderRouteNotFound() {
+  return '<div class="empty-state">' +
+    '<div class="empty-state-icon">🔎</div>' +
+    '<p>页面不存在或链接无效</p>' +
+    '<p><a href="#/">返回首页</a></p>' +
+    '</div>';
+}
 // 代码高亮改为渲染后按需处理（highlight.js 懒加载，见 ensureHighlight / highlightIn）：
 // 无代码块的页面（首页/课程列表/论文…）不再下载 55KB 的高亮库，
 // 且不再对无语言标记的代码块做 highlightAuto（长代码块下很慢）。
@@ -410,8 +434,8 @@ function setCanonical(path) {
 
 function updateMetaForRoute(hash) {
   if (hash.indexOf('/post/') === 0) {
-    const id = hash.slice(6);
-    const post = getAllPostById(id);
+    const id = safeDecodeURIComponent(hash.slice(6), '');
+    const post = id ? getAllPostById(id) : null;
     if (post) {
       setMeta(post.title, getExcerpt(post));
       // Batch M2-A：只有已生成静态页的文章才声明静态 canonical；
@@ -421,8 +445,7 @@ function updateMetaForRoute(hash) {
     }
   }
   if (hash.indexOf('/project/') === 0 && typeof PROJECTS !== 'undefined') {
-    let pid = hash.slice(9);
-    try { pid = decodeURIComponent(pid); } catch (e) { pid = ''; }
+    const pid = safeDecodeURIComponent(hash.slice(9), '');
     const proj = PROJECTS.find(p => p.id === pid);
     if (proj) {
       setMeta(proj.name + (proj.example ? '（示例项目）' : ''), proj.description || '');
@@ -434,8 +457,8 @@ function updateMetaForRoute(hash) {
     return;
   }
   if (hash.indexOf('/course/') === 0 && dataReady('courses')) {
-    const id = decodeURIComponent(hash.slice(8));
-    const course = COURSES.find(c => c.id === id);
+    const id = safeDecodeURIComponent(hash.slice(8), '');
+    const course = id ? COURSES.find(c => c.id === id) : null;
     if (course) {
       setMeta(course.name + ' 课程笔记', course.description || (course.name + ' 课程资料与核心笔记'));
       setCanonical(typeof NOTE_PAGES !== 'undefined' && NOTE_PAGES[id] ? NOTE_PAGES[id] : null);
@@ -1790,7 +1813,7 @@ function learningBodyPaperLinks(bodyEl) {
     const at = href.indexOf('target=');
     if (at === -1) return;
     let id = href.slice(at + 'target='.length).split('&')[0];
-    try { id = decodeURIComponent(id); } catch (e) { /* 保留原样 */ }
+    id = safeDecodeURIComponent(id, '');
     if (!id) return;
     if (!map[id]) map[id] = (a.textContent || '').trim();
   });
@@ -4244,7 +4267,7 @@ function resetSearchExpanded() { _searchExpanded = Object.create(null); }
 
 // ---- 最近搜索历史：只存关键词字符串，仅浏览器本地，不上传、不与草稿 IndexedDB 混用 ----
 function decodeSearchHistoryKey(v) {
-  try { return decodeURIComponent(String(v == null ? '' : v)); } catch (e) { return ''; }
+  return safeDecodeURIComponent(String(v == null ? '' : v), '');
 }
 
 function dedupeSearchHistory(arr) {
@@ -5940,7 +5963,10 @@ function renderPapersTab() {
         const typeClass = paper.type || 'other';
         let pdfLink = '';
         if (paper.url) {
-          pdfLink = `<a class="paper-pdf-link" href="${escapeHtml(paper.url)}" target="_blank" rel="noopener">🔗 PDF</a>`;
+          const pdfUrl = safeExternalUrl(paper.url);
+          pdfLink = pdfUrl
+            ? `<a class="paper-pdf-link" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener">🔗 PDF</a>`
+            : '<span class="paper-pdf-link paper-pdf-link-disabled" aria-disabled="true" title="链接协议不安全或地址无效">🔗 PDF（链接不可用）</span>';
         }
         const venue = paper.venue ? `<span class="meta-item">📰 ${escapeHtml(paper.venue)}</span>` : '';
         const date = paper.date ? `<span class="meta-item">📅 ${escapeHtml(paper.date)}</span>` : '';
@@ -6107,12 +6133,25 @@ function projectStatusClass(status) {
   return status === '已完成' ? 'done' : (status === '进行中' ? 'doing' : 'other');
 }
 
-// 只认 http(s)：项目数据属于不可信文本，禁止 javascript:/data: 等协议
+// 外部链接协议白名单（M5A-3）：只接受 http/https。
+// 同时做字符与 URL 解析校验，不能只依赖 HTML 转义：
+//   - 去除首尾空白后，仍含控制字符/空白/引号/尖括号/反斜杠一律拒绝；
+//   - 协议大小写不敏感，但只允许 http: / https:；
+//   - javascript:/data:/vbscript:/doi: 等非 Web 协议、空值与非法 URL 返回空串；
+//   - 返回清理后的原始 URL 字符串，调用方用 escapeHtml 后再写入 href。
 function safeExternalUrl(url) {
   if (typeof url !== 'string') return '';
   const u = url.trim();
-  if (!/^https?:\/\/[^\s"'<>]+$/i.test(u)) return '';
-  return u;
+  if (!u || /[\u0000-\u001F\u007F\s"'<>\\]/.test(u)) return '';
+  if (!/^https?:\/\//i.test(u)) return '';
+  try {
+    const parsed = new URL(u);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+    if (!parsed.hostname) return '';
+    return u;
+  } catch (err) {
+    return '';
+  }
 }
 
 function renderProjects() {
@@ -6281,14 +6320,21 @@ function renderLinks() {
     { name: 'GitHub', desc: '我的代码与博客源码', url: 'https://github.com/EricZhao666', icon: '🐙' },
     { name: '交换友链', desc: '想要互换链接？在「关于」页联系我', url: '#/about', icon: '🔗' }
   ];
-  const cards = links.map(l => `
-    <a class="link-card" href="${l.url}" ${l.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-      <span class="link-card-avatar">${l.icon}</span>
-      <span>
-        <div class="link-card-name">${escapeHtml(l.name)}</div>
-        <div class="link-card-desc">${escapeHtml(l.desc)}</div>
-      </span>
-    </a>`).join('');
+  const cards = links.map(l => {
+    const raw = typeof l.url === 'string' ? l.url.trim() : '';
+    const isInternal = /^#\//.test(raw);            // 站内 hash 相对链接
+    const external = isInternal ? '' : safeExternalUrl(raw);
+    const href = isInternal ? raw : external;
+    const inner = `<span class="link-card-avatar">${l.icon}</span>` +
+      `<span><div class="link-card-name">${escapeHtml(l.name)}</div>` +
+      `<div class="link-card-desc">${escapeHtml(l.desc)}</div></span>`;
+    if (!href) {
+      // 不安全的动态链接降级为不可点击文本，绝不写入 href
+      return `<span class="link-card link-card-disabled" aria-disabled="true">${inner}</span>`;
+    }
+    const attrs = external ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="link-card" href="${escapeHtml(href)}"${attrs}>${inner}</a>`;
+  }).join('');
   return `
     <div class="fade-in">
       <h1 class="page-title">友情链接</h1>
@@ -6335,9 +6381,7 @@ function kmResumeProgress(type, refId) {
 function kmPostIdFromHash() {
   const hash = location.hash.slice(1) || '/';
   if (hash.indexOf('/post/') !== 0) return '';
-  let id = hash.slice('/post/'.length);
-  try { id = decodeURIComponent(id); } catch (e) { /* 保持原值 */ }
-  return id;
+  return safeDecodeURIComponent(hash.slice('/post/'.length), '');
 }
 
 function kmHrefFor(type, refId) {
@@ -6384,20 +6428,34 @@ function kmCardActionsHtml(type, refId, title) {
 function kmParseHref(href) {
   if (!href) return null;
   let m = /^#\/post\/(.+)$/.exec(href);
-  if (m) return { type: 'post', id: decodeURIComponent(m[1]) };
+  if (m) {
+    const id = safeDecodeURIComponent(m[1], null);
+    return id === null ? null : { type: 'post', id: id };
+  }
   m = /^#\/course\/(.+)$/.exec(href);
-  if (m) return { type: 'course', id: decodeURIComponent(m[1]) };
+  if (m) {
+    const id = safeDecodeURIComponent(m[1], null);
+    return id === null ? null : { type: 'course', id: id };
+  }
   m = /^#\/codelib\/(.+)$/.exec(href);
-  if (m) return { type: 'lib', id: decodeURIComponent(m[1]) };
+  if (m) {
+    const id = safeDecodeURIComponent(m[1], null);
+    return id === null ? null : { type: 'lib', id: id };
+  }
   m = /^#\/project\/(.+)$/.exec(href);
-  if (m) return { type: 'project', id: decodeURIComponent(m[1]) };
+  if (m) {
+    const id = safeDecodeURIComponent(m[1], null);
+    return id === null ? null : { type: 'project', id: id };
+  }
   m = /^#\/papers\?([^#]*)$/.exec(href);
   if (m) {
     const q = m[1];
     const kind = (/kind=([^&]+)/.exec(q) || [])[1];
     const target = (/target=([^&]+)/.exec(q) || [])[1];
     if (kind && target) {
-      return { type: kind === 'material' ? 'material' : 'paper', id: decodeURIComponent(target) };
+      const id = safeDecodeURIComponent(target, null);
+      if (id === null) return null;
+      return { type: kind === 'material' ? 'material' : 'paper', id: id };
     }
   }
   return null;
@@ -7745,9 +7803,8 @@ function kmMount(hash) {
   const mPost = /^\/post\/(.+)$/.exec(hash);
   const mCourse = /^\/course\/(.+)$/.exec(hash);
   if (mPost && document.querySelector('.article-detail-body')) {
-    let id = mPost[1];
-    try { id = decodeURIComponent(id); } catch (e) { /* 保持原值 */ }
-    const post = getAllPostById(id);
+    const id = safeDecodeURIComponent(mPost[1], '');
+    const post = id ? getAllPostById(id) : null;
     if (!post) return;
     _kmActiveKey = 'post:' + id;
     Knowledge.recordView('post', id, { title: post.title });
@@ -7756,9 +7813,8 @@ function kmMount(hash) {
     return;
   }
   if (mCourse && document.querySelector('.course-detail')) {
-    let cid = mCourse[1];
-    try { cid = decodeURIComponent(cid); } catch (e) { /* 保持原值 */ }
-    const course = (typeof COURSES !== 'undefined' ? COURSES : []).find(c => c.id === cid);
+    const cid = safeDecodeURIComponent(mCourse[1], '');
+    const course = cid ? (typeof COURSES !== 'undefined' ? COURSES : []).find(c => c.id === cid) : null;
     if (!course) return;
     _kmActiveKey = 'course:' + cid;
     Knowledge.recordView('course', cid, { title: course.name });
@@ -7768,9 +7824,8 @@ function kmMount(hash) {
   // Batch 9D：项目详情也有收藏/待读与历史，但不伪造阅读进度（项目不是长文阅读场景）
   const mProject = /^\/project\/(.+)$/.exec(hash);
   if (mProject && document.querySelector('.project-detail')) {
-    let pid = mProject[1];
-    try { pid = decodeURIComponent(pid); } catch (e) { /* 保持原值 */ }
-    const proj = (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === pid);
+    const pid = safeDecodeURIComponent(mProject[1], '');
+    const proj = pid ? (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === pid) : null;
     if (!proj) return;
     _kmActiveKey = 'project:' + pid;
     Knowledge.recordView('project', pid, { title: proj.name });
@@ -8512,8 +8567,8 @@ async function router() {
       // 后退恢复的搜索结果可能还缺跨区数据（课程/论文/正文语料）：补齐后再重绘一次
       if (searchQuery.trim()) applyGlobalSearch(searchQuery);
     } else if (hash.startsWith('/post/')) {
-      const id = hash.slice('/post/'.length);
-      const post = getAllPostById(id);
+      const id = safeDecodeURIComponent(hash.slice('/post/'.length), '');
+      const post = id ? getAllPostById(id) : null;
       // Batch 9B-2：WikiLink 契约脚本与正文并行按需加载（失败降级为原文，不阻塞正文）
       const clReady = ensureContentLinks();
       const postPagesReady = loadPostPages();
@@ -8584,8 +8639,12 @@ async function router() {
       }
     } else if (hash.startsWith('/tags')) {
       const parts = hash.split('/');
-      const tag = parts.length > 2 ? decodeURIComponent(parts[2]) : null;
-      app.innerHTML = renderTags(tag);
+      if (parts.length > 2) {
+        const tag = safeDecodeURIComponent(parts[2], null);
+        app.innerHTML = tag === null ? renderRouteNotFound() : renderTags(tag);
+      } else {
+        app.innerHTML = renderTags(null);
+      }
     } else if (hash === '/courses') {
       // 默认只展示已整理笔记的课程，因此笔记数据也需就绪
       if (!dataReady('courses') || !dataReady('notes')) {
@@ -8603,7 +8662,10 @@ async function router() {
         app.innerHTML = renderCourses();
       });
     } else if (hash.startsWith('/course/')) {
-      const id = decodeURIComponent(hash.slice('/course/'.length));
+      const id = safeDecodeURIComponent(hash.slice('/course/'.length), null);
+      if (id === null) {
+        app.innerHTML = renderRouteNotFound();
+      } else {
       if (!dataReady('courses')) {
         app.innerHTML = renderLoading('课程资料');
         await loadData('courses');
@@ -8635,6 +8697,7 @@ async function router() {
           // 否则首访课程页整次会话都指向站点根（见 Batch 7A-02）。
           updateMetaForRoute(hash);
         });
+      }
       }
     } else if (hash === PAPERS_ROUTE || hash.indexOf(PAPERS_ROUTE + '?') === 0) {
       // /papers 与深链共用同一条渲染路径：深链只是多了"定位目标"这一步
@@ -8687,8 +8750,7 @@ async function router() {
       app.innerHTML = renderProjects();
     } else if (hash.startsWith('/project/')) {
       // 项目详情：无效 ID 有独立友好页，非法编码退化为"未找到"而不是抛错
-      let pid = hash.slice('/project/'.length);
-      try { pid = decodeURIComponent(pid); } catch (e) { pid = ''; }
+      const pid = safeDecodeURIComponent(hash.slice('/project/'.length), '');
       app.innerHTML = renderLoading('项目详情');
       const projectReady = await loadProjects();
       if (token !== _routeToken) return;
@@ -8715,7 +8777,10 @@ async function router() {
         app.innerHTML = renderCode();
       });
     } else if (hash.startsWith('/codelib/')) {
-      const id = decodeURIComponent(hash.slice('/codelib/'.length));
+      const id = safeDecodeURIComponent(hash.slice('/codelib/'.length), null);
+      if (id === null) {
+        app.innerHTML = renderRouteNotFound();
+      } else {
       if (!dataReady('codefiles')) {
         app.innerHTML = renderLoading('代码与文件库');
         await loadData('codefiles');
@@ -8728,6 +8793,7 @@ async function router() {
       await loadMarkdownLibs();
       if (token !== _routeToken) return;
       app.innerHTML = renderCodeDetail(id);
+      }
     } else if (hash === '/links') {
       app.innerHTML = renderLinks();
     } else if (hash === '/lab') {
@@ -8846,7 +8912,10 @@ async function router() {
       setupEditorListeners();
     } else if (hash.indexOf('/editor/') === 0) {
       // 编辑已有文章：#/editor/<id>（可深链、可用浏览器前进后退）
-      const editId = decodeURIComponent(hash.slice('/editor/'.length));
+      const editId = safeDecodeURIComponent(hash.slice('/editor/'.length), null);
+      if (editId === null) {
+        app.innerHTML = renderRouteNotFound();
+      } else {
       app.innerHTML = renderLoading('编辑器');
       const editorReady = await loadEditorModule();
       if (token !== _routeToken) return;
@@ -8863,6 +8932,7 @@ async function router() {
       } else {
         app.innerHTML = renderEditor(editId);
         setupEditorListeners();
+      }
       }
     } else {
       app.innerHTML = `
@@ -9449,11 +9519,164 @@ window.toggleTheme = toggleTheme;
 })();
 
 // ============================================
-// PWA: register service worker for offline
+// PWA：Service Worker 注册 + M5A 双版本受控刷新提示
 // ============================================
+// 设计目标：
+//   - 不自动刷新页面，不触碰本地草稿/学习进度/收藏；
+//   - 旧页面发现新版本（或延迟模块被新 SW 按版本隔离拒绝）时展示明确提示；
+//   - 用户点"立即刷新"前先同步落盘编辑器草稿，再 reload；
+//   - 点"稍后"仅隐藏提示，页面继续使用已加载的旧模块；再次触发受控拒绝会重新提示。
+let _appUpdateReason = null;
+let _appUpdateDismissed = false;
+
+function appVersionCompatible(clientVersion, swVersion) {
+  if (!clientVersion || !swVersion) return false;
+  if (clientVersion === swVersion) return true;
+  return swVersion.indexOf(clientVersion + '-') === 0;
+}
+
+function ensureAppUpdateBanner() {
+  if (!document.body) return null;
+  let banner = document.getElementById('appUpdateBanner');
+  if (banner) return banner;
+  banner = document.createElement('div');
+  banner.id = 'appUpdateBanner';
+  banner.setAttribute('role', 'status');
+  banner.setAttribute('aria-live', 'polite');
+  banner.hidden = true;
+  banner.innerHTML = '<span class="app-update-text" id="appUpdateText"></span>' +
+    '<button type="button" id="appUpdateReload">立即刷新</button>' +
+    '<button type="button" id="appUpdateLater">稍后</button>';
+  document.body.appendChild(banner);
+  const reloadBtn = document.getElementById('appUpdateReload');
+  const laterBtn = document.getElementById('appUpdateLater');
+  if (reloadBtn) reloadBtn.addEventListener('click', function () {
+    try { if (typeof flushDraft === 'function') flushDraft(true); } catch (err) {}
+    location.reload();
+  });
+  if (laterBtn) laterBtn.addEventListener('click', function () {
+    _appUpdateDismissed = true;
+    banner.hidden = true;
+  });
+  return banner;
+}
+
+function showAppUpdateBanner(reason, version) {
+  const normalizedReason = reason === 'version-mismatch' ? 'version-mismatch' : 'update-ready';
+  // 用户已点“稍后”：普通更新提示不再重复弹出；仅真正发生版本不一致拒绝时重新提示。
+  if (normalizedReason === 'update-ready' && _appUpdateDismissed) return;
+  _appUpdateReason = normalizedReason;
+  _appUpdateDismissed = false;
+  if (!document.body) {
+    document.addEventListener('DOMContentLoaded', function () {
+      if (_appUpdateReason) showAppUpdateBanner(_appUpdateReason, version);
+    }, { once: true });
+    return;
+  }
+  const banner = ensureAppUpdateBanner();
+  if (!banner) return;
+  const text = document.getElementById('appUpdateText');
+  banner.dataset.reason = _appUpdateReason;
+  if (version) banner.dataset.version = String(version);
+  if (text) {
+    text.textContent = _appUpdateReason === 'version-mismatch'
+      ? '页面与新版本资源不一致，已阻止加载不兼容资源以避免混版。请先保存当前内容，然后联网刷新页面；本地草稿与学习数据会保留。'
+      : '站点已发布新版本。刷新页面即可使用最新内容；当前页面不会自动刷新，本地草稿与学习数据会保留。';
+  }
+  banner.hidden = false;
+}
+
+function hideAppUpdateBanner() {
+  const banner = document.getElementById('appUpdateBanner');
+  if (banner) banner.hidden = true;
+  _appUpdateReason = null;
+  _appUpdateDismissed = false;
+}
+
+function announceAppVersionToController() {
+  if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+  try {
+    navigator.serviceWorker.controller.postMessage({ type: 'CLIENT_HELLO', version: APP_VERSION });
+  } catch (err) {}
+}
+
+function queryControllerVersion() {
+  return new Promise(function (resolve) {
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return resolve(null);
+    let done = false;
+    const finish = function (v) { if (done) return; done = true; clearTimeout(timer); resolve(v || null); };
+    const timer = setTimeout(function () { finish(null); }, 1200);
+    let channel;
+    try { channel = new MessageChannel(); } catch (err) { finish(null); return; }
+    channel.port1.onmessage = function (ev) {
+      const data = ev.data || {};
+      if (data.type === 'APP_VERSION') finish(typeof data.version === 'string' ? data.version : null);
+    };
+    try {
+      navigator.serviceWorker.controller.postMessage({ type: 'GET_SW_VERSION' }, [channel.port2]);
+    } catch (err) { finish(null); }
+  });
+}
+
 if ('serviceWorker' in navigator) {
+  const swContainer = navigator.serviceWorker;
+  if (swContainer.addEventListener) {
+    swContainer.addEventListener('message', function (event) {
+      const data = event.data || {};
+      if (data.type === 'GET_APP_VERSION') {
+        const port = event.ports && event.ports[0];
+        if (port) {
+          try { port.postMessage({ type: 'APP_VERSION', version: APP_VERSION }); } catch (err) {}
+        }
+        return;
+      }
+      if (data.type === 'SW_ACTIVATED') {
+        const same = appVersionCompatible(APP_VERSION, data.version);
+        if (!same) {
+          showAppUpdateBanner('update-ready', data.version);
+        } else if (_appUpdateReason === 'update-ready') {
+          hideAppUpdateBanner();
+        }
+        return;
+      }
+      if (data.type === 'APP_VERSION_MISMATCH') {
+        showAppUpdateBanner('version-mismatch', data.version);
+      }
+    });
+  }
+  if (swContainer.addEventListener) {
+    swContainer.addEventListener('controllerchange', function () {
+      announceAppVersionToController();
+      queryControllerVersion().then(function (version) {
+        if (!version) return;
+        if (!appVersionCompatible(APP_VERSION, version)) {
+          showAppUpdateBanner('update-ready', version);
+        } else if (_appUpdateReason === 'update-ready') {
+          hideAppUpdateBanner();
+        }
+      });
+    });
+  }
+  // 页面脚本一执行就向当前 controller 声明版本（旧 SW 可在服务前做版本核对）。
+  announceAppVersionToController();
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function (err) {
+    announceAppVersionToController();
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      announceAppVersionToController();
+      const watchWorker = function (worker) {
+        if (!worker || !worker.addEventListener) return;
+        worker.addEventListener('statechange', function () {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+            showAppUpdateBanner('update-ready', null);
+          }
+        });
+      };
+      if (reg.waiting) showAppUpdateBanner('update-ready', null);
+      if (reg.installing) watchWorker(reg.installing);
+      if (reg.addEventListener) {
+        reg.addEventListener('updatefound', function () { watchWorker(reg.installing); });
+      }
+    }).catch(function (err) {
       console.warn('SW register failed:', err);
     });
   });

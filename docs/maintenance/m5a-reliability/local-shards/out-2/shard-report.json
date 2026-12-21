@@ -1,0 +1,1843 @@
+{
+  "schema_version": 1,
+  "kind": "m4a2-shard-report",
+  "identity": {
+    "workflow": "tests",
+    "run_id": "local-m5a-20261218",
+    "run_attempt": "1",
+    "head_sha": "bf132bad4b900863a89d6a75788e8f5fa8d61dd8",
+    "plan_digest": "da6440b707114de08f1e1f0b7e03c9909018764abcc31c022e01b013c2d24965",
+    "registry_digest": "de1a05aa3ead34c2f22d0c2b04f608069c30b4930af9920e69d0bea1844bfb16",
+    "mode": "parallel",
+    "shard_id": 2,
+    "shard_name": "shard-2"
+  },
+  "plan_shard": {
+    "id": 2,
+    "name": "shard-2",
+    "suites": [
+      "test9",
+      "test10",
+      "test20",
+      "test22",
+      "test25",
+      "test27",
+      "test32",
+      "test34",
+      "test36",
+      "test37",
+      "test39",
+      "test40",
+      "test41",
+      "test45",
+      "feed-check",
+      "browser",
+      "search-ux",
+      "search-discovery",
+      "image-lightbox",
+      "knowledge-management",
+      "learning-stats",
+      "path-planning-math",
+      "motion-profile-math",
+      "agv-scheduling-math",
+      "hand-eye-calibration",
+      "wikilink-version-consistency",
+      "initial-load-performance",
+      "maintenance-governance"
+    ],
+    "suite_count": 28,
+    "estimated_seconds": 428.718,
+    "kinds": {
+      "jsdom": 13,
+      "python": 7,
+      "browser": 8
+    }
+  },
+  "runner_exit_code": 0,
+  "runner": {
+    "started": "2026-12-18 15:52:35",
+    "verdict": "PASS",
+    "pass": 28,
+    "fail": 0,
+    "skip": 0,
+    "blocked": [],
+    "blocked_total": 0,
+    "blocked_tests": [],
+    "syntax": [
+      [
+        "js\\agv-scheduling-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\agv-scheduling.js",
+        true,
+        []
+      ],
+      [
+        "js\\app.js",
+        true,
+        []
+      ],
+      [
+        "js\\codefiles.js",
+        true,
+        []
+      ],
+      [
+        "js\\content-links.js",
+        true,
+        []
+      ],
+      [
+        "js\\course-notes.js",
+        true,
+        []
+      ],
+      [
+        "js\\courses.js",
+        true,
+        []
+      ],
+      [
+        "js\\data.js",
+        true,
+        []
+      ],
+      [
+        "js\\editor.js",
+        true,
+        []
+      ],
+      [
+        "js\\graph-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\hand-eye-calibration-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\hand-eye-calibration.js",
+        true,
+        []
+      ],
+      [
+        "js\\kalman-calculation.js",
+        true,
+        []
+      ],
+      [
+        "js\\kalman-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\knowledge-graph.js",
+        true,
+        []
+      ],
+      [
+        "js\\knowledge.js",
+        true,
+        []
+      ],
+      [
+        "js\\learning-progress.js",
+        true,
+        []
+      ],
+      [
+        "js\\learning-stats.js",
+        true,
+        []
+      ],
+      [
+        "js\\motion-profile-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\motion-profile.js",
+        true,
+        []
+      ],
+      [
+        "js\\note-slugs.js",
+        true,
+        []
+      ],
+      [
+        "js\\oee-calculation.js",
+        true,
+        []
+      ],
+      [
+        "js\\oee-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\papers.js",
+        true,
+        []
+      ],
+      [
+        "js\\path-planning-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\path-planning.js",
+        true,
+        []
+      ],
+      [
+        "js\\pid-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\pid-simulation.js",
+        true,
+        []
+      ],
+      [
+        "js\\post-slugs.js",
+        true,
+        []
+      ],
+      [
+        "js\\projects.js",
+        true,
+        []
+      ],
+      [
+        "js\\related.js",
+        true,
+        []
+      ],
+      [
+        "js\\robot-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\robot-kinematics.js",
+        true,
+        []
+      ],
+      [
+        "js\\search-discovery.js",
+        true,
+        []
+      ],
+      [
+        "js\\spc-calculation.js",
+        true,
+        []
+      ],
+      [
+        "js\\spc-demo.js",
+        true,
+        []
+      ],
+      [
+        "js\\tech-navigation.js",
+        true,
+        []
+      ],
+      [
+        "js\\user-posts.js",
+        true,
+        []
+      ],
+      [
+        "gen_notes_pages.js",
+        true,
+        []
+      ],
+      [
+        "gen_post_pages.js",
+        true,
+        []
+      ],
+      [
+        "sw.js",
+        true,
+        []
+      ],
+      [
+        "tests\\audit.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test10.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test11.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test14.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test16.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test18.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test20_publish_search.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test24_publish_queue.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test32_editor_export.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test35_editor_update.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test36_editor_toolbar.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test37_editor_images.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test38_draft_history.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test39_search_ranking.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test40_search_sources.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test41_search_filters.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test42_search_history.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test43_reading_tools.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test44_image_lightbox.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test46_inline_handlers.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test51_knowledge_store.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test52_related_content.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test53_knowledge_management.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test54_learning_stats.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test55_personalized_home.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test56_robot_kinematics.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test57_pid_control.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test58_oee_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test59_content_links.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test6.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test60_knowledge_graph.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test61_spc_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test62_kalman_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test63_path_planning_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test64_motion_profile_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test65_agv_scheduling_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test66_hand_eye_calibration_math.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test7.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test8.js",
+        true,
+        []
+      ],
+      [
+        "tests\\test9.js",
+        true,
+        []
+      ],
+      [
+        "scripts\\add_descriptions.js",
+        true,
+        []
+      ],
+      [
+        "scripts\\eval_graph.js",
+        true,
+        []
+      ],
+      [
+        "scripts\\eval_related.js",
+        true,
+        []
+      ],
+      [
+        "scripts\\sitemap.js",
+        true,
+        []
+      ],
+      [
+        "gen_feed.py",
+        true,
+        []
+      ],
+      [
+        "scan_codefiles.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test12.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test13.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test15.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test17.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test19_data_lifecycle.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test21_papers_id_registry.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test22_registry_consistency.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test23_content_build.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test25_release_pipeline.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test26_queue_processor.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test27_content_workflow.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test28_candidate_state.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test29_workflow_activation.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test30_workflow_gating.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test31_gate_contract.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test33_import_post.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test34_post_update.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test45_image_assets.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test47_runner_infrastructure.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test48_port_isolation.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test49_content_build_lock.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test50_parallel_scheduler.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test67_ci_shard_gate.py",
+        true,
+        []
+      ],
+      [
+        "tests\\test68_maintenance_governance.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\build_content.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\candidate_pr.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\check_images.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\check_readme_stats.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\check_static_posts.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\ci_shard_gate.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\ci_shard_plan.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\content_audit.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\content_growth_drill.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\content_links.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\content_state.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\gate_scope.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\import_post.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\maintenance_drill.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\papers_id_registry.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\perf_baseline.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\process_content_queue.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\public_papers.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\release_candidate.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\resource_budget.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\run_tests.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\scan_courses.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\scan_papers.py",
+        true,
+        []
+      ],
+      [
+        "scripts\\split_posts.py",
+        true,
+        []
+      ]
+    ],
+    "results": [
+      {
+        "name": "test9",
+        "file": "tests/test9.js",
+        "desc": "Batch 1：路由/搜索/懒加载",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 10.52353679999942,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "      \n    )\nPASS B2 异步数据到齐后不覆盖当前路由  (📄 论文与学习资料\n      Zotero 论文库 + 个人学习资料整理\n      \n    )\nPASS C0 课程页搜索框存在\nPASS C1 搜索触发重绘（输入框被替换）\nPASS C2 重绘后的输入框重新绑定监听  (1)\nPASS C3 重绘后继续输入仍能过滤  (1 张卡片)\nPASS C4 无脚本错误  ()\nALL PASS",
+        "start_offset": 5.120001151226461e-05,
+        "end_offset": 10.524679699999979
+      },
+      {
+        "name": "test10",
+        "file": "tests/test10.js",
+        "desc": "B8A：导出不联网/不写历史，失败保留草稿",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 5.712191999977222,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS C7 导出失败返回 false\nPASS C7 导出失败有明确提示\nPASS C7 导出失败草稿保留\nPASS C7 导出失败也没有发请求\nPASS C8 导出成功后草稿仍在（8A 不再静默删稿）\nPASS C8 草稿内容可用于继续编辑  (# 可继续编辑\n)\nPASS C8 重新进入编辑器会回填草稿\nPASS C8 回填后的正文与草稿一致  (# 可继续编辑\n)\n\n共 26 项，ALL PASS",
+        "start_offset": 10.52474940000684,
+        "end_offset": 16.23722920002183
+      },
+      {
+        "name": "test20",
+        "file": "tests/test20_publish_search.js",
+        "desc": "B6C：发布与搜索一致性（含按需加载与快速切换）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 11.780571400013287,
+        "counts": [
+          24,
+          24,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS P4 导出失败没有产生文件\nPASS P4 导出失败后草稿仍在  ({\"mode\":\"new\",\"id\":\"\",\"title\":\"会失败的导出\",\")\nPASS P4 导出失败提示可见\nPASS P5 首次进入文章时先显示加载态\nPASS P5 慢文章未加载完时切走，最终显示的是第二篇  (返回首页VLA模型入门：从RT-1到OpenVLA☆收藏⏱待读2026年七月28日5分钟阅读VLA深度学习机器人🔗静态)\nPASS P5 第一篇正文请求确实发生（延迟生效）  (1)\nPASS P5 再进入第一篇仍能正常渲染  (返回首页具身智能：让AI真正\"住进\"物理世界☆收藏⏱待读2026年八月9日3分钟阅读具身智能AI机器人🔗静态页（分享用)\nPASS P5 未加载任何第三方资源（全部同源）  (0 个)\nPASS P5 被拦截的外部请求只来自 giscus（保留因果链证据）  (拦截 2 个: https://giscus.app/client.js, https://giscus.app/client.js)\nPASS P5 无脚本错误  ()\n\n共 24 项，PASS 24，FAIL 0",
+        "start_offset": 16.237322500004666,
+        "end_offset": 28.01812890000292
+      },
+      {
+        "name": "test22",
+        "file": "tests/test22_registry_consistency.py",
+        "desc": "B7B2.1：真实 Registry 与 js/papers.js 一致性（74 条 / 无私人路径）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 2.8036193999869283,
+        "counts": [
+          22,
+          22,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS C5 两个已发布冲突 ID 必须安全拒绝\n校验对象: Zotero 1 篇 + 公开增补 270 篇（去重跳过 0 篇）= 共 271 篇论文，1 份学习资料\nOK: 公开文献源校验、去重与 js/papers.js 一致\nPASS C6(I) scan_papers.py 生成后 public_papers.py --check 通过  ((0, 0))\nPASS C7(J) 重复执行 scan_papers.py 产物字节一致\nPASS C8(D/E/G) 批量导入 BibTeX + 新增 Zotero 后 pub-* 全保留、paper-2001 入库、资料 ID 不变  ((0, 272, 0))\nPASS C9(F) 正常新增公开论文 pub-new-test-2026 可通过\nPASS C10(H) 缺失/损坏/禁用/重复/部分删减/空Zotero/遗漏paper-* 均拒绝且零破坏  (([1, 1, 1, 1, 1, 1, 1, 1], True))\nPASS C10b 同 ID 合法元数据更新可通过且保留原 ID\nPASS C11(K) content-links.json 真实图谱 explicit->paper:* 全解析且非空  ((485, 469, [], [('post:demo', 'paper:pub-missing-9999')]))\n\n共 22 项，PASS 22，FAIL 0，SKIP 1",
+        "start_offset": 28.01821700000437,
+        "end_offset": 30.822078600001987
+      },
+      {
+        "name": "test25",
+        "file": "tests/test25_release_pipeline.py",
+        "desc": "B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 27.631552000006195,
+        "counts": [
+          17,
+          17,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "        这表示提交里带的是过期产物；请在本地跑 --sync 后与源一起提交。)\nPASS R2c2 失败时无标记\nPASS R2c3 闸门不写回源目录（源索引仍是过期字节）\nPASS R3 正文非法 UTF-8 → 构建失败  (ec can't decode byte 0xff in position 2: invalid start byte）)\nPASS R3b 失败时无标记\nPASS R4 缺少 split_posts.py → 闸门失败（不允许跳过结构校验）  (^^^^^^^^^\nModuleNotFoundError: No module named 'split_posts')\nPASS R4b 失败时无标记\nPASS R5 隔离目录缺 node_modules → BLOCKED（退出码 2）  (rc=2 sts 需要隔离目录里的 node_modules（先在隔离目录 npm ci）)\nPASS R5b BLOCKED 时不写标记\n\n共 17 项，PASS 17，FAIL 0",
+        "start_offset": 30.822152500011725,
+        "end_offset": 58.45388710001134
+      },
+      {
+        "name": "test27",
+        "file": "tests/test27_content_workflow.py",
+        "desc": "B7C3B：候选 PR 与工作流契约（权限/复用/过期/完整性）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 8.084356700011995,
+        "counts": [
+          23,
+          23,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS W11 完整候选可以通过 --check\nPASS W11b 候选缺派生文件 → --check 失败（不完整不得发布）  (校验对象: 文章 126 篇（内置 126 + 旧编辑器 0），正文 560702 字符\n  [FA)\nPASS W11c 候选缺引用索引 → --check 失败（第 5 个产物同样不可缺）  (校验对象: 文章 126 篇（内置 126 + 旧编辑器 0），正文 560702 字符\n  [FAIL] 产物与当前输)\nPASS W12 候选 feed 被篡改 → --check 失败  (校验对象: 文章 126 篇（内置 126 + 旧编辑器 0），正文 560702 字符\n  [FA)\nPASS W13 CI 候选哈希清单覆盖全部派生产物  ([])\nPASS W13b 哈希摘要不再做字符级截断  (1)\nPASS W13c 候选提交显式覆盖引用索引  (js/data.js data feed.xml data/content-links.json content/led)\n\n共 23 项，PASS 23，FAIL 0",
+        "start_offset": 58.453938599996036,
+        "end_offset": 66.53841999999713
+      },
+      {
+        "name": "test32",
+        "file": "tests/test32_editor_export.js",
+        "desc": "B8A：编辑器导出契约（UTF-8/代码块/特殊字符/空正文/重复 ID）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 4.933196700003464,
+        "counts": [
+          42,
+          42,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS E6 路径逃逸 id 被拒绝  (生成的 id 非法（只允许小写字母/数字/连字符）)\nPASS E6 路径逃逸不产生下载\nPASS E6 超长 id 被拒绝  (生成的 id 过长（最多 64 字符）)\nPASS E6 大写/下划线 id 被拒绝  (生成的 id 非法（只允许小写字母/数字/连字符）)\nPASS E7 重复 id 被本地拦截  (id 冲突：已存在同 id 的文章（smart-manufacturing-joint-simulation-case），请换一个标题)\nPASS E7 重复 id 不产生下载\nPASS E11 导出失败返回 false\nPASS E11 导出失败有明确提示  (❌ 导出失败: disk full（草稿已保留，可重试）)\nPASS E11 导出失败不平白谎称上线\nPASS E11 导出失败草稿保留  ({\"mode\":\"new\",\"id\":\"\",\"title\":\"下载会失败的文章\",\"date\":\"\",\"tags\":\"测)\n\n共 42 项，PASS 42，FAIL 0",
+        "start_offset": 66.53849540001829,
+        "end_offset": 71.47200020001037
+      },
+      {
+        "name": "test34",
+        "file": "tests/test34_post_update.py",
+        "desc": "B8B1：已有文章更新（版本校验/锁定/回滚/id 不变/其他文章不变）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 74.31089190000785,
+        "counts": [
+          82,
+          82,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS I17-U 仓库仍自洽（--check 通过）  ( 560702 字符\nOK: 元数据 / 正文 / 搜索语料 / 完整性清单 / feed 一致，且可由当前输入重新生成)\nPASS U22 构建锁被占用 → 退出码 3  ((3, 'a\\\\Local\\\\Temp\\\\b8b1_5hv428xq\\\\repo\\\\.content-build.lock）（未做任何写入）'))\nPASS U22 锁被占用时零写入\nPASS U22 没有删掉别人的锁文件\nPASS U24 更新成功且保留系列名称与序号  ( scripts/build_content.py --check\n  3) 提交分支并手动开 PR（见 BATCH8B1_REPORT.md「实际操作步骤」）)\nPASS U24 正文更新保留全部系列边\nPASS U17 导入器不 import 任何网络库  ([])\nPASS U17 导入器没有 git push / curl 之类的调用\n\n共 82 项，PASS 82，FAIL 0",
+        "start_offset": 71.47208770000725,
+        "end_offset": 145.78315590001876
+      },
+      {
+        "name": "test36",
+        "file": "tests/test36_editor_toolbar.js",
+        "desc": "B8B2：Markdown 工具栏 / 快捷键 / 原生撤销 / 状态栏",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 9.80940319999354,
+        "counts": [
+          87,
+          87,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS T19 英文词数  (3 个英文词)\nPASS T19 阅读时间  (≈ 1 分钟)\nPASS T19 显示新增模式  (新增模式)\nPASS T19 新增模式隐藏文章 id\nPASS T19 草稿状态明确写\"本地草稿\"  (本地草稿：待保存…)\nPASS T20 编辑模式标题正确  (编辑模式)\nPASS T20 显示文章 id  (id: embodied-ai-notes)\nPASS T20 编辑后仍能生成更新稿\nPASS T20 original 快照未受影响（仍是磁盘原文）\nPASS T20 更新稿 id 保持原文章\n\n共 87 项，PASS 87，FAIL 0",
+        "start_offset": 145.7832175999938,
+        "end_offset": 155.59291130001657
+      },
+      {
+        "name": "test37",
+        "file": "tests/test37_editor_images.js",
+        "desc": "B8B2：图片插入与预览（协议白名单/本地文件/仅预览提示/净化）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 7.139784200000577,
+        "counts": [
+          66,
+          66,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS I11 切到预览视图\nPASS I11 预览按钮高亮\nPASS I11 正文内容未丢失\nPASS I11 没有重建 textarea（同一 DOM 节点）\nPASS I11 预览内容已渲染\nPASS I11 切回编辑视图\nPASS I11 切回后内容仍在\nPASS I12 导出成功\nPASS I12 字段顺序仍为六字段  (id,title,date,tags,excerpt,content)\nPASS I12 图片语法原样进入 content\n\n共 66 项，PASS 66，FAIL 0",
+        "start_offset": 155.59299860001192,
+        "end_offset": 162.7332361000008
+      },
+      {
+        "name": "test39",
+        "file": "tests/test39_search_ranking.js",
+        "desc": "B8C1：统一结果模型 / 相关性评分 / 中文混合 / XSS / 稳定深链",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 3.187977800000226,
+        "counts": [
+          37,
+          37,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS XSS：无脚本错误  ()\nPASS 文章使用原有 #/post/<id> 路由  (#/post/common-post)\nPASS 课程使用原有 #/course/<id> 路由  (#/course/course-common)\nPASS 论文深链使用持久 ID（Batch 7B-2）  (#/papers?kind=paper&target=paper-common)\nPASS 资料深链使用持久 ID（Batch 7B-2）  (#/papers?kind=material&target=lm-900002)\nPASS 旧资料回退稳定键而非数组下标  (lgx:[\"无ID旧资料.pdf\",\"CAD建模\",\"旧分类\"])\nPASS 所有结果 ID 都不是纯数字下标\nPASS 数据重排后资料 ID 与深链不变  (#/papers?kind=material&target=lm-900001)\nPASS 100 次相关性计算耗时可控（< 800ms）  (2ms)\nPASS 搜索结果区只生成一次容器\n\n共 37 项，PASS 37，FAIL 0",
+        "start_offset": 162.73333270000876,
+        "end_offset": 165.92156960000284
+      },
+      {
+        "name": "test40",
+        "file": "tests/test40_search_sources.js",
+        "desc": "B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 19.121263800014276,
+        "counts": [
+          35,
+          35,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS S5 组合结束后显示最终查询  (机器人控制)\nPASS S5 组合结束后输入框节点未变\nPASS S6 搜索状态已写入当前历史条目\nPASS S6 离开首页时输入框清空\nPASS S6 后退恢复搜索关键词  (机器人)\nPASS S6 后退恢复搜索结果  (找到 128 条与 “机器人” 相关的结果 · 技术入口 12 个已加载 5/5 类：文章、课程、课程笔记、论文 / 学)\nPASS S7 学习资料深链使用持久 ID  (#/papers?kind=material&target=lm-000002 | #/papers?kind=material&target=lm-000001)\nPASS S7 深链不使用数组下标\nPASS S7 深链参数经 URLSearchParams 编码\nPASS 全局：无未处理的 Promise rejection  ()\n\n共 35 项，PASS 35，FAIL 0",
+        "start_offset": 165.9216640999948,
+        "end_offset": 185.04316810000455
+      },
+      {
+        "name": "test41",
+        "file": "tests/test41_search_filters.js",
+        "desc": "B8C2：分类筛选 / 排序 / 折叠 / 键盘导航 / 安全与稳定深链",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 7.71008879999863,
+        "counts": [
+          44,
+          44,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS K6 isComposing 时不执行导航\nPASS K7 keyCode 229 时不执行导航\nPASS K8 系统快捷键不被拦截\nPASS K9 Enter 打开选中结果且与鼠标点击同一链接  (#/post/p-exact / #/post/p-exact)\nPASS K10 重绘后不保留指向已删除 DOM 的引用\nPASS K11 无可选结果时 Enter 不产生错误跳转\nPASS X1 恶意查询不创建元素\nPASS X2 恶意查询被转义\nPASS X3 筛选后资料深链仍稳定  (#/papers?kind=material&target=lm-fixture-001 | #/papers?kind=material&target=lm-fixture-002)\nPASS X4 无脚本错误  ()\n\n共 44 项，PASS 44，FAIL 0",
+        "start_offset": 185.04325780001818,
+        "end_offset": 192.75373359999503
+      },
+      {
+        "name": "test45",
+        "file": "tests/test45_image_assets.py",
+        "desc": "B8D2B：图片资源存在性 / 路径安全 / 大小写 / Pages 子路径",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 2.633844099997077,
+        "counts": [
+          73,
+          73,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "站点子路径: /blog/（GitH)\nPASS I22 输出含 原始引用\nPASS I22 输出含 建议处理方式\nPASS I22 输出含 ERROR/WARNING 汇总  (径\n\n汇总: 引用 1 个（仓库内 1 / 站内绝对 0 / 外部 0 / 内联 0 / 非法 0）\n      ERROR 1 / WARNING 0\n\n[FAIL] 图片资源检)\nPASS I22 缺少 data/posts 时返回 2（结构不可用，不算通过）  (2)\n\n共 73 项，PASS 73，FAIL 0（SKIP 1）",
+        "start_offset": 192.75384039999335,
+        "end_offset": 195.38787830001093
+      },
+      {
+        "name": "feed-check",
+        "file": "gen_feed.py",
+        "desc": "B6C：RSS 产物与数据一致（--check）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 0.15408429998205975,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "OK: feed.xml 与 js/data.js + js/user-posts.js 一致（126 条）",
+        "start_offset": 195.38794840002083,
+        "end_offset": 195.54215330001898
+      },
+      {
+        "name": "browser",
+        "file": "tests/browser/sw.spec.js",
+        "desc": "B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 41.924429600010626,
+        "counts": [
+          37,
+          37,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS S17 恢复网络后点“重新加载”能读到正文  (industrial-ai-closed-loop-process-optimization)\nPASS S10 运行期缓存不超过上限 120  (120)\nPASS S10 超限后淘汰最旧、保留最新  ({\"first\":false,\"last\":true})\nPASS S11 新版本安装失败时旧 SW 仍在服务  ({\"active\":true,\"waiting\":false,\"installing\":false})\nPASS S11 旧版本缓存未被删除  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS S11 安装失败的新版本缓存已清理  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS S11 回退旧版本后离线首页仍可用  (200 / Eric's Notebook)\nPASS S12 新版本在第二个标签页安装并生效  ({\"expectedCore\":\"blog-2026-12-18-2-t2\",\"elapsedMs\":2951,\"names\":[\"blog-2026-12-18-2-t2\",\"blog-rt-2026-12-18-2-t2\"],\"activeState\":\"activated\",\"waiting\":false,\"installing\":false,\"t1Controller\":true,\"controllerChanges\":1,\"t2Controller\":true})\nPASS S12 旧版本缓存被清理  ({\"oldCache\":\"blog-2026-12-18-2\",\"elapsedMs\":1,\"names\":[\"blog-2026-12-18-2-t2\",\"blog-rt-2026-12-18-2-t2\"]})\nPASS S12 旧标签页被新 SW 接管且页面未崩溃  ({\"controlled\":true,\"rendered\":true})\n\n共 37 项，PASS 37，FAIL 0",
+        "start_offset": 195.54222760000266,
+        "end_offset": 237.46690870000748
+      },
+      {
+        "name": "search-ux",
+        "file": "tests/browser/search-ux.spec.js",
+        "desc": "B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 17.970922499982407,
+        "counts": [
+          30,
+          30,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS U10 输入框保留最新输入\nPASS U11 组合期间不重绘、输入框不被重建  ({\"same\":true,\"q\":\"%E6%9C%BA%E5%99%A8%E4%BA%BA\",\"val\":\"机器\"})\nPASS U11 组合结束后更新为最终查询  (%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6)\nPASS U12 单源失败仍有其它类别结果  (6)\nPASS U12 状态条标出失败并提供重试  (已加载 4/5 类：文章、课程、课程笔记、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ⚠ 加载失败 重试正文检索语料 ✓)\nPASS U12 重试后数据源恢复  (已加载 5/5 类：文章、课程、课程笔记、论文 / 学习资料、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ✓ 已加载正文检索语料 ✓ 已加载)\nPASS U12 无未捕获页面错误  ()\nPASS U13 移动端无横向溢出  (390 / 390)\nPASS U13 状态条与片段在窄屏正常渲染  (badges=5 snippets=13)\nPASS U15 app.js / css 修改后 CACHE_VERSION 已递增  (2026-12-18-2)\n\n共 30 项，PASS 30，FAIL 0",
+        "start_offset": 237.46696990000783,
+        "end_offset": 255.43815060000634
+      },
+      {
+        "name": "search-discovery",
+        "file": "tests/browser/search-discovery.spec.js",
+        "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 22.89673030000995,
+        "counts": [
+          73,
+          73,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随 M4B-2/M4CR/Content-R7/M5A/Content-R9 资源更新递增  (2026-12-18-2)\nPASS B30 search-discovery 改为按需加载但保留 SW 预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+        "start_offset": 255.43821520000347,
+        "end_offset": 278.33521350001683
+      },
+      {
+        "name": "image-lightbox",
+        "file": "tests/browser/image-lightbox.spec.js",
+        "desc": "B8D2A：真实 Chromium 下图片放大 / 焦点 / 滚动锁定 / 移动端 / SW",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 15.911033399985172,
+        "counts": [
+          34,
+          34,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS M1280 图片在视口内且关闭按钮易点击  ({\"rect\":{\"w\":480,\"h\":320,\"top\":291,\"left\":400},\"closeW\":42})\nPASS M-reduced 打开/关闭正常且滚动位置恢复  (320 -> 320)\nPASS M-no-error 无页面脚本错误  ()\nPASS R1 路由切换前查看器已打开\nPASS R2 路由切换后关闭并清理查看器  ({\"exists\":true,\"open\":false,\"src\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMzIwIj48cmVjdCB3aWR0aD0iNDgwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iIzNiODJmNiIvPjwvc3ZnPg==\",\"hidden\":false,\"caption\":\"示例说明\",\"captionHidden\":false,\"errorHidden\":true,\"closeW\":0,\"rect\":{\"w\":0,\"h\":0,\"top\":0,\"left\":0},\"innerW\":1280,\"innerH\":900,\"scrollLocked\":false,\"activeClass\":\"\"})\nPASS R3 编辑器本地图片预览不被污染  ({\"preview\":true,\"zoomable\":0,\"lightbox\":true})\nPASS R4 CACHE_VERSION 已递增  (2026-12-18-2)\nPASS R5 SW 使用当前缓存版本  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS R6 旧版本缓存已清理  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS R7 无页面脚本错误  ()\n\n共 34 项，PASS 34，FAIL 0",
+        "start_offset": 278.3352782000147,
+        "end_offset": 294.2468032000179
+      },
+      {
+        "name": "knowledge-management",
+        "file": "tests/browser/knowledge-management.spec.js",
+        "desc": "B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 22.655409300001338,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS K25.2 深色主题下分类 chip 仍可读  (rgb(91, 140, 255))\nPASS K25.3 导入对话框在 390px 内不溢出  ({\"w\":367,\"overflow\":0})\nPASS K27.1 另一标签页写入后，旧 token 的替换被拒绝  ({\"ok\":false})\nPASS K27.2 被拒后原数据完整（含另一标签页的写入）  ({\"n\":2,\"hasLater\":true})\nPASS K27.3 重新预览后替换成功（不做无条件重试）  ({\"ok\":true,\"n\":1})\nPASS K28.1 未来版本：全部写入被拒且记录字节级不变  ({\"same\":true,\"ver\":9,\"blocked\":true,\"n\":2,\"imp\":false,\"complete\":true,\"degraded\":false})\nPASS K28.2 未来版本：版本号与分类未被降级改写，只读与导出正常  ({\"ver\":9,\"complete\":true})\nPASS K28.3 未来版本：过程中无未捕获异常  (none)\nPASS K28.4 迁移失败：所有写入被拒、原数据不变、解除后可写  ({\"same\":true,\"why\":\"迁移未完成：测试注入\",\"restored\":true})\nPASS K26 离线仍可读取分类与导出  ({\"cats\":1,\"records\":1,\"complete\":true})\n\n合计 34 项，PASS 34，FAIL 0",
+        "start_offset": 294.2469405000156,
+        "end_offset": 316.9025668000104
+      },
+      {
+        "name": "learning-stats",
+        "file": "tests/test54_learning_stats.js",
+        "desc": "B9E：学习统计口径（去重/已浏览/完成率分母/多方向/分类/规模/输入不可变/不支持项）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 0.11379479998140596,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS K15.6 通用标签不强行归类\nPASS K15.7 规则只看元数据，不接受标题字段\nPASS K15.8 空值与非法值安全\nPASS K16.1 明确声明不提供访问次数/时长/连续天数  (visits,timeSpent,dailyMinutes,streak,frequency)\nPASS K16.2 每项都带原因\nPASS K16.3 输出里没有任何\"次数/时长\"类字段\nPASS K17.1 无参数调用不抛错\nPASS K17.2 非法记录（缺 type/refId）被忽略\nPASS K17.3 build 与 summarize 等价\nPASS K17.4 暴露的方向定义与规则可读\n\n合计 65 项，PASS 65，FAIL 0",
+        "start_offset": 316.9026614000031,
+        "end_offset": 317.0170388999977
+      },
+      {
+        "name": "path-planning-math",
+        "file": "tests/test63_path_planning_math.js",
+        "desc": "B9C2C：路径规划数学（代价定义/穿角规则/四八邻域/Dijkstra 手算/A* 启发适用性/可采纳与一致/过期条目/回放自洽/BFS 与 Bellman-Ford 独立验证/浮点比较）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 0.16399139998247847,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS P14.3 80×80 记录未触发裁剪上限（6400 < 8000）\nPASS P15.1 堆序反例一（5×6 加权八邻域）：A* 与 Dijkstra 同为 12.828427124746192（修复前 A* 曾为 13.0710678）  (12.828427124746192)\nPASS P15.2 反例一的路径代价可被独立重算，且等于 Bellman-Ford 参考值\nPASS P15.3 堆序反例二（含权重 10 的 6×6）：A* 与 Dijkstra 同为 10.242640687119286（修复前 A* 曾为 10.4852814）  (10.242640687119286)\nPASS P15.4 Dijkstra 出队键 g 单调不减（120 张随机加权地图 × 2 运动模型）  ()\nPASS P15.5 A* 出队键 f 单调不减（一致启发函数下的最小出队判据）  ()\nPASS P15.6 同一节点被再次扩展时一定是更小的 g（否则即非最小出队）  ()\nPASS P15.7 同一批地图上最终代价仍等于独立 Bellman-Ford（80 张 × 2 模型）  ()\nPASS P15.8 修复后统计口径不变：扩展 ≤ 发现、松弛 ≥ 发现−1、trace 长度 = 扩展数  ({\"de\":24,\"dd\":30,\"ae\":13})\n\nALL PASS\ntotal=117 pass=117 fail=0",
+        "start_offset": 317.017098900018,
+        "end_offset": 317.1813333000173
+      },
+      {
+        "name": "motion-profile-math",
+        "file": "tests/test64_motion_profile_math.js",
+        "desc": "B9C2D：梯形与七段 S 曲线数学（三段/二段/七段/六段/五段/四段/零位移退化、边界连续性、约束满足、反向位移、未修正终点残差、非法输入）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 0.11041079999995418,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS M2.B1 临界边界 L=L_full 时 Tv=0 且 vPeak=vMax\nPASS M2.B2 临界边界 L=2*aMax^3/jMax^2 时 Tc=0, Tv=0 且 aPeak=aMax\nPASS M2.B3 S 曲线零位移 T=0, q=-12, v=0, a=0, j=0\nPASS M2.B4 同一约束下 S 曲线总耗时 >= 梯形总耗时\nPASS M7.1 vMax <= 0 被拒绝\nPASS M7.2 aMax < 0 被拒绝\nPASS M7.3 jMax <= 0 被拒绝\nPASS M7.4 NaN 位移被拒绝\nPASS M7.5 Infinity 约束被拒绝\nPASS M7.6 确定性：同输入两次求解结果完全一致\n\n合计 60 项，PASS 60，FAIL 0",
+        "start_offset": 317.18139420001535,
+        "end_offset": 317.2919874000072
+      },
+      {
+        "name": "agv-scheduling-math",
+        "file": "tests/test65_agv_scheduling_math.js",
+        "desc": "B9C2E：AGV/RGV 离散事件仿真数学（独立手算/资源守恒/故障恢复/事件边界/三策略/公平对照/统计守恒/50组随机/长期回收）",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 0.4463437999947928,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS M11.3a 负向：两机台同时持有同一载具 [0] 被 duplicate-carrier-container 捕获\nPASS M11.3b 负向：载具 locationId 与所在容器不一致被 carrier-container-state-mismatch 捕获\nPASS M11.3c 负向：非仓库载具无真实容器被 orphan-non-warehouse-carrier 捕获\nPASS M11.3d 负向：reservedFullSlots 与活动配送任务不一致被 reserved-full-slots-mismatch 捕获\nPASS M11.3e 负向：车辆指向不存在任务被 vehicle-task-mismatch 捕获\nPASS M11.3f 负向：站台占用与持有者不一致被 dock-holder-mismatch 捕获\nPASS M11.4 非零 recoveryTime=2：producing=18, failed=10, recovering=2, 合计=30s  ({\"prod\":18,\"fail\":10,\"rec\":2,\"starved\":0})\nPASS M11.5 剩余周期=0 边界：t=15 恢复后不重算完整周期，t=25 产量=2  ({\"prod\":2,\"fail\":5})\nPASS M11.6 重叠故障区间正确合并：failedTime=14  (14)\nPASS M11.7 200 组固定种子随机配置 × 3 策略（600 次仿真）全部正常完成、零违规且统计守恒  (600/600)\n\n[9C-2E-R] 扩展后合计 35 项，PASS 35，FAIL 0",
+        "start_offset": 317.29203820001567,
+        "end_offset": 317.73858309999923
+      },
+      {
+        "name": "hand-eye-calibration",
+        "file": "tests/browser/hand-eye-calibration.spec.js",
+        "desc": "B9C2F：手眼标定实验室验收（路由互链/两种配置/6场景/参数与非法失效/矩阵与误差/逐位姿/三维视角/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 10.643711999990046,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS K9.dark 深色主题下三维视图与矩阵面板正常且文字对比正常\nPASS K10.1 三维视图可聚焦并有可访问名称，表单标签与 aria-live 齐备  ({\"svgTab\":\"0\",\"svgLabel\":34,\"liveRegions\":5,\"labels\":true,\"btnText\":\"重新生成并标定\",\"tableCaption\":true})\nPASS K10.2 关键按钮可通过键盘 Tab 聚焦\nPASS K11 快速路由切换不串页且清理旧页面（同页重入重新挂载）  (1 | no errors)\nPASS K12 js/hand-eye-calibration.js 加载失败显示降级提示\nPASS K12 js/hand-eye-calibration-demo.js 加载失败显示降级提示\nPASS K13.1 两个手眼标定脚本均已进入 Cache Storage  ({\"/blog/js/hand-eye-calibration.js\":true,\"/blog/js/hand-eye-calibration-demo.js\":true})\nPASS K13.2 真实离线重载 /lab/hand-eye-calibration 仍可完成标定并展示\nPASS K14.firefox 引擎完成标定且三维视图与矩阵渲染正常  ({\"rot\":4.5960223143633645e-15,\"svg\":34,\"errors\":[]})\nPASS K14.webkit 引擎完成标定且三维视图与矩阵渲染正常  ({\"rot\":4.5960223143633645e-15,\"svg\":34,\"errors\":[]})\n\n合计 44 项，PASS 44，FAIL 0",
+        "start_offset": 317.7386339000077,
+        "end_offset": 328.3825885000115
+      },
+      {
+        "name": "wikilink-version-consistency",
+        "file": "tests/browser/wikilink-version-consistency.spec.js",
+        "desc": "M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 83.57664019998629,
+        "counts": [
+          17,
+          17,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS 全站 126 篇渲染审计、三页定位与静态页链接\nPASS 动态规模契约（文章数 126，不写死）\nPASS D1 旧 POSTS + 旧图谱 + 新正文：确认部署版本后单次恢复\nPASS 长时间打开旧页面期间更新部署：有界重试后单次恢复\nPASS D2 离线转在线：online 事件有界复核并恢复，无手动 reload\nPASS D3 首次索引超前、重取后一致：零次自动刷新\nPASS D3 两次超前版本：确认部署后最多一次自动刷新\nPASS 真实不存在引用：错误提示保留且无刷新环\nPASS 真实 Service Worker 历史版本升级：混版恢复且无刷新环\nPASS 版本刷新后用户个人数据完整保留（localStorage + IndexedDB）\nPASS M2C-R2：无异常重连不耗额度，新引用确认后单次自动刷新\n共 17 项，PASS 17，FAIL 0",
+        "start_offset": 328.38265790001606,
+        "end_offset": 411.9596535000019
+      },
+      {
+        "name": "initial-load-performance",
+        "file": "tests/browser/initial-load-performance.spec.js",
+        "desc": "M4B-1：首屏资源集合与体积、按需加载、动态脚本失败重试、快速路由、SW 有界预热与离线/兼容/SEO/移动端",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 17.632848200009903,
+        "counts": [
+          49,
+          49,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS H5 离线重载首页仍可渲染文章卡片（SW 离线壳与缓存保持）  (126)\nPASS H6 离线访问已预热课程数据可正常渲染  (http://127.0.0.1:63707/blog/#/courses)\nPASS H7 预热失败项不会缓存残缺响应且不影响其它资源预热  (before=true present=30/30)\nPASS H8 预热失败后在下一次导航有界补齐（失败项重试并最终进入缓存）  (present=31/31 hits=5->6)\nPASS H9 预热失败与补齐过程无未捕获脚本错误  ()\nPASS I1 按需加载文章后收藏/待读/阅读进度/继续学习记录仍保留  ({\"marker\":\"keep\",\"hasSnapshot\":true,\"favOrLater\":true,\"overflow\":0})\nPASS I2 390px 移动端首页无横向溢出、文章深链正文可见且无脚本错误  (homeOverflow=0 err=)\nPASS I3 首次安装生成当前版本 core/rt 缓存  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS I4 历史版本 SW 升级后旧缓存被清理且新版本缓存已建立  (blog-2026-12-18-2-t2,blog-rt-2026-12-18-2-t2)\nPASS J1 内容规模保持（文章/静态页/sitemap 基数不减少）  (html=126 sitemap=143 posts=126)\nPASS J2 静态文章页 canonical、description、RSS 不退化\n共 49 项，PASS 49，FAIL 0",
+        "start_offset": 411.95972700000857,
+        "end_offset": 429.5928305000125
+      },
+      {
+        "name": "maintenance-governance",
+        "file": "tests/test68_maintenance_governance.py",
+        "desc": "M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 46.468877999985125,
+        "counts": [
+          156,
+          156,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS I15 R9 内容审计 0 BLOCKER、资源预算通过、维护演练 PASS 且正式/合成增量分离\nPASS I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM） ([])\nPASS I17 Content-R9 时 112 套，M5A 新增 runtime-reliability 后 113 套，四分片不变\nPASS J1 M5A 主报告与测试矩阵存在\nPASS J2 M5A 报告覆盖 M5A-1..M5A-5、修复前复现、方案选择、状态转换、安全与未解决风险 ([])\nPASS J3 M5A 测试矩阵覆盖双版本/多标签页/草稿保留/非法路由/恶意外链/离线首页与远程 CI (22)\nPASS J4 M5A 证据目录齐全（修复前复现/浏览器日志/审计/预算/基线/演练/搜索/README/分片） ([])\nPASS J5 README 内容统计一致性检查通过（5/5）\nPASS J6 维护指南包含 SW 发布更新流程、版本一致性、路由错误、外链安全与 M5B–M5E 待办\nPASS J7 M5A SW 基线副本与治理基线一致且版本=2026-12-18-2\n\n共 156 项，PASS 156，FAIL 0",
+        "start_offset": 429.59295690001454,
+        "end_offset": 476.0623503999959
+      }
+    ],
+    "wall_seconds": 483.56634329998633,
+    "env_seconds": 0.2116954999801237,
+    "syntax_seconds": 7.291698500019265,
+    "by_kind": {
+      "jsdom": 80.75255549995927,
+      "python": 162.08722639997723,
+      "browser": 233.21172549997573
+    },
+    "slowest": [
+      {
+        "name": "wikilink-version-consistency",
+        "file": "tests/browser/wikilink-version-consistency.spec.js",
+        "desc": "M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 83.57664019998629,
+        "counts": [
+          17,
+          17,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS 全站 126 篇渲染审计、三页定位与静态页链接\nPASS 动态规模契约（文章数 126，不写死）\nPASS D1 旧 POSTS + 旧图谱 + 新正文：确认部署版本后单次恢复\nPASS 长时间打开旧页面期间更新部署：有界重试后单次恢复\nPASS D2 离线转在线：online 事件有界复核并恢复，无手动 reload\nPASS D3 首次索引超前、重取后一致：零次自动刷新\nPASS D3 两次超前版本：确认部署后最多一次自动刷新\nPASS 真实不存在引用：错误提示保留且无刷新环\nPASS 真实 Service Worker 历史版本升级：混版恢复且无刷新环\nPASS 版本刷新后用户个人数据完整保留（localStorage + IndexedDB）\nPASS M2C-R2：无异常重连不耗额度，新引用确认后单次自动刷新\n共 17 项，PASS 17，FAIL 0",
+        "start_offset": 328.38265790001606,
+        "end_offset": 411.9596535000019
+      },
+      {
+        "name": "test34",
+        "file": "tests/test34_post_update.py",
+        "desc": "B8B1：已有文章更新（版本校验/锁定/回滚/id 不变/其他文章不变）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 74.31089190000785,
+        "counts": [
+          82,
+          82,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS I17-U 仓库仍自洽（--check 通过）  ( 560702 字符\nOK: 元数据 / 正文 / 搜索语料 / 完整性清单 / feed 一致，且可由当前输入重新生成)\nPASS U22 构建锁被占用 → 退出码 3  ((3, 'a\\\\Local\\\\Temp\\\\b8b1_5hv428xq\\\\repo\\\\.content-build.lock）（未做任何写入）'))\nPASS U22 锁被占用时零写入\nPASS U22 没有删掉别人的锁文件\nPASS U24 更新成功且保留系列名称与序号  ( scripts/build_content.py --check\n  3) 提交分支并手动开 PR（见 BATCH8B1_REPORT.md「实际操作步骤」）)\nPASS U24 正文更新保留全部系列边\nPASS U17 导入器不 import 任何网络库  ([])\nPASS U17 导入器没有 git push / curl 之类的调用\n\n共 82 项，PASS 82，FAIL 0",
+        "start_offset": 71.47208770000725,
+        "end_offset": 145.78315590001876
+      },
+      {
+        "name": "maintenance-governance",
+        "file": "tests/test68_maintenance_governance.py",
+        "desc": "M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 46.468877999985125,
+        "counts": [
+          156,
+          156,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS I15 R9 内容审计 0 BLOCKER、资源预算通过、维护演练 PASS 且正式/合成增量分离\nPASS I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM） ([])\nPASS I17 Content-R9 时 112 套，M5A 新增 runtime-reliability 后 113 套，四分片不变\nPASS J1 M5A 主报告与测试矩阵存在\nPASS J2 M5A 报告覆盖 M5A-1..M5A-5、修复前复现、方案选择、状态转换、安全与未解决风险 ([])\nPASS J3 M5A 测试矩阵覆盖双版本/多标签页/草稿保留/非法路由/恶意外链/离线首页与远程 CI (22)\nPASS J4 M5A 证据目录齐全（修复前复现/浏览器日志/审计/预算/基线/演练/搜索/README/分片） ([])\nPASS J5 README 内容统计一致性检查通过（5/5）\nPASS J6 维护指南包含 SW 发布更新流程、版本一致性、路由错误、外链安全与 M5B–M5E 待办\nPASS J7 M5A SW 基线副本与治理基线一致且版本=2026-12-18-2\n\n共 156 项，PASS 156，FAIL 0",
+        "start_offset": 429.59295690001454,
+        "end_offset": 476.0623503999959
+      },
+      {
+        "name": "browser",
+        "file": "tests/browser/sw.spec.js",
+        "desc": "B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 41.924429600010626,
+        "counts": [
+          37,
+          37,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS S17 恢复网络后点“重新加载”能读到正文  (industrial-ai-closed-loop-process-optimization)\nPASS S10 运行期缓存不超过上限 120  (120)\nPASS S10 超限后淘汰最旧、保留最新  ({\"first\":false,\"last\":true})\nPASS S11 新版本安装失败时旧 SW 仍在服务  ({\"active\":true,\"waiting\":false,\"installing\":false})\nPASS S11 旧版本缓存未被删除  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS S11 安装失败的新版本缓存已清理  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS S11 回退旧版本后离线首页仍可用  (200 / Eric's Notebook)\nPASS S12 新版本在第二个标签页安装并生效  ({\"expectedCore\":\"blog-2026-12-18-2-t2\",\"elapsedMs\":2951,\"names\":[\"blog-2026-12-18-2-t2\",\"blog-rt-2026-12-18-2-t2\"],\"activeState\":\"activated\",\"waiting\":false,\"installing\":false,\"t1Controller\":true,\"controllerChanges\":1,\"t2Controller\":true})\nPASS S12 旧版本缓存被清理  ({\"oldCache\":\"blog-2026-12-18-2\",\"elapsedMs\":1,\"names\":[\"blog-2026-12-18-2-t2\",\"blog-rt-2026-12-18-2-t2\"]})\nPASS S12 旧标签页被新 SW 接管且页面未崩溃  ({\"controlled\":true,\"rendered\":true})\n\n共 37 项，PASS 37，FAIL 0",
+        "start_offset": 195.54222760000266,
+        "end_offset": 237.46690870000748
+      },
+      {
+        "name": "test25",
+        "file": "tests/test25_release_pipeline.py",
+        "desc": "B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）",
+        "kind": "python",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 27.631552000006195,
+        "counts": [
+          17,
+          17,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "        这表示提交里带的是过期产物；请在本地跑 --sync 后与源一起提交。)\nPASS R2c2 失败时无标记\nPASS R2c3 闸门不写回源目录（源索引仍是过期字节）\nPASS R3 正文非法 UTF-8 → 构建失败  (ec can't decode byte 0xff in position 2: invalid start byte）)\nPASS R3b 失败时无标记\nPASS R4 缺少 split_posts.py → 闸门失败（不允许跳过结构校验）  (^^^^^^^^^\nModuleNotFoundError: No module named 'split_posts')\nPASS R4b 失败时无标记\nPASS R5 隔离目录缺 node_modules → BLOCKED（退出码 2）  (rc=2 sts 需要隔离目录里的 node_modules（先在隔离目录 npm ci）)\nPASS R5b BLOCKED 时不写标记\n\n共 17 项，PASS 17，FAIL 0",
+        "start_offset": 30.822152500011725,
+        "end_offset": 58.45388710001134
+      },
+      {
+        "name": "search-discovery",
+        "file": "tests/browser/search-discovery.spec.js",
+        "desc": "M3B：真实 Chromium 下术语别名召回/精确标题不退化/系列路线实验室入口真实跳转/索引失败降级/XSS/键盘/移动端/耗时",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 22.89673030000995,
+        "counts": [
+          73,
+          73,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS B53 D6 跨字段完整覆盖高于单概念相关召回，且不冒充标题分  (cross=1400 coverage=true)\nPASS B54 D6 单概念在两个字段重复出现仍是相关召回（1000），不凑成双概念  (titleAGV+tagAGV=1000 tagRGV=1000)\nPASS B55 D6 真正同时含两概念的标题仍走标题等级（高于跨字段覆盖）  (4500 / coverage=false)\nPASS B56 等价写法可参与跨字段覆盖（ROS 2 + DDS），字段顺序不影响结果  (ros2dds=1400 reversed=1400)\nPASS B57 同一个字段已覆盖两概念时不冒充跨字段（含字段顺序反转）  (single-field-both=1211/band2 | single-field-both-reversed=1211/band2)\nPASS B58 纯 BODY 跨字段覆盖顺序无关且高于单字段  (body-cross=1400 | body-cross-reversed=1400)\nPASS B59 评分反例路径无页面脚本错误  ()\nPASS B60 字面命中仍需收集等价别名字段：MPC DDS 的单字段别名覆盖不算跨字段  (mpc-dds-alias-cover=1100/band1/covfalse | mpc-dds-alias-cover-reversed=1100/band1/covfalse | mpc-dds-literal-cover=1211/band2/covfalse)\nPASS B29 SW 版本已随 M4B-2/M4CR/Content-R7/M5A/Content-R9 资源更新递增  (2026-12-18-2)\nPASS B30 search-discovery 改为按需加载但保留 SW 预缓存清单\n\n共 73 项，PASS 73，FAIL 0",
+        "start_offset": 255.43821520000347,
+        "end_offset": 278.33521350001683
+      },
+      {
+        "name": "knowledge-management",
+        "file": "tests/browser/knowledge-management.spec.js",
+        "desc": "B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 22.655409300001338,
+        "counts": null,
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS K25.2 深色主题下分类 chip 仍可读  (rgb(91, 140, 255))\nPASS K25.3 导入对话框在 390px 内不溢出  ({\"w\":367,\"overflow\":0})\nPASS K27.1 另一标签页写入后，旧 token 的替换被拒绝  ({\"ok\":false})\nPASS K27.2 被拒后原数据完整（含另一标签页的写入）  ({\"n\":2,\"hasLater\":true})\nPASS K27.3 重新预览后替换成功（不做无条件重试）  ({\"ok\":true,\"n\":1})\nPASS K28.1 未来版本：全部写入被拒且记录字节级不变  ({\"same\":true,\"ver\":9,\"blocked\":true,\"n\":2,\"imp\":false,\"complete\":true,\"degraded\":false})\nPASS K28.2 未来版本：版本号与分类未被降级改写，只读与导出正常  ({\"ver\":9,\"complete\":true})\nPASS K28.3 未来版本：过程中无未捕获异常  (none)\nPASS K28.4 迁移失败：所有写入被拒、原数据不变、解除后可写  ({\"same\":true,\"why\":\"迁移未完成：测试注入\",\"restored\":true})\nPASS K26 离线仍可读取分类与导出  ({\"cats\":1,\"records\":1,\"complete\":true})\n\n合计 34 项，PASS 34，FAIL 0",
+        "start_offset": 294.2469405000156,
+        "end_offset": 316.9025668000104
+      },
+      {
+        "name": "test40",
+        "file": "tests/test40_search_sources.js",
+        "desc": "B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复",
+        "kind": "jsdom",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 19.121263800014276,
+        "counts": [
+          35,
+          35,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS S5 组合结束后显示最终查询  (机器人控制)\nPASS S5 组合结束后输入框节点未变\nPASS S6 搜索状态已写入当前历史条目\nPASS S6 离开首页时输入框清空\nPASS S6 后退恢复搜索关键词  (机器人)\nPASS S6 后退恢复搜索结果  (找到 128 条与 “机器人” 相关的结果 · 技术入口 12 个已加载 5/5 类：文章、课程、课程笔记、论文 / 学)\nPASS S7 学习资料深链使用持久 ID  (#/papers?kind=material&target=lm-000002 | #/papers?kind=material&target=lm-000001)\nPASS S7 深链不使用数组下标\nPASS S7 深链参数经 URLSearchParams 编码\nPASS 全局：无未处理的 Promise rejection  ()\n\n共 35 项，PASS 35，FAIL 0",
+        "start_offset": 165.9216640999948,
+        "end_offset": 185.04316810000455
+      },
+      {
+        "name": "search-ux",
+        "file": "tests/browser/search-ux.spec.js",
+        "desc": "B8C1：真实 Chromium 下四类命中 / XSS / 稳定深链 / 竞态 / 移动端 / 性能",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 17.970922499982407,
+        "counts": [
+          30,
+          30,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS U10 输入框保留最新输入\nPASS U11 组合期间不重绘、输入框不被重建  ({\"same\":true,\"q\":\"%E6%9C%BA%E5%99%A8%E4%BA%BA\",\"val\":\"机器\"})\nPASS U11 组合结束后更新为最终查询  (%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6)\nPASS U12 单源失败仍有其它类别结果  (6)\nPASS U12 状态条标出失败并提供重试  (已加载 4/5 类：文章、课程、课程笔记、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ⚠ 加载失败 重试正文检索语料 ✓)\nPASS U12 重试后数据源恢复  (已加载 5/5 类：文章、课程、课程笔记、论文 / 学习资料、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓ 已加载论文 / 学习资料 ✓ 已加载正文检索语料 ✓ 已加载)\nPASS U12 无未捕获页面错误  ()\nPASS U13 移动端无横向溢出  (390 / 390)\nPASS U13 状态条与片段在窄屏正常渲染  (badges=5 snippets=13)\nPASS U15 app.js / css 修改后 CACHE_VERSION 已递增  (2026-12-18-2)\n\n共 30 项，PASS 30，FAIL 0",
+        "start_offset": 237.46696990000783,
+        "end_offset": 255.43815060000634
+      },
+      {
+        "name": "initial-load-performance",
+        "file": "tests/browser/initial-load-performance.spec.js",
+        "desc": "M4B-1：首屏资源集合与体积、按需加载、动态脚本失败重试、快速路由、SW 有界预热与离线/兼容/SEO/移动端",
+        "kind": "browser",
+        "ok": true,
+        "blocked": false,
+        "exit": 0,
+        "dur": 17.632848200009903,
+        "counts": [
+          49,
+          49,
+          0
+        ],
+        "fails": [],
+        "timeout": false,
+        "reason": "",
+        "tail": "PASS H5 离线重载首页仍可渲染文章卡片（SW 离线壳与缓存保持）  (126)\nPASS H6 离线访问已预热课程数据可正常渲染  (http://127.0.0.1:63707/blog/#/courses)\nPASS H7 预热失败项不会缓存残缺响应且不影响其它资源预热  (before=true present=30/30)\nPASS H8 预热失败后在下一次导航有界补齐（失败项重试并最终进入缓存）  (present=31/31 hits=5->6)\nPASS H9 预热失败与补齐过程无未捕获脚本错误  ()\nPASS I1 按需加载文章后收藏/待读/阅读进度/继续学习记录仍保留  ({\"marker\":\"keep\",\"hasSnapshot\":true,\"favOrLater\":true,\"overflow\":0})\nPASS I2 390px 移动端首页无横向溢出、文章深链正文可见且无脚本错误  (homeOverflow=0 err=)\nPASS I3 首次安装生成当前版本 core/rt 缓存  (blog-2026-12-18-2,blog-rt-2026-12-18-2)\nPASS I4 历史版本 SW 升级后旧缓存被清理且新版本缓存已建立  (blog-2026-12-18-2-t2,blog-rt-2026-12-18-2-t2)\nPASS J1 内容规模保持（文章/静态页/sitemap 基数不减少）  (html=126 sitemap=143 posts=126)\nPASS J2 静态文章页 canonical、description、RSS 不退化\n共 49 项，PASS 49，FAIL 0",
+        "start_offset": 411.95972700000857,
+        "end_offset": 429.5928305000125
+      }
+    ],
+    "timeouts": [],
+    "group": "full",
+    "selection": [
+      "test9",
+      "test10",
+      "test20",
+      "test22",
+      "test25",
+      "test27",
+      "test32",
+      "test34",
+      "test36",
+      "test37",
+      "test39",
+      "test40",
+      "test41",
+      "test45",
+      "feed-check",
+      "browser",
+      "search-ux",
+      "search-discovery",
+      "image-lightbox",
+      "knowledge-management",
+      "learning-stats",
+      "path-planning-math",
+      "motion-profile-math",
+      "agv-scheduling-math",
+      "hand-eye-calibration",
+      "wikilink-version-consistency",
+      "initial-load-performance",
+      "maintenance-governance"
+    ],
+    "requested_workers": 1,
+    "effective_workers": 1,
+    "parallel_pairs": [],
+    "serial_suites": [
+      "test9",
+      "test10",
+      "test20",
+      "test22",
+      "test25",
+      "test27",
+      "test32",
+      "test34",
+      "test36",
+      "test37",
+      "test39",
+      "test40",
+      "test41",
+      "test45",
+      "feed-check",
+      "browser",
+      "search-ux",
+      "search-discovery",
+      "image-lightbox",
+      "knowledge-management",
+      "learning-stats",
+      "path-planning-math",
+      "motion-profile-math",
+      "agv-scheduling-math",
+      "hand-eye-calibration",
+      "wikilink-version-consistency",
+      "initial-load-performance",
+      "maintenance-governance"
+    ],
+    "suite_execution_order": [
+      "test9",
+      "test10",
+      "test20",
+      "test22",
+      "test25",
+      "test27",
+      "test32",
+      "test34",
+      "test36",
+      "test37",
+      "test39",
+      "test40",
+      "test41",
+      "test45",
+      "feed-check",
+      "browser",
+      "search-ux",
+      "search-discovery",
+      "image-lightbox",
+      "knowledge-management",
+      "learning-stats",
+      "path-planning-math",
+      "motion-profile-math",
+      "agv-scheduling-math",
+      "hand-eye-calibration",
+      "wikilink-version-consistency",
+      "initial-load-performance",
+      "maintenance-governance"
+    ],
+    "peak_active_suites": 1,
+    "serial_fallback_reasons": [
+      "test9: workers=1",
+      "test10: workers=1",
+      "test20: workers=1",
+      "test22: workers=1",
+      "test25: workers=1",
+      "test27: workers=1",
+      "test32: workers=1",
+      "test34: workers=1",
+      "test36: workers=1",
+      "test37: workers=1",
+      "test39: workers=1",
+      "test40: workers=1",
+      "test41: workers=1",
+      "test45: workers=1",
+      "feed-check: workers=1",
+      "browser: workers=1",
+      "search-ux: workers=1",
+      "search-discovery: workers=1",
+      "image-lightbox: workers=1",
+      "knowledge-management: workers=1",
+      "learning-stats: workers=1",
+      "path-planning-math: workers=1",
+      "motion-profile-math: workers=1",
+      "agv-scheduling-math: workers=1",
+      "hand-eye-calibration: workers=1",
+      "wikilink-version-consistency: workers=1",
+      "initial-load-performance: workers=1",
+      "maintenance-governance: workers=1"
+    ],
+    "summed_suite_seconds": 476.0515073999122,
+    "test_wall_seconds": 476.0625385000021,
+    "parallel_overlap_seconds": 0.0,
+    "parallel_intervals": [
+      {
+        "name": "test9",
+        "start": 0.0,
+        "end": 10.525,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test10",
+        "start": 10.525,
+        "end": 16.237,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test20",
+        "start": 16.237,
+        "end": 28.018,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test22",
+        "start": 28.018,
+        "end": 30.822,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test25",
+        "start": 30.822,
+        "end": 58.454,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test27",
+        "start": 58.454,
+        "end": 66.538,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test32",
+        "start": 66.538,
+        "end": 71.472,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test34",
+        "start": 71.472,
+        "end": 145.783,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test36",
+        "start": 145.783,
+        "end": 155.593,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test37",
+        "start": 155.593,
+        "end": 162.733,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test39",
+        "start": 162.733,
+        "end": 165.922,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test40",
+        "start": 165.922,
+        "end": 185.043,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test41",
+        "start": 185.043,
+        "end": 192.754,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "test45",
+        "start": 192.754,
+        "end": 195.388,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "feed-check",
+        "start": 195.388,
+        "end": 195.542,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "browser",
+        "start": 195.542,
+        "end": 237.467,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "search-ux",
+        "start": 237.467,
+        "end": 255.438,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "search-discovery",
+        "start": 255.438,
+        "end": 278.335,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "image-lightbox",
+        "start": 278.335,
+        "end": 294.247,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "knowledge-management",
+        "start": 294.247,
+        "end": 316.903,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "learning-stats",
+        "start": 316.903,
+        "end": 317.017,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "path-planning-math",
+        "start": 317.017,
+        "end": 317.181,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "motion-profile-math",
+        "start": 317.181,
+        "end": 317.292,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "agv-scheduling-math",
+        "start": 317.292,
+        "end": 317.739,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "hand-eye-calibration",
+        "start": 317.739,
+        "end": 328.383,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "wikilink-version-consistency",
+        "start": 328.383,
+        "end": 411.96,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "initial-load-performance",
+        "start": 411.96,
+        "end": 429.593,
+        "ok": true,
+        "exit": 0
+      },
+      {
+        "name": "maintenance-governance",
+        "start": 429.593,
+        "end": 476.062,
+        "ok": true,
+        "exit": 0
+      }
+    ],
+    "interrupted": false,
+    "interrupted_count": 0
+  }
+}

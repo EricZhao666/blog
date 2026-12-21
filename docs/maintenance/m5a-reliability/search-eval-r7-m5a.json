@@ -1,0 +1,966 @@
+{
+  "label": "m5a",
+  "root": "D:\\workfunny\\blog",
+  "generatedAt": "2026-12-18T07:43:58.512Z",
+  "evalVersion": "R7-SEARCH-EVAL-1",
+  "contract": "M3BR-EVAL-1",
+  "dataReady": true,
+  "techNavigationLoaded": true,
+  "discoverySupported": true,
+  "overall": {
+    "internal": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.8333,
+      "top3": 1,
+      "top5": 1
+    }
+  },
+  "byCategory": {
+    "zh-term": {
+      "count": 6,
+      "internal": {
+        "count": 6,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 6,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 6,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "en-term": {
+      "count": 3,
+      "internal": {
+        "count": 3,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 3,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 3,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "abbrev": {
+      "count": 2,
+      "internal": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "mixed": {
+      "count": 1,
+      "internal": {
+        "count": 1,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 1,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 1,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    }
+  },
+  "recall": {
+    "recalled": 12,
+    "unrecalled": 0,
+    "rankedLow": 0
+  },
+  "noResult": {
+    "count": 0,
+    "passed": 0,
+    "rows": []
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "r01",
+      "category": "zh-term",
+      "query": "PID 抗积分饱和",
+      "expect": [
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 8,
+      "discoveryCount": 0,
+      "top": [
+        "post:pid-anti-windup-bumpless-transfer-engineering",
+        "post:industrial-closed-loop-control-architecture-engineering",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:adaptive-control-online-parameter-estimation",
+        "post:industrial-mpc-multi-constraint-optimization"
+      ],
+      "uiTop": [
+        "post:pid-anti-windup-bumpless-transfer-engineering",
+        "post:industrial-closed-loop-control-architecture-engineering",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:adaptive-control-online-parameter-estimation",
+        "post:industrial-mpc-multi-constraint-optimization"
+      ],
+      "scores": [
+        {
+          "id": "post:pid-anti-windup-bumpless-transfer-engineering",
+          "score": 5599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-closed-loop-control-architecture-engineering",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-process-system-identification-dynamic-modeling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:adaptive-control-online-parameter-estimation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-mpc-multi-constraint-optimization",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "category": "en-term",
+      "query": "anti-windup",
+      "expect": [
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 9,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-kothare-antiwindup-1994",
+        "post:pid-anti-windup-bumpless-transfer-engineering",
+        "post:industrial-closed-loop-control-architecture-engineering",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:adaptive-control-online-parameter-estimation"
+      ],
+      "uiTop": [
+        "post:pid-anti-windup-bumpless-transfer-engineering",
+        "post:industrial-closed-loop-control-architecture-engineering",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:adaptive-control-online-parameter-estimation",
+        "post:industrial-mpc-multi-constraint-optimization"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-kothare-antiwindup-1994",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:pid-anti-windup-bumpless-transfer-engineering",
+          "score": 4300,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-closed-loop-control-architecture-engineering",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-process-system-identification-dynamic-modeling",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:adaptive-control-online-parameter-estimation",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "category": "zh-term",
+      "query": "自适应控制",
+      "expect": [
+        "post:adaptive-control-online-parameter-estimation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 10,
+      "discoveryCount": 0,
+      "top": [
+        "post:adaptive-control-online-parameter-estimation",
+        "paper:pub-narendra-valavani-direct-adaptive-1978",
+        "paper:pub-ioannou-tsakalis-robust-adaptive-1986",
+        "paper:pub-astrom-selftuning-regulators-1973",
+        "paper:pub-ljung-recursive-stochastic-1977"
+      ],
+      "uiTop": [
+        "post:adaptive-control-online-parameter-estimation",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:data-driven-control-local-gain-estimation",
+        "post:long-term-autonomous-industrial-control-architecture",
+        "post:smart-production-line"
+      ],
+      "scores": [
+        {
+          "id": "post:adaptive-control-online-parameter-estimation",
+          "score": 5575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-narendra-valavani-direct-adaptive-1978",
+          "score": 4362,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-ioannou-tsakalis-robust-adaptive-1986",
+          "score": 4362,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-astrom-selftuning-regulators-1973",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-ljung-recursive-stochastic-1977",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "category": "en-term",
+      "query": "adaptive control",
+      "expect": [
+        "post:adaptive-control-online-parameter-estimation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 11,
+      "discoveryCount": 0,
+      "top": [
+        "post:adaptive-control-online-parameter-estimation",
+        "paper:paper-17",
+        "paper:pub-narendra-valavani-direct-adaptive-1978",
+        "paper:pub-ioannou-tsakalis-robust-adaptive-1986",
+        "paper:pub-astrom-selftuning-regulators-1973"
+      ],
+      "uiTop": [
+        "post:adaptive-control-online-parameter-estimation",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:data-driven-control-local-gain-estimation",
+        "post:long-term-autonomous-industrial-control-architecture",
+        "post:smart-production-line"
+      ],
+      "scores": [
+        {
+          "id": "post:adaptive-control-online-parameter-estimation",
+          "score": 5300,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:paper-17",
+          "score": 4511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "paper:pub-narendra-valavani-direct-adaptive-1978",
+          "score": 4500,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-ioannou-tsakalis-robust-adaptive-1986",
+          "score": 4500,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-astrom-selftuning-regulators-1973",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "category": "zh-term",
+      "query": "模型预测控制 多约束",
+      "expect": [
+        "post:industrial-mpc-multi-constraint-optimization"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 11,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-mpc-multi-constraint-optimization",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ],
+      "uiTop": [
+        "post:industrial-mpc-multi-constraint-optimization",
+        "post:job-shop-flexible-job-shop-modeling",
+        "post:rolling-horizon-dynamic-rescheduling",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:pid-anti-windup-bumpless-transfer-engineering"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-mpc-multi-constraint-optimization",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:job-shop-flexible-job-shop-modeling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:rolling-horizon-dynamic-rescheduling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-process-system-identification-dynamic-modeling",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:pid-anti-windup-bumpless-transfer-engineering",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "category": "en-term",
+      "query": "system identification",
+      "expect": [
+        "post:industrial-process-system-identification-dynamic-modeling"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 27,
+      "discoveryCount": 1,
+      "top": [
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:sim-to-real-randomization-system-identification",
+        "paper:pub-astrom-selftuning-regulators-1973",
+        "paper:pub-ljung-recursive-stochastic-1977",
+        "paper:pub-narendra-valavani-direct-adaptive-1978"
+      ],
+      "uiTop": [
+        "series:process-control",
+        "post:industrial-process-system-identification-dynamic-modeling",
+        "post:sim-to-real-randomization-system-identification",
+        "post:sim-to-real-gap",
+        "post:ros2-control-hardware-interface"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-process-system-identification-dynamic-modeling",
+          "score": 4300,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:sim-to-real-randomization-system-identification",
+          "score": 4300,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-astrom-selftuning-regulators-1973",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-ljung-recursive-stochastic-1977",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-narendra-valavani-direct-adaptive-1978",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "category": "zh-term",
+      "query": "过程漂移",
+      "expect": [
+        "post:industrial-process-drift-detection-online-compensation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 14,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-process-drift-detection-online-compensation",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:adaptive-control-online-parameter-estimation",
+        "post:multivariable-decoupling-rga-control",
+        "post:safety-supervisory-control-fault-degradation"
+      ],
+      "uiTop": [
+        "post:industrial-process-drift-detection-online-compensation",
+        "post:industrial-digital-twin-discrete-event-simulation",
+        "post:adaptive-control-online-parameter-estimation",
+        "post:multivariable-decoupling-rga-control",
+        "post:safety-supervisory-control-fault-degradation"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-process-drift-detection-online-compensation",
+          "score": 4575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-digital-twin-discrete-event-simulation",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:adaptive-control-online-parameter-estimation",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multivariable-decoupling-rga-control",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:safety-supervisory-control-fault-degradation",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "category": "abbrev",
+      "query": "Run-to-Run Control",
+      "expect": [
+        "post:iterative-learning-run-to-run-control"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 14,
+      "discoveryCount": 1,
+      "top": [
+        "paper:pub-castillo-r2r-review-1997",
+        "post:iterative-learning-run-to-run-control",
+        "paper:pub-arimoto-ilc-1984",
+        "paper:pub-bristow-ilc-survey-2006",
+        "paper:pub-sachs-r2r-1995"
+      ],
+      "uiTop": [
+        "series:process-control",
+        "post:iterative-learning-run-to-run-control",
+        "post:pid-anti-windup-bumpless-transfer-engineering",
+        "post:soft-sensor-quality-prediction-closed-loop-control",
+        "post:long-term-autonomous-industrial-control-architecture"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-castillo-r2r-review-1997",
+          "score": 5300,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "post:iterative-learning-run-to-run-control",
+          "score": 4513,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-arimoto-ilc-1984",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-bristow-ilc-survey-2006",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-sachs-r2r-1995",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "category": "zh-term",
+      "query": "控制系统异常恢复",
+      "expect": [
+        "post:safety-supervisory-control-fault-degradation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:safety-supervisory-control-fault-degradation"
+      ],
+      "uiTop": [
+        "post:safety-supervisory-control-fault-degradation"
+      ],
+      "scores": [
+        {
+          "id": "post:safety-supervisory-control-fault-degradation",
+          "score": 2042,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "category": "zh-term",
+      "query": "闭环质量控制",
+      "expect": [
+        "post:soft-sensor-quality-prediction-closed-loop-control"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 7,
+      "discoveryCount": 0,
+      "top": [
+        "post:soft-sensor-quality-prediction-closed-loop-control",
+        "post:industrial-ai-defect-detection-quality-prediction",
+        "post:industrial-process-drift-detection-online-compensation",
+        "post:iterative-learning-run-to-run-control",
+        "post:long-term-autonomous-industrial-control-architecture"
+      ],
+      "uiTop": [
+        "post:soft-sensor-quality-prediction-closed-loop-control",
+        "post:industrial-ai-defect-detection-quality-prediction",
+        "post:industrial-process-drift-detection-online-compensation",
+        "post:iterative-learning-run-to-run-control",
+        "post:long-term-autonomous-industrial-control-architecture"
+      ],
+      "scores": [
+        {
+          "id": "post:soft-sensor-quality-prediction-closed-loop-control",
+          "score": 4575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-ai-defect-detection-quality-prediction",
+          "score": 1012,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-process-drift-detection-online-compensation",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:iterative-learning-run-to-run-control",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:long-term-autonomous-industrial-control-architecture",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "category": "abbrev",
+      "query": "VRFT",
+      "expect": [
+        "post:data-driven-control-local-gain-estimation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:data-driven-control-local-gain-estimation"
+      ],
+      "uiTop": [
+        "post:data-driven-control-local-gain-estimation"
+      ],
+      "scores": [
+        {
+          "id": "post:data-driven-control-local-gain-estimation",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "category": "mixed",
+      "query": "多变量解耦 RGA",
+      "expect": [
+        "post:multivariable-decoupling-rga-control"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:multivariable-decoupling-rga-control"
+      ],
+      "uiTop": [
+        "post:multivariable-decoupling-rga-control"
+      ],
+      "scores": [
+        {
+          "id": "post:multivariable-decoupling-rga-control",
+          "score": 3099,
+          "fields": [
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    }
+  ]
+}

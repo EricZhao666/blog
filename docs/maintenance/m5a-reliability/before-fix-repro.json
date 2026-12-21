@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-18T07:13:39.878Z",
+  "baselineSha": "bf132bad4b900863a89d6a75788e8f5fa8d61dd8",
+  "swDualVersion": {
+    "controlled": true,
+    "pageBuildBefore": "v1-repro",
+    "cachesBefore": [
+      "blog-2026-12-17-9-repro",
+      "blog-rt-2026-12-17-9-repro"
+    ],
+    "cachesAfter": [
+      "blog-2026-12-18-2-repro",
+      "blog-rt-2026-12-18-2-repro"
+    ],
+    "v1CacheCleaned": true,
+    "v2CachePresent": true,
+    "registrationAfterUpdate": {
+      "active": true,
+      "waiting": false,
+      "installing": false,
+      "controller": true
+    },
+    "techState": {
+      "page": "v1-repro",
+      "lazy": "v2-repro",
+      "techLoaded": true,
+      "hasBanner": false
+    },
+    "coursesState": {
+      "page": "v1-repro",
+      "lazy": "v2-repro",
+      "coursesLoaded": true,
+      "hasBanner": false
+    },
+    "mixedVersionObserved": true,
+    "errors": []
+  },
+  "routeDecode": {
+    "pageErrors": [
+      "URI malformed"
+    ],
+    "state": {
+      "hash": "#/course/%E0%A4%A",
+      "appText": "⚠️\n\n页面渲染出错: URI malformed\n\n返回首页",
+      "errorPage": true
+    }
+  },
+  "externalLink": {
+    "link": {
+      "tag": "A",
+      "href": "javascript:window.__pwned=1",
+      "target": "_blank",
+      "rel": "noopener"
+    },
+    "unsafeAnchorRendered": true
+  },
+  "offlineHome": {
+    "controlled": true,
+    "navOk": true,
+    "bodyOffline": "1",
+    "text": "当前离线\n\n这个页面还没有离线副本，联网后重试。\n\n返回首页",
+    "anchorHref": "./",
+    "resolvedHref": "http://127.0.0.1:62959/blog/posts/",
+    "wrongDirectory": true
+  }
+}
