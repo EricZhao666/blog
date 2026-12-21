@@ -12,18 +12,23 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 576625,
-    "headroomBytes": 63375,
+    "firstScreenJsBytes": 586019,
+    "headroomBytes": 53981,
     "overBudget": false
   },
   "findings": [],
   "firstScreen": {
-    "cssBytes": 208859,
+    "cssBytes": 209251,
     "cssRequestCount": 2,
-    "htmlBytes": 8844,
-    "jsBytes": 576625,
-    "jsRequestCount": 4,
+    "htmlBytes": 6671,
+    "jsBytes": 586019,
+    "jsRequestCount": 5,
     "scripts": [
+      {
+        "bytes": 2568,
+        "path": "js/early-loader.js",
+        "sha256": "9fd2992a73c21117c094c09808a5da660cb527b56c32aff86206e2fb5ebd624b"
+      },
       {
         "bytes": 67525,
         "path": "js/data.js",
@@ -40,16 +45,16 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 428806,
+        "bytes": 435632,
         "path": "js/app.js",
-        "sha256": "1049e2a659d2a55354b25c744a182141658761e273d75e6b1d5a54ec771b93c9"
+        "sha256": "3f22d89f4f5ef259db0bb35833aded40ee7e6ddb14ef3f3033381a2f367908e4"
       }
     ],
     "styles": [
       {
-        "bytes": 208003,
+        "bytes": 208395,
         "path": "css/style.css",
-        "sha256": "d1610384ee325a52f68fc99c00ca2c49884e1693cf9f2218779ba0800ccce2c5"
+        "sha256": "633dc5e14e8c54e1f953b14eb2b1eccee6fef4179142c6fb4299902e2c2545e7"
       },
       {
         "bytes": 856,
@@ -59,8 +64,8 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 816404,
-    "count": 7,
+    "bytes": 826464,
+    "count": 9,
     "missing": 0
   },
   "graph": {
@@ -237,21 +242,21 @@
     }
   },
   "optionalAssets": {
-    "bytes": 1900489,
+    "bytes": 1901766,
     "count": 31,
     "missing": 0
   },
   "optionalCore": {
-    "bytes": 81683,
-    "count": 7,
+    "bytes": 83204,
+    "count": 9,
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 889817,
-    "count": 8,
+    "bytes": 897704,
+    "count": 10,
     "missing": 0
   },
-  "root": "D:\\workfunny\\blog",
+  "root": "/home/user/Doubao/chats/38461360345031682/blog",
   "searchIndex": {
     "bytes": 1005104,
     "path": "data/search-index.json",
@@ -260,68 +265,70 @@
   "status": "PASS",
   "sw": {
     "assetDigest": {
-      "assetCount": 46,
-      "digest": "ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd",
+      "assetCount": 50,
+      "digest": "7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6",
       "missing": [],
-      "totalBytes": 2871989
+      "totalBytes": 2882674
     },
     "baseline": {
-      "assetCount": 46,
-      "assetDigest": "ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd",
-      "cacheVersion": "2026-12-18-2",
+      "assetCount": 50,
+      "assetDigest": "7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6",
+      "cacheVersion": "2026-12-21-1",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 816404,
-          "count": 7,
+          "bytes": 826464,
+          "count": 9,
           "missing": 0
         },
         "OPTIONAL_ASSETS": {
-          "bytes": 1900489,
+          "bytes": 1901766,
           "count": 31,
           "missing": 0
         },
         "OPTIONAL_CORE": {
-          "bytes": 81683,
-          "count": 7,
+          "bytes": 83204,
+          "count": 9,
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 889817,
-          "count": 8,
+          "bytes": 897704,
+          "count": 10,
           "missing": 0
         }
       },
       "phase": "M4C",
-      "recordedAt": "2026-12-18",
+      "recordedAt": "2026-12-21",
       "schemaVersion": 1,
-      "totalBytes": 2871989
+      "totalBytes": 2882674
     },
-    "cacheVersion": "2026-12-18-2",
+    "cacheVersion": "2026-12-21-1",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 816404,
-        "count": 7,
+        "bytes": 826464,
+        "count": 9,
         "missing": 0
       },
       "OPTIONAL_ASSETS": {
-        "bytes": 1900489,
+        "bytes": 1901766,
         "count": 31,
         "missing": 0
       },
       "OPTIONAL_CORE": {
-        "bytes": 81683,
-        "count": 7,
+        "bytes": 83204,
+        "count": 9,
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 889817,
-        "count": 8,
+        "bytes": 897704,
+        "count": 10,
         "missing": 0
       }
     },
     "lists": {
       "FIRST_SCREEN_ASSETS": [
         "css/style.css",
+        "css/offline.css",
+        "js/early-loader.js",
         "js/app.js",
         "js/knowledge.js",
         "js/related.js",
@@ -369,11 +376,15 @@
         "icons/icon-192.png",
         "js/user-posts.js",
         "js/projects.js",
+        "js/theme-init.js",
+        "js/static-page.js",
         "js/search-discovery.js"
       ],
       "REQUIRED_ASSETS": [
         "index.html",
         "css/style.css",
+        "css/offline.css",
+        "js/early-loader.js",
         "js/app.js",
         "js/knowledge.js",
         "js/related.js",

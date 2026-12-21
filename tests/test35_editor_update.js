@@ -146,7 +146,7 @@ const ctxOf = window => window.editorContext();
       check('E2 标题区显示"编辑文章"', /编辑文章/.test(doc.querySelector('.page-title').textContent));
       check('E2 显示固定的 id 徽标', /id:/.test(doc.querySelector('.editor-badge-edit').textContent) &&
         doc.querySelector('.editor-badge-edit').textContent.indexOf(TARGET) !== -1);
-      check('E2 导出按钮文案变为"导出更新稿"', /导出更新稿/.test(doc.querySelector('button[onclick="exportPost()"]').textContent));
+      check('E2 导出按钮文案变为"导出更新稿"', /导出更新稿/.test(doc.querySelector('button[data-editor-action="export"]').textContent));
 
       // E3：改标题
       doc.getElementById('editorTitle').value = '改过的标题不会改 id';

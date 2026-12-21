@@ -9011,3 +9011,16 @@ mark.search-hit {
 [data-theme="dark"] #appUpdateBanner #appUpdateReload { background: #d97706; color: #fff; }
 .paper-pdf-link-disabled,
 .link-card-disabled { opacity: .65; cursor: not-allowed; text-decoration: none; }
+.search-wrap--spaced { margin-bottom: 20px; }
+.search-wrap--spaced-lg { margin-bottom: 24px; }
+.code-lib-note {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+.editor-preview-error { color: #e53e3e; }
+.code-project-body[hidden],
+.editor-settings[hidden] { display: none; }

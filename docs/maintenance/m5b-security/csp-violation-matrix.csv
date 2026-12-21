@@ -1,0 +1,14 @@
+directive,final_policy,observed_baseline_violations,production_sources,third_party_or_legacy_risk,mitigation_or_resolution,evidence
+default-src,'self',0,所有未显式列出的资源默认同源,防止遗漏资源被放任,作为兜底；各指令显式收敛,scripts/csp-security.spec.js S1/S8；csp-report-only-baseline.json
+script-src,'self' https://giscus.app,0,index.html 外置 js/early-loader.js；4 个 defer 首屏脚本；按需同源脚本（marked/purify/路由/编辑器/实验室）；静态页 theme-init/static-page/404.js,原 index.html/静态页/404 内联脚本与 app.js 内联 onclick；Giscus client.js,内联脚本全部外置；事件处理器改 data-* 委托；Giscus 显式白名单；无 unsafe-inline/unsafe-eval；无 eval/new Function/字符串定时器,scripts/csp-security.spec.js S1-S4/S8/S14；全量测试
+style-src,'self' https://giscus.app,0（首轮发现 Giscus https://giscus.app/default.css 触发 style-src-elem，纳入 style-src 后复测 0）,css/style.css、vendor/atom-one-light.min.css、css/404.css、css/offline.css；Giscus default.css,"原动态 HTML style=""..."" 内联样式；Giscus 组件注入的样式表",内联 style 全部改工具类或 CSSOM style.width；仅对 Giscus 域名显式白名单；无通用 unsafe-inline；无内联 <style>（离线页改为外置 css/offline.css）,scripts/csp-security.spec.js S1/S2/S8/S14；Report-Only 13 场景
+connect-src,'self',0,同源 fetch：js/data.js、data/content-links.json、data/posts/*.md、data/search-index.json、sw.js 更新检查,无第三方 XHR；Giscus 自身 iframe 内网络不受父页 connect-src 约束,保持 'self'；禁止外部分析/遥测请求,scripts/csp-security.spec.js S8；Report-Only 全场景
+img-src,'self' data: blob: https:,0,本地图标/图片、data: favicon、blob: 预览、Markdown 外链图片、编辑器外链图片预览（editor-ux 插入 https://cdn.example.com/pic.png）,允许任意 https 图片为保留编辑器外链图片预览的显式折中；不使用 http: 或通配 *,保留 https: 仅限 img-src；说明见报告已知限制；恶意 Markdown onerror/危险协议仍被 DOMPurify + CSP 阻断,scripts/csp-security.spec.js S8/S10/S14；editor-ux 回归
+font-src,'self',0,系统字体栈，无远程 @font-face/字体 CDN,无第三方字体,收敛为 'self'；禁止外部字体加载,scripts/csp-security.spec.js S15；Report-Only 全场景
+frame-src,https://giscus.app,0,Giscus 评论 iframe；Markdown 中 iframe 被 DOMPurify 移除,禁止任意外部 iframe；仅 Giscus 显式白名单,CSP 白名单 + 恶意 iframe 净化测试零执行,scripts/csp-security.spec.js S8/S10/S14
+worker-src,'self',0,当前无 blob Worker；Service Worker 同源 sw.js 不在此指令限制范围（按 worker 规范）,源策略阻止 blob/data Worker 执行不可信脚本,收敛为 'self'；blob Worker 触发 worker-src 违规并阻断,scripts/csp-security.spec.js S15
+object-src,'none',0,无 Flash/Java/插件 PDF 嵌入,历史 <object>/<embed> 风险,完全禁止；恶意 object 净化测试通过,scripts/csp-security.spec.js S15；S10
+base-uri,'self',0,所有脚本/链接使用相对或同源绝对路径,注入 <base> 劫持相对脚本 URL 的风险,限制 base-uri 'self'；恶意 base 被阻断,scripts/csp-security.spec.js S15
+form-action,'self',0,站内无外部表单提交；搜索/筛选纯前端,防止恶意表单外泄输入,限制 form-action 'self'；外链表单被阻断,scripts/csp-security.spec.js S15
+manifest-src,'self',0,manifest.json 同源,PWA manifest 被外部替换风险,收敛为 'self',scripts/csp-security.spec.js S1/S15
+offline-fallback,default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none',0,sw.js offlineResponse 返回的离线兜底 HTML 外链 ./css/offline.css,离线页无脚本执行面,独立严格 CSP meta；移除原内联 <style>；首页链接按 registration.scope 计算,scripts/csp-security.spec.js S5/S8；runtime-reliability 离线用例

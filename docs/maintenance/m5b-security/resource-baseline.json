@@ -1,0 +1,46 @@
+{
+  "contentLinksBytes": 630956,
+  "firstScreen": {
+    "cssBytes": 209251,
+    "files": [
+      {
+        "bytes": 2568,
+        "path": "js/early-loader.js",
+        "sha256": "9fd2992a73c21117c094c09808a5da660cb527b56c32aff86206e2fb5ebd624b"
+      },
+      {
+        "bytes": 67525,
+        "path": "js/data.js",
+        "sha256": "f5b51fee965aeffaca1bef83031c7680fe3c96b1aa67ec35cb45f8938ed93355"
+      },
+      {
+        "bytes": 205,
+        "path": "js/user-posts.js",
+        "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2"
+      },
+      {
+        "bytes": 80089,
+        "path": "js/knowledge.js",
+        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
+      },
+      {
+        "bytes": 435632,
+        "path": "js/app.js",
+        "sha256": "3f22d89f4f5ef259db0bb35833aded40ee7e6ddb14ef3f3033381a2f367908e4"
+      }
+    ],
+    "headroomBytes": 53981,
+    "jsBytes": 586019
+  },
+  "firstScreenJsBudget": 640000,
+  "graphNodes": 573,
+  "papers": 302,
+  "phase": "M4C",
+  "posts": 126,
+  "recordedAt": "2026-12-21",
+  "schemaVersion": 1,
+  "searchIndexBytes": 1005104,
+  "sitemap": 143,
+  "staticPages": 126,
+  "swCacheVersion": "2026-12-21-1"
+}

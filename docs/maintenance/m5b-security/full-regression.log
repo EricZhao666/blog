@@ -1,0 +1,14 @@
+M5B local full-regression summary (assembled from 4-shard results + isolated reruns)
+generatedAt=2026-12-21T08:32:38+00:00
+registry=114 pass=114 fail=0
+audit: PASS counts=None source=isolated-rerun
+csp-security: PASS counts=[49, 49, 0] source=isolated-rerun
+image-lightbox: PASS counts=[34, 34, 0] source=isolated-rerun
+maintenance-governance: PASS counts=[164, 164, 0] source=isolated-rerun
+runtime-reliability: PASS counts=[64, 64, 0] source=isolated-rerun
+static-posts-seo: PASS counts=[60, 60, 0] source=direct-spec-rerun
+sw-consistency: PASS counts=[37, 37, 0] source=isolated-rerun
+sw-upgrade: PASS counts=[25, 25, 0] source=isolated-rerun
+test17: PASS counts=[11, 11, 0] source=isolated-rerun
+test7: PASS counts=None source=isolated-rerun
+wikilink-version-consistency: PASS counts=[17, 17, 0] source=isolated-rerun

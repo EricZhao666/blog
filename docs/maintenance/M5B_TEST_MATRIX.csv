@@ -1,0 +1,22 @@
+id,module,requirement,suite,assertion,level,status,evidence
+M5B-01,CSP 部署,143 页静态 HTML 均部署同一严格 CSP meta，126 文章/14 笔记详情全部纳入扫描,csp-security,S1 全站 143 页 CSP meta 一致性；S2 原则指令齐全且无 unsafe-eval/unsafe-inline；meta 不含不支持指令,真实浏览器 + 静态扫描,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-02,动态执行消除,第一方生产 JS 无 eval/new Function/字符串定时器/document.write；移除 dataReady eval 与 parsePostsSource new Function,csp-security,S3 42 个第一方 JS 静态扫描；DATA_READY/受限解析器替代；editor.js 无动态执行入口,静态扫描 + 真实浏览器,PASS,docs/maintenance/m5b-security/dynamic-execution-audit.csv；csp-security.log
+M5B-03,内联脚本外置,index.html/404.html/静态文章页/静态笔记页无内联脚本，仅保留非执行 JSON-LD,csp-security,S4 early-loader/404 外置；S1 无内联脚本；test7 静态页外置主题脚本,真实浏览器 + 静态扫描,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-04,SW 离线安全,离线兜底独立严格 CSP、无内联样式/脚本，新增首屏资源进预缓存，实验室脚本全部保留,csp-security,S5 离线 CSP/资源清单/18 实验室脚本保留,真实浏览器 + 静态扫描,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-05,Report-Only 基线,可控响应头服务器真实浏览器采集 13 场景：页面违规 0、服务器上报 0、异常 0,csp-report-only-audit,13 场景 home-search-deeplink/spa/static/knowledge/graph/editor/labs/paper-links/giscus/sw-install/sw-upgrade/sw-offline,真实浏览器 + 本地响应头服务器,PASS,docs/maintenance/m5b-security/csp-report-only-baseline.json/.log
+M5B-06,CSP 报告链路,Report-Only 下内联脚本不阻断但产生 disposition=report 事件并到达 report-uri；无响应头时仅 meta 生效,csp-security,S6 Report-Only 采集链路；S7 仅页面 meta CSP 生效,真实浏览器 + 本地响应头服务器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-07,CSP 真实阻断,内联脚本/eval/new Function/字符串 setTimeout/onclick/外域脚本/外域 fetch/img/frame/内联 style 均阻断且不执行,csp-security,S8 真实阻断 10 类向量；可信 CSSOM data-bar-width 仍可用；首页无 pageerror,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-08,受限解析器,POSTS 字面量解析支持注释/尾逗号/转义，拒绝函数/模板字符串且不执行；dataReady 未知键安全,csp-security,S9 parsePostsSource 正负向用例；dataReady 静态映射,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-09,Markdown 注入,11 类恶意 HTML/SVG/iframe/事件属性/危险协议净化且未执行；正常富文本/代码块保持；代码中 script 仅文本,csp-security,S10 Markdown 正常/恶意/代码展示用例,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-10,DOMPurify 失败降级,DOMPurify 缺失或网络 500 时渲染降级为转义纯文本且不执行恶意 HTML,csp-security,S10 DOMPurify 缺失与加载失败降级,真实浏览器 + 故障注入,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-11,搜索与 Unicode,搜索关键词反射转义不执行、正常搜索无退步、非法 Unicode 与非 percent 路由不崩溃,csp-security,S11 恶意关键词/正常搜索/孤立代理 NUL RLO/非法路由,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-12,元数据/正文 XSS,课程元数据、课程详情、用户文章元数据与内联正文、服务端正文覆盖均转义/净化不执行,csp-security,S12 课程/文章/服务端正文恶意输入（含 course.year 修复）,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-13,图谱节点安全,图谱节点文本/标题/非法 href 按不可信数据转义，不执行且不生成 javascript: 链接,csp-security,S12 图谱节点文本与非法 href,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-14,编辑器 DOM,编辑器 DOM 无内联事件属性，设置面板与预览交互保持可用,csp-security,S13 编辑器事件属性扫描与交互,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-15,Giscus 白名单,Giscus 白名单内脚本/样式/iframe 零违规；白名单外脚本仍被阻断,csp-security,S14 Giscus mock 零违规 + 外部脚本阻断,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-16,剩余指令,base-uri self 阻断外部 base；worker-src/font-src/object-src/form-action 产生阻断违规,csp-security,S15 base/worker/font/object/form-action,真实浏览器,PASS,docs/maintenance/m5b-security/csp-security.log
+M5B-17,M5A 运行可靠性,M5A 64 项浏览器断言全部保持通过（双版本 SW/多标签页/草稿保留/非法路由/恶意外链/离线 scope）,runtime-reliability,R0-A2/B/C/D 组 64 项断言,真实浏览器,PASS,docs/maintenance/m5b-security/runtime-reliability.log
+M5B-18,旧测试适配,受 M5B 外置脚本与 SW 版本影响的旧断言适配后无功能退步,test7/initial-load-performance/editor-*/learning-*/search-discovery,test7 静态页主题外置；initial-load 5 首屏脚本；editor 选择器 data-editor-action；SW 2026-12-21-1；runtime-reliability 外置版本标记,jsdom + 真实浏览器,PASS,docs/maintenance/m5b-security/full-regression-summary.json
+M5B-19,资源预算与 SW,"首屏 JS 586,019 B ≤640,000 B；SW 版本/清单/摘要与治理基线一致；历史基线保留",resource-budget,resource_budget.py --check PASS；test68 C1-C7/J7,确定性脚本,PASS,docs/maintenance/m5b-security/resource-budget-after.json；sw-baseline.json
+M5B-20,内容审计/静态/搜索,内容审计 0 BLOCKER；静态页/RSS/sitemap/图片 PASS；58+36 搜索评测无实质退步,content-audit/check_static_posts/gen_feed/check_images/search-eval,126/302/573/143/58 不变；搜索逐行结果一致,确定性脚本 + 真实浏览器,PASS,docs/maintenance/m5b-security/content-audit-after.json；search-compare-m5b.json
+M5B-21,维护治理,test68 治理专项覆盖新基线、M5B 报告/证据与四分片 114 套；故障注入 10/10,maintenance-governance,A-J 既有断言 + K M5B 契约断言,Python 确定性,PASS,docs/maintenance/m5b-security/full-regression-summary.json

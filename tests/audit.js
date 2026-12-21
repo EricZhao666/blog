@@ -76,11 +76,14 @@ server.listen(PORT, '127.0.0.1', async () => {
   if (!/<item>/.test(feed)) note('feed.xml 没有条目');
   if (!/Sitemap:\s*https/.test(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'))) note('robots.txt 未声明 Sitemap');
 
-  // 过时文案
+  // 过时文案（M5B：主题初始化已外置为同源脚本，以兼容严格 CSP）
+  const themeInitSrc = fs.readFileSync(path.join(ROOT, 'js/theme-init.js'), 'utf8');
   notesFiles.forEach(f => {
     const t = fs.readFileSync(path.join(ROOT, 'notes', f), 'utf8');
     if (/文件清单/.test(t)) note(`静态页仍有“文件清单”字样: notes/${f}`);
-    if (!/data-theme/.test(t)) note(`静态页缺少主题初始化: notes/${f}`);
+    if (!/src="\.\.\/js\/theme-init\.js"/.test(t) || !/data-theme/.test(themeInitSrc)) {
+      note(`静态页缺少主题初始化: notes/${f}`);
+    }
   });
 
   // ---------- 2. 路由渲染 + 链接有效性 ----------

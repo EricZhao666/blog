@@ -46,8 +46,13 @@ server.listen(PORT, '127.0.0.1', async () => {
   const badCopy = noteFiles.filter(f => /文件清单/.test(fs.readFileSync(path.join(ROOT, 'notes', f), 'utf8')));
   check('静态页不再提“文件清单”', badCopy.length === 0, badCopy.join(','));
 
-  const noTheme = noteFiles.filter(f => !/data-theme/.test(fs.readFileSync(path.join(ROOT, 'notes', f), 'utf8')));
-  check('静态页内联主题初始化', noTheme.length === 0, noTheme.join(','));
+  const themeInit = fs.readFileSync(path.join(ROOT, 'js', 'theme-init.js'), 'utf8');
+  const noTheme = noteFiles.filter(f => {
+    const html = fs.readFileSync(path.join(ROOT, 'notes', f), 'utf8');
+    return !/src="\.\.\/js\/theme-init\.js"/.test(html) || !/src="\.\.\/js\/static-page\.js"/.test(html);
+  });
+  check('静态页主题初始化外置为同源脚本（M5B CSP 兼容）',
+    noTheme.length === 0 && /data-theme/.test(themeInit) && /localStorage\.getItem\('theme'\)/.test(themeInit), noTheme.join(','));
 
   const noToggle = noteFiles.filter(f => !/id="themeToggle"/.test(fs.readFileSync(path.join(ROOT, 'notes', f), 'utf8')));
   check('静态页有主题切换按钮', noToggle.length === 0, noToggle.join(','));

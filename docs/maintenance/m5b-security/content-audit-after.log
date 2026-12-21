@@ -1,0 +1,127 @@
+== M4C content audit ==
+  [PASS] A1 稳定 ID 唯一性·正文↔索引                                   blockers=0 warnings=0 manual=0 (posts=126)
+  [PASS] A2/A3/A4 元数据·分类标签系列·日期                               blockers=0 warnings=0 manual=0 (posts=126，已登记系列=11)
+  [PASS] A1/A3 稳定 ID·实体分类                                     blockers=0 warnings=0 manual=0 (courses=45 labs=9)
+  [WARN] A7 论文标识与 DOI 重复检查                                    blockers=0 warnings=112 manual=0 (papers=302 materials=74 duplicateGroups=0)
+  [PASS] A6 内部链接与引用目标有效性                                      blockers=0 warnings=0 manual=0
+  [WARN] A8/A9 显式引用反向链接·图谱完整性                                 blockers=0 warnings=1 manual=0
+  [PASS] A10 学习路线引用有效性                                        blockers=0 warnings=0 manual=0 (routes=3 coreSeries=9 extraSeries=2)
+  [PASS] A11 静态页面·RSS·sitemap·派生一致性                           blockers=0 warnings=0 manual=0 (staticPages=126 sitemap=143)
+  [PASS] A12 测试 fixture 与正式内容隔离                               blockers=0 warnings=0 manual=0 (scanned=160 files)
+  [PASS] A13 资源预算与 SW 版本清单                                    blockers=0 warnings=0 manual=0 (firstScreenJs=586019/640000 headroom=53981)
+-- findings --
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-4: 论文缺少非阻断元数据 venue: paper-4
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-5: 论文缺少非阻断元数据 venue: paper-5
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-7: 论文缺少非阻断元数据 venue: paper-7
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-7: 论文缺少非阻断元数据 abstract: paper-7
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-13: 论文缺少非阻断元数据 venue: paper-13
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-14: 论文缺少非阻断元数据 venue: paper-14
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-16: 论文缺少非阻断元数据 venue: paper-16
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-17: 论文缺少非阻断元数据 venue: paper-17
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-18: 论文缺少非阻断元数据 venue: paper-18
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-25: 论文缺少非阻断元数据 venue: paper-25
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-25: 论文缺少非阻断元数据 abstract: paper-25
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-26: 论文缺少非阻断元数据 venue: paper-26
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-26: 论文缺少非阻断元数据 abstract: paper-26
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-27: 论文缺少非阻断元数据 venue: paper-27
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-27: 论文缺少非阻断元数据 abstract: paper-27
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-28: 论文缺少非阻断元数据 venue: paper-28
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-29: 论文缺少非阻断元数据 venue: paper-29
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-29: 论文缺少非阻断元数据 abstract: paper-29
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-30: 论文缺少非阻断元数据 venue: paper-30
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-38: 论文缺少非阻断元数据 venue: paper-38
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-39: 论文缺少非阻断元数据 venue: paper-39
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-40: 论文缺少非阻断元数据 venue: paper-40
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-40: 论文缺少非阻断元数据 abstract: paper-40
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-41: 论文缺少非阻断元数据 venue: paper-41
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-42: 论文缺少非阻断元数据 venue: paper-42
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-43: 论文缺少非阻断元数据 venue: paper-43
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-45: 论文缺少非阻断元数据 venue: paper-45
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-49: 论文缺少非阻断元数据 venue: paper-49
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-50: 论文缺少非阻断元数据 venue: paper-50
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-53: 论文缺少非阻断元数据 venue: paper-53
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-55: 论文缺少非阻断元数据 venue: paper-55
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-60: 论文缺少非阻断元数据 venue: paper-60
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-61: 论文缺少非阻断元数据 venue: paper-61
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-62: 论文缺少非阻断元数据 venue: paper-62
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 date: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 venue: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 abstract: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-64: 论文缺少非阻断元数据 url: paper-64
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-68: 论文缺少非阻断元数据 venue: paper-68
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-72: 论文缺少非阻断元数据 venue: paper-72
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#paper-74: 论文缺少非阻断元数据 venue: paper-74
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-astrom-selftuning-regulators-1973: 论文缺少非阻断元数据 abstract: pub-astrom-selftuning-regulators-1973
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-ljung-recursive-stochastic-1977: 论文缺少非阻断元数据 abstract: pub-ljung-recursive-stochastic-1977
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-narendra-valavani-direct-adaptive-1978: 论文缺少非阻断元数据 abstract: pub-narendra-valavani-direct-adaptive-1978
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-ioannou-tsakalis-robust-adaptive-1986: 论文缺少非阻断元数据 abstract: pub-ioannou-tsakalis-robust-adaptive-1986
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-vahidi-rls-forgetting-2005: 论文缺少非阻断元数据 abstract: pub-vahidi-rls-forgetting-2005
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-morari-lee-mpc-1999: 论文缺少非阻断元数据 abstract: pub-morari-lee-mpc-1999
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-qin-badgwell-mpc-survey-2003: 论文缺少非阻断元数据 abstract: pub-qin-badgwell-mpc-survey-2003
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-rawlings-muske-stability-1993: 论文缺少非阻断元数据 abstract: pub-rawlings-muske-stability-1993
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-kothare-robust-mpc-lmi-1996: 论文缺少非阻断元数据 abstract: pub-kothare-robust-mpc-lmi-1996
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-kothare-antiwindup-1994: 论文缺少非阻断元数据 abstract: pub-kothare-antiwindup-1994
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-pannocchia-rawlings-offset-free-2003: 论文缺少非阻断元数据 abstract: pub-pannocchia-rawlings-offset-free-2003
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-hjalmarsson-ift-1998: 论文缺少非阻断元数据 abstract: pub-hjalmarsson-ift-1998
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-campi-vrft-2002: 论文缺少非阻断元数据 abstract: pub-campi-vrft-2002
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-hou-wang-data-driven-survey-2013: 论文缺少非阻断元数据 abstract: pub-hou-wang-data-driven-survey-2013
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-depersis-tesi-data-driven-2020: 论文缺少非阻断元数据 abstract: pub-depersis-tesi-data-driven-2020
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-coulson-deepc-2019: 论文缺少非阻断元数据 abstract: pub-coulson-deepc-2019
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-arimoto-ilc-1984: 论文缺少非阻断元数据 abstract: pub-arimoto-ilc-1984
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-bristow-ilc-survey-2006: 论文缺少非阻断元数据 abstract: pub-bristow-ilc-survey-2006
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-sachs-r2r-1995: 论文缺少非阻断元数据 abstract: pub-sachs-r2r-1995
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-castillo-r2r-review-1997: 论文缺少非阻断元数据 abstract: pub-castillo-r2r-review-1997
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-page-cusum-1954: 论文缺少非阻断元数据 abstract: pub-page-cusum-1954
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-roberts-ewma-1959: 论文缺少非阻断元数据 abstract: pub-roberts-ewma-1959
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-venkatasubramanian-fdi-2003: 论文缺少非阻断元数据 abstract: pub-venkatasubramanian-fdi-2003
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-jelali-cpa-2006: 论文缺少非阻断元数据 abstract: pub-jelali-cpa-2006
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zhang-jiang-ftc-review-2008: 论文缺少非阻断元数据 abstract: pub-zhang-jiang-ftc-review-2008
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-seto-simplex-1998: 论文缺少非阻断元数据 abstract: pub-seto-simplex-1998
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-ames-cbf-qp-2017: 论文缺少非阻断元数据 abstract: pub-ames-cbf-qp-2017
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-kadlec-soft-sensors-2009: 论文缺少非阻断元数据 abstract: pub-kadlec-soft-sensors-2009
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-ge-process-ml-2017: 论文缺少非阻断元数据 abstract: pub-ge-process-ml-2017
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-kresta-multivariate-spc-1991: 论文缺少非阻断元数据 abstract: pub-kresta-multivariate-spc-1991
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-jardine-cbm-review-2006: 论文缺少非阻断元数据 abstract: pub-jardine-cbm-review-2006
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-heng-rotating-prognostics-2009: 论文缺少非阻断元数据 abstract: pub-heng-rotating-prognostics-2009
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-susto-ml-pdm-2015: 论文缺少非阻断元数据 abstract: pub-susto-ml-pdm-2015
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-multimodel-pdm-survey-2020: 论文缺少非阻断元数据 abstract: pub-multimodel-pdm-survey-2020
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-randall-antoni-bearing-tutorial-2011: 论文缺少非阻断元数据 abstract: pub-randall-antoni-bearing-tutorial-2011
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-smith-randall-cwru-benchmark-2015: 论文缺少非阻断元数据 abstract: pub-smith-randall-cwru-benchmark-2015
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-antoni-spectral-kurtosis-2006: 论文缺少非阻断元数据 abstract: pub-antoni-spectral-kurtosis-2006
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-antoni-cyclic-spectral-2007: 论文缺少非阻断元数据 abstract: pub-antoni-cyclic-spectral-2007
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-fyfe-munck-order-tracking-1997: 论文缺少非阻断元数据 abstract: pub-fyfe-munck-order-tracking-1997
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-widodo-svm-monitoring-2007: 论文缺少非阻断元数据 abstract: pub-widodo-svm-monitoring-2007
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-malhi-gao-pca-feature-2004: 论文缺少非阻断元数据 abstract: pub-malhi-gao-pca-feature-2004
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-qiu-wavelet-bearing-prognostics-2006: 论文缺少非阻断元数据 abstract: pub-qiu-wavelet-bearing-prognostics-2006
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-gebraeel-vibration-rul-2004: 论文缺少非阻断元数据 abstract: pub-gebraeel-vibration-rul-2004
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-generalized-health-indicator-2021: 论文缺少非阻断元数据 abstract: pub-generalized-health-indicator-2021
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-willsky-failure-detection-survey-1976: 论文缺少非阻断元数据 abstract: pub-willsky-failure-detection-survey-1976
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zhao-dl-diagnosis-benchmark-2020: 论文缺少非阻断元数据 abstract: pub-zhao-dl-diagnosis-benchmark-2020
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-shao-deep-transfer-diagnosis-2019: 论文缺少非阻断元数据 abstract: pub-shao-deep-transfer-diagnosis-2019
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-lei-ml-diagnosis-roadmap-2020: 论文缺少非阻断元数据 abstract: pub-lei-ml-diagnosis-roadmap-2020
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-si-rul-statistical-review-2011: 论文缺少非阻断元数据 abstract: pub-si-rul-statistical-review-2011
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-vannoortwijk-gamma-maintenance-2009: 论文缺少非阻断元数据 abstract: pub-vannoortwijk-gamma-maintenance-2009
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-singleton-ekf-rul-2015: 论文缺少非阻断元数据 abstract: pub-singleton-ekf-rul-2015
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-orchard-particle-filter-prognosis-2009: 论文缺少非阻断元数据 abstract: pub-orchard-particle-filter-prognosis-2009
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-zheng-lstm-rul-2017: 论文缺少非阻断元数据 abstract: pub-zheng-lstm-rul-2017
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-li-deep-cnn-rul-2018: 论文缺少非阻断元数据 abstract: pub-li-deep-cnn-rul-2018
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-si-nonlinear-diffusion-rul-2012: 论文缺少非阻断元数据 abstract: pub-si-nonlinear-diffusion-rul-2012
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-mccall-maintenance-survey-1965: 论文缺少非阻断元数据 abstract: pub-mccall-maintenance-survey-1965
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-cho-parlar-multiunit-maintenance-1991: 论文缺少非阻断元数据 abstract: pub-cho-parlar-multiunit-maintenance-1991
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-alaswad-xiang-cbm-review-2017: 论文缺少非阻断元数据 abstract: pub-alaswad-xiang-cbm-review-2017
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-dejonge-scarf-maintenance-review-2020: 论文缺少非阻断元数据 abstract: pub-dejonge-scarf-maintenance-review-2020
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-wen-cnn-fault-diagnosis-2018: 论文缺少非阻断元数据 abstract: pub-wen-cnn-fault-diagnosis-2018
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-brucker-schlie-multipurpose-1990: 论文缺少非阻断元数据 abstract: pub-brucker-schlie-multipurpose-1990
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-wagner-machine-scheduling-ilp-1959: 论文缺少非阻断元数据 abstract: pub-wagner-machine-scheduling-ilp-1959
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-baptiste-lepape-constraint-decomposition-2000: 论文缺少非阻断元数据 abstract: pub-baptiste-lepape-constraint-decomposition-2000
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-ku-beck-mip-jobshop-2016: 论文缺少非阻断元数据 abstract: pub-ku-beck-mip-jobshop-2016
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-desaulniers-agv-exact-2003: 论文缺少非阻断元数据 abstract: pub-desaulniers-agv-exact-2003
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-correa-agv-hybrid-2007: 论文缺少非阻断元数据 abstract: pub-correa-agv-hybrid-2007
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-vieira-rescheduling-framework-2003: 论文缺少非阻断元数据 abstract: pub-vieira-rescheduling-framework-2003
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-aytug-uncertain-production-schedules-2003: 论文缺少非阻断元数据 abstract: pub-aytug-uncertain-production-schedules-2003
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-ouelhadj-dynamic-scheduling-survey-2008: 论文缺少非阻断元数据 abstract: pub-ouelhadj-dynamic-scheduling-survey-2008
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-roser-nakano-bottleneck-comparison-2015: 论文缺少非阻断元数据 abstract: pub-roser-nakano-bottleneck-comparison-2015
+[WARNING] PAPER_MISSING_OPTIONAL_META js/papers.js#pub-luo-dynamic-fjsp-drl-2020: 论文缺少非阻断元数据 abstract: pub-luo-dynamic-fjsp-drl-2020
+[WARNING] GRAPH_ISOLATED_NODES data/content-links.json: 图谱存在 147 个孤立节点（无显式引用/同系列边，属内容现状，发布时人工确认新增孤立是否合理）
+SUMMARY: PASS (areas=10 blockers=0 warnings=113 manualReviews=4)
+BASELINE: posts=126 papers=302 graphNodes=573 staticPages=126 sitemap=143 eval=58 sw=2026-12-21-1 firstScreenJs=586019/640000 headroom=53981

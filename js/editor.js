@@ -968,13 +968,13 @@ function renderEditor(editId) {
     '  <div class="editor-form">' +
     '    <div class="editor-mode-bar">' +
     '      <label class="editor-mode-label" for="editorPostPicker">\u6253\u5F00\u5DF2\u6709\u6587\u7AE0</label>' +
-    '      <select id="editorPostPicker" class="editor-input editor-post-select" onchange="openEditorPost(this.value)">' +
+    '      <select id="editorPostPicker" class="editor-input editor-post-select" data-editor-post-picker="1">' +
     '        <option value="">\u2014 \u9009\u62E9\u4E00\u7BC7\u5DF2\u53D1\u5E03\u6587\u7AE0 \u2014</option>' +
     editorPostOptions(isEdit ? editId : '') +
     '      </select>' +
     (isEdit
       ? '<span class="editor-badge editor-badge-edit">\u7F16\u8F91\u6A21\u5F0F \u00B7 id: <code>' + escapeHtml(editId) + '</code>\uFF08\u56FA\u5B9A\uFF09</span>' +
-        '<button class="editor-btn editor-btn-ghost" onclick="exitEditorEdit()">\u2716 \u9000\u51FA\u7F16\u8F91</button>'
+        '<button class="editor-btn editor-btn-ghost" data-editor-action="exit-edit">\u2716 \u9000\u51FA\u7F16\u8F91</button>'
       : '<span class="editor-badge">\u65B0\u589E\u6A21\u5F0F</span>') +
     '    </div>' +
     '    <input type="text" id="editorTitle" class="editor-input editor-input-title" placeholder="\u6587\u7AE0\u6807\u9898" aria-label="\u6587\u7AE0\u6807\u9898" value="' + escapeHtml(state.title || '') + '">' +
@@ -1005,13 +1005,13 @@ function renderEditor(editId) {
     editorImagePanelHtml() +
     editorStatsHtml() +
     '    <div class="editor-actions">' +
-    '      <button class="editor-btn editor-btn-secondary" onclick="saveDraft()">\u{1F4BE} \u4FDD\u5B58\u8349\u7A3F</button>' +
-    '      <button class="editor-btn editor-btn-secondary" onclick="saveHistoryVersion()">\u{1F5C2}\uFE0F \u4FDD\u5B58\u5386\u53F2\u7248\u672C</button>' +
-    '      <button class="editor-btn editor-btn-ghost" onclick="toggleHistoryPanel()">\u{1F558} \u5386\u53F2\u7248\u672C ' +
+    '      <button class="editor-btn editor-btn-secondary" data-editor-action="save-draft">\u{1F4BE} \u4FDD\u5B58\u8349\u7A3F</button>' +
+    '      <button class="editor-btn editor-btn-secondary" data-editor-action="save-history">\u{1F5C2}\uFE0F \u4FDD\u5B58\u5386\u53F2\u7248\u672C</button>' +
+    '      <button class="editor-btn editor-btn-ghost" data-editor-action="toggle-history">\u{1F558} \u5386\u53F2\u7248\u672C ' +
     '<span id="editorHistoryCount" class="editor-history-count">0</span></button>' +
-    '      <button class="editor-btn editor-btn-primary" onclick="exportPost()">' +
+    '      <button class="editor-btn editor-btn-primary" data-editor-action="export">' +
     (isEdit ? '\u{1F4E4} \u5BFC\u51FA\u66F4\u65B0\u7A3F' : '\u{1F4E4} \u5BFC\u51FA\u6587\u7AE0') + '</button>' +
-    '      <button class="editor-btn editor-btn-ghost" onclick="toggleEditorSettings()">\u2699\uFE0F \u8BBE\u7F6E</button>' +
+    '      <button class="editor-btn editor-btn-ghost" data-editor-action="toggle-settings">\u2699\uFE0F \u8BBE\u7F6E</button>' +
     '    </div>' +
     '    <div id="editorStatus" class="editor-status"></div>' +
     '    <div class="editor-history-panel" id="editorHistoryPanel" hidden>' +
@@ -1045,7 +1045,7 @@ function renderEditor(editId) {
     '        </div>' +
     '      </div>' +
     '    </div>' +
-    '    <div id="editorSettings" class="editor-settings" style="display:none;">' +
+    '    <div id="editorSettings" class="editor-settings" hidden>' +
     '      <h3>\u65E7\u7248\u53D1\u5E03\u8BBE\u7F6E\uFF08\u5DF2\u505C\u7528\uFF09</h3>' +
     '      <div class="editor-settings-hint">' +
     '        <p>\u7F16\u8F91\u5668\u73B0\u5728\u53EA\u8D1F\u8D23\u300C\u5BFC\u51FA\u300D\uFF1A\u4E0D\u518D\u5411 GitHub \u63D0\u4EA4\uFF0C\u4E5F\u4E0D\u518D\u9700\u8981 GitHub Token\u3002</p>' +
@@ -1054,7 +1054,7 @@ function renderEditor(editId) {
     '        <p>\u82E5\u4F60\u4EE5\u524D\u5728\u672C\u673A\u4FDD\u5B58\u8FC7 GitHub Token\uFF0C\u53EF\u4EE5\u5728\u8FD9\u91CC\u4E00\u6B21\u6027\u6E05\u9664\uFF08\u4E0D\u4F1A\u518D\u88AB\u4EFB\u4F55\u4EE3\u7801\u4F7F\u7528\uFF09\u3002</p>' +
     '        <p id="legacyPublishState">' + legacyPublishStateText() + '</p>' +
     '      </div>' +
-    '      <button class="editor-btn editor-btn-ghost" onclick="clearLegacyPublishData()">\u{1F9F9} \u6E05\u9664\u65E7\u7248 GitHub Token</button>' +
+    '      <button class="editor-btn editor-btn-ghost" data-editor-action="clear-legacy">\u{1F9F9} \u6E05\u9664\u65E7\u7248 GitHub Token</button>' +
     '    </div>' +
     '  </div>' +
     '</div>';
@@ -1306,7 +1306,7 @@ function showEditorStatus(msg, type) {
 
 window.toggleEditorSettings = function() {
   var el = document.getElementById('editorSettings');
-  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  if (el) el.hidden = !el.hidden;
 };
 
 // --- 旧版 GitHub 发布数据清理（Batch 8A 迁移能力）---
@@ -1376,7 +1376,7 @@ function updateEditorPreview() {
     enhanceTables(preview);
     highlightIn(preview);
   } catch (e) {
-    preview.innerHTML = '<p style="color:#e53e3e">\u9884\u89C8\u9519\u8BEF</p>';
+    preview.innerHTML = '<p class="editor-preview-error">\u9884\u89C8\u9519\u8BEF</p>';
   }
 }
 let _clPreviewPending = false;
@@ -1945,9 +1945,33 @@ function setupCrossTabDraftWatch() {
   });
 }
 
+function setupEditorActions() {
+  if (window.__editorActionsBound) return;
+  window.__editorActionsBound = true;
+  document.addEventListener('change', function(e) {
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-editor-post-picker') === '1') {
+      if (typeof openEditorPost === 'function') openEditorPost(t.value);
+    }
+  });
+  document.addEventListener('click', function(e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-editor-action]') : null;
+    if (!t) return;
+    var action = t.getAttribute('data-editor-action');
+    if (action === 'exit-edit' && typeof exitEditorEdit === 'function') exitEditorEdit();
+    else if (action === 'save-draft' && typeof saveDraft === 'function') saveDraft();
+    else if (action === 'save-history' && typeof saveHistoryVersion === 'function') saveHistoryVersion();
+    else if (action === 'toggle-history' && typeof toggleHistoryPanel === 'function') toggleHistoryPanel();
+    else if (action === 'export' && typeof exportPost === 'function') exportPost();
+    else if (action === 'toggle-settings' && typeof toggleEditorSettings === 'function') toggleEditorSettings();
+    else if (action === 'clear-legacy' && typeof clearLegacyPublishData === 'function') clearLegacyPublishData();
+  });
+}
+
 // --- Auto-save draft on input ---
 // 标题/标签/摘要/正文共用同一套防抖保存策略，避免只改标题时草稿不更新
 function setupEditorListeners() {
+  setupEditorActions();
   ['editorTitle', 'editorTags', 'editorExcerpt', 'editorContent'].forEach(function(id) {
     var el = document.getElementById(id);
     if (!el || el.dataset.draftBound === '1') return;

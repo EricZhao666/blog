@@ -14,7 +14,7 @@
 //     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
 //     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-18-2';
+const CACHE_VERSION = '2026-12-21-1';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -228,6 +228,8 @@ self.addEventListener('message', function (e) {
 const REQUIRED_ASSETS = [
   './index.html',
   './css/style.css',
+  './css/offline.css',
+  './js/early-loader.js',
   './js/app.js',
   './js/knowledge.js',
   './js/related.js',
@@ -246,6 +248,8 @@ const OPTIONAL_CORE = [
   './icons/icon-192.png',
   './js/user-posts.js',
   './js/projects.js',
+  './js/theme-init.js',
+  './js/static-page.js',
   // M3B：搜索技术术语别名 + 技术导航入口索引（约 9KB，首屏 <script> 引用）。
   // 放进 install 阶段的可选集：失败不阻断安装，离线首访时搜索仍可退化为纯字面匹配。
   './js/search-discovery.js'
@@ -320,6 +324,8 @@ const OPTIONAL_ASSETS = [
 // 首屏资源（相对 scope）：首页渲染直接依赖，必须与外壳保持同一版本
 const FIRST_SCREEN_ASSETS = [
   'css/style.css',
+  'css/offline.css',
+  'js/early-loader.js',
   'js/app.js',
   'js/knowledge.js',
   'js/related.js',
@@ -541,12 +547,14 @@ function offlineHomeHref() {
 }
 
 function offlineResponse() {
+  let cssHref = './css/offline.css';
+  try { cssHref = new URL('./css/offline.css', self.registration.scope).href; } catch (err) {}
+  const safeCss = cssHref.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   return new Response(
     '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>当前离线</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;' +
-    'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;' +
-    'background:#f8f9fb;color:#1e293b}main{text-align:center;padding:24px}a{color:#2563eb}</style>' +
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'">' +
+    '<title>当前离线</title><link rel="stylesheet" href="' + safeCss + '">' +
     '</head><body data-offline="1"><main><h1>当前离线</h1>' +
     '<p>这个页面还没有离线副本，联网后重试。</p><p><a href="' + offlineHomeHref() + '" data-offline-home="1">返回首页</a></p></main></body></html>',
     { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/html; charset=utf-8' } }

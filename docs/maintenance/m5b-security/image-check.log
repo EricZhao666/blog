@@ -1,0 +1,11 @@
+== 图片资源检查 ==
+检查目录: /home/user/Doubao/chats/38461360345031682/blog
+站点子路径: /blog/（GitHub Pages 项目站）
+检查范围: data/posts/*.md（126 篇）
+支持语法: 行内 ![](…)、参考式 ![][label]、HTML <img src>；代码块与行内代码里的示例会被忽略
+引用统计: 共 0 个图片引用
+
+汇总: 引用 0 个（仓库内 0 / 站内绝对 0 / 外部 0 / 内联 0 / 非法 0）
+      ERROR 0 / WARNING 0
+
+OK: 图片资源检查通过（ERROR 0 / WARNING 0，未修改任何文件）

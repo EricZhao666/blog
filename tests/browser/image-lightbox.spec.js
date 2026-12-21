@@ -276,11 +276,14 @@ function lightboxState(page) {
       }
 
       await p.setViewportSize({ width: 390, height: 844 });
-      await p.evaluate(() => window.scrollTo(0, 320));
+      // 先在 reduced-motion 下滚到目标图片可见的位置并记录稳定的 y0；
+      // 避免平滑滚动/Playwright click 自动滚动与查看器滚动恢复互相干扰。
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      const reducedImg = p.locator('.article-detail-body img.zoomable-image').first();
+      await reducedImg.scrollIntoViewIfNeeded();
       await p.waitForTimeout(150);
       const y0 = await p.evaluate(() => Math.round(window.scrollY));
-      await p.emulateMedia({ reducedMotion: 'reduce' });
-      await p.locator('.article-detail-body img.zoomable-image').first().click();
+      await reducedImg.click();
       await p.waitForTimeout(250);
       const rmState = await lightboxState(p);
       await p.keyboard.press('Escape');

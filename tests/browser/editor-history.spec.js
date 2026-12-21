@@ -92,14 +92,14 @@ const clickSel = (page, sel) => page.click(sel);
 
       await page.fill('#editorTitle', '历史真机测试');
       await page.fill('#editorContent', '# 第一版\n\n真实 IndexedDB。\n');
-      await clickSel(page, 'button[onclick="saveHistoryVersion()"]');
+      await clickSel(page, 'button[data-editor-action="save-history"]');
       await page.waitForTimeout(400);
 
       check('B1 保存后计数徽标更新',
         (await page.textContent('#editorHistoryCount')).trim() === '1',
         await page.textContent('#editorHistoryCount'));
 
-      await clickSel(page, 'button[onclick="toggleHistoryPanel()"]');
+      await clickSel(page, 'button[data-editor-action="toggle-history"]');
       await page.waitForTimeout(300);
       check('B1 面板列出 1 条', (await page.$$('#editorHistoryList .editor-history-item')).length === 1);
       check('B1 条目含时间/类型/标题',
@@ -107,7 +107,7 @@ const clickSel = (page, sel) => page.click(sel);
         /历史真机测试/.test(await page.textContent('#editorHistoryList')));
 
       // 去重
-      await clickSel(page, 'button[onclick="saveHistoryVersion()"]');
+      await clickSel(page, 'button[data-editor-action="save-history"]');
       await page.waitForTimeout(300);
       check('B2 相同内容不重复保存',
         /相同/.test(await page.textContent('#editorStatus')),
@@ -136,13 +136,13 @@ const clickSel = (page, sel) => page.click(sel);
       await page.waitForTimeout(300);
       await page.fill('#editorTitle', '要恢复的版本');
       await page.fill('#editorContent', '# 历史内容\n\n恢复我。\n');
-      await clickSel(page, 'button[onclick="saveHistoryVersion()"]');
+      await clickSel(page, 'button[data-editor-action="save-history"]');
       await page.waitForTimeout(300);
 
       await page.fill('#editorTitle', '当前内容');
       await page.fill('#editorContent', '# 当前内容\n\n不要丢。\n');
 
-      await clickSel(page, 'button[onclick="toggleHistoryPanel()"]');
+      await clickSel(page, 'button[data-editor-action="toggle-history"]');
       await page.waitForTimeout(300);
       // 选最新的"要恢复的版本"条目（标题匹配）
       await page.evaluate(() => {
@@ -202,7 +202,7 @@ const clickSel = (page, sel) => page.click(sel);
         await page.textContent('#editorHistoryCount'));
 
       // 删除单条
-      await clickSel(page, 'button[onclick="toggleHistoryPanel()"]');
+      await clickSel(page, 'button[data-editor-action="toggle-history"]');
       await page.waitForTimeout(300);
       const beforeDel = (await page.$$('#editorHistoryList .editor-history-item')).length;
       await page.evaluate(() => {
@@ -229,9 +229,9 @@ const clickSel = (page, sel) => page.click(sel);
       const { page, errors } = await openEditor(mctx, base);
       await page.fill('#editorTitle', '移动端历史');
       await page.fill('#editorContent', '# 移动端\n\n历史面板。\n');
-      await clickSel(page, 'button[onclick="saveHistoryVersion()"]');
+      await clickSel(page, 'button[data-editor-action="save-history"]');
       await page.waitForTimeout(300);
-      await clickSel(page, 'button[onclick="toggleHistoryPanel()"]');
+      await clickSel(page, 'button[data-editor-action="toggle-history"]');
       await page.waitForTimeout(300);
 
       check('B7 375 宽下历史面板可见', await page.isVisible('#editorHistoryPanel'));
@@ -262,7 +262,7 @@ const clickSel = (page, sel) => page.click(sel);
 
       await a.page.fill('#editorTitle', '标签页 A 的草稿');
       await a.page.fill('#editorContent', '# A\n');
-      await a.page.click('button[onclick="saveDraft()"]');
+      await a.page.click('button[data-editor-action="save-draft"]');
       await a.page.waitForTimeout(500);
 
       const notice = await b.page.evaluate(() => {

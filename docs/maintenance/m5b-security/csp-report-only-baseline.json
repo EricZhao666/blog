@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "task": "M5B CSP Report-Only baseline",
+  "generatedAt": "2026-12-21T07:26:59.295Z",
+  "browser": "146.0.7680.31",
+  "policy": "default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'",
+  "reportOnly": true,
+  "stripMetaCsp": true,
+  "scenarioCount": 13,
+  "totals": {
+    "pageViolations": 0,
+    "serverReports": 0,
+    "errors": 0
+  },
+  "externalHostsIntercepted": [
+    "giscus.app"
+  ],
+  "scenarios": [
+    {
+      "name": "home-search-deeplink",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "searchValue": "机器人",
+        "resultCount": 0,
+        "postTitle": "从传统三维重建到VGGT：视觉几何基础模型"
+      }
+    },
+    {
+      "name": "spa-routes",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "routes": [
+          {
+            "route": "/archive",
+            "text": 8795,
+            "html": 27395,
+            "cards": 0
+          },
+          {
+            "route": "/tags",
+            "text": 8310,
+            "html": 36534,
+            "cards": 0
+          },
+          {
+            "route": "/courses",
+            "text": 4705,
+            "html": 22493,
+            "cards": 14
+          },
+          {
+            "route": "/papers",
+            "text": 151843,
+            "html": 315781,
+            "cards": 302
+          },
+          {
+            "route": "/code",
+            "text": 2142,
+            "html": 9159,
+            "cards": 6
+          },
+          {
+            "route": "/projects",
+            "text": 2129,
+            "html": 10779,
+            "cards": 6
+          },
+          {
+            "route": "/tech",
+            "text": 1721,
+            "html": 12223,
+            "cards": 0
+          },
+          {
+            "route": "/about",
+            "text": 889,
+            "html": 1836,
+            "cards": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "static-article",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "title": "从传统三维重建到VGGT：视觉几何基础模型 · Eric's Notebook",
+        "bodyLength": 2522,
+        "theme": "dark"
+      }
+    },
+    {
+      "name": "static-notes",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "indexTitle": "课程笔记合集 · Eric's Notebook",
+        "noteTitle": "计算机辅助产品设计 (CAPD) 课程笔记 · Eric's Notebook",
+        "bodyLength": 3802
+      }
+    },
+    {
+      "name": "knowledge-center",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "hash": "#/knowledge?tab=stats",
+        "textLength": 1378
+      }
+    },
+    {
+      "name": "knowledge-graph",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "nodes": 573,
+        "textLength": 61914
+      }
+    },
+    {
+      "name": "editor",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "previewLength": 401,
+        "settingsHidden": false
+      }
+    },
+    {
+      "name": "labs",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "labs": [
+          {
+            "slug": "robot-2r",
+            "text": 775,
+            "controls": 7
+          },
+          {
+            "slug": "pid-control",
+            "text": 1530,
+            "controls": 17
+          },
+          {
+            "slug": "oee-analysis",
+            "text": 1878,
+            "controls": 9
+          },
+          {
+            "slug": "spc-analysis",
+            "text": 3741,
+            "controls": 13
+          },
+          {
+            "slug": "kalman-filter",
+            "text": 1476,
+            "controls": 22
+          },
+          {
+            "slug": "path-planning",
+            "text": 2109,
+            "controls": 20
+          },
+          {
+            "slug": "motion-profile",
+            "text": 1945,
+            "controls": 15
+          },
+          {
+            "slug": "agv-scheduling",
+            "text": 2815,
+            "controls": 15
+          },
+          {
+            "slug": "hand-eye-calibration",
+            "text": 3177,
+            "controls": 21
+          }
+        ]
+      }
+    },
+    {
+      "name": "external-paper-links",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "externalLinkCount": 301,
+        "badProtocol": 0,
+        "sample": [
+          {
+            "href": "http://arxiv.org/abs/2406.09246",
+            "target": "_blank",
+            "rel": "noopener"
+          },
+          {
+            "href": "https://arxiv.org/abs/2212.06817",
+            "target": "_blank",
+            "rel": "noopener"
+          },
+          {
+            "href": "https://arxiv.org/abs/2307.15818",
+            "target": "_blank",
+            "rel": "noopener"
+          },
+          {
+            "href": "https://arxiv.org/abs/2304.13705",
+            "target": "_blank",
+            "rel": "noopener"
+          },
+          {
+            "href": "https://arxiv.org/abs/2303.04137",
+            "target": "_blank",
+            "rel": "noopener"
+          }
+        ]
+      }
+    },
+    {
+      "name": "giscus-mock",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "iframeSrc": "https://giscus.app/widget?term=3d-reconstruction-dust3r-mast3r-vggt",
+        "styleLink": 1
+      }
+    },
+    {
+      "name": "sw-initial-install",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "caches": [
+          "blog-2026-12-21-1",
+          "blog-rt-2026-12-21-1"
+        ],
+        "swVersion": "2026-12-21-1",
+        "controlled": true
+      }
+    },
+    {
+      "name": "sw-upgrade",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "oldInstalled": [
+          "blog-2026-12-20-9",
+          "blog-rt-2026-12-20-9"
+        ],
+        "newCaches": [
+          "blog-2026-12-21-1",
+          "blog-rt-2026-12-21-1"
+        ],
+        "swVersion": "2026-12-21-1",
+        "newPageCards": 126
+      }
+    },
+    {
+      "name": "sw-offline",
+      "pageViolations": [],
+      "serverReports": [],
+      "errors": [],
+      "notes": {
+        "offlineHomeCards": 126,
+        "offlineFallback": {
+          "offline": null,
+          "text": "not found",
+          "csp": null,
+          "cssLoaded": false
+        }
+      }
+    }
+  ]
+}

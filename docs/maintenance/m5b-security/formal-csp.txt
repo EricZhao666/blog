@@ -1,0 +1,6 @@
+# M5B 正式 CSP（页面 <meta http-equiv="Content-Security-Policy">，GitHub Pages 无法配置响应头）
+# 应用于：index.html、404.html、posts/*.html（126 篇）、notes/*.html（14 篇详情 + notes/index.html），共 143 页
+default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'
+
+# Service Worker offlineResponse() 兜底页独立严格策略
+default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'

@@ -316,11 +316,11 @@ function memoryBackend(store) {
       window.DraftHistory._resetForTests(memoryBackend());
       window.DraftHistory.configure({ scope: 'new', postId: '' });
 
-      doc.querySelector('button[onclick="saveHistoryVersion()"]')
+      doc.querySelector('button[data-editor-action="save-history"]')
         .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
       await wait(150);
 
-      doc.querySelector('button[onclick="toggleHistoryPanel()"]')
+      doc.querySelector('button[data-editor-action="toggle-history"]')
         .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
       await wait(150);
 

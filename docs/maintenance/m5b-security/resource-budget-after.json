@@ -1,0 +1,397 @@
+{
+  "attribution": [],
+  "attributionCategories": [
+    "功能新增",
+    "内容自然增长",
+    "重复资源",
+    "无效代码",
+    "构建方式变化",
+    "资源调度变化",
+    "人工审查"
+  ],
+  "blockers": 0,
+  "budget": {
+    "firstScreenJsBudgetBytes": 640000,
+    "firstScreenJsBytes": 586019,
+    "headroomBytes": 53981,
+    "overBudget": false
+  },
+  "findings": [],
+  "firstScreen": {
+    "cssBytes": 209251,
+    "cssRequestCount": 2,
+    "htmlBytes": 6671,
+    "jsBytes": 586019,
+    "jsRequestCount": 5,
+    "scripts": [
+      {
+        "bytes": 2568,
+        "path": "js/early-loader.js",
+        "sha256": "9fd2992a73c21117c094c09808a5da660cb527b56c32aff86206e2fb5ebd624b"
+      },
+      {
+        "bytes": 67525,
+        "path": "js/data.js",
+        "sha256": "f5b51fee965aeffaca1bef83031c7680fe3c96b1aa67ec35cb45f8938ed93355"
+      },
+      {
+        "bytes": 205,
+        "path": "js/user-posts.js",
+        "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2"
+      },
+      {
+        "bytes": 80089,
+        "path": "js/knowledge.js",
+        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
+      },
+      {
+        "bytes": 435632,
+        "path": "js/app.js",
+        "sha256": "3f22d89f4f5ef259db0bb35833aded40ee7e6ddb14ef3f3033381a2f367908e4"
+      }
+    ],
+    "styles": [
+      {
+        "bytes": 208395,
+        "path": "css/style.css",
+        "sha256": "633dc5e14e8c54e1f953b14eb2b1eccee6fef4179142c6fb4299902e2c2545e7"
+      },
+      {
+        "bytes": 856,
+        "path": "vendor/atom-one-light.min.css",
+        "sha256": "593ee2475d42ac9ae701a177a353825bd661b6249fa1ad4bad232540825e9e83"
+      }
+    ]
+  },
+  "firstScreenSwAssets": {
+    "bytes": 826464,
+    "count": 9,
+    "missing": 0
+  },
+  "graph": {
+    "file": {
+      "bytes": 630956,
+      "path": "data/content-links.json",
+      "sha256": "e5ef16fb1ed0f8b69139c4e3a47df6bf41ef7ad7e3e6f35dd3c3469eea4ec2b5"
+    },
+    "stats": {
+      "byType": {
+        "course": 45,
+        "lib": 6,
+        "material": 74,
+        "note": 14,
+        "paper": 302,
+        "post": 126,
+        "project": 6
+      },
+      "explicitEdges": 1195,
+      "invalidWikilinks": 0,
+      "isolated": 147,
+      "isolatedKeys": [
+        "course:本科课程|信号与系统",
+        "course:本科课程|信号处理导论-(EE213)",
+        "course:本科课程|大学生心理健康",
+        "course:本科课程|工程物理-(EE104-EE110)",
+        "course:本科课程|工程计算-(EE108,-C语言)",
+        "course:本科课程|数字信号处理",
+        "course:本科课程|数字系统",
+        "course:本科课程|期末考试",
+        "course:本科课程|模拟电子-(EE204)",
+        "course:本科课程|现代智能与互联机器-(EE220)",
+        "course:本科课程|电子工程基础",
+        "course:本科课程|英语",
+        "course:本科课程|计算机与通信网络",
+        "course:本科课程|计算机科学导论",
+        "course:设计课程|PS技巧",
+        "course:设计课程|PS提升课程",
+        "course:设计课程|PS精通课程",
+        "course:设计课程|广告设计",
+        "course:设计课程|网页设计",
+        "course:设计课程|网页设计-(HTML)",
+        "course:设计课程|设计笔记",
+        "course:香港大学|IDAT-7216",
+        "course:香港大学|微系统",
+        "course:香港大学|无人机系统-(UAV)",
+        "course:香港大学|机器人大使-(Robotic-Ambassador)",
+        "course:香港大学|机器人学-(国立交通大学·杨谷洋)",
+        "course:香港大学|材料科学",
+        "course:香港大学|计算机辅助产品设计-(CAPD)",
+        "course:香港大学|铁路工程",
+        "lib:codeplace",
+        "lib:math_modeling",
+        "material:lm-000001",
+        "material:lm-000002",
+        "material:lm-000003",
+        "material:lm-000004",
+        "material:lm-000005",
+        "material:lm-000006",
+        "material:lm-000007",
+        "material:lm-000008",
+        "material:lm-000009",
+        "material:lm-000010",
+        "material:lm-000011",
+        "material:lm-000012",
+        "material:lm-000013",
+        "material:lm-000014",
+        "material:lm-000015",
+        "material:lm-000016",
+        "material:lm-000017",
+        "material:lm-000018",
+        "material:lm-000019",
+        "material:lm-000020",
+        "material:lm-000021",
+        "material:lm-000022",
+        "material:lm-000023",
+        "material:lm-000024",
+        "material:lm-000025",
+        "material:lm-000026",
+        "material:lm-000027",
+        "material:lm-000028",
+        "material:lm-000029",
+        "material:lm-000030",
+        "material:lm-000031",
+        "material:lm-000032",
+        "material:lm-000033",
+        "material:lm-000034",
+        "material:lm-000035",
+        "material:lm-000036",
+        "material:lm-000037",
+        "material:lm-000038",
+        "material:lm-000039",
+        "material:lm-000040",
+        "material:lm-000041",
+        "material:lm-000042",
+        "material:lm-000043",
+        "material:lm-000044",
+        "material:lm-000045",
+        "material:lm-000046",
+        "material:lm-000047",
+        "material:lm-000048",
+        "material:lm-000049",
+        "material:lm-000050",
+        "material:lm-000051",
+        "material:lm-000052",
+        "material:lm-000053",
+        "material:lm-000054",
+        "material:lm-000055",
+        "material:lm-000056",
+        "material:lm-000057",
+        "material:lm-000058",
+        "material:lm-000059",
+        "material:lm-000060",
+        "material:lm-000061",
+        "material:lm-000062",
+        "material:lm-000063",
+        "material:lm-000064",
+        "material:lm-000065",
+        "material:lm-000066",
+        "material:lm-000067",
+        "material:lm-000068",
+        "material:lm-000069",
+        "material:lm-000070",
+        "material:lm-000071",
+        "material:lm-000072",
+        "material:lm-000073",
+        "material:lm-000074",
+        "note:capd",
+        "note:cs422",
+        "note:grcnn",
+        "note:idat7212",
+        "note:idat7215",
+        "note:idat7216",
+        "note:materials",
+        "note:mech7010",
+        "note:mems",
+        "note:nctu-robotics",
+        "note:railway",
+        "note:robotic-ambassador",
+        "note:ros-moveit",
+        "note:uav",
+        "paper:paper-13",
+        "paper:paper-16",
+        "paper:paper-17",
+        "paper:paper-18",
+        "paper:paper-25",
+        "paper:paper-26",
+        "paper:paper-27",
+        "paper:paper-28",
+        "paper:paper-29",
+        "paper:paper-30",
+        "paper:paper-39",
+        "paper:paper-4",
+        "paper:paper-40",
+        "paper:paper-45",
+        "paper:paper-49",
+        "paper:paper-5",
+        "paper:paper-50",
+        "paper:paper-53",
+        "paper:paper-55",
+        "paper:paper-60",
+        "paper:paper-61",
+        "paper:paper-62",
+        "paper:paper-64",
+        "paper:paper-68",
+        "paper:paper-72",
+        "post:shenzhen-weekend",
+        "project:defect-inspection",
+        "project:slam-agv"
+      ],
+      "nodes": 573,
+      "seriesEdges": 578,
+      "unresolved": 0
+    }
+  },
+  "optionalAssets": {
+    "bytes": 1901766,
+    "count": 31,
+    "missing": 0
+  },
+  "optionalCore": {
+    "bytes": 83204,
+    "count": 9,
+    "missing": 0
+  },
+  "requiredAssets": {
+    "bytes": 897704,
+    "count": 10,
+    "missing": 0
+  },
+  "root": "/home/user/Doubao/chats/38461360345031682/blog",
+  "searchIndex": {
+    "bytes": 1005104,
+    "path": "data/search-index.json",
+    "sha256": "4b09c8cd5bb6788a8f6d9c7638bc4c4d75884b5456ae06247318fe8bc89eba18"
+  },
+  "status": "PASS",
+  "sw": {
+    "assetDigest": {
+      "assetCount": 50,
+      "digest": "7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6",
+      "missing": [],
+      "totalBytes": 2882674
+    },
+    "baseline": {
+      "assetCount": 50,
+      "assetDigest": "7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6",
+      "cacheVersion": "2026-12-21-1",
+      "listStats": {
+        "FIRST_SCREEN_ASSETS": {
+          "bytes": 826464,
+          "count": 9,
+          "missing": 0
+        },
+        "OPTIONAL_ASSETS": {
+          "bytes": 1901766,
+          "count": 31,
+          "missing": 0
+        },
+        "OPTIONAL_CORE": {
+          "bytes": 83204,
+          "count": 9,
+          "missing": 0
+        },
+        "REQUIRED_ASSETS": {
+          "bytes": 897704,
+          "count": 10,
+          "missing": 0
+        }
+      },
+      "phase": "M4C",
+      "recordedAt": "2026-12-21",
+      "schemaVersion": 1,
+      "totalBytes": 2882674
+    },
+    "cacheVersion": "2026-12-21-1",
+    "listStats": {
+      "FIRST_SCREEN_ASSETS": {
+        "bytes": 826464,
+        "count": 9,
+        "missing": 0
+      },
+      "OPTIONAL_ASSETS": {
+        "bytes": 1901766,
+        "count": 31,
+        "missing": 0
+      },
+      "OPTIONAL_CORE": {
+        "bytes": 83204,
+        "count": 9,
+        "missing": 0
+      },
+      "REQUIRED_ASSETS": {
+        "bytes": 897704,
+        "count": 10,
+        "missing": 0
+      }
+    },
+    "lists": {
+      "FIRST_SCREEN_ASSETS": [
+        "css/style.css",
+        "css/offline.css",
+        "js/early-loader.js",
+        "js/app.js",
+        "js/knowledge.js",
+        "js/related.js",
+        "js/data.js",
+        "js/user-posts.js",
+        "js/projects.js"
+      ],
+      "OPTIONAL_ASSETS": [
+        "vendor/highlight.min.js",
+        "js/courses.js",
+        "js/course-notes.js",
+        "js/note-slugs.js",
+        "js/post-slugs.js",
+        "js/editor.js",
+        "js/papers.js",
+        "js/tech-navigation.js",
+        "js/learning-progress.js",
+        "js/robot-kinematics.js",
+        "js/robot-demo.js",
+        "js/pid-simulation.js",
+        "js/pid-demo.js",
+        "js/oee-calculation.js",
+        "js/oee-demo.js",
+        "js/spc-calculation.js",
+        "js/spc-demo.js",
+        "js/kalman-calculation.js",
+        "js/kalman-demo.js",
+        "js/path-planning.js",
+        "js/path-planning-demo.js",
+        "js/motion-profile.js",
+        "js/motion-profile-demo.js",
+        "js/agv-scheduling.js",
+        "js/agv-scheduling-demo.js",
+        "js/hand-eye-calibration.js",
+        "js/hand-eye-calibration-demo.js",
+        "js/content-links.js",
+        "js/knowledge-graph.js",
+        "js/graph-demo.js",
+        "data/content-links.json"
+      ],
+      "OPTIONAL_CORE": [
+        "",
+        "vendor/atom-one-light.min.css",
+        "manifest.json",
+        "icons/icon-192.png",
+        "js/user-posts.js",
+        "js/projects.js",
+        "js/theme-init.js",
+        "js/static-page.js",
+        "js/search-discovery.js"
+      ],
+      "REQUIRED_ASSETS": [
+        "index.html",
+        "css/style.css",
+        "css/offline.css",
+        "js/early-loader.js",
+        "js/app.js",
+        "js/knowledge.js",
+        "js/related.js",
+        "js/data.js",
+        "vendor/marked.min.js",
+        "vendor/purify.min.js"
+      ]
+    }
+  }
+}

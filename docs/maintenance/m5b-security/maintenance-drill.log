@@ -1,0 +1,5 @@
+模拟演练: delta={'posts': 12, 'papers': 30, 'graphNodes': 42, 'staticPages': 12, 'sitemap': 12} stepsOk=True auditBlockersOnlyBudget=True
+故障注入: 10/10 detected
+正式内容不变: True
+VERDICT: PASS
+EXIT=0

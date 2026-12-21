@@ -46,10 +46,10 @@ function buildVersionedSite(dir, version, mark) {
   fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace(/const CACHE_VERSION = '[^']+';/, "const CACHE_VERSION = '" + version + "';"));
   const appPath = path.join(dir, 'js', 'app.js');
   fs.writeFileSync(appPath, fs.readFileSync(appPath, 'utf8').replace(/const APP_VERSION = '[^']+';/, "const APP_VERSION = '" + version + "';"));
-  const idxPath = path.join(dir, 'index.html');
-  let html = fs.readFileSync(idxPath, 'utf8');
-  html = html.replace(/<head([^>]*)>/i, '<head$1>\n<script>window.__PAGE_BUILD__=\'' + mark + '\';</script>');
-  fs.writeFileSync(idxPath, html);
+  // M5B：页面已启用严格 CSP，版本标记写入同源外置脚本（与 index.html 的 early-loader 引用一致），
+  // 不再向文档注入内联 <script>。
+  const earlyPath = path.join(dir, 'js', 'early-loader.js');
+  fs.appendFileSync(earlyPath, "\nwindow.__PAGE_BUILD__='" + mark + "';\n");
   const markers = {
     'tech-navigation.js': '__LAZY_MARK_TECH__',
     'editor.js': '__LAZY_MARK_EDIT__',
@@ -873,6 +873,10 @@ async function setHash(page, hash, wait = 420) {
       } catch (e) { clickHomeOk = false; }
       check('D1 离线兜底页点击返回首页可打开缓存首页', clickHomeOk);
 
+      // Chromium/Playwright 在导航到 SW 503 兜底文档后可能不再对下一次文档导航应用 offline emulation；
+      // 重新设置 offline=true 以保持后续断言确实处于离线状态（不改变断言语义）。
+      await ctx.setOffline(false);
+      await ctx.setOffline(true);
       await page.goto(appBase + PREFIX + '/notes/m5a-offline-note.html', { waitUntil: 'load', timeout: 15000 }).catch(() => {});
       const noteOff = await page.evaluate(() => {
         const a = document.querySelector('a[data-offline-home]') || document.querySelector('a');
@@ -883,6 +887,8 @@ async function setHash(page, hash, wait = 420) {
         JSON.stringify(noteOff));
 
       // SPA hash 深链接离线：/blog/ 缓存外壳可直接打开 hash 路由
+      await ctx.setOffline(false);
+      await ctx.setOffline(true);
       const spa = await ctx.newPage();
       let spaOk = false;
       try {
