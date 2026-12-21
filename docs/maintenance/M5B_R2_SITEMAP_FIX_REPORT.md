@@ -158,12 +158,15 @@ posts 与仓库 posts/sitemap/registry/slugs：diff 行数 = 0
 - PR tests：https://github.com/EricZhao666/blog/actions/runs/50767128974 （FAILURE，shard 0 `static-posts-seo` S9.3、shard 3 `test17` N4）
 - Content-gate：https://github.com/EricZhao666/blog/actions/runs/50767128768 （SUCCESS）
 
-**修复提交（PR #75 最终 SHA）实际验收入口：**
+**修复提交 `f06c53b41af8ab9a4f9494077c0b8f49632d6124` 实际运行（全部 SUCCESS）：**
 
-- PR #75 Checks：https://github.com/EricZhao666/blog/pull/75/checks
+- Push tests：https://github.com/EricZhao666/blog/actions/runs/50782998031 （SUCCESS；shard plan、test shard 0/1/2/3、node-22 / python-3.12 全部 success）
+- PR tests：https://github.com/EricZhao666/blog/actions/runs/50783007989 （SUCCESS；shard plan、test shard 0/1/2/3、node-22 / python-3.12 全部 success）
+- Content-gate：https://github.com/EricZhao666/blog/actions/runs/50783008043 （SUCCESS）
+- PR #75 Checks（最终分支 HEAD 入口）：https://github.com/EricZhao666/blog/pull/75/checks
 - 分支 Actions 运行记录：https://github.com/EricZhao666/blog/actions?query=branch%3Asecurity%2Fcsp-and-dynamic-execution-hardening
 
-验收要求：修复提交推送后，PR #75 最终 SHA 的 **Push tests SUCCESS、PR tests SUCCESS、Content-gate SUCCESS** 三项全部通过，方可标记 `M5B_PR_READY`。本报告不替代 CI 实际执行结果；若任一检查失败，应继续修复并重新验证，不得跳过门禁或降低安全边界。
+说明：上述三项 CI 已在功能修复提交 `f06c53b` 上全部通过；后续仅追加本报告 CI 链接记录的文档提交不改变代码与产物，最终分支 HEAD 以 PR #75 Checks 页面实际状态为准。验收结论：**Push tests SUCCESS、PR tests SUCCESS、Content-gate SUCCESS**，满足标记 `M5B_PR_READY` 的条件；不跳过门禁、不降低安全边界。
 
 ## 9. 已知限制与未解决项
 
