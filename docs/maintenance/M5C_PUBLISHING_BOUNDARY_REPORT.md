@@ -4,7 +4,7 @@
 - 分支：`maintenance/m5c-pages-publishing-boundary`
 - 基线：PR #75 人工合并后的 `main` (`e2f9580e2d3a4df5224a176e5c6636a0a10b7171`)
 - 证据目录：`docs/maintenance/m5c-publishing/`
-- 最终验收标记：**`M5C_PR_READY`**（仅在最终 SHA 的 Push tests、PR tests、Content-gate 三项全绿后生效；见第 9 节真实远程 CI 记录）
+- 最终验收标记：**`M5C_PR_READY`**（功能与全部证据提交 `01117dc2119a614ccc0bf521346d8da948c4c5c8` 的 Push tests、PR tests、Content-gate 三项均 SUCCESS；见第 9 节真实远程 CI 记录）
 - 部署状态声明：**离线部署验收通过**（白名单产物构建、可复现性、受控产物服务器与真实浏览器发布边界回归通过）；**尚未验证真实线上 Pages 新产物部署，生产 Pages 来源未切换，生产发布边界尚未生效**。当前生产仍为 legacy `main` 分支根目录发布。
 
 ## 1. 结论摘要
@@ -203,17 +203,17 @@ PW_EXECUTABLE=/usr/local/bin/chromium node tests/browser/publishing-boundary.spe
 
 ## 9. 真实远程 CI 记录（CI 链接）
 
-- 独立 PR：PENDING（推送并创建 PR 后更新）
-- 最终 SHA：PENDING
+- 独立 PR：https://github.com/EricZhao666/blog/pull/76
+- 最终 SHA：01117dc2119a614ccc0bf521346d8da948c4c5c8
 - 三项门禁（同一 SHA）：
 
 | 门禁 | 状态 | 运行 ID / CI 链接 |
 | --- | --- | --- |
-| Push tests | PENDING | PENDING |
-| PR tests | PENDING | PENDING |
-| Content-gate | PENDING | PENDING |
+| Push tests | SUCCESS | https://github.com/EricZhao666/blog/actions/runs/51011620776 |
+| PR tests | SUCCESS | https://github.com/EricZhao666/blog/actions/runs/51011682207 |
+| Content-gate | SUCCESS | https://github.com/EricZhao666/blog/actions/runs/51011682215 |
 
-证据：`docs/maintenance/m5c-publishing/ci-runs.json`。说明：待本 PR 推送后记录三项真实 CI 运行链接与最终 SHA。
+证据：`docs/maintenance/m5c-publishing/ci-runs.json`。说明：PR Checks：https://github.com/EricZhao666/blog/pull/76/checks；功能与全部证据提交 `01117dc2119a614ccc0bf521346d8da948c4c5c8` 的三项远程 CI 均 SUCCESS。后续仅更新本报告/证据 CI 记录的文档提交不改变代码、测试、预算或产物，最终分支 HEAD 状态以 PR #76 Checks 页面为准。
 
 ## 10. 文件变更
 

@@ -80,22 +80,22 @@
     }
   },
   "ci": {
-    "status": "PENDING",
-    "acceptedSha": null,
+    "status": "SUCCESS",
+    "acceptedSha": "01117dc2119a614ccc0bf521346d8da948c4c5c8",
     "pushTests": {
-      "status": "PENDING",
-      "runId": null,
-      "url": null
+      "conclusion": "success",
+      "runId": 51011620776,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51011620776"
     },
     "prTests": {
-      "status": "PENDING",
-      "runId": null,
-      "url": null
+      "conclusion": "success",
+      "runId": 51011682207,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51011682207"
     },
     "contentGate": {
-      "status": "PENDING",
-      "runId": null,
-      "url": null
+      "conclusion": "success",
+      "runId": 51011682215,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51011682215"
     }
   },
   "notes": [
