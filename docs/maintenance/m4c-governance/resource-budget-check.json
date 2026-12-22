@@ -12,8 +12,8 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 586019,
-    "headroomBytes": 53981,
+    "firstScreenJsBytes": 591232,
+    "headroomBytes": 48768,
     "overBudget": false
   },
   "findings": [],
@@ -21,7 +21,7 @@
     "cssBytes": 209251,
     "cssRequestCount": 2,
     "htmlBytes": 6671,
-    "jsBytes": 586019,
+    "jsBytes": 591232,
     "jsRequestCount": 5,
     "scripts": [
       {
@@ -45,9 +45,9 @@
         "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
       },
       {
-        "bytes": 435632,
+        "bytes": 440845,
         "path": "js/app.js",
-        "sha256": "3f22d89f4f5ef259db0bb35833aded40ee7e6ddb14ef3f3033381a2f367908e4"
+        "sha256": "7a5a6272fadc11ef94291ba3a0ac0725abed378b75b8a28605b2f44f98ba712b"
       }
     ],
     "styles": [
@@ -64,7 +64,7 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 826464,
+    "bytes": 831677,
     "count": 9,
     "missing": 0
   },
@@ -252,7 +252,7 @@
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 897704,
+    "bytes": 902917,
     "count": 10,
     "missing": 0
   },
@@ -266,17 +266,17 @@
   "sw": {
     "assetDigest": {
       "assetCount": 50,
-      "digest": "7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6",
+      "digest": "6ed9b0d4376b10bdb75945be78f9c68eb333c8f0089238f2c96335e44cf08711",
       "missing": [],
-      "totalBytes": 2882674
+      "totalBytes": 2887887
     },
     "baseline": {
       "assetCount": 50,
-      "assetDigest": "7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6",
-      "cacheVersion": "2026-12-21-1",
+      "assetDigest": "6ed9b0d4376b10bdb75945be78f9c68eb333c8f0089238f2c96335e44cf08711",
+      "cacheVersion": "2026-12-22-1",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 826464,
+          "bytes": 831677,
           "count": 9,
           "missing": 0
         },
@@ -291,20 +291,20 @@
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 897704,
+          "bytes": 902917,
           "count": 10,
           "missing": 0
         }
       },
       "phase": "M4C",
-      "recordedAt": "2026-12-21",
+      "recordedAt": "2026-12-22",
       "schemaVersion": 1,
-      "totalBytes": 2882674
+      "totalBytes": 2887887
     },
-    "cacheVersion": "2026-12-21-1",
+    "cacheVersion": "2026-12-22-1",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 826464,
+        "bytes": 831677,
         "count": 9,
         "missing": 0
       },
@@ -319,7 +319,7 @@
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 897704,
+        "bytes": 902917,
         "count": 10,
         "missing": 0
       }

@@ -1,0 +1,71 @@
+{
+  "ci": {
+    "status": "PENDING_PUSH"
+  },
+  "distinctLocalSuitesPassed": 115,
+  "localShards": [
+    {
+      "note": "static-posts-seo 达到本机 600s 单套件超时上限；单独运行 static-posts-seo 60/60 PASS（1058.75s，宿主 CPU 争用导致慢于 CI 预算），见 static-posts-seo.log",
+      "passed": 28,
+      "shard": 0,
+      "total": 29,
+      "wallSeconds": 1360.843125045
+    },
+    {
+      "passed": 29,
+      "shard": 1,
+      "total": 29,
+      "verdict": "PASS",
+      "wallSeconds": 850.9121499030007
+    },
+    {
+      "note": "audit 首轮因本机访问外部 https://giscus.app/client.js 瞬时失败未输出“未发现问题”；单独重试 node tests/audit.js 输出“未发现问题”退出 0，见 audit-retry.log",
+      "passed": 27,
+      "shard": 2,
+      "total": 28,
+      "wallSeconds": 798.7967423909995
+    },
+    {
+      "passed": 29,
+      "shard": 3,
+      "total": 29,
+      "verdict": "PASS",
+      "wallSeconds": 891.7682907830003
+    }
+  ],
+  "newSuite": {
+    "checks": 41,
+    "name": "version-handoff",
+    "passed": 41,
+    "shard": 3
+  },
+  "phase": "M5B-R3",
+  "planDigest": "42dcdfc6c7219e89917504b299ef724066c90f53c72946ddd6476c5d3ded7e54",
+  "registrySuites": 115,
+  "shardCount": 4,
+  "staticChecks": {
+    "contentAudit": "PASS (areas=10 blockers=0 warnings=113 manualReviews=4)",
+    "readmeStats": "PASS (5/5)",
+    "resourceBudget": "PASS (firstScreenJs=591232/640000 headroom=48768 assetDigest=6ed9b0d4376b10bd)",
+    "searchCompare": "identicalAllRows=true noUnexplainedRegress=true (5 pairs)",
+    "sitemapOrderIdempotency": "PASS sha256=117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc"
+  },
+  "status": "LOCAL_ALL_115_SUITES_PASS_WITH_ENV_NOTES",
+  "targeted": {
+    "csp-security": {
+      "log": "docs/maintenance/m5b-r3/csp-security.log",
+      "ok": 49,
+      "total": 49
+    },
+    "runtime-reliability": {
+      "log": "docs/maintenance/m5b-r3/runtime-reliability.log",
+      "ok": 64,
+      "total": 64
+    },
+    "version-handoff": {
+      "log": "docs/maintenance/m5b-r3/version-handoff.log",
+      "ok": 41,
+      "total": 41
+    }
+  }
+}

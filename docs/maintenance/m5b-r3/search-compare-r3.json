@@ -1,0 +1,66 @@
+{
+  "comparedTo": "M5B R2 evidence (identical to Content-R9)",
+  "noUnexplainedRegress": true,
+  "pairs": [
+    {
+      "baseline": "docs/maintenance/m5b-security/search-eval-58-m5b.json",
+      "baselineRows": 58,
+      "changedRows": [],
+      "current": "docs/maintenance/m5b-r3/search-eval-58-r3.json",
+      "identicalAllRows": true,
+      "identicalExceptMeta": true,
+      "pair": "eval-58",
+      "rows": 58,
+      "sameOverall": true,
+      "sameRecallNoResult": true
+    },
+    {
+      "baseline": "docs/maintenance/m5b-security/search-eval-r7-m5b.json",
+      "baselineRows": 12,
+      "changedRows": [],
+      "current": "docs/maintenance/m5b-r3/search-eval-r7-r3.json",
+      "identicalAllRows": true,
+      "identicalExceptMeta": true,
+      "pair": "eval-r7",
+      "rows": 12,
+      "sameOverall": true,
+      "sameRecallNoResult": true
+    },
+    {
+      "baseline": "docs/maintenance/m5b-security/search-eval-r8-m5b.json",
+      "baselineRows": 12,
+      "changedRows": [],
+      "current": "docs/maintenance/m5b-r3/search-eval-r8-r3.json",
+      "identicalAllRows": true,
+      "identicalExceptMeta": true,
+      "pair": "eval-r8",
+      "rows": 12,
+      "sameOverall": true,
+      "sameRecallNoResult": true
+    },
+    {
+      "baseline": "docs/maintenance/m5b-security/search-eval-r9-m5b.json",
+      "baselineRows": 12,
+      "changedRows": [],
+      "current": "docs/maintenance/m5b-r3/search-eval-r9-r3.json",
+      "identicalAllRows": true,
+      "identicalExceptMeta": true,
+      "pair": "eval-r9",
+      "rows": 12,
+      "sameOverall": true,
+      "sameRecallNoResult": true
+    },
+    {
+      "baseline": "docs/maintenance/m5b-security/search-dom-58-m5b.json",
+      "baselineRows": 58,
+      "changedRows": [],
+      "current": "docs/maintenance/m5b-r3/search-dom-58-r3.json",
+      "identicalAllRows": true,
+      "identicalExceptMeta": true,
+      "pair": "dom-58",
+      "rows": 58,
+      "sameOverall": true,
+      "sameRecallNoResult": true
+    }
+  ]
+}

@@ -7,8 +7,60 @@
 // ============================================
 // M5A：页面运行版本，必须与 sw.js 的 CACHE_VERSION 一致（治理测试守护）。
 // 旧页面通过它向 SW 声明自己的版本，避免跨版本混用延迟加载资源。
-const APP_VERSION = '2026-12-21-1';
+const APP_VERSION = '2026-12-22-1';
 window.__APP_VERSION__ = APP_VERSION;
+
+// M5B-R3：等待中的新版 SW 首次激活必须避开页面初始加载中的在途请求。
+// Chromium 在旧 SW 仍有 fetch 事件且随后立刻有新事件排队时，可能丢失 waiting worker
+// 的 skipWaiting 激活机会（首次手动刷新后长期停在 waiting）。发送 SKIP_WAITING 前
+// 等待页面 load、跟踪到的同源请求全部落定并保持一小段静默窗口。
+var _blogNetActive = 0;
+var _blogNetQuietTimer = 0;
+var _blogNetQuietWaiters = [];
+function blogNetStart() {
+  _blogNetActive++;
+  if (_blogNetQuietTimer) { clearTimeout(_blogNetQuietTimer); _blogNetQuietTimer = 0; }
+  var ended = false;
+  return function () {
+    if (ended) return;
+    ended = true;
+    _blogNetActive = Math.max(0, _blogNetActive - 1);
+    if (_blogNetActive === 0 && _blogNetQuietWaiters.length) scheduleBlogNetQuiet();
+  };
+}
+function scheduleBlogNetQuiet() {
+  if (_blogNetQuietTimer) return;
+  _blogNetQuietTimer = setTimeout(function () {
+    _blogNetQuietTimer = 0;
+    if (_blogNetActive !== 0) return;
+    var list = _blogNetQuietWaiters.splice(0);
+    for (var i = 0; i < list.length; i++) {
+      try { list[i](); } catch (err) {}
+    }
+  }, 350);
+}
+function whenBlogNetworkQuiet(callback) {
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', function () { whenBlogNetworkQuiet(callback); }, { once: true });
+    return;
+  }
+  _blogNetQuietWaiters.push(callback);
+  if (_blogNetActive === 0) scheduleBlogNetQuiet();
+}
+function trackedFetch(url, opts) {
+  var end = blogNetStart();
+  var p;
+  try { p = fetch(url, opts); } catch (err) { end(); throw err; }
+  return Promise.resolve(p).then(function (resp) { end(); return resp; }, function (err) { end(); throw err; });
+}
+(function trackEarlyScripts() {
+  var early = window.__m4b1EarlyScripts;
+  if (!early) return;
+  Object.keys(early).forEach(function (src) {
+    var end = blogNetStart();
+    Promise.resolve(early[src]).then(end, end);
+  });
+})();
 
 // M5A-2：统一安全路由解码入口。非法百分号编码/UTF-8 不得抛出未捕获异常；
 // 失败时返回 fallback（路由入口传 null 或 '' 进入受控的未找到/错误状态）。
@@ -872,11 +924,12 @@ function dataReady(key) {
 
 function injectScriptTag(src) {
   return new Promise(function (resolve, reject) {
+    const endNet = blogNetStart();
     const s = document.createElement('script');
     s.src = src;
     s.async = false;
-    s.onload = function () { resolve(); };
-    s.onerror = function () { reject(new Error('加载失败: ' + src)); };
+    s.onload = function () { endNet(); resolve(); };
+    s.onerror = function () { endNet(); reject(new Error('加载失败: ' + src)); };
     document.head.appendChild(s);
   });
 }
@@ -1547,11 +1600,11 @@ function probeDeploymentVersion(reason) {
   const dataUrl = 'js/data.js?m2c=' + stamp + '&probe=' + _versionProbeAttempts;
   const indexUrl = 'data/content-links.json?m2c=' + stamp + '&probe=' + _versionProbeAttempts;
   _versionProbePromise = Promise.all([
-    fetch(dataUrl, { cache: 'reload' })
+    trackedFetch(dataUrl, { cache: 'reload' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(parsePostsSource)
       .catch(function () { return null; }),
-    fetch(indexUrl, { cache: 'no-store' })
+    trackedFetch(indexUrl, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(normalizeContentLinksIndex)
       .catch(function () { return null; })
@@ -1602,7 +1655,7 @@ function refreshContentLinksIndex(original) {
   if (_contentLinksRefreshAttempted || typeof fetch !== 'function') return Promise.resolve(original);
   _contentLinksRefreshAttempted = true;
   const url = 'data/content-links.json?m2c=' + computePostFingerprint();
-  return fetch(url, { cache: 'no-store' })
+  return trackedFetch(url, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (j) {
       normalizeContentLinksIndex(j);
@@ -1673,7 +1726,7 @@ function loadContentLinksIndex() {
   if (_contentLinksIndexPromise) return _contentLinksIndexPromise;
   // 防御：无 fetch 的环境（旧浏览器 / jsdom 测试）按索引缺失降级，不抛错阻塞路由
   if (typeof fetch !== 'function') return Promise.resolve(null);
-  _contentLinksIndexPromise = fetch('data/content-links.json')
+  _contentLinksIndexPromise = trackedFetch('data/content-links.json')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (j) {
       normalizeContentLinksIndex(j);
@@ -2427,7 +2480,7 @@ function postBodyUrl(id) {
 function requestText(url) {
   const href = new URL(url, location.href).href;
   if (typeof fetch === 'function') {
-    return fetch(href, { credentials: 'same-origin' }).then(function (resp) {
+    return trackedFetch(href, { credentials: 'same-origin' }).then(function (resp) {
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       return resp.text();
     });
@@ -9762,10 +9815,20 @@ function hideAppUpdateBanner() {
 }
 
 function announceAppVersionToController() {
-  if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
-  try {
-    navigator.serviceWorker.controller.postMessage({ type: 'CLIENT_HELLO', version: APP_VERSION });
-  } catch (err) {}
+  if (!('serviceWorker' in navigator)) return;
+  const controller = navigator.serviceWorker.controller;
+  if (!controller) return;
+  // M5B-R3：只在 controller 与页面兼容时声明版本。首次手动刷新可能暂时仍由旧 SW
+  // （M5A）接管导航；向旧 SW 发送新版本 CLIENT_HELLO 会被旧 SW 判为不兼容并把
+  // 新文档记入 legacy，导致其正文/延迟资源在首刷时被 503 拒绝。新 SW claim 后
+  // controllerchange 会再次调用本函数完成握手。
+  queryControllerVersion().then(function (swVersion) {
+    if (!swVersion || !appVersionCompatible(APP_VERSION, swVersion)) return;
+    if (navigator.serviceWorker.controller !== controller) return;
+    try {
+      controller.postMessage({ type: 'CLIENT_HELLO', version: APP_VERSION });
+    } catch (err) {}
+  });
 }
 
 function queryControllerVersion() {
@@ -9784,6 +9847,61 @@ function queryControllerVersion() {
       navigator.serviceWorker.controller.postMessage({ type: 'GET_SW_VERSION' }, [channel.port2]);
     } catch (err) { finish(null); }
   });
+}
+
+// M5B-R3：若等待中的 SW 与本页面版本兼容（例如首刷在旧 SW 尚未 activate 前完成，
+// 新文档已加载但新 SW 仍处于 waiting），主动请求其 skipWaiting 完成首次接管。
+// 不兼容（未来版本）的 waiting SW 不自动激活，继续保留受控刷新提示。
+let _waitingActivationWorker = null;
+let _waitingActivationPromise = null;
+function activateCompatibleWaitingWorker(worker) {
+  if (!worker) return Promise.resolve(false);
+  if (_waitingActivationWorker === worker && _waitingActivationPromise) return _waitingActivationPromise;
+  const promise = new Promise(function (resolve) {
+    let done = false;
+    const finish = function (v) { if (done) return; done = true; clearTimeout(timer); resolve(v || null); };
+    const timer = setTimeout(function () { finish(null); }, 1200);
+    let channel;
+    try { channel = new MessageChannel(); } catch (err) { finish(null); return; }
+    channel.port1.onmessage = function (ev) {
+      const data = ev.data || {};
+      if (data.type === 'APP_VERSION') finish(typeof data.version === 'string' ? data.version : null);
+    };
+    try {
+      worker.postMessage({ type: 'GET_SW_VERSION' }, [channel.port2]);
+    } catch (err) { finish(null); }
+  }).then(function (workerVersion) {
+    if (!workerVersion || !appVersionCompatible(APP_VERSION, workerVersion)) return false;
+    return new Promise(function (resolve) {
+      whenBlogNetworkQuiet(function () {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (!reg || reg.waiting !== worker) { resolve(true); return; }
+          try {
+            worker.postMessage({ type: 'SKIP_WAITING' });
+            resolve(true);
+          } catch (err) {
+            resolve(false);
+          }
+        }).catch(function () {
+          try {
+            worker.postMessage({ type: 'SKIP_WAITING' });
+            resolve(true);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      });
+    });
+  });
+  _waitingActivationWorker = worker;
+  _waitingActivationPromise = promise;
+  promise.then(function () {}, function () {}).then(function () {
+    if (_waitingActivationPromise === promise) {
+      _waitingActivationWorker = null;
+      _waitingActivationPromise = null;
+    }
+  });
+  return promise;
 }
 
 if ('serviceWorker' in navigator) {
@@ -9835,11 +9953,17 @@ if ('serviceWorker' in navigator) {
         if (!worker || !worker.addEventListener) return;
         worker.addEventListener('statechange', function () {
           if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            showAppUpdateBanner('update-ready', null);
+            activateCompatibleWaitingWorker(worker).then(function (activated) {
+              if (!activated) showAppUpdateBanner('update-ready', null);
+            });
           }
         });
       };
-      if (reg.waiting) showAppUpdateBanner('update-ready', null);
+      if (reg.waiting) {
+        activateCompatibleWaitingWorker(reg.waiting).then(function (activated) {
+          if (!activated) showAppUpdateBanner('update-ready', null);
+        });
+      }
       if (reg.installing) watchWorker(reg.installing);
       if (reg.addEventListener) {
         reg.addEventListener('updatefound', function () { watchWorker(reg.installing); });

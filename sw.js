@@ -14,7 +14,7 @@
 //     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
 //     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-21-1';
+const CACHE_VERSION = '2026-12-22-1';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -41,6 +41,9 @@ const LEGACY_QUERY_TIMEOUT = 400;
 const VERSION_PROBE_TTL = 0;
 const _legacyClientIds = new Set();
 const _clientVersions = new Map();
+// M5B-R3：本 SW 处理过导航、正在载入新版本文档的 resultingClientId。
+// 激活分类查询可能在其 app.js 尚未完成握手前超时；这些新文档不能误判为旧客户端。
+const _freshClientIds = new Set();
 let _legacyLoaded = false;
 let _legacyLoadPromise = null;
 let _activationGate = null;
@@ -104,8 +107,12 @@ function classifyExistingClients() {
   }).then(function (rows) {
     _legacyClientIds.clear();
     rows.forEach(function (row) {
-      if (versionCompatible(row.version, CACHE_VERSION)) {
-        _clientVersions.set(row.client.id, row.version);
+      const compatible = versionCompatible(row.version, CACHE_VERSION);
+      // 正在由本 SW 载入的新文档在脚本握手前可能返回 null；按新版本处理，
+      // 避免首次刷新加载早期资源时被误判 legacy 而 503。
+      const freshUnknown = !row.version && _freshClientIds.has(row.client.id);
+      if (compatible || freshUnknown) {
+        if (row.version) _clientVersions.set(row.client.id, row.version);
       } else {
         _legacyClientIds.add(row.client.id);
       }
@@ -187,15 +194,50 @@ function guardVersionSensitive(e, url, factory) {
     return waitForActivationClassification();
   }).then(function () {
     if (!isVersionSensitivePath(url.pathname)) return factory();
-    if (e.clientId && _legacyClientIds.has(e.clientId)) {
-      notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
-      return versionMismatchResponse();
+    const clientId = e.clientId;
+    const clientVersion = clientId && _clientVersions.get(clientId);
+    // 已知兼容版本优先于 legacy 集合：CLIENT_HELLO 可能刚同步更新了 _clientVersions，
+    // 而 legacy 删除/持久化仍在异步队列中；不应对新版本窗口返回 503。
+    if (clientVersion && versionCompatible(clientVersion, CACHE_VERSION)) {
+      // 已是当前版本：解除可能残留的 legacy 标记，但继续做 server-newer 探测，
+      // 防止本 SW 尚未升级时旧页面静默拉到服务器刚发布的新版本延迟资源。
+      if (_legacyClientIds.delete(clientId)) saveLegacyClients();
+    } else if (!clientVersion && clientId && _freshClientIds.has(clientId)) {
+      // 本 SW 导航产生的新文档，即使分类查询超时也视为新版本窗口。
+      return factory();
+    } else if (clientId && _legacyClientIds.has(clientId)) {
+      // 已知版本不兼容：直接拒绝。
+      if (clientVersion) {
+        notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+        return versionMismatchResponse();
+      }
+      // 分类查询超时被标 legacy 的窗口，按需再做一次有界版本握手：
+      // 若其已运行当前版本 app.js 则解除误判；老页面/无握手页面仍拒绝。
+      return self.clients.get(clientId).then(function (client) {
+        if (!client) {
+          notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+          return versionMismatchResponse();
+        }
+        return queryClientVersion(client).then(function (version) {
+          if (version && versionCompatible(version, CACHE_VERSION)) {
+            _clientVersions.set(clientId, version);
+            if (_legacyClientIds.delete(clientId)) saveLegacyClients();
+            return factory();
+          }
+          if (version) _clientVersions.set(clientId, version);
+          notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+          return versionMismatchResponse();
+        });
+      }).catch(function () {
+        notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+        return versionMismatchResponse();
+      });
+    } else if (!clientVersion) {
+      return factory();
     }
-    const clientVersion = e.clientId && _clientVersions.get(e.clientId);
-    if (!clientVersion) return factory();
     return fetchServerVersion().then(function (serverVersion) {
       if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
-      notifyClient(e.clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+      notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
       return versionMismatchResponse();
     });
   });
@@ -208,14 +250,30 @@ self.addEventListener('message', function (e) {
     const version = typeof data.version === 'string' ? data.version : '';
     if (!id || !version) return;
     _clientVersions.set(id, version);
-    loadLegacyClients().then(function () {
-      if (versionCompatible(version, CACHE_VERSION)) {
-        if (_legacyClientIds.delete(id)) return saveLegacyClients();
-      } else if (!_legacyClientIds.has(id)) {
-        _legacyClientIds.add(id);
-        return saveLegacyClients();
+    const compatible = versionCompatible(version, CACHE_VERSION);
+    if (compatible) {
+      _freshClientIds.delete(id);
+      // 兼容握手立即在内存解除 legacy，避免删除持久化尚未完成时被并发请求误读。
+      if (_legacyLoaded) {
+        if (_legacyClientIds.delete(id)) saveLegacyClients();
+      } else {
+        loadLegacyClients().then(function () {
+          if (_legacyClientIds.delete(id)) return saveLegacyClients();
+        }).catch(function () {});
       }
-    }).catch(function () {});
+    } else if (_legacyLoaded) {
+      if (!_legacyClientIds.has(id)) {
+        _legacyClientIds.add(id);
+        saveLegacyClients();
+      }
+    } else {
+      loadLegacyClients().then(function () {
+        if (!_legacyClientIds.has(id)) {
+          _legacyClientIds.add(id);
+          return saveLegacyClients();
+        }
+      }).catch(function () {});
+    }
   } else if (data.type === 'GET_SW_VERSION' && e.ports && e.ports[0]) {
     e.ports[0].postMessage({ type: 'APP_VERSION', version: CACHE_VERSION });
   } else if (data.type === 'SKIP_WAITING') {
@@ -798,14 +856,18 @@ self.addEventListener('fetch', function (e) {
   if (req.mode === 'navigate') {
     // 预取交给 waitUntil 跟踪：SW 被终止前浏览器会等它完成
     try { e.waitUntil(warmOptionalAssets()); } catch (err) { /* 老浏览器忽略 */ }
-    // 导航会载入新版本文档：先解除该窗口的旧客户端隔离，再按既有策略响应。
+    // 导航会载入新版本文档：只清理 resultingClientId（新文档身份）可能遗留的旧状态，
+    // 不提前解除 e.clientId（旧页面）的 legacy 隔离。旧页面在导航提交前若仍有并发
+    // 延迟请求，必须继续被 503 拒绝，直到新文档真正接管。
     const navWork = loadLegacyClients().then(function () {
       let changed = false;
-      [e.clientId, e.resultingClientId].forEach(function (id) {
-        if (!id) return;
-        _clientVersions.delete(id);
-        if (_legacyClientIds.delete(id)) changed = true;
-      });
+      const incomingId = e.resultingClientId;
+      if (incomingId) {
+        if (_freshClientIds.size > 200) _freshClientIds.clear();
+        _freshClientIds.add(incomingId);
+        _clientVersions.delete(incomingId);
+        if (_legacyClientIds.delete(incomingId)) changed = true;
+      }
       return changed ? saveLegacyClients() : null;
     }).then(function () {
       if (isAppShell(url.pathname)) {
