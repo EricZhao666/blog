@@ -1,0 +1,6 @@
+M5B-R3 sitemap order/idempotency (--now 2026-10-22)
+order1 notes->posts: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+order1 repeat notes->posts: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+order2 posts->notes: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+repository sitemap.xml: identical to both rebuilt outputs
+SITEMAP_ORDER_IDEMPOTENT_OK
