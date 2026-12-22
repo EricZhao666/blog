@@ -55,4 +55,14 @@ V1 由实际 M5A 提交 `b65c962ff111f59ec42c7ba28b56e776657d773e` 经 `git arch
 
 ## 8. CI 链接与验收
 
-本轮最终提交待推送；完成后记录实际 Push tests / PR tests / Content-gate 链接。验收标记：`M5B_R3_ACCEPTED`（须三项最终 CI 全部 SUCCESS）。
+功能与全部证据提交 `4728f5cd889e347daa6b135460bb3f7ad75f665e` 的远程 CI 全部 **SUCCESS**：
+
+- Push tests：https://github.com/EricZhao666/blog/actions/runs/50968858362 （SUCCESS；四分片 shard 0/1/2/3 与 `node-22 / python-3.12` 全通过）
+- PR tests：https://github.com/EricZhao666/blog/actions/runs/50968869363 （SUCCESS；四分片 shard 0/1/2/3 与 `node-22 / python-3.12` 全通过）
+- Content-gate：https://github.com/EricZhao666/blog/actions/runs/50968869333 （SUCCESS）
+- PR #75 Checks：https://github.com/EricZhao666/blog/pull/75/checks
+- 分支 Actions 记录：https://github.com/EricZhao666/blog/actions?query=branch%3Asecurity%2Fcsp-and-dynamic-execution-hardening
+
+说明：首个提交 `bd0dfba` 的 PR tests 曾失败于 shard 0 的治理测试 L3——`docs/maintenance/m5b-r3/` 下三份 `*.log` 被全局 `.gitignore` 忽略而未进入提交；提交 `4728f5c` 仅强制纳入证据日志及记录文件，随后上述最终代码/证据 SHA 的三项 CI 全部通过。后续若存在仅更新本报告 CI 链接的文档提交，不改变代码、测试、预算或产物，最终分支 HEAD 状态以 PR #75 Checks 页面为准。
+
+验收结论：**首次手动刷新恢复与旧页版本隔离同时成立**；115 套正式测试（含新增 `version-handoff` 41/41、M5A `runtime-reliability` 64/64、M5B `csp-security` 49/49）、内容审计 0 BLOCKER、搜索零退步、资源预算 ≤640,000 B 与 SW 版本/摘要一致均已验证。满足标记 **`M5B_R3_ACCEPTED`**。不自动合并、不直推 `main`、不改变 Pages 发布方式。

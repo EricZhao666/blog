@@ -1,8 +1,25 @@
 {
   "ci": {
-    "status": "PENDING_PUSH"
+    "acceptedSha": "4728f5cd889e347daa6b135460bb3f7ad75f665e",
+    "contentGate": {
+      "conclusion": "success",
+      "runId": 50968869333,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/50968869333"
+    },
+    "prTests": {
+      "conclusion": "success",
+      "runId": 50968869363,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/50968869363"
+    },
+    "pushTests": {
+      "conclusion": "success",
+      "runId": 50968858362,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/50968858362"
+    },
+    "status": "SUCCESS"
   },
   "distinctLocalSuitesPassed": 115,
+  "finalCodeSha": "4728f5cd889e347daa6b135460bb3f7ad75f665e",
   "localShards": [
     {
       "note": "static-posts-seo 达到本机 600s 单套件超时上限；单独运行 static-posts-seo 60/60 PASS（1058.75s，宿主 CPU 争用导致慢于 CI 预算），见 static-posts-seo.log",
@@ -50,7 +67,7 @@
     "searchCompare": "identicalAllRows=true noUnexplainedRegress=true (5 pairs)",
     "sitemapOrderIdempotency": "PASS sha256=117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc"
   },
-  "status": "LOCAL_ALL_115_SUITES_PASS_WITH_ENV_NOTES",
+  "status": "ACCEPTED",
   "targeted": {
     "csp-security": {
       "log": "docs/maintenance/m5b-r3/csp-security.log",
