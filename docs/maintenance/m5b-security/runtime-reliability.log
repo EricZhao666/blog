@@ -1,0 +1,163 @@
+== 运行器 ==
+  分组: full；套件: 1；workers: 1（请求）
+== 环境 ==
+  playwright 已就绪（浏览器通道: chrome）
+
+== 语法检查 ==
+  js/404.js                    OK
+  js/agv-scheduling-demo.js    OK
+  js/agv-scheduling.js         OK
+  js/app.js                    OK
+  js/codefiles.js              OK
+  js/content-links.js          OK
+  js/course-notes.js           OK
+  js/courses.js                OK
+  js/data.js                   OK
+  js/early-loader.js           OK
+  js/editor.js                 OK
+  js/graph-demo.js             OK
+  js/hand-eye-calibration-demo.js OK
+  js/hand-eye-calibration.js   OK
+  js/kalman-calculation.js     OK
+  js/kalman-demo.js            OK
+  js/knowledge-graph.js        OK
+  js/knowledge.js              OK
+  js/learning-progress.js      OK
+  js/learning-stats.js         OK
+  js/motion-profile-demo.js    OK
+  js/motion-profile.js         OK
+  js/note-slugs.js             OK
+  js/oee-calculation.js        OK
+  js/oee-demo.js               OK
+  js/papers.js                 OK
+  js/path-planning-demo.js     OK
+  js/path-planning.js          OK
+  js/pid-demo.js               OK
+  js/pid-simulation.js         OK
+  js/post-slugs.js             OK
+  js/projects.js               OK
+  js/related.js                OK
+  js/robot-demo.js             OK
+  js/robot-kinematics.js       OK
+  js/search-discovery.js       OK
+  js/spc-calculation.js        OK
+  js/spc-demo.js               OK
+  js/static-page.js            OK
+  js/tech-navigation.js        OK
+  js/theme-init.js             OK
+  js/user-posts.js             OK
+  gen_notes_pages.js           OK
+  gen_post_pages.js            OK
+  sw.js                        OK
+  tests/audit.js               OK
+  tests/test10.js              OK
+  tests/test11.js              OK
+  tests/test14.js              OK
+  tests/test16.js              OK
+  tests/test18.js              OK
+  tests/test20_publish_search.js OK
+  tests/test24_publish_queue.js OK
+  tests/test32_editor_export.js OK
+  tests/test35_editor_update.js OK
+  tests/test36_editor_toolbar.js OK
+  tests/test37_editor_images.js OK
+  tests/test38_draft_history.js OK
+  tests/test39_search_ranking.js OK
+  tests/test40_search_sources.js OK
+  tests/test41_search_filters.js OK
+  tests/test42_search_history.js OK
+  tests/test43_reading_tools.js OK
+  tests/test44_image_lightbox.js OK
+  tests/test46_inline_handlers.js OK
+  tests/test51_knowledge_store.js OK
+  tests/test52_related_content.js OK
+  tests/test53_knowledge_management.js OK
+  tests/test54_learning_stats.js OK
+  tests/test55_personalized_home.js OK
+  tests/test56_robot_kinematics.js OK
+  tests/test57_pid_control.js  OK
+  tests/test58_oee_math.js     OK
+  tests/test59_content_links.js OK
+  tests/test6.js               OK
+  tests/test60_knowledge_graph.js OK
+  tests/test61_spc_math.js     OK
+  tests/test62_kalman_math.js  OK
+  tests/test63_path_planning_math.js OK
+  tests/test64_motion_profile_math.js OK
+  tests/test65_agv_scheduling_math.js OK
+  tests/test66_hand_eye_calibration_math.js OK
+  tests/test7.js               OK
+  tests/test8.js               OK
+  tests/test9.js               OK
+  scripts/add_descriptions.js  OK
+  scripts/csp_report_only_audit.js OK
+  scripts/eval_graph.js        OK
+  scripts/eval_related.js      OK
+  scripts/sitemap.js           OK
+  gen_feed.py                  OK
+  scan_codefiles.py            OK
+  tests/test12.py              OK
+  tests/test13.py              OK
+  tests/test15.py              OK
+  tests/test17.py              OK
+  tests/test19_data_lifecycle.py OK
+  tests/test21_papers_id_registry.py OK
+  tests/test22_registry_consistency.py OK
+  tests/test23_content_build.py OK
+  tests/test25_release_pipeline.py OK
+  tests/test26_queue_processor.py OK
+  tests/test27_content_workflow.py OK
+  tests/test28_candidate_state.py OK
+  tests/test29_workflow_activation.py OK
+  tests/test30_workflow_gating.py OK
+  tests/test31_gate_contract.py OK
+  tests/test33_import_post.py  OK
+  tests/test34_post_update.py  OK
+  tests/test45_image_assets.py OK
+  tests/test47_runner_infrastructure.py OK
+  tests/test48_port_isolation.py OK
+  tests/test49_content_build_lock.py OK
+  tests/test50_parallel_scheduler.py OK
+  tests/test67_ci_shard_gate.py OK
+  tests/test68_maintenance_governance.py OK
+  scripts/build_content.py     OK
+  scripts/candidate_pr.py      OK
+  scripts/check_images.py      OK
+  scripts/check_readme_stats.py OK
+  scripts/check_static_posts.py OK
+  scripts/ci_shard_gate.py     OK
+  scripts/ci_shard_plan.py     OK
+  scripts/content_audit.py     OK
+  scripts/content_growth_drill.py OK
+  scripts/content_links.py     OK
+  scripts/content_state.py     OK
+  scripts/gate_scope.py        OK
+  scripts/import_post.py       OK
+  scripts/maintenance_drill.py OK
+  scripts/papers_id_registry.py OK
+  scripts/perf_baseline.py     OK
+  scripts/process_content_queue.py OK
+  scripts/public_papers.py     OK
+  scripts/release_candidate.py OK
+  scripts/resource_budget.py   OK
+  scripts/run_tests.py         OK
+  scripts/scan_courses.py      OK
+  scripts/scan_papers.py       OK
+  scripts/split_posts.py       OK
+
+== 测试 == 共 1 套
+  [1/1] runtime-reliability (browser) 开始 15:56:41
+[heartbeat] runtime-reliability 仍在运行 30s
+[heartbeat] runtime-reliability 仍在运行 60s
+  [1/1] runtime-reliability PASS    69.9s (64/64)  剩余 0  M5A：真实 Chromium 下 SW 双版本/延迟加载隔离、草稿保留、更新失败离线恢复、安全路由解码、外链协议、离线首页路径与回归
+
+== 汇总 ==
+  PASS 1 / FAIL 0 / SKIP 0 / BLOCKED 0
+  结论: PASS
+  总耗时: 114.0s（环境 0.5s / 语法 43.7s）
+  测试阶段 wall: 69.9s；套件累计: 69.9s；并行重叠: 0.0s
+  workers: 请求 1 / 实际峰值 1；并行配对: 无
+  分类耗时: browser 69.9s
+  Top 5 最慢: runtime-reliability 69.9s
+  报告: ../../../../../../tmp/runtime-report.md
+  JSON: ../../../../../../tmp/runtime.json

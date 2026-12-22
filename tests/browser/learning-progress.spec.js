@@ -1282,7 +1282,7 @@ function resumeTargetMatches(res, progress) {
 
     const swText = read('sw.js');
     check('D4.3 SW 版本递增并预热学习进度模块',
-      /const CACHE_VERSION = '2026-12-18-2'/.test(swText) && swText.indexOf("'./js/learning-progress.js'") !== -1);
+      /const CACHE_VERSION = '2026-12-22-1'/.test(swText) && swText.indexOf("'./js/learning-progress.js'") !== -1);
     check('D4.4 按需加载与客户端交互全程无未捕获异常',
       s17.errors.length === 0, s17.errors.join(';'));
     await s17.ctx.close();

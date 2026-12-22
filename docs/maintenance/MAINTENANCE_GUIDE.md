@@ -1,6 +1,6 @@
-# 长期维护指南（统一入口，M5A 运行可靠性加固更新）
+# 长期维护指南（统一入口，M5B 前端 CSP 安全加固更新）
 
-> **适用范围**：本指南是 Eric's Notebook（M4C 长期维护治理、M4CR 首屏增长解耦、Content-R9 内容扩展与 M5A 运行可靠性/Service Worker 版本一致性/路由安全加固后）的长期维护统一入口。
+> **适用范围**：本指南是 Eric's Notebook（M4C 长期维护治理、M4CR 首屏增长解耦、Content-R9 内容扩展、M5A 运行可靠性/Service Worker 版本一致性/路由安全加固与 M5B 前端动态执行消除/严格 CSP 安全加固后）的长期维护统一入口。
 > 文中“当前有效契约”描述仓库**现在**必须遵守的规则；“历史阶段记录”只用于追溯，不得把历史数字当作当前门禁。
 > 历史报告、原始证据与测试结果全部保留，不因本指南而删除。
 
@@ -10,13 +10,13 @@
 
 | 类型 | 以什么为准 | 说明 |
 | --- | --- | --- |
-| 当前内容基线（2026-12-18 Content-R9 内容规模，M5A 未改内容） | 126 篇文章、302 篇论文、74 份学习资料、45 门课程、14 篇笔记、573 个图谱节点、126 个静态文章页、143 条 sitemap、58 条冻结搜索评测 + 12 条 R7 领域评测 + 12 条 R8 领域评测 + 12 条 R9 领域评测 | 机器可读证据：`docs/content/robotics-r9/baseline.json`；README 统计由 `python scripts/check_readme_stats.py --check` 对照实时内容审计校验；M5A 当前 SW/预算基线见 `docs/maintenance/m4c-governance/sw-baseline.json`、`resource-baseline.json`；M4C 历史快照保留在 `m4c-governance/baseline.json`，M4CR/Content-R7/Content-R8 快照保留在各自目录 |
-| 测试套件 | `scripts/run_tests.py` 的 `TESTS` 注册表（当前 **113 套**；M5A 新增第 113 套正式套件 `runtime-reliability`，Content-R9 时为 112 套） | 以 `python scripts/ci_shard_plan.py --mode parallel --shards 4` 输出为准；四分片机制保持不变，`runtime-reliability` 进入 shard-1 |
-| 首屏 JS 预算 | **640,000 B 硬门禁**；M5A 当前 **576,625 B**，剩余 **63,375 B**（M5A 功能新增 `js/app.js` +9,429 B；Content-R9 历史基线 567,196 B / 余量 72,804 B，R9 较 R8 +7,330 B；预算未调整） | 门禁：`tests/browser/initial-load-performance.spec.js`；结构化记录：`docs/maintenance/M4C_RESOURCE_BUDGET.csv`；M5A 证据：`docs/maintenance/m5a-reliability/resource-budget-after.json` |
-| SW 缓存版本 | `CACHE_VERSION=2026-12-18-2`，必须与 `js/app.js` 的 `APP_VERSION` 严格一致（M5A 因修改 `sw.js`、`js/app.js`、`css/style.css` 递增；Content-R9 历史值 `2026-12-18-1`；Content-R8 历史值 `2026-12-17-5`） | 基线：`docs/maintenance/m4c-governance/sw-baseline.json`（当前值，全资产 46 项 / 2,871,989 B / digest `ea544248e7feb29a...`）；历史 sw-baseline 保留在 M4CR/Content-R7/R8/R9 证据目录 |
+| 当前内容基线（2026-12-18 Content-R9 内容规模，M5A/M5B 未改内容） | 126 篇文章、302 篇论文、74 份学习资料、45 门课程、14 篇笔记、573 个图谱节点、126 个静态文章页、143 条 sitemap、58 条冻结搜索评测 + 12 条 R7 领域评测 + 12 条 R8 领域评测 + 12 条 R9 领域评测 | 机器可读证据：`docs/content/robotics-r9/baseline.json`；README 统计由 `python scripts/check_readme_stats.py --check` 对照实时内容审计校验；M5B 当前 SW/预算基线见 `docs/maintenance/m4c-governance/sw-baseline.json`、`resource-baseline.json`（M5B 证据副本在 `docs/maintenance/m5b-security/`）；M4C 历史快照保留在 `m4c-governance/baseline.json`，M4CR/Content-R7/Content-R8 快照保留在各自目录 |
+| 测试套件 | `scripts/run_tests.py` 的 `TESTS` 注册表（当前 **114 套**；M5B 新增第 114 套正式安全套件 `csp-security`；M5A 第 113 套 `runtime-reliability`，Content-R9 时为 112 套） | 以 `python scripts/ci_shard_plan.py --mode parallel --shards 4` 输出为准；四分片机制保持不变，`runtime-reliability` 进入 shard-1，`csp-security` 进入 shard-2 |
+| 首屏 JS 预算 | **640,000 B 硬门禁**；M5B 当前 **586,019 B**，剩余 **53,981 B**（M5B 外置 `js/early-loader.js` 2,568 B + `js/app.js` +6,826 B；M5A 历史基线 576,625 B / 余量 63,375 B；Content-R9 历史 567,196 B / 72,804 B；预算未调整） | 门禁：`tests/browser/initial-load-performance.spec.js`；结构化记录：`docs/maintenance/M4C_RESOURCE_BUDGET.csv`；M5B 证据：`docs/maintenance/m5b-security/resource-budget-after.json`；M5A 证据保留在 `docs/maintenance/m5a-reliability/resource-budget-after.json` |
+| SW 缓存版本 | `CACHE_VERSION=2026-12-21-1`，必须与 `js/app.js` 的 `APP_VERSION` 严格一致（M5B 因严格 CSP 外置资源与 SW 清单/离线页调整递增；M5A 历史值 `2026-12-18-2`；Content-R9 历史值 `2026-12-18-1`；Content-R8 历史值 `2026-12-17-5`） | 基线：`docs/maintenance/m4c-governance/sw-baseline.json`（当前值，全资产 50 项 / 2,882,674 B / digest `7dc1675f038cc3f3...`）；M5B 证据副本 `docs/maintenance/m5b-security/sw-baseline.json`；历史 sw-baseline 保留在 M5A/M4CR/Content-R7/R8/R9 证据目录 |
 | 发布流程 | 本指南第 3 节的 Content-R 14 步流程 | 辅助命令默认不 commit / 不 push / 不合并 PR / 不改 Pages |
-| 当前运行可靠性/安全契约 | 第 6、12、13、14 节：SW 立即激活 + 旧客户端隔离 + 用户受控刷新；统一 `safeDecodeURIComponent` 路由解码；统一 `safeExternalUrl` 外部链接协议白名单（仅 HTTP/HTTPS） | M5A 报告：`docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`；证据：`docs/maintenance/m5a-reliability/` |
-| 历史阶段记录 | M4A/M4B/M4C/M4CR、Content-R7/R8/R9、M5A 报告与证据、`docs/maintenance/m4b1-initial-load/`、`docs/maintenance/m4b2-runtime/`、`docs/maintenance/m4c-governance/`、`docs/maintenance/m4cr-growth/`、`docs/maintenance/m5a-reliability/`、`docs/performance/`、`docs/content/robotics-r1/`…`robotics-r9/` | 只作阶段验收与追溯证据，数字可能已过时；M5A 为当前运行可靠性契约，Content-R9 为当前内容基线 |
+| 当前运行可靠性/安全契约 | 第 6、12、13、14、16 节：SW 立即激活 + 旧客户端隔离 + 用户受控刷新；统一 `safeDecodeURIComponent` 路由解码；统一 `safeExternalUrl` 外部链接协议白名单（仅 HTTP/HTTPS）；M5B 严格 CSP（143 页统一 meta + 离线兜底独立 CSP）、无生产 eval/new Function、无内联脚本/事件/样式 | M5A 报告：`docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`；M5B 报告：`docs/maintenance/M5B_FRONTEND_SECURITY_REPORT.md`；证据：`docs/maintenance/m5a-reliability/`、`docs/maintenance/m5b-security/` |
+| 历史阶段记录 | M4A/M4B/M4C/M4CR、Content-R7/R8/R9、M5A/M5B 报告与证据、`docs/maintenance/m4b1-initial-load/`、`docs/maintenance/m4b2-runtime/`、`docs/maintenance/m4c-governance/`、`docs/maintenance/m4cr-growth/`、`docs/maintenance/m5a-reliability/`、`docs/performance/`、`docs/content/robotics-r1/`…`robotics-r9/` | 只作阶段验收与追溯证据，数字可能已过时；M5A 为当前运行可靠性契约，Content-R9 为当前内容基线 |
 
 > 特别注意：`BLOG_ARCHITECTURE_AND_MAINTENANCE.md`（写 104 套测试）与 `M2B_STATIC_POST_MAINTENANCE.md`（写 54 篇文章、`CACHE_VERSION 2026-12-04-1`）是历史快照文档，已加提示；当前契约以本指南和机器可读基线为准。
 
@@ -38,6 +38,7 @@
 | 构建脚本 | 统一派生构建、拆分、RSS、公开论文、链接图谱 | `scripts/build_content.py`、`scripts/split_posts.py`、`gen_feed.py`、`scripts/public_papers.py`、`scripts/content_links.py` |
 | 维护治理脚本 | 统一内容审计、资源预算、发布/扩展演练、性能基线、README 统计校验 | `scripts/content_audit.py`、`scripts/resource_budget.py`、`scripts/maintenance_drill.py`、`scripts/content_growth_drill.py`、`scripts/perf_baseline.py`、`scripts/check_readme_stats.py`、`tests/perf/m4cr-growth-probe.js` |
 | 运行可靠性 / 安全 | SW 生命周期与旧客户端隔离、离线 scope 兜底、统一安全路由解码、外部链接协议白名单 | `sw.js`、`js/app.js` 的 `APP_VERSION`/`safeDecodeURIComponent`/`safeExternalUrl`/更新横幅、`css/style.css`、`tests/browser/runtime-reliability.spec.js` |
+| 前端安全 / CSP | M5B：统一页面 CSP meta、外置初始化脚本、事件委托、受控 POSTS 字面量解析、CSP Report-Only 基线与真实浏览器安全专项 | `index.html`、`404.html`、`gen_post_pages.js`、`gen_notes_pages.js`、`js/early-loader.js`、`js/theme-init.js`、`js/static-page.js`、`js/404.js`、`js/app.js`、`js/editor.js`、`sw.js`、`tests/browser/csp-security.spec.js`、`scripts/csp_report_only_audit.js`、`docs/maintenance/m5b-security/` |
 | 测试与 CI | 正式注册表、四分片计划、门禁 | `scripts/run_tests.py`、`scripts/ci_shard_plan.py`、`scripts/ci_shard_gate.py`、`.github/workflows/tests.yml`、`.github/workflows/content-gate.yml` |
 
 ---
@@ -54,7 +55,7 @@
 6. **更新知识图谱与学习路线**：补正文中的 `[[post:...]]` / `[[paper:...]]` / 站内链接；更新 `js/tech-navigation.js` 的 `CORE_SERIES` / `EXTRA_SERIES` / `ROUTES` 中系列顺序、学习路线阶段 `articleIds`、论文/实验室入口；按需更新实验室关联入口（不改实验室算法）。
 7. **更新搜索相关产物**：运行 `python scripts/public_papers.py --sync` → `python scripts/build_content.py --sync` → `node gen_post_pages.js --sync`（三者顺序执行，`build_content --sync` 生成 `js/data.js` 派生块、`data/search-index.json`、`data/posts/manifest.json`、`feed.xml`、`data/content-links.json`）。
 8. **生成静态文章页、RSS 与 sitemap**：确认 `posts/<id>.html`、`data/static-post-pages.json`、`js/post-slugs.js`、`feed.xml`、`sitemap.xml` 已同步；运行 `python scripts/check_static_posts.py --check`、`node gen_post_pages.js --check`、`python gen_feed.py --check`。
-9. **检查 SW 版本及资源清单**：运行 `python scripts/resource_budget.py --check`。任何生产静态资源的路径/内容/清单变化（包括内容派生数据、`sw.js`、`js/app.js`、`css/style.css`）都必须按第 6/12 节同步递增 `sw.js` 的 `CACHE_VERSION` 和 `js/app.js` 的 `APP_VERSION`，再运行 `python scripts/resource_budget.py --record-sw-baseline`（必要时同时 `--record-resource-baseline`）重记基线。Content-R8 历史版本为 `2026-12-17-4`→`2026-12-17-5`；Content-R9 历史版本 `2026-12-18-1`；M5A 当前版本 `2026-12-18-2`。当前首屏 JS 576,625 B，余量 63,375 B（Content-R9 历史值 567,196 B / 余量 72,804 B），按每 12 篇文章约 +5,000–8,000 B 估算可持续扩展；编辑器模块（`js/editor.js`）保持按需加载，不得重新塞回首屏。
+9. **检查 SW 版本及资源清单**：运行 `python scripts/resource_budget.py --check`。任何生产静态资源的路径/内容/清单变化（包括内容派生数据、`sw.js`、`js/app.js`、`css/style.css`）都必须按第 6/12 节同步递增 `sw.js` 的 `CACHE_VERSION` 和 `js/app.js` 的 `APP_VERSION`，再运行 `python scripts/resource_budget.py --record-sw-baseline`（必要时同时 `--record-resource-baseline`）重记基线。Content-R8 历史版本为 `2026-12-17-4`→`2026-12-17-5`；Content-R9 历史版本 `2026-12-18-1`；M5A 历史版本 `2026-12-18-2`；M5B 当前版本 `2026-12-21-1`。当前首屏 JS 586,019 B，余量 53,981 B（M5A 历史 576,625 B / 余量 63,375 B；Content-R9 历史值 567,196 B / 余量 72,804 B），按每 12 篇文章约 +5,000–8,000 B 估算可持续扩展；编辑器模块（`js/editor.js`）保持按需加载，不得重新塞回首屏。
 10. **执行内容审计**：运行 `python scripts/content_audit.py --ci`，要求 `blockers=0`；查看 WARNING 与 MANUAL_REVIEW（外链可达性、主题重复、预算审批），逐项记录处理结论。
 11. **执行定向测试**：按 `docs/maintenance/M4C_TEST_MATRIX.csv` 选择模块对应套件（M4CR 内容/增长演练见第 8 节），例如：
     - 内容/构建：`python scripts/run_tests.py --only content-check static-posts-check feed-check`
@@ -127,15 +128,15 @@
 
 ## 6. SW 更新、缓存版本与版本一致性契约
 
-### 6.1 当前 SW 基线（M5A）
+### 6.1 当前 SW 基线（M5B；保留 M5A 历史值）
 
-- 权威文件：`sw.js`。`CACHE_VERSION = '2026-12-18-2'`（M5A 由 Content-R9 的 `2026-12-18-1` 递增），必须与 `js/app.js` 顶部 `APP_VERSION`（以及 `window.__APP_VERSION__`）**完全一致**；`tests/browser/runtime-reliability.spec.js` R0 校验两者一致。
-- 四个资源清单（M5A 当前值，`tests/browser/sw.spec.js` 与 `sw-consistency.spec.js` 校验）：
-  - `REQUIRED_ASSETS`：8 项 / 889,817 B（安装原子阻塞；失败时旧 SW 与旧缓存保持不变）
-  - `OPTIONAL_CORE`：7 项 / 81,683 B（有界预热，失败不阻断安装）
-  - `OPTIONAL_ASSETS`：31 项 / 1,900,489 B（含 M4CR 的 `./js/editor.js` 97,475 B、实验室脚本、内容派生按需模块）
-  - `FIRST_SCREEN_ASSETS`：7 项 / 816,404 B（分类视图，允许与 REQUIRED/OPTIONAL 重叠）
-- 全资产基线：46 项 / 2,871,989 B / digest `ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd`（`docs/maintenance/m4c-governance/sw-baseline.json`；M5A 证据副本 `docs/maintenance/m5a-reliability/sw-baseline.json`）。
+- 权威文件：`sw.js`。`CACHE_VERSION = '2026-12-21-1'`（M5B 由 M5A 的 `2026-12-18-2` 递增），必须与 `js/app.js` 顶部 `APP_VERSION`（以及 `window.__APP_VERSION__`）**完全一致**；`tests/browser/runtime-reliability.spec.js` R0 校验两者一致。
+- 四个资源清单（M5B 当前值，`tests/browser/sw.spec.js` 与 `sw-consistency.spec.js` 校验；M5A 历史：8/889,817、7/81,683、31/1,900,489、7/816,404）：
+  - `REQUIRED_ASSETS`：10 项 / 896,530 B（新增 `css/offline.css`、`js/early-loader.js`；安装原子阻塞；失败时旧 SW 与旧缓存保持不变）
+  - `OPTIONAL_CORE`：9 项 / 83,204 B（新增 `js/theme-init.js`、`js/static-page.js`；有界预热，失败不阻断安装）
+  - `OPTIONAL_ASSETS`：31 项 / 1,901,766 B（含 `js/editor.js` 98,752 B、18 个实验室脚本、内容派生按需模块）
+  - `FIRST_SCREEN_ASSETS`：9 项 / 825,290 B（分类视图，允许与 REQUIRED/OPTIONAL 重叠）
+- 全资产基线：50 项 / 2,882,674 B / digest `7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6`（`docs/maintenance/m4c-governance/sw-baseline.json`；M5B 证据副本 `docs/maintenance/m5b-security/sw-baseline.json`；M5A 历史 46 项 / 2,871,989 B / digest `ea544248...` 保留在 `docs/maintenance/m5a-reliability/sw-baseline.json`）。
 - 资源互斥约束保持：`REQUIRED_ASSETS`、`OPTIONAL_CORE`、`OPTIONAL_ASSETS` 互不重复；不得通过删减离线覆盖、实验室脚本或编辑器模块来凑体积。
 
 ### 6.2 发布与更新流程（强制）
@@ -176,6 +177,8 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 | 定向套件 | `python scripts/run_tests.py --only <name1> <name2>` | 名称来自 `scripts/run_tests.py` 的 `TESTS`（空格分隔） |
 | 治理专项 | `python scripts/run_tests.py --only maintenance-governance` | 确定性内容/治理/文档门禁 |
 | 运行可靠性专项（M5A 第 113 套） | `python scripts/run_tests.py --only runtime-reliability` | 真实浏览器双版本 SW、多标签页、延迟加载隔离、草稿/学习进度保留、离线与失败恢复、路由解码、外链协议、离线首页 scope，共 64 项断言 |
+| 前端安全 / CSP 专项（M5B 第 114 套） | `python scripts/run_tests.py --only csp-security` | 真实 Chromium 下 49 项断言：143 页 CSP meta/无内联脚本事件样式、动态执行静态扫描、Report-Only 报告链路、CSP 真实阻断、11 类 Markdown 恶意输入净化、搜索/课程/图谱/编辑器注入与离线兜底 |
+| CSP Report-Only 审计 | `node scripts/csp_report_only_audit.js --out docs/maintenance/m5b-security/csp-report-only-baseline.json` | 可控响应头服务器下发与正式策略一致的 Report-Only，遍历 13 个生产场景收集页面/服务器违规 |
 | 四分片计划（与 CI 一致） | `python scripts/ci_shard_plan.py --mode parallel --shards 4 --out plan.json` | 从 `TESTS` 注册表全量生成；新套件自动进入既有分片 |
 | 校验分片计划 | `python scripts/ci_shard_plan.py --validate plan.json --mode parallel --shards 4` | 封签身份/无遗漏/无重复/均衡 |
 | 运行单个分片 | `python scripts/ci_shard_gate.py run-shard --shard-id <0..3>` | CI 由 `tests.yml` 矩阵调用并统一汇总 |
@@ -186,7 +189,7 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 
 测试治理要点：
 
-- 当前 113 套全部进入 CI 四分片（四分片机制不变）；`runtime-reliability` 自动进入 shard-1，`maintenance-governance` 自动进入 shard-2（113 套计划摘要见 `docs/maintenance/m5a-reliability/shard-plan.json`，历史 M4C 计划摘要见 `docs/maintenance/m4c-governance/shard-audit.json`）。
+- 当前 114 套全部进入 CI 四分片（四分片机制不变）；`runtime-reliability` 进入 shard-1，`csp-security` 与 `maintenance-governance` 进入 shard-2（114 套计划摘要见 `docs/maintenance/m5b-security/shard-plan.json`，113 套历史 M5A 计划摘要见 `docs/maintenance/m5a-reliability/shard-plan.json`，历史 M4C 计划摘要见 `docs/maintenance/m4c-governance/shard-audit.json`）。
 - 模块↔功能↔风险↔套件↔分片映射见 `docs/maintenance/M4C_TEST_MATRIX.csv`。
 - **不得再次扩大 CI 分片数量**（保持 4），除非发现实际阻断问题并获得独立授权；不得删除、弱化或跳过既有正式回归。
 - `npm test` 等价于 `python scripts/run_tests.py`；`npm run test:js` / `npm run test:browser` 是落后的局部清单，不能当作完整回归入口。
@@ -213,8 +216,8 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 
 ## 9. 资源预算治理
 
-- 当前预算：首屏 JS **640,000 B**（硬门禁，`initial-load-performance` 断言 `homeInfo.jsBytes <= 640000`）；M5A 当前 **576,625 B**（`js/data.js` 67,525 + `js/user-posts.js` 205 + `js/knowledge.js` 80,089 + `js/app.js` 428,806），剩余 **63,375 B**；Content-R9 历史值 567,196 B / 余量 72,804 B 保留。首屏 CSS 208,859 B；`js/editor.js` 97,475 B 为 `/editor` 按需资源，不在首屏。
-- 统一预算表：`docs/maintenance/M4C_RESOURCE_BUDGET.csv`（已按 M5A 当前值更新：覆盖首页关键 JS/CSS、路由专属资源含 `editor.js`、搜索索引、知识图谱数据、实验室按需资源、SW 首次安装与预热资源、正式缓存体积）；结构化摘要：`docs/maintenance/m4c-governance/resource-baseline.json`、`sw-baseline.json`、`resource-budget-check.json`（均已刷新为 M5A 当前基线；M5A 证据副本 `docs/maintenance/m5a-reliability/resource-budget-after.json`、`sw-baseline.json`；M4C 旧值保存在 `docs/maintenance/m4cr-growth/before/`，M4CR/Content-R7/R8/R9 证据保留在各自目录）。
+- 当前预算：首屏 JS **640,000 B**（硬门禁，`initial-load-performance` 断言 `homeInfo.jsBytes <= 640000`）；M5B 当前 **586,019 B**（`js/early-loader.js` 2,568 + `js/data.js` 67,525 + `js/user-posts.js` 205 + `js/knowledge.js` 80,089 + `js/app.js` 435,632），剩余 **53,981 B**；M5A 历史 576,625 B / 余量 63,375 B、Content-R9 历史值 567,196 B / 余量 72,804 B 保留。首屏 CSS 209,251 B；`js/editor.js` 98,752 B 为 `/editor` 按需资源，不在首屏。
+- 统一预算表：`docs/maintenance/M4C_RESOURCE_BUDGET.csv`（已按 M5B 当前值更新：覆盖首页关键 JS/CSS、路由专属资源含 `editor.js`、搜索索引、知识图谱数据、实验室按需资源、SW 首次安装与预热资源、正式缓存体积）；结构化摘要：`docs/maintenance/m4c-governance/resource-baseline.json`、`sw-baseline.json`、`resource-budget-check.json`（均已刷新为 M5B 当前基线；M5B 证据副本 `docs/maintenance/m5b-security/resource-budget-after.json`、`sw-baseline.json`、`resource-baseline.json`；M5A 历史证据保留在 `docs/maintenance/m5a-reliability/`；M4C 旧值保存在 `docs/maintenance/m4cr-growth/before/`，M4CR/Content-R7/R8/R9 证据保留在各自目录）。
 - **归因机制**：体积变化必须归入以下类别之一并附前后证据：
   1. `功能新增`：新增脚本/模块或既有模块新增运行时能力；
   2. `内容自然增长`：新增文章/论文/学习资料导致 `data.js`/搜索索引/图谱数据增长；
@@ -229,7 +232,8 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 - **M4CR 内容增长实测**：A 90/212 → 544,319 B；B R7 102/242 → 549,611 B（+5,292）；C R8 114/272 → 554,867 B（+10,548）；D R12 162/392 → 575,891 B（+31,572）；E 300/1000 → 636,371 B（+92,052，余量 3,629 B）。五场景均 ≤ 640,000 B 且离线首页成功。**优化目标中“内容增长导致首屏 JS 增量降低≥80%”未达成**：增量仍来自 `js/data.js` 内容元数据，本阶段通过降低基线而非改变增量斜率来释放增长空间。
 - **Content-R7 内容增长实测**：新增 12 篇文章 + 30 篇论文（含 4 篇既有文章补充 R7 延伸链接与标签），`js/data.js` 44,648→52,471 B（+7,823 B，内容自然增长：12 篇元数据、标签顺序、既有文章标签/摘要更新），首屏 JS 544,319→552,142 B，剩余 87,858 B；预算仍 640,000 B。搜索索引 622,371→745,761 B，图谱 430,349→496,677 B（489 节点 / 963 显式边 / 446 系列边），均为内容自然增长。SW `CACHE_VERSION` 因生产静态资源修改递增为 `2026-12-17-3`，全资产 46 项 / 2,652,013 B。五规模 M4CR 演练结果保留于 `docs/maintenance/m4cr-growth/`，Content-R7 见 `docs/content/robotics-r7/CONTENT_R7_REPORT.md`。
 - **Content-R8 内容增长实测**：新增 12 篇设备健康评估与预测性维护文章 + 30 篇 Crossref 核验论文，`js/data.js` 52,471→60,195 B（+7,724 B，内容自然增长：12 篇元数据与新增标签），首屏 JS 552,142→559,866 B，剩余 80,134 B；预算仍 640,000 B。搜索索引 745,761→859,670 B（Content-R8-R 案例正文修订后 869,358 B，+9,688 B），图谱 496,677→559,830 B（531 节点 / 1,079 显式边 / 512 系列边 / 147 孤立节点），均为内容自然增长。SW `CACHE_VERSION` R8 递增为 `2026-12-17-4`，R8-R 因 `readingMinutes` 元数据修正递增为 `2026-12-17-5`，全资产 46 项 / 2,747,904 B，digest `bda995469015d7b44c27c16a169f6bafad54c4635d88c4b15fc4db4944b6a39c`。隔离演练的合成增量（12 文章 + 30 论文，首屏 JS +5,328 B 至 565,194 B）单独记录于 `docs/content/robotics-r8/evidence/maintenance-drill.json`，不与正式内容增长混用。报告见 `docs/content/robotics-r8/CONTENT_R8_REPORT.md`；R8-R 综合案例故障标签与检测延迟口径修复见 `docs/content/robotics-r8/CONTENT_R8R_REPAIR_REPORT.md` 与 `docs/content/robotics-r8/evidence/case-repair-before-after.json`。
-- **M5A 运行可靠性加固实测**：未新增正式文章/论文，`js/data.js` 等首屏内容数据不变；`js/app.js` 因 SW 生命周期版本握手、旧客户端隔离、受控刷新横幅、统一路由安全解码与外部链接协议校验增加 **+9,429 B**（419,377→428,806 B，归因：功能新增），`css/style.css` 因更新横幅与降级链接样式增加 **+1,505 B**（206,498→208,003 B，归因：功能新增），首屏 JS 567,196→**576,625 B**（剩余 **63,375 B**，预算仍 640,000 B）。`js/editor.js` 97,475 B 保持按需加载不变；搜索索引 1,005,104 B、图谱 630,956 B（573 节点）不变。SW `CACHE_VERSION` 由 `2026-12-18-1` 递增为 `2026-12-18-2`，`APP_VERSION` 同步为 `2026-12-18-2`；全资产 46 项 / **2,871,989 B**，digest `ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd`。报告见 `docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`。
+- **M5B 前端安全加固实测**：未新增正式文章/论文，内容数据不变；严格 CSP 外置 `js/early-loader.js` 2,568 B、`js/app.js` 因动态执行消除/CSP 事件委托/转义修复 +6,826 B（428,806→435,632 B，归因：功能新增），首屏 JS 576,625→**586,019 B**（剩余 **53,981 B**，预算仍 640,000 B）。`css/style.css` +392 B（208,003→208,395 B），首屏 CSS 208,859→209,251 B；`js/editor.js` 97,475→98,752 B（+1,277 B，按需不变）；搜索索引 1,005,104 B、图谱 630,956 B（573 节点）不变。SW `CACHE_VERSION` 与 `APP_VERSION` 由 `2026-12-18-2` 递增为 `2026-12-21-1`；全资产 50 项 / **2,882,674 B**，digest `7dc1675f038cc3f39a74c9b7833f6941a2fda0930cb3a753612112ce3e68d5a6`。报告见 `docs/maintenance/M5B_FRONTEND_SECURITY_REPORT.md`。
+- **M5A 运行可靠性加固实测**（历史）：未新增正式文章/论文，`js/data.js` 等首屏内容数据不变；`js/app.js` 因 SW 生命周期版本握手、旧客户端隔离、受控刷新横幅、统一路由安全解码与外部链接协议校验增加 **+9,429 B**（419,377→428,806 B，归因：功能新增），`css/style.css` 因更新横幅与降级链接样式增加 **+1,505 B**（206,498→208,003 B，归因：功能新增），首屏 JS 567,196→**576,625 B**（剩余 **63,375 B**，预算仍 640,000 B）。`js/editor.js` 97,475 B 保持按需加载不变；搜索索引 1,005,104 B、图谱 630,956 B（573 节点）不变。SW `CACHE_VERSION` 由 `2026-12-18-1` 递增为 `2026-12-18-2`，`APP_VERSION` 同步为 `2026-12-18-2`；全资产 46 项 / **2,871,989 B**，digest `ea544248e7feb29a866ad5506100b67afbd3613cd2da63f6125918d2b4828dfd`。报告见 `docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`。
 - **Content-R9 内容增长实测**：新增 12 篇工业智能调度与生产系统优化文章 + 30 篇 OpenAlex/DOI 核验论文，`js/data.js` 60,195→67,525 B（+7,330 B，内容自然增长：12 篇元数据与新增标签；`js/tech-navigation.js`、`js/search-discovery.js` 为导航与别名的功能新增/内容同步），首屏 JS 559,866→567,196 B，剩余 72,804 B；预算仍 640,000 B。搜索索引 869,358→1,005,104 B（+135,746 B），图谱 559,830→630,956 B（573 节点 / 1,195 显式边 / 578 系列边 / 147 孤立节点），均为内容自然增长；12 条 R9 领域评测 Top5 100%，58 条冻结评测 Top3/Top5 与 R8/R7 领域评测指标不退化。SW `CACHE_VERSION` 从 `2026-12-17-5` 递增为 `2026-12-18-1`，全资产 46 项 / 2,861,055 B，digest `c77c5bcb3de403687f70b953523017d9cad0b9c89f373f6e632dfd44b4bcdc23`。隔离演练合成增量单独记录于 `docs/content/robotics-r9/evidence/maintenance-drill.json`，不与正式内容增长混用。报告见 `docs/content/robotics-r9/CONTENT_R9_REPORT.md`。
 
 ---
@@ -241,8 +245,8 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 - 正式内容规模与稳定 ID 摘要与发布前基线一致（除本批预期新增）；无模拟/合成数据残留（`content_audit.py` A12）。
 - 静态页/RSS/sitemap/搜索索引/图谱与正式内容一致；SW 版本与资源清单符合第 6 节；首屏 JS 未超 640,000 B（或已取得预算调整独立审查批准）。
 - 最终 SHA：本地=远程、工作树干净；PR 正文数据与最终报告一致；`tests.yml` 四分片成功、`content-gate` 明确实际执行且成功；PR 不自动合并、不直推 main、不改 Pages 配置。
-- **113 套**正式测试全部通过（既有 112 套 + M5A 新增 `runtime-reliability` 第 113 套）；四分片机制与分片数量保持不变。M5A 还需核验：修复前真实浏览器问题复现记录、SW 版本一致性与离线 scope 浏览器验证、路由安全解码与外链协议验证、README 统计一致性检查、`python scripts/content_audit.py --ci` 0 BLOCKER、`python scripts/resource_budget.py --check` PASS、维护演练、全部搜索评测无未解释退步。
-- 交付物按阶段归档：报告、矩阵 CSV、证据目录（M4C 见 `docs/maintenance/m4c-governance/`；M4CR 见 `docs/maintenance/M4CR_CONTENT_GROWTH_REPORT.md` 与 `docs/maintenance/m4cr-growth/`；Content-R7 见 `docs/content/robotics-r7/`；Content-R8 见 `docs/content/robotics-r8/`；Content-R9 见 `docs/content/robotics-r9/`；M5A 见 `docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`、`docs/maintenance/M5A_TEST_MATRIX.csv` 与 `docs/maintenance/m5a-reliability/`）。
+- **114 套**正式测试全部通过（既有 112 套 + M5A `runtime-reliability` 第 113 套 + M5B 新增 `csp-security` 第 114 套）；四分片机制与分片数量保持不变。M5B 还需核验：动态执行审计与 CSP 阻断点清单、CSP Report-Only 13 场景真实浏览器证据、严格 CSP 真实阻断（恶意代码未执行）与 DOM 恶意输入专项、143 页无内联脚本/事件/样式、首屏 JS ≤640,000 B、SW 版本/摘要一致、M5A 64 项浏览器断言与 113 套既有回归全部通过、搜索评测无实质退步、内容审计 0 BLOCKER。M5A 历史核验项：修复前真实浏览器问题复现记录、SW 版本一致性与离线 scope 浏览器验证、路由安全解码与外链协议验证、README 统计一致性检查、`python scripts/content_audit.py --ci` 0 BLOCKER、`python scripts/resource_budget.py --check` PASS、维护演练、全部搜索评测无未解释退步。
+- 交付物按阶段归档：报告、矩阵 CSV、证据目录（M4C 见 `docs/maintenance/m4c-governance/`；M4CR 见 `docs/maintenance/M4CR_CONTENT_GROWTH_REPORT.md` 与 `docs/maintenance/m4cr-growth/`；Content-R7 见 `docs/content/robotics-r7/`；Content-R8 见 `docs/content/robotics-r8/`；Content-R9 见 `docs/content/robotics-r9/`；M5A 见 `docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`、`docs/maintenance/M5A_TEST_MATRIX.csv` 与 `docs/maintenance/m5a-reliability/`；M5B 见 `docs/maintenance/M5B_FRONTEND_SECURITY_REPORT.md`、`docs/maintenance/M5B_TEST_MATRIX.csv` 与 `docs/maintenance/m5b-security/`）。
 
 ---
 
@@ -304,7 +308,8 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 | **M4CR 首屏资源增长解耦（历史）** | [M4CR_CONTENT_GROWTH_REPORT.md](M4CR_CONTENT_GROWTH_REPORT.md)、`m4cr-growth/` | 历史基线 544,319 B、预算 640,000 B、SW `2026-12-17-2`、A–E 五规模演练与搜索零退步证据 |
 | Content-R7 工业闭环控制 | [CONTENT_R7_REPORT.md](../content/robotics-r7/CONTENT_R7_REPORT.md)、`docs/content/robotics-r7/` | 历史基线 102 文章 / 242 论文 / 489 图谱节点 / 552,142 B 首屏 / SW `2026-12-17-3`；30 篇论文 Crossref 核验、12 条 R7 搜索评测与隔离演练证据 |
 | Content-R8 设备健康评估与预测性维护 | [CONTENT_R8_REPORT.md](../content/robotics-r8/CONTENT_R8_REPORT.md)、`docs/content/robotics-r8/` | 历史基线 114 文章 / 272 论文 / 531 图谱节点 / 559,866 B 首屏 / SW `2026-12-17-5`；30 篇论文 Crossref 核验、12 条 R8 搜索评测、合成综合案例与隔离演练证据；Content-R8-R 案例口径修复 |
-| **Content-R9 工业智能调度与生产系统优化（当前）** | [CONTENT_R9_REPORT.md](../content/robotics-r9/CONTENT_R9_REPORT.md)、`docs/content/robotics-r9/` | 当前基线 126 文章 / 302 论文 / 573 图谱节点 / 567,196 B 首屏 / SW `2026-12-18-1`；30 篇论文 OpenAlex/DOI 核验、12 条 R9 搜索评测、合成生产物流调度综合案例（A–D 四策略、7 场景×5 种子、独立边界测试）与隔离演练证据 |
+| **M5B 前端动态执行消除与 CSP 安全加固（当前）** | [M5B_FRONTEND_SECURITY_REPORT.md](M5B_FRONTEND_SECURITY_REPORT.md)、`M5B_TEST_MATRIX.csv`、`m5b-security/` | 当前安全基线：143 页统一 meta CSP、无生产 eval/new Function、无内联脚本/事件/样式、首屏 JS 586,019 B / SW `2026-12-21-1`；13 场景 Report-Only 0 违规、安全专项 49 项 |
+| **Content-R9 工业智能调度与生产系统优化（内容基线）** | [CONTENT_R9_REPORT.md](../content/robotics-r9/CONTENT_R9_REPORT.md)、`docs/content/robotics-r9/` | 当前基线 126 文章 / 302 论文 / 573 图谱节点 / 567,196 B 首屏 / SW `2026-12-18-1`；30 篇论文 OpenAlex/DOI 核验、12 条 R9 搜索评测、合成生产物流调度综合案例（A–D 四策略、7 场景×5 种子、独立边界测试）与隔离演练证据 |
 
 ---
 
@@ -347,15 +352,27 @@ M5A 采用“**新 SW 立即激活 + 旧客户端版本隔离 + 用户受控刷�
 
 ---
 
-## 15. 后续 M5B–M5E 待处理事项（本阶段明确未实施）
+## 15. M5B–M5E 阶段待处理事项（M5B 已完成项在下方标注）
 
 以下事项在 M5A 中按任务约束保持原状，留待后续阶段分项评估与独立授权，不得在 M5A 中顺手扩大范围：
 
-- **严格 CSP**：M5A 未引入严格 CSP；后续需在兼容 GitHub Pages、现有内联脚本与第三方资源（如有）的前提下设计策略与报告模式验证。
-- **`eval` / `new Function` 替换**：M5A 未做大规模替换；后续需盘点动态代码调用点、按风险与可测试性分批替换并保留行为回归。
+- **严格 CSP**：M5A 未引入；M5B 已完成 143 页统一严格 CSP meta、离线兜底独立策略、Report-Only 13 场景基线与真实阻断测试；GitHub Pages 无法下发响应头，meta 不支持 `frame-ancestors`/`report-uri`/`report-to`/`sandbox` 的限制已如实记录，需后续部署平台若支持响应头时再评估响应头策略。
+- **`eval` / `new Function` 替换**：M5A 未做；M5B 已移除 `dataReady` eval 与 `parsePostsSource` new Function（静态映射 + 受限字面量解析器），并静态扫描 42 个第一方 JS 无动态执行原语；后续新增代码必须遵守第 16 节并继续跑 `csp-security`。
 - **GitHub Pages 发布配置**：M5A 不改变 Pages 发布配置、部署路径假设或工作流权限。
 - **分支与 PR 治理**：M5A 不删除本地/远程分支、不自动合并 PR；后续分支清理与合并策略需人工审批。
 - **历史证据与测试/文档清理**：M5A 不批量删除 `docs/`、`tests/` 或历史证据；后续如需归档只能追加索引/说明，保留可追溯性。
 - **147 个历史孤立节点**：M5A 不批量修改；后续在图谱/内容治理阶段逐个核对引用价值，不得以批量脚本直接改写。
 - **正式内容与搜索算法**：M5A 不新增正式文章/论文、不调整搜索算法、不削弱既有评测；后续 Content-R 内容扩展仍按第 3 节 14 步流程执行。
 - **阶段衔接**：M5A 遗留风险、验证证据与发布记录见 `docs/maintenance/M5A_RUNTIME_RELIABILITY_REPORT.md`、`docs/maintenance/M5A_TEST_MATRIX.csv` 和 `docs/maintenance/m5a-reliability/`；后续放宽任何约束前必须重新评审安全与兼容性影响。
+
+
+---
+
+## 16. 前端 CSP 与安全执行边界契约（M5B）
+
+- **正式 CSP（143 页统一 meta）**：`default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'`。来源：`index.html`、`404.html`、`gen_post_pages.js` pageShell、`gen_notes_pages.js` pageShell；修改模板后必须重新运行 `node gen_notes_pages.js` 与 `node gen_post_pages.js --sync` 重建静态页，保持 143 页策略字符串完全一致。
+- **离线兜底页**：`sw.js offlineResponse()` 使用独立严格 CSP `default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'`，样式外置 `./css/offline.css`，禁止新增内联 `<style>`/脚本。
+- **禁止事项**：生产第一方 JS 不得使用 `eval`、`new Function`、字符串 `setTimeout`/`setInterval`、`document.write`、内联 `onclick`/`onerror` 等事件属性、内联 `<style>`/`style="..."`；不得添加 `unsafe-inline` / `unsafe-eval`；新增第三方源必须单独论证并同步 CSP、Report-Only 基线、安全专项与报告。
+- **允许的可信执行**：同源外置脚本、同源 vendor 库、可信同源实验室脚本、白名单 `https://giscus.app` 评论组件；Markdown 输出必须经 `DOMPurify` 严格净化，库加载失败降级为转义 `<pre>`；编辑器只展示/导出代码文本，不执行用户 JavaScript。
+- **新增/修改安全点必跑**：`python scripts/run_tests.py --only csp-security runtime-reliability maintenance-governance`、`PW_EXECUTABLE=<chromium> node scripts/csp_report_only_audit.js --out docs/maintenance/m5b-security/csp-report-only-baseline.json`（或 CI 环境 `PW_CHANNEL=chromium`）、`python scripts/resource_budget.py --check`、`python scripts/content_audit.py --ci`。
+- **限制如实记录**：GitHub Pages 标准部署无法设置 HTTP 响应头，CSP 以 `<meta http-equiv>` 下发；meta 形式不支持 `frame-ancestors`、`report-uri`、`report-to`、`sandbox`，也不支持 Report-Only 模式；`img-src` 保留 `https:` 是为兼容编辑器外链图片预览/Markdown 外链图片的显式折中，不放宽 `script-src` 或 `style-src`。

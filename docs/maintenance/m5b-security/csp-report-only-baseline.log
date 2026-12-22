@@ -1,0 +1,21 @@
+M5B CSP Report-Only audit
+generatedAt: 2026-12-21T07:26:59.295Z
+browser: 146.0.7680.31
+policy: default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'
+scenarioCount: 13
+totals: pageViolations=0 serverReports=0 errors=0
+externalHostsIntercepted: giscus.app
+
+[home-search-deeplink] pageViolations=0 serverReports=0 errors=0
+[spa-routes] pageViolations=0 serverReports=0 errors=0
+[static-article] pageViolations=0 serverReports=0 errors=0
+[static-notes] pageViolations=0 serverReports=0 errors=0
+[knowledge-center] pageViolations=0 serverReports=0 errors=0
+[knowledge-graph] pageViolations=0 serverReports=0 errors=0
+[editor] pageViolations=0 serverReports=0 errors=0
+[labs] pageViolations=0 serverReports=0 errors=0
+[external-paper-links] pageViolations=0 serverReports=0 errors=0
+[giscus-mock] pageViolations=0 serverReports=0 errors=0
+[sw-initial-install] pageViolations=0 serverReports=0 errors=0
+[sw-upgrade] pageViolations=0 serverReports=0 errors=0
+[sw-offline] pageViolations=0 serverReports=0 errors=0

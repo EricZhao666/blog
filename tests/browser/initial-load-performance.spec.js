@@ -26,7 +26,7 @@ const LAZY_SCRIPTS = [
   'vendor/marked.min.js', 'vendor/purify.min.js', 'js/projects.js',
   'js/related.js', 'js/post-slugs.js', 'js/search-discovery.js'
 ];
-const EAGER_SCRIPTS = ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js'];
+const EAGER_SCRIPTS = ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js'];
 
 let pass = 0, fail = 0;
 const failures = [];
@@ -155,7 +155,7 @@ async function main() {
   const optionalSet = new Set(optionalPaths);
 
   // ============ A. 静态依赖契约 ============
-  check('A1 index.html 首屏脚本收敛为 data/user-posts/knowledge/app 四项',
+  check('A1 index.html 首屏脚本收敛为 early-loader + data/user-posts/knowledge/app 五项（M5B CSP 外置）',
     indexScripts.length === EAGER_SCRIPTS.length && EAGER_SCRIPTS.every(s => indexScripts.indexOf(s) !== -1),
     indexScripts.join(','));
   check('A2 非必要脚本（marked/purify/projects/related/post-slugs/search-discovery）已移出首屏',
@@ -229,9 +229,9 @@ async function main() {
     check('B2 冷启动首页未在页面侧请求任何非必要脚本（6 项均未出现）',
       LAZY_SCRIPTS.every(f => homeInfo.resources.indexOf('/' + f) === -1),
       homeInfo.resources.filter(x => /\.js$/.test(x)).join(','));
-    check('B3 冷启动首页首屏 JS 请求为 data/user-posts/knowledge/app 四项集合',
-      ['/js/data.js', '/js/user-posts.js', '/js/knowledge.js', '/js/app.js'].every(f => homeInfo.jsResources.indexOf(f) !== -1) &&
-      homeInfo.jsResources.length === 4, homeInfo.jsResources.join(','));
+    check('B3 冷启动首页首屏 JS 请求为 early-loader + data/user-posts/knowledge/app 五项集合',
+      ['/js/early-loader.js', '/js/data.js', '/js/user-posts.js', '/js/knowledge.js', '/js/app.js'].every(f => homeInfo.jsResources.indexOf(f) !== -1) &&
+      homeInfo.jsResources.length === 5, homeInfo.jsResources.join(','));
     check('B4 冷启动首页首屏 JS 解码前体积 ≤ 640KB 预算',
       homeInfo.jsBytes > 0 && homeInfo.jsBytes <= 640000, homeInfo.jsBytes);
     check('B5 首页个人学习概览（Knowledge）仍首屏可用，未因按需化丢失',

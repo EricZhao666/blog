@@ -3,22 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
   <meta name="description" content="VLA模型在实验室里已经能倒水、收衣服了，但放到产线上做装配、检测、上下料？还差得远。本文聊聊VLA落地工业场景的几道硬坎。">
   <title>VLA模型在工业场景的落地挑战与思考 · Eric's Notebook</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/vla-industrial-challenges.html">
   <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
-  <script>
-    // 尽早套用主题，避免深色模式下白屏闪烁（与主站一致）
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
-        if (t) document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
   <meta name="theme-color" content="#2563eb">
@@ -202,72 +194,7 @@ while not inserted:
       <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
     </div>
   </footer>
-  <script>
-    (function () {
-      var btn = document.getElementById('themeToggle');
-      function sync() {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (btn) {
-          btn.textContent = dark ? '☀️' : '🌙';
-          btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-        }
-      }
-      sync();
-      if (btn) btn.addEventListener('click', function () {
-        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
-        sync();
-      });
-    })();
-  </script>
-  <script>
-    (function () {
-      var btn = document.getElementById('menuToggle');
-      var nav = document.getElementById('siteNav');
-      if (!btn || !nav) return;
-      var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
-      function isOpen() { return nav.classList.contains('open'); }
-      function setOpen(open, focusBtn) {
-        nav.classList.toggle('open', open);
-        btn.classList.toggle('active', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (!open && focusBtn) btn.focus();
-      }
-      btn.addEventListener('click', function () { setOpen(!isOpen()); });
-      document.addEventListener('keydown', function (e) {
-        if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) setOpen(false, true);
-      });
-      document.addEventListener('click', function (e) {
-        if (!isOpen()) return;
-        if (nav.contains(e.target) || btn.contains(e.target)) return;
-        setOpen(false);
-      });
-      function onBreakpoint() { if (!mq || !mq.matches) setOpen(false); }
-      if (mq) {
-        if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
-        else if (mq.addListener) mq.addListener(onBreakpoint);
-      }
-      window.addEventListener('resize', onBreakpoint);
-    })();
-  </script>
   <script src="../vendor/highlight.min.js"></script>
-  <script>
-    (function () {
-      if (!window.hljs) return;
-      var blocks = document.querySelectorAll('pre code');
-      for (var i = 0; i < blocks.length; i++) {
-        var el = blocks[i];
-        var cls = el.className || '';
-        var pos = cls.indexOf('language-');
-        if (pos !== -1) {
-          var lang = cls.slice(pos + 9).split(' ')[0];
-          if (!hljs.getLanguage(lang)) el.className = cls.replace('language-' + lang, '').trim();
-        }
-        try { hljs.highlightElement(el); } catch (e) {}
-      }
-    })();
-  </script>
+  <script src="../js/static-page.js"></script>
 </body>
 </html>

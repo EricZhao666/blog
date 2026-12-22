@@ -5,14 +5,15 @@
 覆盖：
   - 当前内容基线不变量（126 文章 / 302 论文 / 573 图谱节点 / 126 静态页 / 143 sitemap / 58 冻结搜索评测）；
   - 统一内容审计入口：实时 0 BLOCKER、分级输出、统一派生重建一致；
-  - 资源预算：首屏 JS 567,196B / 640,000B / 剩余 72,804B，不擅自放宽；SW 版本与资源清单/基线一致；
+  - 资源预算：M5B-R3 当前首屏 JS 591,232B / 640,000B / 剩余 48,768B（M5A 历史 576,625B / 63,375B；R9 567,196B / 72,804B），不擅自放宽；SW 版本与资源清单/基线一致；
   - M4CR 契约：js/editor.js 按需加载、五规模 A–E 隔离演练、58 条搜索零退步、M4CR 基线证据与报告；
   - Content-R7 契约：12 篇过程控制文章 / 30 篇核验论文、58 条冻结搜索零退步、12 条 R7 领域评测、552,142B 首屏与 SW 2026-12-17-3；
   - Content-R8 契约：12 篇设备健康评估与预测性维护文章 / 30 篇 Crossref 核验论文、114/272/531/114/131 规模、12 条 R8 领域评测、合成综合案例可复现、559,866B 首屏与 SW 2026-12-17-5；
   - Content-R9 契约：12 篇工业智能调度与生产系统优化文章 / 30 篇 OpenAlex/DOI 核验论文、126/302/573/126/143 规模、12 条 R9 领域评测、生产物流调度综合案例（A–D、7 场景×5 种子、17 项独立边界测试、独立复算）、567,196B 首屏与 SW 2026-12-18-1；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
-  - 测试治理：112 套注册表、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
+  - 测试治理：115 套注册表（M5B 新增 csp-security，M5B-R3 新增 version-handoff）、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
+  - M5B 前端安全契约：动态执行消除、严格 CSP meta、Report-Only 基线、真实浏览器安全专项、离线兜底 CSP；
   - 维护文档与交付物：MAINTENANCE_GUIDE / M4C 报告 / 治理矩阵 / 资源预算 / 测试矩阵 / 证据目录，
     演练记录验证 12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变。
 """
@@ -404,39 +405,41 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 576,625 B / 预算 640,000 B / 剩余 63,375 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 576625
+    check('C1 首屏 JS 591,232 B / 预算 640,000 B / 剩余 48,768 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 591232
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 63375)
-    check('C2 首屏脚本集合为 4 个且字节与 M5A 基线一致（editor.js 不在首屏）',
+          and st['budget']['headroomBytes'] == 48768)
+    check('C2 首屏脚本集合为 5 个且字节与 M5B-R3 基线一致（early-loader 外置；editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
-          ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [67525, 205, 80089, 428806]
+          ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 67525, 205, 80089, 440845]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 208,859 B；搜索索引 1,005,104 B；图谱数据 630,956 B',
-          st['firstScreen']['cssBytes'] == 208859
+    check('C3 首屏 CSS 209,251 B；搜索索引 1,005,104 B；图谱数据 630,956 B',
+          st['firstScreen']['cssBytes'] == 209251
           and st['searchIndex']['bytes'] == 1005104
           and st['graph']['file']['bytes'] == 630956)
-    check('C4 SW 版本基线一致（2026-12-18-2）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-18-2'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-18-2'
+    check('C4 SW 版本基线一致（2026-12-22-1）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-22-1'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-22-1'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
           set(['功能新增', '内容自然增长', '重复资源', '无效代码', '构建方式变化', '资源调度变化']) <=
           set(rb.ATTRIBUTION_CATEGORIES))
     editor_path = os.path.join(ROOT, 'js', 'editor.js')
-    check('C6 按需编辑器模块 js/editor.js 存在且大小 97,475 B',
-          os.path.isfile(editor_path) and os.path.getsize(editor_path) == 97475)
+    check('C6 按需编辑器模块 js/editor.js 存在且大小 98,752 B',
+          os.path.isfile(editor_path) and os.path.getsize(editor_path) == 98752)
     idx_src = read('index.html')
     sw_src = read('sw.js')
     app_src = read('js/app.js')
+    early_src = read('js/early-loader.js')
     defer_scripts = re.findall(r'<script\s+defer\s+src="([^"]+)"', idx_src)
-    check('C7 首页仍仅 4 个 defer 首屏脚本，/editor 早期预加载包含 js/editor.js',
+    check('C7 首页保持 4 个 defer 脚本 + 外置 early-loader，/editor 早期预加载包含 js/editor.js',
           defer_scripts == ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and "js/editor.js" in idx_src and 'editorModuleReady' in app_src
+          and '<script src="js/early-loader.js"></script>' in idx_src
+          and "js/editor.js" in early_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-18-2'" in sw_src)
+          and "CACHE_VERSION = '2026-12-22-1'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -481,8 +484,8 @@ def main():
     rt = load_run_tests()
     tests = rt.TESTS
     names = [t['name'] for t in tests]
-    check('E1 正式套件 113 套（M5A 新增 runtime-reliability）且包含 maintenance-governance 专项',
-          len(tests) == 113 and 'maintenance-governance' in names and len(set(names)) == 113 and 'runtime-reliability' in names,
+    check('E1 正式套件 115 套（M5B 新增 csp-security，M5B-R3 新增 version-handoff）且包含 maintenance-governance 专项',
+          len(tests) == 115 and 'maintenance-governance' in names and len(set(names)) == 115 and 'runtime-reliability' in names and 'csp-security' in names and 'version-handoff' in names,
           len(tests))
     mg = next((t for t in tests if t['name'] == 'maintenance-governance'), {})
     check('E2 maintenance-governance 注册信息合法且文件存在',
@@ -499,8 +502,8 @@ def main():
     plan = plan_mod.generate_plan(registry, timings, mode='parallel', shards=4)
     errs = plan_mod.validate_plan(plan, registry, expected_mode='parallel')
     covered = [n for s in plan['shards'] for n in s['suites']]
-    check('E5 四分片计划校验通过且覆盖 113 套无重复/遗漏',
-          not errs and plan['shard_count'] == 4 and plan['registry_count'] == 113
+    check('E5 四分片计划校验通过且覆盖 115 套无重复/遗漏',
+          not errs and plan['shard_count'] == 4 and plan['registry_count'] == 115
           and sorted(covered) == sorted(names) and len(covered) == len(set(covered)),
           (plan.get('registry_count'), [s['suite_count'] for s in plan['shards']], errs[:2]))
     check('E6 新增套件自动进入既有四分片调度',
@@ -566,11 +569,11 @@ def main():
     need_cats = ['首页关键JS', '首页关键CSS', '路由专属资源', '搜索索引', '知识图谱数据',
                  '实验室按需资源', 'SW 首次安装与预热', '正式缓存体积']
     joined_cats = ' '.join(budget_cats).replace(' ', '')
-    check('F6 资源预算 CSV 覆盖 8 类资源且记录 576625/640000/63375',
+    check('F6 资源预算 CSV 覆盖 8 类资源且记录当前 591232/640000/48768（保留 M5A 历史说明）',
           all(c.replace(' ', '') in joined_cats for c in need_cats)
-          and any(r.get('current_bytes') == '576625' and r.get('budget_bytes') == '640000'
-                  and r.get('headroom_bytes') == '63375' for r in rb_rows)
-          and any(r.get('path') == 'js/editor.js' and r.get('current_bytes') == '97475' for r in rb_rows),
+          and any(r.get('current_bytes') == '591232' and r.get('budget_bytes') == '640000'
+                  and r.get('headroom_bytes') == '48768' for r in rb_rows)
+          and any(r.get('path') == 'js/editor.js' and r.get('current_bytes') == '98752' for r in rb_rows),
           sorted(budget_cats))
     attrib_text = read('docs/maintenance/M4C_RESOURCE_BUDGET.csv')
     check('F7 资源预算 CSV 记录 6 类归因类别',
@@ -580,8 +583,8 @@ def main():
     with open(os.path.join(ROOT, 'docs', 'maintenance', 'M4C_TEST_MATRIX.csv'), encoding='utf-8') as f:
         tm_rows = list(csv.DictReader(f))
     tm_names = [r.get('suite') for r in tm_rows]
-    check('F8 测试矩阵 CSV 覆盖全部 113 套且无重复',
-          len(tm_rows) == 113 and len(set(tm_names)) == 113 and set(tm_names) == set(names))
+    check('F8 测试矩阵 CSV 覆盖全部 115 套且无重复',
+          len(tm_rows) == 115 and len(set(tm_names)) == 115 and set(tm_names) == set(names))
     check('F9 测试矩阵 CSV 含模块/功能/风险/分片映射',
           all(k in tm_rows[0] for k in ('suite', 'kind', 'shard', 'module', 'function', 'risk'))
           and any(r['suite'] == 'maintenance-governance' for r in tm_rows))
@@ -678,8 +681,8 @@ def main():
           and '559,866' in guide and '80,134' in guide and '2026-12-17-5' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
           and 'Content-R7' in guide and 'Content-R8' in guide and 'Content-R9' in guide)
-    check('F21 M4CR 未新增独立测试套件（M5A 后当前 113 套）且四分片不变',
-          len(tests) == 113 and plan['shard_count'] == 4 and len(covered) == 113)
+    check('F21 M5B-R3 后当前 115 套且四分片不变',
+          len(tests) == 115 and plan['shard_count'] == 4 and len(covered) == 115)
 
     # Content-R7 交付物与内容增长契约
     r7_report_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'CONTENT_R7_REPORT.md')
@@ -1178,9 +1181,9 @@ def main():
     missing_r9_ev = [x for x in req_r9_ev if not os.path.isfile(os.path.join(ev9_dir, x))]
     check('I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM）',
           not missing_r9_ev, missing_r9_ev[:5])
-    check('I17 Content-R9 时 112 套，M5A 新增 runtime-reliability 后 113 套，四分片不变',
-          len(tests) == 113 and plan['shard_count'] == 4 and len(covered) == 113
-          and 'maintenance-governance' in covered)
+    check('I17 Content-R9 时 112 套，M5A 后 113 套，M5B 114 套，M5B-R3 新增 version-handoff 后 115 套，四分片不变',
+          len(tests) == 115 and plan['shard_count'] == 4 and len(covered) == 115
+          and 'maintenance-governance' in covered and 'csp-security' in covered and 'version-handoff' in covered)
 
     # ------------------------------------------------------------ J M5A 交付物与契约
     m5a_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5A_RUNTIME_RELIABILITY_REPORT.md')
@@ -1226,10 +1229,113 @@ def main():
     if os.path.isfile(os.path.join(m5a_ev_dir, 'sw-baseline.json')):
         m5a_sw = read_json('docs/maintenance/m5a-reliability/sw-baseline.json')
         gov_sw = read_json('docs/maintenance/m4c-governance/sw-baseline.json')
-        check('J7 M5A SW 基线副本与治理基线一致且版本=2026-12-18-2',
+        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 M5B-R3 2026-12-22-1',
               m5a_sw.get('cacheVersion') == '2026-12-18-2'
-              and m5a_sw.get('assetDigest') == gov_sw.get('assetDigest')
-              and m5a_sw.get('totalBytes') == gov_sw.get('totalBytes'))
+              and m5a_sw.get('assetDigest') != gov_sw.get('assetDigest')
+              and gov_sw.get('cacheVersion') == '2026-12-22-1'
+              and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
+
+    # ------------------------------------------------------------ K M5B 前端安全交付物与契约
+    m5b_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5B_FRONTEND_SECURITY_REPORT.md')
+    m5b_matrix_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5B_TEST_MATRIX.csv')
+    check('K1 M5B 主报告与测试矩阵存在', os.path.isfile(m5b_report_path) and os.path.isfile(m5b_matrix_path))
+    if os.path.isfile(m5b_report_path):
+        m5b_report = read('docs/maintenance/M5B_FRONTEND_SECURITY_REPORT.md')
+        m5b_kws = ['动态执行点', 'CSP Report-Only', 'CSP 违规矩阵', '正式 CSP', 'DOM 安全',
+                   '性能与资源预算', '已知限制', 'GitHub Pages', 'frame-ancestors', 'unsafe-eval',
+                   'unsafe-inline', '143 页', 'M5B_PR_READY', 'csp-security', '49/49', '64/64']
+        check('K2 M5B 报告覆盖动态执行审计/CSP 矩阵/Report-Only/正式策略/DOM/预算/限制/验收标记',
+              all(k in m5b_report for k in m5b_kws),
+              [k for k in m5b_kws if k not in m5b_report])
+    m5b_ev_dir = os.path.join(ROOT, 'docs', 'maintenance', 'm5b-security')
+    req_m5b_ev = ['dynamic-execution-audit.csv', 'csp-violation-matrix.csv', 'formal-csp.txt',
+                  'csp-report-only-baseline.json', 'csp-report-only-baseline.log',
+                  'csp-security.log', 'runtime-reliability.log',
+                  'full-regression-summary.json', 'full-regression-summary.md',
+                  'content-audit-after.json', 'resource-budget-after.json',
+                  'resource-baseline.json', 'sw-baseline.json',
+                  'maintenance-drill.json', 'maintenance-drill.md',
+                  'search-compare-m5b.json', 'readme-stats-check.json', 'shard-plan.json']
+    missing_m5b_ev = [x for x in req_m5b_ev if not os.path.isfile(os.path.join(m5b_ev_dir, x))]
+    check('K3 M5B 证据目录齐全（审计/CSP 矩阵/基线/日志/回归/审计/预算/SW/演练/搜索/README/分片）',
+          not missing_m5b_ev, missing_m5b_ev[:6])
+    if os.path.isfile(os.path.join(m5b_ev_dir, 'csp-report-only-baseline.json')):
+        ro = read_json('docs/maintenance/m5b-security/csp-report-only-baseline.json')
+        idx_html = read('index.html')
+        mm = re.search(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]+)"', idx_html)
+        idx_policy = mm.group(1) if mm else ''
+        check('K4 Report-Only 基线 13 场景 0 违规/0 上报/0 异常且策略与 index.html 正式 meta 一致',
+              ro.get('scenarioCount') == 13
+              and ro.get('totals') == {'pageViolations': 0, 'serverReports': 0, 'errors': 0}
+              and ro.get('policy') == idx_policy
+              and len(ro.get('scenarios', [])) == 13,
+              ro.get('totals'))
+    dyn = read('docs/maintenance/m5b-security/dynamic-execution-audit.csv') if os.path.isfile(
+        os.path.join(m5b_ev_dir, 'dynamic-execution-audit.csv')) else ''
+    check('K5 动态执行审计覆盖 D1-D9（D1 eval/D2 new Function/编辑器展示/可信实验室/可信加载）',
+          all(k in dyn for k in ('D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9',
+                                 'dataReady', 'parsePostsSource', '可信实验室代码', '代码编辑器展示文本')))
+    js_files = sorted(f for f in os.listdir(os.path.join(ROOT, 'js')) if f.endswith('.js'))
+    bad_dyn = []
+    for f in js_files:
+        src = read('js/' + f)
+        if re.search(r'\beval\s*\(|new\s+Function\b|setTimeout\s*\(\s*["\'`]|setInterval\s*\(\s*["\'`]', src):
+            bad_dyn.append(f)
+    check('K6 42 个第一方 JS 无 eval/new Function/字符串定时器且 csp-security 实际 49 项检查',
+          len(js_files) == 42 and not bad_dyn
+          and len(re.findall(r"\bcheck\('", read('tests/browser/csp-security.spec.js'))) == 49,
+          (len(js_files), bad_dyn[:3]))
+    csp_src = read('tests/browser/csp-security.spec.js')
+    formal = read('docs/maintenance/m5b-security/formal-csp.txt')
+    check('K7 正式 CSP 文本与页面模板/安全专项一致，离线兜底 CSP 与 sw.js 一致',
+          "default-src 'self'; script-src 'self' https://giscus.app" in idx_html
+          and "default-src 'self'; script-src 'self' https://giscus.app" in formal
+          and "style-src 'self' https://giscus.app" in formal
+          and "img-src 'self' data: blob: https:" in formal
+          and "object-src 'none'" in formal and "base-uri 'self'" in formal
+          and "form-action 'self'" in formal and 'manifest-src' in formal
+          and r"default-src \'none\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'" in read('sw.js')
+          and 'S5 SW 离线兜底页使用独立严格 CSP' in csp_src
+          and 'default-src' in csp_src and 'style-src' in csp_src,
+          'formal-csp/sw/spec alignment')
+    m5b_m = read('docs/maintenance/M5B_TEST_MATRIX.csv')
+    check('K8 M5B 测试矩阵覆盖动态执行/Report-Only/CSP 阻断/DOM 恶意输入/离线/回归且状态 PASS',
+          m5b_m.count('PASS') >= 20 and all(k in m5b_m for k in (
+              '动态执行消除', 'Report-Only', 'CSP 真实阻断', 'Markdown', 'DOMPurify', 'Unicode',
+              '图谱节点', 'Giscus', 'M5A 运行可靠性', '资源预算', '维护治理')))
+
+    # ------------------------------------------------------------ L M5B-R3 版本交接交付物与契约
+    r3_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5B_R3_VERSION_HANDOFF_REPORT.md')
+    r3_ev_dir = os.path.join(ROOT, 'docs', 'maintenance', 'm5b-r3')
+    check('L1 M5B-R3 主报告存在', os.path.isfile(r3_report_path))
+    if os.path.isfile(r3_report_path):
+        r3_report = read('docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md')
+        r3_kws = ['修复根因', '文件变更', '复现证据', '测试数量', 'CI 链接', 'M5A → M5B',
+                  '首次手动刷新', '503', 'version-handoff', '41/41', '64/64', '49/49',
+                  '591,232', '48,768', '2026-12-22-1', 'M5B_R3_ACCEPTED', '已知限制']
+        check('L2 M5B-R3 报告覆盖根因/文件/复现/测试/预算/CI/限制与验收标记',
+              all(k in r3_report for k in r3_kws), [k for k in r3_kws if k not in r3_report])
+    r3_ev_files = ['sw-baseline.json', 'resource-baseline.json', 'resource-budget-check.json',
+                   'version-handoff.log', 'runtime-reliability.log', 'csp-security.log',
+                   'm5b-r3-event-timeline.json', 'full-regression-summary.json',
+                   'content-audit-after.json', 'resource-budget-after.json',
+                   'search-compare-r3.json', 'readme-stats-check.json', 'shard-plan.json']
+    missing_r3_ev = [x for x in r3_ev_files if not os.path.isfile(os.path.join(r3_ev_dir, x))]
+    check('L3 M5B-R3 证据目录齐全（SW/预算/日志/时序/回归/搜索/分片）', not missing_r3_ev, missing_r3_ev[:5])
+    r3_sw = read_json('docs/maintenance/m5b-r3/sw-baseline.json') if os.path.isfile(os.path.join(r3_ev_dir, 'sw-baseline.json')) else {}
+    m5b_hist_sw = read_json('docs/maintenance/m5b-security/sw-baseline.json')
+    check('L4 M5B-R3 版本契约一致且 M5A/M5B 历史 SW 基线保留',
+          r3_sw.get('cacheVersion') == '2026-12-22-1'
+          and "const APP_VERSION = '2026-12-22-1'" in app_src
+          and m5b_hist_sw.get('cacheVersion') == '2026-12-21-1'
+          and m5a_sw.get('cacheVersion') == '2026-12-18-2'
+          and r3_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
+    r3_spec = read('tests/browser/version-handoff.spec.js')
+    check('L5 M5B-R3 version-handoff 正式注册且覆盖 41 项真实浏览器断言',
+          'version-handoff' in names and 'version-handoff' in rt.GROUPS.get('browser', [])
+          and len(re.findall(r"\bcheck\('", r3_spec)) == 41
+          and 'b65c962ff111f59ec42c7ba28b56e776657d773e' in r3_spec
+          and 'archive' in r3_spec)
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

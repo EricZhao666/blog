@@ -73,9 +73,9 @@ server.listen(PORT, '127.0.0.1', async () => {
     check('T1 不再渲染 Token 输入框', doc.getElementById('ghToken') === null);
     check('T1 不再渲染“记住我”复选框', doc.getElementById('ghRemember') === null);
     check('T1 不再渲染仓库 owner/repo 输入', doc.getElementById('ghOwner') === null && doc.getElementById('ghRepo') === null);
-    check('T1 仍然提供“导出文章”入口', !!doc.querySelector('button[onclick="exportPost()"]'));
+    check('T1 仍然提供“导出文章”入口', !!doc.querySelector('button[data-editor-action="export"]'));
     check('T1 不再提供“发布到 GitHub”入口', doc.querySelector('button[onclick="publishPost()"]') === null);
-    check('T1 提供“清除旧版 Token”入口', !!doc.querySelector('button[onclick="clearLegacyPublishData()"]'));
+    check('T1 提供“清除旧版 Token”入口', !!doc.querySelector('button[data-editor-action="clear-legacy"]'));
 
     // ---------------------------------------------- T2 不再暴露写入 Token 的接口
     check('T2 不再提供 getStoredToken（不会再读 Token）', typeof window.getStoredToken === 'undefined');

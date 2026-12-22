@@ -7,8 +7,60 @@
 // ============================================
 // M5A：页面运行版本，必须与 sw.js 的 CACHE_VERSION 一致（治理测试守护）。
 // 旧页面通过它向 SW 声明自己的版本，避免跨版本混用延迟加载资源。
-const APP_VERSION = '2026-12-18-2';
+const APP_VERSION = '2026-12-22-1';
 window.__APP_VERSION__ = APP_VERSION;
+
+// M5B-R3：等待中的新版 SW 首次激活必须避开页面初始加载中的在途请求。
+// Chromium 在旧 SW 仍有 fetch 事件且随后立刻有新事件排队时，可能丢失 waiting worker
+// 的 skipWaiting 激活机会（首次手动刷新后长期停在 waiting）。发送 SKIP_WAITING 前
+// 等待页面 load、跟踪到的同源请求全部落定并保持一小段静默窗口。
+var _blogNetActive = 0;
+var _blogNetQuietTimer = 0;
+var _blogNetQuietWaiters = [];
+function blogNetStart() {
+  _blogNetActive++;
+  if (_blogNetQuietTimer) { clearTimeout(_blogNetQuietTimer); _blogNetQuietTimer = 0; }
+  var ended = false;
+  return function () {
+    if (ended) return;
+    ended = true;
+    _blogNetActive = Math.max(0, _blogNetActive - 1);
+    if (_blogNetActive === 0 && _blogNetQuietWaiters.length) scheduleBlogNetQuiet();
+  };
+}
+function scheduleBlogNetQuiet() {
+  if (_blogNetQuietTimer) return;
+  _blogNetQuietTimer = setTimeout(function () {
+    _blogNetQuietTimer = 0;
+    if (_blogNetActive !== 0) return;
+    var list = _blogNetQuietWaiters.splice(0);
+    for (var i = 0; i < list.length; i++) {
+      try { list[i](); } catch (err) {}
+    }
+  }, 350);
+}
+function whenBlogNetworkQuiet(callback) {
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', function () { whenBlogNetworkQuiet(callback); }, { once: true });
+    return;
+  }
+  _blogNetQuietWaiters.push(callback);
+  if (_blogNetActive === 0) scheduleBlogNetQuiet();
+}
+function trackedFetch(url, opts) {
+  var end = blogNetStart();
+  var p;
+  try { p = fetch(url, opts); } catch (err) { end(); throw err; }
+  return Promise.resolve(p).then(function (resp) { end(); return resp; }, function (err) { end(); throw err; });
+}
+(function trackEarlyScripts() {
+  var early = window.__m4b1EarlyScripts;
+  if (!early) return;
+  Object.keys(early).forEach(function (src) {
+    var end = blogNetStart();
+    Promise.resolve(early[src]).then(end, end);
+  });
+})();
 
 // M5A-2：统一安全路由解码入口。非法百分号编码/UTF-8 不得抛出未捕获异常；
 // 失败时返回 fallback（路由入口传 null 或 '' 进入受控的未找到/错误状态）。
@@ -845,11 +897,13 @@ const DATA_FILES = {
   papers: ['js/papers.js'],
   codefiles: ['js/codefiles.js']
 };
-const DATA_GLOBALS = {
-  courses: 'COURSES',
-  notes: 'COURSE_NOTES',
-  papers: 'PAPERS',
-  codefiles: 'CODE_LIBS'
+// M5B：静态映射替代动态代码求值。顶层 const 不会挂到 window 上，
+// 这里用字面量判断同名全局绑定是否存在（未加载时 typeof 安全返回 'undefined'）。
+const DATA_READY = {
+  courses: function () { return typeof COURSES !== 'undefined'; },
+  notes: function () { return typeof COURSE_NOTES !== 'undefined'; },
+  papers: function () { return typeof PAPERS !== 'undefined'; },
+  codefiles: function () { return typeof CODE_LIBS !== 'undefined'; }
 };
 const _dataPromises = {};
 const _dataFailures = {};   // key -> 加载失败次数（>0 时重试用带 cache-buster 的 URL）
@@ -858,10 +912,11 @@ let _currentRoute = null;      // 当前路由（编辑器离开时用于草稿�
 let _techModel = null;      // 技术导航当前模型（只用于只读进度填充与动态标题）
 let _techModelSig = '';     // 该模型构建时的文章指纹，缓存复用前必须与当前文章一致
 
-// 顶层 const 不会挂到 window 上，用 eval 检测同名全局绑定是否存在
 function dataReady(key) {
+  const probe = DATA_READY[key];
+  if (!probe) return false;
   try {
-    return eval('typeof ' + DATA_GLOBALS[key]) !== 'undefined';
+    return !!probe();
   } catch (e) {
     return false;
   }
@@ -869,11 +924,12 @@ function dataReady(key) {
 
 function injectScriptTag(src) {
   return new Promise(function (resolve, reject) {
+    const endNet = blogNetStart();
     const s = document.createElement('script');
     s.src = src;
     s.async = false;
-    s.onload = function () { resolve(); };
-    s.onerror = function () { reject(new Error('加载失败: ' + src)); };
+    s.onload = function () { endNet(); resolve(); };
+    s.onerror = function () { endNet(); reject(new Error('加载失败: ' + src)); };
     document.head.appendChild(s);
   });
 }
@@ -1345,11 +1401,164 @@ function normalizeContentLinksIndex(j) {
   return j;
 }
 
+// M5B：受限 JS 字面量解析器。只接受字符串/数字/布尔/null/数组/对象与注释，
+// 从同源构建产物 js/data.js 中读取 POSTS 数组用于版本探测；不执行任何脚本代码。
 function parsePostsSource(text) {
-  // data.js 是本站同源、受信任的构建产物；这里只取出 POSTS 数组做版本探测。
-  const fn = new Function(String(text) + '\nreturn (typeof POSTS !== "undefined") ? POSTS : null;');
-  const posts = fn();
+  const src = String(text);
+  const n = src.length;
+  let i = 0;
+  function fail(msg) { throw new Error('POSTS 解析失败: ' + msg); }
+  function skip() {
+    for (;;) {
+      while (i < n && /\s/.test(src.charAt(i))) i++;
+      if (src.slice(i, i + 2) === '//') {
+        const end = src.indexOf('\n', i + 2);
+        i = end < 0 ? n : end + 1;
+      } else if (src.slice(i, i + 2) === '/*') {
+        const end = src.indexOf('*/', i + 2);
+        if (end < 0) fail('未闭合注释');
+        i = end + 2;
+      } else {
+        break;
+      }
+    }
+  }
+  function parseString() {
+    const quote = src.charAt(i++);
+    let out = '';
+    while (i < n) {
+      const ch = src.charAt(i++);
+      if (ch === quote) return out;
+      if (ch === '\\') {
+        if (i >= n) fail('字符串转义不完整');
+        const esc = src.charAt(i++);
+        const simple = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', '0': '\0' };
+        if (Object.prototype.hasOwnProperty.call(simple, esc)) {
+          out += simple[esc];
+        } else if (esc === 'u') {
+          const hex = src.slice(i, i + 4);
+          if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail('无效 Unicode 转义');
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += 4;
+        } else if (esc === 'x') {
+          const hex = src.slice(i, i + 2);
+          if (!/^[0-9a-fA-F]{2}$/.test(hex)) fail('无效十六进制转义');
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += 2;
+        } else if (esc === '\n') {
+          // 行续接：忽略
+        } else {
+          out += esc;
+        }
+      } else {
+        out += ch;
+      }
+    }
+    fail('未闭合字符串');
+  }
+  function parseNumber() {
+    const m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(src.slice(i));
+    if (!m) fail('无效数字');
+    i += m[0].length;
+    return Number(m[0]);
+  }
+  function parseWord() {
+    const m = /^[A-Za-z_$][\w$]*/.exec(src.slice(i));
+    if (!m) fail('无效标识符');
+    i += m[0].length;
+    return m[0];
+  }
+  function parseArray() {
+    i++;
+    const arr = [];
+    for (;;) {
+      skip();
+      if (src.charAt(i) === ']') { i++; return arr; }
+      arr.push(parseValue());
+      skip();
+      const ch = src.charAt(i);
+      if (ch === ',') { i++; continue; }
+      if (ch === ']') { i++; return arr; }
+      fail('数组分隔符无效');
+    }
+  }
+  function parseObject() {
+    i++;
+    const obj = {};
+    for (;;) {
+      skip();
+      if (src.charAt(i) === '}') { i++; return obj; }
+      let key;
+      const ch = src.charAt(i);
+      if (ch === "'" || ch === '"') key = parseString();
+      else key = parseWord();
+      skip();
+      if (src.charAt(i) !== ':') fail('对象缺少冒号');
+      i++;
+      const value = parseValue();
+      if (key !== '__proto__') obj[key] = value;
+      skip();
+      const next = src.charAt(i);
+      if (next === ',') { i++; continue; }
+      if (next === '}') { i++; return obj; }
+      fail('对象分隔符无效');
+    }
+  }
+  function parseValue() {
+    skip();
+    if (i >= n) fail('意外结束');
+    const ch = src.charAt(i);
+    if (ch === "'" || ch === '"') return parseString();
+    if (ch === '[') return parseArray();
+    if (ch === '{') return parseObject();
+    if (ch === '-' || (ch >= '0' && ch <= '9')) return parseNumber();
+    const word = parseWord();
+    if (word === 'true') return true;
+    if (word === 'false') return false;
+    if (word === 'null') return null;
+    fail('不支持的令牌: ' + word);
+  }
+  const m = /\b(?:const|let|var)\s+POSTS\s*=\s*/.exec(src);
+  if (!m) throw new Error('POSTS 格式无效');
+  i = m.index + m[0].length;
+  const posts = parseValue();
   if (!Array.isArray(posts)) throw new Error('POSTS 格式无效');
+  skip();
+  if (src.charAt(i) === ';') i++;
+  // data.js 允许在字面量之后追加同源构建数据（如合成/增量文章的 `POSTS.push({...})`）。
+  // 这里只接受受限字面量声明与 POSTS.push，不执行任何函数或任意表达式。
+  for (;;) {
+    skip();
+    if (i >= n) break;
+    const decl = /^(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=\s*/.exec(src.slice(i));
+    if (decl) {
+      const isPosts = /^\s*(?:const|let|var)\s+POSTS\s*=/.test(src.slice(i));
+      if (isPosts) fail('重复声明 POSTS');
+      i += decl[0].length;
+      parseValue();
+      skip();
+      if (src.charAt(i) === ';') i++;
+      continue;
+    }
+    const push = /^POSTS\.push\s*\(/.exec(src.slice(i));
+    if (push) {
+      i += push[0].length;
+      for (;;) {
+        skip();
+        if (src.charAt(i) === ')') { i++; break; }
+        posts.push(parseValue());
+        skip();
+        const sep = src.charAt(i);
+        if (sep === ',') { i++; continue; }
+        if (sep === ')') { i++; break; }
+        fail('POSTS.push 参数无效');
+      }
+      skip();
+      if (src.charAt(i) === ';') i++;
+      continue;
+    }
+    fail('不支持的顶层语句');
+  }
   return posts;
 }
 
@@ -1391,11 +1600,11 @@ function probeDeploymentVersion(reason) {
   const dataUrl = 'js/data.js?m2c=' + stamp + '&probe=' + _versionProbeAttempts;
   const indexUrl = 'data/content-links.json?m2c=' + stamp + '&probe=' + _versionProbeAttempts;
   _versionProbePromise = Promise.all([
-    fetch(dataUrl, { cache: 'reload' })
+    trackedFetch(dataUrl, { cache: 'reload' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
       .then(parsePostsSource)
       .catch(function () { return null; }),
-    fetch(indexUrl, { cache: 'no-store' })
+    trackedFetch(indexUrl, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(normalizeContentLinksIndex)
       .catch(function () { return null; })
@@ -1446,7 +1655,7 @@ function refreshContentLinksIndex(original) {
   if (_contentLinksRefreshAttempted || typeof fetch !== 'function') return Promise.resolve(original);
   _contentLinksRefreshAttempted = true;
   const url = 'data/content-links.json?m2c=' + computePostFingerprint();
-  return fetch(url, { cache: 'no-store' })
+  return trackedFetch(url, { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (j) {
       normalizeContentLinksIndex(j);
@@ -1517,7 +1726,7 @@ function loadContentLinksIndex() {
   if (_contentLinksIndexPromise) return _contentLinksIndexPromise;
   // 防御：无 fetch 的环境（旧浏览器 / jsdom 测试）按索引缺失降级，不抛错阻塞路由
   if (typeof fetch !== 'function') return Promise.resolve(null);
-  _contentLinksIndexPromise = fetch('data/content-links.json')
+  _contentLinksIndexPromise = trackedFetch('data/content-links.json')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (j) {
       normalizeContentLinksIndex(j);
@@ -2243,8 +2452,8 @@ function renderLoading(label) {
 function renderLoadError(label, dataKey) {
   const retry = dataKey
     ? '<p><a href="#" data-retry-data="' + escapeHtml(dataKey) + '">点击重试</a>' +
-      ' · <a href="#" onclick="location.reload();return false;">刷新页面</a></p>'
-    : '<p><a href="#" onclick="location.reload();return false;">点击重试</a></p>';
+      ' · <a href="#" data-reload-page="1">刷新页面</a></p>'
+    : '<p><a href="#" data-reload-page="1">点击重试</a></p>';
   return '<div class="empty-state"><div class="empty-state-icon">⚠️</div>' +
     '<p>' + escapeHtml(label) + '数据加载失败，请检查网络后重试</p>' + retry + '</div>';
 }
@@ -2271,7 +2480,7 @@ function postBodyUrl(id) {
 function requestText(url) {
   const href = new URL(url, location.href).href;
   if (typeof fetch === 'function') {
-    return fetch(href, { credentials: 'same-origin' }).then(function (resp) {
+    return trackedFetch(href, { credentials: 'same-origin' }).then(function (resp) {
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       return resp.text();
     });
@@ -2770,6 +2979,7 @@ document.addEventListener('keydown', function (e) {
     return;
   }
   if (e.key !== 'Enter' && e.key !== ' ') return;
+  if (e.target && e.target.closest && e.target.closest('[data-tag-link]')) return;
   const t = e.target.closest ? e.target.closest('[data-href],[data-target]') : null;
   if (!t) return;
   const tag = t.tagName;
@@ -3284,8 +3494,8 @@ function homeDirectionsHtml(state) {
   const rows = state.items.map(function (it) {
     const tag = homeDirectionTag(it.key);
     const inner = '<span class="hp-dir-label">' + escapeHtml(it.label) + '</span>' +
-      '<span class="hp-dir-track" aria-hidden="true"><span class="hp-dir-fill" style="width:' +
-      Math.max(6, Math.round((it.count / max) * 100)) + '%"></span></span>' +
+      '<span class="hp-dir-track" aria-hidden="true"><span class="hp-dir-fill" data-bar-width="' +
+      Math.max(6, Math.round((it.count / max) * 100)) + '"></span></span>' +
       '<span class="hp-dir-count">' + it.count + '</span>';
     if (tag) {
       return '<li class="hp-dir"><a class="hp-dir-link" href="#/tags/' + jsInline(tag) + '"' +
@@ -3357,6 +3567,7 @@ function homeRenderBlocks(prefs, data) {
   host.setAttribute('data-home-state', 'ready');
   host.innerHTML = homeOverviewHtml(ctx.counts || {}) +
     order.map(function (k) { return blocks[k] || ''; }).join('');
+  applyBarWidths(host);
 }
 
 // 首页方向：只在"最近 30 天确实浏览过、且类型元数据需要"时按需补数据
@@ -3463,6 +3674,7 @@ function homeFillPersonal() {
         const host2 = document.getElementById('hpDirections');
         if (!host2) return;
         host2.innerHTML = homeDirectionsHtml({ items: state.items, windowDays: state.windowDays });
+        applyBarWidths(host2);
       }).catch(function () {
         if (!live()) return;
         const host2 = document.getElementById('hpDirections');
@@ -3620,7 +3832,7 @@ function homeCardHtml(post) {
   const cached = _homeCardCache.get(post.id);
   if (cached && cached.sig === sig) return cached.html;
   const html = `
-    <article class="article-card" data-href="#/post/${post.id}" tabindex="0" onclick="location.hash = '#/post/${post.id}'">
+    <article class="article-card" data-href="#/post/${post.id}" tabindex="0">
       <h2 class="article-card-title">
         <a href="#/post/${post.id}">${escapeHtml(post.title)}</a>
       </h2>
@@ -3639,7 +3851,7 @@ function homeCardHtml(post) {
           ${minutes} 分钟阅读
         </span>
         <div class="article-card-tags">
-          ${tags.map(t => `<span class="tag" onclick="event.stopPropagation(); location.hash='#/tags/${jsInline(t)}'">${escapeHtml(t)}</span>`).join('')}
+          ${tags.map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
         </div>
       </div>
     </article>
@@ -4882,7 +5094,7 @@ function renderPostView(post, content) {
             ${postMinutes(post)} 分钟阅读
           </span>
           <div class="article-card-tags">
-            ${post.tags.map(t => `<span class="tag" onclick="location.hash='#/tags/${jsInline(t)}'">${escapeHtml(t)}</span>`).join('')}
+            ${post.tags.map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
           </div>
           ${staticPostPermalink(post)}
         </div>
@@ -4993,7 +5205,7 @@ function renderTags(tag) {
       `;
     } else {
       body = `<div class="article-list">${filtered.map(post => `
-        <article class="article-card" data-href="#/post/${post.id}" tabindex="0" onclick="location.hash = '#/post/${post.id}'">
+        <article class="article-card" data-href="#/post/${post.id}" tabindex="0">
           <h2 class="article-card-title">
             <a href="#/post/${post.id}">${escapeHtml(post.title)}</a>
           </h2>
@@ -5006,7 +5218,7 @@ function renderTags(tag) {
               ${formatDate(post.date)}
             </span>
             <div class="article-card-tags">
-              ${post.tags.map(t => `<span class="tag" onclick="event.stopPropagation(); location.hash='#/tags/${jsInline(t)}'">${escapeHtml(t)}</span>`).join('')}
+              ${post.tags.map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
             </div>
           </div>
         </article>
@@ -5136,8 +5348,8 @@ function renderCourses() {
 
   // 视图切换：只看有笔记 / 全部课程
   html += '<div class="category-filter">';
-  html += `<span class="category-chip ${courseNotesOnly ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${courseNotesOnly}" onclick="setNotesOnly(true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setNotesOnly(true)}">📝 有笔记 <span class="chip-count">${noteCount}</span></span>`;
-  html += `<span class="category-chip ${!courseNotesOnly ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${!courseNotesOnly}" onclick="setNotesOnly(false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setNotesOnly(false)}">📚 全部课程 <span class="chip-count">${COURSES.length}</span></span>`;
+  html += `<span class="category-chip ${courseNotesOnly ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${courseNotesOnly}" data-notes-only="1">📝 有笔记 <span class="chip-count">${noteCount}</span></span>`;
+  html += `<span class="category-chip ${!courseNotesOnly ? 'active' : ''}" role="button" tabindex="0" aria-pressed="${!courseNotesOnly}" data-notes-only="0">📚 全部课程 <span class="chip-count">${COURSES.length}</span></span>`;
   html += '</div>';
 
   // 基础集合：默认只保留已整理笔记的课程
@@ -5163,7 +5375,7 @@ function renderCourses() {
 
   // Course search
   html += `
-    <div class="search-wrap" style="margin-bottom: 24px;">
+    <div class="search-wrap search-wrap--spaced-lg">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
@@ -5222,10 +5434,10 @@ function renderCourses() {
         const hasNotes = notesReady && !!COURSE_NOTES[course.id];
         const stats = hasNotes ? noteStats(course.id) : null;
         const hit = (hasNotes && courseSearchQuery.trim()) ? noteSearchHit(COURSE_NOTES[course.id], courseSearchQuery.trim()) : null;
-        const yearBadge = course.year ? `<span class="course-card-year">${course.year}</span>` : '';
+        const yearBadge = course.year ? `<span class="course-card-year">${escapeHtml(course.year)}</span>` : '';
         const statsBadge = stats ? `<span class="meta-item">📝 ${stats.charsLabel} · 约 ${stats.minutes} 分钟</span>` : '';
         html += `
-          <div class="course-card${hasNotes ? '' : ' course-card-muted'}" data-course-id="${escapeHtml(course.id)}" data-href="#/course/${encodeURIComponent(course.id)}" tabindex="0" role="link" onclick="location.hash='#/course/${jsInline(course.id)}'">
+          <div class="course-card${hasNotes ? '' : ' course-card-muted'}" data-course-id="${escapeHtml(course.id)}" data-href="#/course/${encodeURIComponent(course.id)}" tabindex="0" role="link">
             <div class="course-card-header">
               <div class="course-card-title">${escapeHtml(course.name)}</div>
               ${hasNotes ? '<span class="note-badge">📝笔记</span>' : ''}
@@ -5274,7 +5486,7 @@ function renderCourseDetail(courseId) {
         <h1 class="course-detail-title">${escapeHtml(course.name)}</h1>
         <div class="course-detail-meta">
           <span class="meta-item">📂 ${escapeHtml(course.category)}</span>
-          ${course.year ? `<span class="meta-item">📅 ${course.year}</span>` : ''}
+          ${course.year ? `<span class="meta-item">📅 ${escapeHtml(course.year)}</span>` : ''}
           ${stats ? `<span class="meta-item">📝 ${stats.charsLabel} · 约 ${stats.minutes} 分钟</span>` : ''}
         </div>
       </div>
@@ -5357,7 +5569,7 @@ function renderCode() {
   `;
 
   html += `
-    <div class="search-wrap" style="margin-bottom: 24px;">
+    <div class="search-wrap search-wrap--spaced-lg">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
@@ -5382,7 +5594,7 @@ function renderCode() {
     html += '<div class="course-grid">';
     for (const lib of filtered) {
       html += `
-        <div class="course-card" data-href="#/codelib/${encodeURIComponent(lib.id)}" tabindex="0" role="link" onclick="location.hash='#/codelib/${jsInline(lib.id)}'">
+        <div class="course-card" data-href="#/codelib/${encodeURIComponent(lib.id)}" tabindex="0" role="link">
           <div class="course-card-header">
             <div class="course-card-title">${escapeHtml(lib.name)}</div>
             <span class="course-card-source">${escapeHtml(lib.category)}</span>
@@ -5453,17 +5665,17 @@ function renderCodeDetail(libId) {
         <div id="code-project-container">
           ${currentCodeProjects.map((proj, pi) => `
             <div class="code-project">
-              <div class="code-project-header" id="code-proj-hdr-${pi}" onclick="toggleCodeProject(${pi})">
+              <div class="code-project-header" id="code-proj-hdr-${pi}" data-code-proj="${pi}" role="button" tabindex="0" aria-expanded="false">
                 <span class="code-project-name">📁 ${escapeHtml(proj.name)}</span>
                 <span class="code-project-count">${proj.files.length} 个文件 ▾</span>
               </div>
-              <div class="code-project-body" id="code-proj-body-${pi}" style="display:none"></div>
+              <div class="code-project-body" id="code-proj-body-${pi}" hidden></div>
             </div>
           `).join('')}
           ${_rootHtml}
         </div>
       </div>
-      <div style="margin-top: 20px; padding: 12px 16px; background: var(--color-bg); border-radius: var(--radius-sm); font-size: 0.82rem; color: var(--color-text-muted);">
+      <div class="code-lib-note">
         💡 文件保留在原始磁盘，未做任何复制，此处仅展示文件清单。
       </div>
     </div>
@@ -5488,11 +5700,14 @@ window.toggleCodeProject = function(pi) {
   if (!proj) return;
   const body = document.getElementById('code-proj-body-' + pi);
   if (!body) return;
-  const hidden = body.style.display === 'none' || body.style.display === '';
+  const hidden = body.hidden;
   if (body.dataset.loaded === '1') {
-    body.style.display = hidden ? 'block' : 'none';
+    body.hidden = !hidden;
     const hdr = document.getElementById('code-proj-hdr-' + pi);
-    if (hdr) hdr.querySelector('.code-project-count').textContent = proj.files.length + ' 个文件 ' + (hidden ? '▴' : '▾');
+    if (hdr) {
+      hdr.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+      hdr.querySelector('.code-project-count').textContent = proj.files.length + ' 个文件 ' + (hidden ? '▴' : '▾');
+    }
     return;
   }
   let html = '';
@@ -5500,13 +5715,16 @@ window.toggleCodeProject = function(pi) {
   const limit = Math.min(files.length, CODE_PROJECT_FILE_CAP);
   for (let i = 0; i < limit; i++) html += renderCodeFileItem(files[i]);
   if (files.length > limit) {
-    html += `<div class="code-more" onclick="loadMoreProjFiles(${pi}, ${limit})">展开剩余 ${files.length - limit} 个文件</div>`;
+    html += `<div class="code-more" data-code-more="${pi}" data-code-from="${limit}" role="button" tabindex="0">展开剩余 ${files.length - limit} 个文件</div>`;
   }
   body.innerHTML = html;
   body.dataset.loaded = '1';
-  body.style.display = 'block';
+  body.hidden = false;
   const hdr = document.getElementById('code-proj-hdr-' + pi);
-  if (hdr) hdr.querySelector('.code-project-count').textContent = proj.files.length + ' 个文件 ▴';
+  if (hdr) {
+    hdr.setAttribute('aria-expanded', 'true');
+    hdr.querySelector('.code-project-count').textContent = proj.files.length + ' 个文件 ▴';
+  }
 };
 
 window.loadMoreProjFiles = function(pi, from) {
@@ -5521,7 +5739,7 @@ window.loadMoreProjFiles = function(pi, from) {
   const more = body.querySelector('.code-more');
   if (more) more.remove();
   if (files.length > limit) {
-    html += `<div class="code-more" onclick="loadMoreProjFiles(${pi}, ${limit})">展开剩余 ${files.length - limit} 个文件</div>`;
+    html += `<div class="code-more" data-code-more="${pi}" data-code-from="${limit}" role="button" tabindex="0">展开剩余 ${files.length - limit} 个文件</div>`;
   }
   body.insertAdjacentHTML('beforeend', html);
 };
@@ -5882,10 +6100,10 @@ function renderPapers() {
       <h1 class="page-title">📄 论文与学习资料</h1>
       <p class="page-desc">Zotero 论文库 + 个人学习资料整理</p>
       <div class="paper-tabs">
-        <button class="paper-tab ${paperTab === 'papers' ? 'active' : ''}" onclick="setPaperTab('papers')">
+        <button class="paper-tab ${paperTab === 'papers' ? 'active' : ''}" data-paper-tab="papers">
           📄 论文 (${PAPERS.length})
         </button>
-        <button class="paper-tab ${paperTab === 'materials' ? 'active' : ''}" onclick="setPaperTab('materials')">
+        <button class="paper-tab ${paperTab === 'materials' ? 'active' : ''}" data-paper-tab="materials">
           📚 学习资料 (${LEARNING_MATERIALS.length})
         </button>
       </div>
@@ -5907,7 +6125,7 @@ function renderPapersTab() {
   const categoryOrder = preferredCategories.concat(extraCategories.sort());
 
   let html = `
-    <div class="search-wrap" style="margin-bottom: 20px;">
+    <div class="search-wrap search-wrap--spaced">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
@@ -5972,7 +6190,7 @@ function renderPapersTab() {
         const date = paper.date ? `<span class="meta-item">📅 ${escapeHtml(paper.date)}</span>` : '';
 
         html += `
-          <div class="paper-card" data-paper-key="${escapeHtml(paperTargetKey(paper))}" tabindex="0" role="button" aria-expanded="false" onclick="togglePaperCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePaperCard(this)}">
+          <div class="paper-card" data-paper-key="${escapeHtml(paperTargetKey(paper))}" data-paper-card="1" tabindex="0" role="button" aria-expanded="false">
             <div class="paper-card-title">${escapeHtml(paper.title)}</div>
             <div class="paper-card-authors">${escapeHtml(paper.authors)}</div>
             <div class="paper-card-meta">
@@ -5994,7 +6212,7 @@ function renderPapersTab() {
 
 function renderMaterialsTab() {
   let html = `
-    <div class="search-wrap" style="margin-bottom: 20px;">
+    <div class="search-wrap search-wrap--spaced">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
@@ -6948,7 +7166,7 @@ function lpKmRouteRowHtml(ev) {
   const track = ev.status === 'ready' && ev.total
     ? '<div class="km-lp-track" role="progressbar" aria-label="' + escapeHtml((ev.code || '') + ' 核心文章阅读进度') +
       '" aria-valuemin="0" aria-valuemax="' + ev.total + '" aria-valuenow="' + ev.done + '">' +
-      '<span class="km-lp-bar" style="width:' + ev.percent + '%"></span></div>'
+      '<span class="km-lp-bar" data-bar-width="' + ev.percent + '"></span></div>'
     : '';
   const action = lpKmContinueAction(ev, started);
   return '<li class="km-lp-item" data-km-route="' + escapeHtml(ev.slug) + '" data-km-route-state="' +
@@ -7006,6 +7224,7 @@ function lpApplyKmRouteProgress(ctx) {
     html += '<p class="km-lp-all-idle" data-km-route-all-idle="1"><a class="km-lp-nav-link" href="#/tech?tab=routes">进入技术导航选择学习路线 →</a></p>';
   }
   host.innerHTML = html;
+  applyBarWidths(host);
 }
 
 function lpApplyArticleRouteProgress(ctx) {
@@ -7490,7 +7709,7 @@ function kmBarHtml(items, total, emptyText) {
     const width = Math.max(3, Math.round((it.count / max) * 100));
     return '<li class="km-bar-row">' +
       '<span class="km-bar-label">' + escapeHtml(label) + '</span>' +
-      '<span class="km-bar-track" aria-hidden="true"><span class="km-bar-fill" style="width:' + width + '%"></span></span>' +
+      '<span class="km-bar-track" aria-hidden="true"><span class="km-bar-fill" data-bar-width="' + width + '"></span></span>' +
       '<span class="km-bar-value">' + it.count + (total ? ' · ' + pct + '%' : '') + '</span>' +
       '</li>';
   }).join('') + '</ul>';
@@ -7671,6 +7890,7 @@ function fillKnowledgeStats() {
     host.removeAttribute('aria-busy');
     host.setAttribute('data-km-an', '1');
     host.innerHTML = kmStatsHtml(r);
+    applyBarWidths(host);
     if (statsLine) {
       statsLine.textContent = '统计基于本机 ' + r.summary.totals.records + ' 条记录（只读）' +
         (r.status && r.status.degraded ? ' · 本地存储不可用，仅本次会话' : '');
@@ -9322,6 +9542,7 @@ document.addEventListener('click', function (e) {
 // 卡片 / 搜索结果的原生跳转统一走 data-href 事件委托：
 // 不把 URL 拼进内联 onclick，目标键里的引号、&、中文都不会变成代码。
 document.addEventListener('click', function (e) {
+  if (e.target && e.target.closest && e.target.closest('[data-tag-link]')) return;
   const el = e.target && e.target.closest ? e.target.closest('[data-href]') : null;
   if (!el) return;
   const tag = el.tagName;
@@ -9594,10 +9815,20 @@ function hideAppUpdateBanner() {
 }
 
 function announceAppVersionToController() {
-  if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
-  try {
-    navigator.serviceWorker.controller.postMessage({ type: 'CLIENT_HELLO', version: APP_VERSION });
-  } catch (err) {}
+  if (!('serviceWorker' in navigator)) return;
+  const controller = navigator.serviceWorker.controller;
+  if (!controller) return;
+  // M5B-R3：只在 controller 与页面兼容时声明版本。首次手动刷新可能暂时仍由旧 SW
+  // （M5A）接管导航；向旧 SW 发送新版本 CLIENT_HELLO 会被旧 SW 判为不兼容并把
+  // 新文档记入 legacy，导致其正文/延迟资源在首刷时被 503 拒绝。新 SW claim 后
+  // controllerchange 会再次调用本函数完成握手。
+  queryControllerVersion().then(function (swVersion) {
+    if (!swVersion || !appVersionCompatible(APP_VERSION, swVersion)) return;
+    if (navigator.serviceWorker.controller !== controller) return;
+    try {
+      controller.postMessage({ type: 'CLIENT_HELLO', version: APP_VERSION });
+    } catch (err) {}
+  });
 }
 
 function queryControllerVersion() {
@@ -9616,6 +9847,61 @@ function queryControllerVersion() {
       navigator.serviceWorker.controller.postMessage({ type: 'GET_SW_VERSION' }, [channel.port2]);
     } catch (err) { finish(null); }
   });
+}
+
+// M5B-R3：若等待中的 SW 与本页面版本兼容（例如首刷在旧 SW 尚未 activate 前完成，
+// 新文档已加载但新 SW 仍处于 waiting），主动请求其 skipWaiting 完成首次接管。
+// 不兼容（未来版本）的 waiting SW 不自动激活，继续保留受控刷新提示。
+let _waitingActivationWorker = null;
+let _waitingActivationPromise = null;
+function activateCompatibleWaitingWorker(worker) {
+  if (!worker) return Promise.resolve(false);
+  if (_waitingActivationWorker === worker && _waitingActivationPromise) return _waitingActivationPromise;
+  const promise = new Promise(function (resolve) {
+    let done = false;
+    const finish = function (v) { if (done) return; done = true; clearTimeout(timer); resolve(v || null); };
+    const timer = setTimeout(function () { finish(null); }, 1200);
+    let channel;
+    try { channel = new MessageChannel(); } catch (err) { finish(null); return; }
+    channel.port1.onmessage = function (ev) {
+      const data = ev.data || {};
+      if (data.type === 'APP_VERSION') finish(typeof data.version === 'string' ? data.version : null);
+    };
+    try {
+      worker.postMessage({ type: 'GET_SW_VERSION' }, [channel.port2]);
+    } catch (err) { finish(null); }
+  }).then(function (workerVersion) {
+    if (!workerVersion || !appVersionCompatible(APP_VERSION, workerVersion)) return false;
+    return new Promise(function (resolve) {
+      whenBlogNetworkQuiet(function () {
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (!reg || reg.waiting !== worker) { resolve(true); return; }
+          try {
+            worker.postMessage({ type: 'SKIP_WAITING' });
+            resolve(true);
+          } catch (err) {
+            resolve(false);
+          }
+        }).catch(function () {
+          try {
+            worker.postMessage({ type: 'SKIP_WAITING' });
+            resolve(true);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      });
+    });
+  });
+  _waitingActivationWorker = worker;
+  _waitingActivationPromise = promise;
+  promise.then(function () {}, function () {}).then(function () {
+    if (_waitingActivationPromise === promise) {
+      _waitingActivationWorker = null;
+      _waitingActivationPromise = null;
+    }
+  });
+  return promise;
 }
 
 if ('serviceWorker' in navigator) {
@@ -9667,11 +9953,17 @@ if ('serviceWorker' in navigator) {
         if (!worker || !worker.addEventListener) return;
         worker.addEventListener('statechange', function () {
           if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            showAppUpdateBanner('update-ready', null);
+            activateCompatibleWaitingWorker(worker).then(function (activated) {
+              if (!activated) showAppUpdateBanner('update-ready', null);
+            });
           }
         });
       };
-      if (reg.waiting) showAppUpdateBanner('update-ready', null);
+      if (reg.waiting) {
+        activateCompatibleWaitingWorker(reg.waiting).then(function (activated) {
+          if (!activated) showAppUpdateBanner('update-ready', null);
+        });
+      }
       if (reg.installing) watchWorker(reg.installing);
       if (reg.addEventListener) {
         reg.addEventListener('updatefound', function () { watchWorker(reg.installing); });
@@ -9686,6 +9978,54 @@ if ('serviceWorker' in navigator) {
 // ============================================
 // 分类 / 标签点击：事件委托，不再把数据拼进内联 onclick
 // ============================================
+// M5B：以受限属性驱动的 CSSOM 宽度设置替代内联 style 属性，保持严格 CSP 兼容。
+function applyBarWidths(root) {
+  const scope = root || document;
+  const bars = scope.querySelectorAll('[data-bar-width]');
+  for (let i = 0; i < bars.length; i++) {
+    const n = Number(bars[i].getAttribute('data-bar-width'));
+    if (!isFinite(n)) continue;
+    bars[i].style.width = Math.max(0, Math.min(100, n)) + '%';
+  }
+}
+
+// M5B：卡片与控件的原生交互统一走 data-* 属性事件委托，不再输出内联事件处理器。
+(function initDelegatedActions() {
+  const SELECTOR = '[data-reload-page],[data-notes-only],[data-paper-tab],[data-code-proj],[data-code-more],[data-paper-card]';
+  function pick(target) {
+    return target && target.closest ? target.closest(SELECTOR) : null;
+  }
+  function activate(el) {
+    if (el.hasAttribute('data-reload-page')) {
+      location.reload();
+    } else if (el.hasAttribute('data-notes-only')) {
+      setNotesOnly(el.getAttribute('data-notes-only') === '1');
+    } else if (el.hasAttribute('data-paper-tab')) {
+      setPaperTab(el.getAttribute('data-paper-tab') || 'papers');
+    } else if (el.hasAttribute('data-code-proj')) {
+      toggleCodeProject(Number(el.getAttribute('data-code-proj')));
+    } else if (el.hasAttribute('data-code-more')) {
+      loadMoreProjFiles(Number(el.getAttribute('data-code-more')), Number(el.getAttribute('data-code-from') || 0));
+    } else if (el.hasAttribute('data-paper-card')) {
+      togglePaperCard(el);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    const el = pick(e.target);
+    if (!el) return;
+    if (el.matches('a[href=""]') || el.tagName === 'A') e.preventDefault();
+    activate(el);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = pick(e.target);
+    if (!el || el.tagName === 'BUTTON' || el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    e.preventDefault();
+    activate(el);
+  });
+})();
+
 (function initDelegatedNav() {
   function pick(target) {
     if (!target || !target.closest) return null;

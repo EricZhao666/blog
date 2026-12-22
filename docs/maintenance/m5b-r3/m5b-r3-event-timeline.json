@@ -1,0 +1,365 @@
+{
+  "generatedAt": "2026-12-22T02:09:50.484Z",
+  "m5aCommit": "b65c962ff111f59ec42c7ba28b56e776657d773e",
+  "v1Version": "2026-12-18-2",
+  "v2Version": "2026-12-22-1",
+  "scenarios": [
+    {
+      "scenario": "A-installed-first-refresh",
+      "installedClick": true,
+      "navRequests": [
+        {
+          "t": 1797905346490,
+          "url": "http://127.0.0.1:35367/blog/"
+        }
+      ],
+      "responses": [
+        {
+          "t": 1797905346541,
+          "url": "/",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346615,
+          "url": "/vendor/atom-one-light.min.css",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346621,
+          "url": "/css/style.css",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346654,
+          "url": "/js/early-loader.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346751,
+          "url": "/vendor/marked.min.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346758,
+          "url": "/vendor/purify.min.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346786,
+          "url": "/js/user-posts.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346793,
+          "url": "/js/data.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346806,
+          "url": "/js/knowledge.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346839,
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346860,
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346934,
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905347036,
+          "url": "/js/content-links.js",
+          "status": 200,
+          "mismatch": ""
+        }
+      ],
+      "timeline": [
+        {
+          "t": 1797905346456,
+          "ev": "installed-click"
+        },
+        {
+          "t": 1797905346490,
+          "ev": "navigation-request",
+          "url": "/"
+        },
+        {
+          "t": 1797905346839,
+          "ev": "resource-response",
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346860,
+          "ev": "resource-response",
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905346934,
+          "ev": "resource-response",
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        }
+      ]
+    },
+    {
+      "scenario": "B-old-page-isolation",
+      "isolatedFetch": {
+        "status": 503,
+        "mismatch": "1",
+        "body": "{\"error\":\"client_version_mismatch\",\"version\":\"2026-12-22-1\"}",
+        "mark": null,
+        "tech": "undefined"
+      },
+      "navRequests": [
+        {
+          "t": 1797905354132,
+          "url": "http://127.0.0.1:35367/blog/"
+        }
+      ],
+      "responses": [
+        {
+          "t": 1797905355361,
+          "url": "/",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355450,
+          "url": "/css/style.css",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355458,
+          "url": "/vendor/atom-one-light.min.css",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355475,
+          "url": "/js/early-loader.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355565,
+          "url": "/vendor/marked.min.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355565,
+          "url": "/vendor/purify.min.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355569,
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355592,
+          "url": "/js/user-posts.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355593,
+          "url": "/js/data.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355603,
+          "url": "/js/knowledge.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355635,
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355710,
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905355765,
+          "url": "/js/content-links.js",
+          "status": 200,
+          "mismatch": ""
+        }
+      ]
+    },
+    {
+      "scenario": "C-multitab",
+      "p1Nav": [
+        {
+          "t": 1797905364245,
+          "url": "http://127.0.0.1:35367/blog/"
+        }
+      ],
+      "p2Nav": [
+        {
+          "t": 1797905366333,
+          "url": "http://127.0.0.1:35367/blog/"
+        }
+      ]
+    },
+    {
+      "scenario": "D-slow-network",
+      "slowMs": 3039,
+      "navRequests": [
+        {
+          "t": 1797905371996,
+          "url": "http://127.0.0.1:35367/blog/"
+        }
+      ],
+      "slowResponses": [
+        {
+          "t": 1797905372449,
+          "url": "/js/knowledge.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905372493,
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905372576,
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905373044,
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797905375091,
+          "url": "/data/posts/industrial-production-scheduling-system-architecture.md",
+          "status": 200,
+          "mismatch": ""
+        }
+      ]
+    },
+    {
+      "scenario": "E-offline-fallback",
+      "offline": {
+        "appVersion": "2026-12-18-2",
+        "controller": "2026-12-18-2",
+        "active": "2026-12-18-2",
+        "activeState": "activated",
+        "waiting": null,
+        "installing": false,
+        "caches": [
+          "blog-2026-12-18-2",
+          "blog-rt-2026-12-18-2"
+        ],
+        "hasEditor": true,
+        "editorValue": "M5B-R3-OFFLINE-DRAFT",
+        "draftRaw": "{\"mode\":\"edit\",\"id\":\"smart-manufacturing-joint-simulation-case\",\"title\":\"智能制造综合工程实践：生产、物流、质量与调度联合仿真\",\"date\":\"2026-12-08\",\"tags\":\"综合案例, 离散事件仿真, 调度对比, 可靠性断言, 智能制造\",\"excerpt\":\"用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。\",\"content\":\"M5B-R3-OFFLINE-DRAFT\",\"savedAt\":\"2026-12-22T02:09:39.492Z\"}",
+        "draftContent": "M5B-R3-OFFLINE-DRAFT",
+        "bannerVisible": false,
+        "bannerReason": "",
+        "sessionStamp": "m5a-session-ui4ka2oakr"
+      },
+      "recovered": {
+        "appVersion": "2026-12-22-1",
+        "controller": "2026-12-22-1",
+        "active": "2026-12-22-1",
+        "activeState": "activated",
+        "waiting": null,
+        "installing": false,
+        "caches": [
+          "blog-2026-12-22-1",
+          "blog-rt-2026-12-22-1"
+        ],
+        "hasEditor": true,
+        "editorValue": "M5B-R3-OFFLINE-DRAFT",
+        "draftRaw": "{\"mode\":\"edit\",\"id\":\"smart-manufacturing-joint-simulation-case\",\"title\":\"智能制造综合工程实践：生产、物流、质量与调度联合仿真\",\"date\":\"2026-12-08\",\"tags\":\"综合案例, 离散事件仿真, 调度对比, 可靠性断言, 智能制造\",\"excerpt\":\"用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。\",\"content\":\"M5B-R3-OFFLINE-DRAFT\",\"savedAt\":\"2026-12-22T02:09:42.065Z\"}",
+        "draftContent": "M5B-R3-OFFLINE-DRAFT",
+        "bannerVisible": false,
+        "bannerReason": "",
+        "sessionStamp": null
+      }
+    },
+    {
+      "scenario": "F-install-failure",
+      "failed": {
+        "appVersion": "2026-12-18-2",
+        "controller": "2026-12-18-2",
+        "active": "2026-12-18-2",
+        "activeState": "activated",
+        "waiting": null,
+        "installing": false,
+        "caches": [
+          "blog-2026-12-18-2",
+          "blog-rt-2026-12-18-2"
+        ],
+        "hasEditor": true,
+        "editorValue": "M5B-R3-INSTALL-FAIL-DRAFT",
+        "draftRaw": "{\"mode\":\"edit\",\"id\":\"smart-manufacturing-joint-simulation-case\",\"title\":\"智能制造综合工程实践：生产、物流、质量与调度联合仿真\",\"date\":\"2026-12-08\",\"tags\":\"综合案例, 离散事件仿真, 调度对比, 可靠性断言, 智能制造\",\"excerpt\":\"用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。\",\"content\":\"M5B-R3-INSTALL-FAIL-DRAFT\",\"savedAt\":\"2026-12-22T02:09:48.351Z\"}",
+        "draftContent": "M5B-R3-INSTALL-FAIL-DRAFT",
+        "bannerVisible": false,
+        "bannerReason": "",
+        "sessionStamp": "m5a-session-23j56gydi2j"
+      },
+      "recovered": {
+        "appVersion": "2026-12-22-1",
+        "controller": "2026-12-22-1",
+        "active": "2026-12-22-1",
+        "activeState": "activating",
+        "waiting": null,
+        "installing": false,
+        "caches": [
+          "blog-2026-12-22-1",
+          "blog-rt-2026-12-22-1"
+        ],
+        "hasEditor": true,
+        "editorValue": "M5B-R3-INSTALL-FAIL-DRAFT",
+        "draftRaw": "{\"mode\":\"edit\",\"id\":\"smart-manufacturing-joint-simulation-case\",\"title\":\"智能制造综合工程实践：生产、物流、质量与调度联合仿真\",\"date\":\"2026-12-08\",\"tags\":\"综合案例, 离散事件仿真, 调度对比, 可靠性断言, 智能制造\",\"excerpt\":\"用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。\",\"content\":\"M5B-R3-INSTALL-FAIL-DRAFT\",\"savedAt\":\"2026-12-22T02:09:48.792Z\"}",
+        "draftContent": "M5B-R3-INSTALL-FAIL-DRAFT",
+        "bannerVisible": false,
+        "bannerReason": "",
+        "sessionStamp": null
+      }
+    }
+  ]
+}

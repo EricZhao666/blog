@@ -1,0 +1,5 @@
+SHARD_PLAN_OK: mode=parallel shards=4 suites=114 total_est=1804.8s spread=0.0s plan_digest=ba6c848550d7
+  shard-0: 30 suites, est 451.2s {'jsdom': 10, 'python': 10, 'browser': 10}
+  shard-1: 28 suites, est 451.2s {'jsdom': 13, 'python': 5, 'browser': 10}
+  shard-2: 28 suites, est 451.2s {'jsdom': 10, 'python': 7, 'browser': 11}
+  shard-3: 28 suites, est 451.2s {'jsdom': 7, 'python': 7, 'browser': 14}

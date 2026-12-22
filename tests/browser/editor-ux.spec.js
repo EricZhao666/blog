@@ -289,7 +289,7 @@ async function main() {
       const pattern = '路由切换测试 ' + Date.now();
       const body = await page.inputValue('#editorContent');
       await page.fill('#editorContent', body + '\n\n' + pattern + '\n');
-      await page.click('button[onclick="saveDraft()"]');
+      await page.click('button[data-editor-action="save-draft"]');
       await page.waitForTimeout(150);
 
       await page.evaluate(() => { location.hash = '#/'; });
