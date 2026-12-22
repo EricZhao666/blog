@@ -1,0 +1,47 @@
+=== P1 白名单构建与可复现性 ===
+PASS P1.1 白名单构建与双次隔离检查均成功  (PAGES_ARTIFACT_CHECK: PASS files=331 bytes=8394309 tree=516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2)
+PASS P1.2 Python 双次构建可复现（digest/count/bytes/file hash/目录清单全一致）  ({"sameBytes":true,"sameCount":true,"sameDigest":true,"sameFileHashes":true,"sameOutputListing":true})
+PASS P1.3 产物 SW/APP 版本一致且为当前正式版本  (2026-12-22-1 / 2026-12-22-1)
+PASS P1.4 Node 独立重算产物数量/总字节/treeDigest/逐文件哈希与 manifest 完全一致  ({"files":331,"bytes":8394309,"digest":"516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2","manifestDigest":"516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2"})
+PASS P1.5 产物运行时闭合无缺失（SW 资产/HTML 引用/manifest 图标/sitemap/feed）  ({"cssReferences":0,"feedInternalLinks":127,"firstScreenJs":{"budgetBytes":640000,"bytes":591232,"files":["js/early-loader.js","js/data.js","js/user-posts.js","js/knowledge.js","js/app.js"],"headroomBytes":48768,"method":"scripts/resource_budget.py:first_screen_manifest(index.html)"},"htmlPages":143,"htmlReferences":4432,"manifestIcons":3,"missingReferences":)
+PASS P1.6 生成内容规模保持（126 文章静态页/正文，15 笔记页）  ({"bodies":{"count":126,"manifest":"data/posts/manifest.json"},"notes":{"count":15,"module":"js/note-slugs.js"},"posts":{"count":126,"manifest":"data/static-post-pages.json"}})
+
+=== P2 默认拒绝边界与策略闭包 ===
+PASS P2.1 未知/未授权文件默认不进入公开产物（跟踪文件与产物集合无交集泄漏）  ({"tracked":1364,"artifact":331,"excluded":1033,"leaked":[]})
+PASS P2.2 产物不含任何 denyPrefixes/denyExact 禁止路径  ({"prefixHits":[],"exactHits":[]})
+PASS P2.3 公开根文件与 .nojekyll 完整保留  (["index.html","404.html","manifest.json","robots.txt","sitemap.xml","feed.xml","sw.js",".nojekyll"])
+
+=== P3 只读脱敏审计与发布产物扫描 ===
+PASS P3.1 发布边界审计通过：0 真实凭据、0 产物阻断项、无未授权/缺失文件  ({"artifactBlockers":0,"note":"真实凭据在仓库任何位置都会阻断；发布产物中的本机路径/未知文件/敏感模式也会阻断；历史证据中的路径仅记录不阻断且默认排除。","ok":true,"secretRuleOccurrences":0})
+PASS P3.2 分类统计覆盖五类且当前无确认敏感/待人工敏感项  ({"tracked":1364,"categories":{"1":0,"2":0,"3":136,"4":256,"5":3},"rows":1364})
+PASS P3.3 产物中无本机绝对路径/凭据；仅正常技术示例网络字段作为 warning  ([{"count":3,"kind":"network","path":"data/posts/industrial-protocols-notes.md","reason":"正常技术样例/需人工确认的公开内容","redactedDigests":["37d7a80604","2a39f1eedc","725b4c8929"],"rule":"private_ipv4"},{"count":3,"kind":"network","path":"data/search-index.json","reason":"正常技术样例/需人工确认的公开内容","redactedDigests":["37d7a80604","2a39f1eedc","725b4c8929"],"rule":"private_ipv4"})
+PASS P3.4 审计输出未包含原始敏感值字段（只包含脱敏摘要/计数）  (redaction contract)
+
+=== P4 受控产物服务器：全部白名单 URL 可访问、排除路径不可访问 ===
+PASS P4.1 全部 331 个白名单 URL 返回 200 且字节/哈希与 manifest 一致  ({"files":331,"failures":[]})
+PASS P4.2 所有不允许发布的代表路径/目录/未知 SPA 路径通过产物服务器均 404  ({"tested":31,"bad":[]})
+
+=== P5 CSP / SEO / 搜索与图谱数据完整性（静态产物） ===
+PASS P5.1 全部 143 个公开 HTML 严格 CSP meta 完全一致，无 unsafe-inline/unsafe-eval  ({"pages":143,"bad":[]})
+PASS P5.2 所有静态页 canonical 自洽且数量覆盖文章/笔记/首页  ({"canonicalCount":142,"mismatch":[]})
+PASS P5.3 sitemap URL 数量与闭合声明一致且全部指向产物内路径  ({"locs":143,"missing":[]})
+PASS P5.4 RSS 126 个 item 与文章规模一致，内部链接全部有效  ({"items":126,"missing":[]})
+PASS P5.5 搜索索引/知识图谱/论文公开数据完整且与静态文章规模一致  ({"search":126,"nodes":573,"papers":270})
+
+=== P6 真实浏览器：CSP 注入阻断 / SPA / SW 首次安装与离线 ===
+PASS P6.1 产物页面经标准服务器加载，无响应头 CSP，仅靠严格 meta 即可阻断注入脚本  ({"pwned":[false,false],"evilHits":0,"events":[{"violatedDirective":"script-src-elem","effectiveDirective":"script-src-elem","blockedURI":"inline","disposition":"enforce","documentURI":"http://127.0.0.1:43645/blog/"},{"violatedDirective":"script-src-elem","effectiveDirective":"script-src-elem","blockedURI":"https://evil.example/m5c.js","disposition":"enforce")
+PASS P6.2 首页首次加载成功、版本正确、严格 CSP 生效、无 4xx/5xx 与请求失败  ({"ver":"2026-12-22-1","cards":126,"bad":[],"failed":[]})
+PASS P6.3 SPA 核心路由（文章/图谱/论文/知识统计/编辑器）在纯产物服务器上均正常渲染  ({"routes":[{"route":"#/post/smart-manufacturing-joint-simulation-case","ok":true},{"route":"#/graph","ok":true},{"route":"#/papers","ok":true},{"route":"#/knowledge?tab=stats","ok":true},{"route":"#/editor/smart-manufacturing-joint-simulation-case","ok":true}],"bad":[]})
+PASS P6.4 静态文章页/笔记页/自定义 404（含 404.js 跳回入口）在产物服务器上均正常  ({"post":{"status":200,"title":"智能制造综合工程实践：生产、物流、质量与调度联合仿真 · Eric's Note","len":3740},"notes":{"status":200,"len":548},"notFound":{"status":404,"rawHas404":true,"redirected":{"path":"/blog/","cards":126}}})
+PASS P6.5 SW 首次安装/接管成功，缓存名与当前版本一致且全部缓存 URL 位于 /blog/ scope 并在白名单产物内  ({"ready":{"ctrl":true,"activeState":"activated","waiting":false,"installing":false},"names":["blog-2026-12-22-1","blog-rt-2026-12-22-1"],"cached":70,"violations":[]})
+PASS P6.6 离线状态下首次安装的 SW 可恢复首页与已访问 SPA 深链，无未捕获异常  ({"offline":{"homeOff":{"ver":"2026-12-22-1","cards":126},"deepOff":{"hash":"#/post/smart-manufacturing-joint-simulation-case","len":3318}},"errors":[]})
+
+=== P7 真实 M5A → 白名单产物 V2：旧页隔离 + 首次手动刷新 + 草稿恢复 ===
+PASS P7.0 V1 来自真实 M5A 提交且版本为 2026-12-18-2  (v1=2026-12-18-2 v2=2026-12-22-1)
+PASS P7.1 V1 编辑器就绪、草稿写入成功、初始 M5A 版本稳定  ({"ver":"2026-12-18-2","ctrl":"2026-12-18-2","editor":true,"draft":"M5C-ARTIFACT-FIRST-REFRESH-DRAFT"})
+PASS P7.2 V2 发布后旧页面不自动刷新，保持 M5A/草稿，显示更新横幅且延迟资源仍被 503 隔离  ({"banner":{"visible":true,"reason":"update-ready","ver":"2026-12-18-2"},"iso":{"status":503,"mismatch":"1","mark":null,"body":"{\"error\":\"client_version_mismatch\",\"version\":\"2026-12-22-1\"}"},"ver":"2026-12-18-2"})
+PASS P7.3 首次手动刷新仅发生一次导航，进入 V2 且编辑器正文/未保存草稿完整恢复  ({"nav":1,"ver":"2026-12-22-1","hasEditor":true,"val":"M5C-ARTIFACT-FIRST-REFRESH-DRAFT"})
+PASS P7.4 首刷正文请求 200，无 503/版本不匹配/4xx/5xx，无未捕获异常  ({"bodyResp":{"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"bad":[],"errors":[]})
+PASS P7.5 首刷后 V2 SW 完成接管且新旧缓存清理为仅 V2 两份缓存  ({"active":"2026-12-22-1","ctrl":"2026-12-22-1","caches":["blog-2026-12-22-1","blog-rt-2026-12-22-1"]})
+
+共 32 项，PASS 32，FAIL 0

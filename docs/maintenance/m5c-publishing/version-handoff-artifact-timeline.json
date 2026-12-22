@@ -1,0 +1,417 @@
+{
+  "generatedAt": "2026-12-22T07:25:06.868Z",
+  "m5aCommit": "b65c962ff111f59ec42c7ba28b56e776657d773e",
+  "checks": [
+    {
+      "name": "P1.1 白名单构建与双次隔离检查均成功",
+      "ok": true,
+      "detail": "PAGES_ARTIFACT_CHECK: PASS files=331 bytes=8394309 tree=516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2"
+    },
+    {
+      "name": "P1.2 Python 双次构建可复现（digest/count/bytes/file hash/目录清单全一致）",
+      "ok": true,
+      "detail": "{\"sameBytes\":true,\"sameCount\":true,\"sameDigest\":true,\"sameFileHashes\":true,\"sameOutputListing\":true}"
+    },
+    {
+      "name": "P1.3 产物 SW/APP 版本一致且为当前正式版本",
+      "ok": true,
+      "detail": "2026-12-22-1 / 2026-12-22-1"
+    },
+    {
+      "name": "P1.4 Node 独立重算产物数量/总字节/treeDigest/逐文件哈希与 manifest 完全一致",
+      "ok": true,
+      "detail": "{\"files\":331,\"bytes\":8394309,\"digest\":\"516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2\",\"manifestDigest\":\"516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2\"}"
+    },
+    {
+      "name": "P1.5 产物运行时闭合无缺失（SW 资产/HTML 引用/manifest 图标/sitemap/feed）",
+      "ok": true,
+      "detail": "{\"cssReferences\":0,\"feedInternalLinks\":127,\"firstScreenJs\":{\"budgetBytes\":640000,\"bytes\":591232,\"files\":[\"js/early-loader.js\",\"js/data.js\",\"js/user-posts.js\",\"js/knowledge.js\",\"js/app.js\"],\"headroomBytes\":48768,\"method\":\"scripts/resource_budget.py:first_screen_manifest(index.html)\"},\"htmlPages\":143,\"htmlReferences\":4432,\"manifestIcons\":3,\"missingReferences\":0,\"sitemapUrls\":143,\"swAssetLists\":{\"FIRST_SCREEN_ASSETS\":9,\"OPTIONAL_ASSETS\":31,\"OPTIONAL_CORE\":9,\"REQUIRED_ASSETS\":10},\"versionContract\":{\"appVersion\":\"2026-12-22-1\",\"cacheVersion\":\"2026-12-22-1\",\"consistent\":true}}"
+    },
+    {
+      "name": "P1.6 生成内容规模保持（126 文章静态页/正文，15 笔记页）",
+      "ok": true,
+      "detail": "{\"bodies\":{\"count\":126,\"manifest\":\"data/posts/manifest.json\"},\"notes\":{\"count\":15,\"module\":\"js/note-slugs.js\"},\"posts\":{\"count\":126,\"manifest\":\"data/static-post-pages.json\"}}"
+    },
+    {
+      "name": "P2.1 未知/未授权文件默认不进入公开产物（跟踪文件与产物集合无交集泄漏）",
+      "ok": true,
+      "detail": "{\"tracked\":1364,\"artifact\":331,\"excluded\":1033,\"leaked\":[]}"
+    },
+    {
+      "name": "P2.2 产物不含任何 denyPrefixes/denyExact 禁止路径",
+      "ok": true,
+      "detail": "{\"prefixHits\":[],\"exactHits\":[]}"
+    },
+    {
+      "name": "P2.3 公开根文件与 .nojekyll 完整保留",
+      "ok": true,
+      "detail": "[\"index.html\",\"404.html\",\"manifest.json\",\"robots.txt\",\"sitemap.xml\",\"feed.xml\",\"sw.js\",\".nojekyll\"]"
+    },
+    {
+      "name": "P3.1 发布边界审计通过：0 真实凭据、0 产物阻断项、无未授权/缺失文件",
+      "ok": true,
+      "detail": "{\"artifactBlockers\":0,\"note\":\"真实凭据在仓库任何位置都会阻断；发布产物中的本机路径/未知文件/敏感模式也会阻断；历史证据中的路径仅记录不阻断且默认排除。\",\"ok\":true,\"secretRuleOccurrences\":0}"
+    },
+    {
+      "name": "P3.2 分类统计覆盖五类且当前无确认敏感/待人工敏感项",
+      "ok": true,
+      "detail": "{\"tracked\":1364,\"categories\":{\"1\":0,\"2\":0,\"3\":136,\"4\":256,\"5\":3},\"rows\":1364}"
+    },
+    {
+      "name": "P3.3 产物中无本机绝对路径/凭据；仅正常技术示例网络字段作为 warning",
+      "ok": true,
+      "detail": "[{\"count\":3,\"kind\":\"network\",\"path\":\"data/posts/industrial-protocols-notes.md\",\"reason\":\"正常技术样例/需人工确认的公开内容\",\"redactedDigests\":[\"37d7a80604\",\"2a39f1eedc\",\"725b4c8929\"],\"rule\":\"private_ipv4\"},{\"count\":3,\"kind\":\"network\",\"path\":\"data/search-index.json\",\"reason\":\"正常技术样例/需人工确认的公开内容\",\"redactedDigests\":[\"37d7a80604\",\"2a39f1eedc\",\"725b4c8929\"],\"rule\":\"private_ipv4\"},{\"count\":3,\"kind\":\"network\",\"path\":\"posts/industrial-protocols-notes.html\",\"reason\":\"正常技术样例/需人工确认的公开内容\",\"redactedDigests\":[\"37d7a80604\",\"2a39f1eedc\",\"725b4c8929\"],\"rule\":\"private_ipv4\"},{\"count\":1,\"kind\":\"network\",\"path\":\"vendor/purify.min.js\",\"reason\":\"正常技术样例/需人工确认的公开内容\",\"redactedDigests\":[\"b37f29bbf9\"],\"rule\":\"local_host\"}]"
+    },
+    {
+      "name": "P3.4 审计输出未包含原始敏感值字段（只包含脱敏摘要/计数）",
+      "ok": true,
+      "detail": "redaction contract"
+    },
+    {
+      "name": "P4.1 全部 331 个白名单 URL 返回 200 且字节/哈希与 manifest 一致",
+      "ok": true,
+      "detail": "{\"files\":331,\"failures\":[]}"
+    },
+    {
+      "name": "P4.2 所有不允许发布的代表路径/目录/未知 SPA 路径通过产物服务器均 404",
+      "ok": true,
+      "detail": "{\"tested\":31,\"bad\":[]}"
+    },
+    {
+      "name": "P5.1 全部 143 个公开 HTML 严格 CSP meta 完全一致，无 unsafe-inline/unsafe-eval",
+      "ok": true,
+      "detail": "{\"pages\":143,\"bad\":[]}"
+    },
+    {
+      "name": "P5.2 所有静态页 canonical 自洽且数量覆盖文章/笔记/首页",
+      "ok": true,
+      "detail": "{\"canonicalCount\":142,\"mismatch\":[]}"
+    },
+    {
+      "name": "P5.3 sitemap URL 数量与闭合声明一致且全部指向产物内路径",
+      "ok": true,
+      "detail": "{\"locs\":143,\"missing\":[]}"
+    },
+    {
+      "name": "P5.4 RSS 126 个 item 与文章规模一致，内部链接全部有效",
+      "ok": true,
+      "detail": "{\"items\":126,\"missing\":[]}"
+    },
+    {
+      "name": "P5.5 搜索索引/知识图谱/论文公开数据完整且与静态文章规模一致",
+      "ok": true,
+      "detail": "{\"search\":126,\"nodes\":573,\"papers\":270}"
+    },
+    {
+      "name": "P6.1 产物页面经标准服务器加载，无响应头 CSP，仅靠严格 meta 即可阻断注入脚本",
+      "ok": true,
+      "detail": "{\"pwned\":[false,false],\"evilHits\":0,\"events\":[{\"violatedDirective\":\"script-src-elem\",\"effectiveDirective\":\"script-src-elem\",\"blockedURI\":\"inline\",\"disposition\":\"enforce\",\"documentURI\":\"http://127.0.0.1:43645/blog/\"},{\"violatedDirective\":\"script-src-elem\",\"effectiveDirective\":\"script-src-elem\",\"blockedURI\":\"https://evil.example/m5c.js\",\"disposition\":\"enforce\",\"documentURI\":\"http://127.0.0.1:43645/blog/\"}]}"
+    },
+    {
+      "name": "P6.2 首页首次加载成功、版本正确、严格 CSP 生效、无 4xx/5xx 与请求失败",
+      "ok": true,
+      "detail": "{\"ver\":\"2026-12-22-1\",\"cards\":126,\"bad\":[],\"failed\":[]}"
+    },
+    {
+      "name": "P6.3 SPA 核心路由（文章/图谱/论文/知识统计/编辑器）在纯产物服务器上均正常渲染",
+      "ok": true,
+      "detail": "{\"routes\":[{\"route\":\"#/post/smart-manufacturing-joint-simulation-case\",\"ok\":true},{\"route\":\"#/graph\",\"ok\":true},{\"route\":\"#/papers\",\"ok\":true},{\"route\":\"#/knowledge?tab=stats\",\"ok\":true},{\"route\":\"#/editor/smart-manufacturing-joint-simulation-case\",\"ok\":true}],\"bad\":[]}"
+    },
+    {
+      "name": "P6.4 静态文章页/笔记页/自定义 404（含 404.js 跳回入口）在产物服务器上均正常",
+      "ok": true,
+      "detail": "{\"post\":{\"status\":200,\"title\":\"智能制造综合工程实践：生产、物流、质量与调度联合仿真 · Eric's Note\",\"len\":3740},\"notes\":{\"status\":200,\"len\":548},\"notFound\":{\"status\":404,\"rawHas404\":true,\"redirected\":{\"path\":\"/blog/\",\"cards\":126}}}"
+    },
+    {
+      "name": "P6.5 SW 首次安装/接管成功，缓存名与当前版本一致且全部缓存 URL 位于 /blog/ scope 并在白名单产物内",
+      "ok": true,
+      "detail": "{\"ready\":{\"ctrl\":true,\"activeState\":\"activated\",\"waiting\":false,\"installing\":false},\"names\":[\"blog-2026-12-22-1\",\"blog-rt-2026-12-22-1\"],\"cached\":70,\"violations\":[]}"
+    },
+    {
+      "name": "P6.6 离线状态下首次安装的 SW 可恢复首页与已访问 SPA 深链，无未捕获异常",
+      "ok": true,
+      "detail": "{\"offline\":{\"homeOff\":{\"ver\":\"2026-12-22-1\",\"cards\":126},\"deepOff\":{\"hash\":\"#/post/smart-manufacturing-joint-simulation-case\",\"len\":3318}},\"errors\":[]}"
+    },
+    {
+      "name": "P7.0 V1 来自真实 M5A 提交且版本为 2026-12-18-2",
+      "ok": true,
+      "detail": "v1=2026-12-18-2 v2=2026-12-22-1"
+    },
+    {
+      "name": "P7.1 V1 编辑器就绪、草稿写入成功、初始 M5A 版本稳定",
+      "ok": true,
+      "detail": "{\"ver\":\"2026-12-18-2\",\"ctrl\":\"2026-12-18-2\",\"editor\":true,\"draft\":\"M5C-ARTIFACT-FIRST-REFRESH-DRAFT\"}"
+    },
+    {
+      "name": "P7.2 V2 发布后旧页面不自动刷新，保持 M5A/草稿，显示更新横幅且延迟资源仍被 503 隔离",
+      "ok": true,
+      "detail": "{\"banner\":{\"visible\":true,\"reason\":\"update-ready\",\"ver\":\"2026-12-18-2\"},\"iso\":{\"status\":503,\"mismatch\":\"1\",\"mark\":null,\"body\":\"{\\\"error\\\":\\\"client_version_mismatch\\\",\\\"version\\\":\\\"2026-12-22-1\\\"}\"},\"ver\":\"2026-12-18-2\"}"
+    },
+    {
+      "name": "P7.3 首次手动刷新仅发生一次导航，进入 V2 且编辑器正文/未保存草稿完整恢复",
+      "ok": true,
+      "detail": "{\"nav\":1,\"ver\":\"2026-12-22-1\",\"hasEditor\":true,\"val\":\"M5C-ARTIFACT-FIRST-REFRESH-DRAFT\"}"
+    },
+    {
+      "name": "P7.4 首刷正文请求 200，无 503/版本不匹配/4xx/5xx，无未捕获异常",
+      "ok": true,
+      "detail": "{\"bodyResp\":{\"url\":\"/data/posts/smart-manufacturing-joint-simulation-case.md\",\"status\":200,\"mismatch\":\"\"},\"bad\":[],\"errors\":[]}"
+    },
+    {
+      "name": "P7.5 首刷后 V2 SW 完成接管且新旧缓存清理为仅 V2 两份缓存",
+      "ok": true,
+      "detail": "{\"active\":\"2026-12-22-1\",\"ctrl\":\"2026-12-22-1\",\"caches\":[\"blog-2026-12-22-1\",\"blog-rt-2026-12-22-1\"]}"
+    }
+  ],
+  "artifact": {
+    "treeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2",
+    "fileCount": 331,
+    "totalBytes": 8394309,
+    "swVersion": "2026-12-22-1",
+    "appVersion": "2026-12-22-1",
+    "categories": {
+      "icon": {
+        "bytes": 533303,
+        "count": 4
+      },
+      "notes-index": {
+        "bytes": 7674,
+        "count": 1
+      },
+      "post-body": {
+        "bytes": 983121,
+        "count": 126
+      },
+      "root-public": {
+        "bytes": 152881,
+        "count": 8
+      },
+      "runtime-data": {
+        "bytes": 1861327,
+        "count": 3
+      },
+      "runtime-js": {
+        "bytes": 2252901,
+        "count": 42
+      },
+      "static-note-page": {
+        "bytes": 194559,
+        "count": 14
+      },
+      "static-post-page": {
+        "bytes": 2072712,
+        "count": 126
+      },
+      "stylesheet": {
+        "bytes": 209131,
+        "count": 3
+      },
+      "vendor": {
+        "bytes": 126700,
+        "count": 4
+      }
+    },
+    "closure": {
+      "cssReferences": 0,
+      "feedInternalLinks": 127,
+      "firstScreenJs": {
+        "budgetBytes": 640000,
+        "bytes": 591232,
+        "files": [
+          "js/early-loader.js",
+          "js/data.js",
+          "js/user-posts.js",
+          "js/knowledge.js",
+          "js/app.js"
+        ],
+        "headroomBytes": 48768,
+        "method": "scripts/resource_budget.py:first_screen_manifest(index.html)"
+      },
+      "htmlPages": 143,
+      "htmlReferences": 4432,
+      "manifestIcons": 3,
+      "missingReferences": 0,
+      "sitemapUrls": 143,
+      "swAssetLists": {
+        "FIRST_SCREEN_ASSETS": 9,
+        "OPTIONAL_ASSETS": 31,
+        "OPTIONAL_CORE": 9,
+        "REQUIRED_ASSETS": 10
+      },
+      "versionContract": {
+        "appVersion": "2026-12-22-1",
+        "cacheVersion": "2026-12-22-1",
+        "consistent": true
+      }
+    }
+  },
+  "scenarios": {
+    "cspInjection": "blocked-inline-and-external-script",
+    "firstInstallOffline": {
+      "homeOff": {
+        "ver": "2026-12-22-1",
+        "cards": 126
+      },
+      "deepOff": {
+        "hash": "#/post/smart-manufacturing-joint-simulation-case",
+        "len": 3318
+      }
+    },
+    "m5aToArtifactFirstRefresh": {
+      "mark": "M5C-ARTIFACT-FIRST-REFRESH-DRAFT",
+      "navRequests": [
+        "http://127.0.0.1:34441/blog/"
+      ],
+      "responses": [
+        {
+          "url": "/",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/vendor/atom-one-light.min.css",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/css/style.css",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/early-loader.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/vendor/marked.min.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/vendor/purify.min.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/user-posts.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/data.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/knowledge.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "url": "/js/content-links.js",
+          "status": 200,
+          "mismatch": ""
+        }
+      ],
+      "timeline": [
+        {
+          "t": 1797924301916,
+          "ev": "navigation-request",
+          "url": "/"
+        },
+        {
+          "t": 1797924301997,
+          "ev": "resource-response",
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797924301997,
+          "ev": "resource-response",
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797924302037,
+          "ev": "resource-response",
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797924305347,
+          "ev": "resource-response",
+          "url": "/js/tech-navigation.js",
+          "status": 503,
+          "mismatch": "1"
+        },
+        {
+          "t": 1797924305352,
+          "ev": "click-manual-refresh"
+        },
+        {
+          "t": 1797924305398,
+          "ev": "navigation-request",
+          "url": "/"
+        },
+        {
+          "t": 1797924306624,
+          "ev": "resource-response",
+          "url": "/js/editor.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797924306649,
+          "ev": "resource-response",
+          "url": "/js/app.js",
+          "status": 200,
+          "mismatch": ""
+        },
+        {
+          "t": 1797924306684,
+          "ev": "resource-response",
+          "url": "/data/posts/smart-manufacturing-joint-simulation-case.md",
+          "status": 200,
+          "mismatch": ""
+        }
+      ],
+      "after": {
+        "appVersion": "2026-12-22-1",
+        "controller": "2026-12-22-1",
+        "active": "2026-12-22-1",
+        "activeState": "activated",
+        "waiting": null,
+        "installing": false,
+        "caches": [
+          "blog-2026-12-22-1",
+          "blog-rt-2026-12-22-1"
+        ],
+        "hasEditor": true,
+        "editorValue": "M5C-ARTIFACT-FIRST-REFRESH-DRAFT",
+        "draftRaw": "{\"mode\":\"edit\",\"id\":\"smart-manufacturing-joint-simulation-case\",\"title\":\"智能制造综合工程实践：生产、物流、质量与调度联合仿真\",\"date\":\"2026-12-08\",\"tags\":\"综合案例, 离散事件仿真, 调度对比, 可靠性断言, 智能制造\",\"excerpt\":\"用一个完全合成的四工位产线仿真，在相同外生输入下对比 FIFO 基线与动态调度，覆盖六类工况与 10 个种子，并给出可靠性断言与真实结果，包括无改善的指标。\",\"content\":\"M5C-ARTIFACT-FIRST-REFRESH-DRAFT\",\"savedAt\":\"2026-12-22T07:25:05.392Z\"}",
+        "draftContent": "M5C-ARTIFACT-FIRST-REFRESH-DRAFT",
+        "bannerVisible": false,
+        "bannerReason": ""
+      }
+    }
+  }
+}

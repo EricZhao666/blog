@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repository": "EricZhao666/blog",
+  "branch": "maintenance/m5c-pages-publishing-boundary",
+  "status": "PENDING",
+  "pr": {
+    "number": null,
+    "url": null,
+    "state": "PENDING"
+  },
+  "runs": {
+    "pushTests": {"status": "PENDING", "runId": null, "url": null, "headSha": null},
+    "prTests": {"status": "PENDING", "runId": null, "url": null, "headSha": null},
+    "contentGate": {"status": "PENDING", "runId": null, "url": null, "headSha": null}
+  },
+  "note": "本地阶段：等待推送分支、创建 PR 并记录最终 SHA 的真实 GitHub Actions 结果。"
+}

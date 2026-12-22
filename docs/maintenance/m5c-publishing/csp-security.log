@@ -1,0 +1,51 @@
+PASS S1 全站静态 HTML 均部署同一严格 CSP meta（143 页）
+PASS S1 静态文章页 126 篇、静态笔记页 14 篇（含索引 15 页）均已纳入扫描  (posts=126 notes=14)
+PASS S2 正式 CSP 含全部原则指令且无 unsafe-eval / unsafe-inline  (default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self')
+PASS S2 meta CSP 未使用不支持的 frame-ancestors / report-uri / report-to / sandbox 指令
+PASS S3 第一方生产 JS 无 eval / new Function / 字符串定时器 / document.write  (scanned=42)
+PASS S3 app.js 已用静态 typeof 映射替换 DATA_GLOBALS eval 探测
+PASS S3 app.js 已用受限字面量解析器替换 new Function 解析 POSTS
+PASS S3 editor.js 仅展示/导出代码文本，不包含动态执行入口
+PASS S4 index.html 内联 early-loader 已外置为同源脚本，仅保留非执行 JSON-LD  (js/early-loader.js,js/data.js,js/user-posts.js,js/knowledge.js,js/app.js)
+PASS S4 404.html 已外置脚本与样式并使用 /blog/ 绝对路径资源
+PASS S5 SW 离线兜底页使用独立严格 CSP（default-src none / style-src self）且无内联样式脚本
+PASS S5 SW 预缓存包含新增首屏外部资源 css/offline.css 与 js/early-loader.js
+PASS S5 既有实验室可信脚本全部保留（未因安全加固删功能）  (labs=18)
+PASS S6 Report-Only 模式下内联脚本不被阻断，但会产生 securitypolicyviolation（disposition=report）  ([{"violatedDirective":"script-src-elem","effectiveDirective":"script-src-elem","blockedURI":"inline","disposition":"report","sample":"","documentURI":"http://127.0.0.1:44907/blog/ro-fixture.html"}])
+PASS S6 Report-Only 违规通过 report-uri 到达服务端（可采集真实浏览器基线）  ([{"document-uri":"http://127.0.0.1:44907/blog/ro-fixture.html","referrer":"","violated-directive":"script-src-elem","effective-directive":"script-src-elem","original-policy":"default-src 'self'; script-src 'self'; report-uri /blog/csp-report","disposition":"report","blocked-uri":"inline","line-numbe)
+PASS S7 本地无 CSP 响应头：仅靠页面 meta 即生效（部署形态与 GitHub Pages 一致）  (header=none)
+PASS S8 内联 <script> 注入被 CSP 阻断且未执行（script-src-elem）  (executed=false events=[{"violatedDirective":"script-src-elem","effectiveDirective":"script-src-elem","blockedURI":"inline","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S8 eval 与 new Function 被 CSP 阻断（无 unsafe-eval）  ({"evalErr":"EvalError","fnErr":"EvalError","evalRan":false,"fnRan":false,"done":true} events=[{"violatedDirective":"script-src","effectiveDirective":"script-src","blockedURI":"eval","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"},{"violatedDirective":"script-src","e)
+PASS S8 字符串 setTimeout 被阻断且未执行（未绕过动态执行要求）  (events=[{"violatedDirective":"script-src","effectiveDirective":"script-src","blockedURI":"eval","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S8 动态内联事件属性 onclick 被阻断且点击不执行  (events=[{"violatedDirective":"script-src-attr","effectiveDirective":"script-src-attr","blockedURI":"inline","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S8 外部恶意脚本被 CSP 阻断（script-src 仅允许 self 与 giscus）  (events=[{"violatedDirective":"script-src-elem","effectiveDirective":"script-src-elem","blockedURI":"https://evil.example/m5b-ext.js","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S8 connect-src 阻断外部 fetch  (blocked:TypeError events=[{"violatedDirective":"connect-src","effectiveDirective":"connect-src","blockedURI":"https://evil.example/csp-connect","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S8 img-src 与 frame-src 阻断外部图片和 iframe  ([{"violatedDirective":"img-src","effectiveDirective":"img-src","blockedURI":"http://evil.example/m5b.png","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"},{"violatedDirective":"frame-src","effectiveDirective":"frame-src","blockedURI":"https://evil.example","dispositi)
+PASS S8 内联 <style> 被 style-src-elem 阻断（未放开通用 unsafe-inline）  ([{"violatedDirective":"style-src-elem","effectiveDirective":"style-src-elem","blockedURI":"inline","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S8 可信 CSSOM 宽度设置（data-bar-width）在严格 CSP 下保持可用  ({"ok":true,"width":"42%"})
+PASS S8 无响应头 + 严格 meta CSP 下首页运行无 pageerror
+PASS S9 parsePostsSource 正确解析受限 JS 字面量并兼容注释/尾逗号/POSTS.push  ([{"id":"a","title":"TA","n":1,"ok":true,"nil":null,"tags":["x"]}])
+PASS S9 parsePostsSource 拒绝函数表达式/模板字符串且不执行任何代码  ({"ok":true,"parsed":"[{\"id\":\"a\",\"title\":\"TA\",\"n\":1,\"ok\":true,\"nil\":null,\"tags\":[\"x\"]}]","evilThrew":true,"evilRan":false,"escapedRejected":true,"noProto":true,"pushOk":true,"pushEvilThrew":true})
+PASS S9 dataReady 静态映射对未知键安全返回 false  ({"noUnknown":true,"papersBefore":false})
+PASS S10 marked + DOMPurify 按需加载成功  (true)
+PASS S10 Markdown 恶意 HTML/SVG/iframe/事件属性/危险协议全部被净化且未执行  (attacks=11 dangerous= pwned=)
+PASS S10 正常富文本与代码块渲染保持功能（标题/表格/代码/外链安全属性）  ({"h2":true,"strong":true,"table":true,"code":true,"ext":true})
+PASS S10 代码块中的 <script> 只作为文本展示，不产生脚本节点  ({"noScript":true,"escapedText":true,"pwned":false})
+PASS S10 DOMPurify 缺失时 renderMarkdown 降级为转义纯文本且不执行危险 HTML  ({"isFallback":true,"escaped":true,"noImg":true,"pwned":false})
+PASS S10 DOMPurify 脚本加载失败时不执行恶意 HTML/脚本，页面可安全降级  ({"pwned":false,"fallback":true,"fallbackText":"# M5B purify fail\n\n<img src=x onerror=\"window.__m5b_fail_purify=1\">\n\n<script>window.__m5b_fail_purify=2</script>\n\n**safe text**","hasBadImg":false,"hasBadScript":false})
+PASS S11 搜索关键词反射恶意 HTML/SVG 被转义，不创建危险节点、不执行  ({"pwned":false,"badImg":false,"badSvg":false,"htmlHasBadScript":false,"hasLiteralOrEmpty":true,"resultsReady":true})
+PASS S11 正常搜索仍返回结果（功能未退步）  ({"textLength":3758,"cards":23})
+PASS S11 不合法 Unicode（孤立代理/NUL/RLO）渲染不抛错且安全插入  ({"threw":"","length":34,"pwned":false,"outputLength":74})
+PASS S11 非法 percent 编码路由经安全解码，不崩溃且保持页面可用  ({"textLength":29,"hash":16,"pwned":false} errors=0)
+PASS S12 课程元数据注入 HTML/SVG/script 被转义且不执行  ({"pwnedKeys":[],"badImg":false,"badSvg":false,"badScript":false,"text":"\n    \n      📚 课程笔记\n      本科到研究生的课程核心笔记，按学科方向分类整理 · 静态笔记合集 →\n      \n        \n          14\n          篇笔记\n        \n        \n          1\n          门课程\n        \n        \n          1\n          个分类\n        \n      \n  )
+PASS S12 课程详情页同样安全渲染注入元数据  ({"pwnedKeys":[],"badImg":false,"badSvg":false,"text":"返回课程列表\n    \n    \n      \n        <img src=x onerror=\"window.__m5b_course=1\">课程\n        ☆收藏⏱待读\n          📂 机器人与自动化\n          📅 <svg onload=\"window.__m5b_course=5\">大四\n          \n        \n      \n      <script>window.__m5b_course=3</s)
+PASS S12 用户文章元数据（标题/标签/摘要）与内联正文恶意输入均被转义净化，不执行  ({"pwnedKeys":[],"badImg":false,"badScript":false,"badSvgEvent":false,"badLink":false,"titleText":"<img src=x onerror=\"window.__m5b_post=1\">Evil Post","codeText":"<script>window.__m5b_post=8</script>\n","bodyHtmlLength":767})
+PASS S12 服务端 data/posts 正文恶意 Markdown 经同一净化入口，无代码执行  ({"pwnedKeys":[],"badImg":false,"badScript":false,"badSvgEvent":false,"badLink":false,"hasBody":true})
+PASS S12 图谱节点文本/标题/非法 href 按不可信数据处理，不执行也不生成 javascript 链接  ({"svg":"🕸️ 知识图谱全站内容节点与关系：显式引用（有向）· 同系列 · 推断关联（算法推荐，非正文引用）。全部本地计算，无后端。文章 1显式引用同系列推断关联一跳邻居重置视图列表视图节点 1 · 显式引用 0 · 同系列 0 · 推断关联 0 ","list":{"count":1,"text":"<img src=x onerror=\"window.__m5b_graph=1\">Node文章 · 孤立节点"},"detail":{"pwnedKeys":[],"badLink":false,"badImg":false,"detailText":"<img src=x one)
+PASS S13 编辑器 DOM 无内联 onclick/onchange/onkeydown，设置面板与预览交互保持可用  ({"editorDom":{"onclick":0,"onchange":0,"onkeydown":0,"picker":true,"actions":6},"settingsOpen":{"hidden":false,"display":"block","pwned":false,"badImg":false,"previewHasCode":true},"settingsClosed":true})
+PASS S14 Giscus 白名单内脚本/样式/iframe 正常加载且零 CSP 违规  ({"frame":true,"style":true,"events":[]})
+PASS S14 白名单之外的外部脚本仍被 script-src 阻断且不执行  ([{"violatedDirective":"script-src-elem","effectiveDirective":"script-src-elem","blockedURI":"https://evil.example/giscus-extra.js","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/"}])
+PASS S15 base-uri self 阻止页面内 <base> 指向外部域  (baseURI=http://127.0.0.1:37785/blog/m5b-directives.html events=[{"violatedDirective":"base-uri","effectiveDirective":"base-uri","blockedURI":"https://evil.example/","disposition":"enforce","sample":"","documentURI":"http://127.0.0.1:37785/blog/m5b-directives.html"}])
+PASS S15 worker-src / font-src / object-src / form-action 均产生阻断违规  ({"attempts":{"workerErr":"none","fontErr":"NetworkError","objectDone":true,"formDone":true,"fetchResult":"blocked"},"directives":["worker-src","font-src","connect-src","object-src","form-action"],"path":"/blog/m5b-directives.html"})
+
+共 49 项，PASS 49，FAIL 0

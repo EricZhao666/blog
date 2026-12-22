@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-12-22T07:18:35.920978+00:00",
+  "repository": "EricZhao666/blog",
+  "apiSources": {
+    "pages": "gh api repos/EricZhao666/blog/pages (via authenticated Windows gh CLI)",
+    "latestBuild": "gh api repos/EricZhao666/blog/pages/builds/latest",
+    "actionsPermissions": "gh api repos/EricZhao666/blog/actions/permissions",
+    "environments": "gh api repos/EricZhao666/blog/environments",
+    "workflows": "gh api repos/EricZhao666/blog/contents/.github/workflows (main baseline before M5C PR)"
+  },
+  "pages": {
+    "status": "built",
+    "cname": null,
+    "custom_404": true,
+    "html_url": "https://ericzhao666.github.io/blog/",
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "public": true,
+    "https_enforced": true
+  },
+  "latestBuild": {
+    "url": "https://api.github.com/repos/EricZhao666/blog/pages/builds/1491395063",
+    "status": "built",
+    "error": null,
+    "commit": "e2f9580e2d3a4df5224a176e5c6636a0a10b7171",
+    "durationMs": 29866,
+    "created_at": "2026-12-22T06:22:36Z",
+    "updated_at": "2026-12-22T06:23:05Z",
+    "pusherLogin": "EricZhao666"
+  },
+  "actionsPermissions": {
+    "enabled": true,
+    "allowed_actions": "all",
+    "sha_pinning_required": false
+  },
+  "environments": [
+    {
+      "name": "github-pages",
+      "protectionRules": [
+        "branch_policy"
+      ],
+      "customBranchPolicies": true
+    }
+  ],
+  "workflowsOnMain": [
+    "content-gate.yml",
+    "content-pipeline.yml",
+    "tests.yml"
+  ],
+  "additionalFindingsFromWorkflowInspection": {
+    "content-pipeline": "only workflow_dispatch; automatic push trigger removed; default dry_run=true and allow_write=false",
+    "tests": "push / pull_request / workflow_dispatch; four-shard gate",
+    "content-gate": "pull_request / workflow_dispatch; read-only gate",
+    "otherDeployScripts": []
+  },
+  "conclusion": "GitHub Pages 来源确认为 legacy：main 分支根目录 /，配合 .nojekyll 直接公开仓库根目录下所有可由 Pages 构建器发布的文件；没有已验证的独立 Actions 产物部署来源。"
+}

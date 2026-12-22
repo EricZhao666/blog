@@ -1,0 +1,153 @@
+name: pages-artifact-deploy
+
+# M5C：白名单 Pages 产物构建与「需人工确认」的独立部署入口。
+#
+# 安全边界：
+#   * 仅 workflow_dispatch 手动触发，不响应 push / pull_request / schedule，不会自动部署；
+#   * 当前仓库正式 Pages 来源仍是 legacy（main 分支根目录，.nojekyll），本工作流
+#     **不修改仓库 Pages 设置**，也未在本 PR 中执行过任何正式部署；
+#   * deploy job 只有在手动输入 deploy='true' 时才运行，且进入 github-pages
+#     environment；在正式切换 Pages Source 前，部署可能被 GitHub 拒绝，这是预期保护；
+#     正式切换需单独评审、单独部署验证，不能由普通 PR 或推送触发；
+#   * 构建与部署使用同一份白名单产物：build job 生成 `_site`、清单与脱敏审计，
+#     上传 artifact 时显式 include-hidden-files=true 以保留 `.nojekyll`；deploy job
+#     校验文件数与 digest 后再交给 actions/deploy-pages。
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: '是否部署到 github-pages environment（默认 false；仅显式 true 才运行 deploy job）'
+        required: true
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+permissions: {}
+
+concurrency:
+  group: pages-artifact-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build-pages-artifact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 构建白名单静态产物
+        run: |
+          set -euo pipefail
+          python scripts/pages_publish_artifact.py \
+            --root . --out _site --manifest-out artifact-manifest.json
+
+      - name: 双次隔离构建与运行时闭合校验
+        run: |
+          set -euo pipefail
+          python scripts/pages_publish_artifact.py --root . --check --json artifact-check.json
+
+      - name: 发布边界与敏感路径脱敏审计
+        run: |
+          set -euo pipefail
+          python scripts/audit_publishing_boundary.py --root . --ci --artifact _site \
+            --json publishing-audit.json --csv tracked-files-classification.csv
+
+      - name: 核对产物关键边界
+        run: |
+          set -euo pipefail
+          test -f _site/.nojekyll
+          test -f _site/index.html
+          test -f _site/sw.js
+          test ! -e _site/tests
+          test ! -e _site/scripts
+          test ! -e _site/docs
+          test ! -e _site/.github
+          test ! -e _site/README.md
+          test ! -e _site/package.json
+          python - <<'PY'
+          import json, os
+          m = json.load(open('artifact-manifest.json', encoding='utf-8'))
+          check = json.load(open('artifact-check.json', encoding='utf-8'))
+          audit = json.load(open('publishing-audit.json', encoding='utf-8'))
+          assert check['ok'] is True, 'artifact check failed'
+          assert check['treeDigest'] == m['summary']['treeDigest'], 'digest mismatch'
+          assert audit['gate']['ok'] is True, 'publishing audit failed'
+          assert audit['artifactScan']['ok'] is True, 'artifact scan failed'
+          print('pages artifact verified: files=%d bytes=%d tree=%s' % (
+              m['summary']['fileCount'], m['summary']['totalBytes'], m['summary']['treeDigest']))
+          PY
+
+      - name: 上传 Pages 站点 artifact（保留隐藏文件）
+        uses: actions/upload-artifact@v6
+        with:
+          name: pages-site
+          path: _site
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: 上传发布审计证据
+        uses: actions/upload-artifact@v6
+        with:
+          name: pages-artifact-evidence
+          path: |
+            artifact-manifest.json
+            artifact-check.json
+            publishing-audit.json
+            tracked-files-classification.csv
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy:
+    name: deploy-github-pages
+    needs: [build]
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: 下载白名单站点 artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: pages-site
+          path: _site
+
+      - name: 核对下载后的产物完整性
+        run: |
+          set -euo pipefail
+          test -f _site/.nojekyll
+          test -f _site/index.html
+          test ! -e _site/tests
+          test ! -e _site/docs
+          echo "files=$(find _site -type f | wc -l)"
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: 打包 Pages 部署产物
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: 部署到 GitHub Pages（仅手动显式 true）
+        id: deployment
+        uses: actions/deploy-pages@v5

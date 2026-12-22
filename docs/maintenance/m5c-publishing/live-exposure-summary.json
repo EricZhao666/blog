@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "probeFile": "docs/maintenance/m5c-publishing/live-pages-http-probe.json",
+  "baseUrl": "https://ericzhao666.github.io/blog/",
+  "probedAtUtc": "2026-12-22T07:06:55.773500+00:00",
+  "totalProbed": 46,
+  "statusCounts": {
+    "200": 35,
+    "404": 11
+  },
+  "confirmedPublicRuntime": [
+    "/",
+    "/index.html",
+    "/404.html",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/feed.xml",
+    "/manifest.json",
+    "/.nojekyll",
+    "/sw.js",
+    "/css/style.css",
+    "/css/404.css",
+    "/js/app.js",
+    "/js/editor.js",
+    "/data/search-index.json",
+    "/data/papers/public-papers.json",
+    "/data/posts/robotics-embodied-ai-panorama.md",
+    "/posts/robotics-embodied-ai-panorama.html",
+    "/notes/index.html",
+    "/notes/"
+  ],
+  "confirmedPublicNonRuntimeTrackedFiles": [
+    "README.md",
+    "package.json",
+    "package-lock.json",
+    ".gitignore",
+    ".gitattributes",
+    "tests/test8.js",
+    "tests/browser/runtime-reliability.spec.js",
+    "scripts/run_tests.py",
+    "scripts/release_candidate.py",
+    "docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md",
+    "docs/maintenance/m5b-r3/full-regression-summary.json",
+    "gen_notes_pages.js",
+    "gen_post_pages.js",
+    "data/static-post-pages.json",
+    "data/posts/manifest.json",
+    "notes/../README.md"
+  ],
+  "confirmedPublicNonRuntimeThatAre404": [],
+  "confirmedNotServedOr404": [
+    "/.github/workflows/tests.yml",
+    "/.github/workflows/content-gate.yml",
+    "/posts/",
+    "/data/",
+    "/js/",
+    "/docs/",
+    "/tests/",
+    "/scripts/",
+    "/.git/HEAD",
+    "/.git/config",
+    "/how-to-build"
+  ],
+  "sensitiveClassificationSignals": {
+    "note": "实证：legacy Pages 当前可公开读取 README/package/package-lock/.gitignore/.gitattributes/tests/scripts/docs 历史证据/生成器/构建清单；.github/workflows 返回 404。",
+    "highRiskObservedPaths": [
+      "/docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md",
+      "/docs/maintenance/m5b-r3/full-regression-summary.json",
+      "/tests/browser/runtime-reliability.spec.js",
+      "/scripts/run_tests.py",
+      "/scripts/release_candidate.py",
+      "/README.md",
+      "/package-lock.json",
+      "/gen_notes_pages.js",
+      "/gen_post_pages.js"
+    ]
+  },
+  "conclusion": "当前生产站点为 legacy 分支根发布，公开了明显超出站点运行时所需的仓库文件；按路径/目录结构推断不可靠，已通过真实 HTTP 逐路径确认。M5C 新白名单仅在离线受控服务器验证，生产 Pages 来源未切换。"
+}

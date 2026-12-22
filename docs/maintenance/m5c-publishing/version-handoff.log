@@ -1,0 +1,56 @@
+PASS R0 实际 M5A 提交版本基线为 2026-12-18-2  (2026-12-18-2/2026-12-18-2)
+PASS R0 当前 V2 SW 与 APP 版本一致且不同于 M5A  (2026-12-22-1 / 2026-12-22-1)
+PASS R0 V1 站点 sw.js/app.js 与实际 M5A 提交字节一致（非改版本号模拟）  (commit=b65c962)
+PASS R0 V2 站点 sw.js/app.js 与当前 PR 工作树一致
+
+=== A M5A -> M5B 首次手动刷新（installed 竞态） ===
+PASS A1 首刷前页面运行实际 M5A 版本且编辑器/草稿就绪  ({"ver":"2026-12-18-2","ctrl":"2026-12-18-2","hasEditor":true})
+PASS A1 首刷前只有 M5A 版本缓存  (blog-2026-12-18-2,blog-rt-2026-12-18-2)
+PASS A2 首次刷新来自 installed 状态点击且只发生一次手动导航（无重复刷新）  ({"installedClick":true,"navCount":1,"navUrls":["http://127.0.0.1:33719/blog/"]})
+PASS A3 首次刷新后进入 V2 且编辑器正文加载成功  ({"ver":"2026-12-22-1","hasEditor":true,"val":"M5B-R3-FIRST-REFRESH-DRAFT"})
+PASS A4 首次刷新正文请求 200 且未出现 503 版本不匹配  ({"bodyResp":{"t":1797924449597,"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"any503":[]})
+PASS A5 未保存草稿准确恢复（编辑器正文与 localStorage 一致）  ({"draft":"M5B-R3-FIRST-REFRESH-DRAFT","val":"M5B-R3-FIRST-REFRESH-DRAFT"})
+PASS A6 首刷后 V2 SW 完成接管（active/controller 均为 V2，无 waiting）  ({"active":"2026-12-22-1","ctrl":"2026-12-22-1","waiting":null})
+PASS A7 新旧缓存清理：仅保留 V2 的 CACHE 与 CACHE_RT  (blog-2026-12-22-1,blog-rt-2026-12-22-1)
+PASS A8 横幅在兼容版本接管后不残留，页面持续稳定无额外导航  ({"banner":false,"nav":1})
+PASS A9 首刷过程无未捕获异常
+PASS A10 事件时序包含 installed 点击→导航→正文资源记录且顺序有效  (["installed-click:","navigation-request:/","resource-response:/js/editor.js@200","resource-response:/js/app.js@200","resource-response:/data/posts/smart-manufacturing-joint-simulation-case.md@200"])
+
+=== B 旧页面刷新前版本隔离 ===
+PASS B1 新版本接管后旧页面不自动刷新，保持 M5A 版本与会话  ({"ver":"2026-12-18-2","stamp":"m5a-session-sr5c3zg1vik"})
+PASS B2 旧页面显示受控刷新提示且草稿保持  ({"banner":true,"reason":"version-mismatch"})
+PASS B3 旧页面刷新前延迟资源被受控 503 拒绝且不加载 V2 模块  ({"status":503,"mismatch":"1","body":"{\"error\":\"client_version_mismatch\",\"version\":\"2026-12-22-1\"}","mark":null,"tech":"undefined"})
+PASS B4 旧页面手动点击刷新后首次进入 V2 并恢复草稿  ({"ver":"2026-12-22-1","hasEditor":true,"val":"M5B-R3-OLD-PAGE-ISOLATE-DRAFT"})
+PASS B5 刷新仅一次导航、无 503、无未捕获异常  ({"nav":1,"bad":[],"errs":[]})
+PASS B6 刷新后仅保留 V2 缓存  (blog-2026-12-22-1,blog-rt-2026-12-22-1)
+
+=== C 多标签页各自正确升级 ===
+PASS C1 两个标签页初始均为 M5A 且草稿分别写入  ({"p1":"M5B-R3-MULTITAB-P1-D","p2":"M5B-R3-MULTITAB-P2-D"})
+PASS C2 第一个标签页首刷进入 V2 并恢复草稿  ({"ver":"2026-12-22-1","val":"M5B-R3-MULTITAB-P1-DRAFT"})
+PASS C3 第二个旧标签页未自动刷新、保持 M5A 会话并受隔离保护  ({"ver":"2026-12-18-2","banner":true,"iso":{"status":503,"mismatch":"1","mark":null}})
+PASS C4 第二个标签页刷新后也进入 V2 并恢复各自草稿  ({"ver":"2026-12-22-1","val":"M5B-R3-MULTITAB-P2-DRAFT"})
+PASS C5 两标签页各自仅一次导航且缓存清理为 V2  ({"nav1":1,"nav2":1,"caches":["blog-2026-12-22-1","blog-rt-2026-12-22-1"]})
+PASS C6 多标签页流程无未捕获异常
+
+=== D 首次刷新期间请求并发与网络延迟（弱网） ===
+PASS D1 弱网首次刷新后进入 V2 且正文/草稿恢复成功（无 503）  ({"ver":"2026-12-22-1","ms":2878,"body":{"t":1797924470627,"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"bad":[]})
+PASS D2 首次刷新期间并发首屏请求重叠发生（延迟注入生效）  ([["/",121],["/js/editor.js",353],["/js/knowledge.js",211],["/js/app.js",241]])
+PASS D3 刷新后 V2 接管且仅保留 V2 缓存、仅一次导航  ({"active":"2026-12-22-1","ctrl":"2026-12-22-1","waiting":null,"caches":["blog-2026-12-22-1","blog-rt-2026-12-22-1"],"nav":1})
+PASS D4 刷新后并发获取延迟资源/正文均正常返回 200 无版本不匹配  ([{"u":"js/tech-navigation.js","status":200,"mismatch":""},{"u":"js/courses.js","status":200,"mismatch":""},{"u":"data/posts/industrial-production-scheduling-system-architecture.md","status":200,"mismatch":""}])
+PASS D5 弱网首刷无未捕获异常且无横幅残留  ({"errs":[],"banner":false})
+
+=== E 离线回退 ===
+PASS E1 离线更新尝试不破坏旧页面：保持 M5A、编辑器与草稿仍在  ({"ver":"2026-12-18-2","ctrl":"2026-12-18-2","hasEditor":true})
+PASS E2 离线更新失败不遗留 V2 半成品缓存且无未捕获异常  ({"caches":["blog-2026-12-18-2","blog-rt-2026-12-18-2"],"installing":false,"waiting":null,"errs":[]})
+PASS E3 离线期间旧版缓存可继续渲染首页并返回编辑器，草稿不丢  ({"cards":126,"hasEditor":true,"val":"M5B-R3-OFFLINE-DRAFT"})
+PASS E4 恢复联网后首次刷新进入 V2 并恢复草稿，仅保留 V2 缓存  ({"banner":{"visible":true,"reason":"update-ready"},"ver":"2026-12-22-1","caches":["blog-2026-12-22-1","blog-rt-2026-12-22-1"]})
+PASS E5 离线恢复流程无未捕获异常且首次刷新无 503  ({"errs":[],"bad":[]})
+
+=== F 安装失败回退 ===
+PASS F1 新版安装失败（必需资源 500）时清理半成品缓存并保留旧版本  ({"ok":true,"ver":"2026-12-18-2","caches":["blog-2026-12-18-2","blog-rt-2026-12-18-2"],"waiting":null})
+PASS F2 安装失败窗口期旧页面延迟资源仍被版本隔离（503 + 版本头）  ({"status":503,"mismatch":"1"})
+PASS F3 故障恢复后重试首次刷新成功进入 V2 并恢复草稿  ({"ver":"2026-12-22-1","val":"M5B-R3-INSTALL-FAIL-DRAFT","caches":["blog-2026-12-22-1","blog-rt-2026-12-22-1"]})
+PASS F4 重试首刷仅一次导航、无 503、无未捕获异常  ({"nav":1,"bad":[],"errs":[]})
+R3_TIMELINE_SCENARIOS=6 scenarios=A-installed-first-refresh,B-old-page-isolation,C-multitab,D-slow-network,E-offline-fallback,F-install-failure
+
+共 41 项，PASS 41，FAIL 0

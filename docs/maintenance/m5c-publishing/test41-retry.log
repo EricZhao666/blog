@@ -1,0 +1,46 @@
+PASS 前置：四类数据源均已就绪
+PASS F1 默认选中「全部」且具备 aria-pressed
+PASS F2 各分类数量来自筛选之前的结果  ({"all":15,"post":9,"course":2,"paper":2,"material":2})
+PASS F3 四类结果默认都在  (📝 文章 (显示 6 / 共 8)|📚 课程 (显示 2 / 共 2)|📄 论文 (显示 2 / 共 2)|📎 学习资料 (显示 2 / 共 2))
+PASS F4 切换分类立即生效且只显示该分类  (找到 15 条与 “共现标记” 相关的结果已加载 5/5 类：文章、课程、课程笔记、论文 / 学习资料、正文检索语料文章 ✓ 已加载课程 ✓ 已加载课程笔记 ✓)
+PASS F5 切换分类不重新请求数据
+PASS F6 切换分类只局部刷新结果区，输入框未重建
+PASS F7 筛选不改变论文持久深链  (#/papers?kind=paper&target=paper-fixture-1 | #/papers?kind=paper&target=paper-fixture-2)
+PASS F8 学习资料筛选保持持久 ID
+PASS F9 选中分类无结果时给出明确提示  (已加载全部 (1)文章 (1)课程 (0)论文 (0)学习资料 (0)排序相关性标题 A–Z最新文章优先（仅文章）🔍当前分类「论文」没有匹配结果。查看全部结果)
+PASS F10 一键切回全部
+PASS S1 相关性排序完全沿用 B8C-1 的 score 顺序  (#/post/p-exact,#/post/p-golf,#/post/p-foxtrot)
+PASS S2 排序控件有三种选项且默认相关性
+PASS S3 标题排序改变了顺序且使用字符/拼音序  (p-exact,p-nodate,p-delta,p-echo,p-foxtrot,p-golf)
+PASS S4 标题排序同分结果确定且可复现
+PASS S5 最新优先按可靠日期倒序，无日期文章稳定回退到末尾  (p-golf,p-foxtrot,p-echo,p-chinese,p-delta,p-alpha,p-beta,p-exact,p-nodate)
+PASS S6 日期排序不影响其它类型（保持相关性）
+PASS S7 UI 明确说明日期排序仅对文章生效
+PASS S8 排序不改变原始数据数组
+PASS S9 排序不触发额外网络请求
+PASS S10 排序与分类筛选共同生效（切换分类重置展开）
+PASS C1 每类默认只渲染 6 条  (6)
+PASS C2 显示可见数量与总命中数量
+PASS C3 超过上限显示展开更多
+PASS C4 展开后显示全部且可折叠
+PASS C5 折叠回到 6 条
+PASS C6 折叠只限制渲染，不截断搜索计算
+PASS C7 关键词变化后重置展开状态
+PASS C8 切换类型不产生重复条目 / 重复 id
+PASS K1 ↓ 选中第一条并同步 aria-activedescendant  (search-result-0)
+PASS K2 ↓ 移到下一条
+PASS K3 ↑ 回到上一条
+PASS K4 Esc 有选中项时只退出选择、不清空搜索
+PASS K5 无选中项时 Esc 沿用原有清空行为
+PASS K6 isComposing 时不执行导航
+PASS K7 keyCode 229 时不执行导航
+PASS K8 系统快捷键不被拦截
+PASS K9 Enter 打开选中结果且与鼠标点击同一链接  (#/post/p-exact / #/post/p-exact)
+PASS K10 重绘后不保留指向已删除 DOM 的引用
+PASS K11 无可选结果时 Enter 不产生错误跳转
+PASS X1 恶意查询不创建元素
+PASS X2 恶意查询被转义
+PASS X3 筛选后资料深链仍稳定  (#/papers?kind=material&target=lm-fixture-001 | #/papers?kind=material&target=lm-fixture-002)
+PASS X4 无脚本错误  ()
+
+共 44 项，PASS 44，FAIL 0

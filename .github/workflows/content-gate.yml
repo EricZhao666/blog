@@ -108,6 +108,17 @@ jobs:
         if: steps.scope.outputs.relevant == 'true'
         run: python scripts/release_candidate.py --sha "${{ github.sha }}" --work-dir "$RUNNER_TEMP/rc"
 
+      # M5C：默认拒绝的 Pages 发布产物白名单构建 + 运行时闭合 + 双次构建字节一致性。
+      - name: Pages 发布产物白名单与可复现性（pages_publish_artifact --check）
+        if: steps.scope.outputs.relevant == 'true'
+        run: python scripts/pages_publish_artifact.py --root . --check --json "$RUNNER_TEMP/pages-artifact-check.json"
+
+      # M5C：跟踪文件只读敏感路径/凭据审计 + 实际构建产物扫描。真实凭据、产物内本机
+      # 绝对路径、未授权文件、白名单缺失或敏感模式均返回非 0，不允许忽略结果。
+      - name: 发布边界与脱敏审计（audit_publishing_boundary --ci）
+        if: steps.scope.outputs.relevant == 'true'
+        run: python scripts/audit_publishing_boundary.py --root . --ci --json "$RUNNER_TEMP/publishing-audit.json" --csv "$RUNNER_TEMP/tracked-files-classification.csv"
+
       - name: 结论
         run: |
           if [ "${{ steps.scope.outputs.relevant }}" = "true" ]; then

@@ -1,0 +1,14 @@
+M5C local static-posts-seo run (formal shard 0 suite, duration 536.6s)
+PASS S9.16 check_static_posts：新增文章未生成静态页 → 失败  (  [FAIL] 缺少静态页（未生成或漏跑 --sync）：['m2br-gate-new-post'])
+PASS S9.17 新增文章完成全量重建后，Python 门禁按动态集合通过  (校验对象: 静态文章 127 篇；sitemap 144 条)
+PASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 126 篇（应生成 126 篇）)
+PASS S9.19 正确重建后 release_candidate 输出 CANDIDATE_READY  (0)
+PASS S9.20 全部反例只在临时目录：仓库产物零改动  (129)
+PASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-22-1)
+PASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页
+PASS S10.3 访问过的静态页离线可读  (2341/2341)
+指标: {"httpFetchMs":681,"layoutMs":66015,"hashRouteMs":8087,"coldSyncMs":15710,"generatedBytes":2072712,"totalMs":535305,"posts":126,"sitemap":143,"htmlKB":2024}
+PASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (126 篇 / sitemap 143 / 图谱 573)
+
+共 60 项，PASS 60，FAIL 0
+exit=0 timeout=False counts=[60, 60, 0]
