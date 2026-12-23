@@ -6,9 +6,9 @@ PASS R0 V2 站点 sw.js/app.js 与当前 PR 工作树一致
 === A M5A -> M5B 首次手动刷新（installed 竞态） ===
 PASS A1 首刷前页面运行实际 M5A 版本且编辑器/草稿就绪  ({"ver":"2026-12-18-2","ctrl":"2026-12-18-2","hasEditor":true})
 PASS A1 首刷前只有 M5A 版本缓存  (blog-2026-12-18-2,blog-rt-2026-12-18-2)
-PASS A2 首次刷新来自 installed 状态点击且只发生一次手动导航（无重复刷新）  ({"installedClick":true,"navCount":1,"navUrls":["http://127.0.0.1:33719/blog/"]})
+PASS A2 首次刷新来自 installed 状态点击且只发生一次手动导航（无重复刷新）  ({"installedClick":true,"navCount":1,"navUrls":["http://127.0.0.1:42851/blog/"]})
 PASS A3 首次刷新后进入 V2 且编辑器正文加载成功  ({"ver":"2026-12-22-1","hasEditor":true,"val":"M5B-R3-FIRST-REFRESH-DRAFT"})
-PASS A4 首次刷新正文请求 200 且未出现 503 版本不匹配  ({"bodyResp":{"t":1797924449597,"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"any503":[]})
+PASS A4 首次刷新正文请求 200 且未出现 503 版本不匹配  ({"bodyResp":{"t":1797996738101,"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"any503":[]})
 PASS A5 未保存草稿准确恢复（编辑器正文与 localStorage 一致）  ({"draft":"M5B-R3-FIRST-REFRESH-DRAFT","val":"M5B-R3-FIRST-REFRESH-DRAFT"})
 PASS A6 首刷后 V2 SW 完成接管（active/controller 均为 V2，无 waiting）  ({"active":"2026-12-22-1","ctrl":"2026-12-22-1","waiting":null})
 PASS A7 新旧缓存清理：仅保留 V2 的 CACHE 与 CACHE_RT  (blog-2026-12-22-1,blog-rt-2026-12-22-1)
@@ -17,7 +17,7 @@ PASS A9 首刷过程无未捕获异常
 PASS A10 事件时序包含 installed 点击→导航→正文资源记录且顺序有效  (["installed-click:","navigation-request:/","resource-response:/js/editor.js@200","resource-response:/js/app.js@200","resource-response:/data/posts/smart-manufacturing-joint-simulation-case.md@200"])
 
 === B 旧页面刷新前版本隔离 ===
-PASS B1 新版本接管后旧页面不自动刷新，保持 M5A 版本与会话  ({"ver":"2026-12-18-2","stamp":"m5a-session-sr5c3zg1vik"})
+PASS B1 新版本接管后旧页面不自动刷新，保持 M5A 版本与会话  ({"ver":"2026-12-18-2","stamp":"m5a-session-8e9k89dcdcr"})
 PASS B2 旧页面显示受控刷新提示且草稿保持  ({"banner":true,"reason":"version-mismatch"})
 PASS B3 旧页面刷新前延迟资源被受控 503 拒绝且不加载 V2 模块  ({"status":503,"mismatch":"1","body":"{\"error\":\"client_version_mismatch\",\"version\":\"2026-12-22-1\"}","mark":null,"tech":"undefined"})
 PASS B4 旧页面手动点击刷新后首次进入 V2 并恢复草稿  ({"ver":"2026-12-22-1","hasEditor":true,"val":"M5B-R3-OLD-PAGE-ISOLATE-DRAFT"})
@@ -33,8 +33,8 @@ PASS C5 两标签页各自仅一次导航且缓存清理为 V2  ({"nav1":1,"nav2
 PASS C6 多标签页流程无未捕获异常
 
 === D 首次刷新期间请求并发与网络延迟（弱网） ===
-PASS D1 弱网首次刷新后进入 V2 且正文/草稿恢复成功（无 503）  ({"ver":"2026-12-22-1","ms":2878,"body":{"t":1797924470627,"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"bad":[]})
-PASS D2 首次刷新期间并发首屏请求重叠发生（延迟注入生效）  ([["/",121],["/js/editor.js",353],["/js/knowledge.js",211],["/js/app.js",241]])
+PASS D1 弱网首次刷新后进入 V2 且正文/草稿恢复成功（无 503）  ({"ver":"2026-12-22-1","ms":3026,"body":{"t":1797996764172,"url":"/data/posts/smart-manufacturing-joint-simulation-case.md","status":200,"mismatch":""},"bad":[]})
+PASS D2 首次刷新期间并发首屏请求重叠发生（延迟注入生效）  ([["/",159],["/js/editor.js",377],["/js/knowledge.js",243],["/js/app.js",298]])
 PASS D3 刷新后 V2 接管且仅保留 V2 缓存、仅一次导航  ({"active":"2026-12-22-1","ctrl":"2026-12-22-1","waiting":null,"caches":["blog-2026-12-22-1","blog-rt-2026-12-22-1"],"nav":1})
 PASS D4 刷新后并发获取延迟资源/正文均正常返回 200 无版本不匹配  ([{"u":"js/tech-navigation.js","status":200,"mismatch":""},{"u":"js/courses.js","status":200,"mismatch":""},{"u":"data/posts/industrial-production-scheduling-system-architecture.md","status":200,"mismatch":""}])
 PASS D5 弱网首刷无未捕获异常且无横幅残留  ({"errs":[],"banner":false})

@@ -1,0 +1,618 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""M5C-R：按 actions/upload-pages-artifact@v5 的真实打包行为验证最终 GitHub Pages tar。
+
+官方 v5（actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf）
+在 Linux runner 上执行的是复合 action 的 GNU tar 命令：
+
+    tar --dereference --hard-dereference --directory "$INPUT_PATH" \
+        -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github \
+        [include-hidden-files != 'true' ? --exclude=.[^/]* : none] .
+
+也就是说默认 include-hidden-files=false 时 `--exclude=.[^/]*` 会排除 `.nojekyll`；
+只有 deploy job 的 upload-pages-artifact@v5 步骤显式 include-hidden-files=true 才能保留。
+
+本脚本不是只读 `_site`，而是：
+1. 用白名单构建器生成 `_site`；
+2. 按官方 action 的实际 tar 命令生成默认（负例）与显式 true（正例）两个 tar；
+3. 分别解包到全新目录，独立计算文件数、相对路径、逐文件 SHA-256、总字节与 treeDigest；
+4. 核对 `.nojekyll` 存在性与内容、排除目录不存在，与白名单 manifest 和固定期望值强一致；
+5. 在临时源仓库副本中新增未知隐藏文件，确认默认拒绝白名单不会因
+   include-hidden-files=true 而被绕过；
+6. 校验 workflow 的 upload-pages-artifact@v5 步骤确实显式 include-hidden-files: true
+   且原有手动/默认不部署/github-pages 保护未被扩大权限。
+
+用法：
+  python3 scripts/verify_pages_tar.py --root . \
+      --json docs/maintenance/m5c-publishing/pages-tar-verification.json
+"""
+import argparse
+import base64
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.dirname(SCRIPT_DIR)
+DEFAULT_WORKFLOW = '.github/workflows/pages-artifact-deploy.yml'
+sys.path.insert(0, SCRIPT_DIR)
+import pages_publish_artifact as ppa  # noqa: E402
+
+EXPECTED = {
+    'fileCount': 331,
+    'totalBytes': 8394309,
+    'treeDigest': '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2',
+    'nojekyllSize': 0,
+    'nojekyllSha256': hashlib.sha256(b'').hexdigest(),
+}
+OFFICIAL_ACTION = {
+    'repository': 'https://github.com/actions/upload-pages-artifact',
+    'tag': 'v5',
+    'commit': '184611a949513b20f61dfa428290541c8711cfdf',
+    'linuxArchiveCommand': (
+        'tar --dereference --hard-dereference --directory "$INPUT_PATH" '
+        '-cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github '
+        "[--exclude=.[^/]* when include-hidden-files != 'true'] ."
+    ),
+}
+TAR_COMMAND_SHAPE = [
+    'tar', '--dereference', '--hard-dereference', '--directory', '<SITE_DIR>',
+    '-cvf', '<ARTIFACT_TAR>', '--exclude=.git', '--exclude=.github',
+    '[--exclude=.[^/]* when include-hidden-files != true]', '.'
+]
+EXCLUDED_PATH_PROBES = [
+    '.git', '.github', 'tests', 'scripts', 'docs', 'node_modules',
+    'README.md', 'package.json', 'package-lock.json', '.gitignore', '.gitattributes',
+    'gen_notes_pages.js', 'gen_post_pages.js', 'gen_feed.py', 'scan_codefiles.py',
+    'data/static-post-pages.json', 'data/static-posts.json', 'data/posts/manifest.json',
+]
+UNKNOWN_HIDDEN_REL = '.m5c-unknown-hidden'
+UNKNOWN_HIDDEN_CONTENT = b'M5C-R unknown hidden file must be denied by the default-deny whitelist\n'
+
+
+def sha256_bytes(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read_text(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def run_checked(cmd, stdout=True):
+    p = subprocess.run(cmd, stdout=subprocess.PIPE if stdout else subprocess.DEVNULL,
+                       stderr=subprocess.PIPE, check=False)
+    if p.returncode != 0:
+        raise RuntimeError('command failed (%d): %s :: %s' % (
+            p.returncode, ' '.join(cmd), p.stderr.decode('utf-8', 'replace')[:600]))
+    return p.stdout.decode('utf-8', 'replace') if stdout else ''
+
+
+def pack_like_official_action_v5(site_dir, tar_path, include_hidden_files):
+    """与官方 action.yml 的 Linux tar 分支逐项同参，唯一差异是具体路径。"""
+    cmd = [
+        'tar', '--dereference', '--hard-dereference',
+        '--directory', site_dir, '-cvf', tar_path,
+        '--exclude=.git', '--exclude=.github',
+    ]
+    if not include_hidden_files:
+        cmd.append('--exclude=.[^/]*')
+    cmd.append('.')
+    run_checked(cmd)
+    listing = run_checked(['tar', '-tf', tar_path]).splitlines()
+    entries = []
+    for raw in listing:
+        item = raw.strip()
+        if item.startswith('./'):
+            item = item[2:]
+        if item in ('', '.'):
+            continue
+        item = item.rstrip('/')
+        if item:
+            entries.append(item)
+    return {
+        'includeHiddenFiles': include_hidden_files,
+        'tarBytes': os.path.getsize(tar_path),
+        'tarSha256': sha256_file(tar_path),
+        'tarEntryCount': len(entries),
+        'tarEntries': entries,
+    }
+
+
+def _is_forbidden_tar_entry(entry):
+    for probe in EXCLUDED_PATH_PROBES:
+        if entry == probe or entry.startswith(probe + '/'):
+            return True
+    return False
+
+
+def unpack_and_measure(tar_path, dest_dir):
+    """解包到全新目录后独立读取文件系统，计算文件数/逐文件哈希/总字节/treeDigest。"""
+    os.makedirs(dest_dir, exist_ok=True)
+    run_checked(['tar', '-xf', tar_path, '-C', dest_dir, '--no-same-owner'], stdout=False)
+    files = []
+    symlinks = []
+    special_files = []
+    directories = 0
+    for dirpath, dirnames, filenames in os.walk(dest_dir, followlinks=False):
+        dirnames.sort()
+        filenames.sort()
+        for name in dirnames:
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, dest_dir).replace(os.sep, '/')
+            if stat.S_ISLNK(os.lstat(full).st_mode):
+                symlinks.append(rel)
+            else:
+                directories += 1
+        for name in filenames:
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, dest_dir).replace(os.sep, '/')
+            st = os.lstat(full)
+            if stat.S_ISLNK(st.st_mode):
+                symlinks.append(rel)
+                continue
+            if not stat.S_ISREG(st.st_mode):
+                special_files.append(rel)
+                continue
+            with open(full, 'rb') as f:
+                raw = f.read()
+            files.append({'path': rel, 'size': len(raw), 'sha256': sha256_bytes(raw)})
+    files.sort(key=lambda x: x['path'])
+    tree = hashlib.sha256()
+    for item in files:
+        tree.update(item['path'].encode('utf-8'))
+        tree.update(b'\0')
+        tree.update(item['sha256'].encode('ascii'))
+        tree.update(b'\n')
+    n_file = os.path.join(dest_dir, '.nojekyll')
+    if os.path.isfile(n_file) and not os.path.islink(n_file):
+        raw = open(n_file, 'rb').read()
+        try:
+            content_text = raw.decode('utf-8')
+        except UnicodeDecodeError:
+            content_text = None
+        nojekyll = {
+            'present': True,
+            'isRegularFile': True,
+            'size': len(raw),
+            'sha256': sha256_bytes(raw),
+            'contentBase64': base64.b64encode(raw).decode('ascii'),
+            'contentText': content_text,
+            'empty': len(raw) == 0,
+        }
+    else:
+        nojekyll = {
+            'present': False,
+            'isRegularFile': False,
+            'size': None,
+            'sha256': None,
+            'contentBase64': None,
+            'contentText': None,
+            'empty': None,
+        }
+    present_excluded = [rel for rel in EXCLUDED_PATH_PROBES
+                        if os.path.lexists(os.path.join(dest_dir, rel))]
+    hidden_files = [item['path'] for item in files
+                    if any(part.startswith('.') for part in item['path'].split('/'))]
+    return {
+        'fileCount': len(files),
+        'totalBytes': sum(item['size'] for item in files),
+        'treeDigest': tree.hexdigest(),
+        'files': files,
+        'directories': directories,
+        'symlinks': symlinks,
+        'specialFiles': special_files,
+        'nojekyll': nojekyll,
+        'excludedPathsPresent': present_excluded,
+        'hiddenFiles': hidden_files,
+    }
+
+
+def inspect_workflow(path):
+    text = read_text(path)
+    lines = text.splitlines()
+    errors = []
+    uses_re = re.compile(r'^\s*uses:\s*actions/upload-pages-artifact@v5\s*(?:#.*)?$')
+    uses_indices = [i for i, line in enumerate(lines) if uses_re.match(line)]
+    deploy_job_index = next((i for i, line in enumerate(lines) if re.match(r'^  deploy:\s*$', line)), -1)
+    step_info = {
+        'found': False,
+        'inDeployJob': False,
+        'name': '',
+        'uses': '',
+        'path': '',
+        'includeHiddenFiles': False,
+        'includeHiddenFilesLine': None,
+        'line': None,
+    }
+    if len(uses_indices) != 1:
+        errors.append('expected exactly one actions/upload-pages-artifact@v5 step, found %d' % len(uses_indices))
+    else:
+        idx = uses_indices[0]
+        start = idx
+        while start >= 0 and not re.match(r'^\s*-\s+', lines[start]):
+            start -= 1
+        if start < 0:
+            errors.append('cannot locate upload-pages-artifact step start')
+        else:
+            indent = len(re.match(r'^(\s*)', lines[start]).group(1))
+            end = idx + 1
+            while end < len(lines):
+                line = lines[end]
+                if line.strip() == '':
+                    end += 1
+                    continue
+                ind = len(line) - len(line.lstrip(' '))
+                if ind <= indent:
+                    break
+                end += 1
+            block = lines[start:end]
+            block_text = '\n'.join(block)
+            name_m = re.match(r'^\s*-\s+name:\s*(.+?)\s*$', lines[start])
+            path_m = re.search(r'^\s+path:\s*(\S+)\s*(?:#.*)?$', block_text, re.M)
+            with_m = re.search(r'^\s+with:\s*$', block_text, re.M)
+            include_line = None
+            for offset, line in enumerate(block):
+                if re.match(r'^\s*include-hidden-files:\s*true\s*(?:#.*)?$', line):
+                    include_line = start + offset + 1
+                    break
+            step_info = {
+                'found': True,
+                'inDeployJob': deploy_job_index >= 0 and start > deploy_job_index,
+                'name': name_m.group(1).strip() if name_m else '',
+                'uses': 'actions/upload-pages-artifact@v5',
+                'path': path_m.group(1) if path_m else '',
+                'includeHiddenFiles': include_line is not None,
+                'includeHiddenFilesLine': include_line,
+                'line': start + 1,
+                'hasWithBlock': bool(with_m),
+            }
+            if not step_info['inDeployJob']:
+                errors.append('upload-pages-artifact@v5 step is not inside deploy job')
+            if step_info['path'] != '_site':
+                errors.append('upload-pages-artifact@v5 path is not _site: %r' % step_info['path'])
+            if not with_m:
+                errors.append('upload-pages-artifact@v5 step missing with block')
+            if not step_info['includeHiddenFiles']:
+                errors.append('upload-pages-artifact@v5 step missing include-hidden-files: true')
+
+    on_block = ''
+    if '\non:\n' in text:
+        on_block = text.split('\non:\n', 1)[1].split('\npermissions:', 1)[0]
+    manual_only = ('workflow_dispatch:' in on_block and
+                   not re.search(r'^\s+(push|pull_request|schedule|release):', on_block, re.M))
+    deploy_default_false = bool(re.search(r"^\s+default:\s*'false'\s*$", text, re.M))
+    deploy_requires_true = ("github.event_name == 'workflow_dispatch'" in text and
+                            "inputs.deploy == 'true'" in text)
+    environment_ok = bool(re.search(r'environment:\s*\n\s*name:\s*github-pages\s*$', text, re.M))
+    top_permissions_empty = bool(re.search(r'^permissions:\s*\{\}\s*$', text, re.M))
+
+    def _job_permissions(job_name, next_job=None):
+        marker = '\n  %s:\n' % job_name
+        if marker not in text:
+            return None
+        part = text.split(marker, 1)[1]
+        if next_job and ('\n  %s:\n' % next_job) in part:
+            part = part.split('\n  %s:\n' % next_job, 1)[0]
+        m = re.search(r'^    permissions:\n((?:      \S+:\s*\S+\s*\n)+)', part, re.M)
+        if not m:
+            return None
+        return dict(re.findall(r'^\s+(\S+):\s*(\S+)\s*$', m.group(1), re.M))
+
+    build_perms = _job_permissions('build', 'deploy')
+    deploy_perms = _job_permissions('deploy')
+    build_permissions_unchanged = build_perms == {'contents': 'read'}
+    deploy_permissions_unchanged = deploy_perms == {
+        'contents': 'read', 'pages': 'write', 'id-token': 'write'}
+
+    for name, ok in [
+        ('workflow is workflow_dispatch only', manual_only),
+        ('deploy input default is false', deploy_default_false),
+        ('deploy job requires explicit workflow_dispatch deploy=true', deploy_requires_true),
+        ('github-pages environment preserved', environment_ok),
+        ('top-level permissions: {} preserved', top_permissions_empty),
+        ('build job permissions unchanged (contents: read)', build_permissions_unchanged),
+        ('deploy job permissions unchanged (contents:read, pages:write, id-token:write)', deploy_permissions_unchanged),
+    ]:
+        if not ok:
+            errors.append('workflow contract failed: ' + name)
+
+    return {
+        'path': DEFAULT_WORKFLOW,
+        'sha256': sha256_file(path),
+        'manualDispatchOnly': manual_only,
+        'deployDefaultFalse': deploy_default_false,
+        'deployRequiresExplicitTrue': deploy_requires_true,
+        'githubPagesEnvironmentPreserved': environment_ok,
+        'topLevelPermissionsEmpty': top_permissions_empty,
+        'buildJobPermissions': build_perms or {},
+        'deployJobPermissions': deploy_perms or {},
+        'buildJobPermissionsUnchanged': build_permissions_unchanged,
+        'deployJobPermissionsUnchanged': deploy_permissions_unchanged,
+        'uploadPagesArtifactStep': step_info,
+        'ok': not errors,
+        'errors': errors,
+    }
+
+
+def _compare_manifest(extracted, manifest):
+    manifest_files = {item['path']: item for item in manifest['files']}
+    extracted_files = {item['path']: item for item in extracted['files']}
+    missing = sorted(set(manifest_files) - set(extracted_files))
+    unexpected = sorted(set(extracted_files) - set(manifest_files))
+    hash_mismatches = []
+    for rel in sorted(set(manifest_files) & set(extracted_files)):
+        a = manifest_files[rel]
+        b = extracted_files[rel]
+        if a['size'] != b['size'] or a['sha256'] != b['sha256']:
+            hash_mismatches.append({'path': rel, 'manifest': {'size': a['size'], 'sha256': a['sha256']},
+                                    'tar': {'size': b['size'], 'sha256': b['sha256']}})
+    return {
+        'pathsExactlyMatchManifest': not missing and not unexpected,
+        'fileHashesExactlyMatchManifest': not missing and not unexpected and not hash_mismatches,
+        'missingPaths': missing,
+        'unexpectedPaths': unexpected,
+        'hashMismatches': hash_mismatches[:20],
+    }
+
+
+def verify_unknown_hidden_file(root, manifest, temp_root):
+    """在临时仓库副本新增未知隐藏文件，验证白名单构建器默认拒绝且最终 tar 也不包含。"""
+    staging = os.path.join(temp_root, 'unknown-hidden-source')
+    out = os.path.join(temp_root, 'unknown-hidden-site')
+    tar_path = os.path.join(temp_root, 'unknown-hidden.tar')
+    extract_dir = os.path.join(temp_root, 'unknown-hidden-extracted')
+    for item in manifest['files']:
+        rel = item['path']
+        src = os.path.join(root, rel.replace('/', os.sep))
+        dst = os.path.join(staging, rel.replace('/', os.sep))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+    for extra in ('data/static-post-pages.json', 'data/posts/manifest.json'):
+        src = os.path.join(root, extra.replace('/', os.sep))
+        dst = os.path.join(staging, extra.replace('/', os.sep))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+    unknown_path = os.path.join(staging, UNKNOWN_HIDDEN_REL)
+    with open(unknown_path, 'wb') as f:
+        f.write(UNKNOWN_HIDDEN_CONTENT)
+    built = ppa.build_artifact(staging, out)
+    built_paths = [x['path'] for x in built['files']]
+    source_in_built = UNKNOWN_HIDDEN_REL in built_paths or os.path.lexists(os.path.join(out, UNKNOWN_HIDDEN_REL))
+    pack = pack_like_official_action_v5(out, tar_path, include_hidden_files=True)
+    extracted = unpack_and_measure(tar_path, extract_dir)
+    tar_unknown = (UNKNOWN_HIDDEN_REL in [x['path'] for x in extracted['files']] or
+                   os.path.lexists(os.path.join(extract_dir, UNKNOWN_HIDDEN_REL)))
+    summary = built['summary']
+    return {
+        'unknownHiddenFile': UNKNOWN_HIDDEN_REL,
+        'unknownHiddenSha256': sha256_bytes(UNKNOWN_HIDDEN_CONTENT),
+        'includeHiddenFiles': True,
+        'builderFileCount': summary['fileCount'],
+        'builderTotalBytes': summary['totalBytes'],
+        'builderTreeDigest': summary['treeDigest'],
+        'builderSourceRef': built.get('sourceRef', ''),
+        'builderExcludesUnknownHidden': not source_in_built,
+        'tarFileCount': extracted['fileCount'],
+        'tarTotalBytes': extracted['totalBytes'],
+        'tarTreeDigest': extracted['treeDigest'],
+        'tarExcludesUnknownHidden': not tar_unknown,
+        'tarNojekyllPresent': extracted['nojekyll']['present'],
+        'builderMatchesExpected': (
+            summary['fileCount'] == EXPECTED['fileCount'] and
+            summary['totalBytes'] == EXPECTED['totalBytes'] and
+            summary['treeDigest'] == EXPECTED['treeDigest']
+        ),
+        'tarMatchesExpected': (
+            extracted['fileCount'] == EXPECTED['fileCount'] and
+            extracted['totalBytes'] == EXPECTED['totalBytes'] and
+            extracted['treeDigest'] == EXPECTED['treeDigest']
+        ),
+    }
+
+
+def verify_pages_tar(root, workflow_path=None, json_out=None):
+    root = os.path.abspath(root)
+    workflow_abs = os.path.join(root, DEFAULT_WORKFLOW) if workflow_path is None else os.path.abspath(workflow_path)
+    temp_root = tempfile.mkdtemp(prefix='m5c-pages-tar-')
+    errors = []
+    try:
+        site_dir = os.path.join(temp_root, '_site')
+        manifest = ppa.build_artifact(root, site_dir)
+        manifest_summary = manifest['summary']
+        if manifest_summary['fileCount'] != EXPECTED['fileCount']:
+            errors.append('manifest fileCount %s != %s' % (manifest_summary['fileCount'], EXPECTED['fileCount']))
+        if manifest_summary['totalBytes'] != EXPECTED['totalBytes']:
+            errors.append('manifest totalBytes %s != %s' % (manifest_summary['totalBytes'], EXPECTED['totalBytes']))
+        if manifest_summary['treeDigest'] != EXPECTED['treeDigest']:
+            errors.append('manifest treeDigest %s != %s' % (manifest_summary['treeDigest'], EXPECTED['treeDigest']))
+
+        # 负例：官方 action v5 默认 include-hidden-files=false
+        neg_tar = os.path.join(temp_root, 'default-hidden-false.tar')
+        neg_pack = pack_like_official_action_v5(site_dir, neg_tar, include_hidden_files=False)
+        neg_extract = unpack_and_measure(neg_tar, os.path.join(temp_root, 'default-hidden-false-extracted'))
+        neg_compare = _compare_manifest(neg_extract, manifest)
+        neg_forbidden = [e for e in neg_pack['tarEntries'] if _is_forbidden_tar_entry(e)]
+        negative_case = {
+            'includeHiddenFiles': False,
+            'optionArgument': '--exclude=.[^/]*',
+            'matchesManifest': neg_compare['pathsExactlyMatchManifest'] and neg_compare['fileHashesExactlyMatchManifest'],
+            'fileCount': neg_extract['fileCount'],
+            'totalBytes': neg_extract['totalBytes'],
+            'treeDigest': neg_extract['treeDigest'],
+            'nojekyll': neg_extract['nojekyll'],
+            'missingPaths': neg_compare['missingPaths'],
+            'unexpectedPaths': neg_compare['unexpectedPaths'],
+            'hashMismatches': neg_compare['hashMismatches'],
+            'hiddenFiles': neg_extract['hiddenFiles'],
+            'tarBytes': neg_pack['tarBytes'],
+            'tarSha256': neg_pack['tarSha256'],
+            'tarEntryCount': neg_pack['tarEntryCount'],
+            'forbiddenTarEntries': neg_forbidden,
+            'reproducesHiddenFileOmission': (
+                neg_extract['fileCount'] == EXPECTED['fileCount'] - 1 and
+                neg_compare['missingPaths'] == ['.nojekyll'] and
+                not neg_extract['nojekyll']['present'] and
+                neg_extract['treeDigest'] != manifest_summary['treeDigest'] and
+                not neg_compare['pathsExactlyMatchManifest']
+            ),
+        }
+        if not negative_case['reproducesHiddenFileOmission']:
+            errors.append('negative default case did not reproduce the expected .nojekyll omission')
+
+        # 正例：显式 include-hidden-files=true
+        pos_tar = os.path.join(temp_root, 'hidden-true.tar')
+        pos_pack = pack_like_official_action_v5(site_dir, pos_tar, include_hidden_files=True)
+        pos_extract = unpack_and_measure(pos_tar, os.path.join(temp_root, 'hidden-true-extracted'))
+        pos_compare = _compare_manifest(pos_extract, manifest)
+        pos_forbidden = [e for e in pos_pack['tarEntries'] if _is_forbidden_tar_entry(e)]
+        pos_hidden_tar_entries = [e for e in pos_pack['tarEntries']
+                                  if any(part.startswith('.') for part in e.split('/'))]
+        positive_case = {
+            'includeHiddenFiles': True,
+            'optionArgument': None,
+            'fileCount': pos_extract['fileCount'],
+            'totalBytes': pos_extract['totalBytes'],
+            'treeDigest': pos_extract['treeDigest'],
+            'files': pos_extract['files'],
+            'nojekyll': pos_extract['nojekyll'],
+            'hiddenFiles': pos_extract['hiddenFiles'],
+            'hiddenTarEntries': pos_hidden_tar_entries,
+            'excludedPathsPresent': pos_extract['excludedPathsPresent'],
+            'forbiddenTarEntries': pos_forbidden,
+            'symlinks': pos_extract['symlinks'],
+            'specialFiles': pos_extract['specialFiles'],
+            'tarBytes': pos_pack['tarBytes'],
+            'tarSha256': pos_pack['tarSha256'],
+            'tarEntryCount': pos_pack['tarEntryCount'],
+            'pathsExactlyMatchManifest': pos_compare['pathsExactlyMatchManifest'],
+            'fileHashesExactlyMatchManifest': pos_compare['fileHashesExactlyMatchManifest'],
+            'matchesManifest': (pos_compare['pathsExactlyMatchManifest'] and
+                                pos_compare['fileHashesExactlyMatchManifest']),
+            'missingPaths': pos_compare['missingPaths'],
+            'unexpectedPaths': pos_compare['unexpectedPaths'],
+            'hashMismatches': pos_compare['hashMismatches'],
+            'expectedExactMatch': (
+                pos_extract['fileCount'] == EXPECTED['fileCount'] and
+                pos_extract['totalBytes'] == EXPECTED['totalBytes'] and
+                pos_extract['treeDigest'] == EXPECTED['treeDigest'] and
+                pos_extract['nojekyll']['present'] and
+                pos_extract['nojekyll']['isRegularFile'] and
+                pos_extract['nojekyll']['size'] == EXPECTED['nojekyllSize'] and
+                pos_extract['nojekyll']['sha256'] == EXPECTED['nojekyllSha256'] and
+                pos_extract['nojekyll']['empty'] and
+                pos_extract['nojekyll']['contentBase64'] == '' and
+                pos_extract['nojekyll']['contentText'] == ''
+            ),
+        }
+        if not positive_case['matchesManifest']:
+            errors.append('positive tar extraction does not exactly match manifest: %s' % json.dumps({
+                'missing': positive_case['missingPaths'][:5],
+                'unexpected': positive_case['unexpectedPaths'][:5],
+                'hashMismatches': positive_case['hashMismatches'][:3],
+            }))
+        if not positive_case['expectedExactMatch']:
+            errors.append('positive tar extraction does not match expected count/bytes/treeDigest/.nojekyll')
+        if positive_case['forbiddenTarEntries']:
+            errors.append('positive tar contains forbidden entries: %s' % positive_case['forbiddenTarEntries'][:5])
+        if positive_case['excludedPathsPresent']:
+            errors.append('positive tar contains excluded paths: %s' % positive_case['excludedPathsPresent'][:5])
+        if positive_case['hiddenFiles'] != ['.nojekyll'] or pos_hidden_tar_entries != ['.nojekyll']:
+            errors.append('positive tar hidden files are not exactly [.nojekyll]: files=%r tar=%r' % (
+                positive_case['hiddenFiles'], pos_hidden_tar_entries))
+        if positive_case['symlinks'] or positive_case['specialFiles']:
+            errors.append('positive tar contains symlinks/special files')
+
+        workflow = inspect_workflow(workflow_abs)
+        if not workflow['ok']:
+            errors.extend(workflow['errors'])
+
+        unknown_case = verify_unknown_hidden_file(root, manifest, temp_root)
+        if not unknown_case['builderExcludesUnknownHidden']:
+            errors.append('unknown hidden file bypassed whitelist builder')
+        if not unknown_case['builderMatchesExpected'] or not unknown_case['tarMatchesExpected']:
+            errors.append('unknown hidden file changed artifact count/bytes/treeDigest')
+        if not unknown_case['tarExcludesUnknownHidden']:
+            errors.append('unknown hidden file appeared in final Pages tar with include-hidden-files=true')
+        if not unknown_case['tarNojekyllPresent']:
+            errors.append('unknown hidden case lost .nojekyll')
+
+        result = {
+            'schemaVersion': 1,
+            'task': 'M5C-R',
+            'generator': 'scripts/verify_pages_tar.py',
+            'generatedAt': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
+            'commit': manifest.get('sourceRef', ''),
+            'officialAction': OFFICIAL_ACTION,
+            'method': (
+                '独立执行 actions/upload-pages-artifact@v5 Linux 复合 action 的 GNU tar 命令；'
+                '分别以 include-hidden-files=false 与 true 生成真实 Pages tar，'
+                '解包到全新目录后独立遍历文件系统计算逐文件 SHA-256、总字节与 treeDigest，'
+                '不依赖 _site 目录清单或仅检查 YAML 文本。'
+            ),
+            'tarCommandShape': TAR_COMMAND_SHAPE,
+            'manifest': {
+                'fileCount': manifest_summary['fileCount'],
+                'totalBytes': manifest_summary['totalBytes'],
+                'treeDigest': manifest_summary['treeDigest'],
+                'policySha256': manifest.get('policySha256'),
+            },
+            'expected': EXPECTED,
+            'workflow': workflow,
+            'negativeCase': negative_case,
+            'positiveCase': positive_case,
+            'unknownHiddenFileCase': unknown_case,
+            'ok': not errors,
+            'errors': errors,
+        }
+        if json_out:
+            json_out = os.path.abspath(json_out)
+            os.makedirs(os.path.dirname(json_out), exist_ok=True)
+            with open(json_out, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(result, f, ensure_ascii=False, indent=2, sort_keys=True)
+                f.write('\n')
+        return result
+    finally:
+        shutil.rmtree(temp_root, ignore_errors=True)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='M5C-R 最终 GitHub Pages tar 完整性验证')
+    ap.add_argument('--root', default=DEFAULT_ROOT, help='仓库根目录')
+    ap.add_argument('--workflow', default=None, help='部署 workflow 路径（默认 <root>/.github/workflows/pages-artifact-deploy.yml）')
+    ap.add_argument('--json', help='验证结果 JSON 输出路径')
+    args = ap.parse_args(argv)
+    try:
+        result = verify_pages_tar(args.root, args.workflow, json_out=args.json)
+    except Exception as exc:
+        print('PAGES_TAR_VERIFICATION: FAIL ' + str(exc), file=sys.stderr)
+        return 1
+    p = result['positiveCase']
+    neg = result['negativeCase']
+    print('PAGES_TAR_VERIFICATION: %s files=%d bytes=%d tree=%s defaultFiles=%d defaultMissing=%s unknownHiddenExcluded=%s' % (
+        'PASS' if result['ok'] else 'FAIL', p['fileCount'], p['totalBytes'], p['treeDigest'],
+        neg['fileCount'], ','.join(neg['missingPaths']) or 'none',
+        str(result['unknownHiddenFileCase']['tarExcludesUnknownHidden']).lower()))
+    if result['errors']:
+        for err in result['errors']:
+            print('ERROR ' + err, file=sys.stderr)
+    return 0 if result['ok'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

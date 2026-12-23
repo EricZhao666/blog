@@ -3,7 +3,7 @@
 == 运行器 ==
   分组: full；套件: 29；workers: 1（请求）
 == 环境 ==
-  Python 3.12.11 (/opt/python3.12/bin/python)
+  Python 3.12.11 (/opt/python3.12/bin/python3)
   Node 22.24.0 (/opt/nodejs/22/bin/node)
   jsdom 已就绪
   playwright 已就绪（浏览器通道: chromium）
@@ -151,84 +151,91 @@
   scripts/scan_courses.py      OK
   scripts/scan_papers.py       OK
   scripts/split_posts.py       OK
+  scripts/verify_pages_tar.py  OK
 
 == 测试 == 共 29 套
-  [1/29] test6 (jsdom) 开始 16:06:25
-  [1/29] test6      PASS    21.2s  剩余 28  课程区：笔记视图、分类切换、搜索
-  [2/29] test8 (jsdom) 开始 16:06:46
-  [2/29] test8      PASS    15.4s  剩余 27  B8A：编辑器不再收藏 Token（旧 Token 可一键清除）
-  [3/29] test19 (python) 开始 16:07:02
-  [3/29] test19     PASS     3.1s (36/36)  剩余 26  B6C：文章数据生命周期（改/增/删/改 id/损坏）
-  [4/29] test22 (python) 开始 16:07:05
-  [4/29] test22     PASS     1.8s (22/22)  剩余 25  B7B2.1：真实 Registry 与 js/papers.js 一致性（74 条 / 无私人路径）
-  [5/29] test23 (python) 开始 16:07:07
-  [5/29] test23     PASS     4.5s (48/48)  剩余 24  B7C2：统一内容构建生命周期（增删改/重复 ID/并发/原子性/兼容）
-  [6/29] test25 (python) 开始 16:07:11
-  [6/29] test25     PASS    13.4s (17/17)  剩余 23  B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）
-  [7/29] test26 (python) 开始 16:07:25
-  [7/29] test26     PASS    21.6s (32/32)  剩余 22  B7C3B：内容队列消费（schema/幂等/增删改/陈旧/失败恢复）
-  [8/29] test36 (jsdom) 开始 16:07:46
-  [8/29] test36     PASS    24.3s (87/87)  剩余 21  B8B2：Markdown 工具栏 / 快捷键 / 原生撤销 / 状态栏
-  [9/29] test38 (jsdom) 开始 16:08:11
-  [9/29] test38     PASS    22.9s (59/59)  剩余 20  B8B3：草稿历史（快照/去重/节流/隔离/配额/损坏/安全恢复）
-  [10/29] test39 (jsdom) 开始 16:08:34
-  [10/29] test39     PASS    16.5s (37/37)  剩余 19  B8C1：统一结果模型 / 相关性评分 / 中文混合 / XSS / 稳定深链
-  [11/29] test40 (jsdom) 开始 16:08:50
+  [1/29] test6 (jsdom) 开始 11:01:17
+[heartbeat] test6 仍在运行 30s
+  [1/29] test6      PASS    33.7s  剩余 28  课程区：笔记视图、分类切换、搜索
+  [2/29] test8 (jsdom) 开始 11:01:51
+[heartbeat] test8 仍在运行 30s
+  [2/29] test8      PASS    30.7s  剩余 27  B8A：编辑器不再收藏 Token（旧 Token 可一键清除）
+  [3/29] test19 (python) 开始 11:02:21
+  [3/29] test19     PASS     5.5s (36/36)  剩余 26  B6C：文章数据生命周期（改/增/删/改 id/损坏）
+  [4/29] test22 (python) 开始 11:02:27
+  [4/29] test22     PASS     2.2s (22/22)  剩余 25  B7B2.1：真实 Registry 与 js/papers.js 一致性（74 条 / 无私人路径）
+  [5/29] test23 (python) 开始 11:02:29
+  [5/29] test23     PASS     6.8s (48/48)  剩余 24  B7C2：统一内容构建生命周期（增删改/重复 ID/并发/原子性/兼容）
+  [6/29] test25 (python) 开始 11:02:36
+  [6/29] test25     PASS    18.3s (17/17)  剩余 23  B7C3A：发布候选闸门（隔离重建 / 过期产物 / 失败即无标记）
+  [7/29] test26 (python) 开始 11:02:54
+  [7/29] test26     PASS    29.0s (32/32)  剩余 22  B7C3B：内容队列消费（schema/幂等/增删改/陈旧/失败恢复）
+  [8/29] test36 (jsdom) 开始 11:03:23
+[heartbeat] test36 仍在运行 30s
+  [8/29] test36     PASS    37.1s (87/87)  剩余 21  B8B2：Markdown 工具栏 / 快捷键 / 原生撤销 / 状态栏
+  [9/29] test38 (jsdom) 开始 11:04:00
+[heartbeat] test38 仍在运行 30s
+  [9/29] test38     PASS    38.0s (59/59)  剩余 20  B8B3：草稿历史（快照/去重/节流/隔离/配额/损坏/安全恢复）
+  [10/29] test39 (jsdom) 开始 11:04:38
+[heartbeat] test39 仍在运行 30s
+  [10/29] test39     PASS    30.1s (37/37)  剩余 19  B8C1：统一结果模型 / 相关性评分 / 中文混合 / XSS / 稳定深链
+  [11/29] test40 (jsdom) 开始 11:05:08
 [heartbeat] test40 仍在运行 30s
-  [11/29] test40     PASS    31.3s (35/35)  剩余 18  B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复
-  [12/29] test43 (jsdom) 开始 16:09:21
-  [12/29] test43     PASS    26.3s (40/40)  剩余 17  B8D1：目录 / 正文阅读进度 / 代码复制降级 / 表格局部滚动
-  [13/29] runner-infrastructure (python) 开始 16:09:48
-  [13/29] runner-infrastructure PASS     5.1s (18/18)  剩余 16  B8E3A：测试运行器（选择/BLOCKED 汇总/超时进程树/中断清理/耗时报告）
-  [14/29] port-isolation (python) 开始 16:09:53
-  [14/29] port-isolation PASS     0.4s (12/12)  剩余 15  B8E3B1：动态端口分配 / TEST_PORT 覆盖 / 端口释放与启动失败
-  [15/29] content-check (python) 开始 16:09:53
-  [15/29] content-check PASS     0.8s  剩余 14  B7C2：发布前内容一致性门禁（元数据/正文/搜索语料/清单/RSS）
-  [16/29] feed-check (python) 开始 16:09:54
+  [11/29] test40     PASS    42.9s (35/35)  剩余 18  B8C1：多数据源按需加载 / 失败恢复 / 竞态 / IME / 历史恢复
+  [12/29] test43 (jsdom) 开始 11:05:51
+[heartbeat] test43 仍在运行 30s
+  [12/29] test43     PASS    39.4s (40/40)  剩余 17  B8D1：目录 / 正文阅读进度 / 代码复制降级 / 表格局部滚动
+  [13/29] runner-infrastructure (python) 开始 11:06:31
+  [13/29] runner-infrastructure PASS     5.4s (18/18)  剩余 16  B8E3A：测试运行器（选择/BLOCKED 汇总/超时进程树/中断清理/耗时报告）
+  [14/29] port-isolation (python) 开始 11:06:36
+  [14/29] port-isolation PASS     0.9s (12/12)  剩余 15  B8E3B1：动态端口分配 / TEST_PORT 覆盖 / 端口释放与启动失败
+  [15/29] content-check (python) 开始 11:06:37
+  [15/29] content-check PASS     1.2s  剩余 14  B7C2：发布前内容一致性门禁（元数据/正文/搜索语料/清单/RSS）
+  [16/29] feed-check (python) 开始 11:06:38
   [16/29] feed-check PASS     0.1s  剩余 13  B6C：RSS 产物与数据一致（--check）
-  [17/29] browser (browser) 开始 16:09:54
+  [17/29] browser (browser) 开始 11:06:38
 [heartbeat] browser 仍在运行 30s
-  [17/29] browser    PASS    44.6s (37/37)  剩余 12  B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量
-  [18/29] version-handoff (browser) 开始 16:10:39
+[heartbeat] browser 仍在运行 60s
+  [17/29] browser    PASS    62.2s (37/37)  剩余 12  B4：真实 Chromium 下的 SW 安装 / 离线 / 更新 / 容量
+  [18/29] version-handoff (browser) 开始 11:07:40
 [heartbeat] version-handoff 仍在运行 30s
-  [18/29] version-handoff PASS    42.1s (41/41)  剩余 11  M5B-R3：真实 M5A 到 M5B 首次刷新、草稿恢复、旧页隔离、多标签页、弱网并发、离线与安装失败回退
-  [19/29] papers-deeplink (browser) 开始 16:11:21
+  [18/29] version-handoff PASS    51.9s (41/41)  剩余 11  M5B-R3：真实 M5A 到 M5B 首次刷新、草稿恢复、旧页隔离、多标签页、弱网并发、离线与安装失败回退
+  [19/29] papers-deeplink (browser) 开始 11:08:32
 [heartbeat] papers-deeplink 仍在运行 30s
-  [19/29] papers-deeplink PASS    45.9s (63/63)  剩余 10  B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）
-  [20/29] image-lightbox (browser) 开始 16:12:07
-  [20/29] image-lightbox PASS    15.0s (34/34)  剩余 9  B8D2A：真实 Chromium 下图片放大 / 焦点 / 滚动锁定 / 移动端 / SW
-  [21/29] knowledge-import (jsdom) 开始 16:12:22
+  [19/29] papers-deeplink PASS    54.0s (63/63)  剩余 10  B7B2：论文/学习资料深链（身份稳定/焦点/滚动/历史/降级/视口/慢网 SW）
+  [20/29] image-lightbox (browser) 开始 11:09:26
+  [20/29] image-lightbox PASS    18.4s (34/34)  剩余 9  B8D2A：真实 Chromium 下图片放大 / 焦点 / 滚动锁定 / 移动端 / SW
+  [21/29] knowledge-import (jsdom) 开始 11:09:45
   [21/29] knowledge-import PASS     0.2s  剩余 8  B9A2：分类/批量事务/显式已读未读/导出完整性/安全导入与替换（55 项，无浏览器）
-  [22/29] knowledge-management (browser) 开始 16:12:22
-  [22/29] knowledge-management PASS    21.6s  剩余 7  B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线
-  [23/29] personalized-home (jsdom) 开始 16:12:44
-  [23/29] personalized-home PASS    26.6s  剩余 6  B9F：首页个人模块（无数据/组合顺序/偏好读写与损坏/隐藏恢复/失效内容/失败降级/搜索交替）
-  [24/29] kalman-filter (browser) 开始 16:13:10
-  [24/29] kalman-filter PASS    16.5s  剩余 5  B9C2B：卡尔曼实验室验收（数值一致/预测更新分离/播放暂停重置/参数与场景/传感器开关/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）
-  [25/29] path-planning-math (jsdom) 开始 16:13:27
-  [25/29] path-planning-math PASS     0.1s  剩余 4  B9C2C：路径规划数学（代价定义/穿角规则/四八邻域/Dijkstra 手算/A* 启发适用性/可采纳与一致/过期条目/回放自洽/BFS 与 Bellman-Ford 独立验证/浮点比较）
-  [26/29] motion-profile-math (jsdom) 开始 16:13:27
-  [26/29] motion-profile-math PASS     0.1s  剩余 3  B9C2D：梯形与七段 S 曲线数学（三段/二段/七段/六段/五段/四段/零位移退化、边界连续性、约束满足、反向位移、未修正终点残差、非法输入）
-  [27/29] industrial-robotics-manufacturing-content (browser) 开始 16:13:27
+  [22/29] knowledge-management (browser) 开始 11:09:45
+  [22/29] knowledge-management PASS    28.6s  剩余 7  B9A2：分类筛选与迁移/批量范围/导入预览与校验/真实 IDB v1→v2 迁移/双标签同步/移动端深色/离线
+  [23/29] personalized-home (jsdom) 开始 11:10:14
+[heartbeat] personalized-home 仍在运行 30s
+  [23/29] personalized-home PASS    41.0s  剩余 6  B9F：首页个人模块（无数据/组合顺序/偏好读写与损坏/隐藏恢复/失效内容/失败降级/搜索交替）
+  [24/29] kalman-filter (browser) 开始 11:10:55
+  [24/29] kalman-filter PASS    25.2s  剩余 5  B9C2B：卡尔曼实验室验收（数值一致/预测更新分离/播放暂停重置/参数与场景/传感器开关/390-768-1440/深色/键盘/离线/降级/快速路由/三引擎）
+  [25/29] path-planning-math (jsdom) 开始 11:11:20
+  [25/29] path-planning-math PASS     0.3s  剩余 4  B9C2C：路径规划数学（代价定义/穿角规则/四八邻域/Dijkstra 手算/A* 启发适用性/可采纳与一致/过期条目/回放自洽/BFS 与 Bellman-Ford 独立验证/浮点比较）
+  [26/29] motion-profile-math (jsdom) 开始 11:11:20
+  [26/29] motion-profile-math PASS     0.2s  剩余 3  B9C2D：梯形与七段 S 曲线数学（三段/二段/七段/六段/五段/四段/零位移退化、边界连续性、约束满足、反向位移、未修正终点残差、非法输入）
+  [27/29] industrial-robotics-manufacturing-content (browser) 开始 11:11:20
 [heartbeat] industrial-robotics-manufacturing-content 仍在运行 30s
-  [27/29] industrial-robotics-manufacturing-content PASS    32.1s (71/71)  剩余 2  Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索
-  [28/29] runtime-scalability (browser) 开始 16:13:59
+  [27/29] industrial-robotics-manufacturing-content PASS    39.4s (71/71)  剩余 2  Content-R6：系列正文与顺序、30 篇新增论文深链、六工况联合仿真实际运行与复现、可靠性断言、桌面/移动渲染、推荐和搜索
+  [28/29] runtime-scalability (browser) 开始 11:12:00
 [heartbeat] runtime-scalability 仍在运行 30s
-  [28/29] runtime-scalability PASS    38.5s  剩余 1  M4B-2：运行时性能与大规模内容扩展（A/B/C 合成规模、搜索守恒、图谱交互、长文章、缓存失效、50 轮路由稳定性、SW 离线）
-  [29/29] maintenance-governance (python) 开始 16:14:37
-[FAIL] maintenance-governance (exit 1) FAIL N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/回归/分片/日志/CI） (['full-regression-summary.json']); FAIL N10 M5C 全量回归摘要记录 116 套/四分片/32 项新专项/静态检查/CI 记录
-  [29/29] maintenance-governance FAIL    29.5s (178/180)  剩余 0  M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约
-        - N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/回归/分片/日志/CI） (['full-regression-summary.json'])
-        - N10 M5C 全量回归摘要记录 116 套/四分片/32 项新专项/静态检查/CI 记录
+  [28/29] runtime-scalability PASS    57.1s  剩余 1  M4B-2：运行时性能与大规模内容扩展（A/B/C 合成规模、搜索守恒、图谱交互、长文章、缓存失效、50 轮路由稳定性、SW 离线）
+  [29/29] maintenance-governance (python) 开始 11:12:57
+[heartbeat] maintenance-governance 仍在运行 30s
+  [29/29] maintenance-governance PASS    39.3s (181/181)  剩余 0  M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约
 
 == 汇总 ==
-  PASS 28 / FAIL 1 / SKIP 0 / BLOCKED 0
-  结论: FAIL
-  总耗时: 524.8s（环境 0.1s / 语法 3.1s）
-  测试阶段 wall: 521.6s；套件累计: 521.6s；并行重叠: 0.0s
+  PASS 29 / FAIL 0 / SKIP 0 / BLOCKED 0
+  结论: PASS
+  总耗时: 746.7s（环境 0.2s / 语法 7.6s）
+  测试阶段 wall: 738.9s；套件累计: 738.8s；并行重叠: 0.0s
   workers: 请求 1 / 实际峰值 1；并行配对: 无
-  分类耗时: browser 256.4s / jsdom 184.9s / python 80.3s
-  Top 5 最慢: papers-deeplink 45.9s, browser 44.6s, version-handoff 42.1s, runtime-scalability 38.5s, industrial-robotics-manufacturing-content 32.1s
-  报告: ../../../../../../tmp/m5c-ci-artifacts/shard-3.raw.md
-  JSON: ../../../../../../tmp/m5c-ci-artifacts/shard-3.raw.json
-  封签: /tmp/m5c-ci-artifacts/shard-3/shard-report.json（runner exit=1）
+  分类耗时: browser 336.7s / jsdom 293.5s / python 108.6s
+  Top 5 最慢: browser 62.2s, runtime-scalability 57.1s, papers-deeplink 54.0s, version-handoff 51.9s, test40 42.9s
+  报告: ../../../../../../tmp/m5cr-ci-artifacts/shard-3.raw.md
+  JSON: ../../../../../../tmp/m5cr-ci-artifacts/shard-3.raw.json
+  封签: /tmp/m5cr-ci-artifacts/shard-3/shard-report.json（runner exit=0）

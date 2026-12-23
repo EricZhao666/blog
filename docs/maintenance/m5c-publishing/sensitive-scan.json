@@ -1,6 +1,6 @@
 {
   "artifactScan": {
-    "artifactDir": "/tmp/m5c-audit-artifact-_9cntjxa/site",
+    "artifactDir": "/tmp/m5c-audit-artifact-9c7vpq3t/site",
     "blockers": [],
     "fileCount": 331,
     "missingFiles": [],
@@ -8271,7 +8271,7 @@
       "4": 751,
       "5": 0
     },
-    "excludedTrackedFiles": 1073,
+    "excludedTrackedFiles": 1076,
     "filesByRule": {
       "email": 4,
       "local_host": 182,
@@ -8292,8 +8292,8 @@
     },
     "proposedArtifactFiles": 331,
     "secretRuleOccurrences": 0,
-    "textFilesScanned": 1293,
-    "trackedFiles": 1404,
+    "textFilesScanned": 1296,
+    "trackedFiles": 1407,
     "trackedNotInPolicyWarnings": []
   }
 }

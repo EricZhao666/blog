@@ -1,4 +1,54 @@
-M5C local static-posts-seo run (formal shard 0 suite, duration 536.6s)
+PASS S1.1 静态页集合 == 按策略推导的正式文章集合（mode=all ∪ exclude）  (126 篇（exclude 0）)
+PASS S1.2 posts/ 无多余静态入口（等于注册表集合）  (126)
+PASS S1.3 SPA 映射覆盖全部文章且与注册表一致  (126)
+PASS S1.4 每个 HTML 的 sha256 与注册表一致  (none)
+PASS S1.5 exclude 生效：该文章退出静态页/映射/注册表/sitemap，重建后自洽  (125)
+PASS S2.1 全部文章以 text/html 200 直接返回  (0 非 200)
+PASS S2.2 每页 title 为「文章标题 · Eric's Notebook」  (ok)
+PASS S2.3 每页 description / og:title / og:description / twitter 完整
+PASS S2.4 canonical / og:url 指向自身静态页且唯一
+PASS S2.5 sitemap 集合 == 固定 3 条 + 课程静态页 + 全部文章（无重复、无 hash）  (143 条 / 课程 14 / 文章 126)
+PASS S2.6 站内资源（css/js/icons/feed/posts）全部存在  (none)
+PASS S3.1 每页恰好一个正文 h1 且与标题一致（无重复标题）  (0 异常)
+PASS S3.2 全部二级标题都渲染（h2 数逐一相等）  (ok)
+PASS S3.3 每个围栏代码块都渲染成 <pre>（缩进代码块可更多）  (0 页缺代码块 / 共 491 个)
+PASS S3.4 正文（代码块外）零 WikiLink 残留  (0 处)
+PASS S3.5 正文文本量合理（≥ 500 字符且 ≥ 正文 Markdown 的 35%）  (ok)
+PASS S3.6 每个 <table> 都被 .table-scroll 包裹（移动端不撑破正文）  (193 个表格)
+PASS S4.1 站内深链无裸 hash（全部 ../#/…）  (0)
+PASS S4.2 已静态化目标优先使用真实 HTML 链接  (712 条 posts/*.html 内链)
+PASS S4.3 未静态化的站内功能仍走 SPA 深链  (1681 条 ../#/ 深链)
+PASS S4.4 站外链接均带 target=_blank 与 noopener  (0)
+PASS S5.1 1440px：全部文章无横向溢出、h1 唯一、正文可见  (all ok)
+PASS S5.2 390px：全部文章无横向溢出、h1 唯一、正文可见  (all ok)
+PASS S5.3 移动端显示菜单按钮（静态页自带导航脚本）
+PASS S6.1 静态页主题切换生效并写入 localStorage  (dark/dark)
+PASS S6.2 刷新后主题保持（深色下正文仍可见）  (dark)
+PASS S7.1 全部文章 hash 深链可渲染且 canonical 指向静态页  (all ok)
+PASS S7.2 SPA 标题与注册表标题一致  (从传统三维重建到VGGT：视觉几何基础模)
+PASS S7.3 SPA 提供静态页分享入口且 href 正确  (posts/3d-reconstruction-dust3r-mast3r-vggt.html)
+PASS S7.4 静态页「交互版」进入 SPA 且标题一致  (../#/post/3d-reconstruction-dust3r-mast3r-vggt)
+PASS S7.5 静态页保留返回主页/文章列表入口
+PASS S8.1 RSS 条目数 == 正式文章数（由 data.js 推导）  (126/126)
+PASS S8.2 文章页相关推荐仍渲染  (5 条)
+PASS S8.3 图谱渲染节点数与权威索引一致（含孤立节点，全部渲染）  (573/573/573)
+PASS S8.4 知识中心路由仍可用  (知识库 · Eric's Notebook)
+PASS S8.5 课程静态页仍 200 且 canonical 正确
+PASS S8.6 站内搜索仍能命中文章  (从传统三 → 4)
+PASS S9.1 仓库产物与生成器一致（--check）  ()
+PASS S9.2 冷目录重建两次逐字节一致（幂等）  (261 个文件)
+PASS S9.3 冷目录重建结果与仓库产物一致  (none)
+PASS S9.4 只改正文未重建 → 失败  (  [FAIL] 产物与当前权威源不一致（请跑 --sync）：data/static-post-pages.json)
+PASS S9.5 重建后恢复一致
+PASS S9.6 只改元数据未重建 → 失败  (  [FAIL] 产物与当前权威源不一致（请跑 --sync）：data/static-post-pages.json)
+PASS S9.7 元数据重建后恢复一致
+PASS S9.8 手改生成 HTML → 失败  (  [FAIL] 产物与当前权威源不一致（请跑 --sync）：posts/3d-reconstruction-dust3r-mast3r-vggt.html)
+PASS S9.9 新增正式文章未生成静态页 → 失败  (  [FAIL] 产物与当前权威源不一致（请跑 --sync）：data/static-post-pages.json)
+PASS S9.10 新增文章重建后自动纳入（含 sitemap）  (127)
+PASS S9.11 删除文章重建后：页面/注册表/映射/sitemap 全部清理  (125)
+PASS S9.12 重命名文章重建后：新入口存在、旧入口消失  (126)
+PASS S9.13 课程生成器与文章生成器不同顺序产出的 sitemap 一致  (143)
+PASS S9.15 check_static_posts：只改元数据未重建 → 失败（元数据哈希）  (  [FAIL] 元数据已变更但静态页未重建：smart-manufacturing-joint-simulation-case（标题/摘要/日期/标签/系列之一发生变化）)
 PASS S9.16 check_static_posts：新增文章未生成静态页 → 失败  (  [FAIL] 缺少静态页（未生成或漏跑 --sync）：['m2br-gate-new-post'])
 PASS S9.17 新增文章完成全量重建后，Python 门禁按动态集合通过  (校验对象: 静态文章 127 篇；sitemap 144 条)
 PASS S9.18 release_candidate：正文/静态产物过期 → 失败且不输出 CANDIDATE_READY  ([FAIL] 静态文章页与权威源不一致：校验对象: 静态文章 126 篇（应生成 126 篇）)
@@ -7,8 +57,7 @@ PASS S9.20 全部反例只在临时目录：仓库产物零改动  (129)
 PASS S10.1 CACHE_VERSION 随静态资产变更递增  (2026-12-22-1)
 PASS S10.2 只预缓存映射脚本，不预缓存任何静态文章页
 PASS S10.3 访问过的静态页离线可读  (2341/2341)
-指标: {"httpFetchMs":681,"layoutMs":66015,"hashRouteMs":8087,"coldSyncMs":15710,"generatedBytes":2072712,"totalMs":535305,"posts":126,"sitemap":143,"htmlKB":2024}
+指标: {"httpFetchMs":1133,"layoutMs":114686,"hashRouteMs":16347,"coldSyncMs":31390,"generatedBytes":2072712,"totalMs":975342,"posts":126,"sitemap":143,"htmlKB":2024}
 PASS S11.1 交付闭环：每篇正式文章都有 页面/映射/注册表/sitemap 四件套（集合由权威源推导）  (126 篇 / sitemap 143 / 图谱 573)
 
 共 60 项，PASS 60，FAIL 0
-exit=0 timeout=False counts=[60, 60, 0]

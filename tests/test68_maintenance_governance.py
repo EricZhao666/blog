@@ -1340,6 +1340,7 @@ def main():
     # ------------------------------------------------------------ N M5C 发布边界与公开文件治理
     import pages_publish_artifact as ppa
     import audit_publishing_boundary as apb
+    import verify_pages_tar as vpt
 
     m5c_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5C_PUBLISHING_BOUNDARY_REPORT.md')
     m5c_ev_dir = os.path.join(ROOT, 'docs', 'maintenance', 'm5c-publishing')
@@ -1348,8 +1349,11 @@ def main():
         m5c_report = read('docs/maintenance/M5C_PUBLISHING_BOUNDARY_REPORT.md')
         m5c_kws = ['GitHub Pages', 'legacy', '来源', '真实 HTTP', '白名单', '默认拒绝', '脱敏',
                    '分类', '331', '8,394,309', '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2',
-                   '116', '32/32', '591,232', '640,000', '48,768', 'M5C_PR_READY',
-                   '离线部署验收通过', '生产发布边界尚未生效', 'CI 链接', '已知限制']
+                   '116', '38/38', '591,232', '640,000', '48,768', 'M5C_PR_READY',
+                   'M5C_PRODUCTION_PENDING', 'M5C-R', 'include-hidden-files',
+                   '330', '5b7647d2f0f2236f4dda1cb8087155eb61daa4e1e3126049c989cdb30920778d',
+                   'pages-tar-verification.json', '离线部署验收通过', '生产发布边界尚未生效',
+                   'CI 链接', '已知限制']
         check('N2 M5C 报告覆盖 Pages 机制/公开范围/审计/白名单/回归/CI/限制与验收标记',
               all(k in m5c_report for k in m5c_kws), [k for k in m5c_kws if k not in m5c_report])
 
@@ -1359,7 +1363,8 @@ def main():
                     'sitemap-order-idempotency.log', 'static-posts-seo.log', 'full-regression-summary.json',
                     'content-audit.json', 'resource-budget.json', 'readme-stats-check.json',
                     'shard-plan.json', 'csp-security.log', 'runtime-reliability.log',
-                    'version-handoff.log', 'search-compare-m5c.json', 'ci-runs.json']
+                    'version-handoff.log', 'search-compare-m5c.json', 'ci-runs.json',
+                    'pages-tar-verification.json', 'pages-tar-verification.log']
     missing_m5c_ev = [x for x in m5c_ev_files if not os.path.isfile(os.path.join(m5c_ev_dir, x))]
     check('N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/回归/分片/日志/CI）',
           not missing_m5c_ev, missing_m5c_ev[:6])
@@ -1468,8 +1473,20 @@ def main():
     deploy_wf = read('.github/workflows/pages-artifact-deploy.yml')
     gate_wf = read('.github/workflows/content-gate.yml')
     pb_spec = read('tests/browser/publishing-boundary.spec.js')
-    check('N8 独立部署工作流仅手动触发且默认 deploy=false、不进 Pages 设置；content-gate 接入构建/审计门禁',
-          'workflow_dispatch:' in deploy_wf
+    deploy_inspect = vpt.inspect_workflow(os.path.join(ROOT, '.github', 'workflows', 'pages-artifact-deploy.yml'))
+    deploy_step = deploy_inspect.get('uploadPagesArtifactStep', {})
+    check('N8 独立部署工作流仅手动触发且默认 deploy=false、进 github-pages 保护不扩大；upload-pages-artifact@v5 步骤显式 include-hidden-files: true；content-gate 接入构建/审计门禁',
+          deploy_inspect.get('ok') is True
+          and deploy_inspect.get('manualDispatchOnly') is True
+          and deploy_inspect.get('deployDefaultFalse') is True
+          and deploy_inspect.get('deployRequiresExplicitTrue') is True
+          and deploy_inspect.get('githubPagesEnvironmentPreserved') is True
+          and deploy_inspect.get('topLevelPermissionsEmpty') is True
+          and deploy_inspect.get('buildJobPermissionsUnchanged') is True
+          and deploy_inspect.get('deployJobPermissionsUnchanged') is True
+          and deploy_step.get('found') is True and deploy_step.get('inDeployJob') is True
+          and deploy_step.get('path') == '_site' and deploy_step.get('includeHiddenFiles') is True
+          and 'workflow_dispatch:' in deploy_wf
           and not re.search(r'^\s*(push|pull_request|schedule):', deploy_wf, re.M)
           and "default: 'false'" in deploy_wf
           and "inputs.deploy == 'true'" in deploy_wf
@@ -1480,35 +1497,92 @@ def main():
           and 'audit_publishing_boundary.py --root . --ci' in gate_wf
           and 'pages_publish_artifact.py' in deploy_wf
           and 'audit_publishing_boundary.py --root . --ci' in deploy_wf
-          and '--check' in deploy_wf and 'include-hidden-files: true' in deploy_wf)
-    check('N9 publishing-boundary 正式注册为第 116 套且真实浏览器专项 32 项覆盖 P1-P7',
+          and '--check' in deploy_wf)
+    check('N9 publishing-boundary 正式注册为第 116 套且真实浏览器专项 38 项覆盖 P1-P8（含最终 Pages tar 打包/解包与未知隐藏文件）',
           'publishing-boundary' in names and 'publishing-boundary' in rt.GROUPS.get('browser', [])
-          and len(re.findall(r"\bcheck\('", pb_spec)) == 32
-          and all(('P%d.' % i) in pb_spec for i in range(1, 8))
+          and len(re.findall(r"\bcheck\('", pb_spec)) == 38
+          and all(('P%d.' % i) in pb_spec for i in range(1, 9))
           and 'b65c962ff111f59ec42c7ba28b56e776657d773e' in pb_spec
+          and 'verify_pages_tar.py' in pb_spec
+          and os.path.isfile(os.path.join(SCRIPTS, 'verify_pages_tar.py'))
           and os.path.isfile(os.path.join(ROOT, 'tests', 'browser', 'helpers', 'artifact-server.js')))
 
     m5c_summary_path = os.path.join(m5c_ev_dir, 'full-regression-summary.json')
     if os.path.isfile(m5c_summary_path):
         m5c_summ = read_json('docs/maintenance/m5c-publishing/full-regression-summary.json')
-        check('N10 M5C 全量回归摘要记录 116 套/四分片/32 项新专项/静态检查/CI 记录',
+        check('N10 M5C-R 全量回归摘要记录 116 套/四分片/38 项新专项/最终 Pages tar 验证/静态检查/CI 记录',
               m5c_summ.get('registrySuites') == 116
               and m5c_summ.get('shardCount') == 4
               and m5c_summ.get('newSuite', {}).get('name') == 'publishing-boundary'
-              and m5c_summ.get('newSuite', {}).get('checks') == 32
-              and m5c_summ.get('newSuite', {}).get('passed') == 32
+              and m5c_summ.get('newSuite', {}).get('checks') == 38
+              and m5c_summ.get('newSuite', {}).get('passed') == 38
               and len(m5c_summ.get('localShards', [])) == 4
+              and m5c_summ.get('pagesTarVerification', {}).get('ok') is True
+              and m5c_summ.get('pagesTarVerification', {}).get('fileCount') == 331
+              and m5c_summ.get('pagesTarVerification', {}).get('totalBytes') == 8394309
+              and m5c_summ.get('pagesTarVerification', {}).get('treeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2'
               and 'ci' in m5c_summ
-              and m5c_summ.get('phase') == 'M5C')
+              and m5c_summ.get('phase') == 'M5C-R')
     else:
-        check('N10 M5C 全量回归摘要记录 116 套/四分片/32 项新专项/静态检查/CI 记录', False)
+        check('N10 M5C-R 全量回归摘要记录 116 套/四分片/38 项新专项/最终 Pages tar 验证/静态检查/CI 记录', False)
     readme = read('README.md')
     tm = read('docs/maintenance/M4C_TEST_MATRIX.csv')
     gm = read('docs/maintenance/M4C_GOVERNANCE_MATRIX.csv')
-    check('N11 README/测试矩阵/治理矩阵已登记 M5C（116 套、publishing-boundary、G19-G21，预算未放宽）',
+    check('N11 README/测试矩阵/治理矩阵已登记 M5C/M5C-R（116 套、publishing-boundary、38 项含 P8、G19-G21 含最终 Pages tar，预算未放宽）',
           '116 套' in readme and 'publishing-boundary' in readme
-          and 'publishing-boundary,browser' in tm and 'G19' in gm and 'G20' in gm and 'G21' in gm
+          and 'publishing-boundary,browser' in tm
+          and '38 项断言' in tm and 'P8' in tm and '最终 Pages tar' in tm
+          and 'G19' in gm and 'G20' in gm and 'G21' in gm
+          and 'verify_pages_tar.py' in gm and 'pages-tar-verification.json' in gm
           and st['budget']['firstScreenJsBudgetBytes'] == 640000)
+
+    m5c_tar_ev = read_json('docs/maintenance/m5c-publishing/pages-tar-verification.json')
+    tar_ev_neg = m5c_tar_ev.get('negativeCase', {})
+    tar_ev_pos = m5c_tar_ev.get('positiveCase', {})
+    tar_ev_unknown = m5c_tar_ev.get('unknownHiddenFileCase', {})
+    tar_ev_wf = m5c_tar_ev.get('workflow', {})
+    check('N12 M5C-R 最终 Pages tar 证据：官方 v5 tar 负例 330/仅缺 .nojekyll，正例 331/8,394,309 B/固定 treeDigest，逐文件哈希、.nojekyll 空内容与未知隐藏文件默认拒绝全部一致；workflow 显式保留隐藏文件',
+          m5c_tar_ev.get('ok') is True and not m5c_tar_ev.get('errors')
+          and tar_ev_wf.get('ok') is True
+          and tar_ev_wf.get('manualDispatchOnly') is True
+          and tar_ev_wf.get('deployDefaultFalse') is True
+          and tar_ev_wf.get('deployRequiresExplicitTrue') is True
+          and tar_ev_wf.get('uploadPagesArtifactStep', {}).get('includeHiddenFiles') is True
+          and tar_ev_wf.get('uploadPagesArtifactStep', {}).get('inDeployJob') is True
+          and tar_ev_neg.get('includeHiddenFiles') is False
+          and tar_ev_neg.get('reproducesHiddenFileOmission') is True
+          and tar_ev_neg.get('fileCount') == 330
+          and tar_ev_neg.get('totalBytes') == 8394309
+          and tar_ev_neg.get('treeDigest') == '5b7647d2f0f2236f4dda1cb8087155eb61daa4e1e3126049c989cdb30920778d'
+          and tar_ev_neg.get('missingPaths') == ['.nojekyll']
+          and tar_ev_neg.get('nojekyll', {}).get('present') is False
+          and tar_ev_pos.get('includeHiddenFiles') is True
+          and tar_ev_pos.get('fileCount') == 331
+          and tar_ev_pos.get('totalBytes') == 8394309
+          and tar_ev_pos.get('treeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2'
+          and tar_ev_pos.get('matchesManifest') is True
+          and tar_ev_pos.get('expectedExactMatch') is True
+          and len(tar_ev_pos.get('files', [])) == 331
+          and all(re.match(r'^[0-9a-f]{64}$', f.get('sha256', '')) for f in tar_ev_pos.get('files', []))
+          and tar_ev_pos.get('nojekyll', {}).get('present') is True
+          and tar_ev_pos.get('nojekyll', {}).get('size') == 0
+          and tar_ev_pos.get('nojekyll', {}).get('sha256') == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+          and tar_ev_pos.get('nojekyll', {}).get('contentBase64') == ''
+          and tar_ev_pos.get('nojekyll', {}).get('contentText') == ''
+          and tar_ev_pos.get('hiddenFiles') == ['.nojekyll']
+          and tar_ev_pos.get('hiddenTarEntries') == ['.nojekyll']
+          and not tar_ev_pos.get('excludedPathsPresent')
+          and not tar_ev_pos.get('forbiddenTarEntries')
+          and not tar_ev_pos.get('symlinks')
+          and not tar_ev_pos.get('specialFiles')
+          and tar_ev_unknown.get('builderExcludesUnknownHidden') is True
+          and tar_ev_unknown.get('tarExcludesUnknownHidden') is True
+          and tar_ev_unknown.get('builderFileCount') == 331
+          and tar_ev_unknown.get('tarFileCount') == 331
+          and tar_ev_unknown.get('tarTotalBytes') == 8394309
+          and tar_ev_unknown.get('tarTreeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2',
+          (m5c_tar_ev.get('ok'), tar_ev_pos.get('fileCount'), tar_ev_pos.get('treeDigest'),
+           tar_ev_unknown.get('tarExcludesUnknownHidden')))
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))

@@ -1,0 +1,1812 @@
+{
+  "commit": "1cb41dc8361de96b93c858ede87420000967caf4",
+  "errors": [],
+  "expected": {
+    "fileCount": 331,
+    "nojekyllSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nojekyllSize": 0,
+    "totalBytes": 8394309,
+    "treeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2"
+  },
+  "generatedAt": "2026-12-23T02:00:16+00:00",
+  "generator": "scripts/verify_pages_tar.py",
+  "manifest": {
+    "fileCount": 331,
+    "policySha256": "93ade4859b4e49f9f674c1a5f32206e39f6ac721f4671afdf85c64b3f341d276",
+    "totalBytes": 8394309,
+    "treeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2"
+  },
+  "method": "独立执行 actions/upload-pages-artifact@v5 Linux 复合 action 的 GNU tar 命令；分别以 include-hidden-files=false 与 true 生成真实 Pages tar，解包到全新目录后独立遍历文件系统计算逐文件 SHA-256、总字节与 treeDigest，不依赖 _site 目录清单或仅检查 YAML 文本。",
+  "negativeCase": {
+    "fileCount": 330,
+    "forbiddenTarEntries": [],
+    "hashMismatches": [],
+    "hiddenFiles": [],
+    "includeHiddenFiles": false,
+    "matchesManifest": false,
+    "missingPaths": [
+      ".nojekyll"
+    ],
+    "nojekyll": {
+      "contentBase64": null,
+      "contentText": null,
+      "empty": null,
+      "isRegularFile": false,
+      "present": false,
+      "sha256": null,
+      "size": null
+    },
+    "optionArgument": "--exclude=.[^/]*",
+    "reproducesHiddenFileOmission": true,
+    "tarBytes": 8663040,
+    "tarEntryCount": 339,
+    "tarSha256": "1d78f5fdfc164fd214b58203923f9c84cdc85fd06e400e83f718b412ecffee8a",
+    "totalBytes": 8394309,
+    "treeDigest": "5b7647d2f0f2236f4dda1cb8087155eb61daa4e1e3126049c989cdb30920778d",
+    "unexpectedPaths": []
+  },
+  "officialAction": {
+    "commit": "184611a949513b20f61dfa428290541c8711cfdf",
+    "linuxArchiveCommand": "tar --dereference --hard-dereference --directory \"$INPUT_PATH\" -cvf \"$RUNNER_TEMP/artifact.tar\" --exclude=.git --exclude=.github [--exclude=.[^/]* when include-hidden-files != 'true'] .",
+    "repository": "https://github.com/actions/upload-pages-artifact",
+    "tag": "v5"
+  },
+  "ok": true,
+  "positiveCase": {
+    "excludedPathsPresent": [],
+    "expectedExactMatch": true,
+    "fileCount": 331,
+    "fileHashesExactlyMatchManifest": true,
+    "files": [
+      {
+        "path": ".nojekyll",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      {
+        "path": "404.html",
+        "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+        "size": 1024
+      },
+      {
+        "path": "css/404.css",
+        "sha256": "09e65613d06c7ef90e9cd45549b0fccce7153126b0fc2571d81b8c0cd0984ff8",
+        "size": 462
+      },
+      {
+        "path": "css/offline.css",
+        "sha256": "b4d426c65c73fcd014ae9416af1b22db6adb20735b4681096cf24586f2c29f37",
+        "size": 274
+      },
+      {
+        "path": "css/style.css",
+        "sha256": "633dc5e14e8c54e1f953b14eb2b1eccee6fef4179142c6fb4299902e2c2545e7",
+        "size": 208395
+      },
+      {
+        "path": "data/content-links.json",
+        "sha256": "e5ef16fb1ed0f8b69139c4e3a47df6bf41ef7ad7e3e6f35dd3c3469eea4ec2b5",
+        "size": 630956
+      },
+      {
+        "path": "data/papers/public-papers.json",
+        "sha256": "8e7b81a11a69fa7479d65ad1417c75615c90b1e2005c6600598875c75f81eb2d",
+        "size": 225267
+      },
+      {
+        "path": "data/posts/3d-reconstruction-dust3r-mast3r-vggt.md",
+        "sha256": "85609fc25cbad3923c92a841a3afc5f439132b974ea7c56d14d6d6fcbaa69d95",
+        "size": 5026
+      },
+      {
+        "path": "data/posts/6d-grasp-detection-contact-graspnet-anygrasp.md",
+        "sha256": "6608d50d4b6b6cb0ff828d97bcd6448fdb476738c9e319afd9285ed8d262b400",
+        "size": 4550
+      },
+      {
+        "path": "data/posts/act-cvae-action-chunking.md",
+        "sha256": "dc14fa157c2dd87b2f0c5f90270b154e0ad72fd4d48db80be3fb28e383591eb8",
+        "size": 4037
+      },
+      {
+        "path": "data/posts/action-generation-act-diffusion-flow.md",
+        "sha256": "cf74537c87b850d2a5ff33aa3d3c25d8bbf229bc1359759f84c1cae48ecd43ee",
+        "size": 10958
+      },
+      {
+        "path": "data/posts/adaptive-control-online-parameter-estimation.md",
+        "sha256": "d1859d3289a9e6598da261db454489d9da2253b8f3c6c8bfaff7470a4ea77594",
+        "size": 9748
+      },
+      {
+        "path": "data/posts/agv-amr-factory-logistics.md",
+        "sha256": "f6db05798707c67cb1ee1e4a8b9d63b87f89be1476b91415e9ddf46ed6f7cb9c",
+        "size": 3903
+      },
+      {
+        "path": "data/posts/agv-rgv-multi-vehicle-coordination.md",
+        "sha256": "100064c068e7a1f9e9f12bfbb0fbcf0ff0846dac4a194b80b92f16eb472d3f63",
+        "size": 10474
+      },
+      {
+        "path": "data/posts/arm-trajectory-planning.md",
+        "sha256": "a33e111c2da90c2329dc2da118b7b2bb43a03f95a909aa6b6f8fbcb2c4be7eb9",
+        "size": 3809
+      },
+      {
+        "path": "data/posts/behavior-cloning-dagger-imitation.md",
+        "sha256": "367dd7944b595330bcef5e4337d03e7789ae9af313fbacec289220afb341e635",
+        "size": 4569
+      },
+      {
+        "path": "data/posts/camera-model-calibration-geometry.md",
+        "sha256": "45a0738ebec2c6efa91d99d3fbd8edc8418b317399d57f470fca46d5c8a733af",
+        "size": 7457
+      },
+      {
+        "path": "data/posts/cp-sat-constraint-programming-scheduling.md",
+        "sha256": "96d6fd8e67ec4e972a6b27fd0badc369895ee573d26f68b53b4d17d799e985b3",
+        "size": 9918
+      },
+      {
+        "path": "data/posts/data-driven-control-local-gain-estimation.md",
+        "sha256": "5548a819dfe123b6b1036afc562576c223571fc0990b7134250d3a9890343c72",
+        "size": 9818
+      },
+      {
+        "path": "data/posts/data-driven-fault-diagnosis-deep-learning.md",
+        "sha256": "82f316ff8d50916a4534eb099bb7e7809b9bd9ac2f5b4179ea7c71c63771d827",
+        "size": 9059
+      },
+      {
+        "path": "data/posts/deep-learning-in-slam.md",
+        "sha256": "652b41c7f721b5359dd126e15282b7a2085f4cf8502e64413b2440799e38e5a8",
+        "size": 11408
+      },
+      {
+        "path": "data/posts/depth-anything-metric-depth-estimation.md",
+        "sha256": "8aeae47cce89d7111a863f9874e73094e39f1aac13322fb1714a427c6a0d71e4",
+        "size": 5787
+      },
+      {
+        "path": "data/posts/diffusion-policy-training.md",
+        "sha256": "a65cacfe2edf9a4aec6a993b24181d47580ca452579c328cedd1d0531df5d132",
+        "size": 4549
+      },
+      {
+        "path": "data/posts/digital-twin-manufacturing.md",
+        "sha256": "c335f77ca7426397365630ed6e8e42e8253d3274e5119197e75d65ff519dbae6",
+        "size": 5773
+      },
+      {
+        "path": "data/posts/discrete-event-simulation-production-digital-twin.md",
+        "sha256": "5ef0e9011114d2e242861af568d35c6d5e75c56e62912df889a21b1ffc420a76",
+        "size": 10374
+      },
+      {
+        "path": "data/posts/droid-slam-to-vggt-slam-learned-3d.md",
+        "sha256": "af71aaf4eec678d7b20ab00a72841b35352ff6540e21b7fe81945de1ac50aa8e",
+        "size": 10400
+      },
+      {
+        "path": "data/posts/embodied-ai-notes.md",
+        "sha256": "7f00ec36a528035395d332668bae41a08d73793ce01ef7ebfc0c074b40412edd",
+        "size": 3182
+      },
+      {
+        "path": "data/posts/equipment-degradation-modeling-stochastic-process.md",
+        "sha256": "08cb18a6a6604d0840f76188862d69a5a7c5726fb46beb58b108c6907551e4af",
+        "size": 8647
+      },
+      {
+        "path": "data/posts/equipment-health-fault-diagnosis-predictive-maintenance.md",
+        "sha256": "611a4d11d7d1fc4671e61b79a02b4d5a967bfceed6b04c3c0d4de473b93db06b",
+        "size": 4170
+      },
+      {
+        "path": "data/posts/equipment-health-index-construction-validation.md",
+        "sha256": "3d6901f5e28ddb69241e228c1abf86152352ffb503270dfdd274b409101e7fb8",
+        "size": 8567
+      },
+      {
+        "path": "data/posts/evaluating-vla-benchmarks-generalization-real-robot.md",
+        "sha256": "fdb43252bb4a3db81f956a08d25c424d6f6bcfc772cb2470c652cdbe5413df2b",
+        "size": 9442
+      },
+      {
+        "path": "data/posts/fast-lio2-vs-lio-sam-math-architecture.md",
+        "sha256": "6f7a37ccd374001fe0ca5e1bf4153ead1fe52a659528add8633ad86a21d908ce",
+        "size": 9131
+      },
+      {
+        "path": "data/posts/finite-buffer-production-logistics-optimization.md",
+        "sha256": "92f6d997978707248ad8f102b817eb9880304baf10fcaca1470b044971bb5f38",
+        "size": 9209
+      },
+      {
+        "path": "data/posts/flow-matching-robot-actions.md",
+        "sha256": "faf298cbbe58ba8db8913c385649119115faeee7e1e4f43c2d591430ad728e0f",
+        "size": 4102
+      },
+      {
+        "path": "data/posts/force-compliance-control.md",
+        "sha256": "f50e75d1b48c1c93f4bfe2d3f0afd2163763906355998703a342924e38923b9a",
+        "size": 5182
+      },
+      {
+        "path": "data/posts/gazebo-mujoco-isaac-sim-comparison.md",
+        "sha256": "bc088df8a5dc8e53e27508941df75a9ce3ec798488d151a8ea9e9d9b24193b2d",
+        "size": 4452
+      },
+      {
+        "path": "data/posts/industrial-ai-closed-loop-process-optimization.md",
+        "sha256": "1b923e0b1d84a64010201d5dedbb51e677daf4842f0a803513320a80b793e7e3",
+        "size": 4867
+      },
+      {
+        "path": "data/posts/industrial-ai-defect-detection-quality-prediction.md",
+        "sha256": "6bdb8b0c00946948c94b15be1cd40a88c387c6d224e608ae29b14cb3562445b7",
+        "size": 5164
+      },
+      {
+        "path": "data/posts/industrial-closed-loop-control-architecture-engineering.md",
+        "sha256": "59f548e8daab6a17cbc2ce32e01cf68e763d16b70e75c725a13102445da47771",
+        "size": 10996
+      },
+      {
+        "path": "data/posts/industrial-digital-twin-discrete-event-simulation.md",
+        "sha256": "f24b55a6c36b00e4133b5e49d7dd79376fc4b36dca0408ac7534426be96142da",
+        "size": 4379
+      },
+      {
+        "path": "data/posts/industrial-equipment-health-management-architecture.md",
+        "sha256": "2f7e2582b28c3b7b3c98cb435b7b247e7b1a2b772520f4d82902ddd185afbd16",
+        "size": 11273
+      },
+      {
+        "path": "data/posts/industrial-machine-vision-calibration-inspection.md",
+        "sha256": "57b78c86fb8a3bb5a11feb74d460cfb2792fad2cbc33ae3b4b9854846cb2f3fa",
+        "size": 3773
+      },
+      {
+        "path": "data/posts/industrial-mpc-multi-constraint-optimization.md",
+        "sha256": "2caed3df26e0ffabd8894505757a8b4c4597bd1252c8ec2247948d0a836e0e6e",
+        "size": 10302
+      },
+      {
+        "path": "data/posts/industrial-process-drift-detection-online-compensation.md",
+        "sha256": "25ddac0021a5be8e5fb3c890fd9a4a5eaf7fb3ba977ccb8e2a2dd40fc04085c1",
+        "size": 9222
+      },
+      {
+        "path": "data/posts/industrial-process-system-identification-dynamic-modeling.md",
+        "sha256": "15007a86873d0a14e0e3e9e9c7d5e4e04263daa7d537f46292e7aefdb75762cc",
+        "size": 9782
+      },
+      {
+        "path": "data/posts/industrial-production-scheduling-system-architecture.md",
+        "sha256": "39ec0aacf6316e5a62452e851dead5bf5837edfcadeffe19df3b466932e2da02",
+        "size": 13485
+      },
+      {
+        "path": "data/posts/industrial-protocols-it-ot-convergence.md",
+        "sha256": "53bd83803f862d27ee8e0e05b6d7b727c9b642e2163d934b369e8464f3e9cae6",
+        "size": 4887
+      },
+      {
+        "path": "data/posts/industrial-protocols-notes.md",
+        "sha256": "0ccc2146b51ea2bc6814a177b1f75d027c1ab72735e48ef225256af1faa25661",
+        "size": 4921
+      },
+      {
+        "path": "data/posts/industrial-robot-smart-manufacturing-panorama.md",
+        "sha256": "943735f3e57194375bdecdbeae7062e8f8f9016d9410b052dc10d9e05582490a",
+        "size": 5926
+      },
+      {
+        "path": "data/posts/industrial-time-series-anomaly-detection-unsupervised.md",
+        "sha256": "c02eb5a16a1fcd564c2e325bd56c043a82e669fb072fa125248f149606b60bca",
+        "size": 11077
+      },
+      {
+        "path": "data/posts/iql-cql-offline-robot-rl.md",
+        "sha256": "5207490945c06e4b459d8eaa41ddf3fb09caae200c1ef81e2c77db8d2f594796",
+        "size": 4076
+      },
+      {
+        "path": "data/posts/iterative-learning-run-to-run-control.md",
+        "sha256": "53510db558522748528a21df58c7dc9acdfa21d588f0cffc58d2f5f817c5a4db",
+        "size": 9061
+      },
+      {
+        "path": "data/posts/job-shop-flexible-job-shop-modeling.md",
+        "sha256": "3779c60c046015aa0aa2ec54bd0bc0d02ce8f18b96afd0a702c26ed62bc53986",
+        "size": 11152
+      },
+      {
+        "path": "data/posts/long-term-autonomous-equipment-health-management-case.md",
+        "sha256": "bdc2abaae69534641f7d327ff0f8822c0ea17db35008572a5344ed7210691a1b",
+        "size": 17988
+      },
+      {
+        "path": "data/posts/long-term-autonomous-industrial-control-architecture.md",
+        "sha256": "72b40dc81d3eac691d826d98d237b0757d9cbafb3e6dfbdbe040582627d67c6b",
+        "size": 10742
+      },
+      {
+        "path": "data/posts/lvi-sam-and-fast-livo2-tightly-coupled.md",
+        "sha256": "7767ab4b2963150ef6ecc8f9c2eec0858655085fa1cd6520986b235d6f46b161",
+        "size": 9957
+      },
+      {
+        "path": "data/posts/mixed-integer-programming-production-scheduling.md",
+        "sha256": "ea072e6d04161c0f24b83966df29fcf52d95083d5b54b7da915740d03827ba00",
+        "size": 10246
+      },
+      {
+        "path": "data/posts/ml-fundamentals-overview.md",
+        "sha256": "0ba051c623dfee510e5772fdec9ff4d325bdba051220e8f581666dc0d0e9298c",
+        "size": 8093
+      },
+      {
+        "path": "data/posts/moveit2-planning-scene-execution.md",
+        "sha256": "1a2b965822a9a48d799a178da8ead6ffd8065afbec95c0b3e14213e434b4d54a",
+        "size": 4891
+      },
+      {
+        "path": "data/posts/multi-condition-equipment-health-assessment-baseline.md",
+        "sha256": "3593a806d8ac0bdd0ce09aa175e553da6f07e5d7b9f198adcd19af555734f966",
+        "size": 8223
+      },
+      {
+        "path": "data/posts/multi-equipment-production-logistics-scheduling-case.md",
+        "sha256": "b666cc78c3ae830d36139ae61488026e00df8f944a94544620139eacfaf3feb1",
+        "size": 19123
+      },
+      {
+        "path": "data/posts/multi-sensor-condition-monitoring-health-features.md",
+        "sha256": "8db59d3be142bce173e3f5a128436ad724e2e93ad4b486dfcb529fed1a9a8c1b",
+        "size": 10184
+      },
+      {
+        "path": "data/posts/multivariable-decoupling-rga-control.md",
+        "sha256": "4b988f1d85762a383343fd0f4ffcb8d5d2b4e4cfc66b28f1c68df263f783adb9",
+        "size": 9236
+      },
+      {
+        "path": "data/posts/nav2-behavior-tree-navigation.md",
+        "sha256": "b2c84c8d61f5e38f286d8ebd6648395afacef2e32b44cda0aa14de9eaa13b5e3",
+        "size": 4541
+      },
+      {
+        "path": "data/posts/object-6d-pose-estimation-foundationpose.md",
+        "sha256": "a283591fcdf6cef848d97d50de8dccb726e95ebc04ee6242ffc402cc9e46aa74",
+        "size": 4357
+      },
+      {
+        "path": "data/posts/object-detection-yolo-to-grounding-dino.md",
+        "sha256": "cfd20cc4376335a5b9a3d668283113d532224a2ef5a0a61fe08f1e2aa67bb390",
+        "size": 6172
+      },
+      {
+        "path": "data/posts/open-vocabulary-robotic-manipulation.md",
+        "sha256": "c9ca86d966139cc66452cf3bb9ff194eccc20278b44227097b29db702b886084",
+        "size": 4667
+      },
+      {
+        "path": "data/posts/orb-slam3-vins-mono-visual-inertial.md",
+        "sha256": "e1a2148bc06167ef3825fcbff8823c1964920d7d34ee09951f1fd9163a7d183e",
+        "size": 9893
+      },
+      {
+        "path": "data/posts/physics-residual-model-fault-diagnosis.md",
+        "sha256": "f80c6e558c59974878aaab4723c5fc7979fd1c29bf7027caec9f8be2a8ebf216",
+        "size": 8362
+      },
+      {
+        "path": "data/posts/pid-anti-windup-bumpless-transfer-engineering.md",
+        "sha256": "615fa62687595928d6189585356e0a74bead70cde0e5f8f5b333e32351936817",
+        "size": 9979
+      },
+      {
+        "path": "data/posts/planar-grasp-detection-ggcnn-grconvnet.md",
+        "sha256": "1d3f037ca5bed01b7833c3773d365de1abaa88f0dec58285bc43a4c3eea30139",
+        "size": 10481
+      },
+      {
+        "path": "data/posts/plc-state-machine-industrial-control.md",
+        "sha256": "4deb1517927c19a41431d314bb0174ebc7916fe114d36669c72b5ebc7bd16ee6",
+        "size": 5669
+      },
+      {
+        "path": "data/posts/ppo-sac-robot-reinforcement-learning.md",
+        "sha256": "78ad6476cfad5104e48b18bd680212a5b8350681ed4cff3dbc55a5de2deb3ce6",
+        "size": 3970
+      },
+      {
+        "path": "data/posts/predictive-maintenance-decision-risk-cost.md",
+        "sha256": "e310c676703a527a0ef6415743056a4ccaa591bf4ac81c9091da4ca5906fc4b4",
+        "size": 9891
+      },
+      {
+        "path": "data/posts/production-bottleneck-identification-capacity.md",
+        "sha256": "eb993d9cadd058d8feea242c602cd33bfd259af72d1f1df1c2e023aeedfd4541",
+        "size": 10478
+      },
+      {
+        "path": "data/posts/production-scheduling-resource-allocation.md",
+        "sha256": "d2938be050a4fc90668b06998a37e3f82a1a9b99045bed804c73036ffe5dadc0",
+        "size": 4363
+      },
+      {
+        "path": "data/posts/real-time-heuristic-production-dispatching.md",
+        "sha256": "5b6fbc108b6127fcdaf627d16d9910ac7811e6fca676771e6e6567aaabed8202",
+        "size": 9435
+      },
+      {
+        "path": "data/posts/reinforcement-learning-hybrid-production-scheduling.md",
+        "sha256": "067e5df3645586d8408775bfb2edbd188fe44169a89a11f4e5a524a238dbeee7",
+        "size": 9629
+      },
+      {
+        "path": "data/posts/remaining-useful-life-prediction-uncertainty.md",
+        "sha256": "e1c07f96fab9a7aedeb2b681bd244c812780d6e5e563d37cf0fd645e75f80ab6",
+        "size": 7988
+      },
+      {
+        "path": "data/posts/rgbd-pointcloud-open3d-processing.md",
+        "sha256": "4a5fb62397afd6e872ed8e64008b3fdc26451fd98bd880a6a2aac29a9d479818",
+        "size": 6161
+      },
+      {
+        "path": "data/posts/rl-from-mdp-to-ppo.md",
+        "sha256": "98ba3f1f9a2a147158adc85b0e9972181ea5e9f68bf54cf077d60b5c5b17c97f",
+        "size": 9150
+      },
+      {
+        "path": "data/posts/rl-robot-control.md",
+        "sha256": "9e88918c2990a513f97b8ee769ee55b74ab12eeead8d0139e115c331ec023232",
+        "size": 9280
+      },
+      {
+        "path": "data/posts/robot-collision-detection-realtime-planning.md",
+        "sha256": "c39026ce8a422ee57c553ddffda36a516f65ef82785d4e8a07714cd3bfd0db2c",
+        "size": 7223
+      },
+      {
+        "path": "data/posts/robot-grasping-survey.md",
+        "sha256": "99ae6229681df568186e9bece3e2c04339a85978b18d77eabd197c522038ea5c",
+        "size": 5752
+      },
+      {
+        "path": "data/posts/robot-inverse-kinematics-jacobian-singularity.md",
+        "sha256": "31645b1a89c76f4bf0960971c62851a0972437a225c03863f0d72b067330d329",
+        "size": 8454
+      },
+      {
+        "path": "data/posts/robot-joint-servo-disturbance-compensation.md",
+        "sha256": "0e4b91d8bda17c27ab74f90eee323b85e01604e5e9b92c7b28bd48b700fddc20",
+        "size": 6894
+      },
+      {
+        "path": "data/posts/robot-learning-end-to-end-case.md",
+        "sha256": "f01f5576ffdcbad1d56b56a5a489fbebd0716c08ec74ed11b49080a5449d33d5",
+        "size": 5490
+      },
+      {
+        "path": "data/posts/robot-lie-groups-se3-kinematics.md",
+        "sha256": "5bef46d2a4e64966f28da151d999998a4b5519e6fb8d15fc82e4a1dc30eca65a",
+        "size": 7113
+      },
+      {
+        "path": "data/posts/robot-lqr-ilqr-ddp-mpc.md",
+        "sha256": "4e07b2f003aa1ed2b48eedd14b427ce6113fbccfc2f0d3fcb999c87712f8b493",
+        "size": 8206
+      },
+      {
+        "path": "data/posts/robot-motion-planning-control-case.md",
+        "sha256": "11cc0d4ac9298e274456f0355f5c8adee139bd3cc2baea09bed0f73c4fde1aa2",
+        "size": 8119
+      },
+      {
+        "path": "data/posts/robot-motion-planning-control-panorama.md",
+        "sha256": "48306e06b88822bd160fde17d8209b657e7e7183216f82a2aff4402d4a8f6d5e",
+        "size": 6542
+      },
+      {
+        "path": "data/posts/robot-operational-space-impedance-control.md",
+        "sha256": "e85645b932530b95ad02a8e69148a66fd19a2f965c9190834791ad029ea095ba",
+        "size": 6356
+      },
+      {
+        "path": "data/posts/robot-optimization-based-motion-planning.md",
+        "sha256": "0977c3f69d2b277047fa4ab7cbd1a858c397e31f77756e72d2b133a19ee9d779",
+        "size": 7563
+      },
+      {
+        "path": "data/posts/robot-perception-manipulation-panorama.md",
+        "sha256": "c5e86e5a120c81418cf96cf6a58219ea1b74c578cbd7ae1a54fdf3d875a1ec1b",
+        "size": 18722
+      },
+      {
+        "path": "data/posts/robot-policy-inference-deployment.md",
+        "sha256": "d3fc058af91c47d954a4f2209858ca323503bffe11c62fc8264944df9d0ac282",
+        "size": 4866
+      },
+      {
+        "path": "data/posts/robot-policy-learning-roadmap.md",
+        "sha256": "ab19bffc84859d685b16d48c84e38131de1db2ca935248de1bfd63580c30b63b",
+        "size": 6348
+      },
+      {
+        "path": "data/posts/robot-realtime-deployment.md",
+        "sha256": "8ccfa9c8be80709c4eb829d407bb7f6e013b74d3514a53217ef805d13d78268b",
+        "size": 4157
+      },
+      {
+        "path": "data/posts/robot-rigid-body-dynamics-algorithms.md",
+        "sha256": "5f3e272e1293ca1f42d89fd3fc7a2676c117e8f0134656705fcb39e15139acf0",
+        "size": 8825
+      },
+      {
+        "path": "data/posts/robot-sampling-based-motion-planning.md",
+        "sha256": "77166b67e02b2998940de0519693e67461c3fb61903fb00c3212c8b83415508e",
+        "size": 9267
+      },
+      {
+        "path": "data/posts/robot-simulation-physics-engines.md",
+        "sha256": "ebc952e3d302d4b0ab6c76db2660294d0c156b995151f657bdc3f134ad1d401b",
+        "size": 4476
+      },
+      {
+        "path": "data/posts/robot-software-engineering-case.md",
+        "sha256": "eb9cfdcde8fc39be556fb920641c5e69782e224d40920df1e5c0ece314d76f37",
+        "size": 9387
+      },
+      {
+        "path": "data/posts/robot-software-engineering-panorama.md",
+        "sha256": "b3b8b81d3e8a607bbf8ac5c1f41b1c1da7a07ac4d790a571c12fe40bc9717d4e",
+        "size": 7072
+      },
+      {
+        "path": "data/posts/robot-teleoperation-demonstration-pipeline.md",
+        "sha256": "e3d8f42ffe6c41ba34bd0ef662178cfbc98f3199db5b5d7678609f5c17998b5c",
+        "size": 4274
+      },
+      {
+        "path": "data/posts/robot-testing-rosbag2-diagnostics.md",
+        "sha256": "a1e7ba968ab7b3be3fbcba1c2d61e12df697b535c673b6c466de5ab03e0e54cf",
+        "size": 4770
+      },
+      {
+        "path": "data/posts/robot-training-data-oxe-droid-lerobot.md",
+        "sha256": "f9a4f3814bd62622038d729fbbc2ec8d4d90a0e47c01f10052f0f56e504d7c02",
+        "size": 11270
+      },
+      {
+        "path": "data/posts/robot-trajectory-time-parameterization.md",
+        "sha256": "26d58fc66c443b71b4ff8f86bb1950d7f62f52d9c8bd7a64d4dc89df09730cd2",
+        "size": 6817
+      },
+      {
+        "path": "data/posts/robot-visual-grasping-ur5-system-design.md",
+        "sha256": "93cb74e7b3d9629eabeb3e9db5c2741ded24657ab08a50deca2bcf82e97e0df6",
+        "size": 8933
+      },
+      {
+        "path": "data/posts/robot-workstation-end-effector-line-integration.md",
+        "sha256": "cb60a83028f3a9289a494474c44f74a8e79146589c2a87d40c05c88b46e2ecee",
+        "size": 5053
+      },
+      {
+        "path": "data/posts/robotics-embodied-ai-panorama.md",
+        "sha256": "498ef9f75fccaf9910caf4cb04a19eb0c5538bcfda87c352dd4bd9bbf2ceae1f",
+        "size": 21334
+      },
+      {
+        "path": "data/posts/robotics-textbook-notes.md",
+        "sha256": "8b8eb69d6f476a1aad9088e44cd8293068369d42551dbd93d4ce7d572b1abef7",
+        "size": 5022
+      },
+      {
+        "path": "data/posts/rolling-horizon-dynamic-rescheduling.md",
+        "sha256": "d8cff079c37ef57a40d1d443d2e5427ef23dcbce9ab454f1ee63b212c37153c4",
+        "size": 9677
+      },
+      {
+        "path": "data/posts/ros2-control-hardware-interface.md",
+        "sha256": "67f172d35b6e617461518d6b5e57ff87245c2200c4a81f7552a392e6ad63a021",
+        "size": 4664
+      },
+      {
+        "path": "data/posts/ros2-dds-qos-communication.md",
+        "sha256": "1224d62eea3c5b2fe794b2afac2d9b1ff035c88eed3260989e26c833025a8307",
+        "size": 5919
+      },
+      {
+        "path": "data/posts/ros2-executor-lifecycle-concurrency.md",
+        "sha256": "bbc234f2e1508de9d661cd30f7c3365c19914135cb5409d38d895bf69fa9525e",
+        "size": 5600
+      },
+      {
+        "path": "data/posts/rotating-machinery-vibration-envelope-order-analysis.md",
+        "sha256": "c9e751b089db6cff700bce2d9fef8b13eeeeed5f0c225ef2b7223a2ba423603f",
+        "size": 9859
+      },
+      {
+        "path": "data/posts/safety-supervisory-control-fault-degradation.md",
+        "sha256": "0254e44da3b6b87b1b41b3f4f9d634ad9a6130714797da97fed735d519ce2a8f",
+        "size": 9837
+      },
+      {
+        "path": "data/posts/segment-anything-sam-to-sam3.md",
+        "sha256": "5cf481f0288066cdd08eb0043fdabf1d17ef20cb27d4d5fc4127cd34a63b734f",
+        "size": 5164
+      },
+      {
+        "path": "data/posts/shenzhen-weekend.md",
+        "sha256": "4039de0df6b2566e2cb284bd153c0fd6c7995a5f9f7e69401b6d471d7145bf35",
+        "size": 2479
+      },
+      {
+        "path": "data/posts/sim-to-real-gap.md",
+        "sha256": "df0d70d40420f5b9ba1823af8af30a52e5028c0a17e7d759c412b248c2488c07",
+        "size": 3645
+      },
+      {
+        "path": "data/posts/sim-to-real-randomization-system-identification.md",
+        "sha256": "bbc9f9674485ba8dd1780ccd7c7a8a72c9941c822a00489ac830534d187c9e6c",
+        "size": 3881
+      },
+      {
+        "path": "data/posts/slam-overview-filtering-to-graph.md",
+        "sha256": "c3d4b16a41de7bd15ec41290542fc28a865aec9db5188e54da6d25ed5e091fbe",
+        "size": 11541
+      },
+      {
+        "path": "data/posts/smart-manufacturing-joint-simulation-case.md",
+        "sha256": "bf88c0f1d393dbeb426cb2ecbbe978ae8fed4ad2f746be774bbf5557c7a377a1",
+        "size": 7775
+      },
+      {
+        "path": "data/posts/smart-production-line.md",
+        "sha256": "64cfa4e2fe7458c78ae2ea90ac01b3d8742481d2408ef4b2e5cadc301fada0af",
+        "size": 3429
+      },
+      {
+        "path": "data/posts/soft-sensor-quality-prediction-closed-loop-control.md",
+        "sha256": "e6169f58e0e6d25948fbb20ce2fb3ee02a19c99fc5948c6af1b222b7e3fda4b4",
+        "size": 9769
+      },
+      {
+        "path": "data/posts/urdf-xacro-srdf-tf2-model.md",
+        "sha256": "3d8e14731922a89f42aea4a0f75eef95c053139c1021f674778d5ac2e7b363cf",
+        "size": 5328
+      },
+      {
+        "path": "data/posts/visual-grasping-graspnet-anygrasp-hand-eye.md",
+        "sha256": "4d91630e67294a3df23e0b35f894ad52f83b2137506f5bf73ea00ba32ea4ca53",
+        "size": 12287
+      },
+      {
+        "path": "data/posts/visual-slam-frontend.md",
+        "sha256": "ab60ac8778100dc32f785ed57c1f672ddc937f4a25e5f24bf2228713b78ddfc4",
+        "size": 9356
+      },
+      {
+        "path": "data/posts/vla-architecture-vision-llm-action-head.md",
+        "sha256": "a14d550f41c48dc6bedd5cfc7e95f7cc811d8270bbd9145134fd09c68a2a827a",
+        "size": 10547
+      },
+      {
+        "path": "data/posts/vla-evolution-rt1-to-pi07.md",
+        "sha256": "34a9370da0da7a7c8209288419a8d454744f724ff93a1bd32f14e1694cf4a753",
+        "size": 13164
+      },
+      {
+        "path": "data/posts/vla-industrial-challenges.md",
+        "sha256": "2a22f88c87c07ffb1a7e1dbaedaf8ded18c86bb4d31d911a438e93e469bbd4d7",
+        "size": 4679
+      },
+      {
+        "path": "data/posts/vla-model-intro.md",
+        "sha256": "7ab945c9d4c191a38ef24edfde9cf51de4a9a3b9a20ad5b2dcfea6c30e28d80d",
+        "size": 6586
+      },
+      {
+        "path": "data/posts/vla-pretraining-posttraining-finetuning.md",
+        "sha256": "1e3e847a94ef58be879a514fda12257fef94ef13288d90f949d5d19ac7a35f83",
+        "size": 4444
+      },
+      {
+        "path": "data/posts/world-models-and-world-action-models.md",
+        "sha256": "e3692e7217ebb4fd5192e5ebf3557daa5f27c558fd0bb3334c7dcc0d4dca01aa",
+        "size": 9993
+      },
+      {
+        "path": "data/search-index.json",
+        "sha256": "4b09c8cd5bb6788a8f6d9c7638bc4c4d75884b5456ae06247318fe8bc89eba18",
+        "size": 1005104
+      },
+      {
+        "path": "feed.xml",
+        "sha256": "a3cfe99c5164a27e656e550378fc136033a460dfd66b31edafb5eb6d5188a001",
+        "size": 70956
+      },
+      {
+        "path": "icons/apple-touch-icon.png",
+        "sha256": "669fd72c2e553c65a958e1eaf9b586af070fa87d31040f4bece6f7d8b9ae9b8f",
+        "size": 46293
+      },
+      {
+        "path": "icons/icon-192.png",
+        "sha256": "1da25c4de7d0156f00090a688b37d39f0b69267a84ffad925eb26623947c6a63",
+        "size": 51599
+      },
+      {
+        "path": "icons/icon-512.png",
+        "sha256": "fa7eb3fa3a6cfe65d3522ad8ba62e052bde2b1866705cc0ded2eba1688854c36",
+        "size": 220507
+      },
+      {
+        "path": "icons/icon-maskable-512.png",
+        "sha256": "65b68a44bf76dd8366d6a637a80c8213a8086cf24b6744bd9da1462838f82961",
+        "size": 214904
+      },
+      {
+        "path": "index.html",
+        "sha256": "c887e6d6b6f348045ac446b8cbe521ed4a69e33ae36404d6db6cd42638c1aa94",
+        "size": 6671
+      },
+      {
+        "path": "js/404.js",
+        "sha256": "d8ee2550332f7425006e7fe221c0a68f1d099b341a24005de71e45852c1fec32",
+        "size": 526
+      },
+      {
+        "path": "js/agv-scheduling-demo.js",
+        "sha256": "1db8ed695e33ced068d17e6e2ae33593955eda456fa0f6974dd06621208e937e",
+        "size": 31218
+      },
+      {
+        "path": "js/agv-scheduling.js",
+        "sha256": "d5c65cd1fb80bb0d0200d584afbf42ea9b918715726600051899d4ae2eecd631",
+        "size": 62617
+      },
+      {
+        "path": "js/app.js",
+        "sha256": "7a5a6272fadc11ef94291ba3a0ac0725abed378b75b8a28605b2f44f98ba712b",
+        "size": 440845
+      },
+      {
+        "path": "js/codefiles.js",
+        "sha256": "ff9b4627cffa52a95886dc016135bf411a1e3c1a0ea0ec4f3380e56baeae5188",
+        "size": 380654
+      },
+      {
+        "path": "js/content-links.js",
+        "sha256": "cbd3124015559153aabc990a83fc6e9b0f253749245e00fcd161dbbffc908e0e",
+        "size": 8428
+      },
+      {
+        "path": "js/course-notes.js",
+        "sha256": "fdf29bfa475736997076aaa2862f0efa3d50b156822000ab10b65a134ddd7504",
+        "size": 100903
+      },
+      {
+        "path": "js/courses.js",
+        "sha256": "da738ef5bd0de4780f621c60c72de86d9f39874de1e78afd00e41cb04b556321",
+        "size": 14563
+      },
+      {
+        "path": "js/data.js",
+        "sha256": "f5b51fee965aeffaca1bef83031c7680fe3c96b1aa67ec35cb45f8938ed93355",
+        "size": 67525
+      },
+      {
+        "path": "js/early-loader.js",
+        "sha256": "9fd2992a73c21117c094c09808a5da660cb527b56c32aff86206e2fb5ebd624b",
+        "size": 2568
+      },
+      {
+        "path": "js/editor.js",
+        "sha256": "f01633e79091e1d792a998ae768013c5fe768a66f1f3f35e24f48e0cc30c653c",
+        "size": 98752
+      },
+      {
+        "path": "js/graph-demo.js",
+        "sha256": "7b292ead4042b4f519d7b120902994c2f8b11b73b7163912b967c4ef451865e3",
+        "size": 27475
+      },
+      {
+        "path": "js/hand-eye-calibration-demo.js",
+        "sha256": "1e190192f66ee5ed4cc5f0baa97906c0e7b28f82b2f1f727af1affaef6b2607d",
+        "size": 48740
+      },
+      {
+        "path": "js/hand-eye-calibration.js",
+        "sha256": "579de2028998cbd7d08528731e96fb435ac79a9bc7a53d6ae910e3f70db2903b",
+        "size": 66293
+      },
+      {
+        "path": "js/kalman-calculation.js",
+        "sha256": "d13725ebc04d564b0e7ec9fdaef5689614c1e0d35073579bfafbf893180de10a",
+        "size": 24575
+      },
+      {
+        "path": "js/kalman-demo.js",
+        "sha256": "1dfc9fd400f41672e99cdac40e1f8dd4be56d41f263f32cec20aa3ebd09bee16",
+        "size": 37720
+      },
+      {
+        "path": "js/knowledge-graph.js",
+        "sha256": "b9911b7a2ce9caa0ad019f1d2c47506bb08e50cf6f51b3afa6a87d1f66132a9b",
+        "size": 10520
+      },
+      {
+        "path": "js/knowledge.js",
+        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606",
+        "size": 80089
+      },
+      {
+        "path": "js/learning-progress.js",
+        "sha256": "55cc254425edb6861c695b42fe8f574917c224b50188fa8e781caa5b811dd695",
+        "size": 10853
+      },
+      {
+        "path": "js/learning-stats.js",
+        "sha256": "843717b7c252e1e20323e8765fbdab4dd9e46a0d334457fdcbb74295e4ea4f8e",
+        "size": 16179
+      },
+      {
+        "path": "js/motion-profile-demo.js",
+        "sha256": "dfe05ab1ccbe0447a81c59fc2c38eab10bfe31e68cebd257d790c405b11be6fe",
+        "size": 28151
+      },
+      {
+        "path": "js/motion-profile.js",
+        "sha256": "e9978fa213fb9895b94476a9419f41fa4114a78c3bb0228d3bcfaeac9e30f386",
+        "size": 20133
+      },
+      {
+        "path": "js/note-slugs.js",
+        "sha256": "71b86295934e774fa8b0eacc25e236dcb3b220053cda3090203462cccaeb5c24",
+        "size": 966
+      },
+      {
+        "path": "js/oee-calculation.js",
+        "sha256": "b9fdd5515fdcc43621b886d0dd6d6fcf88e4428a19b3be9539c9952e77154273",
+        "size": 13336
+      },
+      {
+        "path": "js/oee-demo.js",
+        "sha256": "860cdb81d9546c48ee28483bc9d37c52b8d350ad6b32f4bc36ce31840c2d31a9",
+        "size": 28770
+      },
+      {
+        "path": "js/papers.js",
+        "sha256": "514c9a6d3d57f888ccbbd0a8d3e5bd409465d70a77a88fa68f1bb9f985b4a08f",
+        "size": 228274
+      },
+      {
+        "path": "js/path-planning-demo.js",
+        "sha256": "5db043601da460c72df26aee36701f774760d3e6ad61ed2a60793620b75967e9",
+        "size": 49056
+      },
+      {
+        "path": "js/path-planning.js",
+        "sha256": "44cb613af40c32a58296997e94555ec74e46d0af140e6309a7641b72580be900",
+        "size": 35500
+      },
+      {
+        "path": "js/pid-demo.js",
+        "sha256": "2d692737edc6470cef1c3b0895e3aef6ce74e28888e6d5f6289a4df4e6a90ba2",
+        "size": 29907
+      },
+      {
+        "path": "js/pid-simulation.js",
+        "sha256": "eeca5c45d9b46d31473c81d74c6f97aa22632cdadbc88bbd1fbae6b82c963df0",
+        "size": 12359
+      },
+      {
+        "path": "js/post-slugs.js",
+        "sha256": "abb47a4df0483860a38a6f08856f269c09757e368c430328aeaefa809e4f0067",
+        "size": 12102
+      },
+      {
+        "path": "js/projects.js",
+        "sha256": "53378a873fab97b384fd7f4ee693f9d6b1d0a92295cb50b15b9867e2e155fe2d",
+        "size": 4957
+      },
+      {
+        "path": "js/related.js",
+        "sha256": "00682aefee1c70aba48f13d14159c61d09991119c4a0a68c8311ca394b55e59b",
+        "size": 26819
+      },
+      {
+        "path": "js/robot-demo.js",
+        "sha256": "3925cae9d60f43d93c416f7633a24d17129275707e733b767bf602f32299550a",
+        "size": 23699
+      },
+      {
+        "path": "js/robot-kinematics.js",
+        "sha256": "0816a32499584c822e67bbaef921963f6e41efa06ca725c9f7f04c511087a9fd",
+        "size": 7780
+      },
+      {
+        "path": "js/search-discovery.js",
+        "sha256": "35460028867488d1e9aee339b5deb011312ac4691ed42a85ab6a99a29d5012c7",
+        "size": 14143
+      },
+      {
+        "path": "js/spc-calculation.js",
+        "sha256": "2f6c8447326b16419b4d7cdc2671ebc6eebea17c7771e42510bc3edaea2aab45",
+        "size": 45955
+      },
+      {
+        "path": "js/spc-demo.js",
+        "sha256": "d716c47f0e064ff76f84310c353e9a77970fda735ac9d2f0215bd7d4e03b738c",
+        "size": 62498
+      },
+      {
+        "path": "js/static-page.js",
+        "sha256": "d211d92adbdd3256f24500374458de124872582e1e1ddd3872bac0359b402690",
+        "size": 3313
+      },
+      {
+        "path": "js/tech-navigation.js",
+        "sha256": "761ee476b507de9641bc5d113d3caab2d7424482578a3586571054f6dce6b1e9",
+        "size": 73554
+      },
+      {
+        "path": "js/theme-init.js",
+        "sha256": "83755a58377ee8e028b28a3a669b163a4c3c07253037a76ca07f9cae406950be",
+        "size": 381
+      },
+      {
+        "path": "js/user-posts.js",
+        "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2",
+        "size": 205
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "6c5ef55ec632b43dae40f276004e8a4f6fd82f0cc683969a9fd3191c320edd12",
+        "size": 1079
+      },
+      {
+        "path": "notes/capd.html",
+        "sha256": "24ffe413c615ad0ebeeb4c0aacea053d1da3d1b60654f45b705bf36395f81d78",
+        "size": 15142
+      },
+      {
+        "path": "notes/cs422.html",
+        "sha256": "48f99638e57aee12c55c5cffb59688c87b1ec0d4c428f02453baa1b83fd1ab1f",
+        "size": 13427
+      },
+      {
+        "path": "notes/grcnn.html",
+        "sha256": "1e2c9b956ced7ea8d3240278839fd768422cf82e62cfee6c62d8e7a5cbad9ea3",
+        "size": 10520
+      },
+      {
+        "path": "notes/idat7212.html",
+        "sha256": "c3586d5361654b0f8b1cac54d85e2e024386714170b3b93a9c197c25a1257c19",
+        "size": 11173
+      },
+      {
+        "path": "notes/idat7215.html",
+        "sha256": "e24283dc1e0e78a45750eaae4b005b1a3eb0fee503619b4aa8036723e74c2f1c",
+        "size": 16838
+      },
+      {
+        "path": "notes/idat7216.html",
+        "sha256": "29cb69d36e45c136cb52df40641e454fba96691a05cb55905509ebcfb5c3c42c",
+        "size": 16444
+      },
+      {
+        "path": "notes/index.html",
+        "sha256": "1c30077a5ea75c19f70239f4b5a878dd2489fe725541acc6583f3f1497f0f5ce",
+        "size": 7674
+      },
+      {
+        "path": "notes/materials.html",
+        "sha256": "65e1bd2036e45c521b65cf8686a0136dcb23453877bedc25f5d06fac0cc2f039",
+        "size": 15410
+      },
+      {
+        "path": "notes/mech7010.html",
+        "sha256": "53e7d91329ecff9cfac6531909d4fa2a61506807a622e6eb5b95f70199c53b74",
+        "size": 18253
+      },
+      {
+        "path": "notes/mems.html",
+        "sha256": "14528e7ae523056a62c5e6e12e8b1fb8dd58e1d242f3226ba46c67e2aea175ee",
+        "size": 12780
+      },
+      {
+        "path": "notes/nctu-robotics.html",
+        "sha256": "b147450e742394e46803dde9c2faa4d66e3dccf1063c3f68f93196eca01bc8c2",
+        "size": 12442
+      },
+      {
+        "path": "notes/railway.html",
+        "sha256": "9ffab9ec3a533544d9b311db24a840154aacebe31cf9a9f7134d7e4024f127cb",
+        "size": 14754
+      },
+      {
+        "path": "notes/robotic-ambassador.html",
+        "sha256": "8722421971d9e8f555f88ae84326e44e39b703da3da65bb54a6d4707147c2935",
+        "size": 10622
+      },
+      {
+        "path": "notes/ros-moveit.html",
+        "sha256": "a2b734226c749eb25ca522330062542a9f9518d1962005b807a5804b959dbc99",
+        "size": 10956
+      },
+      {
+        "path": "notes/uav.html",
+        "sha256": "81033c68c5302d6415e237e1cd53f77a2d15e820bde6c89952edf85624989d68",
+        "size": 15798
+      },
+      {
+        "path": "posts/3d-reconstruction-dust3r-mast3r-vggt.html",
+        "sha256": "094258917b3669b6d06a233b24bfc55cd6c51c93d9d935a22879f70ff67dcf2a",
+        "size": 13254
+      },
+      {
+        "path": "posts/6d-grasp-detection-contact-graspnet-anygrasp.html",
+        "sha256": "ead146d849c62421d08cecb4c967470a35f0a9b236b6a648916c56f828de87b9",
+        "size": 12910
+      },
+      {
+        "path": "posts/act-cvae-action-chunking.html",
+        "sha256": "564c9a330272f6296e133401d3bbcb6c02a968628378eaf72b56f2a319e86b0e",
+        "size": 10881
+      },
+      {
+        "path": "posts/action-generation-act-diffusion-flow.html",
+        "sha256": "62b9dcc0967f435043ac8cb6162cfbe0c67c2c1dc4eb50a2bb303a17311ba3ed",
+        "size": 20728
+      },
+      {
+        "path": "posts/adaptive-control-online-parameter-estimation.html",
+        "sha256": "8b948430c7faaf4f78993c23f43d45de6cb0de255261b59bccc7461f3dc98448",
+        "size": 19140
+      },
+      {
+        "path": "posts/agv-amr-factory-logistics.html",
+        "sha256": "506406482a15fd65ab3f1383d639eb6eb472a0be0164854d85472a6afd664b48",
+        "size": 11783
+      },
+      {
+        "path": "posts/agv-rgv-multi-vehicle-coordination.html",
+        "sha256": "3cdfcaa382c8c936d4193a91259441fb5f05f97428a62bcffc8090b36be79856",
+        "size": 19104
+      },
+      {
+        "path": "posts/arm-trajectory-planning.html",
+        "sha256": "e649629545e49807b5d0176b8be2b42d660bc3372770ddffdb7fa5178a71fe48",
+        "size": 11241
+      },
+      {
+        "path": "posts/behavior-cloning-dagger-imitation.html",
+        "sha256": "fdcf8a2591d0036dc0ea39053eebff3c35ff5ac65fba166d71784184442ba5ba",
+        "size": 11705
+      },
+      {
+        "path": "posts/camera-model-calibration-geometry.html",
+        "sha256": "ef083146f94494d0d74f49f5a5fed6792fb5d4db6ce5569dd152072662fc03af",
+        "size": 16243
+      },
+      {
+        "path": "posts/cp-sat-constraint-programming-scheduling.html",
+        "sha256": "cb8a5b8b14da51319b2b231a6fb1eba5fc910a0fd62921451b66d1aee5f6ff30",
+        "size": 18501
+      },
+      {
+        "path": "posts/data-driven-control-local-gain-estimation.html",
+        "sha256": "91d68867a9ad7c54a4041046bbc72c6534862adf8b2524c6fd641ace8ae77096",
+        "size": 18631
+      },
+      {
+        "path": "posts/data-driven-fault-diagnosis-deep-learning.html",
+        "sha256": "bc6608c92bf3647e49c36c6576d1070f3f4f9ff8be80b9558e76d8d034ee3fc6",
+        "size": 17801
+      },
+      {
+        "path": "posts/deep-learning-in-slam.html",
+        "sha256": "9ea2614148000bef1f9ca46a7e20cbe8dadce1d4e82d3375544c4eb4871ba0e5",
+        "size": 19330
+      },
+      {
+        "path": "posts/depth-anything-metric-depth-estimation.html",
+        "sha256": "5d23c715c1a3d86f68d2131ca4f922ecd436182ec34231ab107134339067f8fa",
+        "size": 14283
+      },
+      {
+        "path": "posts/diffusion-policy-training.html",
+        "sha256": "9ee502b748feff583d87f127d22215b4d31645300aa9a2ad544a6e66cd8c4b59",
+        "size": 11654
+      },
+      {
+        "path": "posts/digital-twin-manufacturing.html",
+        "sha256": "64df9f26c165a518d3ed0f79c24ee0e66bd1e623c3ccc2798db9dc3f69152e7c",
+        "size": 13046
+      },
+      {
+        "path": "posts/discrete-event-simulation-production-digital-twin.html",
+        "sha256": "29a7ed170490414a2eee1b40186e2239d0051aa16a7ed4d6ac660d047e86f511",
+        "size": 19663
+      },
+      {
+        "path": "posts/droid-slam-to-vggt-slam-learned-3d.html",
+        "sha256": "587e91669570bf737d6e5b23f1131c5625ab2c71768157aaadb39c053e6c806c",
+        "size": 20135
+      },
+      {
+        "path": "posts/embodied-ai-notes.html",
+        "sha256": "cab890d0b2a09228e7bd653de6f8ed37b02a4fdaef76a95497c391dbad30db45",
+        "size": 10434
+      },
+      {
+        "path": "posts/equipment-degradation-modeling-stochastic-process.html",
+        "sha256": "02a0f491790f371091320dc8a416a395ba532d25cbac1b3a5ce144af99e49560",
+        "size": 17901
+      },
+      {
+        "path": "posts/equipment-health-fault-diagnosis-predictive-maintenance.html",
+        "sha256": "8929da9afce3cede6f1b2b971c8b08138949d5eac8e8687237732217d02fd436",
+        "size": 11886
+      },
+      {
+        "path": "posts/equipment-health-index-construction-validation.html",
+        "sha256": "928ba3754bc81bf63c0d1db83a2d155dcf1f67fe102036c20aff738265587f1a",
+        "size": 17346
+      },
+      {
+        "path": "posts/evaluating-vla-benchmarks-generalization-real-robot.html",
+        "sha256": "79cee34257e3b5ec29f8ed520e61bccabc30aeea16018461f1edede99c2da621",
+        "size": 18414
+      },
+      {
+        "path": "posts/fast-lio2-vs-lio-sam-math-architecture.html",
+        "sha256": "71efbe8d258ea81b7925844c83a2b9bdefda44b71bb4001691d25b545e419a35",
+        "size": 17816
+      },
+      {
+        "path": "posts/finite-buffer-production-logistics-optimization.html",
+        "sha256": "f12d28de79da2c7cd501c0a7917840f895ace8cb1a07260cb7f1236145ee9c79",
+        "size": 17721
+      },
+      {
+        "path": "posts/flow-matching-robot-actions.html",
+        "sha256": "f510171965ea5145ee05c3c72147cd665870e9a12b783062601ae5d971da870f",
+        "size": 11190
+      },
+      {
+        "path": "posts/force-compliance-control.html",
+        "sha256": "c260ce3f3356d53abe9fdcd805319bc91b4a9b157f8c27af14f4c967b9988ec8",
+        "size": 12945
+      },
+      {
+        "path": "posts/gazebo-mujoco-isaac-sim-comparison.html",
+        "sha256": "31e5ac01e815a4548e2b4b76f9d16ec0ae8e638400e20faec3219d36c2c97546",
+        "size": 12569
+      },
+      {
+        "path": "posts/industrial-ai-closed-loop-process-optimization.html",
+        "sha256": "6d87c0eab9e30b9dbd9c4b76ea90f2cedb726e03b4caa7cf888bad34d4307375",
+        "size": 13123
+      },
+      {
+        "path": "posts/industrial-ai-defect-detection-quality-prediction.html",
+        "sha256": "24e34449a8ee79b8af17c1128adbbb76cd9ca7704e012ed4fd1bc704dd3a2a55",
+        "size": 13339
+      },
+      {
+        "path": "posts/industrial-closed-loop-control-architecture-engineering.html",
+        "sha256": "b9b452803fdeaeadd5cb401847de528a6ecf934c6855d54c55c10edca696b6fb",
+        "size": 20750
+      },
+      {
+        "path": "posts/industrial-digital-twin-discrete-event-simulation.html",
+        "sha256": "54d401eef7183ab22ac5090f19df83a0691b7671ae3b87e5ee5c992e06186ffb",
+        "size": 12554
+      },
+      {
+        "path": "posts/industrial-equipment-health-management-architecture.html",
+        "sha256": "560666c7d7abaab4dbece960b4064e7a2bcb716ee45a143aa25bcee45afbe060",
+        "size": 21040
+      },
+      {
+        "path": "posts/industrial-machine-vision-calibration-inspection.html",
+        "sha256": "e6a70489cddb2f6d4678dea0e2b37abd1b34c636e76580f73f7bbce0b3783a0a",
+        "size": 11373
+      },
+      {
+        "path": "posts/industrial-mpc-multi-constraint-optimization.html",
+        "sha256": "d61dc19a7f9ba5db4525c59027a1efd2bae62f2068cd147be55d06a6c5918017",
+        "size": 19649
+      },
+      {
+        "path": "posts/industrial-process-drift-detection-online-compensation.html",
+        "sha256": "faa49a5ed461c2d19b8e08b0905d37e859042ea243ee263dc71103722634a883",
+        "size": 18307
+      },
+      {
+        "path": "posts/industrial-process-system-identification-dynamic-modeling.html",
+        "sha256": "c32d06dbfe21f8a599e1aa5d9967a2b73e7c996b291feeadf3c32e9127bd2361",
+        "size": 18992
+      },
+      {
+        "path": "posts/industrial-production-scheduling-system-architecture.html",
+        "sha256": "997289fe1bdb080e774c07d7fc8e61beecf494eafb02f95554455fa04ff8ed09",
+        "size": 22909
+      },
+      {
+        "path": "posts/industrial-protocols-it-ot-convergence.html",
+        "sha256": "36fc71807942e70058a4e29cc7ad0f9229a23b79726369c0d433126c2d93f189",
+        "size": 12569
+      },
+      {
+        "path": "posts/industrial-protocols-notes.html",
+        "sha256": "5c96f7f08b3e0c1a703c4dccb176ee3c1a2d96909dc97405110f0464faf640ef",
+        "size": 12288
+      },
+      {
+        "path": "posts/industrial-robot-smart-manufacturing-panorama.html",
+        "sha256": "d33469ddee5837704f8405ded82fb8683eff679a9614dc2374847a5342970ada",
+        "size": 14059
+      },
+      {
+        "path": "posts/industrial-time-series-anomaly-detection-unsupervised.html",
+        "sha256": "d8b632c1962cb7d5e9e0165c6cb4e470eb37f854483e5a6a0bebc02c812d7621",
+        "size": 21105
+      },
+      {
+        "path": "posts/iql-cql-offline-robot-rl.html",
+        "sha256": "20c582fefc3e282262ad573368ef83186467392d91e7f3a9baa7c61ae84f83de",
+        "size": 10890
+      },
+      {
+        "path": "posts/iterative-learning-run-to-run-control.html",
+        "sha256": "6ccdaade04bf0d696f0aa4370840a40a583dc05572ebe774ea87cf15d64865ef",
+        "size": 18420
+      },
+      {
+        "path": "posts/job-shop-flexible-job-shop-modeling.html",
+        "sha256": "c221434acc893ebb3d31afcf1278fc61e0654da4d6845bd9dab91ee87c5d23af",
+        "size": 20346
+      },
+      {
+        "path": "posts/long-term-autonomous-equipment-health-management-case.html",
+        "sha256": "07eb7c1fa9caa18e9536acd0ef9890dafe131d49668f904fd7ac75fc27ad2ff1",
+        "size": 30754
+      },
+      {
+        "path": "posts/long-term-autonomous-industrial-control-architecture.html",
+        "sha256": "23559d604bc71fd7cf2cd76db6e485f24084208aa8767dcbb16631c5753f1586",
+        "size": 21492
+      },
+      {
+        "path": "posts/lvi-sam-and-fast-livo2-tightly-coupled.html",
+        "sha256": "1e18cf349c4030f8759673023b441f470b088c6a942ba367f47a25b5e49dd9f0",
+        "size": 18915
+      },
+      {
+        "path": "posts/mixed-integer-programming-production-scheduling.html",
+        "sha256": "06a72900099f73ebfe13fd8c29c8365aad0eb127e605cd5194c90151f40940a4",
+        "size": 19042
+      },
+      {
+        "path": "posts/ml-fundamentals-overview.html",
+        "sha256": "4847f717690972aa59aac5aa8b215ba94e3ed756c0ec8eaf9bca1526c295c768",
+        "size": 16072
+      },
+      {
+        "path": "posts/moveit2-planning-scene-execution.html",
+        "sha256": "d029c4b7a8792317236d5033e2044124fdc6a55eca4139c39bcc9b1564628b09",
+        "size": 13217
+      },
+      {
+        "path": "posts/multi-condition-equipment-health-assessment-baseline.html",
+        "sha256": "58c445a0567389233436c3b80120eee286130c1fd71e8b5c01e74b8fb07720ca",
+        "size": 16847
+      },
+      {
+        "path": "posts/multi-equipment-production-logistics-scheduling-case.html",
+        "sha256": "b2cf8c9c1082f60c9438ac47b9d956f9d177cbe1f21b491be6e2388add09f675",
+        "size": 33012
+      },
+      {
+        "path": "posts/multi-sensor-condition-monitoring-health-features.html",
+        "sha256": "7b7ce499619b79088be68c017f4a4841e2437c07c8adb3f75db9e9813a4510ef",
+        "size": 19311
+      },
+      {
+        "path": "posts/multivariable-decoupling-rga-control.html",
+        "sha256": "07d07c17db416fc139fa8a6631e0628abb64242e773d43d0320d4dc956d7f67d",
+        "size": 18223
+      },
+      {
+        "path": "posts/nav2-behavior-tree-navigation.html",
+        "sha256": "ce28d0520290d20be21826e0495e035e3638a77c5c9550e383188e6da2a1f418",
+        "size": 12061
+      },
+      {
+        "path": "posts/object-6d-pose-estimation-foundationpose.html",
+        "sha256": "332f5aa8dcb29266a40ea55083df02b445bfca2cc40f249f48cfb9b00e39a62a",
+        "size": 12241
+      },
+      {
+        "path": "posts/object-detection-yolo-to-grounding-dino.html",
+        "sha256": "72845dc80ff69201cbdaee281be186daa2ffe68c21ada57e3c3ee89a7fce9b16",
+        "size": 14744
+      },
+      {
+        "path": "posts/open-vocabulary-robotic-manipulation.html",
+        "sha256": "d0baada6b835003b54b6aeff06c580e59cfc527855b5059756a3412654cd7e03",
+        "size": 12951
+      },
+      {
+        "path": "posts/orb-slam3-vins-mono-visual-inertial.html",
+        "sha256": "51de24204101312277e1946fb7f3addbc47ddb1e05697fbf5a66df4b43c152b1",
+        "size": 18515
+      },
+      {
+        "path": "posts/physics-residual-model-fault-diagnosis.html",
+        "sha256": "9b784917e0053c5993149663d7d29ce1e6a93508688af6387404f5f3625e272e",
+        "size": 17393
+      },
+      {
+        "path": "posts/pid-anti-windup-bumpless-transfer-engineering.html",
+        "sha256": "6bffa305b47ba3e4904478f4d7d4790a85f2a7e8ba2aa83132c1bf45b10b1687",
+        "size": 19184
+      },
+      {
+        "path": "posts/planar-grasp-detection-ggcnn-grconvnet.html",
+        "sha256": "5e06361a4655a82e2599a45d00b664884ebd23ef8bad904f242f13f6d1dc5f09",
+        "size": 20592
+      },
+      {
+        "path": "posts/plc-state-machine-industrial-control.html",
+        "sha256": "1304fbcb97ea0b059ca2ee66d42a6b8c962114440b72f7d8cdc05f2a36b5724f",
+        "size": 13870
+      },
+      {
+        "path": "posts/ppo-sac-robot-reinforcement-learning.html",
+        "sha256": "307ea3041ea08db64caec71e085d773a71573d3c44fe4f21ebccd58722da2003",
+        "size": 10834
+      },
+      {
+        "path": "posts/predictive-maintenance-decision-risk-cost.html",
+        "sha256": "f5e19e4c74f736dde2075f84380d24a57488ce10fd15fad8401df17d4447adbb",
+        "size": 19371
+      },
+      {
+        "path": "posts/production-bottleneck-identification-capacity.html",
+        "sha256": "3b026630c920d5ddfb1c4f2528ee5f55bade765f24f153346fb82360e3b8cc64",
+        "size": 18937
+      },
+      {
+        "path": "posts/production-scheduling-resource-allocation.html",
+        "sha256": "4f02f65149f616627b126786ba6ccc0e06679d586fcbbd8dba1b6cc429d24a3b",
+        "size": 12350
+      },
+      {
+        "path": "posts/real-time-heuristic-production-dispatching.html",
+        "sha256": "4ef27c0b815b80ba502d190e52a566d97324b92a51997b3d8a50cd67a2ad4a1f",
+        "size": 18481
+      },
+      {
+        "path": "posts/reinforcement-learning-hybrid-production-scheduling.html",
+        "sha256": "3036a47a124f4c72af21cf35dcda1facabc6aab24b76b0025cbacd707d4a01aa",
+        "size": 18134
+      },
+      {
+        "path": "posts/remaining-useful-life-prediction-uncertainty.html",
+        "sha256": "fbb329a4c25ab33ff3c3d7a67515d173600f164fd787b9625e771914e6cf3ed4",
+        "size": 16918
+      },
+      {
+        "path": "posts/rgbd-pointcloud-open3d-processing.html",
+        "sha256": "6a742c89defeca09ce514c957966151e52c10036b6ca84ce16a734d150f0ffb9",
+        "size": 14434
+      },
+      {
+        "path": "posts/rl-from-mdp-to-ppo.html",
+        "sha256": "9764e2131eb74a7620e2a07c51d1a824ff179991a87920a9ba133dcf98edd3fa",
+        "size": 17105
+      },
+      {
+        "path": "posts/rl-robot-control.html",
+        "sha256": "d7e862763e5052e10aaf1f5afdccf5737b31cc294d72f7a4c84bd6794396dd6d",
+        "size": 17277
+      },
+      {
+        "path": "posts/robot-collision-detection-realtime-planning.html",
+        "sha256": "413bd9866efd3a6c7059066c8cb704114548bbd400c42fcc7f1da4a9fc9153a2",
+        "size": 15535
+      },
+      {
+        "path": "posts/robot-grasping-survey.html",
+        "sha256": "28ed8bf213267399400c85065724523dee6a2836a0deed0fc14ee3b9c3878085",
+        "size": 13415
+      },
+      {
+        "path": "posts/robot-inverse-kinematics-jacobian-singularity.html",
+        "sha256": "6179f76741ac54d974c3b87722a6a715270f5acde59865e8aa714410f91c77f1",
+        "size": 16984
+      },
+      {
+        "path": "posts/robot-joint-servo-disturbance-compensation.html",
+        "sha256": "8f1c0e263c47b2bd96f89b418392ead3463b9b7412d59451afb4d3a6652784f9",
+        "size": 15344
+      },
+      {
+        "path": "posts/robot-learning-end-to-end-case.html",
+        "sha256": "62ef0f6ad96ca7332afb99e0ffd9a719e06a5f19da7e8ddfde520e86df64e53e",
+        "size": 13319
+      },
+      {
+        "path": "posts/robot-lie-groups-se3-kinematics.html",
+        "sha256": "b80512aba8475bc8fd0798811bcfd1064a18cb39f5347e462e8044fed2aa93ac",
+        "size": 14894
+      },
+      {
+        "path": "posts/robot-lqr-ilqr-ddp-mpc.html",
+        "sha256": "93a33e9a92acbfcb08712388814fb7f5a434eb3c6ddceb3dd11a978a4f16440e",
+        "size": 16868
+      },
+      {
+        "path": "posts/robot-motion-planning-control-case.html",
+        "sha256": "749ec9d531d89e2afd6de53e7d7443eb0ad70645d5ce423456ac140b478772c5",
+        "size": 17917
+      },
+      {
+        "path": "posts/robot-motion-planning-control-panorama.html",
+        "sha256": "dad3c5f6e0fd37df215220c16646e8cf27c87faa11955960da2ffb39fc510053",
+        "size": 15625
+      },
+      {
+        "path": "posts/robot-operational-space-impedance-control.html",
+        "sha256": "0434525447a07cdaa8f9689cbe41b8f8113972c53818a86f5f7f60e1855154bc",
+        "size": 14881
+      },
+      {
+        "path": "posts/robot-optimization-based-motion-planning.html",
+        "sha256": "ef46b34818111c175b1b249d678244c18fc1baa567aa915c7fc3a17581da65c1",
+        "size": 15659
+      },
+      {
+        "path": "posts/robot-perception-manipulation-panorama.html",
+        "sha256": "a066ce4d87ae48f90fa19d2fed570c7e642722a80f573465ddb4a87db3072578",
+        "size": 34875
+      },
+      {
+        "path": "posts/robot-policy-inference-deployment.html",
+        "sha256": "330d2f3a249764636d6d4d77b71fc5b28abb2d4b8b308c16c18ecf228ade11ea",
+        "size": 12196
+      },
+      {
+        "path": "posts/robot-policy-learning-roadmap.html",
+        "sha256": "724b0a396365b060f0eb2359cf8e9238ebf1112edfe0162dd91ddc8978e350de",
+        "size": 15133
+      },
+      {
+        "path": "posts/robot-realtime-deployment.html",
+        "sha256": "f0f496a1e560cf6532db2d24354502e8f7467095e1860b063ba778192596410e",
+        "size": 12017
+      },
+      {
+        "path": "posts/robot-rigid-body-dynamics-algorithms.html",
+        "sha256": "73304dcba02d45f920a2e844d47ee49e95cfdf1f40c9cbb9f9f4897c86db5add",
+        "size": 17073
+      },
+      {
+        "path": "posts/robot-sampling-based-motion-planning.html",
+        "sha256": "d977a468ea32d69f6ff8129f13d6ef1c2fb6e154a95a879acd0f1ae63fb12e19",
+        "size": 18318
+      },
+      {
+        "path": "posts/robot-simulation-physics-engines.html",
+        "sha256": "b8f74e49e1baa87bb5e78e4ec1187c4d43671988fc059e24970651826dc28457",
+        "size": 12390
+      },
+      {
+        "path": "posts/robot-software-engineering-case.html",
+        "sha256": "868a84e1f60d8d4b60c7aac7df61ab53f23d6aacf1135291f4b4d56756fb5816",
+        "size": 18800
+      },
+      {
+        "path": "posts/robot-software-engineering-panorama.html",
+        "sha256": "93cae7cff7fc0eb30b893bd2405f3cf810f92af5e386e4ed39cbff59c1a6f4b9",
+        "size": 16685
+      },
+      {
+        "path": "posts/robot-teleoperation-demonstration-pipeline.html",
+        "sha256": "8d495116f1b1fdfd0eca539639967ff10cb2c18a27dcdef49f6173a1560f9461",
+        "size": 11512
+      },
+      {
+        "path": "posts/robot-testing-rosbag2-diagnostics.html",
+        "sha256": "e8fe3af1b83e218981f701f9e6ab7af87f74594d885b2cfee9d20135875427b3",
+        "size": 12477
+      },
+      {
+        "path": "posts/robot-training-data-oxe-droid-lerobot.html",
+        "sha256": "a06de09342aefa601eee86187532304dad3822b1f1ad121b99274e5953b8946a",
+        "size": 20796
+      },
+      {
+        "path": "posts/robot-trajectory-time-parameterization.html",
+        "sha256": "925d5991b35d984650ddc80a0fc5ab7c74b04da24d29b158d207ec5f1427fd01",
+        "size": 15609
+      },
+      {
+        "path": "posts/robot-visual-grasping-ur5-system-design.html",
+        "sha256": "9963d0ccca94117b855f22ac614def1dc5fdf6ced506bcc2a71f66864d4279e6",
+        "size": 18260
+      },
+      {
+        "path": "posts/robot-workstation-end-effector-line-integration.html",
+        "sha256": "4e8df4a0d8d30d32bf5f9974e3da70e11850f5cf1f8cc961e9c9ad1b03665921",
+        "size": 13289
+      },
+      {
+        "path": "posts/robotics-embodied-ai-panorama.html",
+        "sha256": "8d24ac5d9d02e92585e77557fb79f07f84fe55207c85dabcd9bf1fdf0a858b50",
+        "size": 37105
+      },
+      {
+        "path": "posts/robotics-textbook-notes.html",
+        "sha256": "28e0ac3215e58e7c89de8244ff23049e197ad0773908765c74b37fd649930a3f",
+        "size": 12646
+      },
+      {
+        "path": "posts/rolling-horizon-dynamic-rescheduling.html",
+        "sha256": "63c294cab0a936395198a5064e17eda1dd7c21013654cc8c3225c476415889f4",
+        "size": 18276
+      },
+      {
+        "path": "posts/ros2-control-hardware-interface.html",
+        "sha256": "60d7e894f2e41478d17a7009fa852ab443aaec8b125ce60be8fefad27d78dcad",
+        "size": 12543
+      },
+      {
+        "path": "posts/ros2-dds-qos-communication.html",
+        "sha256": "d3c6e1d53eb61517b212b2cde36a325401002bd55b714b5b88efe718eaad477c",
+        "size": 13715
+      },
+      {
+        "path": "posts/ros2-executor-lifecycle-concurrency.html",
+        "sha256": "7c27705f603e01e3dd67c19abbcce544c5ce6ca696ae52ec7f15425b6abb381e",
+        "size": 13628
+      },
+      {
+        "path": "posts/rotating-machinery-vibration-envelope-order-analysis.html",
+        "sha256": "ba66274a6f457f919206c2c317405cb37eeeabc59a9d2ba29a154edce8ea52f7",
+        "size": 18560
+      },
+      {
+        "path": "posts/safety-supervisory-control-fault-degradation.html",
+        "sha256": "f5138d8b34ec26ddcfaa744669c777a0510858ab375e3ca83fbc1dbed644cf80",
+        "size": 18878
+      },
+      {
+        "path": "posts/segment-anything-sam-to-sam3.html",
+        "sha256": "745686268119fa7ee4cbd2d26f4b920f54cb05d5fb8af15b336e1e153e7661b9",
+        "size": 13254
+      },
+      {
+        "path": "posts/shenzhen-weekend.html",
+        "sha256": "7ebb3e9b00c2f7b9904be53a6b4f65ea1a572b6d9f6e8c21c53a07c6e50dba93",
+        "size": 9374
+      },
+      {
+        "path": "posts/sim-to-real-gap.html",
+        "sha256": "40e21d9a464333da12242ba5010f524514f7d59daae9a996707148e65bd79d6d",
+        "size": 11324
+      },
+      {
+        "path": "posts/sim-to-real-randomization-system-identification.html",
+        "sha256": "6a7f8b2e7a18674637e44259e8009a5c554589eabec3b3c20d97b97cbf5328ce",
+        "size": 10620
+      },
+      {
+        "path": "posts/slam-overview-filtering-to-graph.html",
+        "sha256": "adc804c581d0d7719371989f8af18bd44eb8dbcdbcc775ee350995d1c72af36f",
+        "size": 20243
+      },
+      {
+        "path": "posts/smart-manufacturing-joint-simulation-case.html",
+        "sha256": "7733b435fc439c8630a24c7aaec12a6cc02eeb5e9d090190052bbb3bc7f205a8",
+        "size": 17344
+      },
+      {
+        "path": "posts/smart-production-line.html",
+        "sha256": "ebf4161e449347aec959af6e510102eb3d64c1e211e1514a29cd634147329a6a",
+        "size": 10430
+      },
+      {
+        "path": "posts/soft-sensor-quality-prediction-closed-loop-control.html",
+        "sha256": "3b4d4c5f6654a97f9ffe399dc8f2c09e2254950b6ba5d3de6c89d4e3ebf924a7",
+        "size": 18712
+      },
+      {
+        "path": "posts/urdf-xacro-srdf-tf2-model.html",
+        "sha256": "d1e2b643796f49c76cecd871387b1be89bbaffab59fdd371932b8cfbec9e68e2",
+        "size": 13096
+      },
+      {
+        "path": "posts/visual-grasping-graspnet-anygrasp-hand-eye.html",
+        "sha256": "481429a81e7a6096e556ea0a4d0917a06e0b0a2282ef3656127ed3bebb8d5cc5",
+        "size": 21689
+      },
+      {
+        "path": "posts/visual-slam-frontend.html",
+        "sha256": "e5c6dfacea9f0603a4b3fe6861a1db1aef25f9a08db824ada709c95b16e81083",
+        "size": 17572
+      },
+      {
+        "path": "posts/vla-architecture-vision-llm-action-head.html",
+        "sha256": "6f53a036ec319199bcd41ccf04e1fc599e104193e3d19a4f434ac6f6a0984787",
+        "size": 19856
+      },
+      {
+        "path": "posts/vla-evolution-rt1-to-pi07.html",
+        "sha256": "440bd3e6ba98e1203b33a1b966e763be6efeab81a8bf33fe29837a4a73829cb1",
+        "size": 24255
+      },
+      {
+        "path": "posts/vla-industrial-challenges.html",
+        "sha256": "84bef4f871ef06bbbfe408ca16ca2fdf65a902a597a6e321e3073d9248f7896e",
+        "size": 12278
+      },
+      {
+        "path": "posts/vla-model-intro.html",
+        "sha256": "0be85c59f6d0a120cdfaf187769ce5e8acb30e881a623c25301982105b107b21",
+        "size": 14577
+      },
+      {
+        "path": "posts/vla-pretraining-posttraining-finetuning.html",
+        "sha256": "59380dbc2bb1481aec2375f6f8078bb716ad2e4aea26fe8ddca7c2d20edb43f2",
+        "size": 11968
+      },
+      {
+        "path": "posts/world-models-and-world-action-models.html",
+        "sha256": "f270147049a8b4ced05b4a0c463edae0ba6b4a2db8486b302e47304360363419",
+        "size": 18653
+      },
+      {
+        "path": "robots.txt",
+        "sha256": "c1651066cc2ec3da9ea3ad7e29500c034faeb40714ad7f23fb23e13b9a63f5cc",
+        "size": 141
+      },
+      {
+        "path": "sitemap.xml",
+        "sha256": "117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc",
+        "size": 30442
+      },
+      {
+        "path": "sw.js",
+        "sha256": "26aad265fa6e6eae68ea0afef7108925fd8ab0450191e091797cba6e09d3b8a3",
+        "size": 42568
+      },
+      {
+        "path": "vendor/atom-one-light.min.css",
+        "sha256": "593ee2475d42ac9ae701a177a353825bd661b6249fa1ad4bad232540825e9e83",
+        "size": 856
+      },
+      {
+        "path": "vendor/highlight.min.js",
+        "sha256": "38031c28048857593e3ccc328c8a6a7230e99c70fd9eabd6e6124ed1c43ddc0b",
+        "size": 56113
+      },
+      {
+        "path": "vendor/marked.min.js",
+        "sha256": "3e7e7d7feb3e5d58cb6c804f68ab5c24cc7e5eb6270fd6e5cbb9124739217d0c",
+        "size": 39903
+      },
+      {
+        "path": "vendor/purify.min.js",
+        "sha256": "cd37898f9782adf54820c413191b5691803f0f137c799d6edcfd38523b4c2c31",
+        "size": 29828
+      }
+    ],
+    "forbiddenTarEntries": [],
+    "hashMismatches": [],
+    "hiddenFiles": [
+      ".nojekyll"
+    ],
+    "hiddenTarEntries": [
+      ".nojekyll"
+    ],
+    "includeHiddenFiles": true,
+    "matchesManifest": true,
+    "missingPaths": [],
+    "nojekyll": {
+      "contentBase64": "",
+      "contentText": "",
+      "empty": true,
+      "isRegularFile": true,
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "optionArgument": null,
+    "pathsExactlyMatchManifest": true,
+    "specialFiles": [],
+    "symlinks": [],
+    "tarBytes": 8663040,
+    "tarEntryCount": 340,
+    "tarSha256": "8a53232221fdcd480f7cb9f1cf9606f74f6300643aafef030f2d6dc344a2011f",
+    "totalBytes": 8394309,
+    "treeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2",
+    "unexpectedPaths": []
+  },
+  "schemaVersion": 1,
+  "tarCommandShape": [
+    "tar",
+    "--dereference",
+    "--hard-dereference",
+    "--directory",
+    "<SITE_DIR>",
+    "-cvf",
+    "<ARTIFACT_TAR>",
+    "--exclude=.git",
+    "--exclude=.github",
+    "[--exclude=.[^/]* when include-hidden-files != true]",
+    "."
+  ],
+  "task": "M5C-R",
+  "unknownHiddenFileCase": {
+    "builderExcludesUnknownHidden": true,
+    "builderFileCount": 331,
+    "builderMatchesExpected": true,
+    "builderSourceRef": "",
+    "builderTotalBytes": 8394309,
+    "builderTreeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2",
+    "includeHiddenFiles": true,
+    "tarExcludesUnknownHidden": true,
+    "tarFileCount": 331,
+    "tarMatchesExpected": true,
+    "tarNojekyllPresent": true,
+    "tarTotalBytes": 8394309,
+    "tarTreeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2",
+    "unknownHiddenFile": ".m5c-unknown-hidden",
+    "unknownHiddenSha256": "5b91d917a8e181f51035a1b9a45a612c76c684f646c52f8714993069e577b253"
+  },
+  "workflow": {
+    "buildJobPermissions": {
+      "contents": "read"
+    },
+    "buildJobPermissionsUnchanged": true,
+    "deployDefaultFalse": true,
+    "deployJobPermissions": {
+      "contents": "read",
+      "id-token": "write",
+      "pages": "write"
+    },
+    "deployJobPermissionsUnchanged": true,
+    "deployRequiresExplicitTrue": true,
+    "errors": [],
+    "githubPagesEnvironmentPreserved": true,
+    "manualDispatchOnly": true,
+    "ok": true,
+    "path": ".github/workflows/pages-artifact-deploy.yml",
+    "sha256": "23080ce72b4cb836d179d3d863542555d335c19eab8ab094339dddabdd18d96b",
+    "topLevelPermissionsEmpty": true,
+    "uploadPagesArtifactStep": {
+      "found": true,
+      "hasWithBlock": true,
+      "inDeployJob": true,
+      "includeHiddenFiles": true,
+      "includeHiddenFilesLine": 154,
+      "line": 150,
+      "name": "打包 Pages 部署产物",
+      "path": "_site",
+      "uses": "actions/upload-pages-artifact@v5"
+    }
+  }
+}

@@ -62,11 +62,11 @@ PASS C2 论文页 DOM 中不存在可执行的不安全协议锚点  (0)
 PASS C3 safeExternalUrl 白名单规则覆盖协议大小写/前导空白/控制字符/编码变体/空值/非法 URL  ([{"input":"\"\"","out":""}])
 PASS C4 站内相对链接不加 target，外部链接 target=_blank 且 rel=noopener  ([{"tag":"A","href":"https://workbuddy.cn","target":"_blank","rel":"noopener"},{"tag":"A","href":"https://github.com/EricZhao666","target":"_blank","rel":"noopener"},{"tag":"A","href":"#/about","target":null,"rel":null}])
 PASS C5 外部链接阶段无页面异常且未执行不安全脚本
-PASS D1 /blog 项目子路径离线嵌套路由兜底页返回 scope 根 /blog/（非 posts/）  ({"offline":"1","href":"/blog/","resolved":"http://127.0.0.1:44977/blog/","text":"当前离线\n\n这个页面还没有离线副本，联网后重试。\n\n返回首页"})
+PASS D1 /blog 项目子路径离线嵌套路由兜底页返回 scope 根 /blog/（非 posts/）  ({"offline":"1","href":"/blog/","resolved":"http://127.0.0.1:38231/blog/","text":"当前离线\n\n这个页面还没有离线副本，联网后重试。\n\n返回首页"})
 PASS D1 离线兜底页点击返回首页可打开缓存首页
-PASS D1 notes/ 静态页面离线兜底同样返回 scope 根  ({"offline":"1","href":"/blog/","resolved":"http://127.0.0.1:44977/blog/"})
+PASS D1 notes/ 静态页面离线兜底同样返回 scope 根  ({"offline":"1","href":"/blog/","resolved":"http://127.0.0.1:38231/blog/"})
 PASS D1 SPA hash 深链接在离线状态下可加载缓存外壳
-PASS D2 根目录部署离线嵌套路由兜底页返回 /，不硬编码个人 Pages 域名  ({"offline":"1","href":"/","resolved":"http://127.0.0.1:45471/","hardcoded":false})
+PASS D2 根目录部署离线嵌套路由兜底页返回 /，不硬编码个人 Pages 域名  ({"offline":"1","href":"/","resolved":"http://127.0.0.1:44339/","hardcoded":false})
 PASS D2 根目录部署离线点击返回首页可打开缓存首页
 
 共 64 项，PASS 64，FAIL 0

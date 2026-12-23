@@ -12,7 +12,10 @@
  *   P6 真实浏览器：SPA 路由/静态页/404、SW 首次安装与离线、缓存仅包含产物内 scope URL、
  *      CSP 注入真实阻断并记录 violation；
  *   P7 真实 M5A 提交导出 V1 → 当前白名单产物 V2：旧页隔离、首次手动刷新成功、
- *      编辑器正文与草稿恢复、仅一次导航、无 503、无未捕获异常、缓存清理。
+ *      编辑器正文与草稿恢复、仅一次导航、无 503、无未捕获异常、缓存清理；
+ *   P8 M5C-R 最终 Pages tar：按 actions/upload-pages-artifact@v5 官方 tar 语义，
+ *      负例默认参数遗漏 .nojekyll，正例 include-hidden-files=true 解包 331 文件强一致，
+ *      新增未知隐藏文件不得绕过默认拒绝白名单，workflow 部署保护不变。
  */
 const fs = require('fs');
 const os = require('os');
@@ -129,6 +132,58 @@ function exportActualM5A(dest, tmpRoot) {
   } finally {
     try { fs.rmSync(tarPath, { force: true }); } catch (e) {}
   }
+}
+
+function packExtractForTarVerification(siteDir, tmpDir, includeHidden) {
+  const tag = includeHidden ? 'include-hidden-true' : 'include-hidden-false';
+  const tarPath = path.join(tmpDir, 'p8-' + tag + '.tar');
+  const extractDir = path.join(tmpDir, 'p8-' + tag + '-extracted');
+  fs.mkdirSync(extractDir, { recursive: true });
+  const tarArgs = ['--dereference', '--hard-dereference', '--directory', siteDir, '-cvf', tarPath,
+    '--exclude=.git', '--exclude=.github'];
+  if (!includeHidden) tarArgs.push('--exclude=.[^/]*');
+  tarArgs.push('.');
+  execFileSync('tar', tarArgs, { stdio: ['ignore', 'ignore', 'pipe'] });
+  const listing = execFileSync('tar', ['-tf', tarPath], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+    .split(/\r?\n/).filter(Boolean);
+  const entries = listing.map(x => x.replace(/^\.\//, '').replace(/\/$/, '')).filter(x => x && x !== '.');
+  execFileSync('tar', ['-xf', tarPath, '-C', extractDir, '--no-same-owner'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const walked = walkFiles(extractDir);
+  const symlinks = walked.filter(x => x.symlink).map(x => x.rel);
+  const files = walked.filter(x => !x.symlink).map(x => ({
+    rel: x.rel, size: x.size, sha256: sha256(fs.readFileSync(x.full))
+  }));
+  let totalBytes = 0;
+  const tree = crypto.createHash('sha256');
+  for (const f of files) {
+    totalBytes += f.size;
+    tree.update(Buffer.from(f.rel, 'utf8'));
+    tree.update(Buffer.from([0]));
+    tree.update(Buffer.from(f.sha256, 'ascii'));
+    tree.update(Buffer.from([10]));
+  }
+  const njPath = path.join(extractDir, '.nojekyll');
+  const njExists = fs.existsSync(njPath) && fs.lstatSync(njPath).isFile();
+  const njRaw = njExists ? fs.readFileSync(njPath) : null;
+  const excludedProbes = ['.git', '.github', 'tests', 'scripts', 'docs', 'node_modules',
+    'README.md', 'package.json', 'package-lock.json', '.gitignore', '.gitattributes',
+    'gen_notes_pages.js', 'gen_post_pages.js', 'gen_feed.py', 'scan_codefiles.py',
+    'data/static-post-pages.json', 'data/static-posts.json', 'data/posts/manifest.json'];
+  const excludedPresent = excludedProbes.filter(rel => fs.existsSync(path.join(extractDir, rel)));
+  const forbiddenEntries = entries.filter(e => excludedProbes.some(rel => e === rel || e.startsWith(rel + '/')));
+  const hiddenFiles = files.filter(f => f.rel.split('/').some(part => part.startsWith('.'))).map(f => f.rel);
+  const hiddenEntries = entries.filter(e => e.split('/').some(part => part.startsWith('.')));
+  return {
+    tarPath, tarExists: fs.existsSync(tarPath), entries, entriesCount: entries.length,
+    files, paths: files.map(f => f.rel), totalBytes, treeDigest: tree.digest('hex'), symlinks,
+    nojekyll: {
+      present: njExists,
+      size: njRaw !== null ? njRaw.length : null,
+      sha256: njRaw !== null ? sha256(njRaw) : null,
+      text: njRaw !== null ? njRaw.toString('utf8') : null
+    },
+    excludedPresent, forbiddenEntries, hiddenFiles, hiddenEntries
+  };
 }
 
 async function poll(fn, predicate, timeout = 12000, interval = 120) {
@@ -690,6 +745,112 @@ async function swInfo(page) {
       JSON.stringify({ active: after.active, ctrl: after.controller, caches: after.caches }));
     await vctx.close();
 
+    console.log('\n=== P8 最终 Pages tar 打包完整性（actions/upload-pages-artifact@v5 真实 tar 语义） ===');
+    const deployWfText = readText(path.join(ROOT, '.github', 'workflows', 'pages-artifact-deploy.yml'));
+    const p8DeployIndex = deployWfText.indexOf('\n  deploy:\n');
+    const p8UsesIndex = p8DeployIndex >= 0 ? deployWfText.indexOf('uses: actions/upload-pages-artifact@v5', p8DeployIndex) : -1;
+    let p8StepBlock = '';
+    if (p8UsesIndex !== -1) {
+      const stepStart = deployWfText.lastIndexOf('- name:', p8UsesIndex);
+      const afterUsesLine = deployWfText.indexOf('\n', p8UsesIndex);
+      const nextStep = deployWfText.indexOf('\n      - ', afterUsesLine);
+      p8StepBlock = deployWfText.slice(stepStart, nextStep === -1 ? deployWfText.length : nextStep);
+    }
+    const p8WorkflowDirectOk = p8DeployIndex !== -1 && p8UsesIndex !== -1 && stepStartSafe(p8StepBlock) &&
+      deployWfText.indexOf('workflow_dispatch:') !== -1 &&
+      !/^\s*(push|pull_request|schedule):/m.test(deployWfText) &&
+      /default:\s*'false'/.test(deployWfText) &&
+      deployWfText.indexOf("inputs.deploy == 'true'") !== -1 &&
+      deployWfText.indexOf("github.event_name == 'workflow_dispatch'") !== -1 &&
+      /environment:\s*\n\s*name:\s*github-pages/.test(deployWfText) &&
+      /^permissions:\s*\{\}\s*$/m.test(deployWfText) &&
+      deployWfText.indexOf('pages: write') !== -1 && deployWfText.indexOf('id-token: write') !== -1;
+    function stepStartSafe(block) {
+      return /^\s+path:\s*_site\s*$/m.test(block) && /^\s+include-hidden-files:\s*true\s*$/m.test(block) &&
+        !/^\s+include-hidden-files:\s*false\s*$/m.test(block);
+    }
+    const p8Neg = packExtractForTarVerification(siteDir, tmp, false);
+    const p8Pos = packExtractForTarVerification(siteDir, tmp, true);
+    const p8NegMissing = manifestPaths.filter(p => p8Neg.paths.indexOf(p) === -1);
+    const p8NegExtra = p8Neg.paths.filter(p => manifestPaths.indexOf(p) === -1);
+    const p8PosMap = new Map(p8Pos.files.map(f => [f.rel, f]));
+    const p8PosMatchesManifest = p8Pos.files.length === manifestPaths.length &&
+      JSON.stringify(p8Pos.paths.slice().sort()) === JSON.stringify(manifestPaths.slice().sort()) &&
+      manifest.files.every(f => {
+        const t = p8PosMap.get(f.path);
+        return !!t && t.size === f.size && t.sha256 === f.sha256;
+      });
+    const p8TarJsonPath = path.join(tmp, 'pages-tar-verification.json');
+    const p8ScriptOut = runPython(['scripts/verify_pages_tar.py', '--root', ROOT, '--json', p8TarJsonPath]);
+    const p8Script = readJson(p8TarJsonPath);
+    const p8ScriptFiles = (p8Script.positiveCase && Array.isArray(p8Script.positiveCase.files)) ? p8Script.positiveCase.files : [];
+    const p8ScriptFilesOk = p8ScriptFiles.length === 331 &&
+      JSON.stringify(p8ScriptFiles.map(f => f.path)) === JSON.stringify(manifestPaths.slice().sort()) &&
+      p8ScriptFiles.every(f => /^[0-9a-f]{64}$/.test(f.sha256) &&
+        manifestHashes[f.path] && manifestHashes[f.path].size === f.size && manifestHashes[f.path].sha256 === f.sha256);
+
+    check('P8.0 部署 workflow 仅在 deploy job 的 upload-pages-artifact@v5 步骤显式 include-hidden-files: true，且手动触发/默认 false/github-pages/权限保护不变',
+      p8WorkflowDirectOk && p8Script.workflow && p8Script.workflow.ok === true &&
+      p8Script.workflow.manualDispatchOnly === true && p8Script.workflow.deployDefaultFalse === true &&
+      p8Script.workflow.deployRequiresExplicitTrue === true && p8Script.workflow.githubPagesEnvironmentPreserved === true &&
+      p8Script.workflow.topLevelPermissionsEmpty === true && p8Script.workflow.buildJobPermissionsUnchanged === true &&
+      p8Script.workflow.deployJobPermissionsUnchanged === true &&
+      p8Script.workflow.uploadPagesArtifactStep.found === true &&
+      p8Script.workflow.uploadPagesArtifactStep.inDeployJob === true &&
+      p8Script.workflow.uploadPagesArtifactStep.path === '_site' &&
+      p8Script.workflow.uploadPagesArtifactStep.includeHiddenFiles === true,
+      JSON.stringify({ direct: p8WorkflowDirectOk, step: p8Script.workflow && p8Script.workflow.uploadPagesArtifactStep,
+        errors: p8Script.workflow && p8Script.workflow.errors }));
+    check('P8.1 默认 include-hidden-files=false 官方 tar 负例复现：仅 .nojekyll 被排除，330 文件且 digest 与白名单不一致',
+      !p8Neg.nojekyll.present && p8Neg.files.length === 330 && p8Neg.totalBytes === 8394309 &&
+      p8NegMissing.length === 1 && p8NegMissing[0] === '.nojekyll' && p8NegExtra.length === 0 &&
+      p8Neg.hiddenFiles.length === 0 && p8Neg.treeDigest !== manifest.summary.treeDigest,
+      JSON.stringify({ files: p8Neg.files.length, missing: p8NegMissing, digest: p8Neg.treeDigest, expected: manifest.summary.treeDigest }));
+    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后 331 文件 / 8,394,309 B / treeDigest 及逐文件 SHA-256 与白名单完全一致',
+      p8Pos.files.length === 331 && p8Pos.totalBytes === 8394309 &&
+      p8Pos.treeDigest === '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2' &&
+      p8PosMatchesManifest,
+      JSON.stringify({ files: p8Pos.files.length, bytes: p8Pos.totalBytes, digest: p8Pos.treeDigest, manifestMatch: p8PosMatchesManifest }));
+    check('P8.3 正例 tar 中 .nojekyll 为根目录空文件（内容为空），唯一隐藏项为 .nojekyll，tests/scripts/docs 等排除路径与符号链接均不存在',
+      p8Pos.nojekyll.present && p8Pos.nojekyll.size === 0 &&
+      p8Pos.nojekyll.sha256 === 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' &&
+      p8Pos.nojekyll.text === '' &&
+      p8Pos.hiddenFiles.length === 1 && p8Pos.hiddenFiles[0] === '.nojekyll' &&
+      p8Pos.hiddenEntries.length === 1 && p8Pos.hiddenEntries[0] === '.nojekyll' &&
+      p8Pos.excludedPresent.length === 0 && p8Pos.forbiddenEntries.length === 0 && p8Pos.symlinks.length === 0,
+      JSON.stringify({ nojekyll: p8Pos.nojekyll, hiddenFiles: p8Pos.hiddenFiles, hiddenEntries: p8Pos.hiddenEntries,
+        excludedPresent: p8Pos.excludedPresent, forbiddenEntries: p8Pos.forbiddenEntries, symlinks: p8Pos.symlinks }));
+    check('P8.4 verify_pages_tar.py 受控验证 PASS：负例/正例/解包逐文件哈希/未知隐藏文件均通过且与真实浏览器套件独立结果一致',
+      /PAGES_TAR_VERIFICATION: PASS/.test(p8ScriptOut) && p8Script.ok === true && p8Script.errors.length === 0 &&
+      p8Script.negativeCase.reproducesHiddenFileOmission === true &&
+      p8Script.positiveCase.expectedExactMatch === true && p8Script.positiveCase.matchesManifest === true &&
+      p8Script.positiveCase.treeDigest === p8Pos.treeDigest &&
+      p8Script.positiveCase.fileCount === p8Pos.files.length &&
+      p8Script.positiveCase.totalBytes === p8Pos.totalBytes &&
+      p8ScriptFilesOk,
+      JSON.stringify({ out: p8ScriptOut.trim().slice(0, 180), errors: p8Script.errors, files: p8ScriptFiles.length }));
+    check('P8.5 新增未知隐藏文件 .m5c-unknown-hidden 不绕过默认拒绝白名单；显式 include-hidden-files=true 后 tar 仍为 331/固定 digest 且不含未知文件',
+      p8Script.unknownHiddenFileCase.builderExcludesUnknownHidden === true &&
+      p8Script.unknownHiddenFileCase.tarExcludesUnknownHidden === true &&
+      p8Script.unknownHiddenFileCase.builderMatchesExpected === true &&
+      p8Script.unknownHiddenFileCase.tarMatchesExpected === true &&
+      p8Script.unknownHiddenFileCase.builderFileCount === 331 &&
+      p8Script.unknownHiddenFileCase.tarFileCount === 331 &&
+      p8Script.unknownHiddenFileCase.tarTotalBytes === 8394309 &&
+      p8Script.unknownHiddenFileCase.tarTreeDigest === '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2' &&
+      p8Script.unknownHiddenFileCase.tarNojekyllPresent === true &&
+      p8Pos.paths.indexOf('.m5c-unknown-hidden') === -1 &&
+      !p8ScriptFiles.some(f => f.path === '.m5c-unknown-hidden'),
+      JSON.stringify(p8Script.unknownHiddenFileCase));
+
+    timeline.pagesTar = {
+      method: 'official actions/upload-pages-artifact@v5 GNU tar command',
+      negativeDefault: { fileCount: p8Neg.files.length, totalBytes: p8Neg.totalBytes, treeDigest: p8Neg.treeDigest, missing: p8NegMissing },
+      positiveExplicitTrue: { fileCount: p8Pos.files.length, totalBytes: p8Pos.totalBytes, treeDigest: p8Pos.treeDigest,
+        nojekyll: p8Pos.nojekyll, excludedPathsPresent: p8Pos.excludedPresent, hiddenFiles: p8Pos.hiddenFiles },
+      unknownHiddenFileCase: p8Script.unknownHiddenFileCase,
+      workflow: p8Script.workflow
+    };
     timeline.artifact = {
       treeDigest: manifest.summary.treeDigest, fileCount: manifest.summary.fileCount,
       totalBytes: manifest.summary.totalBytes, swVersion: SW_VERSION, appVersion: APP_VERSION,

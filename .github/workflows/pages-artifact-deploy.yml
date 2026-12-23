@@ -12,6 +12,10 @@ name: pages-artifact-deploy
 #   * 构建与部署使用同一份白名单产物：build job 生成 `_site`、清单与脱敏审计，
 #     上传 artifact 时显式 include-hidden-files=true 以保留 `.nojekyll`；deploy job
 #     校验文件数与 digest 后再交给 actions/deploy-pages。
+#   * actions/upload-pages-artifact@v5 默认 include-hidden-files=false，会以
+#     `--exclude=.[^/]*` 把 `.nojekyll` 从最终 Pages tar 中排除（M5C-R 根因）；
+#     deploy job 的该步骤必须显式 include-hidden-files=true，并由 pages tar
+#     解包验证与 publishing-boundary P8 回归锁定。
 on:
   workflow_dispatch:
     inputs:
@@ -147,6 +151,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true
 
       - name: 部署到 GitHub Pages（仅手动显式 true）
         id: deployment
