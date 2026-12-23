@@ -1,0 +1,9 @@
+M5C sitemap dual-generator order/idempotency (--now 2026-10-22)
+order=notes-posts run=1: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+order=notes-posts run=2: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+order=posts-notes run=1: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+order=posts-notes run=2: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc  sitemap.xml
+repository sitemap.xml: 117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc
+SITEMAP_ORDER_IDEMPOTENT_OK
+lastmod unique values: <lastmod>2026-10-22 
+url count: 143

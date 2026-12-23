@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "phase": "M5C-R",
+  "registrySuites": 116,
+  "shardCount": 4,
+  "planDigest": "16419a1e5acf2473041279470f38e4af1de1475bc88b8f9befaf299ffa83d17e",
+  "newSuite": {
+    "name": "publishing-boundary",
+    "checks": 38,
+    "passed": 38,
+    "shard": 1
+  },
+  "localShards": [
+    {
+      "shard": 0,
+      "total": 29,
+      "passed": 28,
+      "failed": 1,
+      "verdict": "FAIL",
+      "wallSeconds": 1430.244,
+      "note": "static-posts-seo 在 2 核 VM 慢速环境触达 runner 600s 超时被终止（603.1s，已通过 S9.8 及之前全部断言；日志见 shard-0.log）；其余 28 套全部 PASS。单独直接运行 node tests/browser/static-posts-seo.spec.js 60/60 PASS，总耗时 975.3s（static-posts-seo.log）。"
+    },
+    {
+      "shard": 1,
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "verdict": "PASS",
+      "wallSeconds": 740.723
+    },
+    {
+      "shard": 2,
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "verdict": "PASS",
+      "wallSeconds": 716.63
+    },
+    {
+      "shard": 3,
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "verdict": "PASS",
+      "wallSeconds": 746.659
+    }
+  ],
+  "distinctLocalSuitesPassed": 116,
+  "staticChecks": {
+    "contentAudit": "PASS (areas=10 blockers=0 warnings=113 manualReviews=4)",
+    "readmeStats": "PASS (5/5)",
+    "resourceBudget": "PASS (firstScreenJs=591232/640000 headroom=48768 assetDigest=6ed9b0d4376b10bdb75945be78f9c68eb333c8f0089238f2c96335e44cf08711)",
+    "publishingAudit": "PASS tracked=1407 scanned=1296 withFindings=408 secrets=0 artifact blockers=0 warnings=4",
+    "searchCompare": "identicalAllRows=true noUnexplainedRegress=true (5 pairs; M5C baseline, no search code changed in M5C-R)",
+    "sitemapOrderIdempotency": "PASS sha256=117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc (S9.13 order consistency PASS in static-posts-seo)",
+    "staticPostsSeo": "60/60 PASS (standalone direct run 975.3s; shard0 runner 600s timeout at 603.1s on slower VM, see static-posts-seo.log)",
+    "test17": "11/11 PASS",
+    "publishingBoundary": "38/38 PASS",
+    "pagesTarVerification": "PASS (negative-default=330 missing=.nojekyll; positive-true=331 files/8,394,309 B/treeDigest 516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2; unknown hidden excluded)"
+  },
+  "targeted": {
+    "csp-security": {
+      "ok": 49,
+      "total": 49,
+      "log": "docs/maintenance/m5c-publishing/csp-security.log"
+    },
+    "runtime-reliability": {
+      "ok": 64,
+      "total": 64,
+      "log": "docs/maintenance/m5c-publishing/runtime-reliability.log"
+    },
+    "version-handoff": {
+      "ok": 41,
+      "total": 41,
+      "log": "docs/maintenance/m5c-publishing/version-handoff.log"
+    },
+    "publishing-boundary": {
+      "ok": 38,
+      "total": 38,
+      "log": "docs/maintenance/m5c-publishing/publishing-boundary-test.log"
+    }
+  },
+  "ci": {
+    "status": "SUCCESS",
+    "acceptedSha": "01117dc2119a614ccc0bf521346d8da948c4c5c8",
+    "pushTests": {
+      "conclusion": "success",
+      "runId": 51011620776,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51011620776"
+    },
+    "prTests": {
+      "conclusion": "success",
+      "runId": 51011682207,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51011682207"
+    },
+    "contentGate": {
+      "conclusion": "success",
+      "runId": 51011682215,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51011682215"
+    }
+  },
+  "notes": [
+    "本地浏览器使用系统 Chromium 146 与临时 Playwright 路径 shim（未提交）；VM 为 2 核 4GB，本轮整体较上一轮慢约 40%。CI 使用 npm ci 锁定的 Playwright Chromium。",
+    "shard 0 仅 static-posts-seo 因本机单套 600s runner 上限超时（603.1s）被终止，其余 28 套全部 PASS；该套件单独直接运行 60/60 PASS（975.3s，static-posts-seo.log），因此 116 套 distinct suite 全部实际通过。shard 1/2/3 全部 PASS。最终以远程 CI 四分片全绿为准。",
+    "publishing-boundary 在 shard 1 中 38/38 PASS（39.2s），维护治理 maintenance-governance 在 shard 3 中 181/181 PASS（39.3s，含 N12 M5C-R tar 证据）。"
+  ],
+  "pagesTarVerification": {
+    "ok": true,
+    "fileCount": 331,
+    "totalBytes": 8394309,
+    "treeDigest": "516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2",
+    "negativeDefaultFileCount": 330,
+    "negativeDefaultMissing": [
+      ".nojekyll"
+    ],
+    "negativeDefaultTreeDigest": "5b7647d2f0f2236f4dda1cb8087155eb61daa4e1e3126049c989cdb30920778d",
+    "nojekyll": {
+      "present": true,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contentBase64": ""
+    },
+    "unknownHiddenExcluded": true,
+    "evidence": "docs/maintenance/m5c-publishing/pages-tar-verification.json"
+  }
+}

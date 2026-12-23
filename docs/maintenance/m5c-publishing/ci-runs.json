@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "repository": "EricZhao666/blog",
+  "branch": "maintenance/m5c-pages-publishing-boundary",
+  "status": "SUCCESS",
+  "verifiedAtUtc": "2026-12-23T03:52:05Z",
+  "pr": {
+    "number": 76,
+    "url": "https://github.com/EricZhao666/blog/pull/76",
+    "state": "OPEN"
+  },
+  "headSha": "951aa860637ac63ad27b768060e34ac138c0873e",
+  "runs": {
+    "pushTests": {
+      "status": "SUCCESS",
+      "runId": 51239890410,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51239890410",
+      "headSha": "951aa860637ac63ad27b768060e34ac138c0873e"
+    },
+    "prTests": {
+      "status": "SUCCESS",
+      "runId": 51239897233,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51239897233",
+      "headSha": "951aa860637ac63ad27b768060e34ac138c0873e"
+    },
+    "contentGate": {
+      "status": "SUCCESS",
+      "runId": 51239897208,
+      "url": "https://github.com/EricZhao666/blog/actions/runs/51239897208",
+      "headSha": "951aa860637ac63ad27b768060e34ac138c0873e"
+    }
+  },
+  "previous": {
+    "headSha": "01117dc2119a614ccc0bf521346d8da948c4c5c8",
+    "runs": {
+      "pushTests": {
+        "status": "SUCCESS",
+        "runId": 51011620776,
+        "url": "https://github.com/EricZhao666/blog/actions/runs/51011620776",
+        "headSha": "01117dc2119a614ccc0bf521346d8da948c4c5c8"
+      },
+      "prTests": {
+        "status": "SUCCESS",
+        "runId": 51011682207,
+        "url": "https://github.com/EricZhao666/blog/actions/runs/51011682207",
+        "headSha": "01117dc2119a614ccc0bf521346d8da948c4c5c8"
+      },
+      "contentGate": {
+        "status": "SUCCESS",
+        "runId": 51011682215,
+        "url": "https://github.com/EricZhao666/blog/actions/runs/51011682215",
+        "headSha": "01117dc2119a614ccc0bf521346d8da948c4c5c8"
+      }
+    }
+  },
+  "prChecksUrl": "https://github.com/EricZhao666/blog/pull/76/checks",
+  "note": "M5C-R 代码/测试/工作流/证据/报告提交 951aa860637ac63ad27b768060e34ac138c0873e 的 Push tests、PR tests、Content-gate 三项远程 CI 均 SUCCESS；后续仅更新 CI 记录的文档提交不改变代码、测试、预算或产物，最终分支 HEAD 状态以 PR #76 Checks 为准。"
+}

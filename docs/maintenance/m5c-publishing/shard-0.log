@@ -1,0 +1,264 @@
+== M4A-2 shard 0 (shard-0) ==
+  套件数: 29；预计: 496.2s；计划摘要: 16419a1e5acf
+== 运行器 ==
+  分组: full；套件: 29；workers: 1（请求）
+== 环境 ==
+  Python 3.12.11 (/opt/python3.12/bin/python3)
+  Node 22.24.0 (/opt/nodejs/22/bin/node)
+  jsdom 已就绪
+  playwright 已就绪（浏览器通道: chromium）
+
+== 语法检查 ==
+  js/404.js                    OK
+  js/agv-scheduling-demo.js    OK
+  js/agv-scheduling.js         OK
+  js/app.js                    OK
+  js/codefiles.js              OK
+  js/content-links.js          OK
+  js/course-notes.js           OK
+  js/courses.js                OK
+  js/data.js                   OK
+  js/early-loader.js           OK
+  js/editor.js                 OK
+  js/graph-demo.js             OK
+  js/hand-eye-calibration-demo.js OK
+  js/hand-eye-calibration.js   OK
+  js/kalman-calculation.js     OK
+  js/kalman-demo.js            OK
+  js/knowledge-graph.js        OK
+  js/knowledge.js              OK
+  js/learning-progress.js      OK
+  js/learning-stats.js         OK
+  js/motion-profile-demo.js    OK
+  js/motion-profile.js         OK
+  js/note-slugs.js             OK
+  js/oee-calculation.js        OK
+  js/oee-demo.js               OK
+  js/papers.js                 OK
+  js/path-planning-demo.js     OK
+  js/path-planning.js          OK
+  js/pid-demo.js               OK
+  js/pid-simulation.js         OK
+  js/post-slugs.js             OK
+  js/projects.js               OK
+  js/related.js                OK
+  js/robot-demo.js             OK
+  js/robot-kinematics.js       OK
+  js/search-discovery.js       OK
+  js/spc-calculation.js        OK
+  js/spc-demo.js               OK
+  js/static-page.js            OK
+  js/tech-navigation.js        OK
+  js/theme-init.js             OK
+  js/user-posts.js             OK
+  gen_notes_pages.js           OK
+  gen_post_pages.js            OK
+  sw.js                        OK
+  tests/audit.js               OK
+  tests/test10.js              OK
+  tests/test11.js              OK
+  tests/test14.js              OK
+  tests/test16.js              OK
+  tests/test18.js              OK
+  tests/test20_publish_search.js OK
+  tests/test24_publish_queue.js OK
+  tests/test32_editor_export.js OK
+  tests/test35_editor_update.js OK
+  tests/test36_editor_toolbar.js OK
+  tests/test37_editor_images.js OK
+  tests/test38_draft_history.js OK
+  tests/test39_search_ranking.js OK
+  tests/test40_search_sources.js OK
+  tests/test41_search_filters.js OK
+  tests/test42_search_history.js OK
+  tests/test43_reading_tools.js OK
+  tests/test44_image_lightbox.js OK
+  tests/test46_inline_handlers.js OK
+  tests/test51_knowledge_store.js OK
+  tests/test52_related_content.js OK
+  tests/test53_knowledge_management.js OK
+  tests/test54_learning_stats.js OK
+  tests/test55_personalized_home.js OK
+  tests/test56_robot_kinematics.js OK
+  tests/test57_pid_control.js  OK
+  tests/test58_oee_math.js     OK
+  tests/test59_content_links.js OK
+  tests/test6.js               OK
+  tests/test60_knowledge_graph.js OK
+  tests/test61_spc_math.js     OK
+  tests/test62_kalman_math.js  OK
+  tests/test63_path_planning_math.js OK
+  tests/test64_motion_profile_math.js OK
+  tests/test65_agv_scheduling_math.js OK
+  tests/test66_hand_eye_calibration_math.js OK
+  tests/test7.js               OK
+  tests/test8.js               OK
+  tests/test9.js               OK
+  scripts/add_descriptions.js  OK
+  scripts/csp_report_only_audit.js OK
+  scripts/eval_graph.js        OK
+  scripts/eval_related.js      OK
+  scripts/sitemap.js           OK
+  gen_feed.py                  OK
+  scan_codefiles.py            OK
+  tests/test12.py              OK
+  tests/test13.py              OK
+  tests/test15.py              OK
+  tests/test17.py              OK
+  tests/test19_data_lifecycle.py OK
+  tests/test21_papers_id_registry.py OK
+  tests/test22_registry_consistency.py OK
+  tests/test23_content_build.py OK
+  tests/test25_release_pipeline.py OK
+  tests/test26_queue_processor.py OK
+  tests/test27_content_workflow.py OK
+  tests/test28_candidate_state.py OK
+  tests/test29_workflow_activation.py OK
+  tests/test30_workflow_gating.py OK
+  tests/test31_gate_contract.py OK
+  tests/test33_import_post.py  OK
+  tests/test34_post_update.py  OK
+  tests/test45_image_assets.py OK
+  tests/test47_runner_infrastructure.py OK
+  tests/test48_port_isolation.py OK
+  tests/test49_content_build_lock.py OK
+  tests/test50_parallel_scheduler.py OK
+  tests/test67_ci_shard_gate.py OK
+  tests/test68_maintenance_governance.py OK
+  scripts/audit_publishing_boundary.py OK
+  scripts/build_content.py     OK
+  scripts/candidate_pr.py      OK
+  scripts/check_images.py      OK
+  scripts/check_readme_stats.py OK
+  scripts/check_static_posts.py OK
+  scripts/ci_shard_gate.py     OK
+  scripts/ci_shard_plan.py     OK
+  scripts/content_audit.py     OK
+  scripts/content_growth_drill.py OK
+  scripts/content_links.py     OK
+  scripts/content_state.py     OK
+  scripts/gate_scope.py        OK
+  scripts/import_post.py       OK
+  scripts/maintenance_drill.py OK
+  scripts/pages_publish_artifact.py OK
+  scripts/papers_id_registry.py OK
+  scripts/perf_baseline.py     OK
+  scripts/process_content_queue.py OK
+  scripts/public_papers.py     OK
+  scripts/release_candidate.py OK
+  scripts/resource_budget.py   OK
+  scripts/run_tests.py         OK
+  scripts/scan_courses.py      OK
+  scripts/scan_papers.py       OK
+  scripts/split_posts.py       OK
+  scripts/verify_pages_tar.py  OK
+
+== 测试 == 共 29 套
+  [1/29] test7 (jsdom) 开始 10:13:08
+[heartbeat] test7 仍在运行 30s
+  [1/29] test7      PASS    34.3s  剩余 28  搜索/主题/静态页/SW/RSS
+  [2/29] test11 (jsdom) 开始 10:13:42
+[heartbeat] test11 仍在运行 30s
+  [2/29] test11     PASS    36.7s  剩余 27  Batch 2：草稿自动保存竞态
+  [3/29] test13 (python) 开始 10:14:19
+  [3/29] test13     PASS     1.2s (40/40)  剩余 26  Batch 3：RSS 结构化解析与产物安全
+  [4/29] test15 (python) 开始 10:14:20
+[heartbeat] test15 仍在运行 30s
+[heartbeat] test15 仍在运行 60s
+  [4/29] test15     PASS    78.8s (32/32)  剩余 25  Batch 3.5：生成器合成 Fixture 可复现性
+  [5/29] test16 (jsdom) 开始 10:15:39
+  [5/29] test16     PASS    24.5s (20/20)  剩余 24  B5：Markdown 净化与动态事件编码
+  [6/29] test17 (python) 开始 10:16:03
+[heartbeat] test17 仍在运行 30s
+  [6/29] test17     PASS    49.6s (11/11)  剩余 23  B5：静态笔记页 JSON-LD 与正文安全
+  [7/29] test28 (python) 开始 10:16:53
+  [7/29] test28     PASS    10.6s (19/19)  剩余 22  B7C3B.1：候选状态机（candidate/merge/deploy 分离、幂等、过期、失败恢复）
+  [8/29] test35 (jsdom) 开始 10:17:04
+[heartbeat] test35 仍在运行 30s
+  [8/29] test35     PASS    38.1s (78/78)  剩余 21  B8B1：编辑器编辑模式（回填/固定 id/更新稿/草稿隔离/前进后退）
+  [9/29] build-lock (python) 开始 10:17:42
+  [9/29] build-lock PASS     2.3s (25/25)  剩余 20  B8E3BR：构建锁覆盖完整 sync 临界区 / replace 失败临时文件清理 / 只读契约 / 锁超时
+  [10/29] parallel-scheduler (python) 开始 10:17:44
+  [10/29] parallel-scheduler PASS    18.5s (27/27)  剩余 19  B8E3B2：可选 2-worker 安全调度 / 配对许可 / 中断与进程树清理
+  [11/29] image-check (python) 开始 10:18:03
+  [11/29] image-check PASS     0.4s  剩余 18  B8D2B：发布前图片资源门禁（缺失图片必须失败，不允许降级为 SKIP/WARNING）
+  [12/29] sw-consistency (browser) 开始 10:18:03
+[heartbeat] sw-consistency 仍在运行 30s
+[heartbeat] sw-consistency 仍在运行 60s
+[heartbeat] sw-consistency 仍在运行 90s
+  [12/29] sw-consistency PASS   107.0s (37/37)  剩余 17  B6B1.1：版本一致性 / 慢网 / 离线 / HTTP 错误 / SW 重启
+  [13/29] mobile-notes (browser) 开始 10:19:50
+[heartbeat] mobile-notes 仍在运行 30s
+  [13/29] mobile-notes PASS    30.3s (224/224)  剩余 16  B7A：静态笔记移动端菜单 / 键盘 / 断点 / 深色 / 无溢出
+  [14/29] course-seo (browser) 开始 10:20:20
+[heartbeat] course-seo 仍在运行 30s
+  [14/29] course-seo PASS    50.9s (45/45)  剩余 15  B7A：课程 canonical / og:url / 异步竞态 / 静态 HTML SEO
+  [15/29] editor-history (browser) 开始 10:21:11
+  [15/29] editor-history PASS    22.6s (39/39)  剩余 14  B8B3：真实 IndexedDB 历史/恢复备份/刷新持久/多标签页/移动端/SW 升级
+  [16/29] learning-connections (browser) 开始 10:21:34
+[heartbeat] learning-connections 仍在运行 30s
+  [16/29] learning-connections PASS    48.7s  剩余 13  M3C-2：文章/论文/实验室/路线双向学习导航（显式引用/去重数量/按需展开/深链键盘/动态删除/搜索切换/索引故障/移动深色XSS/SW）
+  [17/29] reading-experience (browser) 开始 10:22:22
+  [17/29] reading-experience PASS    26.1s (47/47)  剩余 12  B8D1：真实 Chromium 下目录/进度/复制/移动端/动态高度/深链与 SW
+  [18/29] ui-refresh (browser) 开始 10:22:49
+[heartbeat] ui-refresh 仍在运行 30s
+  [18/29] ui-refresh PASS    47.5s (59/59)  剩余 11  B8D3：全站 UI 2.0（页面渲染/导航/双主题/五档视口/长文本/键盘/目录与灯箱/编辑器/静态笔记）
+  [19/29] home-experience (browser) 开始 10:23:36
+  [19/29] home-experience PASS    28.2s  剩余 10  B9F：首页验收（模块顺序/继续阅读恢复/搜索交替/键盘焦点/多标签/快速路由/视口主题/降级/离线/三引擎）
+  [20/29] robot-math (jsdom) 开始 10:24:04
+  [20/29] robot-math PASS     0.1s (50/50)  剩余 9  B9C1A：2R 运动学数学（FK/IK 回代/双分支/内外边界/奇异/非法输入/精度/连续性）
+  [21/29] robot-kinematics (browser) 开始 10:24:04
+  [21/29] robot-kinematics PASS    17.9s  剩余 8  B9C1A：机器人演示验收（数值一致/拖动/分支/边界奇异/390px 触摸/深色/键盘无障碍/离线/三引擎）
+  [22/29] oee-math (jsdom) 开始 10:24:22
+  [22/29] oee-math   PASS     0.1s  剩余 7  B9C1C：OEE 数学与数据口径（统一口径/多穴/单位换算/损失守恒/边界与异常/Performance>100%/A-B 对比与假设投影/确定性）
+  [23/29] spc-math (jsdom) 开始 10:24:22
+  [23/29] spc-math   PASS     0.2s  剩余 6  B9C2A：SPC 数学与统计口径（解析定位/描述统计/移动极差/I-MR 界限/四条规则边界/冻结基线/能力指数/负 Cpk/零波动/顺序影响/抽样分离/数值稳定/5000 样本）
+  [24/29] agv-scheduling-math (jsdom) 开始 10:24:23
+  [24/29] agv-scheduling-math PASS     0.8s  剩余 5  B9C2E：AGV/RGV 离散事件仿真数学（独立手算/资源守恒/故障恢复/事件边界/三策略/公平对照/统计守恒/50组随机/长期回收）
+  [25/29] agv-scheduling (browser) 开始 10:24:23
+  [25/29] agv-scheduling PASS    11.3s  剩余 4  B9C2E：AGV/RGV 调度实验室验收（路由互链/5场景/3策略/参数重算/非法失效/故障与站台等待/回放控制/390-768-1440/深色/键盘/离线/双脚本降级/三引擎）
+  [26/29] robot-motion-control-content (browser) 开始 10:24:35
+  [26/29] robot-motion-control-content PASS    17.2s (61/61)  剩余 3  Content-R4：系列正文、30 篇新增论文深链、案例实际运行与复现、桌面/移动渲染、推荐和搜索
+  [27/29] robot-software-simulation-content (browser) 开始 10:24:52
+  [27/29] robot-software-simulation-content PASS    14.7s (64/64)  剩余 2  Content-R5：系列正文、30 篇新增论文深链、六场景案例实际运行与复现、桌面/移动渲染、推荐和搜索
+  [28/29] wikilink-version-consistency (browser) 开始 10:25:07
+[heartbeat] wikilink-version-consistency 仍在运行 30s
+[heartbeat] wikilink-version-consistency 仍在运行 60s
+[heartbeat] wikilink-version-consistency 仍在运行 90s
+  [28/29] wikilink-version-consistency PASS   100.5s (17/17)  剩余 1  M2C-R：WikiLink 解析优先级、D1 旧 POSTS+旧图谱+新正文、D2 离线转在线、D3 刷新守卫、索引失败、全站 90 篇实际渲染与静态页链接审计
+  [29/29] static-posts-seo (browser) 开始 10:26:47
+[heartbeat] static-posts-seo 仍在运行 30s
+[heartbeat] static-posts-seo 仍在运行 60s
+[heartbeat] static-posts-seo 仍在运行 90s
+[heartbeat] static-posts-seo 仍在运行 120s
+[heartbeat] static-posts-seo 仍在运行 150s
+[heartbeat] static-posts-seo 仍在运行 180s
+[heartbeat] static-posts-seo 仍在运行 210s
+[heartbeat] static-posts-seo 仍在运行 240s
+[heartbeat] static-posts-seo 仍在运行 270s
+[heartbeat] static-posts-seo 仍在运行 300s
+[heartbeat] static-posts-seo 仍在运行 330s
+[heartbeat] static-posts-seo 仍在运行 360s
+[heartbeat] static-posts-seo 仍在运行 390s
+[heartbeat] static-posts-seo 仍在运行 420s
+[heartbeat] static-posts-seo 仍在运行 450s
+[heartbeat] static-posts-seo 仍在运行 480s
+[heartbeat] static-posts-seo 仍在运行 510s
+[heartbeat] static-posts-seo 仍在运行 540s
+[heartbeat] static-posts-seo 仍在运行 570s
+[heartbeat] static-posts-seo 仍在运行 600s
+[TIMEOUT] static-posts-seo 超过 600s，已终止该进程树
+[FAIL] static-posts-seo (exit 124) 
+  [29/29] static-posts-seo FAIL   603.1s  剩余 0  M2B：全站静态文章 SEO（54 页 HTTP/正文/canonical/JSON-LD/资源/双视口布局/hash 深链/维护反例/幂等/SW 离线）
+
+== 汇总 ==
+  PASS 28 / FAIL 1 / SKIP 0 / BLOCKED 0
+  结论: FAIL
+  总耗时: 1430.2s（环境 0.2s / 语法 7.5s）
+  测试阶段 wall: 1422.6s；套件累计: 1422.5s；并行重叠: 0.0s
+  workers: 请求 1 / 实际峰值 1；并行配对: 无
+  分类耗时: browser 1126.1s / jsdom 135.0s / python 161.4s
+  Top 5 最慢: static-posts-seo 603.1s, sw-consistency 107.0s, wikilink-version-consistency 100.5s, test15 78.8s, course-seo 50.9s
+  报告: ../../../../../../tmp/m5cr-ci-artifacts/shard-0.raw.md
+  JSON: ../../../../../../tmp/m5cr-ci-artifacts/shard-0.raw.json
+  封签: /tmp/m5cr-ci-artifacts/shard-0/shard-report.json（runner exit=1）

@@ -1,0 +1,182 @@
+PASS A1 当前正式内容审计 0 BLOCKER ({'areas': 10, 'blockers': 0, 'warnings': 113, 'manualReviews': 4, 'status': 'PASS'})
+PASS A2 当前内容规模 126/302/573/126/143/58 ((126, 302, 573, 126, 143, 58))
+PASS A3 审计输出分级包含 BLOCKER/WARNING/MANUAL_REVIEW 三类
+PASS A4 审计 10 个领域检查项全部执行 (['A1 稳定 ', 'A2/A3/', 'A1/A3 ', 'A7 论文标', 'A6 内部链', 'A8/A9 ', 'A10 学习', 'A11 静态', 'A12 测试', 'A13 资源'])
+PASS B1 治理基线证据 baseline.json 存在
+PASS B2 M4C 历史快照稳定 ID 保持（不随 Content-R 改写）
+PASS B3 M4C 历史快照字段保持（639,599B / 401B / 2026-12-17-1）
+PASS B5 M4CR 基线证据存在（历史快照保留）
+PASS B6 M4CR 历史基线稳定 ID 与规模保持 90/212/447
+PASS B7 M4CR 基线记录 544,319B / 640,000B / 95,681B / 2026-12-17-2
+PASS B8 Content-R7 当前基线证据存在
+PASS B9 Content-R7 历史基线证据保持（102/242/489/102/119/58 与 552,142B / SW 2026-12-17-3）
+PASS B10 Content-R8 当前基线证据存在
+PASS B11 Content-R8 历史基线证据保持（不随 Content-R9 改写）
+PASS B12 Content-R9 当前基线证据存在
+PASS B13 Content-R9 当前基线与正式内容/资源/SW 一致
+PASS B4 统一审计报告证据存在且 PASS
+PASS C1 首屏 JS 591,232 B / 预算 640,000 B / 剩余 48,768 B（未放宽预算）
+PASS C2 首屏脚本集合为 5 个且字节与 M5B-R3 基线一致（early-loader 外置；editor.js 不在首屏）
+PASS C3 首屏 CSS 209,251 B；搜索索引 1,005,104 B；图谱数据 630,956 B
+PASS C4 SW 版本基线一致（2026-12-22-1）且资源清单无缺口
+PASS C5 资源归因类别覆盖 6 类变更 + 人工审查
+PASS C6 按需编辑器模块 js/editor.js 存在且大小 98,752 B
+PASS C7 首页保持 4 个 defer 脚本 + 外置 early-loader，/editor 早期预加载包含 js/editor.js
+PASS C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次
+PASS C9 M4CR 机器可读证据文件齐全 ([])
+PASS C10 五规模 A–E 首屏 JS 均有记录且 ≤ 640,000 B，正式内容未变
+PASS C11 58 条冻结搜索评测逐条一致（搜索零退步）
+PASS C12 R7 归因记录 js/data.js +5,328 B 及字段来源
+PASS F0 隔离副本基线审计 0 BLOCKER ({'areas': 10, 'blockers': 0, 'warnings': 113, 'manualReviews': 4, 'status': 'PASS'})
+PASS F1 重复 ID 被识别为阻断且定位到 js/data.js (('js/data.js[126]', '文章 id 重复: smart-manufacturing-joint-simulation-case（首次出现在 index=0）'))
+PASS F2 无效内部引用被识别并定位到来源文章 (post:smart-manufacturing-joint-simulation-case)
+PASS F3 缺失正文被识别并定位到 data/posts/<id>.md (文章元数据存在但缺少正文文件: data/posts/industrial-ai-closed-loop-process-optimization.md)
+PASS F4 重复论文标识被识别并定位到 js/papers.js (论文标识重复 title:benchmarkingpotentialbasedrewardsforlearninghumanoidlocomotion: paper-4, paper-5)
+PASS F5 无效学习路线目标被识别并定位到路线/阶段 (js/tech-navigation.js#fundamentals/空间描述与运动学.articleIds)
+PASS F6 静态页面遗漏被识别并定位到 posts/<id>.html (posts/3d-reconstruction-dust3r-mast3r-vggt.html)
+PASS F7 sitemap 不一致被识别并定位到 sitemap.xml (sitemap 缺少 1 条（期望 143 / 实际 142）: ['https://ericzhao666.github.io/blog/posts/3d-reconstruction-dust3r-mast3r-vggt.html'])
+PASS F8 SW 版本不一致被识别并定位到 sw.js (CACHE_VERSION 与基线不一致: sw.js='2099-01-01-9'，基线='2026-12-22-1')
+PASS F9 合成数据污染被识别并定位到具体文件:行 (data/search-index.json:1)
+PASS F10 首屏资源预算超限被识别并定位到 index.html 与新增脚本 (首屏 JS 641084 B 超出预算 640000 B（超出 1084 B）；脚本: js/early-loader.js=2568, js/data.js=67525, js/user-posts.js=205, js/knowledge.js=80089, js/app.js=440845, js/m4c-blo)
+PASS E1 正式套件 116 套（M5B 新增 csp-security，M5B-R3 新增 version-handoff，M5C 新增 publishing-boundary）且包含 maintenance-governance 专项 (116)
+PASS E2 maintenance-governance 注册信息合法且文件存在
+PASS E3 注册表所有套件文件均存在 ([])
+PASS E4 GROUPS 引用均为已注册套件
+PASS E5 四分片计划校验通过且覆盖 116 套无重复/遗漏 ((116, [29, 28, 30, 29], []))
+PASS E6 新增套件自动进入既有四分片调度
+PASS E7 分片计划确定性（重复生成 digest 一致）
+PASS E8 串行回退计划校验通过且覆盖全集
+PASS E9 SW/静态化/搜索/图谱/知识中心/学习路线/实验室均有正式套件覆盖 ({'sw': 3, 'static': 2, 'search': 3, 'graph': 3, 'knowledge': 3, 'route': 2, 'lab': 3})
+PASS E10 CI 保持四分片（--shards 4）且未扩大分片数
+PASS F1 M4C 五份文档交付物全部存在 ([])
+PASS F2 维护指南覆盖全部要求主题 ([])
+PASS F3 维护指南包含 Content-R 14 步统一发布契约
+PASS F4 维护指南区分当前有效契约与历史记录并引用 M4B 报告
+PASS F5 报告包含“复用能力”章节要点
+PASS F5 报告包含“新增机制”章节要点
+PASS F5 报告包含“消除重复”章节要点
+PASS F5 报告包含“人工审查”章节要点
+PASS F5 报告包含“未达成/限制”章节要点
+PASS F5 报告包含“维护成本”章节要点
+PASS F5 报告包含“Content-R7 入口”章节要点
+PASS F6 资源预算 CSV 覆盖 8 类资源且记录当前 591232/640000/48768（保留 M5A 历史说明） (['SW 首次安装与预热', '实验室按需资源', '归因规则', '搜索索引', '正式缓存体积', '知识图谱数据', '路由专属资源', '首页关键CSS', '首页关键JS'])
+PASS F7 资源预算 CSV 记录 6 类归因类别
+PASS F8 测试矩阵 CSV 覆盖全部 116 套且无重复
+PASS F9 测试矩阵 CSV 含模块/功能/风险/分片映射
+PASS F10 治理矩阵 CSV 存在并区分执行方式/严重级别/人工审查项
+PASS F11 治理证据目录文件齐全 ([])
+PASS F12 演练证据：12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变
+PASS F13 演练预算归因记录内容自然增长且未放宽 640,000 B 预算
+PASS F14 故障注入证据 10 个用例均识别且有定位
+PASS F15 发布辅助命令不含自动 git 提交/推送/PR 合并/Pages 配置操作
+PASS F16 历史阶段报告/原始证据未删除
+PASS F17 新增维护脚本导入成功（content_audit/resource_budget/maintenance_drill）
+PASS F18 M4CR 主报告存在
+PASS F19 M4CR 报告包含“真实来源与归因” ([])
+PASS F19 M4CR 报告包含“方案及原因” ([])
+PASS F19 M4CR 报告包含“修改前后资源对比” ([])
+PASS F19 M4CR 报告包含“五规模实测” ([])
+PASS F19 M4CR 报告包含“运行时与总资源” ([])
+PASS F19 M4CR 报告包含“未解决与目标未达成” ([])
+PASS F19 M4CR 报告包含“Content-R7 放行” ([])
+PASS F19 M4CR 报告包含“治理总结要点” ([])
+PASS F20 维护指南更新为 M5A 当前值并保留 R9/M4CR/Content-R7/R8 历史值引用
+PASS F21 M5C 后当前 116 套且四分片不变
+PASS G1 Content-R7 主报告存在
+PASS G2 R7 报告包含“新增文章清单” ([])
+PASS G2 R7 报告包含“新增论文清单与核验” ([])
+PASS G2 R7 报告包含“去重与替换说明” ([])
+PASS G2 R7 报告包含“覆盖与关联变化” ([])
+PASS G2 R7 报告包含“搜索评测前后对比” ([])
+PASS G2 R7 报告包含“规模与资源变化” ([])
+PASS G2 R7 报告包含“测试与 CI” ([])
+PASS G2 R7 报告包含“未解决与人工审查” ([])
+PASS G3 R7 领域搜索评测集 12 条且全部目标为新增文章
+PASS G4 58 条冻结搜索评测 Top-K 命中零退步（逐条状态一致）
+PASS G5 12 条 R7 领域搜索评测全部进入 Top-3
+PASS G6 R7 统一内容审计 0 BLOCKER 且规模与当前基线一致
+PASS G7 12 篇 R7 文章均有正文、静态页与 SPA 映射
+PASS H1 Content-R8 主报告存在
+PASS H2 R8 报告包含“新增文章清单” ([])
+PASS H2 R8 报告包含“新增论文清单与核验” ([])
+PASS H2 R8 报告包含“去重与替换说明” ([])
+PASS H2 R8 报告包含“覆盖与知识关联” ([])
+PASS H2 R8 报告包含“综合案例与仿真边界” ([])
+PASS H2 R8 报告包含“搜索评测前后对比” ([])
+PASS H2 R8 报告包含“规模与资源变化” ([])
+PASS H2 R8 报告包含“测试与 CI” ([])
+PASS H2 R8 报告包含“未解决与人工审查” ([])
+PASS H3 R8 领域搜索评测集 12 条且全部目标为新增文章
+PASS H4 12 条 R8 领域搜索评测全部有召回且 Top5 100%（UI Top3 100%、internal Top3≥11）
+PASS H5 58 条冻结评测 internal Top3/Top5 与 UI Top5 逐条零退步
+PASS H6 冻结评测仅 q13 发生 Top1 合理演进且旧总览仍在 Top3（逐条证据保留）
+PASS H7 R7 12 条领域评测在 R8 后逐条 Top-K 命中与排序无变化
+PASS H8 R8 统一内容审计 0 BLOCKER 且规模/告警来源与基线一致
+PASS H9 12 篇 R8 文章均有正文、静态页与 SPA 映射
+PASS H10 R8 30 篇论文登记齐全、身份 DOI 完整且全部进入公开论文投影
+PASS H11 R8 综合案例脚本与结果存在（固定 5 种子、A–D 对比、明确合成仿真）
+PASS H12 R8 维护演练与资源预算证据通过且正式/合成增量分离
+PASS H13 R8-R 综合案例 12 项独立边界测试全部通过 (OK)
+PASS H14 R8-R 案例结果采用统一 0.25/0.10/5 常量并输出事件级与点级分离指标
+PASS H15 R8-R 修复报告、前后证据与统一常量一致（12 项边界测试、未受影响指标重跑证明）
+PASS H16 R8-R 搜索评测无实质退步（58/R7 逐行一致，R8 internal/Top3 命中不变，DOM 一致）
+PASS I1 Content-R9 主报告存在
+PASS I2 R9 报告包含“新增文章清单” ([])
+PASS I2 R9 报告包含“新增论文清单与核验” ([])
+PASS I2 R9 报告包含“去重与替换说明” ([])
+PASS I2 R9 报告包含“仿真物理模型与约束” ([])
+PASS I2 R9 报告包含“指标冻结与 A–D 结果” ([])
+PASS I2 R9 报告包含“不利场景与失败案例” ([])
+PASS I2 R9 报告包含“独立复算” ([])
+PASS I2 R9 报告包含“搜索变化与证据” ([])
+PASS I2 R9 报告包含“规模与资源变化” ([])
+PASS I2 R9 报告包含“测试与 CI” ([])
+PASS I2 R9 报告包含“未解决与人工审查” ([])
+PASS I3 12 篇 R9 文章有正文/静态页/SPA 映射并注册到 industrial-scheduling 系列
+PASS I4 R9 30 篇论文来源登记、DOI/OpenAlex 核验与公开投影齐全
+PASS I5 R9 指标定义在实验前冻结并明确分母/边界/未完成/合并规则
+PASS I6 R9 综合案例 140 次运行、固定 5 种子×7 场景×4 策略且 0 物理约束违规
+PASS I7 D 策略求解状态可复算且超时/不可行回退计数与运行记录一致
+PASS I8 A–D 汇总结果与修复后真实结论一致（D 非全面最优：S4 C>D、S7 A>C>B>D）
+PASS I9 综合案例关键指标独立复算通过（均值/标准差/合并分子分母/相对百分比与百分点）
+PASS I10 R9 综合案例 17 项独立边界测试全部通过 (OK)
+PASS I11 R9 领域搜索评测 12 条（中英/缩写/混合）全部召回且 Top5 100%
+PASS I12 R9 真实浏览器 DOM 搜索评测无重复/空结果正确且仅 q33/q36 更相关新专题接替 Top1
+PASS I13 58 条冻结评测 Top3/Top5 与 UI 零退步；q33/q36 Top1 由更相关新专题接替且旧目标仍在 Top3
+PASS I14 R7/R8 领域评测指标无实质退步（R7 Top-K 命中不变，R8 命中/Top 逐行一致）
+PASS I15 R9 内容审计 0 BLOCKER、资源预算通过、维护演练 PASS 且正式/合成增量分离
+PASS I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM） ([])
+PASS I17 Content-R9 时 112 套，M5A 后 113 套，M5B 114 套，M5B-R3 115 套，M5C 新增 publishing-boundary 后 116 套，四分片不变
+PASS J1 M5A 主报告与测试矩阵存在
+PASS J2 M5A 报告覆盖 M5A-1..M5A-5、修复前复现、方案选择、状态转换、安全与未解决风险 ([])
+PASS J3 M5A 测试矩阵覆盖双版本/多标签页/草稿保留/非法路由/恶意外链/离线首页与远程 CI (22)
+PASS J4 M5A 证据目录齐全（修复前复现/浏览器日志/审计/预算/基线/演练/搜索/README/分片） ([])
+PASS J5 README 内容统计一致性检查通过（5/5）
+PASS J6 维护指南包含 SW 发布更新流程、版本一致性、路由错误、外链安全与 M5B–M5E 待办
+PASS J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 M5B-R3 2026-12-22-1
+PASS K1 M5B 主报告与测试矩阵存在
+PASS K2 M5B 报告覆盖动态执行审计/CSP 矩阵/Report-Only/正式策略/DOM/预算/限制/验收标记 ([])
+PASS K3 M5B 证据目录齐全（审计/CSP 矩阵/基线/日志/回归/审计/预算/SW/演练/搜索/README/分片） ([])
+PASS K4 Report-Only 基线 13 场景 0 违规/0 上报/0 异常且策略与 index.html 正式 meta 一致 ({'pageViolations': 0, 'serverReports': 0, 'errors': 0})
+PASS K5 动态执行审计覆盖 D1-D9（D1 eval/D2 new Function/编辑器展示/可信实验室/可信加载）
+PASS K6 42 个第一方 JS 无 eval/new Function/字符串定时器且 csp-security 实际 49 项检查 ((42, []))
+PASS K7 正式 CSP 文本与页面模板/安全专项一致，离线兜底 CSP 与 sw.js 一致 (formal-csp/sw/spec alignment)
+PASS K8 M5B 测试矩阵覆盖动态执行/Report-Only/CSP 阻断/DOM 恶意输入/离线/回归且状态 PASS
+PASS L1 M5B-R3 主报告存在
+PASS L2 M5B-R3 报告覆盖根因/文件/复现/测试/预算/CI/限制与验收标记 ([])
+PASS L3 M5B-R3 证据目录齐全（SW/预算/日志/时序/回归/搜索/分片） ([])
+PASS L4 M5B-R3 版本契约一致且 M5A/M5B 历史 SW 基线保留
+PASS L5 M5B-R3 version-handoff 正式注册且覆盖 41 项真实浏览器断言
+PASS N1 M5C 主报告存在
+PASS N2 M5C 报告覆盖 Pages 机制/公开范围/审计/白名单/回归/CI/限制与验收标记 ([])
+PASS N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/回归/分片/日志/CI） ([])
+PASS N4 发布策略为默认拒绝白名单（根文件/显式运行时/生成器清单；tests/scripts/docs/.github 等拒绝） ((56, 8))
+PASS N5 构建产物清单为 331 文件 / 8,394,309 B / 固定 treeDigest 且双次构建可复现
+PASS N6 脱敏审计 0 真实凭据、分类 1/2 为空、产物 0 阻断/0 未知/0 缺失且 CSV 覆盖全部跟踪文件 ((1404, {'1': 0, '2': 0, '3': 139, '4': 269, '5': 4}, 0, []))
+PASS N7 当前工作树现场重算产物清单/哈希与交付清单逐项一致，现场扫描 0 凭据/0 阻断 (('516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2', 0))
+PASS N8 独立部署工作流仅手动触发且默认 deploy=false、不进 Pages 设置；content-gate 接入构建/审计门禁
+PASS N9 publishing-boundary 正式注册为第 116 套且真实浏览器专项 32 项覆盖 P1-P7
+PASS N10 M5C 全量回归摘要记录 116 套/四分片/32 项新专项/静态检查/CI 记录
+PASS N11 README/测试矩阵/治理矩阵已登记 M5C（116 套、publishing-boundary、G19-G21，预算未放宽）
+
+共 180 项，PASS 180，FAIL 0

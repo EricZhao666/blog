@@ -1,0 +1,19 @@
+PASS N1 生成成功  ()
+PASS N2 生成 14 个笔记页 + 索引  (14)
+PASS N3 note-slugs.js 与仓库一致
+PASS N4 sitemap 与仓库一致
+PASS N5 每页恰好一个 JSON-LD 块
+PASS N6 JSON-LD 可被解析且语义正确
+PASS N7 JSON-LD 内无原始尖括号（防 </script> 突破）
+PASS N8 静态页无危险属性/协议/元素  ([])
+PASS N9 静态页不引用外部脚本  ([])
+PASS N10 固定时间下两次生成一致
+PASS N11 未修改仓库内已提交产物
+
+共 11 项，PASS 11，FAIL 0
+校验对象: 静态文章 126 篇；sitemap 143 条
+校验对象: 静态文章 126 篇；sitemap 143 条
+OK: 正文哈希 / 元数据哈希 / 静态页哈希 / SPA 映射 / sitemap 与权威源一致
+校验对象: 文章 126 篇（全量策略）
+  产物: 126 个静态页 / 2024 KB HTML / sitemap 143 条 / 生成耗时 29.2s
+OK: 静态文章页 / SPA 映射 / 注册表 / sitemap 与权威源一致

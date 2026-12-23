@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "phase": "M5C",
+  "comparedTo": "M5B-R3 accepted evidence (PR #75)",
+  "noUnexplainedRegress": true,
+  "pairs": [
+    {
+      "pair": "eval-58",
+      "baseline": "docs/maintenance/m5b-r3/search-eval-58-r3.json",
+      "current": "docs/maintenance/m5c-publishing/search-eval-58-m5c.json",
+      "baselineRows": 58,
+      "rows": 58,
+      "identicalAllRows": true,
+      "sameOverall": true,
+      "sameByCategory": true,
+      "changedRows": []
+    },
+    {
+      "pair": "eval-r7",
+      "baseline": "docs/maintenance/m5b-r3/search-eval-r7-r3.json",
+      "current": "docs/maintenance/m5c-publishing/search-eval-r7-m5c.json",
+      "baselineRows": 12,
+      "rows": 12,
+      "identicalAllRows": true,
+      "sameOverall": true,
+      "sameByCategory": true,
+      "changedRows": []
+    },
+    {
+      "pair": "eval-r8",
+      "baseline": "docs/maintenance/m5b-r3/search-eval-r8-r3.json",
+      "current": "docs/maintenance/m5c-publishing/search-eval-r8-m5c.json",
+      "baselineRows": 12,
+      "rows": 12,
+      "identicalAllRows": true,
+      "sameOverall": true,
+      "sameByCategory": true,
+      "changedRows": []
+    },
+    {
+      "pair": "eval-r9",
+      "baseline": "docs/maintenance/m5b-r3/search-eval-r9-r3.json",
+      "current": "docs/maintenance/m5c-publishing/search-eval-r9-m5c.json",
+      "baselineRows": 12,
+      "rows": 12,
+      "identicalAllRows": true,
+      "sameOverall": true,
+      "sameByCategory": true,
+      "changedRows": []
+    },
+    {
+      "pair": "dom-58",
+      "baseline": "docs/maintenance/m5b-r3/search-dom-58-r3.json",
+      "current": "docs/maintenance/m5c-publishing/search-dom-58-m5c.json",
+      "baselineRows": 58,
+      "rows": 58,
+      "identicalAllRows": true,
+      "sameOverall": true,
+      "sameByCategory": true,
+      "changedRows": []
+    }
+  ]
+}

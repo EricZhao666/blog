@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "probeTimeUtc": "2026-12-22T07:06:55.773500+00:00",
+  "baseUrl": "https://ericzhao666.github.io/blog/",
+  "method": "HTTP GET (urllib, redirects followed), transient 5xx retried up to 5 attempts",
+  "siteSettingsFromApi": {
+    "build_type": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    },
+    "custom_404": true,
+    "https_enforced": true
+  },
+  "elapsedSeconds": 44.16,
+  "results": [
+    {
+      "requestPath": "/",
+      "url": "https://ericzhao666.github.io/blog/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6671,
+      "sha256": "c887e6d6b6f348045ac446b8cbe521ed4a69e33ae36404d6db6cd42638c1aa94",
+      "finalUrl": "https://ericzhao666.github.io/blog/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/index.html",
+      "url": "https://ericzhao666.github.io/blog/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6671,
+      "sha256": "c887e6d6b6f348045ac446b8cbe521ed4a69e33ae36404d6db6cd42638c1aa94",
+      "finalUrl": "https://ericzhao666.github.io/blog/index.html",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/404.html",
+      "url": "https://ericzhao666.github.io/blog/404.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/404.html",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/robots.txt",
+      "url": "https://ericzhao666.github.io/blog/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 141,
+      "sha256": "c1651066cc2ec3da9ea3ad7e29500c034faeb40714ad7f23fb23e13b9a63f5cc",
+      "finalUrl": "https://ericzhao666.github.io/blog/robots.txt",
+      "attempts": 2
+    },
+    {
+      "requestPath": "/sitemap.xml",
+      "url": "https://ericzhao666.github.io/blog/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "bytes": 30442,
+      "sha256": "117a688eae5c8cba77241a92cb5abe963ce66bde68b7b22edff0afc771f016bc",
+      "finalUrl": "https://ericzhao666.github.io/blog/sitemap.xml",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/feed.xml",
+      "url": "https://ericzhao666.github.io/blog/feed.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "bytes": 70956,
+      "sha256": "a3cfe99c5164a27e656e550378fc136033a460dfd66b31edafb5eb6d5188a001",
+      "finalUrl": "https://ericzhao666.github.io/blog/feed.xml",
+      "attempts": 3
+    },
+    {
+      "requestPath": "/manifest.json",
+      "url": "https://ericzhao666.github.io/blog/manifest.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 1079,
+      "sha256": "6c5ef55ec632b43dae40f276004e8a4f6fd82f0cc683969a9fd3191c320edd12",
+      "finalUrl": "https://ericzhao666.github.io/blog/manifest.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/.nojekyll",
+      "url": "https://ericzhao666.github.io/blog/.nojekyll",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finalUrl": "https://ericzhao666.github.io/blog/.nojekyll",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/sw.js",
+      "url": "https://ericzhao666.github.io/blog/sw.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 42568,
+      "sha256": "26aad265fa6e6eae68ea0afef7108925fd8ab0450191e091797cba6e09d3b8a3",
+      "finalUrl": "https://ericzhao666.github.io/blog/sw.js",
+      "attempts": 2
+    },
+    {
+      "requestPath": "/css/style.css",
+      "url": "https://ericzhao666.github.io/blog/css/style.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 208395,
+      "sha256": "633dc5e14e8c54e1f953b14eb2b1eccee6fef4179142c6fb4299902e2c2545e7",
+      "finalUrl": "https://ericzhao666.github.io/blog/css/style.css",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/css/404.css",
+      "url": "https://ericzhao666.github.io/blog/css/404.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "bytes": 462,
+      "sha256": "09e65613d06c7ef90e9cd45549b0fccce7153126b0fc2571d81b8c0cd0984ff8",
+      "finalUrl": "https://ericzhao666.github.io/blog/css/404.css",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/js/app.js",
+      "url": "https://ericzhao666.github.io/blog/js/app.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 440845,
+      "sha256": "7a5a6272fadc11ef94291ba3a0ac0725abed378b75b8a28605b2f44f98ba712b",
+      "finalUrl": "https://ericzhao666.github.io/blog/js/app.js",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/js/editor.js",
+      "url": "https://ericzhao666.github.io/blog/js/editor.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 98752,
+      "sha256": "f01633e79091e1d792a998ae768013c5fe768a66f1f3f35e24f48e0cc30c653c",
+      "finalUrl": "https://ericzhao666.github.io/blog/js/editor.js",
+      "attempts": 2
+    },
+    {
+      "requestPath": "/data/search-index.json",
+      "url": "https://ericzhao666.github.io/blog/data/search-index.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 1005104,
+      "sha256": "4b09c8cd5bb6788a8f6d9c7638bc4c4d75884b5456ae06247318fe8bc89eba18",
+      "finalUrl": "https://ericzhao666.github.io/blog/data/search-index.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/data/papers/public-papers.json",
+      "url": "https://ericzhao666.github.io/blog/data/papers/public-papers.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 225267,
+      "sha256": "8e7b81a11a69fa7479d65ad1417c75615c90b1e2005c6600598875c75f81eb2d",
+      "finalUrl": "https://ericzhao666.github.io/blog/data/papers/public-papers.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/data/posts/robotics-embodied-ai-panorama.md",
+      "url": "https://ericzhao666.github.io/blog/data/posts/robotics-embodied-ai-panorama.md",
+      "status": 200,
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 21334,
+      "sha256": "498ef9f75fccaf9910caf4cb04a19eb0c5538bcfda87c352dd4bd9bbf2ceae1f",
+      "finalUrl": "https://ericzhao666.github.io/blog/data/posts/robotics-embodied-ai-panorama.md",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/posts/robotics-embodied-ai-panorama.html",
+      "url": "https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 37105,
+      "sha256": "8d24ac5d9d02e92585e77557fb79f07f84fe55207c85dabcd9bf1fdf0a858b50",
+      "finalUrl": "https://ericzhao666.github.io/blog/posts/robotics-embodied-ai-panorama.html",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/notes/index.html",
+      "url": "https://ericzhao666.github.io/blog/notes/index.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 7674,
+      "sha256": "1c30077a5ea75c19f70239f4b5a878dd2489fe725541acc6583f3f1497f0f5ce",
+      "finalUrl": "https://ericzhao666.github.io/blog/notes/index.html",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/notes/",
+      "url": "https://ericzhao666.github.io/blog/notes/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 7674,
+      "sha256": "1c30077a5ea75c19f70239f4b5a878dd2489fe725541acc6583f3f1497f0f5ce",
+      "finalUrl": "https://ericzhao666.github.io/blog/notes/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/README.md",
+      "url": "https://ericzhao666.github.io/blog/README.md",
+      "status": 200,
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 9038,
+      "sha256": "1dcf0adf154d77ef50031c3ec9205e598025f3f91bb54c388f73ce8eba2acbd6",
+      "finalUrl": "https://ericzhao666.github.io/blog/README.md",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/package.json",
+      "url": "https://ericzhao666.github.io/blog/package.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 1524,
+      "sha256": "0de1ddac6325da62f77c8d15480206f956183bef3ed7de7b74ee66a45367a24c",
+      "finalUrl": "https://ericzhao666.github.io/blog/package.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/package-lock.json",
+      "url": "https://ericzhao666.github.io/blog/package-lock.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 20084,
+      "sha256": "05a311651bdc559334ac158c6c5ed32b64bb51f25c2fa4709305aefe0837e0fa",
+      "finalUrl": "https://ericzhao666.github.io/blog/package-lock.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/.gitignore",
+      "url": "https://ericzhao666.github.io/blog/.gitignore",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 852,
+      "sha256": "f6475066afff47c4e388d4a174b87d2a8094b06abd3d85bc957af028afa0876b",
+      "finalUrl": "https://ericzhao666.github.io/blog/.gitignore",
+      "attempts": 2
+    },
+    {
+      "requestPath": "/.gitattributes",
+      "url": "https://ericzhao666.github.io/blog/.gitattributes",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 442,
+      "sha256": "e94033d7fa9ffa29ee0351eaf126ad7ee329741139cd0f40cab1e397850d4e5c",
+      "finalUrl": "https://ericzhao666.github.io/blog/.gitattributes",
+      "attempts": 4
+    },
+    {
+      "requestPath": "/.github/workflows/tests.yml",
+      "url": "https://ericzhao666.github.io/blog/.github/workflows/tests.yml",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/.github/workflows/tests.yml",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/.github/workflows/content-gate.yml",
+      "url": "https://ericzhao666.github.io/blog/.github/workflows/content-gate.yml",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/.github/workflows/content-gate.yml",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/tests/test8.js",
+      "url": "https://ericzhao666.github.io/blog/tests/test8.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 7115,
+      "sha256": "e70393a73b0fd4632b05e215f0b09f51921027cafcd838bd64b45f585e89a50a",
+      "finalUrl": "https://ericzhao666.github.io/blog/tests/test8.js",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/tests/browser/runtime-reliability.spec.js",
+      "url": "https://ericzhao666.github.io/blog/tests/browser/runtime-reliability.spec.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 58051,
+      "sha256": "34ef9b452b3b825834923df2cfb89e4d0e26a8db2cd35e2b6aa081731b56eea4",
+      "finalUrl": "https://ericzhao666.github.io/blog/tests/browser/runtime-reliability.spec.js",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/scripts/run_tests.py",
+      "url": "https://ericzhao666.github.io/blog/scripts/run_tests.py",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 73951,
+      "sha256": "a280ab2ec613bccae40120a7627f58c7a3165875cf6a2ce2489d3b625432eafa",
+      "finalUrl": "https://ericzhao666.github.io/blog/scripts/run_tests.py",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/scripts/release_candidate.py",
+      "url": "https://ericzhao666.github.io/blog/scripts/release_candidate.py",
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 10246,
+      "sha256": "6c24498887f2a601daf0c8be5d7e47f5ffd17f04f40419f1814b52a8ab8f6f12",
+      "finalUrl": "https://ericzhao666.github.io/blog/scripts/release_candidate.py",
+      "attempts": 2
+    },
+    {
+      "requestPath": "/docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md",
+      "url": "https://ericzhao666.github.io/blog/docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md",
+      "status": 200,
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 7597,
+      "sha256": "9289d4ec6c48af98876a03aa8db8f186fb2e551eba628cb1c5e0bf3276df8200",
+      "finalUrl": "https://ericzhao666.github.io/blog/docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/docs/maintenance/m5b-r3/full-regression-summary.json",
+      "url": "https://ericzhao666.github.io/blog/docs/maintenance/m5b-r3/full-regression-summary.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 2716,
+      "sha256": "4836b87281113309c8dd6f094f59acef21f18bffd019abfc20725e0496660c04",
+      "finalUrl": "https://ericzhao666.github.io/blog/docs/maintenance/m5b-r3/full-regression-summary.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/gen_notes_pages.js",
+      "url": "https://ericzhao666.github.io/blog/gen_notes_pages.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 14406,
+      "sha256": "cbfef85c45b23caf5848c3fa140017f841a31e96c28525a37cc63cdf8d21636a",
+      "finalUrl": "https://ericzhao666.github.io/blog/gen_notes_pages.js",
+      "attempts": 2
+    },
+    {
+      "requestPath": "/gen_post_pages.js",
+      "url": "https://ericzhao666.github.io/blog/gen_post_pages.js",
+      "status": 200,
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 26287,
+      "sha256": "c694188ab7706414da5f57a7a4a76f32d320a3a720a6f2a7eab86038ff8ddf09",
+      "finalUrl": "https://ericzhao666.github.io/blog/gen_post_pages.js",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/data/static-post-pages.json",
+      "url": "https://ericzhao666.github.io/blog/data/static-post-pages.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 94634,
+      "sha256": "f2658afe9bc899943981c4f3980438bb610b847e50e5abd75710b49363af941b",
+      "finalUrl": "https://ericzhao666.github.io/blog/data/static-post-pages.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/data/posts/manifest.json",
+      "url": "https://ericzhao666.github.io/blog/data/posts/manifest.json",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 54908,
+      "sha256": "9da6120cccca57b1f65fe4c97a1b6f5fcc36ca6434b257f166222a6b6522519d",
+      "finalUrl": "https://ericzhao666.github.io/blog/data/posts/manifest.json",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/posts/",
+      "url": "https://ericzhao666.github.io/blog/posts/",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/posts/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/data/",
+      "url": "https://ericzhao666.github.io/blog/data/",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/data/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/js/",
+      "url": "https://ericzhao666.github.io/blog/js/",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/js/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/docs/",
+      "url": "https://ericzhao666.github.io/blog/docs/",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/docs/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/tests/",
+      "url": "https://ericzhao666.github.io/blog/tests/",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/tests/",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/scripts/",
+      "url": "https://ericzhao666.github.io/blog/scripts/",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/scripts/",
+      "attempts": 3
+    },
+    {
+      "requestPath": "/.git/HEAD",
+      "url": "https://ericzhao666.github.io/blog/.git/HEAD",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/.git/HEAD",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/.git/config",
+      "url": "https://ericzhao666.github.io/blog/.git/config",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/.git/config",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/how-to-build",
+      "url": "https://ericzhao666.github.io/blog/how-to-build",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1024,
+      "sha256": "55c709be9f0ea7327efe235190e76c076842be339c248e5f2484e14c1b67dda1",
+      "finalUrl": "https://ericzhao666.github.io/blog/how-to-build",
+      "attempts": 1
+    },
+    {
+      "requestPath": "/notes/../README.md",
+      "url": "https://ericzhao666.github.io/blog/notes/../README.md",
+      "status": 200,
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 9038,
+      "sha256": "1dcf0adf154d77ef50031c3ec9205e598025f3f91bb54c388f73ce8eba2acbd6",
+      "finalUrl": "https://ericzhao666.github.io/blog/notes/../README.md",
+      "attempts": 1
+    }
+  ]
+}

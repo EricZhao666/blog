@@ -12,7 +12,7 @@
   - Content-R9 契约：12 篇工业智能调度与生产系统优化文章 / 30 篇 OpenAlex/DOI 核验论文、126/302/573/126/143 规模、12 条 R9 领域评测、生产物流调度综合案例（A–D、7 场景×5 种子、17 项独立边界测试、独立复算）、567,196B 首屏与 SW 2026-12-18-1；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
-  - 测试治理：115 套注册表（M5B 新增 csp-security，M5B-R3 新增 version-handoff）、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
+  - 测试治理：116 套注册表（M5B 新增 csp-security，M5B-R3 新增 version-handoff，M5C 新增 publishing-boundary）、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
   - M5B 前端安全契约：动态执行消除、严格 CSP meta、Report-Only 基线、真实浏览器安全专项、离线兜底 CSP；
   - 维护文档与交付物：MAINTENANCE_GUIDE / M4C 报告 / 治理矩阵 / 资源预算 / 测试矩阵 / 证据目录，
     演练记录验证 12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变。
@@ -484,8 +484,8 @@ def main():
     rt = load_run_tests()
     tests = rt.TESTS
     names = [t['name'] for t in tests]
-    check('E1 正式套件 115 套（M5B 新增 csp-security，M5B-R3 新增 version-handoff）且包含 maintenance-governance 专项',
-          len(tests) == 115 and 'maintenance-governance' in names and len(set(names)) == 115 and 'runtime-reliability' in names and 'csp-security' in names and 'version-handoff' in names,
+    check('E1 正式套件 116 套（M5B 新增 csp-security，M5B-R3 新增 version-handoff，M5C 新增 publishing-boundary）且包含 maintenance-governance 专项',
+          len(tests) == 116 and 'maintenance-governance' in names and len(set(names)) == 116 and 'runtime-reliability' in names and 'csp-security' in names and 'version-handoff' in names and 'publishing-boundary' in names,
           len(tests))
     mg = next((t for t in tests if t['name'] == 'maintenance-governance'), {})
     check('E2 maintenance-governance 注册信息合法且文件存在',
@@ -502,8 +502,8 @@ def main():
     plan = plan_mod.generate_plan(registry, timings, mode='parallel', shards=4)
     errs = plan_mod.validate_plan(plan, registry, expected_mode='parallel')
     covered = [n for s in plan['shards'] for n in s['suites']]
-    check('E5 四分片计划校验通过且覆盖 115 套无重复/遗漏',
-          not errs and plan['shard_count'] == 4 and plan['registry_count'] == 115
+    check('E5 四分片计划校验通过且覆盖 116 套无重复/遗漏',
+          not errs and plan['shard_count'] == 4 and plan['registry_count'] == 116
           and sorted(covered) == sorted(names) and len(covered) == len(set(covered)),
           (plan.get('registry_count'), [s['suite_count'] for s in plan['shards']], errs[:2]))
     check('E6 新增套件自动进入既有四分片调度',
@@ -583,8 +583,8 @@ def main():
     with open(os.path.join(ROOT, 'docs', 'maintenance', 'M4C_TEST_MATRIX.csv'), encoding='utf-8') as f:
         tm_rows = list(csv.DictReader(f))
     tm_names = [r.get('suite') for r in tm_rows]
-    check('F8 测试矩阵 CSV 覆盖全部 115 套且无重复',
-          len(tm_rows) == 115 and len(set(tm_names)) == 115 and set(tm_names) == set(names))
+    check('F8 测试矩阵 CSV 覆盖全部 116 套且无重复',
+          len(tm_rows) == 116 and len(set(tm_names)) == 116 and set(tm_names) == set(names))
     check('F9 测试矩阵 CSV 含模块/功能/风险/分片映射',
           all(k in tm_rows[0] for k in ('suite', 'kind', 'shard', 'module', 'function', 'risk'))
           and any(r['suite'] == 'maintenance-governance' for r in tm_rows))
@@ -681,8 +681,8 @@ def main():
           and '559,866' in guide and '80,134' in guide and '2026-12-17-5' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
           and 'Content-R7' in guide and 'Content-R8' in guide and 'Content-R9' in guide)
-    check('F21 M5B-R3 后当前 115 套且四分片不变',
-          len(tests) == 115 and plan['shard_count'] == 4 and len(covered) == 115)
+    check('F21 M5C 后当前 116 套且四分片不变',
+          len(tests) == 116 and plan['shard_count'] == 4 and len(covered) == 116)
 
     # Content-R7 交付物与内容增长契约
     r7_report_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'CONTENT_R7_REPORT.md')
@@ -1181,9 +1181,9 @@ def main():
     missing_r9_ev = [x for x in req_r9_ev if not os.path.isfile(os.path.join(ev9_dir, x))]
     check('I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM）',
           not missing_r9_ev, missing_r9_ev[:5])
-    check('I17 Content-R9 时 112 套，M5A 后 113 套，M5B 114 套，M5B-R3 新增 version-handoff 后 115 套，四分片不变',
-          len(tests) == 115 and plan['shard_count'] == 4 and len(covered) == 115
-          and 'maintenance-governance' in covered and 'csp-security' in covered and 'version-handoff' in covered)
+    check('I17 Content-R9 时 112 套，M5A 后 113 套，M5B 114 套，M5B-R3 115 套，M5C 新增 publishing-boundary 后 116 套，四分片不变',
+          len(tests) == 116 and plan['shard_count'] == 4 and len(covered) == 116
+          and 'maintenance-governance' in covered and 'csp-security' in covered and 'version-handoff' in covered and 'publishing-boundary' in covered)
 
     # ------------------------------------------------------------ J M5A 交付物与契约
     m5a_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5A_RUNTIME_RELIABILITY_REPORT.md')
@@ -1336,6 +1336,253 @@ def main():
           and len(re.findall(r"\bcheck\('", r3_spec)) == 41
           and 'b65c962ff111f59ec42c7ba28b56e776657d773e' in r3_spec
           and 'archive' in r3_spec)
+
+    # ------------------------------------------------------------ N M5C 发布边界与公开文件治理
+    import pages_publish_artifact as ppa
+    import audit_publishing_boundary as apb
+    import verify_pages_tar as vpt
+
+    m5c_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5C_PUBLISHING_BOUNDARY_REPORT.md')
+    m5c_ev_dir = os.path.join(ROOT, 'docs', 'maintenance', 'm5c-publishing')
+    check('N1 M5C 主报告存在', os.path.isfile(m5c_report_path))
+    if os.path.isfile(m5c_report_path):
+        m5c_report = read('docs/maintenance/M5C_PUBLISHING_BOUNDARY_REPORT.md')
+        m5c_kws = ['GitHub Pages', 'legacy', '来源', '真实 HTTP', '白名单', '默认拒绝', '脱敏',
+                   '分类', '331', '8,394,309', '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2',
+                   '116', '38/38', '591,232', '640,000', '48,768', 'M5C_PR_READY',
+                   'M5C_PRODUCTION_PENDING', 'M5C-R', 'include-hidden-files',
+                   '330', '5b7647d2f0f2236f4dda1cb8087155eb61daa4e1e3126049c989cdb30920778d',
+                   'pages-tar-verification.json', '离线部署验收通过', '生产发布边界尚未生效',
+                   'CI 链接', '已知限制']
+        check('N2 M5C 报告覆盖 Pages 机制/公开范围/审计/白名单/回归/CI/限制与验收标记',
+              all(k in m5c_report for k in m5c_kws), [k for k in m5c_kws if k not in m5c_report])
+
+    m5c_ev_files = ['pages-settings.json', 'live-pages-http-probe.json', 'live-exposure-summary.json',
+                    'tracked-files-classification.csv', 'sensitive-scan.json', 'artifact-manifest.json',
+                    'artifact-determinism.json', 'publishing-boundary-test.log', 'static-checks.log',
+                    'sitemap-order-idempotency.log', 'static-posts-seo.log', 'full-regression-summary.json',
+                    'content-audit.json', 'resource-budget.json', 'readme-stats-check.json',
+                    'shard-plan.json', 'csp-security.log', 'runtime-reliability.log',
+                    'version-handoff.log', 'search-compare-m5c.json', 'ci-runs.json',
+                    'pages-tar-verification.json', 'pages-tar-verification.log']
+    missing_m5c_ev = [x for x in m5c_ev_files if not os.path.isfile(os.path.join(m5c_ev_dir, x))]
+    check('N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/回归/分片/日志/CI）',
+          not missing_m5c_ev, missing_m5c_ev[:6])
+
+    policy = read_json('scripts/pages_publish_policy.json')
+    policy_deny_prefixes = set(policy.get('denyPrefixes', []))
+    policy_deny_exact = set(policy.get('denyExact', []))
+    policy_explicit = [x.get('path') for x in policy.get('explicitFiles', []) if isinstance(x, dict)]
+    gen_cfg = policy.get('generatedContent', {})
+    check('N4 发布策略为默认拒绝白名单（根文件/显式运行时/生成器清单；tests/scripts/docs/.github 等拒绝）',
+          policy.get('sitePath') == '/blog/'
+          and set(policy.get('rootFiles', [])) == set(
+              ['.nojekyll', '404.html', 'feed.xml', 'index.html', 'manifest.json',
+               'robots.txt', 'sitemap.xml', 'sw.js'])
+          and all(p in policy_deny_prefixes for p in ('.git/', '.github/', 'tests/', 'scripts/', 'docs/', 'node_modules/'))
+          and all(p in policy_deny_exact for p in ('README.md', 'package.json', 'package-lock.json',
+                                                   'gen_notes_pages.js', 'gen_post_pages.js'))
+          and gen_cfg.get('posts', {}).get('manifest') == 'data/static-post-pages.json'
+          and gen_cfg.get('bodies', {}).get('manifest') == 'data/posts/manifest.json'
+          and gen_cfg.get('notes', {}).get('module') == 'js/note-slugs.js'
+          and len(policy_explicit) == 56
+          and all(not any(p.startswith(pref) for pref in policy_deny_prefixes) for p in policy_explicit),
+          (len(policy_explicit), len(policy.get('rootFiles', []))))
+
+    m5c_manifest = read_json('docs/maintenance/m5c-publishing/artifact-manifest.json')
+    m5c_det = read_json('docs/maintenance/m5c-publishing/artifact-determinism.json')
+    rec_sum = m5c_manifest.get('summary', {})
+    rec_files = m5c_manifest.get('files', [])
+    rec_paths = set(f.get('path') for f in rec_files)
+    closure = m5c_manifest.get('closure', {})
+    det_ok = (m5c_det.get('ok') is True and m5c_det.get('fileCount') == rec_sum.get('fileCount')
+              and m5c_det.get('totalBytes') == rec_sum.get('totalBytes')
+              and m5c_det.get('treeDigest') == rec_sum.get('treeDigest'))
+    check('N5 构建产物清单为 331 文件 / 8,394,309 B / 固定 treeDigest 且双次构建可复现',
+          rec_sum.get('fileCount') == 331 and rec_sum.get('totalBytes') == 8394309
+          and rec_sum.get('treeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2'
+          and det_ok and len(rec_files) == 331
+          and not any(p.startswith(('.git/', '.github/', 'tests/', 'scripts/', 'docs/', 'node_modules/'))
+                      for p in rec_paths)
+          and not (rec_paths & {'README.md', 'package.json', 'package-lock.json',
+                                'gen_notes_pages.js', 'gen_post_pages.js', 'data/static-post-pages.json',
+                                'data/posts/manifest.json'})
+          and m5c_manifest.get('policySha256') == ppa._sha256_file(os.path.join(SCRIPTS, 'pages_publish_policy.json'))
+          and closure.get('missingReferences') == 0
+          and closure.get('htmlPages') == 143 and closure.get('sitemapUrls') == 143
+          and closure.get('feedInternalLinks') == 127
+          and closure.get('versionContract') == {'appVersion': '2026-12-22-1',
+                                                 'cacheVersion': '2026-12-22-1', 'consistent': True}
+          and closure.get('firstScreenJs', {}).get('bytes') == 591232
+          and closure.get('firstScreenJs', {}).get('budgetBytes') == 640000
+          and closure.get('firstScreenJs', {}).get('headroomBytes') == 48768
+          and m5c_manifest.get('categories', {}).get('static-post-page', {}).get('count') == 126
+          and m5c_manifest.get('categories', {}).get('post-body', {}).get('count') == 126
+          and m5c_manifest.get('categories', {}).get('static-note-page', {}).get('count') == 14)
+
+    m5c_audit_ev = read_json('docs/maintenance/m5c-publishing/sensitive-scan.json')
+    m5c_sum = m5c_audit_ev.get('summary', {})
+    m5c_gate = m5c_audit_ev.get('gate', {})
+    m5c_art_scan = m5c_audit_ev.get('artifactScan', {})
+    with open(os.path.join(m5c_ev_dir, 'tracked-files-classification.csv'), encoding='utf-8', newline='') as f:
+        m5c_rows = list(csv.DictReader(f))
+    m5c_audit_ok = (
+        m5c_gate.get('ok') is True and m5c_sum.get('secretRuleOccurrences') == 0
+        and m5c_gate.get('artifactBlockers') == 0
+        and m5c_sum.get('localPathInProposedArtifactOccurrences') == 0
+        and m5c_sum.get('categoryFiles', {}).get('1') == 0
+        and m5c_sum.get('categoryFiles', {}).get('2') == 0
+        and m5c_sum.get('categoryFiles', {}).get('3', 0) > 0
+        and m5c_sum.get('categoryFiles', {}).get('4', 0) > 0
+        and m5c_sum.get('categoryFiles', {}).get('5', 0) >= 3
+        and m5c_art_scan.get('ok') is True and m5c_art_scan.get('fileCount') == 331
+        and m5c_art_scan.get('treeDigest') == rec_sum.get('treeDigest')
+        and not m5c_art_scan.get('unexpectedFiles') and not m5c_art_scan.get('missingFiles')
+        and all(w.get('kind') == 'network' for w in m5c_art_scan.get('warnings', []))
+        and len(m5c_rows) == m5c_sum.get('trackedFiles')
+        and all(r.get('classification') in ('none', '3', '4', '5') for r in m5c_rows))
+    check('N6 脱敏审计 0 真实凭据、分类 1/2 为空、产物 0 阻断/0 未知/0 缺失且 CSV 覆盖全部跟踪文件',
+          m5c_audit_ok,
+          (m5c_sum.get('trackedFiles'), m5c_sum.get('categoryFiles'),
+           m5c_sum.get('secretRuleOccurrences'), m5c_art_scan.get('blockers')))
+
+    m5c_tmp = tempfile.mkdtemp(prefix='m5c-test68-artifact-')
+    try:
+        m5c_site = os.path.join(m5c_tmp, 'site')
+        fresh_manifest = ppa.build_artifact(ROOT, m5c_site)
+        fresh_scan = apb.scan_artifact(m5c_site, ROOT)
+        live_scan, _live_allowed = apb.scan_tracked(ROOT)
+        reproduces = (fresh_manifest.get('summary') == rec_sum
+                      and fresh_manifest.get('files') == rec_files
+                      and fresh_manifest.get('closure') == closure
+                      and fresh_manifest.get('categories') == m5c_manifest.get('categories')
+                      and fresh_manifest.get('generatedContent') == m5c_manifest.get('generatedContent'))
+        check('N7 当前工作树现场重算产物清单/哈希与交付清单逐项一致，现场扫描 0 凭据/0 阻断',
+              reproduces and fresh_scan.get('ok') is True
+              and fresh_scan.get('fileCount') == 331
+              and fresh_scan.get('treeDigest') == rec_sum.get('treeDigest')
+              and not fresh_scan.get('blockers')
+              and live_scan.get('summary', {}).get('secretRuleOccurrences') == 0
+              and live_scan.get('summary', {}).get('categoryFiles', {}).get('1') == 0
+              and live_scan.get('summary', {}).get('categoryFiles', {}).get('2') == 0,
+              (fresh_manifest.get('summary', {}).get('treeDigest'),
+               live_scan.get('summary', {}).get('secretRuleOccurrences')))
+    finally:
+        shutil.rmtree(m5c_tmp, ignore_errors=True)
+
+    deploy_wf = read('.github/workflows/pages-artifact-deploy.yml')
+    gate_wf = read('.github/workflows/content-gate.yml')
+    pb_spec = read('tests/browser/publishing-boundary.spec.js')
+    deploy_inspect = vpt.inspect_workflow(os.path.join(ROOT, '.github', 'workflows', 'pages-artifact-deploy.yml'))
+    deploy_step = deploy_inspect.get('uploadPagesArtifactStep', {})
+    check('N8 独立部署工作流仅手动触发且默认 deploy=false、进 github-pages 保护不扩大；upload-pages-artifact@v5 步骤显式 include-hidden-files: true；content-gate 接入构建/审计门禁',
+          deploy_inspect.get('ok') is True
+          and deploy_inspect.get('manualDispatchOnly') is True
+          and deploy_inspect.get('deployDefaultFalse') is True
+          and deploy_inspect.get('deployRequiresExplicitTrue') is True
+          and deploy_inspect.get('githubPagesEnvironmentPreserved') is True
+          and deploy_inspect.get('topLevelPermissionsEmpty') is True
+          and deploy_inspect.get('buildJobPermissionsUnchanged') is True
+          and deploy_inspect.get('deployJobPermissionsUnchanged') is True
+          and deploy_step.get('found') is True and deploy_step.get('inDeployJob') is True
+          and deploy_step.get('path') == '_site' and deploy_step.get('includeHiddenFiles') is True
+          and 'workflow_dispatch:' in deploy_wf
+          and not re.search(r'^\s*(push|pull_request|schedule):', deploy_wf, re.M)
+          and "default: 'false'" in deploy_wf
+          and "inputs.deploy == 'true'" in deploy_wf
+          and 'environment:' in deploy_wf and 'github-pages' in deploy_wf
+          and 'actions/upload-pages-artifact@v5' in deploy_wf
+          and 'actions/deploy-pages@v5' in deploy_wf
+          and 'pages_publish_artifact.py' in gate_wf
+          and 'audit_publishing_boundary.py --root . --ci' in gate_wf
+          and 'pages_publish_artifact.py' in deploy_wf
+          and 'audit_publishing_boundary.py --root . --ci' in deploy_wf
+          and '--check' in deploy_wf)
+    check('N9 publishing-boundary 正式注册为第 116 套且真实浏览器专项 38 项覆盖 P1-P8（含最终 Pages tar 打包/解包与未知隐藏文件）',
+          'publishing-boundary' in names and 'publishing-boundary' in rt.GROUPS.get('browser', [])
+          and len(re.findall(r"\bcheck\('", pb_spec)) == 38
+          and all(('P%d.' % i) in pb_spec for i in range(1, 9))
+          and 'b65c962ff111f59ec42c7ba28b56e776657d773e' in pb_spec
+          and 'verify_pages_tar.py' in pb_spec
+          and os.path.isfile(os.path.join(SCRIPTS, 'verify_pages_tar.py'))
+          and os.path.isfile(os.path.join(ROOT, 'tests', 'browser', 'helpers', 'artifact-server.js')))
+
+    m5c_summary_path = os.path.join(m5c_ev_dir, 'full-regression-summary.json')
+    if os.path.isfile(m5c_summary_path):
+        m5c_summ = read_json('docs/maintenance/m5c-publishing/full-regression-summary.json')
+        check('N10 M5C-R 全量回归摘要记录 116 套/四分片/38 项新专项/最终 Pages tar 验证/静态检查/CI 记录',
+              m5c_summ.get('registrySuites') == 116
+              and m5c_summ.get('shardCount') == 4
+              and m5c_summ.get('newSuite', {}).get('name') == 'publishing-boundary'
+              and m5c_summ.get('newSuite', {}).get('checks') == 38
+              and m5c_summ.get('newSuite', {}).get('passed') == 38
+              and len(m5c_summ.get('localShards', [])) == 4
+              and m5c_summ.get('pagesTarVerification', {}).get('ok') is True
+              and m5c_summ.get('pagesTarVerification', {}).get('fileCount') == 331
+              and m5c_summ.get('pagesTarVerification', {}).get('totalBytes') == 8394309
+              and m5c_summ.get('pagesTarVerification', {}).get('treeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2'
+              and 'ci' in m5c_summ
+              and m5c_summ.get('phase') == 'M5C-R')
+    else:
+        check('N10 M5C-R 全量回归摘要记录 116 套/四分片/38 项新专项/最终 Pages tar 验证/静态检查/CI 记录', False)
+    readme = read('README.md')
+    tm = read('docs/maintenance/M4C_TEST_MATRIX.csv')
+    gm = read('docs/maintenance/M4C_GOVERNANCE_MATRIX.csv')
+    check('N11 README/测试矩阵/治理矩阵已登记 M5C/M5C-R（116 套、publishing-boundary、38 项含 P8、G19-G21 含最终 Pages tar，预算未放宽）',
+          '116 套' in readme and 'publishing-boundary' in readme
+          and 'publishing-boundary,browser' in tm
+          and '38 项断言' in tm and 'P8' in tm and '最终 Pages tar' in tm
+          and 'G19' in gm and 'G20' in gm and 'G21' in gm
+          and 'verify_pages_tar.py' in gm and 'pages-tar-verification.json' in gm
+          and st['budget']['firstScreenJsBudgetBytes'] == 640000)
+
+    m5c_tar_ev = read_json('docs/maintenance/m5c-publishing/pages-tar-verification.json')
+    tar_ev_neg = m5c_tar_ev.get('negativeCase', {})
+    tar_ev_pos = m5c_tar_ev.get('positiveCase', {})
+    tar_ev_unknown = m5c_tar_ev.get('unknownHiddenFileCase', {})
+    tar_ev_wf = m5c_tar_ev.get('workflow', {})
+    check('N12 M5C-R 最终 Pages tar 证据：官方 v5 tar 负例 330/仅缺 .nojekyll，正例 331/8,394,309 B/固定 treeDigest，逐文件哈希、.nojekyll 空内容与未知隐藏文件默认拒绝全部一致；workflow 显式保留隐藏文件',
+          m5c_tar_ev.get('ok') is True and not m5c_tar_ev.get('errors')
+          and tar_ev_wf.get('ok') is True
+          and tar_ev_wf.get('manualDispatchOnly') is True
+          and tar_ev_wf.get('deployDefaultFalse') is True
+          and tar_ev_wf.get('deployRequiresExplicitTrue') is True
+          and tar_ev_wf.get('uploadPagesArtifactStep', {}).get('includeHiddenFiles') is True
+          and tar_ev_wf.get('uploadPagesArtifactStep', {}).get('inDeployJob') is True
+          and tar_ev_neg.get('includeHiddenFiles') is False
+          and tar_ev_neg.get('reproducesHiddenFileOmission') is True
+          and tar_ev_neg.get('fileCount') == 330
+          and tar_ev_neg.get('totalBytes') == 8394309
+          and tar_ev_neg.get('treeDigest') == '5b7647d2f0f2236f4dda1cb8087155eb61daa4e1e3126049c989cdb30920778d'
+          and tar_ev_neg.get('missingPaths') == ['.nojekyll']
+          and tar_ev_neg.get('nojekyll', {}).get('present') is False
+          and tar_ev_pos.get('includeHiddenFiles') is True
+          and tar_ev_pos.get('fileCount') == 331
+          and tar_ev_pos.get('totalBytes') == 8394309
+          and tar_ev_pos.get('treeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2'
+          and tar_ev_pos.get('matchesManifest') is True
+          and tar_ev_pos.get('expectedExactMatch') is True
+          and len(tar_ev_pos.get('files', [])) == 331
+          and all(re.match(r'^[0-9a-f]{64}$', f.get('sha256', '')) for f in tar_ev_pos.get('files', []))
+          and tar_ev_pos.get('nojekyll', {}).get('present') is True
+          and tar_ev_pos.get('nojekyll', {}).get('size') == 0
+          and tar_ev_pos.get('nojekyll', {}).get('sha256') == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+          and tar_ev_pos.get('nojekyll', {}).get('contentBase64') == ''
+          and tar_ev_pos.get('nojekyll', {}).get('contentText') == ''
+          and tar_ev_pos.get('hiddenFiles') == ['.nojekyll']
+          and tar_ev_pos.get('hiddenTarEntries') == ['.nojekyll']
+          and not tar_ev_pos.get('excludedPathsPresent')
+          and not tar_ev_pos.get('forbiddenTarEntries')
+          and not tar_ev_pos.get('symlinks')
+          and not tar_ev_pos.get('specialFiles')
+          and tar_ev_unknown.get('builderExcludesUnknownHidden') is True
+          and tar_ev_unknown.get('tarExcludesUnknownHidden') is True
+          and tar_ev_unknown.get('builderFileCount') == 331
+          and tar_ev_unknown.get('tarFileCount') == 331
+          and tar_ev_unknown.get('tarTotalBytes') == 8394309
+          and tar_ev_unknown.get('tarTreeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2',
+          (m5c_tar_ev.get('ok'), tar_ev_pos.get('fileCount'), tar_ev_pos.get('treeDigest'),
+           tar_ev_unknown.get('tarExcludesUnknownHidden')))
 
     print('')
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))
