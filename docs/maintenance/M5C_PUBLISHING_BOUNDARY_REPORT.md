@@ -260,7 +260,16 @@ PW_EXECUTABLE=/usr/local/bin/chromium node tests/browser/publishing-boundary.spe
 ### 9.1 M5C-R 最终 Pages tar 修复验证
 
 - 仓库/分支：`EricZhao666/blog`，`maintenance/m5c-pages-publishing-boundary`，沿用现有 PR #76（不创建新 PR，不自动合并，不推 `main`）。
-- M5C-R 代码/测试/工作流/证据/报告提交的真实远程 CI 记录与最终 HEAD 记录在完成推送后写入本节与 `docs/maintenance/m5c-publishing/ci-runs.json`；状态始终保持 **`M5C_PR_READY`**（代码与离线部署验收通过）与 **`M5C_PRODUCTION_PENDING`**（正式生产 Pages 尚未切换，生产发布边界尚未生效）区分。
+- M5C-R 代码/测试/工作流/证据/报告提交：`951aa860637ac63ad27b768060e34ac138c0873e`（最小工作流修复、`scripts/verify_pages_tar.py`、P8 正负例与未知隐藏文件回归、治理契约、报告与证据）。
+- 该提交真实远程 CI（同一 SHA）：
+
+| 门禁 | 状态 | 运行 ID / CI 链接 |
+| --- | --- | --- |
+| Push tests | SUCCESS | https://github.com/EricZhao666/blog/actions/runs/51239890410 |
+| PR tests | SUCCESS | https://github.com/EricZhao666/blog/actions/runs/51239897233 |
+| Content-gate | SUCCESS | https://github.com/EricZhao666/blog/actions/runs/51239897208 |
+
+证据：`docs/maintenance/m5c-publishing/ci-runs.json`。说明：M5C-R 提交 `951aa86` 的 Push tests（四分片 4/4 含 shard 0、汇总 job 均 success）、PR tests（四分片 4/4 含 shard 0、汇总 job 均 success）与 Content-gate 均 SUCCESS。后续仅补写本节与 `ci-runs.json` CI 记录的文档提交不改变代码、测试、预算或产物，最终分支 HEAD 状态以 PR #76 Checks 页面为准。状态始终保持 **`M5C_PR_READY`**（代码与离线部署验收通过）与 **`M5C_PRODUCTION_PENDING`**（正式生产 Pages 尚未切换，生产发布边界尚未生效）区分。
 
 ## 10. 文件变更
 

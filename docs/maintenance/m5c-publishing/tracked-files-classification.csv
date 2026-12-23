@@ -427,7 +427,7 @@ docs/maintenance/M5B_FRONTEND_SECURITY_REPORT.md,28130,False,False,,0,none,,excl
 docs/maintenance/M5B_R2_SITEMAP_FIX_REPORT.md,14216,False,False,,0,none,,excluded_by_whitelist_default_deny
 docs/maintenance/M5B_R3_VERSION_HANDOFF_REPORT.md,7597,False,False,,0,none,,excluded_by_whitelist_default_deny
 docs/maintenance/M5B_TEST_MATRIX.csv,6364,False,False,,0,none,,excluded_by_whitelist_default_deny
-docs/maintenance/M5C_PUBLISHING_BOUNDARY_REPORT.md,37051,False,False,local_host;windows_user_or_project_path,2,4,historical_evidence_keep_in_repo_do_not_publish,historical_report_or_evidence_allowed_in_repo_not_publish;historical_report_or_evidence_local_path_allowed_in_repo_only
+docs/maintenance/M5C_PUBLISHING_BOUNDARY_REPORT.md,37905,False,False,local_host;windows_user_or_project_path,2,4,historical_evidence_keep_in_repo_do_not_publish,historical_report_or_evidence_allowed_in_repo_not_publish;historical_report_or_evidence_local_path_allowed_in_repo_only
 docs/maintenance/MAINTENANCE_GUIDE.md,64123,False,False,,0,none,,excluded_by_whitelist_default_deny
 docs/maintenance/m3a-tech-navigation/evidence/after-dark-1280.png,158361,True,False,,0,none,,binary_asset_excluded_by_whitelist
 docs/maintenance/m3a-tech-navigation/evidence/after-hub-1280.png,156834,True,False,,0,none,,binary_asset_excluded_by_whitelist
@@ -920,7 +920,7 @@ docs/maintenance/m5b-security/sw-upgrade.log,5701,False,False,,0,none,,excluded_
 docs/maintenance/m5b-security/wikilink-version-consistency.log,5961,False,False,,0,none,,excluded_by_whitelist_default_deny
 docs/maintenance/m5c-publishing/artifact-determinism.json,2207,False,False,,0,none,,excluded_by_whitelist_default_deny
 docs/maintenance/m5c-publishing/artifact-manifest.json,72153,False,False,,0,none,,excluded_by_whitelist_default_deny
-docs/maintenance/m5c-publishing/ci-runs.json,1345,False,False,,0,none,,excluded_by_whitelist_default_deny
+docs/maintenance/m5c-publishing/ci-runs.json,2193,False,False,,0,none,,excluded_by_whitelist_default_deny
 docs/maintenance/m5c-publishing/content-audit.json,36425,False,False,posix_home_path,1,4,historical_evidence_keep_in_repo_do_not_publish,historical_report_or_evidence_local_path_allowed_in_repo_only
 docs/maintenance/m5c-publishing/csp-security.log,10479,False,False,local_host,13,4,historical_evidence_keep_in_repo_do_not_publish,historical_report_or_evidence_allowed_in_repo_not_publish
 docs/maintenance/m5c-publishing/full-regression-summary.json,4893,False,False,,0,none,,excluded_by_whitelist_default_deny
