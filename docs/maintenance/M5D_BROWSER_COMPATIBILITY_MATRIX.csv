@@ -1,0 +1,26 @@
+ID,Category,Scenario,Suite,Chromium_156,Firefox_157,WebKit_27_2,Notes
+CAP-01,Capability,ServiceWorker / CacheStorage / IndexedDB / localStorage / BroadcastChannel / WebCrypto / Dialog / Observers / backdrop-filter,cross-browser-m5d.spec.js,PASS,PASS,PASS,三大引擎全部原生支持；WebKit 为 Playwright 27.2（不等同于真机 iOS/macOS Safari）
+A-01,A.核心页面与导航,白名单产物 /blog/ 首页加载 126 篇文章与首屏渲染,cross-browser-m5d.spec.js,PASS,PASS,PASS,基于 pages_publish_artifact.py 现建 331 文件产物提供服务
+A-02,A.核心页面与导航,SPA 路由（文章/图谱/课程/知识中心/搜索）与前进/后退/刷新/深链接,cross-browser.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,三大引擎路由跳转与历史栈恢复一致
+A-03,A.核心页面与导航,非法 SPA 路由与不存在文章 ID 优雅降级不崩溃,cross-browser-m5d.spec.js,PASS,PASS,PASS,无未捕获异常与白屏
+A-04,A.核心页面与导航,静态文章页（含 canonical）与静态笔记索引页渲染,cross-browser-m5d.spec.js,PASS,PASS,PASS,HTTP 200 且正文与 canonical 完整
+B-01,B.搜索与知识管理,搜索输入、结果排序与页面跳转,cross-browser.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,搜索 VLA 返回排序结果且可直达详情
+B-02,B.搜索与知识管理,知识图谱渲染、缩放与局部视图恢复,cross-browser.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,573 节点图谱 SVG viewBox 与交互正常
+B-03,B.搜索与知识管理,学习路线、收藏、学习进度与本地持久化,cross-browser.spec.js,PASS,PASS,PASS,localStorage / IndexedDB 刷新后保持一致
+B-04,B.搜索与知识管理,跨标签页 BroadcastChannel 与 storage 事件同步,cross-browser-m5d.spec.js,PASS,PASS,PASS,双标签页实时收到广播与存储变更事件
+C-01,C.编辑器,首页不预加载 editor.js、进入 #/editor 按需延迟加载,cross-browser-m5d.spec.js,PASS,PASS,PASS,首屏 JS 保持 594290 B <= 640000 B
+C-02,C.编辑器,Markdown 渲染与未保存草稿自动恢复,cross-browser.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,刷新与新建标签页均可恢复草稿
+C-03,C.编辑器,DOMPurify 阻断 XSS 与 javascript: 协议及安全外链 rel=noopener noreferrer,cross-browser-m5d.spec.js,PASS,PASS,PASS,严格过滤 script/onerror/javascript: 且保留安全外链属性
+D-01,D.安全与运行可靠性,严格 CSP 策略执行并真实阻断内联脚本与非法外链,cross-browser-m5d.spec.js,PASS,PASS,PASS,三引擎 inlineBlocked=true 且无策略降级
+D-02,D.安全与运行可靠性,Service Worker 首次安装、激活与接管 /blog/ scope,cross-browser-offline.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,CACHE_VERSION=2026-12-23-1
+D-03,D.安全与运行可靠性,离线访问已缓存首页与已访问 SPA 深链,cross-browser-offline.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,注：Playwright Firefox context.setOffline 对 127.0.0.1 触发 NS_ERROR_OFFLINE；改用本地服务器断网模拟真实走通 SW 缓存回退
+D-04,D.安全与运行可靠性,双版本交接、旧页面隔离、首次手动刷新与无强制刷新/无草稿丢失,cross-browser-m5d.spec.js,PASS,PASS,PASS,旧页保持活跃且未保存草稿在版本更新提示与首刷后完整保留
+D-05,D.安全与运行可靠性,网络失败与异常响应恢复,cross-browser-offline.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,断网恢复后页面与数据请求恢复正常
+E-01,E.发布产物与外部降级,M5C 白名单产物 /blog/ 子路径、feed.xml、sitemap.xml、404.html,cross-browser-m5d.spec.js,PASS,PASS,PASS,白名单 331 文件全部可达且格式完整
+E-02,E.发布产物与外部降级,非运行时路径（tests/scripts/docs/README/package.json）严格 404,cross-browser-m5d.spec.js,PASS,PASS,PASS,默认拒绝边界在三引擎下一致生效
+E-03,E.发布产物与外部降级,Giscus 容器加载与外部服务阻断时优雅降级不阻塞正文,cross-browser-m5d.spec.js,PASS,PASS,PASS,拦截 giscus.app 请求后正文阅读与页面交互零报错
+F-01,F.响应式布局,桌面视口（1280x800）与移动视口（390x844）关键页面无异常横向溢出,cross-browser.spec.js + cross-browser-m5d.spec.js,PASS,PASS,PASS,首页/文章/图谱/知识中心/编辑器均满足 scrollWidth <= clientWidth + 2
+LEG-01,既有跨浏览器基础套件,tests/browser/cross-browser.spec.js 全量（77 项断言；1 项真机 OS IME 预期跳过）,cross-browser.spec.js,PASS (77/77),PASS (77/77),PASS (77/77),本地耗时：Chromium 21.5s / Firefox 26.9s / WebKit 25.0s
+LEG-02,既有跨浏览器离线套件,tests/browser/cross-browser-offline.spec.js 全量（30 项断言）,cross-browser-offline.spec.js,PASS (30/30),PASS (30/30),PASS (30/30),本地耗时：Chromium 25.3s / Firefox 36.2s / WebKit 25.8s
+NEW-01,M5D 新增核心专项套件,tests/browser/cross-browser-m5d.spec.js 全量（33 项断言）,cross-browser-m5d.spec.js,PASS (33/33),PASS (33/33),PASS (33/33),本地耗时：Chromium 17.3s / Firefox 21.9s / WebKit 17.8s
+GOV-01,工程治理收尾,内容自然增长隔离演练（331 -> 333 文件）与篡改注入阻断验证,tmp_content_growth_drill + verify_pages_tar.py + test68,PASS,N/A,N/A,移除 G5E 固定文件数等值硬编码后增长演练与篡改阻断均通过；test68 181/181 PASS；publishing-boundary 38/38 PASS

@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-24T05:37:41.837744+00:00",
+  "baseline": {
+    "fileCount": 331,
+    "totalBytes": 8401545,
+    "treeDigest": "64f5bca01bc6bb2294d02db4baac9ff6ecd035052ddc0f7fa35b4c8046eb8bb6"
+  },
+  "grown": {
+    "reproducibleOk": true,
+    "fileCount": 333,
+    "totalBytes": 8407929,
+    "treeDigest": "b7e12348f19c1fdf570d3a01a3efbb994863767196092761aeed101af0569ea5",
+    "digestChangedAsExpected": true,
+    "deltaFiles": 2,
+    "htmlPages": 144,
+    "sitemapUrls": 144,
+    "missingReferences": 0,
+    "tarVerifyOk": true
+  },
+  "tamperNegativeTest": {
+    "blockedAsExpected": true,
+    "errors": [
+      "downloaded-artifact-dir paths mismatch manifest: missing=[] unexpected=['UNAUTHORIZED_DRILL.txt']",
+      "downloaded-artifact-dir file hashes/sizes mismatch manifest: count=0",
+      "downloaded-artifact-dir fileCount 334 != manifest 333"
+    ]
+  },
+  "ok": true
+}
