@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-24T02:13:26.058Z",
+  "site": "https://ericzhao666.github.io/blog",
+  "ok": true,
+  "errors503": [],
+  "pageErrors": [],
+  "checks": {
+    "homepage": {
+      "status": 200,
+      "ok": true,
+      "title": "Eric's Notebook",
+      "cspPresent": true,
+      "cspContent": "default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'",
+      "swRegistered": true,
+      "swActive": true,
+      "caches": [
+        "blog-2026-12-23-1",
+        "blog-rt-2026-12-23-1"
+      ],
+      "postCards": 126,
+      "cspViolations": []
+    },
+    "swControl": {
+      "ok": true,
+      "hasController": true,
+      "controllerUrl": "https://ericzhao666.github.io/blog/sw.js",
+      "caches": [
+        "blog-2026-12-23-1",
+        "blog-rt-2026-12-23-1"
+      ]
+    },
+    "search": {
+      "ok": true,
+      "query": "RAG",
+      "visibleItems": 3
+    },
+    "knowledge": {
+      "ok": true,
+      "hash": "#/knowledge",
+      "bodyLen": 610,
+      "svgOrCanvas": 2,
+      "cspViolations": 0
+    },
+    "graph": {
+      "ok": true,
+      "hash": "#/graph",
+      "bodyLen": 398,
+      "svgOrCanvas": 3,
+      "cspViolations": 0
+    },
+    "courses": {
+      "ok": true,
+      "hash": "#/courses",
+      "bodyLen": 1947,
+      "svgOrCanvas": 3,
+      "cspViolations": 0
+    },
+    "lab": {
+      "ok": true,
+      "hash": "#/lab",
+      "bodyLen": 807,
+      "svgOrCanvas": 2,
+      "cspViolations": 0
+    },
+    "notesSpa": {
+      "ok": true,
+      "hash": "#/notes",
+      "bodyLen": 156,
+      "svgOrCanvas": 2,
+      "cspViolations": 0
+    },
+    "editorDraftRecovery": {
+      "ok": true,
+      "restoredHasMarker": true
+    },
+    "offlineHomepage": {
+      "ok": true,
+      "bodyLen": 2254
+    },
+    "staticPost": {
+      "status": 200,
+      "ok": true,
+      "title": "VLA模型入门：从RT-1到OpenVLA · Eric's Notebook",
+      "h1": "VLA模型入门：从RT-1到OpenVLA",
+      "bodyLen": 3706,
+      "canonical": "https://ericzhao666.github.io/blog/posts/vla-model-intro.html",
+      "cspPresent": true,
+      "hasGiscusHook": true,
+      "cspViolations": []
+    },
+    "staticPostSecond": {
+      "status": 200,
+      "ok": true,
+      "bodyLen": 2084
+    },
+    "spaPostRoute": {
+      "ok": true,
+      "bodyLen": 4652
+    },
+    "staticNotesIndex": {
+      "status": 200,
+      "ok": true,
+      "bodyLen": 548
+    },
+    "rss": {
+      "status": 200,
+      "size": 53997,
+      "ok": true
+    },
+    "sitemap": {
+      "status": 200,
+      "urlCount": 143,
+      "ok": true
+    }
+  }
+}
