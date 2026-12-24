@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-24T02:11:52.356Z",
+  "preMigration": {
+    "readyAt": "2026-12-24T02:08:02.216Z",
+    "preHomeState": {
+      "url": "https://ericzhao666.github.io/blog/",
+      "hasController": true,
+      "controllerScript": "https://ericzhao666.github.io/blog/sw.js",
+      "scope": "https://ericzhao666.github.io/blog/",
+      "caches": [
+        "blog-2026-12-23-1",
+        "blog-rt-2026-12-23-1"
+      ],
+      "appVersion": null,
+      "postCardCount": 126
+    },
+    "editorDraftSaved": true,
+    "marker": "M5C_P_CONTINUITY_MARKER_20261224"
+  },
+  "postMigrationBeforeManualReload": {
+    "home": {
+      "tokenIntact": true,
+      "url": "https://ericzhao666.github.io/blog/",
+      "hasController": true
+    },
+    "editor": {
+      "tokenIntact": true,
+      "titleIntact": true,
+      "contentHasMarker": true,
+      "localStorageHasMarker": true
+    },
+    "forcedReloadDetected": false,
+    "unexpectedNavsBeforeReload": [],
+    "errors503BeforeReload": []
+  },
+  "postMigrationAfterManualReload": {
+    "editor": {
+      "titleRestored": true,
+      "contentRestored": true,
+      "localStorageIntact": true
+    },
+    "home": {
+      "url": "https://ericzhao666.github.io/blog/",
+      "title": "Eric's Notebook",
+      "hasController": true,
+      "caches": [
+        "blog-2026-12-23-1",
+        "blog-rt-2026-12-23-1"
+      ],
+      "bodyTextLen": 2382,
+      "postCardCount": 126
+    },
+    "staticPost": {
+      "status": 404,
+      "title": "Eric's Notebook",
+      "h1": "文章",
+      "bodyLen": 2242
+    },
+    "total503Errors": 0,
+    "errors503": [],
+    "pageErrors": []
+  },
+  "ok": false
+}
