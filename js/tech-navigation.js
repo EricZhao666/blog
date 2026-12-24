@@ -66,7 +66,7 @@
       positioning: '把算法变成可运行系统：ROS 2 通信与执行、URDF/TF2、MoveIt 2、ros2_control、仿真引擎、Nav2、实时部署、测试与故障恢复。',
       prereq: ['R4 或等价的运动规划基础', 'Linux 与 C++/Python', '计算机网络基础'],
       outcomes: ['设计 ROS 2 通信、执行器与生命周期边界', '用 MoveIt 2 与 ros2_control 串起规划执行链路', '为实时部署建立延迟、抖动与故障恢复预算'],
-      nextReason: 'R7 把闭环优化推进到过程辨识、约束控制、安全监督与逐件质量闭环。'
+      nextReason: 'R6 把运动控制与 ROS 2 软件体系放进真实产线的工作站、PLC、视觉、质量与调度闭环。'
     },
     {
       slug: 'industrial',
@@ -809,12 +809,20 @@
       '</nav>';
   }
 
+  function coreRange(model) {
+    const list = (model && Array.isArray(model.core) && model.core.length) ? model.core : CORE_SERIES;
+    if (!list.length) return '';
+    if (list.length === 1) return list[0].code;
+    return list[0].code + '–' + list[list.length - 1].code;
+  }
+
   function hubHeader(model) {
     const s = model.stats;
+    const range = coreRange(model);
     return '<header class="tn-head">' +
       '<p class="tn-kicker">TECH KNOWLEDGE NAVIGATION</p>' +
       '<h1 class="page-title">技术导航</h1>' +
-      '<p class="page-desc">按技术体系而不是发布时间组织机器人内容：八个核心系列、三条学习路线，以及每个系列的论文与综合案例入口。</p>' +
+      '<p class="page-desc">按技术体系而不是发布时间组织机器人与工业自动化内容：' + esc(s.coreSeries) + ' 个核心系列' + (range ? '（' + esc(range) + '）' : '') + '、' + esc(s.routes) + ' 条学习路线，以及每个系列的论文与综合案例入口。</p>' +
       '<div class="tn-summary" aria-label="技术导航概览">' +
         '<span><strong>' + esc(s.coreSeries) + '</strong> 个核心技术系列</span>' +
         '<span><strong>' + esc(s.coreArticles) + '</strong> 篇系列文章</span>' +
@@ -899,13 +907,14 @@
   }
 
   function renderHub(model, tab) {
+    const range = coreRange(model);
     const body = tab === 'routes'
       ? '<section class="tn-section" aria-labelledby="tnRoutesTitle">' +
-          '<div class="tn-section-head"><h2 id="tnRoutesTitle">三条系统化学习路线</h2><p>路线是策展顺序，不替代系列；每条路线都标注阶段目标、先修知识、核心文章、案例与后续延伸。</p></div>' +
+          '<div class="tn-section-head"><h2 id="tnRoutesTitle">' + esc(model.routes.length) + ' 条系统化学习路线</h2><p>路线是策展顺序，不替代系列；每条路线都标注阶段目标、先修知识、核心文章、案例与后续延伸。</p></div>' +
           '<div class="tn-route-grid">' + model.routes.map(routeCard).join('') + '</div>' +
         '</section>'
       : '<section class="tn-section" aria-labelledby="tnCoreTitle">' +
-          '<div class="tn-section-head"><h2 id="tnCoreTitle">八个核心技术系列（R1–R8）</h2><p>从体系全景到工业落地。每个系列都可直接进入技术全景、按序文章、对应论文与综合案例。</p></div>' +
+          '<div class="tn-section-head"><h2 id="tnCoreTitle">' + esc(model.core.length) + ' 个核心技术系列' + (range ? '（' + esc(range) + '）' : '') + '</h2><p>从体系全景到工业落地。每个系列都可直接进入技术全景、按序文章、对应论文与综合案例。</p></div>' +
           '<div class="tn-series-grid">' + model.core.map(seriesCard).join('') + '</div>' +
           (model.extras.length ? '<details class="tn-extra"><summary>其他技术系列（' + model.extras.length + '）</summary><div class="tn-extra-list">' + model.extras.map(extraCard).join('') + '</div></details>' : '') +
         '</section>';
@@ -1009,7 +1018,7 @@
           }).join('') + '</div></section>'
       : '';
     const relations = sib
-      ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">与前后系列的真实关联</h2><p>顺序来自 R1–R8 体系；互链数量来自正文显式链接索引，不是按编号推断。</p></div>' +
+      ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">与前后系列的真实关联</h2><p>顺序来自 ' + esc(coreRange(model)) + ' 体系；互链数量来自正文显式链接索引，不是按编号推断。</p></div>' +
           '<div class="tn-rel-grid">' + relationCard(s.prev, '前置系列', s) + relationCard(s.next, '后续系列', s) + '</div></section>'
       : (s.relatedSlugs.length ? '<section class="tn-section" aria-labelledby="tnRelTitle"><div class="tn-section-head"><h2 id="tnRelTitle">关联系列</h2><p>补充系列与核心技术系列的真实交叉。</p></div><div class="tn-rel-grid">' +
           s.relatedSlugs.map(function (slug) { const rel = model.bySlug[slug]; return rel ? '<div class="tn-rel-card"><span class="tn-rel-dir">关联</span><h3><a href="' + esc(seriesHref(rel.slug)) + '">' + esc(rel.name) + '</a></h3><p>' + esc(rel.positioning) + '</p></div>' : ''; }).join('') +
@@ -1152,7 +1161,13 @@
       return { html: renderNotFound(parsed), title: '技术导航', desc: '技术导航页面不存在', kind: 'unknown' };
     }
     if (parsed.kind === 'hub') {
-      return { html: renderHub(model, parsed.tab), title: '技术导航', desc: '机器人 R1–R8 系列与三条学习路线的统一入口', kind: 'hub' };
+      const range = coreRange(model);
+      return {
+        html: renderHub(model, parsed.tab),
+        title: '技术导航',
+        desc: '机器人与工业自动化 ' + (range ? range + ' ' : '') + '系列与 ' + model.stats.routes + ' 条学习路线的统一入口',
+        kind: 'hub'
+      };
     }
     if (parsed.kind === 'series') {
       const s = model.bySlug[parsed.slug];

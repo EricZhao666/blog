@@ -62,11 +62,21 @@
     return cls.state === 'reading' && cls.progress >= MIN_RESUME && cls.progress < MAX_RESUME;
   }
 
+  function validTs(v) {
+    const n = Number(v);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
   function recordMap(rows) {
     const map = new Map();
     (Array.isArray(rows) ? rows : []).forEach(function (r) {
-      if (!r || r.type !== 'post' || !r.refId) return;
-      map.set(String(r.refId), r);
+      if (!r || typeof r !== 'object' || r.type !== 'post') return;
+      const id = toStr(r.refId).trim();
+      if (!id) return;
+      const prev = map.get(id);
+      if (!prev || validTs(r.updatedAt) > validTs(prev.updatedAt)) {
+        map.set(id, r);
+      }
     });
     return map;
   }
@@ -320,6 +330,7 @@
     MAX_RESUME: MAX_RESUME,
     classifyRecord: classifyRecord,
     isResumable: isResumable,
+    recordMap: recordMap,
     routeSequence: routeSequence,
     evaluateRoute: evaluateRoute,
     evaluateRoutes: evaluateRoutes,

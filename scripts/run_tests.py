@@ -408,6 +408,8 @@ TESTS = [
      'desc': 'M4B-2：运行时性能与大规模内容扩展（A/B/C 合成规模、搜索守恒、图谱交互、长文章、缓存失效、50 轮路由稳定性、SW 离线）'},
     {'name': 'maintenance-governance', 'file': 'tests/test68_maintenance_governance.py', 'kind': 'python',
      'desc': 'M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约'},
+    {'name': 'g3-quality-regression', 'file': 'tests/test69_g3_quality_regression.js', 'kind': 'jsdom',
+     'desc': 'G3：全站质量修复独立回归（技术导航 R1–R9/引用容错/知识库 toggleFlag/图谱交互/app.js 竞态与防御）'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

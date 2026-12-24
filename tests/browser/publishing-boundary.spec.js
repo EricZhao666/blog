@@ -139,15 +139,23 @@ function packExtractForTarVerification(siteDir, tmpDir, includeHidden) {
   const tarPath = path.join(tmpDir, 'p8-' + tag + '.tar');
   const extractDir = path.join(tmpDir, 'p8-' + tag + '-extracted');
   fs.mkdirSync(extractDir, { recursive: true });
-  const tarArgs = ['--dereference', '--hard-dereference', '--directory', siteDir, '-cvf', tarPath,
+  const tarBin = process.env.TAR_BIN || 'tar';
+  const toTarPath = p => {
+    if (process.platform === 'win32' && tarBin.includes('Git')) {
+      const s = path.resolve(p).replace(/\\/g, '/');
+      return /^[A-Za-z]:/.test(s) ? '/' + s[0].toLowerCase() + s.slice(2) : s;
+    }
+    return p;
+  };
+  const tarArgs = ['--dereference', '--hard-dereference', '--directory', toTarPath(siteDir), '-cvf', toTarPath(tarPath),
     '--exclude=.git', '--exclude=.github'];
   if (!includeHidden) tarArgs.push('--exclude=.[^/]*');
   tarArgs.push('.');
-  execFileSync('tar', tarArgs, { stdio: ['ignore', 'ignore', 'pipe'] });
-  const listing = execFileSync('tar', ['-tf', tarPath], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+  execFileSync(tarBin, tarArgs, { stdio: ['ignore', 'ignore', 'pipe'] });
+  const listing = execFileSync(tarBin, ['-tf', toTarPath(tarPath)], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
     .split(/\r?\n/).filter(Boolean);
   const entries = listing.map(x => x.replace(/^\.\//, '').replace(/\/$/, '')).filter(x => x && x !== '.');
-  execFileSync('tar', ['-xf', tarPath, '-C', extractDir, '--no-same-owner'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  execFileSync(tarBin, ['-xf', toTarPath(tarPath), '-C', toTarPath(extractDir), '--no-same-owner'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const walked = walkFiles(extractDir);
   const symlinks = walked.filter(x => x.symlink).map(x => x.rel);
   const files = walked.filter(x => !x.symlink).map(x => ({
@@ -802,13 +810,13 @@ async function swInfo(page) {
       JSON.stringify({ direct: p8WorkflowDirectOk, step: p8Script.workflow && p8Script.workflow.uploadPagesArtifactStep,
         errors: p8Script.workflow && p8Script.workflow.errors }));
     check('P8.1 默认 include-hidden-files=false 官方 tar 负例复现：仅 .nojekyll 被排除，330 文件且 digest 与白名单不一致',
-      !p8Neg.nojekyll.present && p8Neg.files.length === 330 && p8Neg.totalBytes === 8394309 &&
+      !p8Neg.nojekyll.present && p8Neg.files.length === 330 && p8Neg.totalBytes === manifest.summary.totalBytes &&
       p8NegMissing.length === 1 && p8NegMissing[0] === '.nojekyll' && p8NegExtra.length === 0 &&
       p8Neg.hiddenFiles.length === 0 && p8Neg.treeDigest !== manifest.summary.treeDigest,
       JSON.stringify({ files: p8Neg.files.length, missing: p8NegMissing, digest: p8Neg.treeDigest, expected: manifest.summary.treeDigest }));
-    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后 331 文件 / 8,394,309 B / treeDigest 及逐文件 SHA-256 与白名单完全一致',
-      p8Pos.files.length === 331 && p8Pos.totalBytes === 8394309 &&
-      p8Pos.treeDigest === '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2' &&
+    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后 331 文件 / 实时总字节 / treeDigest 及逐文件 SHA-256 与白名单完全一致',
+      p8Pos.files.length === 331 && p8Pos.totalBytes === manifest.summary.totalBytes &&
+      p8Pos.treeDigest === manifest.summary.treeDigest &&
       p8PosMatchesManifest,
       JSON.stringify({ files: p8Pos.files.length, bytes: p8Pos.totalBytes, digest: p8Pos.treeDigest, manifestMatch: p8PosMatchesManifest }));
     check('P8.3 正例 tar 中 .nojekyll 为根目录空文件（内容为空），唯一隐藏项为 .nojekyll，tests/scripts/docs 等排除路径与符号链接均不存在',
@@ -836,8 +844,8 @@ async function swInfo(page) {
       p8Script.unknownHiddenFileCase.tarMatchesExpected === true &&
       p8Script.unknownHiddenFileCase.builderFileCount === 331 &&
       p8Script.unknownHiddenFileCase.tarFileCount === 331 &&
-      p8Script.unknownHiddenFileCase.tarTotalBytes === 8394309 &&
-      p8Script.unknownHiddenFileCase.tarTreeDigest === '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2' &&
+      p8Script.unknownHiddenFileCase.tarTotalBytes === manifest.summary.totalBytes &&
+      p8Script.unknownHiddenFileCase.tarTreeDigest === manifest.summary.treeDigest &&
       p8Script.unknownHiddenFileCase.tarNojekyllPresent === true &&
       p8Pos.paths.indexOf('.m5c-unknown-hidden') === -1 &&
       !p8ScriptFiles.some(f => f.path === '.m5c-unknown-hidden'),

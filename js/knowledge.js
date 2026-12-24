@@ -532,6 +532,7 @@
 
   function setupChannel() {
     try {
+      if (channel) { try { channel.close(); } catch (e) { } channel = null; }
       if (typeof BroadcastChannel === 'function') {
         channel = new BroadcastChannel('blog-km');
         channel.onmessage = function (e) {
@@ -1105,14 +1106,22 @@
   function toggleFlag(type, refId, flag, meta) {
     var key;
     try { key = makeKey(type, refId); } catch (e) { return Promise.resolve(null); }
+    if (flag !== 'fav' && flag !== 'later') return Promise.resolve(null);
     return safeMutate(key, function (cur) {
       var rec = cur ? clone(cur) : blankRecord(type, refId);
       var t = nowMs();
       var on = flag === 'fav' ? !rec.fav : !rec.later;
-      if (flag === 'fav') { rec.fav = on ? 1 : 0; rec.favAt = on ? t : 0; }
-      else { rec.later = on ? 1 : 0; rec.laterAt = on ? t : 0; }
+      if (flag === 'fav') {
+        rec.fav = on ? 1 : 0;
+        rec.favAt = on ? t : 0;
+        if (!rec.favCat) rec.favCat = CAT_DEFAULT;
+      } else {
+        rec.later = on ? 1 : 0;
+        rec.laterAt = on ? t : 0;
+      }
       if (!rec.title && meta && meta.title) rec.title = sanitizeTitle(meta.title);
       rec.updatedAt = t;
+      if (!rec.firstSeenAt && (on || rec.lastSeenAt)) rec.firstSeenAt = t;
       return rec;
     });
   }
@@ -1876,6 +1885,7 @@
       backend = null; usingMemory = false; degraded = false; degradeReason = '';
       readyPromise = null; cache = new Map(); listeners = [];
       catCache = null;
+      if (channel) { try { channel.close(); } catch (e) { } channel = null; }
       progressPending = new Map(); if (progressTimer) { clearTimeout(progressTimer); progressTimer = 0; }
     }
   };

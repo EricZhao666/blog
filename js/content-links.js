@@ -53,6 +53,7 @@
   /** 保护区间：围栏 / 行内代码 / 转义（必选）+ HTML 标签（可选，与 Python 镜像同构）。
    *  includeHtml=false 用于站内链接抽取（href 本身是合法链接来源）。 */
   function protectedSpans(text, includeHtml = true) {
+    if (typeof text !== 'string') text = String(text == null ? '' : text);
     const spans = [];
     const lines = text.split('\n');
     let offset = 0, fence = null;
@@ -98,6 +99,7 @@
 
   /** 站内真实 Markdown 链接（保护语义；与 related.js extractLinks 同构但排除代码区示例）。 */
   function extractMarkdownLinks(text) {
+    if (typeof text !== 'string') text = String(text == null ? '' : text);
     const masked = maskSpans(text, protectedSpans(text, false));
     const out = [], seen = new Set();
     MD_LINK_RE.lastIndex = 0;
@@ -113,9 +115,11 @@
       if (!hit) {
         const pm = PAPERS_LINK_RE.exec(url);
         if (pm) {
-          const qs = new URLSearchParams(pm[1]);
-          const kind = qs.get('kind'), target = qs.get('target');
-          if (target && (kind === 'paper' || kind === 'material')) hit = { type: kind, refId: target };
+          try {
+            const qs = new URLSearchParams(pm[1]);
+            const kind = qs.get('kind'), target = qs.get('target');
+            if (target && (kind === 'paper' || kind === 'material')) hit = { type: kind, refId: target };
+          } catch (e) { /* 非法查询串忽略 */ }
         }
       }
       if (!hit) continue;
@@ -129,6 +133,7 @@
 
   /** WikiLink 扫描（构建索引镜像）。返回 {links, diagnostics}。 */
   function scanText(text) {
+    if (typeof text !== 'string') text = String(text == null ? '' : text);
     const masked = maskSpans(text, protectedSpans(text));
     const destSpans = [];
     MD_LINK_RE.lastIndex = 0;
