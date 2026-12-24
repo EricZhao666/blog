@@ -67,8 +67,8 @@ jobs:
           PW_CHANNEL: ${{ matrix.engine }}
         run: |
           set -euo pipefail
-          node tests/browser/cross-browser.spec.js --browser "${{ matrix.engine }}"
-          node tests/browser/cross-browser-offline.spec.js --browser "${{ matrix.engine }}"
+          node tests/browser/cross-browser.spec.js --engines=${{ matrix.engine }}
+          node tests/browser/cross-browser-offline.spec.js --engines=${{ matrix.engine }}
 
       - name: 运行 M5D 跨浏览器核心验证矩阵 (${{ matrix.engine }})
         env:
@@ -77,7 +77,7 @@ jobs:
           M5D_CAP_OUT: tests/reports/m5d-capabilities-${{ matrix.engine }}.json
         run: |
           set -euo pipefail
-          node tests/browser/cross-browser-m5d.spec.js --browser "${{ matrix.engine }}"
+          node tests/browser/cross-browser-m5d.spec.js --engines=${{ matrix.engine }}
 
       - name: 上传跨浏览器测试证据 (${{ matrix.engine }})
         if: always()
