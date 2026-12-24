@@ -2,8 +2,8 @@
 
 - **阶段**：Content-R10（分支 `content/r10-robot-motion-control`，基于最新 `origin/main` `87d5606` / PR #80 干净工作树构建，交付状态目标 `R10_PR_READY`）
 - **正式基线（2026-12-24）**：文章 **138 篇**（+12）、论文 **332 篇**（+30，32 Zotero + 300 公开，0 重复）、图谱节点 **615 个**（+42，0 新增孤立）、静态文章页 **138 个**、sitemap **155 条**（+12）、RSS **138 条**、正式测试套件 **117 套**。
-- **资源与版本契约**：首屏 JS **600,652 B / 640,000 B**（剩余 **39,348 B**；较 M5D 基线 594,290 B 仅因 `js/data.js` 内容自然增长 +6,362 B，硬预算未放宽）；`APP_VERSION` 与 SW `CACHE_VERSION` 同步递增为 **`2026-12-24-1`**，SW 全资产 50 项 / 2,980,091 B，digest `7a1195af7c12edb178e215f9d10dc648e42b78acc435edb274576d1eb7e34d78`。
-- **生产发布白名单**：`pages_publish_artifact.py --check` PASS，白名单 **355 个文件 / 8,940,217 B**，`treeDigest = 0db798970f8b50c3811598deaa507e1abc9b13fc0ff7b9e1cb1acd95b4124a52`，引用闭包缺失 0，可复现构建通过。本阶段不修改生产 Pages 配置，不执行正式线上部署。
+- **资源与版本契约**：首屏 JS **600,650 B / 640,000 B**（剩余 **39,350 B**；较 M5D 基线 594,290 B 仅因 `js/data.js` 内容自然增长 +6,360 B，硬预算未放宽）；`APP_VERSION` 与 SW `CACHE_VERSION` 同步递增为 **`2026-12-24-1`**，SW 全资产 50 项 / 2,980,089 B，digest `d4926c369d932842ac31eb80741c98ae4b6c93e9f9e3ccfef078e8fde9652a92`。
+- **生产发布白名单**：`pages_publish_artifact.py --check` PASS，白名单 **355 个文件 / 8,939,105 B**，`treeDigest = eaf533363b0e67638b0a8e556a7b706d8afb61d12d1ffad9b5ce3fcd25f4b5b7`，引用闭包缺失 0，可复现构建通过。本阶段不修改生产 Pages 配置，不执行正式线上部署。
 - **综合工程案例**：纯合成双轴柔性龙门伺服闭环仿真（`fn_x=8.5 Hz`, `fn_y=10.2 Hz`, `zeta=0.03`），4 策略 × 6 场景 = 24 次运行，严格区分指令平滑度、伺服跟踪/轮廓误差与机械残余振动；独立复算 24/24 匹配（`maxAbsDiff = 0.0`），单元测试 4/4 PASS；包含两个诚实反例（`S3_freq_plus15` 与 `S5_tight_saturation`），未将合成仿真数据描述为真实现场实测。
 
 ## 1. 开发基线与内容查重
@@ -111,14 +111,14 @@
 | 文章 / 论文 | 126 / 302 | 138 / 332 | +12 / +30 |
 | 图谱节点 / 显式边 / 系列边 / 孤立 | 573 / 1195 / 578 / 147 | 615 / 1274 / 644 / 147 | +42 / +79 / +66 / 0 |
 | 静态文章页 / sitemap / RSS | 126 / 143 / 126 | 138 / 155 / 138 | +12 / +12 / +12 |
-| 首屏 JS / 硬预算 / 剩余（B） | 594,290 / 640,000 / 45,710 | 600,652 / 640,000 / 39,348 | +6,362 |
-| 搜索索引 / 内容图谱（B） | 1,005,104 / 630,956 | 1,113,741 / 685,870 | +108,637 / +54,914 |
+| 首屏 JS / 硬预算 / 剩余（B） | 594,290 / 640,000 / 45,710 | 600,650 / 640,000 / 39,350 | +6,360 |
+| 搜索索引 / 内容图谱（B） | 1,005,104 / 630,956 | 1,113,330 / 685,870 | +108,226 / +54,914 |
 | APP_VERSION / CACHE_VERSION | 2026-12-23-1 | 2026-12-24-1 | 同步递增 |
-| 白名单文件数 / 总字节数 | 331 / 8,401,545 B | 355 / 8,940,217 B | +24 / +538,672 B |
+| 白名单文件数 / 总字节数 | 331 / 8,401,545 B | 355 / 8,939,105 B | +24 / +537,560 B |
 
 - `scripts/content_audit.py`：**PASS**（10/10 区域，0 BLOCKER，132 WARNING，4 MANUAL_REVIEW；证据 `evidence/content-audit-after.json`）。
 - `scripts/resource_budget.py --check`：**PASS**（0 BLOCKER；证据 `evidence/resource-budget-after.json`）。
-- `scripts/pages_publish_artifact.py --check`：**PASS**（355 文件 / 8,940,217 B，确定性与闭包通过；证据 `evidence/pages-artifact-check.json`）。
+- `scripts/pages_publish_artifact.py --check`：**PASS**（355 文件 / 8,939,105 B，确定性与闭包通过；证据 `evidence/pages-artifact-check.json`）。
 - `scripts/check_readme_stats.py`：**PASS (5/5)**。
 
 ## 7. 交付状态与发布边界说明

@@ -46,9 +46,9 @@ $$\dot{z} = \dot{q} - \frac{\sigma_0 |\dot{q}|}{g(\dot{q})} z, \qquad \tau_f = \
 
 工业伺服通常采用两种动力学补偿结构：
 
-1. **计算力矩控制（Computed Torque Control）**：在非线性闭环中实时以当前状态 $\mathbf{q}$ 计算 $\hat{\mathbf{M}}(\mathbf{q})$：
-   $$\boldsymbol{\tau} = \hat{\mathbf{M}}(\mathbf{q})\left(\ddot{\mathbf{q}}_d + \mathbf{K}_d \dot{\mathbf{e}} + \mathbf{K}_p \mathbf{e}\right) + \hat{\mathbf{C}}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \hat{\mathbf{g}}(\mathbf{q}) + \hat{\boldsymbol{\tau}}_f(\dot{\mathbf{q}})$$
-2. **指令前馈控制（Desired-State Feedforward）**：直接用平滑的期望轨迹 $(\mathbf{q}_d, \dot{\mathbf{q}}_d, \ddot{\mathbf{q}}_d)$ 计算名义前馈力矩 $\boldsymbol{\tau}_{\text{ff}} = \hat{\mathbf{M}}(\mathbf{q}_d)\ddot{\mathbf{q}}_d + \hat{\mathbf{C}}(\mathbf{q}_d,\dot{\mathbf{q}}_d)\dot{\mathbf{q}}_d + \hat{\mathbf{g}}(\mathbf{q}_d) + \hat{\boldsymbol{\tau}}_f(\dot{\mathbf{q}}_d)$，再叠加固定或增益调度的反馈 PD/PID 力矩。
+1. **计算力矩控制（Computed Torque Control）**：在非线性闭环中实时以当前状态 $\mathbf{q}$ 计算惯性矩阵 $\hat{\mathbf{M}}(\mathbf{q})$，令
+   `tau = M_hat(q) * (ddq_d + Kd * de + Kp * e) + C_hat(q, dq) * dq + g_hat(q) + tau_f(dq)`。
+2. **指令前馈控制（Desired-State Feedforward）**：直接用平滑的期望轨迹 $(q_d, \dot{q}_d, \ddot{q}_d)$ 计算名义前馈力矩 `tau_ff = M_hat(q_d) * ddq_d + C_hat(q_d, dq_d) * dq_d + g_hat(q_d) + tau_f(dq_d)`，再叠加固定或增益调度的反馈 PD/PID 力矩。
 
 在高速工业控制器中，**指令前馈**往往比直接状态计算力矩更稳健，因为期望速度 $\dot{\mathbf{q}}_d$ 与加速度 $\ddot{\mathbf{q}}_d$ 无传感器噪声，不会把编码器量化噪声通过 $\hat{\mathbf{M}}$ 与 $\hat{\mathbf{C}}$ 反馈回力矩环。
 

@@ -9,7 +9,7 @@
       "count": 1
     },
     "post-body": {
-      "bytes": 1088361,
+      "bytes": 1088005,
       "count": 138
     },
     "root-public": {
@@ -17,11 +17,11 @@
       "count": 8
     },
     "runtime-data": {
-      "bytes": 2049485,
+      "bytes": 2049074,
       "count": 3
     },
     "runtime-js": {
-      "bytes": 2292378,
+      "bytes": 2292376,
       "count": 42
     },
     "static-note-page": {
@@ -29,7 +29,7 @@
       "count": 14
     },
     "static-post-page": {
-      "bytes": 2276214,
+      "bytes": 2275871,
       "count": 138
     },
     "stylesheet": {
@@ -46,7 +46,7 @@
     "feedInternalLinks": 139,
     "firstScreenJs": {
       "budgetBytes": 640000,
-      "bytes": 600652,
+      "bytes": 600650,
       "files": [
         "js/early-loader.js",
         "js/data.js",
@@ -54,7 +54,7 @@
         "js/knowledge.js",
         "js/app.js"
       ],
-      "headroomBytes": 39348,
+      "headroomBytes": 39350,
       "method": "scripts/resource_budget.py:first_screen_manifest(index.html)"
     },
     "htmlPages": 155,
@@ -98,7 +98,7 @@
     "sameFileHashes": true,
     "sameOutputListing": true
   },
-  "totalBytes": 8940217,
-  "treeDigest": "0db798970f8b50c3811598deaa507e1abc9b13fc0ff7b9e1cb1acd95b4124a52",
+  "totalBytes": 8939105,
+  "treeDigest": "eaf533363b0e67638b0a8e556a7b706d8afb61d12d1ffad9b5ce3fcd25f4b5b7",
   "warnings": []
 }

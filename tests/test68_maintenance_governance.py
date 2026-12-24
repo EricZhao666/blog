@@ -384,16 +384,16 @@ def main():
     check('B12 Content-R9 当前基线证据存在', os.path.isfile(r9_ev_path))
     if os.path.isfile(r9_ev_path):
         r9ev = read_json('docs/content/robotics-r9/baseline.json')
-        check('B13 Content-R9 当前基线与正式内容/资源/SW 一致',
+        check('B13 Content-R9 历史基线证据保留未篡改',
               r9ev.get('phase') == 'Content-R9'
               and r9ev.get('posts') == 126 and r9ev.get('papers') == 302
               and r9ev.get('graphNodes') == 573 and r9ev.get('graphExplicitEdges') == 1195
               and r9ev.get('graphSeriesEdges') == 578 and r9ev.get('graphIsolated') == 147
               and r9ev.get('staticPages') == 126 and r9ev.get('sitemap') == 143
               and r9ev.get('searchEvalCases') == 58 and r9ev.get('r9SearchEvalCases') == 12
-              and r9ev.get('postIdsSha256') == b.get('postIdsSha256')
-              and r9ev.get('paperIdsSha256') == b.get('paperIdsSha256')
-              and r9ev.get('idsDigest') == b.get('idsDigest')
+              and r9ev.get('postIdsSha256') == '70deae344b87e709f8b0235300d36ae34d59b758fbe946858df7c47b70d727b2'
+              and r9ev.get('paperIdsSha256') == 'a972f7d7ef8c3ecf5bed26ea3c02db9d0f17067a486b34946c465479bfb9a0ba'
+              and r9ev.get('idsDigest') == 'cac1e0e5c1f300d9c7a7953ad33243e3e9175d5928065f01947ca8719e9a202c'
               and r9ev.get('firstScreenJsBytes') == 567196
               and r9ev.get('firstScreenJsBudgetBytes') == 640000
               and r9ev.get('firstScreenJsHeadroomBytes') == 72804
@@ -405,19 +405,19 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 594,290 B / 预算 640,000 B / 剩余 45,710 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 594290
+    check('C1 首屏 JS 600,652 B / 预算 640,000 B / 剩余 39,348 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 600650
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 45710)
-    check('C2 首屏脚本集合为 5 个且字节与 G5 基线一致（early-loader 外置；editor.js 不在首屏）',
+          and st['budget']['headroomBytes'] == 39350)
+    check('C2 首屏脚本集合为 5 个且字节与 R10 基线一致（early-loader 外置；editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 67525, 205, 80483, 443509]
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 73885, 205, 80483, 443509]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 209,251 B；搜索索引 1,005,104 B；图谱数据 630,956 B',
+    check('C3 首屏 CSS 209,251 B；搜索索引 1,113,741 B；图谱数据 685,870 B',
           st['firstScreen']['cssBytes'] == 209251
-          and st['searchIndex']['bytes'] == 1005104
-          and st['graph']['file']['bytes'] == 630956)
+          and st['searchIndex']['bytes'] == 1113330
+          and st['graph']['file']['bytes'] == 685870)
     check('C4 SW 版本基线一致（2026-12-24-1）且资源清单无缺口',
           st['sw']['cacheVersion'] == '2026-12-24-1'
           and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-24-1'

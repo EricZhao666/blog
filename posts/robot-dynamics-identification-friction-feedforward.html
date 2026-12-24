@@ -51,7 +51,7 @@
         <h1 class="article-detail-title">机器人动力学参数辨识、摩擦建模与计算力矩前馈控制</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月24日</span>
-          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
           <span class="meta-item">📚 机器人运动控制与可靠执行系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E5%8A%A8%E5%8A%9B%E5%AD%A6">动力学</a><a class="tag" href="../#/tags/%E7%B3%BB%E7%BB%9F%E8%BE%A8%E8%AF%86">系统辨识</a><a class="tag" href="../#/tags/%E6%91%A9%E6%93%A6%E5%BB%BA%E6%A8%A1">摩擦建模</a><a class="tag" href="../#/tags/%E5%89%8D%E9%A6%88%E6%8E%A7%E5%88%B6">前馈控制</a></div>
         </div>
@@ -87,9 +87,9 @@
 <h2>3. 计算力矩控制（CTC）与前馈-反馈解耦</h2>
 <p>工业伺服通常采用两种动力学补偿结构：</p>
 <ol>
-<li><strong>计算力矩控制（Computed Torque Control）</strong>：在非线性闭环中实时以当前状态 $\mathbf{q}$ 计算 $\hat{\mathbf{M}}(\mathbf{q})$：
-$$\boldsymbol{\tau} = \hat{\mathbf{M}}(\mathbf{q})\left(\ddot{\mathbf{q}}_d + \mathbf{K}_d \dot{\mathbf{e}} + \mathbf{K}_p \mathbf{e}\right) + \hat{\mathbf{C}}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \hat{\mathbf{g}}(\mathbf{q}) + \hat{\boldsymbol{\tau}}_f(\dot{\mathbf{q}})$$</li>
-<li><strong>指令前馈控制（Desired-State Feedforward）</strong>：直接用平滑的期望轨迹 $(\mathbf{q}_d, \dot{\mathbf{q}}_d, \ddot{\mathbf{q}}<em>d)$ 计算名义前馈力矩 $\boldsymbol{\tau}</em>{\text{ff}} = \hat{\mathbf{M}}(\mathbf{q}_d)\ddot{\mathbf{q}}_d + \hat{\mathbf{C}}(\mathbf{q}_d,\dot{\mathbf{q}}_d)\dot{\mathbf{q}}_d + \hat{\mathbf{g}}(\mathbf{q}_d) + \hat{\boldsymbol{\tau}}_f(\dot{\mathbf{q}}_d)$，再叠加固定或增益调度的反馈 PD/PID 力矩。</li>
+<li><strong>计算力矩控制（Computed Torque Control）</strong>：在非线性闭环中实时以当前状态 $\mathbf{q}$ 计算惯性矩阵 $\hat{\mathbf{M}}(\mathbf{q})$，令
+<code>tau = M_hat(q) * (ddq_d + Kd * de + Kp * e) + C_hat(q, dq) * dq + g_hat(q) + tau_f(dq)</code>。</li>
+<li><strong>指令前馈控制（Desired-State Feedforward）</strong>：直接用平滑的期望轨迹 $(q_d, \dot{q}_d, \ddot{q}_d)$ 计算名义前馈力矩 <code>tau_ff = M_hat(q_d) * ddq_d + C_hat(q_d, dq_d) * dq_d + g_hat(q_d) + tau_f(dq_d)</code>，再叠加固定或增益调度的反馈 PD/PID 力矩。</li>
 </ol>
 <p>在高速工业控制器中，<strong>指令前馈</strong>往往比直接状态计算力矩更稳健，因为期望速度 $\dot{\mathbf{q}}_d$ 与加速度 $\ddot{\mathbf{q}}_d$ 无传感器噪声，不会把编码器量化噪声通过 $\hat{\mathbf{M}}$ 与 $\hat{\mathbf{C}}$ 反馈回力矩环。</p>
 <h2>4. 可复现示例：单关节重力-惯量-库伦/粘性摩擦最小二乘辨识</h2>

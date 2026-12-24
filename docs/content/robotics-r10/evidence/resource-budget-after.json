@@ -13,8 +13,8 @@
       "attribution": "内容自然增长",
       "baselineBytes": 67525,
       "category": "内容自然增长",
-      "currentBytes": 73887,
-      "deltaBytes": 6362,
+      "currentBytes": 73885,
+      "deltaBytes": 6360,
       "evidence": "文章数 126→138",
       "resource": "js/data.js"
     },
@@ -22,8 +22,8 @@
       "attribution": "内容自然增长",
       "baselineBytes": 1005104,
       "category": "内容自然增长",
-      "currentBytes": 1113741,
-      "deltaBytes": 108637,
+      "currentBytes": 1113330,
+      "deltaBytes": 108226,
       "evidence": "内容规模/派生数据变化（posts 126→138）",
       "resource": "data/search-index.json"
     },
@@ -49,8 +49,8 @@
   "blockers": 0,
   "budget": {
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 600652,
-    "headroomBytes": 39348,
+    "firstScreenJsBytes": 600650,
+    "headroomBytes": 39350,
     "overBudget": false
   },
   "findings": [],
@@ -58,7 +58,7 @@
     "cssBytes": 209251,
     "cssRequestCount": 2,
     "htmlBytes": 6671,
-    "jsBytes": 600652,
+    "jsBytes": 600650,
     "jsRequestCount": 5,
     "scripts": [
       {
@@ -67,9 +67,9 @@
         "sha256": "9fd2992a73c21117c094c09808a5da660cb527b56c32aff86206e2fb5ebd624b"
       },
       {
-        "bytes": 73887,
+        "bytes": 73885,
         "path": "js/data.js",
-        "sha256": "b255e142fdbf8c813337c57ed4a1c41ccd8186898504b2233b08eeb7db37f1ef"
+        "sha256": "0850df1a20cb98fb4e4c2fafe8a9202c4cb38e000f758cc2cfad99e9360e08eb"
       },
       {
         "bytes": 205,
@@ -101,7 +101,7 @@
     ]
   },
   "firstScreenSwAssets": {
-    "bytes": 841097,
+    "bytes": 841095,
     "count": 9,
     "missing": 0
   },
@@ -289,31 +289,31 @@
     "missing": 0
   },
   "requiredAssets": {
-    "bytes": 912337,
+    "bytes": 912335,
     "count": 10,
     "missing": 0
   },
   "root": "D:\\win_MCP\\workspaces\\blog-m5c-p",
   "searchIndex": {
-    "bytes": 1113741,
+    "bytes": 1113330,
     "path": "data/search-index.json",
-    "sha256": "e6a07010456af83327d8c72618755ce2038097a881eda3db2bbe60e3c0aa8e37"
+    "sha256": "9183996345fe56dd7385d18d1b2455ab61ec9be35a475c1fc81a6f860afe6da6"
   },
   "status": "PASS",
   "sw": {
     "assetDigest": {
       "assetCount": 50,
-      "digest": "7a1195af7c12edb178e215f9d10dc648e42b78acc435edb274576d1eb7e34d78",
+      "digest": "d4926c369d932842ac31eb80741c98ae4b6c93e9f9e3ccfef078e8fde9652a92",
       "missing": [],
-      "totalBytes": 2980091
+      "totalBytes": 2980089
     },
     "baseline": {
       "assetCount": 50,
-      "assetDigest": "7a1195af7c12edb178e215f9d10dc648e42b78acc435edb274576d1eb7e34d78",
+      "assetDigest": "d4926c369d932842ac31eb80741c98ae4b6c93e9f9e3ccfef078e8fde9652a92",
       "cacheVersion": "2026-12-24-1",
       "listStats": {
         "FIRST_SCREEN_ASSETS": {
-          "bytes": 841097,
+          "bytes": 841095,
           "count": 9,
           "missing": 0
         },
@@ -328,7 +328,7 @@
           "missing": 0
         },
         "REQUIRED_ASSETS": {
-          "bytes": 912337,
+          "bytes": 912335,
           "count": 10,
           "missing": 0
         }
@@ -336,12 +336,12 @@
       "phase": "M4C",
       "recordedAt": "2026-12-24",
       "schemaVersion": 1,
-      "totalBytes": 2980091
+      "totalBytes": 2980089
     },
     "cacheVersion": "2026-12-24-1",
     "listStats": {
       "FIRST_SCREEN_ASSETS": {
-        "bytes": 841097,
+        "bytes": 841095,
         "count": 9,
         "missing": 0
       },
@@ -356,7 +356,7 @@
         "missing": 0
       },
       "REQUIRED_ASSETS": {
-        "bytes": 912337,
+        "bytes": 912335,
         "count": 10,
         "missing": 0
       }

@@ -14,8 +14,8 @@
         "attribution": "内容自然增长",
         "baselineBytes": 67525,
         "category": "内容自然增长",
-        "currentBytes": 73887,
-        "deltaBytes": 6362,
+        "currentBytes": 73885,
+        "deltaBytes": 6360,
         "evidence": "文章数 126→138",
         "resource": "js/data.js"
       },
@@ -23,8 +23,8 @@
         "attribution": "内容自然增长",
         "baselineBytes": 1005104,
         "category": "内容自然增长",
-        "currentBytes": 1113741,
-        "deltaBytes": 108637,
+        "currentBytes": 1113330,
+        "deltaBytes": 108226,
         "evidence": "内容规模/派生数据变化（posts 126→138）",
         "resource": "data/search-index.json"
       },
@@ -40,8 +40,8 @@
     ],
     "courseCount": 45,
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 600652,
-    "firstScreenJsHeadroomBytes": 39348,
+    "firstScreenJsBytes": 600650,
+    "firstScreenJsHeadroomBytes": 39350,
     "fixtureScanFiles": 172,
     "graphExplicitEdges": 1274,
     "graphIsolated": 147,
@@ -71,7 +71,7 @@
     "searchEvalCases": 58,
     "sitemap": 155,
     "staticPages": 138,
-    "swAssetDigest": "7a1195af7c12edb178e215f9d10dc648e42b78acc435edb274576d1eb7e34d78",
+    "swAssetDigest": "d4926c369d932842ac31eb80741c98ae4b6c93e9f9e3ccfef078e8fde9652a92",
     "swVersion": "2026-12-24-1"
   },
   "checks": [
@@ -151,7 +151,7 @@
       "area": "A13 资源预算与 SW 版本清单",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "firstScreenJs=600652/640000 headroom=39348",
+      "note": "firstScreenJs=600650/640000 headroom=39350",
       "status": "PASS",
       "warnings": 0
     }
@@ -1357,7 +1357,7 @@
     {
       "code": "MANUAL_BUDGET_REVIEW",
       "location": "manual",
-      "message": "首屏 JS 预算 640,000 B，当前剩余 39348 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
+      "message": "首屏 JS 预算 640,000 B，当前剩余 39350 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
       "severity": "MANUAL_REVIEW"
     },
     {

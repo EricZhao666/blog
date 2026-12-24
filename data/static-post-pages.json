@@ -348,8 +348,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/dynamic-motion-planning-cbf-collision-avoidance.md",
       "sourceSha256": "6539836408a9b3478155d57977762c29b082a3d55b5f3fb750942a6fdac25f88",
-      "metaSha256": "da9d9f8ef631cb92b9628aeef9218d4fc2ba4e5a5447cc8a79fb9b88b554a66e",
-      "htmlSha256": "cb33bfc8abec8d2470b54cc329bd3f4aae48b947aa0bf00a85fc52de19b58e28"
+      "metaSha256": "774e080075d71b048060e91d82893037b4929046f72ba81cc5aa87c8a31e8c07",
+      "htmlSha256": "61892f3ea9e762736053e6bd267724876d58964e8ea1607b147cdc05fa17d98b"
     },
     {
       "id": "embodied-ai-notes",
@@ -779,8 +779,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/industrial-servo-cascade-zpetc-dob.md",
       "sourceSha256": "03310d23f365567820a2a4b85a2e16a28507f1203c4b05be986a0d6dd45e9abf",
-      "metaSha256": "438d4611c5ec8c6e7d60cd926e5fddf1f1facc52cea654bcb54d383c7e81a6e8",
-      "htmlSha256": "d738c79e8072b44e9a1509b75ef18b35ff0c80f5d4ffcced509d23db0a98d73d"
+      "metaSha256": "1176f2302dc7dcfca18f8353128a485d3e93f749f9edc7dd8a177924453e450e",
+      "htmlSha256": "56d5381653ba9988b56bbefbee81415a8e2794e3acaf64be68565ff46c08494d"
     },
     {
       "id": "industrial-time-series-anomaly-detection-unsupervised",
@@ -851,8 +851,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/jerk-limited-online-trajectory-generation.md",
       "sourceSha256": "6f427c40dc6b7b16f68f614a5bcf1dec6dc382bff3ede4d006fad0f5fb3cd597",
-      "metaSha256": "3558f414ccd041683666a9776632935aecc43cad9cb6cadef7949bf9c86c4e14",
-      "htmlSha256": "a4dfe810d700c6a1db6bc498e59e8f565c2ebcf9ed2f32a78322212ebbc94a6a"
+      "metaSha256": "3dd19c5630bddbf5dc5d1c9181a655ef8492d56da20cdb6ba506762de584c929",
+      "htmlSha256": "8ee2a38fa9757baa7518cf4ec37890769009fe3a0dbc9e63036fe0e792f25335"
     },
     {
       "id": "job-shop-flexible-job-shop-modeling",
@@ -1052,8 +1052,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/multiaxis-flexible-servo-motion-vibration-case.md",
       "sourceSha256": "4833c5f1e763f4eb357c723ba91ee4755ae64d67d1bfcb384216ce95eee14598",
-      "metaSha256": "325399e83e7d67a3f345a99f51e0346caa0db28f19180306b81b47ecca81a52f",
-      "htmlSha256": "213eb5fc56cb624cad133819cc0ad27ca1929c0bcdfac7db872456e487076259"
+      "metaSha256": "ea4e61e4974d0ace72094a47543db858905e18f1ae15649477bbebbfa15c1f48",
+      "htmlSha256": "97a30b8e3236d43593a8585636859f6fdca7d939a1b2e41f173c30872cc552a5"
     },
     {
       "id": "multiaxis-synchronization-contour-error-control",
@@ -1070,8 +1070,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/multiaxis-synchronization-contour-error-control.md",
       "sourceSha256": "b4b8252bf4284554ce7d1604bc2c172cbb21d42dd0994cf2b4947ccce04840a4",
-      "metaSha256": "f644f3e8ffc69adcd656adb9617468f972dcbacf5a83592dbadbe29b0172d1a3",
-      "htmlSha256": "68d3380b6beba6ffea57ae7809a55c762d0c473fe148f8ecec0a7f386a4ed83d"
+      "metaSha256": "8c1b91aa9b00a7d194d49ac3124e3ebd44a46b99a66b535023d12a9c42401706",
+      "htmlSha256": "6f8f0e1214413ae33cc1fc49015cf24f5776c133648a6506df1074e30be9b858"
     },
     {
       "id": "multivariable-decoupling-rga-control",
@@ -1192,8 +1192,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/passivity-impedance-admittance-energy-tank.md",
       "sourceSha256": "38f4aa710b119441834c1debafdb5a9b54f1a3d9e86444197d3cef348be46591",
-      "metaSha256": "7ff24556ea0e16c1a3b17415f25e4f7163636d6011e9df6bc9497344c42b52fc",
-      "htmlSha256": "0d1b1963f108482689bc6ba0abe75fee40b05b8c9381ad486ddcc6f0f6e4a956"
+      "metaSha256": "59ea1dd5fc2dee302fa2896ca31892d95452003bf135a81b8dbc66fa2f0f575f",
+      "htmlSha256": "905b28c950939a67afada172b0c0ccda8f5f3b74799555bb49656571f48f0191"
     },
     {
       "id": "path-blending-constrained-time-parameterization",
@@ -1210,8 +1210,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/path-blending-constrained-time-parameterization.md",
       "sourceSha256": "d94e35f89857624e817824d3812c4db99912c39907713f97ff68af77bb7eb3a1",
-      "metaSha256": "c9c986d822f1918aa5812d89e56b4cf97e82d7841108d71e16d4ddff4227ccc0",
-      "htmlSha256": "a1cef0380006749128d5eb3d5aca039dfa60d8b73d7f0083f4e51aea2c146858"
+      "metaSha256": "2819fca7d7088bf95d196f0efb1b7715b31c1a7b252aab1b1b51b97ee6ce1c3f",
+      "htmlSha256": "b9a223b33e680b37e400a44a14ca5fd138b34b2b5b5c7c7b37a8dd68536a4abe"
     },
     {
       "id": "physics-residual-model-fault-diagnosis",
@@ -1392,8 +1392,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/realtime-mpc-motion-control-solvers.md",
       "sourceSha256": "cc92b82d3abb87594769739bb8b15caecc83d299eff1b68b8faec78c94e8fe37",
-      "metaSha256": "a6cb897346929ed9f27e3aab34e97a093d7f55f9e1f8ce32d115e96e8e055cd3",
-      "htmlSha256": "676df7d4daa4b19977e1a25fa5817d828d9c9902abf5c47d4db3904d1a0c22a3"
+      "metaSha256": "e169286905ef1230a5430384f0342d20fd6feaf470917c5efdca7f76fca6c129",
+      "htmlSha256": "c6039528c4a65adff632dac5e24aba858e81241dcdef06ad1834820718b6877f"
     },
     {
       "id": "reinforcement-learning-hybrid-production-scheduling",
@@ -1512,9 +1512,9 @@
       ],
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/robot-dynamics-identification-friction-feedforward.md",
-      "sourceSha256": "a3f0451c44d158e4b68d3b061457c7acc772cd1d4c4c726f80c99e63cd0b6deb",
-      "metaSha256": "a10075efc3eafe60a62d2c4f19ecf41b9c55a89040ef2e3669d31bb8696e122a",
-      "htmlSha256": "2298c24d2faeaa9fdb1a61897f75af4b8f282f21baa1a9319e67131087da919f"
+      "sourceSha256": "f2090fd31f21a2f32d22774832fe3dc31fb0f764e525894e003e17cf3f57f065",
+      "metaSha256": "33ed8a24a94cf5b6768eb290a0dd6051a97fce689d6394a9c66b11a40e5c4d35",
+      "htmlSha256": "eee93701395e1bbbceb63f3ab2190180e5dcfc2d4ad244e2b194999cfa84e38b"
     },
     {
       "id": "robot-execution-monitoring-collision-fault-recovery",
@@ -1531,8 +1531,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/robot-execution-monitoring-collision-fault-recovery.md",
       "sourceSha256": "60c477268520f74744a015074e996139ca23aa0565abc56ed56b70e7fd2cf6ef",
-      "metaSha256": "f181dbc4cdaeda50a57fd6e807124d04558567070499433de3fa84a195e62ebb",
-      "htmlSha256": "5e449035c803bcc3d6cf968e24f77e9b9030a95f2bcba3665836018d14e48345"
+      "metaSha256": "ba7ebe9bbe4d579b723c8660fcaf438701cba335d8371f4aa9f813e512e44084",
+      "htmlSha256": "24ca7179b66c2fd9192fe23a3a21d520ebc625d12145c23f9e078b8d886ff2d5"
     },
     {
       "id": "robot-grasping-survey",
@@ -1599,8 +1599,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/robot-kinematic-calibration-qp-ik.md",
       "sourceSha256": "e6877f3540860035f01f51766a9946e79cec6fe8e2bdd6a2e0c00e981733c731",
-      "metaSha256": "a512b847110548382af5bfe73ad2527a203fbfea7855a9c956bfed22d44ad2f3",
-      "htmlSha256": "1bd762833405f5ff58f6948c468ecc78c628bf281563196321e167f3fb39a985"
+      "metaSha256": "e66fc8df0afceb97063cc9499ca98ad99768281ae7e3dbeba6b152b19f2152b0",
+      "htmlSha256": "359c8e93c29365b951b0e17d31d846c2dd3cf5d592af95f13c2ea1d446e40b74"
     },
     {
       "id": "robot-learning-end-to-end-case",
@@ -1959,8 +1959,8 @@
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/robot-vibration-analysis-input-shaping.md",
       "sourceSha256": "fa4c4d2b4c57c887c789d409658a1350db836cbe1bf56239576d1062879144b8",
-      "metaSha256": "8ef68629193b73eec2f627470e3ff9afe4446a1c387827e08036e7ecb35a3797",
-      "htmlSha256": "9c479f2ca9a6631b0e040cc89a7c5b0e91566dbd91209fb7195366d235224f40"
+      "metaSha256": "697643fddfb80c20ac28d70b026ab3c57d878ac3c2e2ef0e13cb30c1171931da",
+      "htmlSha256": "00185fa76fb93f5082a369473fe0a0f90bb1502dac79511cea853ef75e6d8205"
     },
     {
       "id": "robot-visual-grasping-ur5-system-design",

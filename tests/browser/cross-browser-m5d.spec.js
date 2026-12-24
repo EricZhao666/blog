@@ -500,7 +500,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     const testJs = await fetchStatus(BASE + '/tests/test8.js');
 
     r.check('M5', '白名单产物 /blog/feed.xml 与 /blog/sitemap.xml 有效',
-      rss.status === 200 && rss.body.includes('<rss') && sm.status === 200 && smUrls === 143,
+      rss.status === 200 && rss.body.includes('<rss') && sm.status === 200 && smUrls === 155,
       'rss=' + rss.status + ' sitemapUrls=' + smUrls);
     r.check('M5', '白名单产物自定义 404 与非运行时路径阻断',
       missing.status === 404 && readme.status === 404 && pkg.status === 404 && testJs.status === 404,

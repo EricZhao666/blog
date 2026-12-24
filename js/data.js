@@ -1252,7 +1252,7 @@ const POSTS = [
     excerpt: '解析改良 MDH 几何误差标定、SVD 可辨识性与观测指数，推导带位置/速度/加速度硬约束与奇异阻尼的 QP-IK 微分逆解。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 1,
-    readingMinutes: 10
+    readingMinutes: 9
   },
   {
     id: 'robot-dynamics-identification-friction-feedforward',
@@ -1262,7 +1262,7 @@ const POSTS = [
     excerpt: '涵盖最小惯性参数集、傅里叶激励轨迹、Stribeck/LuGre 摩擦建模，以及计算力矩与指令前馈在工业伺服中的工程边界。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 2,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'path-blending-constrained-time-parameterization',
@@ -1272,7 +1272,7 @@ const POSTS = [
     excerpt: '从轮廓公差受限的圆弧/B 样条拐角过渡出发，对比 Convex TOPP 凸优化、最小 Jerk 规划与 O(1) 级联 FIR 滤波实现。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 3,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'jerk-limited-online-trajectory-generation',
@@ -1282,7 +1282,7 @@ const POSTS = [
     excerpt: '拆解七段 S 曲线解析剖面、非零初末态 Type IV 在线轨迹生成（Reflexxes）以及多轴时间同步与不可行时间区间处理。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 4,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'industrial-servo-cascade-zpetc-dob',
@@ -1292,7 +1292,7 @@ const POSTS = [
     excerpt: '系统梳理电流-速度-位置三环带宽 5 倍分层、ZPETC 零相位前馈与 DOB 扰动观测器 Q 滤波器权衡及饱和保护。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 5,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'multiaxis-synchronization-contour-error-control',
@@ -1302,7 +1302,7 @@ const POSTS = [
     excerpt: '区分轴向跟踪误差与法向轮廓误差，推导 Koren 交叉耦合控制、变增益 CCC 与自适应多轴同步的增益边界与饱和行为。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 6,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'robot-vibration-analysis-input-shaping',
@@ -1312,7 +1312,7 @@ const POSTS = [
     excerpt: '建立两质量柔性传动反谐振/谐振模型，对比 ZV、ZVD 与 EI 输入整形器的频率失配鲁棒性、延时权衡与陷波阻尼组合。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 7,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'passivity-impedance-admittance-energy-tank',
@@ -1322,7 +1322,7 @@ const POSTS = [
     excerpt: '对比阻抗与导纳控制的工业因果接口边界，解析交互无源性定理与变刚度能量罐（Energy Tank）的硬无源稳定门控。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 8,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'realtime-mpc-motion-control-solvers',
@@ -1332,7 +1332,7 @@ const POSTS = [
     excerpt: '聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 9,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'dynamic-motion-planning-cbf-collision-avoidance',
@@ -1342,7 +1342,7 @@ const POSTS = [
     excerpt: '从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 10,
-    readingMinutes: 9
+    readingMinutes: 7
   },
   {
     id: 'robot-execution-monitoring-collision-fault-recovery',
@@ -1352,7 +1352,7 @@ const POSTS = [
     excerpt: '构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 11,
-    readingMinutes: 10
+    readingMinutes: 8
   },
   {
     id: 'multiaxis-flexible-servo-motion-vibration-case',
@@ -1362,7 +1362,7 @@ const POSTS = [
     excerpt: '基于可复现双轴柔性伺服合成仿真，在 6 类工况下分层对照梯形、五次多项式、S 曲线与 S+ZVD+CCC 策略并呈现反例边界。',
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 12,
-    readingMinutes: 14
+    readingMinutes: 10
   }
 ];
 
