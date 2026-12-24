@@ -1145,9 +1145,9 @@
       "readingMinutes": 9
     },
     {
-      "contentBytes": 8166,
-      "contentChars": 5230,
-      "contentSha256": "f2090fd31f21a2f32d22774832fe3dc31fb0f764e525894e003e17cf3f57f065",
+      "contentBytes": 8174,
+      "contentChars": 5236,
+      "contentSha256": "6e069d0b00d091139ca423536e1e486c2501df27caa93e61dc22a27317586433",
       "file": "data/posts/robot-dynamics-identification-friction-feedforward.md",
       "id": "robot-dynamics-identification-friction-feedforward",
       "metaSha256": "33ed8a24a94cf5b6768eb290a0dd6051a97fce689d6394a9c66b11a40e5c4d35",
@@ -1246,13 +1246,13 @@
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 1113330,
+    "bytes": 1113341,
     "path": "data/search-index.json",
-    "sha256": "9183996345fe56dd7385d18d1b2455ab61ec9be35a475c1fc81a6f860afe6da6"
+    "sha256": "33f1657541e81c8b4cbddaf3b82121f485f34a2c1dd3c30aac26f2563bcf4413"
   },
   "source": {
     "bytes": 73885,
-    "contentChars": 627910,
+    "contentChars": 627916,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 138,

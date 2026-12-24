@@ -9,7 +9,7 @@
       "count": 1
     },
     "post-body": {
-      "bytes": 1088005,
+      "bytes": 1088013,
       "count": 138
     },
     "root-public": {
@@ -17,7 +17,7 @@
       "count": 8
     },
     "runtime-data": {
-      "bytes": 2049074,
+      "bytes": 2049085,
       "count": 3
     },
     "runtime-js": {
@@ -29,7 +29,7 @@
       "count": 14
     },
     "static-post-page": {
-      "bytes": 2275871,
+      "bytes": 2275897,
       "count": 138
     },
     "stylesheet": {
@@ -98,7 +98,7 @@
     "sameFileHashes": true,
     "sameOutputListing": true
   },
-  "totalBytes": 8939105,
-  "treeDigest": "eaf533363b0e67638b0a8e556a7b706d8afb61d12d1ffad9b5ce3fcd25f4b5b7",
+  "totalBytes": 8939150,
+  "treeDigest": "dac0abf295934f4e05b7a8685f49ead3dace46bfec1ecd15e6afb7a831f89e0d",
   "warnings": []
 }

@@ -20,7 +20,9 @@ $$\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{
 
 $$\boldsymbol{\tau}_{\text{rb}} = \mathbf{Y}(\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}})\,\boldsymbol{\pi}$$
 
-由于运动学约束，许多连杆惯性参数无法独立激励或与相邻连杆线性相关。[Gautier 与 Khalil，1990](#/papers?kind=paper&target=pub-gautier-khalil-inertial-params-1990) 提出了直接计算**最小惯性参数集（Base Inertial Parameters, $\boldsymbol{\pi}_b$）**的解析与数值 QR 分解方法，将回归方程缩减为满秩形式 $\boldsymbol{\tau} = \mathbf{Y}_b(\mathbf{q},\dot{\mathbf{q}},\ddot{\mathbf{q}})\boldsymbol{\pi}_b$。
+由于运动学约束，许多连杆惯性参数无法独立激励或与相邻连杆线性相关。[Gautier 与 Khalil，1990](#/papers?kind=paper&target=pub-gautier-khalil-inertial-params-1990) 提出了直接计算 **最小惯性参数集（Base Inertial Parameters，$\boldsymbol{\pi}_b$）** 的解析与数值 QR 分解方法，将回归方程缩减为满秩形式：
+
+$\boldsymbol{\tau} = \mathbf{Y}_b(\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}})\,\boldsymbol{\pi}_b$
 
 ### 激励轨迹设计与物理一致性约束
 

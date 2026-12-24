@@ -73,7 +73,8 @@
 </ul>
 <p>虽然每个刚体有 10 个标准惯性参数（质量、一阶矩 3 个、惯性张量 6 个），但刚体动力学关于惯性参数向量 $\boldsymbol{\pi}$ 是<strong>严格线性</strong>的：</p>
 <p>$$\boldsymbol{\tau}_{\text{rb}} = \mathbf{Y}(\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}}),\boldsymbol{\pi}$$</p>
-<p>由于运动学约束，许多连杆惯性参数无法独立激励或与相邻连杆线性相关。<a href="../#/papers?kind=paper&amp;target=pub-gautier-khalil-inertial-params-1990">Gautier 与 Khalil，1990</a> 提出了直接计算**最小惯性参数集（Base Inertial Parameters, $\boldsymbol{\pi}_b$）**的解析与数值 QR 分解方法，将回归方程缩减为满秩形式 $\boldsymbol{\tau} = \mathbf{Y}_b(\mathbf{q},\dot{\mathbf{q}},\ddot{\mathbf{q}})\boldsymbol{\pi}_b$。</p>
+<p>由于运动学约束，许多连杆惯性参数无法独立激励或与相邻连杆线性相关。<a href="../#/papers?kind=paper&amp;target=pub-gautier-khalil-inertial-params-1990">Gautier 与 Khalil，1990</a> 提出了直接计算 <strong>最小惯性参数集（Base Inertial Parameters，$\boldsymbol{\pi}_b$）</strong> 的解析与数值 QR 分解方法，将回归方程缩减为满秩形式：</p>
+<p>$\boldsymbol{\tau} = \mathbf{Y}_b(\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}}),\boldsymbol{\pi}_b$</p>
 <h3>激励轨迹设计与物理一致性约束</h3>
 <p>辨识精度高度依赖激励轨迹的持续激励性。工业标准做法是设计有限项傅里叶级数周期轨迹：</p>
 <p>$$q_i(t) = q_{i,0} + \sum_{l=1}^{L}\left[\frac{a_{i,l}}{\omega_f l}\sin(\omega_f l t) - \frac{b_{i,l}}{\omega_f l}\cos(\omega_f l t)\right]$$</p>

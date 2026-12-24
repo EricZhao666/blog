@@ -22,8 +22,8 @@
       "attribution": "内容自然增长",
       "baselineBytes": 1005104,
       "category": "内容自然增长",
-      "currentBytes": 1113330,
-      "deltaBytes": 108226,
+      "currentBytes": 1113341,
+      "deltaBytes": 108237,
       "evidence": "内容规模/派生数据变化（posts 126→138）",
       "resource": "data/search-index.json"
     },
@@ -295,9 +295,9 @@
   },
   "root": "D:\\win_MCP\\workspaces\\blog-m5c-p",
   "searchIndex": {
-    "bytes": 1113330,
+    "bytes": 1113341,
     "path": "data/search-index.json",
-    "sha256": "9183996345fe56dd7385d18d1b2455ab61ec9be35a475c1fc81a6f860afe6da6"
+    "sha256": "33f1657541e81c8b4cbddaf3b82121f485f34a2c1dd3c30aac26f2563bcf4413"
   },
   "status": "PASS",
   "sw": {

@@ -1512,9 +1512,9 @@
       ],
       "series": "机器人运动控制与可靠执行系列",
       "source": "data/posts/robot-dynamics-identification-friction-feedforward.md",
-      "sourceSha256": "f2090fd31f21a2f32d22774832fe3dc31fb0f764e525894e003e17cf3f57f065",
+      "sourceSha256": "6e069d0b00d091139ca423536e1e486c2501df27caa93e61dc22a27317586433",
       "metaSha256": "33ed8a24a94cf5b6768eb290a0dd6051a97fce689d6394a9c66b11a40e5c4d35",
-      "htmlSha256": "eee93701395e1bbbceb63f3ab2190180e5dcfc2d4ad244e2b194999cfa84e38b"
+      "htmlSha256": "e75f36325638b0d56d64dad8652cb3667968834caf85c61eb97e7338f4cfd968"
     },
     {
       "id": "robot-execution-monitoring-collision-fault-recovery",

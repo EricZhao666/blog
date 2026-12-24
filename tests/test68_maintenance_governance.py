@@ -416,7 +416,7 @@ def main():
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
     check('C3 首屏 CSS 209,251 B；搜索索引 1,113,741 B；图谱数据 685,870 B',
           st['firstScreen']['cssBytes'] == 209251
-          and st['searchIndex']['bytes'] == 1113330
+          and st['searchIndex']['bytes'] == 1113341
           and st['graph']['file']['bytes'] == 685870)
     check('C4 SW 版本基线一致（2026-12-24-1）且资源清单无缺口',
           st['sw']['cacheVersion'] == '2026-12-24-1'
