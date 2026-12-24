@@ -215,7 +215,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
     await page.waitForSelector('#app a[href^="#/post/"]', { timeout: 30000 });
     const homePosts = await page.locator('#app a[href^="#/post/"]').count();
-    r.check('M1', '白名单产物首页加载 126 篇文章', homePosts === 126, 'posts=' + homePosts);
+    r.check('M1', '白名单产物首页加载 138 篇文章', homePosts === 138, 'posts=' + homePosts);
 
     // 非法 SPA 路由与不存在文章 ID 容错
     await page.evaluate(() => { location.hash = '#/does-not-exist-route-m5d'; });
@@ -432,7 +432,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     } finally {
       serverCtrl.setNetworkDown(false);
     }
-    r.check('M4', '离线模式可正常加载已缓存首页', offlineLinks === 126, 'offline_links=' + offlineLinks);
+    r.check('M4', '离线模式可正常加载已缓存首页', offlineLinks === 138, 'offline_links=' + offlineLinks);
 
     // 双版本交接：打开编辑器写未保存草稿 + 标记令牌 -> 服务端切换新 SW 版本 -> 触发 update -> 验证无强制刷新、草稿不丢、手动刷新后正常
     const editorTab = await ctx.newPage();
@@ -452,7 +452,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     page.on('framenavigated', onNav);
     editorTab.on('framenavigated', onNav);
 
-    serverCtrl.setSwVersionOverride('2026-12-23-1-m5d-v2');
+    serverCtrl.setSwVersionOverride('2026-12-24-1-m5d-v2');
     await page.evaluate(async () => {
       const reg = await navigator.serviceWorker.getRegistration();
       if (reg) await reg.update();
@@ -481,7 +481,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     await page.waitForSelector('#app a[href^="#/post/"]', { timeout: 25000 });
     const homeAfterHandoff = await page.locator('#app a[href^="#/post/"]').count();
     r.check('M4', '首次手动刷新后正文与草稿正常恢复且无 503',
-      restoredAfterHandoff.includes(draftMarker) && homeAfterHandoff === 126 && errors503.length === 0,
+      restoredAfterHandoff.includes(draftMarker) && homeAfterHandoff === 138 && errors503.length === 0,
       'home=' + homeAfterHandoff + ' errors503=' + errors503.length);
 
     serverCtrl.setSwVersionOverride(null);

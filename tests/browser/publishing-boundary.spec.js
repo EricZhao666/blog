@@ -331,10 +331,10 @@ async function swInfo(page) {
       manifest.closure.manifestIcons === 3 && manifest.closure.feedInternalLinks > 0,
       JSON.stringify(manifest.closure));
     check('P1.6 生成内容规模保持（126 文章静态页/正文，15 笔记页）',
-      manifest.generatedContent.posts.count === 126 && manifest.generatedContent.bodies.count === 126 &&
-      manifest.generatedContent.notes.count === 15 && staticPosts.length === 126 &&
-      actualPaths.filter(p => p.startsWith('posts/') && p.endsWith('.html')).length === 126 &&
-      actualPaths.filter(p => p.startsWith('data/posts/') && p.endsWith('.md')).length === 126 &&
+      manifest.generatedContent.posts.count === 138 && manifest.generatedContent.bodies.count === 138 &&
+      manifest.generatedContent.notes.count === 15 && staticPosts.length === 138 &&
+      actualPaths.filter(p => p.startsWith('posts/') && p.endsWith('.html')).length === 138 &&
+      actualPaths.filter(p => p.startsWith('data/posts/') && p.endsWith('.md')).length === 138 &&
       actualPaths.filter(p => p.startsWith('notes/') && p.endsWith('.html')).length === 15,
       JSON.stringify(manifest.generatedContent));
 
@@ -486,7 +486,7 @@ async function swInfo(page) {
     check('P5.5 搜索索引/知识图谱/论文公开数据完整且与静态文章规模一致',
       searchIds.length === staticPosts.length && missingSearchIds.length === 0 &&
       contentLinks.postCount === staticPosts.length && Array.isArray(contentLinks.nodes) &&
-      contentLinks.nodes.length === 573 && Array.isArray(contentLinks.diagnostics) && contentLinks.diagnostics.length === 0 &&
+      contentLinks.nodes.length === 615 && Array.isArray(contentLinks.diagnostics) && contentLinks.diagnostics.length === 0 &&
       Array.isArray(publicPapers) && publicPapers.length === 270 &&
       publicPapers.every(x => x && x.id && x.title),
       JSON.stringify({ search: searchIds.length, nodes: contentLinks.nodes.length, papers: publicPapers.length }));

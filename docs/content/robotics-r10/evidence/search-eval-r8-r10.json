@@ -1,0 +1,936 @@
+{
+  "label": "r8-r10",
+  "root": "D:\\win_MCP\\workspaces\\blog-m5c-p",
+  "generatedAt": "2026-12-24T08:57:06.671Z",
+  "evalVersion": "R8-SEARCH-EVAL-1",
+  "contract": "M3BR-EVAL-1",
+  "dataReady": true,
+  "techNavigationLoaded": true,
+  "discoverySupported": true,
+  "overall": {
+    "internal": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 0.9167,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 0.6667,
+      "top3": 0.9167,
+      "top5": 1
+    }
+  },
+  "byCategory": {
+    "zh-term": {
+      "count": 6,
+      "internal": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 6,
+        "top1": 0.8333,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "mixed": {
+      "count": 2,
+      "internal": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 2,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "abbrev": {
+      "count": 2,
+      "internal": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "en-term": {
+      "count": 2,
+      "internal": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 0.5,
+        "top5": 1
+      },
+      "ui": {
+        "count": 2,
+        "top1": 0,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 2,
+        "top1": 0.5,
+        "top3": 0.5,
+        "top5": 1
+      }
+    }
+  },
+  "recall": {
+    "recalled": 12,
+    "unrecalled": 0,
+    "rankedLow": 0
+  },
+  "noResult": {
+    "count": 0,
+    "passed": 0,
+    "rows": []
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "e01",
+      "category": "zh-term",
+      "query": "设备健康度",
+      "expect": [
+        "post:industrial-equipment-health-management-architecture",
+        "post:equipment-health-index-construction-validation",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-equipment-health-management-architecture"
+      ],
+      "uiTop": [
+        "post:industrial-equipment-health-management-architecture"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-equipment-health-management-architecture",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "mixed",
+      "query": "健康指数 HI",
+      "expect": [
+        "post:equipment-health-index-construction-validation",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 13,
+      "discoveryCount": 0,
+      "top": [
+        "post:equipment-health-index-construction-validation",
+        "paper:pub-widodo-svm-monitoring-2007",
+        "paper:pub-malhi-gao-pca-feature-2004",
+        "post:industrial-equipment-health-management-architecture",
+        "post:multi-sensor-condition-monitoring-health-features"
+      ],
+      "uiTop": [
+        "post:equipment-health-index-construction-validation",
+        "post:industrial-equipment-health-management-architecture",
+        "post:multi-sensor-condition-monitoring-health-features",
+        "post:rotating-machinery-vibration-envelope-order-analysis",
+        "post:industrial-time-series-anomaly-detection-unsupervised"
+      ],
+      "scores": [
+        {
+          "id": "post:equipment-health-index-construction-validation",
+          "score": 2042,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-widodo-svm-monitoring-2007",
+          "score": 1400,
+          "fields": [
+            "tokens"
+          ]
+        },
+        {
+          "id": "paper:pub-malhi-gao-pca-feature-2004",
+          "score": 1400,
+          "fields": [
+            "tokens"
+          ]
+        },
+        {
+          "id": "post:industrial-equipment-health-management-architecture",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multi-sensor-condition-monitoring-health-features",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "mixed",
+      "query": "预测性维护 predictive maintenance",
+      "expect": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:predictive-maintenance-decision-risk-cost",
+        "post:industrial-equipment-health-management-architecture"
+      ],
+      "status": "top3",
+      "internalRank": 3,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 3,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 8,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-susto-ml-pdm-2015",
+        "paper:pub-multimodel-pdm-survey-2020",
+        "post:industrial-equipment-health-management-architecture",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:remaining-useful-life-prediction-uncertainty"
+      ],
+      "uiTop": [
+        "post:industrial-equipment-health-management-architecture",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:long-term-autonomous-equipment-health-management-case",
+        "post:robot-testing-rosbag2-diagnostics"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-susto-ml-pdm-2015",
+          "score": 4300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-multimodel-pdm-survey-2020",
+          "score": 4300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:industrial-equipment-health-management-architecture",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:equipment-degradation-modeling-stochastic-process",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:remaining-useful-life-prediction-uncertainty",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "abbrev",
+      "query": "PHM",
+      "expect": [
+        "post:industrial-equipment-health-management-architecture",
+        "post:long-term-autonomous-equipment-health-management-case",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 17,
+      "discoveryCount": 0,
+      "top": [
+        "paper:pub-lee-phm-rotary-2014",
+        "post:industrial-equipment-health-management-architecture",
+        "paper:pub-jardine-cbm-review-2006",
+        "paper:pub-heng-rotating-prognostics-2009",
+        "paper:pub-susto-ml-pdm-2015"
+      ],
+      "uiTop": [
+        "post:industrial-equipment-health-management-architecture",
+        "post:long-term-autonomous-equipment-health-management-case",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:multi-sensor-condition-monitoring-health-features",
+        "post:equipment-health-index-construction-validation"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-lee-phm-rotary-2014",
+          "score": 5300,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        },
+        {
+          "id": "post:industrial-equipment-health-management-architecture",
+          "score": 3062,
+          "fields": [
+            "tags"
+          ]
+        },
+        {
+          "id": "paper:pub-jardine-cbm-review-2006",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-heng-rotating-prognostics-2009",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-susto-ml-pdm-2015",
+          "score": 3062,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "zh-term",
+      "query": "振动包络谱",
+      "expect": [
+        "post:rotating-machinery-vibration-envelope-order-analysis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:rotating-machinery-vibration-envelope-order-analysis"
+      ],
+      "uiTop": [
+        "post:rotating-machinery-vibration-envelope-order-analysis"
+      ],
+      "scores": [
+        {
+          "id": "post:rotating-machinery-vibration-envelope-order-analysis",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "zh-term",
+      "query": "阶次分析",
+      "expect": [
+        "post:rotating-machinery-vibration-envelope-order-analysis"
+      ],
+      "status": "top3",
+      "internalRank": 2,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 2,
+      "hit1": false,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 1,
+      "top": [
+        "paper:pub-fyfe-munck-order-tracking-1997",
+        "post:rotating-machinery-vibration-envelope-order-analysis",
+        "series:equipment-health",
+        "post:robot-vibration-analysis-input-shaping",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ],
+      "uiTop": [
+        "series:equipment-health",
+        "post:rotating-machinery-vibration-envelope-order-analysis",
+        "post:robot-vibration-analysis-input-shaping",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "paper:pub-fyfe-munck-order-tracking-1997"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-fyfe-munck-order-tracking-1997",
+          "score": 4300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:rotating-machinery-vibration-envelope-order-analysis",
+          "score": 3073,
+          "fields": [
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "series:equipment-health",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robot-vibration-analysis-input-shaping",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:equipment-health-fault-diagnosis-predictive-maintenance",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "zh-term",
+      "query": "多工况健康评估",
+      "expect": [
+        "post:multi-condition-equipment-health-assessment-baseline",
+        "post:equipment-health-index-construction-validation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:multi-condition-equipment-health-assessment-baseline"
+      ],
+      "uiTop": [
+        "post:multi-condition-equipment-health-assessment-baseline"
+      ],
+      "scores": [
+        {
+          "id": "post:multi-condition-equipment-health-assessment-baseline",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "zh-term",
+      "query": "故障诊断",
+      "expect": [
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:data-driven-fault-diagnosis-deep-learning",
+        "post:physics-residual-model-fault-diagnosis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 20,
+      "discoveryCount": 0,
+      "top": [
+        "post:data-driven-fault-diagnosis-deep-learning",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:physics-residual-model-fault-diagnosis",
+        "paper:pub-shao-deep-transfer-diagnosis-2019",
+        "paper:pub-lei-ml-diagnosis-roadmap-2020"
+      ],
+      "uiTop": [
+        "post:data-driven-fault-diagnosis-deep-learning",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:physics-residual-model-fault-diagnosis",
+        "post:industrial-time-series-anomaly-detection-unsupervised",
+        "post:industrial-equipment-health-management-architecture"
+      ],
+      "scores": [
+        {
+          "id": "post:data-driven-fault-diagnosis-deep-learning",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:equipment-health-fault-diagnosis-predictive-maintenance",
+          "score": 4599,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:physics-residual-model-fault-diagnosis",
+          "score": 4575,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-shao-deep-transfer-diagnosis-2019",
+          "score": 4362,
+          "fields": [
+            "title",
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-lei-ml-diagnosis-roadmap-2020",
+          "score": 4362,
+          "fields": [
+            "title",
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "category": "en-term",
+      "query": "degradation model",
+      "expect": [
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:remaining-useful-life-prediction-uncertainty"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 18,
+      "discoveryCount": 1,
+      "top": [
+        "post:equipment-degradation-modeling-stochastic-process",
+        "paper:pub-si-rul-statistical-review-2011",
+        "paper:pub-vannoortwijk-gamma-maintenance-2009",
+        "paper:pub-singleton-ekf-rul-2015",
+        "paper:pub-orchard-particle-filter-prognosis-2009"
+      ],
+      "uiTop": [
+        "series:equipment-health",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:robot-execution-monitoring-collision-fault-recovery",
+        "post:industrial-closed-loop-control-architecture-engineering",
+        "post:long-term-autonomous-industrial-control-architecture"
+      ],
+      "scores": [
+        {
+          "id": "post:equipment-degradation-modeling-stochastic-process",
+          "score": 4300,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-si-rul-statistical-review-2011",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-vannoortwijk-gamma-maintenance-2009",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-singleton-ekf-rul-2015",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        },
+        {
+          "id": "paper:pub-orchard-particle-filter-prognosis-2009",
+          "score": 3000,
+          "fields": [
+            "category"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "category": "abbrev",
+      "query": "RUL",
+      "expect": [
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 24,
+      "discoveryCount": 1,
+      "top": [
+        "post:remaining-useful-life-prediction-uncertainty",
+        "paper:pub-si-rul-statistical-review-2011",
+        "paper:pub-li-deep-cnn-rul-2018",
+        "paper:pub-si-nonlinear-diffusion-rul-2012",
+        "paper:pub-panwalkar-scheduling-rules-1977"
+      ],
+      "uiTop": [
+        "series:equipment-health",
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ],
+      "scores": [
+        {
+          "id": "post:remaining-useful-life-prediction-uncertainty",
+          "score": 5399,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-si-rul-statistical-review-2011",
+          "score": 5300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-li-deep-cnn-rul-2018",
+          "score": 5300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-si-nonlinear-diffusion-rul-2012",
+          "score": 5300,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-panwalkar-scheduling-rules-1977",
+          "score": 4511,
+          "fields": [
+            "title",
+            "abstract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "category": "en-term",
+      "query": "remaining useful life",
+      "expect": [
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:equipment-degradation-modeling-stochastic-process",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance"
+      ],
+      "status": "top5",
+      "internalRank": 4,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 4,
+      "hit1": false,
+      "hit3": false,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": false,
+      "legacyHit3": false,
+      "legacyHit5": true,
+      "total": 25,
+      "discoveryCount": 1,
+      "top": [
+        "paper:pub-si-rul-statistical-review-2011",
+        "paper:pub-li-deep-cnn-rul-2018",
+        "paper:pub-si-nonlinear-diffusion-rul-2012",
+        "post:remaining-useful-life-prediction-uncertainty",
+        "paper:pub-singleton-ekf-rul-2015"
+      ],
+      "uiTop": [
+        "series:equipment-health",
+        "post:remaining-useful-life-prediction-uncertainty",
+        "post:equipment-health-fault-diagnosis-predictive-maintenance",
+        "post:equipment-health-index-construction-validation",
+        "post:equipment-degradation-modeling-stochastic-process"
+      ],
+      "scores": [
+        {
+          "id": "paper:pub-si-rul-statistical-review-2011",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-li-deep-cnn-rul-2018",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "paper:pub-si-nonlinear-diffusion-rul-2012",
+          "score": 5500,
+          "fields": [
+            "title"
+          ]
+        },
+        {
+          "id": "post:remaining-useful-life-prediction-uncertainty",
+          "score": 5300,
+          "fields": [
+            "title",
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "paper:pub-singleton-ekf-rul-2015",
+          "score": 4500,
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "category": "zh-term",
+      "query": "维护决策优化",
+      "expect": [
+        "post:predictive-maintenance-decision-risk-cost",
+        "post:long-term-autonomous-equipment-health-management-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:predictive-maintenance-decision-risk-cost"
+      ],
+      "uiTop": [
+        "post:predictive-maintenance-decision-risk-cost"
+      ],
+      "scores": [
+        {
+          "id": "post:predictive-maintenance-decision-risk-cost",
+          "score": 1011,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    }
+  ]
+}

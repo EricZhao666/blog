@@ -102,6 +102,15 @@
       positioning: '面向多品种混线与生产物流：从 JSSP/FJSP 建模、MILP 与 CP-SAT、实时启发式、AGV/RGV 多车协同、有限缓冲区、滚动时域重调度，到离散事件仿真、瓶颈识别、强化学习与 A–D 同输入综合案例。',
       prereq: ['线性代数、概率统计与 Python 基础', '组合优化或运筹学基础', 'R6 的产线、OEE 与基础调度概览，R8 的设备健康与故障意识'],
       outcomes: ['建立可执行的 JSSP/FJSP/物流约束模型并区分可行解与最优解', '在实时预算内组合启发式、约束优化与安全回退', '用同一物理执行器、外生轨迹与冻结指标比较调度策略，如实报告不利场景'],
+      nextReason: 'R10 回到底层机器人执行链，把运动学标定、动力学前馈、Jerk 受限轨迹、伺服多轴同步、振动抑制与安全故障恢复做成可复现工程体系。'
+    },
+    {
+      slug: 'robot-motion-control',
+      code: 'R10',
+      name: '机器人运动控制与可靠执行系列',
+      positioning: '聚焦高精度、高动态与安全可靠的执行层：运动学标定与 QP-IK、动力学辨识与摩擦前馈、拐角光顺与时间参数化、Jerk-limited 在线轨迹、伺服三环与 DOB、多轴 CCC 轮廓控制、ZVD/EI 振动抑制、能量罐阻抗控制、实时 MPC、CBF 安全滤波、广义动量碰撞监控与双轴柔性伺服综合案例。',
+      prereq: ['R4 的运动学、动力学与基础控制', '自动控制原理与线性代数', 'Python 数值仿真基础'],
+      outcomes: ['区分指令平滑性、伺服跟踪/轮廓误差与机械结构残余振动三层口径', '设计并调优 Jerk 受限轨迹、ZVD 输入整形、CCC 与无源能量罐控制律', '建立广义动量碰撞检测与 STO/SS1/SS2 分层安全恢复边界'],
       nextReason: ''
     }
   ];
@@ -173,10 +182,28 @@
           articleIds: ['robot-motion-planning-control-case'],
           labs: [],
           caseIds: ['robot-motion-planning-control-case']
+        },
+        {
+          title: '运动学标定、动力学辨识与平滑轨迹进阶',
+          goal: '把绝对定位标定、QP-IK、摩擦前馈、拐角光顺与多轴时间同步 S 曲线落到工业执行层。',
+          prereq: '完成 R4 运动规划与控制基础。',
+          note: '先解决几何与动力学模型误差，再用约束时间参数化与 OTG 把指令做到毫秒级确定性平滑。',
+          articleIds: ['robot-kinematic-calibration-qp-ik', 'robot-dynamics-identification-friction-feedforward', 'path-blending-constrained-time-parameterization', 'jerk-limited-online-trajectory-generation', 'industrial-servo-cascade-zpetc-dob'],
+          labs: [{ href: '#/lab/motion-profile', label: '梯形/S 曲线轨迹实验室' }]
+        },
+        {
+          title: '多轴同步、振动抑制、安全滤波与可靠执行',
+          goal: '综合运用 CCC 轮廓控制、ZVD 输入整形、能量罐力控、实时 MPC、CBF 安全滤波与广义动量监控完成可靠闭环。',
+          prereq: '完成平滑轨迹进阶与工业伺服基础。',
+          note: '最终落到双轴柔性伺服 6 工况对比实验，严格区分指令平滑、轮廓跟踪与残余振动三层口径。',
+          articleIds: ['multiaxis-synchronization-contour-error-control', 'robot-vibration-analysis-input-shaping', 'passivity-impedance-admittance-energy-tank', 'realtime-mpc-motion-control-solvers', 'dynamic-motion-planning-cbf-collision-avoidance', 'robot-execution-monitoring-collision-fault-recovery', 'multiaxis-flexible-servo-motion-vibration-case'],
+          labs: [{ href: '#/lab/pid-control', label: 'PID 控制实验室' }],
+          caseIds: ['multiaxis-flexible-servo-motion-vibration-case']
         }
       ],
-      caseIds: ['robot-motion-planning-control-case'],
+      caseIds: ['robot-motion-planning-control-case', 'multiaxis-flexible-servo-motion-vibration-case'],
       extensions: [
+        { label: 'R10 · 机器人运动控制与可靠执行系列', href: '#/tech/series/robot-motion-control', note: '系统掌握标定、前馈、S 曲线 OTG、CCC、ZVD、CBF 与安全故障恢复。' },
         { label: 'R5 · 机器人软件工程与仿真系列', href: '#/tech/series/software', note: '把规划与控制装进 ROS 2、MoveIt 2、仿真与实时部署。' },
         { label: 'R2 · 机器人视觉与操作系列', href: '#/tech/series/vision', note: '让目标位姿来自真实感知，而不是手工输入。' },
         { label: 'R6 · 工业机器人与智能制造系列', href: '#/tech/series/industrial', note: '把运动控制放进产线节拍、安全与质量约束。' }
