@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "readme": "README.md",
+  "checks": [
+    {
+      "name": "README 内容规模表与实时内容清单一致",
+      "ok": true,
+      "detail": "readme='126 | 302 | 126 | 45 | 74 | 9 | 573 | 143' expected='126 | 302 | 126 | 45 | 74 | 9 | 573 | 143'"
+    },
+    {
+      "name": "技术导航系列覆盖当前核心系列数",
+      "ok": true,
+      "detail": "coreSeries=9"
+    },
+    {
+      "name": "正式测试套件数与注册表一致",
+      "ok": true,
+      "detail": "suites=117"
+    },
+    {
+      "name": "搜索评测口径与评测集一致",
+      "ok": true,
+      "detail": "frozen=58 r7=12 r8=12 r9=12"
+    },
+    {
+      "name": "知识图谱统计与实时间清单一致",
+      "ok": true,
+      "detail": "nodes=573 explicit=1195 series=578 isolated=147"
+    }
+  ]
+}

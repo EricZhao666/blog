@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-24T05:25:09.257Z",
+  "spec": "cross-browser-m5d",
+  "artifactSummary": {
+    "fileCount": 331,
+    "totalBytes": 8401545,
+    "treeDigest": "64f5bca01bc6bb2294d02db4baac9ff6ecd035052ddc0f7fa35b4c8046eb8bb6",
+    "treeDigestAlgorithm": "sha256(sorted(path + NUL + file_sha256 + LF))"
+  },
+  "capabilities": {
+    "webkit": {
+      "version": "27.2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "serviceWorker": true,
+      "caches": true,
+      "indexedDB": true,
+      "localStorage": true,
+      "broadcastChannel": true,
+      "webCryptoRandom": true,
+      "webCryptoSubtle": true,
+      "dialogElement": true,
+      "resizeObserver": true,
+      "intersectionObserver": true,
+      "backdropFilter": true
+    }
+  }
+}

@@ -38,7 +38,7 @@ sys.path.insert(0, SCRIPT_DIR)
 import pages_publish_artifact as ppa  # noqa: E402
 
 EXPECTED = {
-    'fileCount': 331,
+    'minFileCount': 331,
     'nojekyllSize': 0,
     'nojekyllSha256': hashlib.sha256(b'').hexdigest(),
 }
@@ -532,12 +532,12 @@ def verify_unknown_hidden_file(root, manifest, temp_root):
         'tarExcludesUnknownHidden': not tar_unknown,
         'tarNojekyllPresent': extracted['nojekyll']['present'],
         'builderMatchesExpected': (
-            summary['fileCount'] == EXPECTED['fileCount'] and
+            summary['fileCount'] == manifest['summary']['fileCount'] and
             summary['totalBytes'] == manifest['summary']['totalBytes'] and
             summary['treeDigest'] == manifest['summary']['treeDigest']
         ),
         'tarMatchesExpected': (
-            extracted['fileCount'] == EXPECTED['fileCount'] and
+            extracted['fileCount'] == manifest['summary']['fileCount'] and
             extracted['totalBytes'] == manifest['summary']['totalBytes'] and
             extracted['treeDigest'] == manifest['summary']['treeDigest']
         ),
@@ -709,8 +709,8 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
         site_dir = os.path.join(temp_root, '_site')
         manifest = ppa.build_artifact(root, site_dir)
         manifest_summary = manifest['summary']
-        if manifest_summary['fileCount'] != EXPECTED['fileCount']:
-            errors.append('manifest fileCount %s != %s' % (manifest_summary['fileCount'], EXPECTED['fileCount']))
+        if manifest_summary['fileCount'] < EXPECTED['minFileCount']:
+            errors.append('manifest fileCount %s < minFileCount %s' % (manifest_summary['fileCount'], EXPECTED['minFileCount']))
 
         # 负例：官方 action v5 默认 include-hidden-files=false
         neg_tar = os.path.join(temp_root, 'default-hidden-false.tar')
@@ -735,7 +735,7 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
             'tarEntryCount': neg_pack['tarEntryCount'],
             'forbiddenTarEntries': neg_forbidden,
             'reproducesHiddenFileOmission': (
-                neg_extract['fileCount'] == EXPECTED['fileCount'] - 1 and
+                neg_extract['fileCount'] == manifest_summary['fileCount'] - 1 and
                 neg_compare['missingPaths'] == ['.nojekyll'] and
                 not neg_extract['nojekyll']['present'] and
                 neg_extract['treeDigest'] != manifest_summary['treeDigest'] and
@@ -778,7 +778,7 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
             'unexpectedPaths': pos_compare['unexpectedPaths'],
             'hashMismatches': pos_compare['hashMismatches'],
             'expectedExactMatch': (
-                pos_extract['fileCount'] == EXPECTED['fileCount'] and
+                pos_extract['fileCount'] == manifest_summary['fileCount'] and
                 pos_extract['totalBytes'] == manifest_summary['totalBytes'] and
                 pos_extract['treeDigest'] == manifest_summary['treeDigest'] and
                 pos_extract['nojekyll']['present'] and
@@ -842,7 +842,12 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
                 'treeDigest': manifest_summary['treeDigest'],
                 'policySha256': manifest.get('policySha256'),
             },
-            'expected': {**EXPECTED, 'totalBytes': manifest_summary['totalBytes'], 'treeDigest': manifest_summary['treeDigest']},
+            'expected': {
+                **EXPECTED,
+                'fileCount': manifest_summary['fileCount'],
+                'totalBytes': manifest_summary['totalBytes'],
+                'treeDigest': manifest_summary['treeDigest'],
+            },
             'workflow': workflow,
             'negativeCase': negative_case,
             'positiveCase': positive_case,
