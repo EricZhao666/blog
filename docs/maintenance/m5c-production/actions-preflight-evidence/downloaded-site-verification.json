@@ -1,0 +1,46 @@
+{
+  "actual": {
+    "directories": 9,
+    "excludedPathsPresent": [],
+    "fileCount": 331,
+    "hiddenFiles": [
+      ".nojekyll"
+    ],
+    "nojekyll": {
+      "contentBase64": "",
+      "contentText": "",
+      "empty": true,
+      "isRegularFile": true,
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "specialFiles": [],
+    "symlinks": [],
+    "totalBytes": 8401545,
+    "treeDigest": "64f5bca01bc6bb2294d02db4baac9ff6ecd035052ddc0f7fa35b4c8046eb8bb6"
+  },
+  "comparison": {
+    "fileHashesExactlyMatchManifest": true,
+    "hashMismatches": [],
+    "missingPaths": [],
+    "pathsExactlyMatchManifest": true,
+    "unexpectedPaths": []
+  },
+  "errors": [],
+  "generatedAt": "2026-12-24T01:26:24+00:00",
+  "generator": "scripts/verify_pages_tar.py",
+  "manifest": {
+    "fileCount": 331,
+    "policySha256": "93ade4859b4e49f9f674c1a5f32206e39f6ac721f4671afdf85c64b3f341d276",
+    "sourceRef": "19d9e2e6dfe32e9c53183503936d8a3a86416abc",
+    "totalBytes": 8401545,
+    "treeDigest": "64f5bca01bc6bb2294d02db4baac9ff6ecd035052ddc0f7fa35b4c8046eb8bb6"
+  },
+  "manifestPath": "artifact-manifest.json",
+  "manifestSha256": "dea2412ebac626022ba14708bc8e42384b7d3fc3ca34c4c7c8e631655f6f86c3",
+  "mode": "verify-dir",
+  "ok": true,
+  "schemaVersion": 1,
+  "task": "M5C-P"
+}
