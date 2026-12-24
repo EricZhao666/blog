@@ -1,20 +1,20 @@
 name: pages-artifact-deploy
 
-# M5C：白名单 Pages 产物构建与「需人工确认」的独立部署入口。
+# M5C / M5C-P：白名单 Pages 产物构建、完整链路 tar 核验与「需人工确认」的独立部署入口。
 #
 # 安全边界：
 #   * 仅 workflow_dispatch 手动触发，不响应 push / pull_request / schedule，不会自动部署；
-#   * 当前仓库正式 Pages 来源仍是 legacy（main 分支根目录，.nojekyll），本工作流
-#     **不修改仓库 Pages 设置**，也未在本 PR 中执行过任何正式部署；
-#   * deploy job 只有在手动输入 deploy='true' 时才运行，且进入 github-pages
-#     environment；在正式切换 Pages Source 前，部署可能被 GitHub 拒绝，这是预期保护；
-#     正式切换需单独评审、单独部署验证，不能由普通 PR 或推送触发；
-#   * 构建与部署使用同一份白名单产物：build job 生成 `_site`、清单与脱敏审计，
-#     上传 artifact 时显式 include-hidden-files=true 以保留 `.nojekyll`；deploy job
-#     校验文件数与 digest 后再交给 actions/deploy-pages。
+#   * deploy 默认 'false'；无论 deploy='false' 还是 'true'，都会执行 build 与
+#     package-verify：下载同一次构建的 pages-site 与 artifact-manifest.json，校验完整
+#     相对路径集合、文件数、逐文件 SHA-256、总字节数与 treeDigest、无符号链接或未授权
+#     文件，然后使用官方 actions/upload-pages-artifact@v5（显式 include-hidden-files: true）
+#     实际打包 github-pages artifact，再下载该真实 artifact.tar 做独立解包与逐文件核验；
+#   * 任一校验失败都会阻断 package-verify，禁止进入 deploy-pages；
+#   * deploy job 只有在手动输入 deploy='true' 且 build + package-verify 均通过时才运行，
+#     并进入 github-pages environment，直接部署已经通过独立核验的同一份 github-pages artifact；
 #   * actions/upload-pages-artifact@v5 默认 include-hidden-files=false，会以
 #     `--exclude=.[^/]*` 把 `.nojekyll` 从最终 Pages tar 中排除（M5C-R 根因）；
-#     deploy job 的该步骤必须显式 include-hidden-files=true，并由 pages tar
+#     package-verify job 的该步骤必须显式 include-hidden-files=true，并由真实 tar
 #     解包验证与 publishing-boundary P8 回归锁定。
 on:
   workflow_dispatch:
@@ -82,7 +82,7 @@ jobs:
           test ! -e _site/README.md
           test ! -e _site/package.json
           python - <<'PY'
-          import json, os
+          import json
           m = json.load(open('artifact-manifest.json', encoding='utf-8'))
           check = json.load(open('artifact-check.json', encoding='utf-8'))
           audit = json.load(open('publishing-audit.json', encoding='utf-8'))
@@ -115,9 +115,80 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  package-verify:
+    name: package-and-verify-pages-tar
+    needs: [build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: 检出验证脚本
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 下载白名单站点 artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: pages-site
+          path: _site
+
+      - name: 下载同次构建 manifest 与审计证据
+        uses: actions/download-artifact@v6
+        with:
+          name: pages-artifact-evidence
+          path: evidence
+
+      - name: 校验下载后的站点 artifact 与 manifest 完全一致
+        run: |
+          set -euo pipefail
+          test -f evidence/artifact-manifest.json
+          python scripts/verify_pages_tar.py \
+            --verify-dir _site \
+            --manifest evidence/artifact-manifest.json \
+            --json downloaded-site-verification.json
+
+      - name: 打包 Pages 部署产物
+        id: upload_pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+
+      - name: 下载官方 Action 实际上传的 github-pages artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: github-pages
+          path: actual-pages-artifact
+
+      - name: 独立核验官方 Action 实际生成的 Pages tar
+        run: |
+          set -euo pipefail
+          test -f actual-pages-artifact/artifact.tar
+          python scripts/verify_pages_tar.py \
+            --verify-tar actual-pages-artifact/artifact.tar \
+            --manifest evidence/artifact-manifest.json \
+            --json actual-pages-tar-verification.json
+
+      - name: 上传部署链路与真实 Pages tar 核验证据
+        uses: actions/upload-artifact@v6
+        with:
+          name: pages-tar-verification-evidence
+          path: |
+            downloaded-site-verification.json
+            actual-pages-tar-verification.json
+          if-no-files-found: error
+          retention-days: 14
+
   deploy:
     name: deploy-github-pages
-    needs: [build]
+    needs: [build, package-verify]
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -129,30 +200,9 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - name: 下载白名单站点 artifact
-        uses: actions/download-artifact@v6
-        with:
-          name: pages-site
-          path: _site
-
-      - name: 核对下载后的产物完整性
-        run: |
-          set -euo pipefail
-          test -f _site/.nojekyll
-          test -f _site/index.html
-          test ! -e _site/tests
-          test ! -e _site/docs
-          echo "files=$(find _site -type f | wc -l)"
-
       - name: 配置 GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: 打包 Pages 部署产物
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-          include-hidden-files: true
-
-      - name: 部署到 GitHub Pages（仅手动显式 true）
+      - name: 部署已核验的 GitHub Pages 产物（仅手动显式 true）
         id: deployment
         uses: actions/deploy-pages@v5

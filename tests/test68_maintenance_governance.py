@@ -1510,8 +1510,12 @@ def main():
           and deploy_inspect.get('githubPagesEnvironmentPreserved') is True
           and deploy_inspect.get('topLevelPermissionsEmpty') is True
           and deploy_inspect.get('buildJobPermissionsUnchanged') is True
+          and deploy_inspect.get('packageVerifyJobPermissionsOk') is True
           and deploy_inspect.get('deployJobPermissionsUnchanged') is True
-          and deploy_step.get('found') is True and deploy_step.get('inDeployJob') is True
+          and deploy_inspect.get('hasDownloadedDirManifestGate') is True
+          and deploy_inspect.get('hasActualPagesTarGate') is True
+          and deploy_inspect.get('deployBlockedOnPackageVerify') is True
+          and deploy_step.get('found') is True and deploy_step.get('inPackagingChain') is True
           and deploy_step.get('path') == '_site' and deploy_step.get('includeHiddenFiles') is True
           and 'workflow_dispatch:' in deploy_wf
           and not re.search(r'^\s*(push|pull_request|schedule):', deploy_wf, re.M)

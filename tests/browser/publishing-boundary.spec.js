@@ -139,7 +139,17 @@ function packExtractForTarVerification(siteDir, tmpDir, includeHidden) {
   const tarPath = path.join(tmpDir, 'p8-' + tag + '.tar');
   const extractDir = path.join(tmpDir, 'p8-' + tag + '-extracted');
   fs.mkdirSync(extractDir, { recursive: true });
-  const tarBin = process.env.TAR_BIN || 'tar';
+  let tarBin = process.env.TAR_BIN || '';
+  if (!tarBin && process.platform === 'win32') {
+    try {
+      const gitPath = execFileSync('where', ['git'], { encoding: 'utf8' }).split(/\r?\n/).find(Boolean);
+      if (gitPath) {
+        const cand = path.join(path.dirname(path.dirname(gitPath.trim())), 'usr', 'bin', 'tar.exe');
+        if (fs.existsSync(cand)) tarBin = cand;
+      }
+    } catch (_) {}
+  }
+  if (!tarBin) tarBin = 'tar';
   const toTarPath = p => {
     if (process.platform === 'win32' && tarBin.includes('Git')) {
       const s = path.resolve(p).replace(/\\/g, '/');
@@ -755,8 +765,10 @@ async function swInfo(page) {
 
     console.log('\n=== P8 最终 Pages tar 打包完整性（actions/upload-pages-artifact@v5 真实 tar 语义） ===');
     const deployWfText = readText(path.join(ROOT, '.github', 'workflows', 'pages-artifact-deploy.yml'));
+    const p8PkgIndex = deployWfText.indexOf('\n  package-verify:\n');
     const p8DeployIndex = deployWfText.indexOf('\n  deploy:\n');
-    const p8UsesIndex = p8DeployIndex >= 0 ? deployWfText.indexOf('uses: actions/upload-pages-artifact@v5', p8DeployIndex) : -1;
+    const p8SearchStart = p8PkgIndex >= 0 ? p8PkgIndex : p8DeployIndex;
+    const p8UsesIndex = p8SearchStart >= 0 ? deployWfText.indexOf('uses: actions/upload-pages-artifact@v5', p8SearchStart) : -1;
     let p8StepBlock = '';
     if (p8UsesIndex !== -1) {
       const stepStart = deployWfText.lastIndexOf('- name:', p8UsesIndex);
@@ -802,9 +814,13 @@ async function swInfo(page) {
       p8Script.workflow.manualDispatchOnly === true && p8Script.workflow.deployDefaultFalse === true &&
       p8Script.workflow.deployRequiresExplicitTrue === true && p8Script.workflow.githubPagesEnvironmentPreserved === true &&
       p8Script.workflow.topLevelPermissionsEmpty === true && p8Script.workflow.buildJobPermissionsUnchanged === true &&
+      p8Script.workflow.packageVerifyJobPermissionsOk === true &&
       p8Script.workflow.deployJobPermissionsUnchanged === true &&
+      p8Script.workflow.hasDownloadedDirManifestGate === true &&
+      p8Script.workflow.hasActualPagesTarGate === true &&
+      p8Script.workflow.deployBlockedOnPackageVerify === true &&
       p8Script.workflow.uploadPagesArtifactStep.found === true &&
-      p8Script.workflow.uploadPagesArtifactStep.inDeployJob === true &&
+      p8Script.workflow.uploadPagesArtifactStep.inPackagingChain === true &&
       p8Script.workflow.uploadPagesArtifactStep.path === '_site' &&
       p8Script.workflow.uploadPagesArtifactStep.includeHiddenFiles === true,
       JSON.stringify({ direct: p8WorkflowDirectOk, step: p8Script.workflow && p8Script.workflow.uploadPagesArtifactStep,
