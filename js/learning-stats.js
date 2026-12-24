@@ -33,17 +33,25 @@
     { key: 'unknown', label: '未分类' }
   ];
 
-  // 方向归属规则：只匹配内容自带的元数据字段（标签 / 分类 / 技术栈 / 论文集），不读标题。
+  // 方向归属规则：只匹配内容自带的元数据字段（标签 / 分类 / 技术栈 / 论文集 / 系列），不读标题。
   // 同一内容命中多个方向时计入多个方向 —— 方向计数之和可以大于唯一内容数。
   var RULES = {
     robotics: [
-      '机器人', '机械臂', '具身智能', 'VLA', 'SLAM', '抓取', '运动控制', '力控', '柔顺控制',
-      '阻抗控制', '导航', '无人机', '双足', '软体机器人', 'ROS', 'ROS2', 'MoveIt2',
-      'Isaac Gym', 'ORB-SLAM3', 'Cartographer', '机器人与自动化', 'AGV'
+      '机器人', '机械臂', '具身智能', 'VLA', 'SLAM', '抓取', '运动控制', '运动规划', '力控', '柔顺控制',
+      '阻抗控制', '导航', 'Nav2', '无人机', '双足', '软体机器人', 'ROS', 'ROS2', 'MoveIt2', 'MoveIt 2',
+      'Isaac Gym', 'Isaac Sim', 'ORB-SLAM3', 'Cartographer', '机器人与自动化', 'AGV'
     ],
     industrial: [
       '智能制造', '产线', '工业', '数字孪生', 'OPC UA', 'Modbus', 'Profinet', 'EtherCAT',
-      'PLC', '注塑', '焊接', '边缘计算', 'Jetson', '信号与控制', '电子与硬件', '时序数据库'
+      'PLC', '注塑', '焊接', '边缘计算', 'Jetson', '信号与控制', '电子与硬件', '时序数据库',
+      // 设备健康与预测性维护（PHM）
+      '设备健康', '预测性维护', 'PHM', '故障诊断',
+      // 工业质量检测与视觉
+      'SPC', '缺陷检测', '质量预测', '机器视觉',
+      // 生产调度、制造执行与厂内物流
+      '生产调度', '生产物流', '智能物流', '生产瓶颈', '生产优化', '作业车间', 'OEE', 'MES', 'APS',
+      // 工业过程控制与优化
+      '过程控制', '过程优化'
     ],
     ai: [
       '人工智能', '机器学习', '深度学习', '强化学习', '神经网络', 'AI', 'PyTorch',
@@ -53,6 +61,12 @@
       '软件开发', '前端', '后端', '计算机科学', '综合代码仓库', 'Python', 'C++', 'Linux',
       'Three.js', 'WebSocket', 'MATLAB'
     ]
+  };
+
+  // 系列级方向归属规则（仅针对结构化 series 元数据，避免将系列名中的泛化词如“工业机器人”
+  // 误扩散到该系列下的 PLC / 调度 / PHM / 质检等非机器人文章）
+  var SERIES_RULES = {
+    industrial: ['智能制造', '工业', '生产系统', '设备健康', '预测性维护']
   };
 
   // 明确不提供的统计项（口径上没有数据来源），9F 直接复用这份清单，避免各处自造指标
@@ -97,6 +111,38 @@
       });
     });
     return list;
+  }
+
+  // 系列级方向归属：仅检查结构化 series 字段，按 SERIES_RULES 补充方向
+  function classifySeries(series) {
+    var s = typeof series === 'string' ? series.trim() : '';
+    if (!s) return [];
+    var list = [];
+    DIRECTIONS.forEach(function (d) {
+      if (d.key === 'unknown') return;
+      var rules = SERIES_RULES[d.key] || [];
+      for (var i = 0; i < rules.length; i++) {
+        if (hasKeyword(s, rules[i])) { list.push(d.key); return; }
+      }
+    });
+    return list;
+  }
+
+  // 统一单条元数据分类：同时结合标签/技术栈/分类/论文集/子类与结构化 series 字段
+  function classifyItem(meta) {
+    if (!meta || typeof meta !== 'object') return [];
+    var list = classify(metaKeywords({ state: 'exists', meta: meta }));
+    if (typeof meta.series === 'string' && meta.series.trim()) {
+      classifySeries(meta.series).forEach(function (k) {
+        if (list.indexOf(k) === -1) list.push(k);
+      });
+    }
+    return list;
+  }
+
+  function classifyResolved(resolved) {
+    if (!resolved || resolved.state !== 'exists' || !resolved.meta) return [];
+    return classifyItem(resolved.meta);
   }
 
   function directionLabel(key) {
@@ -158,8 +204,8 @@
     var duplicates = 0;
     (Array.isArray(records) ? records : []).forEach(function (raw) {
       if (!raw || typeof raw !== 'object') return;
-      var type = typeof raw.type === 'string' ? raw.type : '';
-      var refId = raw.refId == null ? '' : String(raw.refId);
+      var type = typeof raw.type === 'string' ? raw.type.trim() : '';
+      var refId = raw.refId == null ? '' : String(raw.refId).trim();
       if (!type || !refId) return;
       var key = type + ':' + refId;
       var prev = map.get(key);
@@ -210,8 +256,8 @@
     var favTotal = 0;
 
     rows.forEach(function (rec) {
-      var type = rec.type;
-      var refId = String(rec.refId);
+      var type = rec.type.trim();
+      var refId = String(rec.refId).trim();
       var resolved = readMeta(content, type, refId);
       var title = titleOf(rec, resolved);
       var lastSeenAt = num(rec.lastSeenAt);
@@ -236,12 +282,12 @@
 
       if (isFav) {
         favTotal++;
-        var cat = String(rec.favCat || 'default');
+        var cat = (typeof rec.favCat === 'string' && rec.favCat.trim()) ? rec.favCat.trim() : 'default';
         favByCat[cat] = (favByCat[cat] || 0) + 1;
       }
 
       // 方向归属：多方向计数之和允许大于唯一内容数
-      var keys = classify(metaKeywords(resolved));
+      var keys = classifyResolved(resolved);
       if (!keys.length) keys = ['unknown'];
       if (keys.length > 1) multiDirection++;
       keys.forEach(function (k) {
@@ -419,9 +465,12 @@
     TYPE_LABELS: TYPE_LABELS,
     DIRECTIONS: DIRECTIONS,
     RULES: RULES,
+    SERIES_RULES: SERIES_RULES,
     UNSUPPORTED: UNSUPPORTED,
     hasKeyword: hasKeyword,
     classify: classify,
+    classifySeries: classifySeries,
+    classifyItem: classifyItem,
     directionLabel: directionLabel,
     summarize: summarize,
     // 别名：9F 可以继续用 build()，与 summarize 完全等价

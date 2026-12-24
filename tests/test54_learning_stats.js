@@ -349,7 +349,268 @@ function run(records, opts) {
   })());
   check('K17.3 build 与 summarize 等价', LS.build === LS.summarize);
   check('K17.4 暴露的方向定义与规则可读',
-    LS.DIRECTIONS.length === 5 && LS.DIRECTIONS[4].key === 'unknown' && !!LS.RULES.robotics);
+    LS.DIRECTIONS.length === 5 && LS.DIRECTIONS[4].key === 'unknown' && !!LS.RULES.robotics && !!LS.SERIES_RULES.industrial);
+})();
+
+// ---------------------------------------------------------------- K18 工业方向回归与正反例（R6 / R8 / R9 & 全量文章）
+(function () {
+  const fs = require('fs');
+  const vm = require('vm');
+
+  function dirsOf(meta) {
+    const s = LS.summarize({
+      records: [post('t1', { lastSeenAt: NOW - 1000 })],
+      categories: CATS,
+      content: { post: { t1: meta } },
+      now: NOW
+    });
+    return s.directions.filter(function (d) { return d.count > 0; }).map(function (d) { return d.key; });
+  }
+
+  // 正例：R6 / R8 / R9 典型工业标签命中 industrial
+  check('K18.1 工业标签（PHM/预测性维护/生产调度/SPC/机器视觉/过程优化/生产物流）命中 industrial',
+    LS.classify(['预测性维护', '故障诊断']).indexOf('industrial') !== -1 &&
+    LS.classify(['设备健康评估']).indexOf('industrial') !== -1 &&
+    LS.classify(['生产调度', '作业车间']).indexOf('industrial') !== -1 &&
+    LS.classify(['缺陷检测', 'SPC']).indexOf('industrial') !== -1 &&
+    LS.classify(['机器视觉', '相机标定']).indexOf('industrial') !== -1 &&
+    LS.classify(['过程优化']).indexOf('industrial') !== -1 &&
+    LS.classify(['生产物流']).indexOf('industrial') !== -1);
+
+  // 正例：series 结构化字段兜底（R9 仅含通用算法标签的文章）
+  const r9SeriesOnly = dirsOf({
+    title: '滚动时域优化与动态重调度',
+    tags: ['动态调度', '滚动时域', '重调度', '计划稳定性', '约束优化'],
+    series: '工业智能调度与生产系统优化系列'
+  });
+  check('K18.2 工业系列元数据可将通用算法标签文章归入 industrial',
+    r9SeriesOnly.length === 1 && r9SeriesOnly[0] === 'industrial',
+    JSON.stringify(r9SeriesOnly));
+
+  // 反例：R6 系列名含“工业机器人”，但非机器人文章不得误归入 robotics
+  const r6NonRobot = dirsOf({
+    title: '生产调度、资源分配与组合优化',
+    tags: ['生产调度', '组合优化', '派工规则', '作业车间'],
+    series: '工业机器人与智能制造系列'
+  });
+  check('K18.3 R6 非机器人文章不因系列名含“机器人”而误归入 robotics',
+    r6NonRobot.indexOf('industrial') !== -1 && r6NonRobot.indexOf('robotics') === -1,
+    JSON.stringify(r6NonRobot));
+
+  // 多方向正例：跨方向文章同时保留原方向与 industrial
+  const agvLogistics = dirsOf({
+    title: 'AGV/RGV 多车协同调度',
+    tags: ['AGV', 'RGV', '多车协同', '生产物流', '调度'],
+    series: '工业智能调度与生产系统优化系列'
+  });
+  const rlScheduling = dirsOf({
+    title: '强化学习与混合智能调度',
+    tags: ['强化学习', '智能调度', '图神经网络', 'DRL'],
+    series: '工业智能调度与生产系统优化系列'
+  });
+  check('K18.4 多方向工业文章同时保留 robotics/ai 与 industrial',
+    agvLogistics.indexOf('robotics') !== -1 && agvLogistics.indexOf('industrial') !== -1 &&
+    rlScheduling.indexOf('ai') !== -1 && rlScheduling.indexOf('industrial') !== -1,
+    JSON.stringify({ agvLogistics: agvLogistics, rlScheduling: rlScheduling }));
+
+  // 反例：非工业文章（机器人/软件实时调度/三维视觉/故障恢复/纯优化）不误归入 industrial
+  const robotSoftware = dirsOf({
+    title: '机器人实时软件部署',
+    tags: ['机器人', '实时系统', '调度', '部署', '故障恢复'],
+    series: '机器人软件工程与仿真系列'
+  });
+  const robotVision = dirsOf({
+    title: '六自由度物体位姿估计',
+    tags: ['机器人', '三维视觉', '深度学习', '技术笔记'],
+    series: '机器人视觉与操作系列'
+  });
+  const robotControl = dirsOf({
+    title: 'LQR、iLQR、DDP 与模型预测控制',
+    tags: ['机器人', '运动控制', '优化', '数学', 'MPC', '模型预测控制'],
+    series: '机器人运动规划与控制系列'
+  });
+  check('K18.5 非工业机器人/视觉/控制/调度文章不误归入 industrial',
+    robotSoftware.indexOf('industrial') === -1 &&
+    robotVision.indexOf('industrial') === -1 &&
+    robotControl.indexOf('industrial') === -1,
+    JSON.stringify({ robotSoftware: robotSoftware, robotVision: robotVision, robotControl: robotControl }));
+
+  // 反例：生活随笔与通用标签保留为 unknown，不强行归类
+  const lifePost = dirsOf({
+    title: '深圳周末好去处',
+    tags: ['生活', '深圳', '随笔'],
+    series: ''
+  });
+  check('K18.6 非技术随笔文章仍保留为 unknown',
+    lifePost.length === 1 && lifePost[0] === 'unknown',
+    JSON.stringify(lifePost));
+
+  // 全量真实 js/data.js 动态校验
+  const dataPath = path.resolve(__dirname, '..', 'js', 'data.js');
+  const dataSrc = fs.readFileSync(dataPath, 'utf8');
+  const sandbox = {};
+  vm.runInNewContext(dataSrc + '\nthis.__POSTS = POSTS;', sandbox);
+  const allPosts = sandbox.__POSTS || [];
+  const industrialSeries = [
+    '工业机器人与智能制造系列',
+    '工业闭环控制与过程优化系列',
+    '设备健康评估与预测性维护系列',
+    '工业智能调度与生产系统优化系列'
+  ];
+  const missedIndustrial = [];
+  const unexpectedUnknown = [];
+  const nonIndustrialLeak = [];
+  allPosts.forEach(function (p) {
+    const dirs = dirsOf({ title: p.title, tags: p.tags, series: p.series || '' });
+    if (industrialSeries.indexOf(p.series) !== -1 && dirs.indexOf('industrial') === -1) {
+      missedIndustrial.push(p.id);
+    }
+    if (dirs.length === 1 && dirs[0] === 'unknown' && p.id !== 'shenzhen-weekend') {
+      unexpectedUnknown.push(p.id);
+    }
+    if (p.series && (p.series.indexOf('机器人软件') !== -1 || p.series.indexOf('机器人运动规划') !== -1 ||
+      p.series.indexOf('SLAM') !== -1 || p.series.indexOf('强化学习') !== -1) &&
+      dirs.indexOf('industrial') !== -1) {
+      nonIndustrialLeak.push(p.id);
+    }
+  });
+  check('K18.7 真实 js/data.js 全量动态回归：工业四系列零漏分类、无非工业误判、仅随笔为 unknown',
+    allPosts.length > 0 && missedIndustrial.length === 0 &&
+    unexpectedUnknown.length === 0 && nonIndustrialLeak.length === 0,
+    'total=' + allPosts.length + ' missed=' + missedIndustrial.length +
+    ' unknown=' + unexpectedUnknown.length + ' leak=' + nonIndustrialLeak.length);
+})();
+
+// ---------------------------------------------------------------- K19 统一分类接口与多方向/缺失字段边界（G2）
+(function () {
+  function sortKeys(arr) { return arr.slice().sort().join(','); }
+
+  // 独立预期：机器人+工业自动化、AI+工业应用
+  const robotInd = LS.classifyItem({ tags: ['机械臂', 'PLC'], series: '' });
+  const aiInd = LS.classifyItem({ tags: ['深度学习', '预测性维护'], series: '' });
+  check('K19.1 多方向文章独立预期：机器人+工业、AI+工业同时命中对应方向',
+    sortKeys(robotInd) === 'industrial,robotics' && sortKeys(aiInd) === 'ai,industrial',
+    JSON.stringify({ robotInd: robotInd, aiInd: aiInd }));
+
+  // 新增文章自动分类：MoveIt 2 / Isaac Sim / 运动规划 / Nav2（不含“机器人”标签）
+  const newMoveit = LS.classifyItem({ tags: ['MoveIt 2', '运动规划'] });
+  const newIsaac = LS.classifyItem({ tags: ['Isaac Sim', 'Nav2'] });
+  check('K19.2 新增机器人文章（MoveIt 2/Isaac Sim/运动规划/Nav2）无“机器人”标签也可自动归入 robotics',
+    sortKeys(newMoveit) === 'robotics' && sortKeys(newIsaac) === 'robotics',
+    JSON.stringify({ newMoveit: newMoveit, newIsaac: newIsaac }));
+
+  // 缺少 tags 或 series 的文章
+  const noTagsWithSeries = LS.classifyItem({ title: '工业排程', series: '工业智能调度与生产系统优化系列' });
+  const noTagsNoSeries = LS.classifyItem({ title: '机器人导论', tags: null, series: undefined });
+  const blankTags = LS.classifyItem({ tags: ['  ', '', null, 123], series: '   ' });
+  check('K19.3 缺失 tags/series 或非法值安全：有工业系列仍归 industrial，其余归空（unknown）',
+    sortKeys(noTagsWithSeries) === 'industrial' &&
+    noTagsNoSeries.length === 0 && blankTags.length === 0,
+    JSON.stringify({ noTagsWithSeries: noTagsWithSeries, noTagsNoSeries: noTagsNoSeries, blankTags: blankTags }));
+
+  // 非技术类文章
+  const nonTech = LS.classifyItem({ title: '周末徒步与读书随笔', tags: ['旅行', '读书', '随笔'], series: '' });
+  check('K19.4 非技术类文章不误归入任何技术方向', nonTech.length === 0, JSON.stringify(nonTech));
+
+  // 学习资料（material）与 summarize 一致性
+  const matMeta = { title: 'UR5 CAD 模型', category: '机械臂CAD模型', kind: 'STEP' };
+  const matDirs = LS.classifyItem(matMeta);
+  const sMat = LS.summarize({
+    records: [rec('material', 'lm-000001', { lastSeenAt: NOW - 1000 })],
+    categories: CATS,
+    content: { material: { 'lm-000001': matMeta } },
+    now: NOW
+  });
+  const sumMatDirs = sMat.directions.filter(function (d) { return d.count > 0; }).map(function (d) { return d.key; });
+  check('K19.5 classifyItem 与 summarize 对 material 归类一致且不标 missing',
+    sortKeys(matDirs) === 'robotics' && sortKeys(sumMatDirs) === 'robotics' && sMat.quality.missing === 0,
+    JSON.stringify({ matDirs: matDirs, sumMatDirs: sumMatDirs, missing: sMat.quality.missing }));
+})();
+
+// ---------------------------------------------------------------- K20 数据边界与异常本地存储防御（G2）
+(function () {
+  // 重复记录乱序 + 空白键 + 非法 updatedAt
+  const sDup = run([
+    post('p1', { lastSeenAt: NOW - 500, updatedAt: 200, readState: 'done', title: '较新记录' }),
+    post('p1', { lastSeenAt: NOW - 500, updatedAt: 100, readState: 'reading', title: '较旧记录' }),
+    post('p1', { lastSeenAt: NOW - 500, updatedAt: 'invalid', readState: 'none', title: '损坏时间' }),
+    rec('   ', 'p2', { lastSeenAt: NOW - 500 }),
+    rec('post', '   ', { lastSeenAt: NOW - 500 })
+  ]);
+  check('K20.1 乱序重复记录保留 updatedAt 较新者，空白 type/refId 被忽略',
+    sDup.totals.records === 1 && sDup.totals.duplicates === 2 &&
+    sDup.totals.done === 1 && sDup.recent[0].title === '较新记录',
+    JSON.stringify({ totals: sDup.totals, title: sDup.recent[0] && sDup.recent[0].title }));
+
+  // 空白/非字符串 favCat 回退 default
+  const sCat = run([
+    post('p1', { fav: 1, favCat: '   ' }),
+    post('p2', { fav: 1, favCat: 42 })
+  ]);
+  const defCat = sCat.favCategories.find(function (c) { return c.id === 'default'; });
+  check('K20.2 空白或非字符串 favCat 回退默认分类，不计入 unknownFavCategory',
+    sCat.unknownFavCategory === 0 && defCat && defCat.count === 2,
+    JSON.stringify({ unknown: sCat.unknownFavCategory, defCount: defCat && defCat.count }));
+
+  // 损坏 readState / 越界 progress / 负时间戳 / 过期窗口
+  const sDirty = run([
+    post('p1', { readState: 'corrupted', progress: 99, lastSeenAt: NOW - 1000 }),
+    post('p2', { readState: 'reading', progress: -0.4, lastSeenAt: -500 }),
+    post('p3', { readState: 'done', progress: Number.NaN, lastSeenAt: NOW - 45 * DAY })
+  ]);
+  check('K20.3 异常 readState/progress/时间戳安全归一化，过期记录不进 30 天窗口',
+    sDirty.totals.records === 3 && sDirty.totals.viewed === 2 &&
+    sDirty.totals.reading === 1 && sDirty.totals.done === 1 &&
+    sDirty.recentDirections.uniqueContent === 1 &&
+    sDirty.recent.every(function (r) { return r.progress >= 0 && r.progress <= 1; }),
+    JSON.stringify({ totals: sDirty.totals, recentUnique: sDirty.recentDirections.uniqueContent }));
+})();
+
+// ---------------------------------------------------------------- K21 跨模块一致性：LearningStats 与 LearningProgress（G2）
+(function () {
+  const LP = require(path.resolve(__dirname, '..', 'js', 'learning-progress.js'));
+
+  const dupRows = [
+    post('a1', { readState: 'done', progress: 1, updatedAt: 500, lastSeenAt: NOW - 1000 }),
+    post('a1', { readState: 'reading', progress: 0.2, updatedAt: 100, lastSeenAt: NOW - 2000 }),
+    post('a2', { readState: 'reading', progress: 0.45, updatedAt: 300, lastSeenAt: NOW - 1500 }),
+    post('a3', { readState: 'none', progress: 0, updatedAt: 200, lastSeenAt: 0 })
+  ];
+  const route = {
+    slug: 'test-route', code: 'L1', title: '测试路线',
+    uniqueIds: ['a1', 'a2', 'a3'],
+    intro: [],
+    stages: [{
+      index: 1, title: '阶段一',
+      articles: [
+        { id: 'a1', title: '文章1' },
+        { id: 'a2', title: '文章2' },
+        { id: 'a3', title: '文章3' }
+      ]
+    }],
+    cases: []
+  };
+
+  const stat = LS.summarize({ records: dupRows, categories: CATS, content: null, now: NOW });
+  const prog = LP.evaluateRoute(route, { rows: dupRows, complete: true, source: 'database', warning: '' });
+  check('K21.1 重复记录去重口径一致：LearningStats 与 LearningProgress 均按 updatedAt 保留 done',
+    stat.totals.done === 1 && stat.totals.reading === 1 &&
+    prog.done === 1 && prog.reading === 1 && prog.next && prog.next.id === 'a2' && prog.next.resumable === true,
+    JSON.stringify({ statDone: stat.totals.done, progDone: prog.done, next: prog.next && prog.next.id }));
+
+  const emptyProg = LP.evaluateRoute(route, { rows: [], complete: true, source: 'database', warning: '' });
+  const incompleteProg = LP.evaluateRoute(route, { rows: dupRows, complete: false, source: 'cache', warning: '缓存回退' });
+  check('K21.2 空记录与不完整快照边界：空记录为 not_started，不完整快照不确认进度',
+    emptyProg.state === 'not_started' && emptyProg.done === 0 && emptyProg.next && emptyProg.next.id === 'a1' &&
+    incompleteProg.confirmed === false && incompleteProg.state === 'incomplete' && incompleteProg.next === null,
+    JSON.stringify({ emptyState: emptyProg.state, incompleteState: incompleteProg.state }));
+
+  check('K21.3 续读区间 [0.05, 0.95) 边界严格一致',
+    LP.isResumable({ readState: 'reading', progress: 0.04 }) === false &&
+    LP.isResumable({ readState: 'reading', progress: 0.05 }) === true &&
+    LP.isResumable({ readState: 'reading', progress: 0.94 }) === true &&
+    LP.isResumable({ readState: 'reading', progress: 0.95 }) === false &&
+    LP.isResumable({ readState: 'done', progress: 0.5 }) === false);
 })();
 
 console.log('\n合计 ' + (pass + fail) + ' 项，PASS ' + pass + '，FAIL ' + fail);

@@ -167,6 +167,7 @@
     }
     function clientToWorld(cx, cy) {
       const r = svg.getBoundingClientRect();
+      if (!r.width || !r.height) return { x: state.view.x, y: state.view.y };
       return {
         x: state.view.x + (cx - r.left) / r.width * state.view.w,
         y: state.view.y + (cy - r.top) / r.height * state.view.h
@@ -348,10 +349,16 @@
     }
 
     function renderList(nodes) {
+      const q = state.filters.query.trim();
+      const visible = q ? nodes.filter(function (n) { return state.matchKeys.has(n.key); }) : nodes;
       state.listBuiltKey = state.filters.query + '|' + state.filters.types.join(',') + '|' + state.filters.kinds.join(',') + '|' + state.localMode + '|' + state.selected;
+      if (!visible.length) {
+        listBox.innerHTML = '<div class="graph-list-empty">没有匹配的节点</div>';
+        return;
+      }
       const parts = [];
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
+      for (let i = 0; i < visible.length; i++) {
+        const n = visible[i];
         const meta = (typeLabels[n.type] || n.type) +
           (n.example ? ' · 示例' : '') +
           (isolatedSet.has(n.key) ? ' · 孤立节点' : '');
@@ -375,12 +382,15 @@
     }
 
     function cssEscape(v) {
-      return (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(v) : String(v).replace(/["\\]/g, '\\$&');
+      return (typeof CSS !== 'undefined' && CSS.escape)
+        ? CSS.escape(v)
+        : String(v).replace(/["\\]/g, function (c) { return '\\' + c; });
     }
 
     // ---------- 选中与详情 ----------
     function select(key) {
       const prev = state.selected;
+      const wasLocal = state.localMode;
       state.selected = key || '';
       if (!state.selected) {
         state.localMode = false;
@@ -388,8 +398,8 @@
         btnLocal.classList.remove('on');
       }
       renderDetail();
-      if (state.localMode) {
-        // 一跳局部视图的可见子图随选中节点变化，必须重建
+      if (state.localMode || wasLocal) {
+        // 一跳局部视图的可见子图随选中节点变化（含关闭局部视图时恢复全图），必须重建
         render();
         return;
       }
@@ -474,6 +484,7 @@
       if (state.drag && ev.pointerId === state.drag.id) {
         const d = state.drag;
         const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const dx = (ev.clientX - d.x) / rect.width * state.view.w;
         const dy = (ev.clientY - d.y) / rect.height * state.view.h;
         state.view.x = d.vx - dx;
@@ -493,14 +504,18 @@
     }
     function onSearchInput() {
       state.filters.query = search.value || '';
-      if (state.nodeEls && state.nodeEls.size) applyQueryHighlight();
-      else render();
+      if (state.nodeEls && state.nodeEls.size) {
+        applyQueryHighlight();
+        if (state.listMode) renderList(state.lastNodes);
+      } else {
+        render();
+      }
     }
     function onSearchKey(ev) {
       if (ev.key !== 'Enter') return;
       const q = state.filters.query.trim().toLowerCase();
       if (!q) return;
-      const hit = model.nodes.find(function (n) {
+      const hit = state.lastNodes.find(function (n) {
         return n.title.toLowerCase().indexOf(q) !== -1 || n.refId.toLowerCase().indexOf(q) !== -1;
       });
       if (hit) { select(hit.key); centerOn(hit.key); }

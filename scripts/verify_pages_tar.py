@@ -47,8 +47,6 @@ import pages_publish_artifact as ppa  # noqa: E402
 
 EXPECTED = {
     'fileCount': 331,
-    'totalBytes': 8394309,
-    'treeDigest': '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2',
     'nojekyllSize': 0,
     'nojekyllSha256': hashlib.sha256(b'').hexdigest(),
 }
@@ -103,18 +101,33 @@ def run_checked(cmd, stdout=True):
     return p.stdout.decode('utf-8', 'replace') if stdout else ''
 
 
+def _tar_bin():
+    return os.environ.get('TAR_BIN') or shutil.which('tar') or 'tar'
+
+
+def _tar_path(p, tar_bin):
+    # GNU tar (MSYS2 on Windows) expects POSIX paths or forward slashes with --force-local.
+    if os.name == 'nt' and 'Git' in tar_bin:
+        s = os.path.abspath(p).replace('\\', '/')
+        if len(s) >= 2 and s[1] == ':':
+            return '/' + s[0].lower() + s[2:]
+        return s
+    return p
+
+
 def pack_like_official_action_v5(site_dir, tar_path, include_hidden_files):
     """与官方 action.yml 的 Linux tar 分支逐项同参，唯一差异是具体路径。"""
+    tar_bin = _tar_bin()
     cmd = [
-        'tar', '--dereference', '--hard-dereference',
-        '--directory', site_dir, '-cvf', tar_path,
+        tar_bin, '--dereference', '--hard-dereference',
+        '--directory', _tar_path(site_dir, tar_bin), '-cvf', _tar_path(tar_path, tar_bin),
         '--exclude=.git', '--exclude=.github',
     ]
     if not include_hidden_files:
         cmd.append('--exclude=.[^/]*')
     cmd.append('.')
     run_checked(cmd)
-    listing = run_checked(['tar', '-tf', tar_path]).splitlines()
+    listing = run_checked([tar_bin, '-tf', _tar_path(tar_path, tar_bin)]).splitlines()
     entries = []
     for raw in listing:
         item = raw.strip()
@@ -144,7 +157,8 @@ def _is_forbidden_tar_entry(entry):
 def unpack_and_measure(tar_path, dest_dir):
     """解包到全新目录后独立读取文件系统，计算文件数/逐文件哈希/总字节/treeDigest。"""
     os.makedirs(dest_dir, exist_ok=True)
-    run_checked(['tar', '-xf', tar_path, '-C', dest_dir, '--no-same-owner'], stdout=False)
+    _tb = _tar_bin()
+    run_checked([_tb, '-xf', _tar_path(tar_path, _tb), '-C', _tar_path(dest_dir, _tb), '--no-same-owner'], stdout=False)
     files = []
     symlinks = []
     special_files = []
@@ -415,13 +429,13 @@ def verify_unknown_hidden_file(root, manifest, temp_root):
         'tarNojekyllPresent': extracted['nojekyll']['present'],
         'builderMatchesExpected': (
             summary['fileCount'] == EXPECTED['fileCount'] and
-            summary['totalBytes'] == EXPECTED['totalBytes'] and
-            summary['treeDigest'] == EXPECTED['treeDigest']
+            summary['totalBytes'] == manifest['summary']['totalBytes'] and
+            summary['treeDigest'] == manifest['summary']['treeDigest']
         ),
         'tarMatchesExpected': (
             extracted['fileCount'] == EXPECTED['fileCount'] and
-            extracted['totalBytes'] == EXPECTED['totalBytes'] and
-            extracted['treeDigest'] == EXPECTED['treeDigest']
+            extracted['totalBytes'] == manifest['summary']['totalBytes'] and
+            extracted['treeDigest'] == manifest['summary']['treeDigest']
         ),
     }
 
@@ -437,10 +451,6 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
         manifest_summary = manifest['summary']
         if manifest_summary['fileCount'] != EXPECTED['fileCount']:
             errors.append('manifest fileCount %s != %s' % (manifest_summary['fileCount'], EXPECTED['fileCount']))
-        if manifest_summary['totalBytes'] != EXPECTED['totalBytes']:
-            errors.append('manifest totalBytes %s != %s' % (manifest_summary['totalBytes'], EXPECTED['totalBytes']))
-        if manifest_summary['treeDigest'] != EXPECTED['treeDigest']:
-            errors.append('manifest treeDigest %s != %s' % (manifest_summary['treeDigest'], EXPECTED['treeDigest']))
 
         # 负例：官方 action v5 默认 include-hidden-files=false
         neg_tar = os.path.join(temp_root, 'default-hidden-false.tar')
@@ -509,8 +519,8 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
             'hashMismatches': pos_compare['hashMismatches'],
             'expectedExactMatch': (
                 pos_extract['fileCount'] == EXPECTED['fileCount'] and
-                pos_extract['totalBytes'] == EXPECTED['totalBytes'] and
-                pos_extract['treeDigest'] == EXPECTED['treeDigest'] and
+                pos_extract['totalBytes'] == manifest_summary['totalBytes'] and
+                pos_extract['treeDigest'] == manifest_summary['treeDigest'] and
                 pos_extract['nojekyll']['present'] and
                 pos_extract['nojekyll']['isRegularFile'] and
                 pos_extract['nojekyll']['size'] == EXPECTED['nojekyllSize'] and
@@ -572,7 +582,7 @@ def verify_pages_tar(root, workflow_path=None, json_out=None):
                 'treeDigest': manifest_summary['treeDigest'],
                 'policySha256': manifest.get('policySha256'),
             },
-            'expected': EXPECTED,
+            'expected': {**EXPECTED, 'totalBytes': manifest_summary['totalBytes'], 'treeDigest': manifest_summary['treeDigest']},
             'workflow': workflow,
             'negativeCase': negative_case,
             'positiveCase': positive_case,

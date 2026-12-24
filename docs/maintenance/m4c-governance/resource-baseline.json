@@ -19,28 +19,28 @@
         "sha256": "0db20cfb0a82b32c858c46c80c137a5af1cd33b0deda4726ac13938b5a0c45b2"
       },
       {
-        "bytes": 80089,
+        "bytes": 80483,
         "path": "js/knowledge.js",
-        "sha256": "fe382e223db660d3e4637448c0458045f4c180f03d94109f73c7366628db8606"
+        "sha256": "ee1b0053e2bf4c215858553462fe18f63740cf5ed5d23a0153f838dece9d9b09"
       },
       {
-        "bytes": 440845,
+        "bytes": 443509,
         "path": "js/app.js",
-        "sha256": "7a5a6272fadc11ef94291ba3a0ac0725abed378b75b8a28605b2f44f98ba712b"
+        "sha256": "391db630d78790a02b4e47f901ac3316124fdaa710c1c23e8637ceca9fd0ae7f"
       }
     ],
-    "headroomBytes": 48768,
-    "jsBytes": 591232
+    "headroomBytes": 45710,
+    "jsBytes": 594290
   },
   "firstScreenJsBudget": 640000,
   "graphNodes": 573,
   "papers": 302,
   "phase": "M4C",
   "posts": 126,
-  "recordedAt": "2026-12-22",
+  "recordedAt": "2026-12-23",
   "schemaVersion": 1,
   "searchIndexBytes": 1005104,
   "sitemap": 143,
   "staticPages": 126,
-  "swCacheVersion": "2026-12-22-1"
+  "swCacheVersion": "2026-12-23-1"
 }

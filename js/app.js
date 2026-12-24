@@ -7,7 +7,7 @@
 // ============================================
 // M5A：页面运行版本，必须与 sw.js 的 CACHE_VERSION 一致（治理测试守护）。
 // 旧页面通过它向 SW 声明自己的版本，避免跨版本混用延迟加载资源。
-const APP_VERSION = '2026-12-22-1';
+const APP_VERSION = '2026-12-23-1';
 window.__APP_VERSION__ = APP_VERSION;
 
 // M5B-R3：等待中的新版 SW 首次激活必须避开页面初始加载中的在途请求。
@@ -306,12 +306,15 @@ const MONTH_NAMES = ['一月', '二月', '三月', '四月', '五月', '六月',
 function formatDate(dateStr) {
   // `YYYY-MM-DD` 表示“日历日期”而非时间点：直接取年月日字段，
   // 避免 new Date('2026-08-09') 按 UTC 解析后再用本地 getDate() 造成跨时区偏移
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || '').trim());
+  const raw = String(dateStr || '').trim();
+  if (!raw) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
   if (m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31) {
     return `${+m[1]}年${MONTH_NAMES[+m[2] - 1]}${+m[3]}日`;
   }
-  // 其它（完整时间戳等）保持原有语义：按本地时区换算
-  const d = new Date(dateStr);
+  // 其它（完整时间戳等）保持原有语义：按本地时区换算；非法日期原样回退
+  const d = new Date(raw);
+  if (isNaN(d.getTime())) return raw;
   return `${d.getFullYear()}年${MONTH_NAMES[d.getMonth()]}${d.getDate()}日`;
 }
 
@@ -333,7 +336,7 @@ function getExcerpt(post) {
 function getAllTags() {
   const tagMap = {};
   getAllPosts().forEach(post => {
-    post.tags.forEach(tag => {
+    (post.tags || []).forEach(tag => {
       tagMap[tag] = (tagMap[tag] || 0) + 1;
     });
   });
@@ -451,7 +454,7 @@ function setMeta(title, desc) {
 }
 
 const STATIC_META = {
-  '/tech': ['技术导航', 'R1–R6 六个机器人技术系列与三条系统化学习路线的统一入口'],
+  '/tech': ['技术导航', 'R1–R9 九个机器人与工业自动化技术系列与三条系统化学习路线的统一入口'],
   '/courses': ['课程笔记', '香港大学与本科阶段课程的核心笔记，按学科方向整理'],
   '/papers': ['论文与学习资料', '机器人、具身智能、控制与制造方向的论文与课件收藏'],
   '/code': ['代码与文件库', '项目代码、部署脚本与工程文件的整理'],
@@ -536,7 +539,7 @@ function updateMetaForRoute(hash) {
       const r = _techModel.routeBySlug[parsed.slug];
       setMeta(r.title, r.goal);
     } else {
-      setMeta('技术导航', 'R1–R6 六个机器人技术系列与三条系统化学习路线的统一入口');
+      setMeta('技术导航', STATIC_META['/tech'][1]);
     }
     setCanonical(null);
     return;
@@ -3462,10 +3465,10 @@ function homeEmptyHtml(text) {
 
 // 方向 → 真实存在的标签页（只从已加载文章标签里取，绝不自造方向路由）
 function homeDirectionTag(directionKey) {
+  if (!directionKey || directionKey === 'unknown' || typeof LearningStats === 'undefined') return '';
   const counts = {};
   getAllPosts().forEach(function (p) {
     (p.tags || []).forEach(function (t) {
-      if (typeof LearningStats === 'undefined') return;
       if (LearningStats.classify([t]).indexOf(directionKey) === -1) return;
       counts[t] = (counts[t] || 0) + 1;
     });
@@ -3559,7 +3562,7 @@ function homeRenderBlocks(prefs, data) {
   }
   if (order.indexOf('directions') !== -1) {
     blocks.directions = homeBlockShell('directions', '最近学习方向',
-      '复用知识库统计口径：只按内容自带标签/分类归类',
+      '复用知识库统计口径：按内容自带标签、分类与系列归类',
       '<a class="hp-more" href="#/knowledge?tab=stats">查看统计</a>',
       '<div id="hpDirections">' + homeDirectionsHtml(ctx.directions) + '</div>');
   }
@@ -3578,13 +3581,12 @@ function homeLoadDirections(rows) {
   (rows || []).forEach(function (r) {
     if (r && r.lastSeenAt > 0 && r.lastSeenAt >= since) types[r.type] = true;
   });
-  const need = [];
-  if (types.course && !dataReady('courses')) need.push('courses');
-  if ((types.paper || types.material) && !dataReady('papers')) need.push('papers');
+  const jobs = [];
+  if (types.course && !dataReady('courses')) jobs.push(loadData('courses').catch(function () { return null; }));
+  if ((types.paper || types.material) && !dataReady('papers')) jobs.push(loadData('papers').catch(function () { return null; }));
+  if (types.project && typeof PROJECTS === 'undefined') jobs.push(loadProjects().catch(function () { return null; }));
   // 代码库元数据 380KB：首页不加载，相关记录按"元数据缺失"处理，不影响其它模块
-  const load = need.length
-    ? Promise.all(need.map(function (k) { return loadData(k).catch(function () { return null; }); }))
-    : Promise.resolve();
+  const load = jobs.length ? Promise.all(jobs) : Promise.resolve();
   return load.then(kmLoadStatsModule).then(function (LS) {
     const summary = LS.summarize({
       records: rows,
@@ -5094,7 +5096,7 @@ function renderPostView(post, content) {
             ${postMinutes(post)} 分钟阅读
           </span>
           <div class="article-card-tags">
-            ${post.tags.map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
+            ${(post.tags || []).map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
           </div>
           ${staticPostPermalink(post)}
         </div>
@@ -5127,7 +5129,7 @@ function renderPost(id) {
 
 // 上一篇/下一篇（按日期）+ 基于标签重叠的相关推荐
 function renderPostNav(post) {
-  const posts = getAllPosts().slice().sort((a, b) => b.date.localeCompare(a.date));
+  const posts = getAllPosts().slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const idx = posts.findIndex(p => p.id === post.id);
   const newer = idx > 0 ? posts[idx - 1] : null;
   const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null;
@@ -5218,7 +5220,7 @@ function renderTags(tag) {
               ${formatDate(post.date)}
             </span>
             <div class="article-card-tags">
-              ${post.tags.map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
+              ${(post.tags || []).map(t => `<span class="tag" data-tag-link="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
             </div>
           </div>
         </article>
@@ -6220,13 +6222,13 @@ function renderMaterialsTab() {
     </div>
   `;
 
-  let filtered = LEARNING_MATERIALS;
+  let filtered = Array.isArray(LEARNING_MATERIALS) ? LEARNING_MATERIALS : [];
   if (paperSearchQuery) {
     const q = paperSearchQuery.toLowerCase();
     filtered = filtered.filter(m =>
-      m.name.toLowerCase().includes(q) ||
-      m.category.toLowerCase().includes(q) ||
-      (m.subcategory || '').toLowerCase().includes(q)
+      String((m && m.name) || '').toLowerCase().includes(q) ||
+      String((m && m.category) || '').toLowerCase().includes(q) ||
+      String((m && m.subcategory) || '').toLowerCase().includes(q)
     );
   }
 
@@ -6235,8 +6237,10 @@ function renderMaterialsTab() {
   } else {
     const grouped = {};
     filtered.forEach(m => {
-      if (!grouped[m.category]) grouped[m.category] = [];
-      grouped[m.category].push(m);
+      if (!m) return;
+      const cat = m.category || '未分类';
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push(m);
     });
 
     const catIcons = { 'ANSYS仿真': '🔧', '机械臂CAD模型': '🦾', 'CAD建模': '📐' };
@@ -6245,7 +6249,7 @@ function renderMaterialsTab() {
       html += `
         <div class="course-section">
           <h2 class="course-section-title">
-            ${catIcons[cat] || '📁'} ${cat}
+            ${catIcons[cat] || '📁'} ${escapeHtml(cat)}
             <span class="section-count">${materials.length} 个文件</span>
           </h2>
           <div class="file-list">
@@ -6508,24 +6512,30 @@ function renderProjectMissing(id) {
 }
 
 function renderArchive() {
-  const posts = getAllPosts().slice().sort((a, b) => b.date.localeCompare(a.date));
+  const posts = getAllPosts().slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   const byYear = {};
   posts.forEach(p => {
-    const y = p.date.slice(0, 4);
+    const rawDate = String((p && p.date) || '');
+    const y = /^\d{4}/.test(rawDate) ? rawDate.slice(0, 4) : '未知';
     if (!byYear[y]) byYear[y] = [];
     byYear[y].push(p);
   });
-  const years = Object.keys(byYear).sort((a, b) => b - a);
+  const years = Object.keys(byYear).sort((a, b) => {
+    if (a === '未知') return 1;
+    if (b === '未知') return -1;
+    return Number(b) - Number(a);
+  });
   let html = `<h1 class="page-title">文章归档</h1><p class="page-desc">共 ${posts.length} 篇文章</p>`;
   years.forEach(y => {
-    html += `<div class="archive-year">${y} 年 (${byYear[y].length})</div>`;
+    html += `<div class="archive-year">${escapeHtml(y)} 年 (${byYear[y].length})</div>`;
     byYear[y].forEach(p => {
-      const mm = p.date.slice(5, 7);
-      const dd = p.date.slice(8, 10);
+      const rawDate = String((p && p.date) || '');
+      const mm = rawDate.length >= 7 ? rawDate.slice(5, 7) : '--';
+      const dd = rawDate.length >= 10 ? rawDate.slice(8, 10) : '--';
       html += `
         <div class="archive-item">
-          <span class="archive-date">${mm}-${dd}</span>
-          <a href="#/post/${p.id}" class="archive-title">${escapeHtml(p.title)}</a>
+          <span class="archive-date">${escapeHtml(mm)}-${escapeHtml(dd)}</span>
+          <a href="#/post/${encodeURIComponent(String(p.id || ''))}" class="archive-title">${escapeHtml(p.title)}</a>
         </div>`;
     });
   });
@@ -6689,10 +6699,14 @@ function kmTitleOf(type, refId) {
       const c = (typeof COURSES !== 'undefined' ? COURSES : []).find(x => x.id === refId);
       return c ? c.name : '';
     }
-    if (type === 'paper' || type === 'material') {
+    if (type === 'paper') {
       const list = (typeof PAPERS !== 'undefined' ? PAPERS : []);
       const p = list.find(x => x.id === refId);
       return p ? (p.title || '') : '';
+    }
+    if (type === 'material') {
+      const m = findMaterialByTarget(refId);
+      return m ? (m.name || '') : '';
     }
     if (type === 'lib') {
       const list = (typeof CODE_LIBS !== 'undefined' ? CODE_LIBS : []);
@@ -6902,10 +6916,21 @@ function lpSeriesEvaluation(series, norm, LP) {
   if (norm.status !== 'ready' || !LP) {
     return { status: norm.status, total: total, done: 0, reading: 0, readingProgress: 0, percent: 0, state: norm.status === 'incomplete' ? 'incomplete' : 'unavailable', stateLabel: norm.status === 'incomplete' ? '数据不完整' : '暂不可用' };
   }
-  const map = new Map();
-  norm.rows.forEach(function (r) {
-    if (r && r.type === 'post' && r.refId) map.set(String(r.refId), r);
-  });
+  const map = typeof LP.recordMap === 'function' ? LP.recordMap(norm.rows) : (function () {
+    const m = new Map();
+    norm.rows.forEach(function (r) {
+      if (!r || r.type !== 'post' || !r.refId) return;
+      const id = String(r.refId).trim();
+      if (!id) return;
+      const prev = m.get(id);
+      const ts = Number(r.updatedAt);
+      const pts = prev ? Number(prev.updatedAt) : 0;
+      if (!prev || (Number.isFinite(ts) && ts > 0 ? ts : 0) > (Number.isFinite(pts) && pts > 0 ? pts : 0)) {
+        m.set(id, r);
+      }
+    });
+    return m;
+  })();
   let done = 0, reading = 0, rp = 0;
   ids.forEach(function (id) {
     const cls = LP.classifyRecord(map.get(id));
@@ -7371,10 +7396,15 @@ function kmResolve(type, refId) {
     found = COURSES.find(x => x.id === refId);
     return found ? { state: 'exists', title: found.name } : { state: 'missing', title: '' };
   }
-  if (type === 'paper' || type === 'material') {
+  if (type === 'paper') {
     if (typeof PAPERS === 'undefined') return { state: 'unknown', title: '' };
     found = PAPERS.find(x => x.id === refId);
     return found ? { state: 'exists', title: found.title } : { state: 'missing', title: '' };
+  }
+  if (type === 'material') {
+    if (typeof LEARNING_MATERIALS === 'undefined') return { state: 'unknown', title: '' };
+    found = findMaterialByTarget(refId);
+    return found ? { state: 'exists', title: found.name || '' } : { state: 'missing', title: '' };
   }
   if (type === 'lib') {
     if (typeof CODE_LIBS === 'undefined') return { state: 'unknown', title: '' };
@@ -7544,11 +7574,15 @@ function kmRenderBulkBar(tab, rows) {
     '</div>';
 }
 
+let _kmTabGen = 0;
+
 function fillKnowledgeTab(tab) {
   if (tab === 'stats') return;                       // 统计视图由 fillKnowledgeStats 负责
   const host = document.getElementById('kmList');
   const stats = document.getElementById('kmStats');
   if (!host || !kmAvailable()) return;
+  const gen = ++_kmTabGen;
+  const token = _routeToken;
   const doneOnly = tab === 'history' ? kmStateFromHash(location.hash) : '';
   const query = tab === 'continue' ? Knowledge.list({ flag: 'continue', limit: 6 })
     : tab === 'favorites' ? Knowledge.list({ flag: 'fav', sort: 'fav' })
@@ -7556,7 +7590,13 @@ function fillKnowledgeTab(tab) {
         // 只看已完成：不要求存在浏览历史，手动标记已读也应该出现在这里
         : doneOnly ? Knowledge.list({ readState: 'done', sort: 'recent' })
           : Knowledge.list({ flag: 'history', sort: 'recent', limit: 100 });
+  function isStale() {
+    if (gen !== _kmTabGen || token !== _routeToken || !host.isConnected) return true;
+    const h = location.hash.slice(1) || '/';
+    return !isKnowledgeRoute(h) || kmTabFromHash(h) !== tab;
+  }
   Promise.all([query, Knowledge.counts(), Knowledge.categories()]).then(function (res) {
+    if (isStale()) return;
     const allRows = res[0] || [];
     const c = res[1] || {};
     _kmCats = res[2] || [];
@@ -7588,6 +7628,7 @@ function fillKnowledgeTab(tab) {
     }
     host.innerHTML = kmGroupHtml(rows, tab);
   }).catch(function () {
+    if (isStale()) return;
     host.innerHTML = '<div class="km-empty"><p>读取本地数据失败。</p></div>';
   });
 }
@@ -7621,7 +7662,7 @@ function kmLoadStatsModule() {
 function kmStatsContent() {
   const content = {};
   content.post = {};
-  getAllPosts().forEach(function (p) { content.post[p.id] = { title: p.title, tags: p.tags }; });
+  getAllPosts().forEach(function (p) { content.post[p.id] = { title: p.title, tags: p.tags, series: p.series || '' }; });
   if (typeof PROJECTS !== 'undefined') {
     content.project = {};
     PROJECTS.forEach(function (p) { content.project[p.id] = { title: p.name, tags: p.tags, tech: p.tech }; });
@@ -7636,7 +7677,14 @@ function kmStatsContent() {
       papers[p.id] = { title: p.title, category: p.category, collections: p.collections };
     });
     content.paper = papers;
-    content.material = papers;
+    if (typeof LEARNING_MATERIALS !== 'undefined') {
+      const materials = {};
+      LEARNING_MATERIALS.forEach(function (m) {
+        const key = materialTargetKey(m);
+        if (key) materials[key] = { title: m.name, category: m.category, kind: m.subcategory || '' };
+      });
+      content.material = materials;
+    }
   }
   if (dataReady('codefiles')) {
     content.lib = {};
@@ -7649,14 +7697,13 @@ function kmStatsContent() {
 function kmStatsPrepare(records) {
   const types = {};
   (records || []).forEach(function (r) { if (r && r.type) types[r.type] = true; });
-  const need = [];
-  if (types.course && !dataReady('courses')) need.push('courses');
-  if ((types.paper || types.material) && !dataReady('papers')) need.push('papers');
-  if (types.lib && !dataReady('codefiles')) need.push('codefiles');
-  if (!need.length) return Promise.resolve();
-  return Promise.all(need.map(function (k) {
-    return loadData(k).catch(function () { return null; });
-  }));
+  const jobs = [];
+  if (types.course && !dataReady('courses')) jobs.push(loadData('courses').catch(function () { return null; }));
+  if ((types.paper || types.material) && !dataReady('papers')) jobs.push(loadData('papers').catch(function () { return null; }));
+  if (types.lib && !dataReady('codefiles')) jobs.push(loadData('codefiles').catch(function () { return null; }));
+  if (types.project && typeof PROJECTS === 'undefined') jobs.push(loadProjects().catch(function () { return null; }));
+  if (!jobs.length) return Promise.resolve();
+  return Promise.all(jobs);
 }
 
 /**
@@ -7772,7 +7819,7 @@ function kmStatsScopeHtml(r) {
     s.completion.doneAuto + ' 条）；进度 100% 不单独算作已完成']);
   rows.push(['完成率分母', '已浏览文章 ' + s.completion.viewed + ' 篇（课程、项目等没有可靠阅读进度，不计入）']);
   rows.push(['收藏 / 待读', '两个数字可以重叠：' + s.totals.favLater + ' 条同时属于两者，不能相加当作唯一内容数']);
-  rows.push(['技术方向', '只按内容自带标签/分类/技术栈归类，不看标题；一条内容可属于多个方向，' +
+  rows.push(['技术方向', '只按内容自带标签/分类/技术栈/系列归类，不看标题；一条内容可属于多个方向，' +
     '方向计数合计 ' + s.directionTotals.assignments + ' 可大于唯一内容 ' + s.directionTotals.uniqueContent]);
   if (s.quality.missing) rows.push(['失效内容', s.quality.missing + ' 条记录指向的内容已删除或改名，已按"内容已删除"标注']);
   if (s.quality.unknownMeta) rows.push(['元数据缺失', s.quality.unknownMeta + ' 条记录的类型元数据未加载，方向计入"未分类"']);
@@ -8271,8 +8318,10 @@ function relatedApplyReady(hash, expectedToken) {
     if (token !== _routeToken) return;
     relatedPaint(slot, key, token, explicit);
   };
-  if (needCourses) loadData('courses').then(redo);
-  if (needLibs) loadData('codefiles').then(redo);
+  const jobs = [];
+  if (needCourses) jobs.push(loadData('courses'));
+  if (needLibs) jobs.push(loadData('codefiles'));
+  Promise.all(jobs).then(redo).catch(function () { /* 补齐失败保留已有相关推荐 */ });
 }
 
 // 个人操作：捕获阶段拦截，避免触发卡片本身的导航
@@ -9652,6 +9701,7 @@ window.toggleTheme = toggleTheme;
 (function initTheme() {
   let theme = null;
   try { theme = localStorage.getItem('theme'); } catch (e) { theme = null; }
+  if (theme !== 'dark' && theme !== 'light') theme = null;
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   if (!theme && mq) theme = mq.matches ? 'dark' : 'light';
   applyTheme(theme || 'light');
@@ -9659,7 +9709,7 @@ window.toggleTheme = toggleTheme;
     mq.addEventListener('change', function (e) {
       let stored = null;
       try { stored = localStorage.getItem('theme'); } catch (err) { /* 忽略存储失败 */ }
-      if (!stored) applyTheme(e.matches ? 'dark' : 'light');
+      if (stored !== 'dark' && stored !== 'light') applyTheme(e.matches ? 'dark' : 'light');
     });
   }
   const btn = document.getElementById('themeToggle');

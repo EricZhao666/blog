@@ -51,15 +51,15 @@
 
 ## 03 · 技术特点与工程质量
 
-- **轻量前端**：原生 JavaScript、HTML、CSS，采用 SPA 与预渲染静态文章页，无需后端服务；首屏 JS 591,232 B / 预算 640,000 B（余量 48,768 B），编辑器模块 `js/editor.js` 与路由模块按需加载。
+- **轻量前端**：原生 JavaScript、HTML、CSS，采用 SPA 与预渲染静态文章页，无需后端服务；首屏 JS 594,290 B / 预算 640,000 B（余量 45,710 B），编辑器模块 `js/editor.js` 与路由模块按需加载。
 - **本地知识管理**：IndexedDB 持久化、跨标签同步、JSON 导入导出；存储不可用时明确降级至非持久化内存状态。
 - **内容关联**：显式内链、同系列、标签及跨类型推荐，知识图谱区分显式关系和推断关系。
 - **交互工程计算**：数学模块与界面分离，支持独立数值验证、边界检测及可视化。
 - **响应式与离线访问**：深浅主题、移动端布局、按需加载、Service Worker 缓存与版本升级；版本更新采用“新 SW 立即激活 + 旧客户端资源隔离 + 用户确认后受控刷新”，离线兜底首页按注册 scope 解析，兼容项目子路径与根目录部署。
 - **安全路由与外部链接**：所有路由参数经统一 `safeDecodeURIComponent` 解码，非法编码进入受控未找到页面；动态外部链接统一经 `safeExternalUrl` 校验，仅允许 HTTP/HTTPS，不安全协议降级为普通文本。
-- **持续质量保障**：Python 内容一致性门禁、JavaScript 数学和单元测试、Playwright 真实浏览器测试（Chromium、Firefox、WebKit）及 GitHub Actions；当前 **116 套正式回归**（M5A 新增第 113 套 `runtime-reliability`，M5B 新增第 114 套 `csp-security`，M5B-R3 新增第 115 套 `version-handoff`，M5C 新增第 116 套 `publishing-boundary`，四分片机制保持不变）。
+- **持续质量保障**：Python 内容一致性门禁、JavaScript 数学和单元测试、Playwright 真实浏览器测试（Chromium、Firefox、WebKit）及 GitHub Actions；当前 **117 套正式回归**（M5A 新增第 113 套 `runtime-reliability`，M5B 新增第 114 套 `csp-security`，M5B-R3 新增第 115 套 `version-handoff`，M5C 新增第 116 套 `publishing-boundary`，G5 新增第 117 套 `g3-quality-regression`，四分片机制保持不变）。
 
-> 历史阶段记录：Batch 9 结项时 96 套回归、M3A 后 104 套、Content-R9 时 112 套均保留在对应历史报告与证据目录中；当前门禁以 116 套为准。
+> 历史阶段记录：Batch 9 结项时 96 套回归、M3A 后 104 套、Content-R9 时 112 套均保留在对应历史报告与证据目录中；当前门禁以 117 套为准。
 
 ## 04 · 仓库结构
 
