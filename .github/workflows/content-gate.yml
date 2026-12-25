@@ -18,12 +18,13 @@ name: content-gate
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions: {}
 
 concurrency:
-  group: content-gate-${{ github.ref }}
-  cancel-in-progress: true
+  group: content-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
 
 jobs:
   gate:

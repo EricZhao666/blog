@@ -1,27 +1,36 @@
 name: pages-artifact-deploy
 
-# M5C / M5C-P：白名单 Pages 产物构建、完整链路 tar 核验与「需人工确认」的独立部署入口。
+# M5C-P-A：受控自动生产发布编排器（兼手动预演/受控发布入口）。
 #
-# 安全边界：
-#   * 仅 workflow_dispatch 手动触发，不响应 push / pull_request / schedule，不会自动部署；
-#   * deploy 默认 'false'；无论 deploy='false' 还是 'true'，都会执行 build 与
-#     package-verify：下载同一次构建的 pages-site 与 artifact-manifest.json，校验完整
-#     相对路径集合、文件数、逐文件 SHA-256、总字节数与 treeDigest、无符号链接或未授权
-#     文件，然后使用官方 actions/upload-pages-artifact@v5（显式 include-hidden-files: true）
-#     实际打包 github-pages artifact，再下载该真实 artifact.tar 做独立解包与逐文件核验；
-#   * 任一校验失败都会阻断 package-verify，禁止进入 deploy-pages；
-#   * deploy job 只有在手动输入 deploy='true' 且 build + package-verify + cross-browser-gate 均通过时才运行，
-#     并进入 github-pages environment，直接部署已经通过独立核验的同一份 github-pages artifact；
-#   * actions/upload-pages-artifact@v5 默认 include-hidden-files=false，会以
-#     `--exclude=.[^/]*` 把 `.nojekyll` 从最终 Pages tar 中排除（M5C-R 根因）；
-#     package-verify job 的该步骤必须显式 include-hidden-files=true，并由真实 tar
-#     解包验证与 publishing-boundary P8 回归锁定。
+# 安全边界与治理契约：
+#   * 仅响应 push(branches: [main]) 与 workflow_dispatch（不响应 pull_request / schedule / 非 main 分支自动部署）；
+#   * 统一调用可复用门禁工作流（tests 117 套全量回归 / cross-browser 三引擎 / content-gate 内容与预算审计），
+#     与 build / package-verify 在同一次 workflow run、同一个 github.sha 下执行，彻底杜绝跨提交借用 CI 结果；
+#   * 完整保留 M5C-P 安全契约：默认拒绝白名单、同次构建 manifest、逐文件 SHA-256、treeDigest、
+#     actions/upload-pages-artifact@v5 显式 include-hidden-files: true、下载真实 github-pages artifact.tar 独立核验；
+#   * 部署前由 eligibility-check 通过 scripts/release_eligibility.py 实时核对 refs/heads/main 最新 HEAD SHA，
+#     防止过期提交、乱序完成或旧工作流重跑覆盖新版本；并依据上次已线上验收的可信 treeDigest 跳过无运行时变化提交；
+#   * 统一生产并发组（pages-production-deploy-${{ github.ref }}，cancel-in-progress: false），覆盖自动与手动部署，
+#     不中断正在执行中的生产部署；
+#   * deploy job 保持 github-pages environment（仅允许 main）与最小权限（contents:read, pages:write, id-token:write）；
+#   * 正式部署完成后由 live-verify 自动执行全量线上 SHA-256 与边界验收并产出可信生产回执。
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       deploy:
-        description: '是否部署到 github-pages environment（默认 false；仅显式 true 才运行 deploy job）'
+        description: '是否执行生产部署（默认 false=仅完整门禁+构建+打包核验预演；true=在满足全部门禁且为最新 main 时受控部署）'
         required: true
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      force_deploy:
+        description: '是否在 treeDigest 未变化时仍强制部署（默认 false；仍须满足全部必要门禁与最新 main）'
+        required: false
         default: 'false'
         type: choice
         options:
@@ -31,10 +40,28 @@ on:
 permissions: {}
 
 concurrency:
-  group: pages-artifact-deploy
+  group: pages-production-deploy-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  tests-gate:
+    name: tests-gate
+    uses: ./.github/workflows/tests.yml
+    permissions:
+      contents: read
+
+  cross-browser-gate:
+    name: cross-browser-gate
+    uses: ./.github/workflows/cross-browser.yml
+    permissions:
+      contents: read
+
+  content-gate:
+    name: content-gate
+    uses: ./.github/workflows/content-gate.yml
+    permissions:
+      contents: read
+
   build:
     name: build-pages-artifact
     runs-on: ubuntu-24.04
@@ -186,17 +213,87 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  cross-browser-gate:
-    name: cross-browser-gate
-    needs: [build]
-    uses: ./.github/workflows/cross-browser.yml
+  eligibility-check:
+    name: release-eligibility-gate
+    needs: [tests-gate, cross-browser-gate, content-gate, build, package-verify]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
+    outputs:
+      should_deploy: ${{ steps.judge.outputs.should_deploy }}
+      allowed: ${{ steps.judge.outputs.allowed }}
+      decision: ${{ steps.judge.outputs.decision }}
+      reason: ${{ steps.judge.outputs.reason }}
+      tree_digest: ${{ steps.judge.outputs.tree_digest }}
+    steps:
+      - name: 检出资格判定脚本
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 下载同次构建证据
+        if: needs.build.result == 'success'
+        uses: actions/download-artifact@v6
+        with:
+          name: pages-artifact-evidence
+          path: evidence
+        continue-on-error: true
+
+      - name: 下载同次 Pages tar 核验证据
+        if: needs.package-verify.result == 'success'
+        uses: actions/download-artifact@v6
+        with:
+          name: pages-tar-verification-evidence
+          path: tar-evidence
+        continue-on-error: true
+
+      - name: 核验同一 SHA 发布资格、最新 main 状态与无运行时变化优化
+        id: judge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/release_eligibility.py \
+            --event "${{ github.event_name }}" \
+            --ref "${{ github.ref }}" \
+            --deploy-input "${{ inputs.deploy }}" \
+            --force-deploy "${{ inputs.force_deploy }}" \
+            --target-sha "${{ github.sha }}" \
+            --repo "${{ github.repository }}" \
+            --run-id "${{ github.run_id }}" \
+            --tests-result "${{ needs.tests-gate.result }}" \
+            --cross-browser-result "${{ needs.cross-browser-gate.result }}" \
+            --content-gate-result "${{ needs.content-gate.result }}" \
+            --build-result "${{ needs.build.result }}" \
+            --package-verify-result "${{ needs.package-verify.result }}" \
+            --manifest evidence/artifact-manifest.json \
+            --artifact-check evidence/artifact-check.json \
+            --publishing-audit evidence/publishing-audit.json \
+            --tar-verification tar-evidence/actual-pages-tar-verification.json \
+            --github-output "$GITHUB_OUTPUT" \
+            --json release-eligibility.json
+
+      - name: 上传发布资格判定证据
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-eligibility-evidence
+          path: release-eligibility.json
+          retention-days: 14
+          if-no-files-found: warn
 
   deploy:
     name: deploy-github-pages
-    needs: [build, package-verify, cross-browser-gate]
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' && needs.build.result == 'success' && needs.package-verify.result == 'success' && needs.cross-browser-gate.result == 'success' }}
+    needs: [tests-gate, cross-browser-gate, content-gate, build, package-verify, eligibility-check]
+    if: ${{ needs.tests-gate.result == 'success' && needs.cross-browser-gate.result == 'success' && needs.content-gate.result == 'success' && needs.build.result == 'success' && needs.package-verify.result == 'success' && needs.eligibility-check.result == 'success' && needs.eligibility-check.outputs.should_deploy == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == 'true')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
@@ -210,6 +307,61 @@ jobs:
       - name: 配置 GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: 部署已核验的 GitHub Pages 产物（仅手动显式 true）
+      - name: 部署已核验的 GitHub Pages 产物
         id: deployment
         uses: actions/deploy-pages@v5
+
+  live-verify:
+    name: live-pages-acceptance
+    needs: [build, eligibility-check, deploy]
+    if: ${{ needs.deploy.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: 检出线上验收脚本
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 下载同次构建 manifest
+        uses: actions/download-artifact@v6
+        with:
+          name: pages-artifact-evidence
+          path: evidence
+
+      - name: 自动执行线上全量 SHA-256、边界与功能验收
+        run: |
+          set -euo pipefail
+          python scripts/verify_live_pages.py \
+            --base-url https://ericzhao666.github.io/blog/ \
+            --manifest evidence/artifact-manifest.json \
+            --expected-sha "${{ github.sha }}" \
+            --max-attempts 8 \
+            --retry-delay 15 \
+            --json live-verification.json \
+            --receipt-out production-receipt.json
+
+      - name: 上传线上验收证据
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: pages-live-verification-evidence
+          path: live-verification.json
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: 上传已验证生产回执（供后续无运行时变更比对）
+        if: success()
+        uses: actions/upload-artifact@v6
+        with:
+          name: pages-production-receipt
+          path: production-receipt.json
+          retention-days: 90
+          if-no-files-found: error

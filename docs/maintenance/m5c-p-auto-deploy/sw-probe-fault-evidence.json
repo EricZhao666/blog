@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "phase": "M5C-P-A",
+  "verifiedAt": "2026-12-25T03:00:36.200Z",
+  "defectFoundBeforeFix": true,
+  "defectSummary": "Before fix, guardVersionSensitive failed open when fetchServerVersion() returned null (HTTP 500 or timeout), allowing V1 clients to fetch incompatible V2 lazy resources and overwrite V1 CACHE_RT.",
+  "minimalFixSummary": "Added versionUnverifiedResponse() (503 + X-App-Version-Unverified: 1) and cacheFallback parameter to guardVersionSensitive so probe failures/timeouts serve ONLY verified same-version local cache and block unverified network fetches.",
+  "afterFix": {
+    "http500Uncached": {
+      "status": 503,
+      "unverifiedHdr": "1",
+      "body": "{\"error\":\"version_probe_failed\",\"version\":\"2026-12-25-1\"}"
+    },
+    "http500Cached": {
+      "status": 200,
+      "hasV1": true,
+      "hasV2": false
+    },
+    "timeoutUncached": {
+      "status": 503,
+      "elapsedMs": 3013,
+      "unverifiedHdr": "1",
+      "body": "{\"error\":\"version_probe_failed\",\"version\":\"2026-12-25-1\"}"
+    },
+    "timeoutCached": {
+      "status": 200,
+      "elapsedMs": 3015,
+      "hasV1": true,
+      "hasV2": false
+    },
+    "offlineCached": {
+      "status": 200,
+      "hasV1": true,
+      "hasV2": false
+    },
+    "offlineUncached": {
+      "status": 503,
+      "unverifiedHdr": "1",
+      "body": "{\"error\":\"version_probe_failed\",\"version\":\"2026-12-25-1\"}"
+    },
+    "normalMismatch": {
+      "status": 503,
+      "mismatchHdr": "1",
+      "body": "{\"error\":\"client_version_mismatch\",\"version\":\"2026-12-25-1\"}"
+    },
+    "v2NetworkLeaksCount": 0
+  },
+  "allChecksPassed": true
+}

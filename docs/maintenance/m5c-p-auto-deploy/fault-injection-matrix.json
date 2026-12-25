@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "phase": "M5C-P-A",
+  "generatedAt": "2026-12-25T03:07:53+00:00",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "A",
+      "title": "合法 main 更新且全部门禁成功：允许部署",
+      "ok": true,
+      "detail": {
+        "decision": "deploy_approved",
+        "shouldDeploy": true
+      }
+    },
+    {
+      "id": "B",
+      "title": "正式测试失败：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_gate_not_success",
+        "failedGates": [
+          "tests=failure"
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "title": "跨浏览器失败：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_gate_not_success",
+        "failedGates": [
+          "cross_browser=failure"
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "title": "内容审计失败：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_gate_not_success",
+        "failedGates": [
+          "content_gate=failure"
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "title": "CI 未完成/取消/跳过/超时：禁止部署",
+      "ok": true,
+      "detail": {
+        "states": [
+          [
+            "cancelled",
+            false,
+            "deny_gate_not_success",
+            1
+          ],
+          [
+            "skipped",
+            false,
+            "deny_gate_not_success",
+            1
+          ],
+          [
+            "timed_out",
+            false,
+            "deny_gate_not_success",
+            1
+          ],
+          [
+            "",
+            false,
+            "deny_gate_not_success",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "title": "非 main 分支与 PR 事件：禁止生产部署",
+      "ok": true,
+      "detail": {
+        "branchCase": "deny_non_main_branch",
+        "prCase": "deny_invalid_event"
+      }
+    },
+    {
+      "id": "G",
+      "title": "SHA 不匹配：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_sha_mismatch"
+      }
+    },
+    {
+      "id": "H",
+      "title": "过期提交、旧工作流重跑及主干状态不可验证：禁止覆盖新版本",
+      "ok": true,
+      "detail": {
+        "stale": "deny_stale_commit",
+        "unverified": "deny_main_head_unverified"
+      }
+    },
+    {
+      "id": "I",
+      "title": "未授权文件注入：verify_pages_tar 拦截并禁止部署",
+      "ok": true,
+      "detail": {
+        "unexpectedPaths": [
+          "README.md"
+        ],
+        "decision": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "J",
+      "title": "tar 内容篡改：verify_pages_tar 独立解包拦截并禁止部署",
+      "ok": true,
+      "detail": {
+        "hashMismatches": [
+          "index.html"
+        ],
+        "decision": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "K",
+      "title": "手动 deploy=false：仅预演并跳过生产部署（门禁失败仍阻断）",
+      "ok": true,
+      "detail": {
+        "okCase": "skip_manual_dry_run",
+        "failCase": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "L",
+      "title": "手动 deploy=true：遵循完整门禁（全过允许、任一失败禁止）",
+      "ok": true,
+      "detail": {
+        "passCase": "deploy_approved",
+        "failCase": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "M",
+      "title": "无运行时变化优化：可信摘要一致跳过，缺失或未验收时正常发布",
+      "ok": true,
+      "detail": {
+        "skip": "skip_unchanged_tree_digest",
+        "unverifiedFallback": "deploy_approved",
+        "changed": "deploy_approved"
+      }
+    },
+    {
+      "id": "N",
+      "title": "并发自动与手动发布：统一并发组不中断在途部署，仅允许最新合法版本上线",
+      "ok": true,
+      "detail": {
+        "unifiedConcurrencyOk": true,
+        "oldSha": "deny_stale_commit",
+        "newSha": "deploy_approved"
+      }
+    }
+  ]
+}

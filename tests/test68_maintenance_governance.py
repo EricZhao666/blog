@@ -1496,9 +1496,12 @@ def main():
     pb_spec = read('tests/browser/publishing-boundary.spec.js')
     deploy_inspect = vpt.inspect_workflow(os.path.join(ROOT, '.github', 'workflows', 'pages-artifact-deploy.yml'))
     deploy_step = deploy_inspect.get('uploadPagesArtifactStep', {})
-    check('N8 独立部署工作流仅手动触发且默认 deploy=false、进 github-pages 保护不扩大；upload-pages-artifact@v5 步骤显式 include-hidden-files: true；content-gate 接入构建/审计门禁',
+    check('N8 独立部署工作流受控触发（main push + 手动默认 deploy=false）、全门禁与最小权限不变；upload-pages-artifact@v5 显式 include-hidden-files: true；content-gate 接入构建/审计门禁',
           deploy_inspect.get('ok') is True
-          and deploy_inspect.get('manualDispatchOnly') is True
+          and deploy_inspect.get('controlledTriggersOk') is True
+          and deploy_inspect.get('autoGatesOk') is True
+          and deploy_inspect.get('hasEligibilityGate') is True
+          and deploy_inspect.get('hasLiveVerifyGate') is True
           and deploy_inspect.get('deployDefaultFalse') is True
           and deploy_inspect.get('deployRequiresExplicitTrue') is True
           and deploy_inspect.get('githubPagesEnvironmentPreserved') is True
@@ -1512,7 +1515,7 @@ def main():
           and deploy_step.get('found') is True and deploy_step.get('inPackagingChain') is True
           and deploy_step.get('path') == '_site' and deploy_step.get('includeHiddenFiles') is True
           and 'workflow_dispatch:' in deploy_wf
-          and not re.search(r'^\s*(push|pull_request|schedule):', deploy_wf, re.M)
+          and not re.search(r'^\s*(pull_request|schedule):', deploy_wf, re.M)
           and "default: 'false'" in deploy_wf
           and "inputs.deploy == 'true'" in deploy_wf
           and 'environment:' in deploy_wf and 'github-pages' in deploy_wf

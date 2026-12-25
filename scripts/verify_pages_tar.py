@@ -390,13 +390,19 @@ def inspect_workflow(path):
     on_block = ''
     if '\non:\n' in text:
         on_block = text.split('\non:\n', 1)[1].split('\npermissions:', 1)[0]
-    manual_only = ('workflow_dispatch:' in on_block and
-                   not re.search(r'^\s+(push|pull_request|schedule|release):', on_block, re.M))
+    has_dispatch = 'workflow_dispatch:' in on_block
+    has_forbidden_triggers = bool(re.search(r'^\s+(pull_request|schedule|release):', on_block, re.M))
+    push_main_only = bool(re.search(r'^\s+push:\s*\n\s+branches:\s*\n\s+-\s+main\s*(?:\n|$)', on_block, re.M))
+    manual_only = has_dispatch and not re.search(r'^\s+(push|pull_request|schedule|release):', on_block, re.M)
+    controlled_triggers_ok = has_dispatch and not has_forbidden_triggers and (manual_only or push_main_only)
     deploy_default_false = bool(re.search(r"^\s+default:\s*'false'\s*$", text, re.M))
     deploy_requires_true = ("github.event_name == 'workflow_dispatch'" in text and
                             "inputs.deploy == 'true'" in text)
     environment_ok = bool(re.search(r'environment:\s*\n\s*name:\s*github-pages\s*$', text, re.M))
     top_permissions_empty = bool(re.search(r'^permissions:\s*\{\}\s*$', text, re.M))
+    unified_concurrency_ok = bool(re.search(
+        r'^concurrency:\s*\n\s+group:\s*pages-production-deploy-\$\{\{\s*github\.ref\s*\}\}\s*\n\s+cancel-in-progress:\s*false\s*$',
+        text, re.M))
 
     def _job_block(job_name):
         marker = '\n  %s:\n' % job_name
@@ -427,20 +433,33 @@ def inspect_workflow(path):
 
     pkg_block = _job_block('package-verify') or ''
     deploy_block = _job_block('deploy') or ''
+    elig_block = _job_block('eligibility-check') or ''
+    live_block = _job_block('live-verify') or ''
     has_dir_manifest_gate = ('--verify-dir' in pkg_block and '--manifest' in pkg_block)
     has_actual_tar_gate = ('--verify-tar' in pkg_block and 'name: github-pages' in pkg_block)
     deploy_blocked_on_pkg = (package_job_index < 0) or bool(re.search(r'^\s+needs:\s*\[[^\]]*package-verify[^\]]*\]', deploy_block, re.M))
+    has_eligibility_gate = ('release_eligibility.py' in elig_block and
+                            'eligibility-check' in deploy_block and
+                            "needs.eligibility-check.outputs.should_deploy == 'true'" in deploy_block)
+    has_live_verify_gate = ('verify_live_pages.py' in live_block and
+                            "needs.deploy.result == 'success'" in live_block)
+    auto_gates_ok = (not push_main_only) or (
+        'tests-gate' in deploy_block and 'cross-browser-gate' in deploy_block and
+        'content-gate' in deploy_block and has_eligibility_gate and
+        "github.ref == 'refs/heads/main'" in deploy_block and unified_concurrency_ok
+    )
 
     for name, ok in [
-        ('workflow is workflow_dispatch only', manual_only),
+        ('workflow triggers restricted to main push and/or workflow_dispatch', controlled_triggers_ok),
         ('deploy input default is false', deploy_default_false),
-        ('deploy job requires explicit workflow_dispatch deploy=true', deploy_requires_true),
+        ('deploy job requires explicit workflow_dispatch deploy=true for manual runs', deploy_requires_true),
         ('github-pages environment preserved', environment_ok),
         ('top-level permissions: {} preserved', top_permissions_empty),
         ('build job permissions unchanged (contents: read)', build_permissions_unchanged),
         ('package-verify job permissions least-privilege (contents: read)', pkg_permissions_ok),
         ('deploy job permissions unchanged (contents:read, pages:write, id-token:write)', deploy_permissions_unchanged),
         ('deploy job requires package-verify gate before deploy-pages', deploy_blocked_on_pkg),
+        ('controlled auto-deploy gates and unified concurrency preserved', auto_gates_ok),
     ]:
         if not ok:
             errors.append('workflow contract failed: ' + name)
@@ -449,10 +468,13 @@ def inspect_workflow(path):
         'path': DEFAULT_WORKFLOW,
         'sha256': sha256_file(path),
         'manualDispatchOnly': manual_only,
+        'controlledTriggersOk': controlled_triggers_ok,
+        'pushMainOnly': push_main_only,
         'deployDefaultFalse': deploy_default_false,
         'deployRequiresExplicitTrue': deploy_requires_true,
         'githubPagesEnvironmentPreserved': environment_ok,
         'topLevelPermissionsEmpty': top_permissions_empty,
+        'unifiedConcurrencyOk': unified_concurrency_ok,
         'buildJobPermissions': build_perms or {},
         'packageVerifyJobPermissions': pkg_perms or {},
         'deployJobPermissions': deploy_perms or {},
@@ -462,6 +484,9 @@ def inspect_workflow(path):
         'hasDownloadedDirManifestGate': has_dir_manifest_gate,
         'hasActualPagesTarGate': has_actual_tar_gate,
         'deployBlockedOnPackageVerify': deploy_blocked_on_pkg,
+        'hasEligibilityGate': has_eligibility_gate,
+        'hasLiveVerifyGate': has_live_verify_gate,
+        'autoGatesOk': auto_gates_ok,
         'uploadPagesArtifactStep': step_info,
         'ok': not errors,
         'errors': errors,
