@@ -418,9 +418,9 @@ def main():
           st['firstScreen']['cssBytes'] == 209251
           and st['searchIndex']['bytes'] == 1113341
           and st['graph']['file']['bytes'] == 685870)
-    check('C4 SW 版本基线一致（2026-12-24-1）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-24-1'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-24-1'
+    check('C4 SW 版本基线一致（2026-12-25-1）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-25-1'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-25-1'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
@@ -439,7 +439,7 @@ def main():
           and '<script src="js/early-loader.js"></script>' in idx_src
           and "js/editor.js" in early_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-24-1'" in sw_src)
+          and "CACHE_VERSION = '2026-12-25-1'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -1229,10 +1229,10 @@ def main():
     if os.path.isfile(os.path.join(m5a_ev_dir, 'sw-baseline.json')):
         m5a_sw = read_json('docs/maintenance/m5a-reliability/sw-baseline.json')
         gov_sw = read_json('docs/maintenance/m4c-governance/sw-baseline.json')
-        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R10 2026-12-24-1',
+        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 R10-R1 2026-12-25-1',
               m5a_sw.get('cacheVersion') == '2026-12-18-2'
               and m5a_sw.get('assetDigest') != gov_sw.get('assetDigest')
-              and gov_sw.get('cacheVersion') == '2026-12-24-1'
+              and gov_sw.get('cacheVersion') == '2026-12-25-1'
               and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
 
     # ------------------------------------------------------------ K M5B 前端安全交付物与契约
@@ -1326,7 +1326,7 @@ def main():
     m5b_hist_sw = read_json('docs/maintenance/m5b-security/sw-baseline.json')
     check('L4 G5 版本契约一致且 M5A/M5B/M5B-R3 历史 SW 基线保留',
           r3_sw.get('cacheVersion') == '2026-12-22-1'
-          and "const APP_VERSION = '2026-12-24-1'" in app_src
+          and "const APP_VERSION = '2026-12-25-1'" in app_src
           and m5b_hist_sw.get('cacheVersion') == '2026-12-21-1'
           and m5a_sw.get('cacheVersion') == '2026-12-18-2'
           and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])

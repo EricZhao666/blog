@@ -10,7 +10,7 @@ name: pages-artifact-deploy
 #     文件，然后使用官方 actions/upload-pages-artifact@v5（显式 include-hidden-files: true）
 #     实际打包 github-pages artifact，再下载该真实 artifact.tar 做独立解包与逐文件核验；
 #   * 任一校验失败都会阻断 package-verify，禁止进入 deploy-pages；
-#   * deploy job 只有在手动输入 deploy='true' 且 build + package-verify 均通过时才运行，
+#   * deploy job 只有在手动输入 deploy='true' 且 build + package-verify + cross-browser-gate 均通过时才运行，
 #     并进入 github-pages environment，直接部署已经通过独立核验的同一份 github-pages artifact；
 #   * actions/upload-pages-artifact@v5 默认 include-hidden-files=false，会以
 #     `--exclude=.[^/]*` 把 `.nojekyll` 从最终 Pages tar 中排除（M5C-R 根因）；
@@ -186,10 +186,17 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  cross-browser-gate:
+    name: cross-browser-gate
+    needs: [build]
+    uses: ./.github/workflows/cross-browser.yml
+    permissions:
+      contents: read
+
   deploy:
     name: deploy-github-pages
-    needs: [build, package-verify]
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' }}
+    needs: [build, package-verify, cross-browser-gate]
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' && needs.build.result == 'success' && needs.package-verify.result == 'success' && needs.cross-browser-gate.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
