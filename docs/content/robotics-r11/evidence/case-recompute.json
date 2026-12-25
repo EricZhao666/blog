@@ -1,16 +1,28 @@
 {
   "ok": true,
-  "seed": 20261225,
-  "checks": {
-    "exact_json_recompute_match": true,
-    "seed_fixed_20261225": true,
-    "synthetic_label_explicit": true,
-    "scenarios_count_8": true,
-    "sampling_rates_3": true,
-    "m4_zero_far_normal_s1_s3": true,
-    "m4_detects_and_isolates_s4_s7": true,
-    "m4_beats_m1_on_s4_s7_delay": true,
-    "s8_honest_counterexample_documented": true,
-    "svg_figures_present": true
+  "phase": "Content-R11-R",
+  "stageA_deterministicRerun": {
+    "ok": true,
+    "checks": {
+      "exact_json_recompute_match": true,
+      "schema_v2_r11_r": true,
+      "synthetic_label_explicit": true,
+      "viscosity_kinematic_dynamic_distinguished": true,
+      "disjoint_train_calib_test_splits": true,
+      "scenarios_count_11_including_mismatch_and_overheat": true,
+      "sampling_rates_3_from_same_latent": true,
+      "s6_and_s10_honest_ambiguous_thermal_attribution": true,
+      "s8_honest_counterexample_none_delay": true,
+      "svg_figures_and_pointwise_gz_present": true
+    }
+  },
+  "stageB_independentPointwiseMetricsAudit": {
+    "ok": true,
+    "independentOfSimulator": true,
+    "pointwiseRowsAudited": 33000,
+    "perSeedMethodChecks": 220,
+    "aggregatedMethodChecks": 44,
+    "mismatchCount": 0,
+    "mismatches": []
   }
 }

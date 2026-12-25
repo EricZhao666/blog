@@ -14,8 +14,8 @@
         "attribution": "内容自然增长",
         "baselineBytes": 67525,
         "category": "内容自然增长",
-        "currentBytes": 80618,
-        "deltaBytes": 13093,
+        "currentBytes": 80632,
+        "deltaBytes": 13107,
         "evidence": "文章数 126→150",
         "resource": "js/data.js"
       },
@@ -23,8 +23,8 @@
         "attribution": "内容自然增长",
         "baselineBytes": 1005104,
         "category": "内容自然增长",
-        "currentBytes": 1207269,
-        "deltaBytes": 202165,
+        "currentBytes": 1212540,
+        "deltaBytes": 207436,
         "evidence": "内容规模/派生数据变化（posts 126→150）",
         "resource": "data/search-index.json"
       },
@@ -32,16 +32,16 @@
         "attribution": "内容自然增长",
         "baselineBytes": 630956,
         "category": "内容自然增长",
-        "currentBytes": 739074,
-        "deltaBytes": 108118,
+        "currentBytes": 739087,
+        "deltaBytes": 108131,
         "evidence": "内容规模/派生数据变化（posts 126→150）",
         "resource": "data/content-links.json"
       }
     ],
     "courseCount": 45,
     "firstScreenJsBudgetBytes": 640000,
-    "firstScreenJsBytes": 607383,
-    "firstScreenJsHeadroomBytes": 32617,
+    "firstScreenJsBytes": 607397,
+    "firstScreenJsHeadroomBytes": 32603,
     "fixtureScanFiles": 184,
     "graphExplicitEdges": 1351,
     "graphIsolated": 147,
@@ -71,8 +71,8 @@
     "searchEvalCases": 58,
     "sitemap": 167,
     "staticPages": 150,
-    "swAssetDigest": "0640c2f66edcc547458edec8e928779ac9cba98c35e4924d52eea954a197fcb2",
-    "swVersion": "2026-12-25-3"
+    "swAssetDigest": "4a798454f36c2ebd94263407deb97885e2b24c0dc5cf160798e82e596ac2b266",
+    "swVersion": "2026-12-25-4"
   },
   "checks": [
     {
@@ -151,7 +151,7 @@
       "area": "A13 资源预算与 SW 版本清单",
       "blockers": 0,
       "manualReviews": 0,
-      "note": "firstScreenJs=607383/640000 headroom=32617",
+      "note": "firstScreenJs=607397/640000 headroom=32603",
       "status": "PASS",
       "warnings": 0
     }
@@ -1582,7 +1582,7 @@
     {
       "code": "MANUAL_BUDGET_REVIEW",
       "location": "manual",
-      "message": "首屏 JS 预算 640,000 B，当前剩余 32617 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
+      "message": "首屏 JS 预算 640,000 B，当前剩余 32603 B；任何预算调整必须附理由、前后字节证据与独立审查记录，禁止为过预算删功能或降低离线覆盖。",
       "severity": "MANUAL_REVIEW"
     },
     {

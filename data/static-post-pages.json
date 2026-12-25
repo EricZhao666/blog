@@ -2467,9 +2467,9 @@
       ],
       "series": "工业时序数据分析与过程诊断系列",
       "source": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
-      "sourceSha256": "f94d6725bbe8e6c8fb8f485da02fe4ca9ffe0b3d99a6c235f69cdb5978be598b",
-      "metaSha256": "0063514f039c2e3102478bff1f54d7479a5ccb97a7ee828ba06d820d7e9f32fe",
-      "htmlSha256": "b4bdabcaf719ba910103257617716a61e4f37e45d996a82e92996f062facf93a"
+      "sourceSha256": "5e41a05979793abd7358271047318159ab247641b8291a4482dc3fe4b5c5ffac",
+      "metaSha256": "3eaa06340b1dea3c08fcb0ce58eb47ad23b25201b5fc0b78f1bca56241dde134",
+      "htmlSha256": "4b4855c5cf070278abd2efbb81fb3c2901e3b43315d8259fff6a0b255d1752fb"
     },
     {
       "id": "timeseries-forecasting-predictive-uncertainty",

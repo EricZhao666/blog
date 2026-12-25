@@ -9,19 +9,19 @@
       "count": 1
     },
     "post-body": {
-      "bytes": 1179275,
+      "bytes": 1184478,
       "count": 150
     },
     "root-public": {
-      "bytes": 177749,
+      "bytes": 177762,
       "count": 8
     },
     "runtime-data": {
-      "bytes": 2225148,
+      "bytes": 2230432,
       "count": 3
     },
     "runtime-js": {
-      "bytes": 2324457,
+      "bytes": 2324471,
       "count": 42
     },
     "static-note-page": {
@@ -29,7 +29,7 @@
       "count": 14
     },
     "static-post-page": {
-      "bytes": 2466495,
+      "bytes": 2473212,
       "count": 150
     },
     "stylesheet": {
@@ -46,7 +46,7 @@
     "feedInternalLinks": 151,
     "firstScreenJs": {
       "budgetBytes": 640000,
-      "bytes": 607383,
+      "bytes": 607397,
       "files": [
         "js/early-loader.js",
         "js/data.js",
@@ -54,11 +54,11 @@
         "js/knowledge.js",
         "js/app.js"
       ],
-      "headroomBytes": 32617,
+      "headroomBytes": 32603,
       "method": "scripts/resource_budget.py:first_screen_manifest(index.html)"
     },
     "htmlPages": 167,
-    "htmlReferences": 5228,
+    "htmlReferences": 5227,
     "manifestIcons": 3,
     "missingReferences": 0,
     "sitemapUrls": 167,
@@ -69,8 +69,8 @@
       "REQUIRED_ASSETS": 10
     },
     "versionContract": {
-      "appVersion": "2026-12-25-3",
-      "cacheVersion": "2026-12-25-3",
+      "appVersion": "2026-12-25-4",
+      "cacheVersion": "2026-12-25-4",
       "consistent": true
     }
   },
@@ -98,7 +98,7 @@
     "sameFileHashes": true,
     "sameOutputListing": true
   },
-  "totalBytes": 9444491,
-  "treeDigest": "6c49c87dd44653d0db2db1b39f936b34bb6c9ddd21a9668638d5bc421560fe06",
+  "totalBytes": 9461722,
+  "treeDigest": "9d89fb95859d2df4100bed6f5eb9b7eebc7051c0de11e25bffc5a72b0b831187",
   "warnings": []
 }

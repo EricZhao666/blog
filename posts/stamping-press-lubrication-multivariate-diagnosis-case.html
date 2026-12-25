@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
-  <meta name="description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
+  <meta name="description" content="基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。">
   <title>综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照） · Eric's Notebook</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Eric's Notebook">
   <meta property="og:title" content="综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照） · Eric's Notebook">
-  <meta property="og:description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
+  <meta property="og:description" content="基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。">
   <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html">
   <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照） · Eric's Notebook">
-  <meta name="twitter:description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
+  <meta name="twitter:description" content="基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。">
   <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）","description":"基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 综合案例, 过程诊断, 多变量, 故障诊断","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）","description":"基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 综合案例, 过程诊断, 多变量, 故障诊断","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#app">跳到主要内容</a>
@@ -51,166 +51,218 @@
         <h1 class="article-detail-title">综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月25日</span>
-          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">⏱ 13 分钟阅读</span>
           <span class="meta-item">📚 工业时序数据分析与过程诊断系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%97%B6%E5%BA%8F">工业时序</a><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E8%BF%87%E7%A8%8B%E8%AF%8A%E6%96%AD">过程诊断</a><a class="tag" href="../#/tags/%E5%A4%9A%E5%8F%98%E9%87%8F">多变量</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">故障诊断</a></div>
         </div>
-        <p class="course-notes-summary">基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。</p>
+        <p class="course-notes-summary">基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。</p>
       </div>
       <div class="article-detail-body markdown-body">
 
-<p>高速与中大型工业冲压机的曲轴主轴瓦润滑系统一旦发生滤芯堵塞、管路泄漏或供油不足，往往在数分钟内就会诱发轴瓦烧蚀甚至抱轴停机。然而在真实运行中，<strong>冷态启机黏度高、正常连续运行温升、间歇启停冷却、转速切换与季节性油品黏度变化</strong>都会大幅改变油压、压差与轴瓦温度——传统固定阈值不是在冷机和变转速时疯狂误报，就是在缓慢堵塞早期彻底失灵。</p>
-<p>本案例以一套<strong>完全可复现的物理机理合成仿真</strong>（固定随机种子 <code>seed=20261225</code>，脚本位于 <code>docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py</code>，<strong>严格声明：全部数据均为合成仿真，未使用任何企业真实产线数据</strong>）为统一输入，在同一 9 变量耦合润滑系统上对比四类主流诊断方法，并完整报告正常误报率、检测延迟、漏报率、采样率敏感性以及<strong>诚实反例</strong>。</p>
-<h2>1. 耦合润滑系统物理建模与 9 维观测变量</h2>
-<p>系统以常微分方程与流体阻力定律耦合 9 个核心时序变量（名义采样率 $f_s = 1,\text{Hz}$，每工况仿真 $600,\text{s}$）：</p>
+<p>高速与中大型工业冲压机的曲轴主轴瓦润滑系统一旦发生滤芯堵塞、管路泄漏或供油不足，往往在数分钟内就会诱发轴瓦烧蚀甚至抱轴停机。然而在真实运行中，<strong>冷态启机黏度高、正常连续运行温升、间歇启停冷却、转速切换与油品黏度变化</strong>都会大幅改变油压、压差与轴瓦温度——传统固定阈值容易在冷机和变工况下频繁误报，也容易在缓慢漂移或早期退化阶段漏报。</p>
+<p>本案例以一套<strong>完全可复现的物理启发合成仿真</strong>（脚本位于 <code>docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py</code>，<strong>严格声明：全部数据均为合成仿真，未使用任何企业真实产线数据</strong>）为统一输入，在严格隔离的训练、校准与 5 组独立测试种子上对比四类诊断方法，如实报告误报率、误报警事件率、首次超限与确认延迟、漏检率、物理参数失配表现、归因不确定性以及<strong>诚实反例</strong>。</p>
+<h2>1. 耦合润滑系统物理建模与黏度物理量定义</h2>
+<p>系统以常微分方程与流体阻力定律在 $f_{\text{base}} = 10,\text{Hz}$ 潜过程上耦合 9 维核心变量（每工况仿真 $600,\text{s}$），并经因果抗混叠滤波抽取至目标采样率（名义 $1,\text{Hz}$）：</p>
 <ul>
 <li><strong>驱动与负载</strong>：曲轴转速 $\omega$（<code>rpm</code>，0–115 rpm）、曲轴冲击扭矩 $\tau$（<code>torque</code>，N·m）；</li>
-<li><strong>油液热物理</strong>：油箱供油温度 $T_{\text{oil}}$（°C）、温度相关润滑油动力黏度（ISO VG 68 近似指数黏温律）：
-$$\mu(T_{\text{oil}}) = \mu_0 \cdot \gamma \cdot \exp!\left(-0.036,(T_{\text{oil}} - 40)\right)$$</li>
-<li><strong>液压回路</strong>：润滑油流量 $Q$（L/min）、滤芯压差 $\Delta P = R_f(t),\mu(T_{\text{oil}}),Q$（bar）、滤后主油路压力 $P_{\text{post}}$（bar）、油泵出口压力 $P_{\text{pump}} = \min(8.5,, P_{\text{post}} + \Delta P)$（bar）；</li>
+<li><strong>油液热物理与黏度单位区分</strong>：<ul>
+<li><strong>运动黏度 $\nu$</strong>（单位 $\text{mm}^2/\text{s}$）：ISO VG 68 在 $40,^\circ\text{C}$ 下的名义运动黏度为 $\nu_{40} = 68.0,\text{mm}^2/\text{s}$；</li>
+<li><strong>合成油液密度 $\rho$</strong>（单位 $\text{g/cm}^3$）：采用线性热膨胀合成近似 $\rho(T_{\text{oil}}) = 0.875 - 0.00065,(T_{\text{oil}} - 40)$（限幅于 $[0.80, 0.95],\text{g/cm}^3$）；</li>
+<li><strong>动力黏度 $\mu$</strong>（单位 $\text{mPa}\cdot\text{s}$）：由 $\mu(T_{\text{oil}}) = \rho(T_{\text{oil}}) \cdot \nu(T_{\text{oil}})$ 换算（量纲严格满足 $1,\text{g/cm}^3 \times 1,\text{mm}^2/\text{s} = 1,\text{mPa}\cdot\text{s}$），在 $40,^\circ\text{C}$ 名义点处 $\mu_{40} = 59.50,\text{mPa}\cdot\text{s}$；</li>
+<li><strong>合成指数黏温近似</strong>：
+$$\nu(T_{\text{oil}}) = \gamma \cdot 68.0 \cdot \exp!\left(-0.036,(T_{\text{oil}} - 40)\right), \qquad \mu(T_{\text{oil}}) = \rho(T_{\text{oil}}),\nu(T_{\text{oil}})$$
+<strong>边界声明</strong>：该指数形式仅为合成近似，<strong>不是</strong>真实商用 ISO VG 68 润滑油的 ASTM D341 标定黏温曲线。</li>
+</ul>
+</li>
+<li><strong>液压回路</strong>：润滑油流量 $Q$（L/min）、滤芯压差 $\Delta P = R_f(t),\mu(T_{\text{oil}}),Q$（bar，已按 $\mu_{40}=59.50,\text{mPa}\cdot\text{s}$ 同步标定名义阻力系数 $R_0 = 0.00166$）、滤后主油路压力 $P_{\text{post}}$（bar）、油泵出口压力 $P_{\text{pump}} = \min(8.5,, P_{\text{post}} + \Delta P)$（bar）；</li>
 <li><strong>曲轴轴瓦热平衡</strong>：
 $$\dot{T}<em>b = k_f \omega \tau + k_v \mu \omega^2 - h(Q),(T_b - T</em>{\text{oil}}) - h_a,(T_b - T_{\text{amb}})$$</li>
 </ul>
-<p>其中，除真实物理状态外，观测端仅能依据实测油温推算名义黏度 $\hat{\mu}(T_{\text{oil}})$（无在线黏度计），并叠加真实量级的高斯测量噪声；在场景 S6 中额外注入 $8%$ 随机数据包丢失。</p>
-<h2>2. 八类研究场景与四类对照方法</h2>
-<h3>2.1 八类运行与故障场景</h3>
+<p>观测端仅配备单支曲轴轴瓦热电偶（无在线黏度计、无冗余轴瓦测温），依据实测油温推算名义动力黏度 $\hat{\mu}(T_{\text{oil}}) = \rho(T_{\text{oil}})\hat{\nu}(T_{\text{oil}})$，并叠加测量噪声；在 S6 中额外注入 $8%$ 随机丢包。</p>
+<h2>2. 独立数据切分、十一类场景与四类实际算法</h2>
+<h3>2.1 严格隔离的训练 / 校准 / 多种子独立测试</h3>
+<p>为杜绝数据泄漏与针对测试集调参，本案例将随机种子严格切分为三组互不相交的集合：</p>
 <ul>
-<li><strong>S1（正常连续温升）</strong>：冷机 $26,^\circ\text{C}$ 连续运行至热平衡，检验冷油高黏度压差与正常温升下的误报；</li>
-<li><strong>S2（间歇启停冷却）</strong>：两段停机 $80,\text{s}$ 冷却后重启，检验启停瞬态误报；</li>
-<li><strong>S3（变转速 + 油品黏度偏移）</strong>：转速 $50 \to 105 \to 115 \to 65,\text{rpm}$ 切换，同时叠加正常范围内油品黏度因子 $+22% / -16%$ 漂移；</li>
-<li><strong>S4（变转速下过滤器阻塞）</strong>：$t=220,\text{s}$ 起滤芯阻尼 $R_f$ 在 $140,\text{s}$ 内升至 $2.55\times$；</li>
-<li><strong>S5（管路旁通/流量异常）</strong>：$t=240,\text{s}$ 起油流 $Q$ 在 $45,\text{s}$ 内跌落 $34%$，随后拖累轴瓦升温；</li>
-<li><strong>S6（轴瓦传感器漂移 + 8% 缺失）</strong>：$t=220,\text{s}$ 起轴瓦热电偶产生 $+0.032,^\circ\text{C/s}$ 慢漂移，伴随 $8%$ 采样缺失；</li>
-<li><strong>S7（多工况切换 + 过滤器阻塞）</strong>：五段转速阶跃切换期间于 $t=260,\text{s}$ 发生渐进堵塞；</li>
-<li><strong>S8（诚实反例：黏度稀释与轻度堵塞抵消）</strong>：$t=240,\text{s}$ 起油液老化变稀（$-18%$）与滤芯轻度堵塞（$+22%$）同步发生，使乘积 $R_f \cdot \mu$ 在 $\Delta P$ 上近似完全抵消，并叠加微弱轴瓦磨损发热。</li>
+<li><strong>正常训练集</strong>（<code>TRAIN_SEEDS = [10001, 10002]</code>，S1–S3）：仅用于拟合统计均值/方差、正则化协方差逆与名义残差尺度；</li>
+<li><strong>独立阈值校准集</strong>（<code>CALIB_SEEDS = [20001, 20002]</code>，S1–S3）：仅用于确定各方法 EWMA 统计量 $99.5%$ 分位加 $6%$ 安全裕度的报警阈值，校准完成后<strong>立即冻结全部参数与阈值</strong>；</li>
+<li><strong>独立测试集</strong>（<code>TEST_SEEDS = [30001, 30002, 30003, 30004, 30005]</code>，共 5 组独立种子）：覆盖全部 11 类正常与故障场景，所有指标均报告 5 种子均值、标准差与最差值。</li>
 </ul>
-<h3>2.2 四类诊断方法（均仅用 S1–S3 正常数据标定）</h3>
+<h3>2.2 四类诊断方法（名称与实际实现严格一致）</h3>
 <ul>
 <li><strong>M1（固定阈值）</strong>：$\Delta P &gt; 2.15,\text{bar}$、$T_b &gt; 68,^\circ\text{C}$、运行期 $Q &lt; 9.5,\text{L/min}$ 或 $P_{\text{post}} &lt; 1.2,\text{bar}$；</li>
-<li><strong>M2（PCA-SPC / Hotelling $T^2$ + EWMA）</strong>：承接 <a href="../#/papers?kind=paper&amp;target=pub-qin-process-monitoring-survey-2012">Qin，2012</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-ku-dynamic-pca-1995">Ku 等，1995</a> 的经典统计监控，在运行期 8 维标准化特征上构建正则化协方差逆与 $T^2$ 控制限；</li>
-<li><strong>M3（工况归一化静态残差）</strong>：按当前转速与油温估计名义 $\hat{\Delta P}$、$\hat{Q}$ 与静态 $\hat{T}_b$ 残差并加 EWMA 报警；</li>
-<li><strong>M4（多变量物理诊断）</strong>：融合三路正交残差——等效滤芯阻尼 $R_{\text{eff}} = \Delta P / (\hat{\mu}(T_{\text{oil}}) Q)$、流量守恒残差与一阶动态轴瓦热平衡观测器残差（带缺失掩码保护），并依据残差特征模式实现故障隔离（承接 <a href="../#/papers?kind=paper&amp;target=pub-alcala-qin-rbc-2009">Alcala 与 Qin，2009</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-ge-databased-monitoring-2013">Ge 等，2013</a> 的故障隔离思想）。</li>
+<li><strong>M2（正则化 Mahalanobis 距离 + EWMA）</strong>：在运行期 8 维标准化特征上构造加岭正则化（$\lambda = 0.08$）的协方差逆，计算 Mahalanobis 距离平方并经物理时间常数 EWMA 平滑后与冻结阈值比较；</li>
+<li><strong>M3（工况归一化残差 + EWMA）</strong>：按当前转速与油温估计名义 $\hat{\Delta P}$、$\hat{Q}$ 与静态 $\hat{T}_b$ 残差，对三路标准化残差施加 EWMA 并与校准冻结阈值比较；</li>
+<li><strong>M4（多变量物理残差 + EWMA + 规则归因）</strong>：融合等效滤芯阻力 $R_{\text{eff}} = \Delta P / (\hat{\mu}(T_{\text{oil}})Q)$、流量守恒残差与一阶动态轴瓦热平衡观测器残差（带缺失掩码保护），经统一时间常数 EWMA 滤波后通过确定性规则输出归因。<strong>重要物理边界</strong>：当仅热平衡残差越限而液压阻力与流量正常时，单支轴瓦热电偶无法区分"热电偶漂移"与"真实轴瓦异常发热"，此时 M4 如实输出 <code>thermal_residual_ambiguous</code>（热残差异常 / 归因不确定），而<strong>不强制输出 <code>sensor_drift</code></strong>。</li>
 </ul>
-<h2>3. 核心实验结果（1 Hz 合成仿真，可独立复算）</h2>
-<p>所有指标均以"持续 $\ge 3,\text{s}$ 告警"为确认判据，由 <code>verify_recompute.py</code> 独立复算一致：</p>
+<blockquote>
+<p>背景文献参考：<a href="../#/papers?kind=paper&amp;target=pub-qin-process-monitoring-survey-2012">Qin，2012</a>、<a href="../#/papers?kind=paper&amp;target=pub-ku-dynamic-pca-1995">Ku 等，1995</a>、<a href="../#/papers?kind=paper&amp;target=pub-alcala-qin-rbc-2009">Alcala 与 Qin，2009</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-ge-databased-monitoring-2013">Ge 等，2013</a> 为工业多变量过程监控与故障隔离提供了理论背景，但本案例的 M2/M3/M4 分别实际实现为上述正则化 Mahalanobis + EWMA、工况归一化残差 + EWMA 与物理残差 + EWMA + 规则归因，而非 DPCA、SPE、CUSUM 或 RBC。</p>
+</blockquote>
+<h3>2.3 十一类研究场景（含参数失配与真实发热对照）</h3>
+<p>在原有 S1–S8（正常温升、间歇冷却、转速+黏度偏移、过滤器阻塞、流量异常、热电偶漂移+8%缺失、变工况+阻塞、黏度-堵塞耦合抵消反例）基础上，新增三类贴近现场边界的测试场景：</p>
+<ul>
+<li><strong>S9（物理参数失配下的正常运行）</strong>：真实热源系数 $+10%$、换热系数 $-8%$、环境温度 $+4,^\circ\text{C}$、黏温斜率 $-8%$，检验物理观测器在模型失配下的误报暴露；</li>
+<li><strong>S10（真实轴瓦摩擦发热异常）</strong>：$t=230,\text{s}$ 起注入真实轴瓦额外热源，液压通道完全正常，用于检验与 S6 传感器漂移的可区分性；</li>
+<li><strong>S11（物理参数失配 + 过滤器阻塞）</strong>：在热源 $+8%$、冷却 $-6%$、环境 $+3,^\circ\text{C}$、黏温斜率 $-6%$ 失配条件下于 $t=240,\text{s}$ 发生滤芯堵塞。</li>
+</ul>
+<h2>3. 5 组独立测试种子核心结果（1 Hz 名义采样）</h2>
+<p>全部方法统一采用物理时间常数 EWMA（$\tau = 4.0,\text{s}$，$\alpha = 1 - \exp(-\Delta t / \tau)$）与<strong>基于时间戳的连续 3.0 秒报警确认判据</strong>（<code>t - t_onset &gt;= 3.0s</code>）。平均检测延迟严格为<strong>已检出事件的条件均值</strong>并附 <code>检出数/总事件数</code>，未检出事件如实记为 <code>未检出 (0/5)</code>，绝不赋伪延迟。</p>
+<h3>3.1 正常工况与失配正常工况（点级 FAR 均值 ± 标准差 / 最差值 / 每小时误报警事件数）</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
 <thead>
 <tr>
 <th>场景</th>
-<th>M1 固定阈值 (FAR / 延迟)</th>
-<th>M2 PCA-SPC (FAR / 延迟)</th>
-<th>M3 工况残差 (FAR / 延迟)</th>
-<th>M4 多变量物理 (FAR / 延迟 / 隔离)</th>
+<th>M1 固定阈值</th>
+<th>M2 正则化 Mahalanobis+EWMA</th>
+<th>M3 工况归一化残差+EWMA</th>
+<th>M4 多变量物理残差+EWMA</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>S1 正常温升</td>
-<td><code>4.7%</code> / —</td>
-<td><code>0.0%</code> / —</td>
-<td><code>0.0%</code> / —</td>
-<td><code>0.0%</code> / —</td>
+<td><code>4.67±0.33%</code> (最差 <code>5.17%</code>, <code>7.2/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
 </tr>
 <tr>
 <td>S2 间歇冷却</td>
-<td><code>6.5%</code> / —</td>
-<td><code>0.0%</code> / —</td>
-<td><code>0.0%</code> / —</td>
-<td><code>0.0%</code> / —</td>
+<td><code>6.07±0.43%</code> (最差 <code>6.67%</code>, <code>6.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
 </tr>
 <tr>
 <td>S3 转速+黏度偏移</td>
-<td><code>28.3%</code> / —</td>
-<td><code>0.0%</code> / —</td>
-<td><code>49.3%</code> / —</td>
-<td><code>0.0%</code> / —</td>
+<td><code>25.73±0.34%</code> (最差 <code>26.33%</code>, <code>16.8/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
 </tr>
 <tr>
-<td>S4 过滤器阻塞</td>
-<td><code>0.0%</code> / <code>111.0s</code></td>
-<td><code>0.0%</code> / <code>41.0s</code></td>
-<td><code>14.1%</code> / <code>0.0s</code>*</td>
-<td><code>0.0%</code> / <code>41.0s</code> (<code>filter_clogging</code>)</td>
-</tr>
-<tr>
-<td>S5 流量异常</td>
-<td><code>0.0%</code> / <code>43.0s</code></td>
-<td><code>0.0%</code> / <code>35.0s</code></td>
-<td><code>0.0%</code> / <code>11.0s</code></td>
-<td><code>0.0%</code> / <code>11.0s</code> (<code>flow_anomaly</code>)</td>
-</tr>
-<tr>
-<td>S6 漂移+缺失</td>
-<td><code>0.0%</code> / 漏报</td>
-<td><code>0.0%</code> / <code>268.0s</code></td>
-<td><code>0.0%</code> / 漏报</td>
-<td><code>0.0%</code> / <code>52.0s</code> (<code>sensor_drift</code>)</td>
-</tr>
-<tr>
-<td>S7 变工况+阻塞</td>
-<td><code>46.1%</code> / <code>99.0s</code></td>
-<td><code>0.0%</code> / <code>41.0s</code></td>
-<td><code>43.9%</code> / <code>54.0s</code></td>
-<td><code>0.0%</code> / <code>38.0s</code> (<code>filter_clogging</code>)</td>
-</tr>
-<tr>
-<td>S8 诚实反例</td>
-<td><code>0.0%</code> / 漏报</td>
-<td><code>0.0%</code> / 漏报</td>
-<td><code>0.0%</code> / 漏报</td>
-<td><code>0.0%</code> / 漏报 (<code>none</code>)</td>
+<td><strong>S9 参数失配正常</strong></td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><code>0.00%</code> (<code>0.0/h</code>)</td>
+<td><strong><code>0.73±1.00%</code> (最差 <code>2.67%</code>, <code>10.8/h</code>, 最差 <code>36.0/h</code>)</strong></td>
 </tr>
 </tbody></table></div>
-<blockquote>
-<p>*注：S4 中 M3 的 <code>0.0s</code> 延迟系故障前已存在 <code>14.1%</code> 误报所致，并非真实零延迟检测。</p>
-</blockquote>
-<p>关键工程发现：</p>
-<ol>
-<li><strong>固定阈值（M1）在变工况下完全不可用</strong>：冷机高黏度与高速工况直接引发 S3 <code>28.3%</code>、S7 故障前 <code>46.1%</code> 的严重误报，同时彻底漏报 S6 传感器漂移。</li>
-<li><strong>纯静态工况残差（M3）在剧烈变工况与黏度切换时崩溃</strong>：由于缺乏轴瓦热惯性 ODE 与显式黏度除归一化，S3 误报高达 <code>49.3%</code>，S7 故障前误报 <code>43.9%</code>；若未配合 <a href="../#/papers?kind=paper&amp;target=pub-cao-rhinehart-steady-state-1995">Cao 与 Rhinehart，1995</a> 的稳态过滤或动态热模型，静态残差极易失效。</li>
-<li><strong>M4 多变量物理诊断在全部典型故障中取得最优综合表现</strong>：正常场景 S1–S3 及故障前误报率均为 <code>0.0%</code>；S5 流量异常检测延迟从 M1 的 <code>43.0s</code>、M2 的 <code>35.0s</code> 压降至 <code>11.0s</code>；S6 传感器漂移叠加 $8%$ 丢包下较 M2 提前 <code>216s</code> 检出（<code>52.0s</code> vs <code>268.0s</code>），且 S4–S7 故障隔离准确率达 <code>4/4</code>。</li>
-</ol>
-<h2>4. 采样率敏感性分析（10 Hz vs 1 Hz vs 0.2 Hz）</h2>
-<p>在相同随机种子下将采样率切换为 $10,\text{Hz}$、$1,\text{Hz}$ 与 $0.2,\text{Hz}$，考察 M4 在 S1、S4、S5、S7 下的表现：</p>
+<h3>3.2 故障工况（条件报警确认延迟均值 ± 标准差 [首次超限均值] / 检出率 / 点级 MDR；M4 附精确归因与不确定归因比例）</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
 <thead>
 <tr>
-<th>采样率</th>
-<th>S1 正常 FAR</th>
-<th>S4 阻塞延迟 / 漏报率</th>
-<th>S5 流量异常延迟 / 漏报率</th>
-<th>S7 变工况阻塞延迟 / 漏报率</th>
+<th>场景</th>
+<th>M1 固定阈值</th>
+<th>M2 正则化 Mahalanobis+EWMA</th>
+<th>M3 工况归一化残差+EWMA</th>
+<th>M4 多变量物理残差+EWMA+规则归因</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>10 Hz</code></td>
-<td><code>0.0%</code></td>
-<td><code>37.2s</code> / <code>9.79%</code></td>
-<td><code>7.4s</code> / <code>2.06%</code></td>
-<td><code>34.9s</code> / <code>10.26%</code></td>
+<td>S4 过滤器阻塞</td>
+<td><code>114.6±1.2s</code> [<code>111.0s</code>] (5/5, MDR <code>30.2%</code>)</td>
+<td><code>45.2±1.0s</code> [<code>42.2s</code>] (5/5, MDR <code>11.9%</code>)</td>
+<td><code>41.4±0.5s</code> [<code>38.4s</code>] (5/5, MDR <code>10.9%</code>)</td>
+<td><strong><code>35.0±1.1s</code></strong> [<code>32.0s</code>] (5/5, MDR <code>9.2%</code>, 精确归因 <code>100%</code>)</td>
 </tr>
 <tr>
-<td><code>1 Hz</code></td>
-<td><code>0.0%</code></td>
-<td><code>39.0s</code> / <code>10.26%</code></td>
-<td><code>10.0s</code> / <code>2.78%</code></td>
-<td><code>39.0s</code> / <code>11.47%</code></td>
+<td>S5 流量异常</td>
+<td><code>45.2±0.8s</code> [<code>41.6s</code>] (5/5, MDR <code>71.9%</code>)</td>
+<td><code>38.0±1.1s</code> [<code>34.6s</code>] (5/5, MDR <code>10.6%</code>)</td>
+<td><strong><code>12.2±0.4s</code></strong> [<code>9.2s</code>] (5/5, MDR <code>3.4%</code>)</td>
+<td><code>12.6±0.5s</code> [<code>9.6s</code>] (5/5, MDR <code>3.5%</code>, 精确归因 <code>100%</code>)</td>
 </tr>
 <tr>
-<td><code>0.2 Hz</code></td>
-<td><code>0.0%</code></td>
-<td><code>55.0s</code> / <code>14.47%</code></td>
-<td><code>20.0s</code> / <code>5.56%</code></td>
-<td><code>50.0s</code> / <code>14.71%</code></td>
+<td>S6 漂移+8%缺失</td>
+<td>未检出 (0/5, 事件 MDR <code>100%</code>)</td>
+<td><code>284.8±2.6s</code> [<code>277.8s</code>] (5/5, MDR <code>75.0%</code>)</td>
+<td><code>203.4±2.2s</code> [<code>200.4s</code>] (5/5, MDR <code>53.5%</code>)</td>
+<td><strong><code>44.4±1.0s</code></strong> [<code>41.4s</code>] (5/5, MDR <code>11.7%</code>, 精确 <code>0%</code> / 不确定 <code>100%</code>)</td>
+</tr>
+<tr>
+<td>S7 变工况+阻塞</td>
+<td><code>101.6±1.4s</code> (5/5, 故障前 FAR <code>45.0%</code>)</td>
+<td><code>45.0±1.7s</code> [<code>42.0s</code>] (5/5, MDR <code>13.2%</code>)</td>
+<td><code>49.6±0.8s</code> [<code>46.6s</code>] (5/5, MDR <code>14.6%</code>)</td>
+<td><strong><code>32.8±0.8s</code></strong> [<code>29.8s</code>] (5/5, MDR <code>9.7%</code>, 精确归因 <code>100%</code>)</td>
+</tr>
+<tr>
+<td>S8 耦合抵消反例</td>
+<td>未检出 (0/5)</td>
+<td>未检出 (0/5)</td>
+<td>未检出 (0/5)</td>
+<td>未检出 (0/5, 事件 MDR <code>100%</code>)</td>
+</tr>
+<tr>
+<td><strong>S10 真实轴瓦发热</strong></td>
+<td>未检出 (0/5)</td>
+<td><code>314.6±4.8s</code> [<code>279.6s</code>] (5/5, MDR <code>94.9%</code>)</td>
+<td><code>98.2±0.4s</code> [<code>95.2s</code>] (5/5, MDR <code>38.0%</code>)</td>
+<td><strong><code>39.6±1.5s</code></strong> [<code>36.6s</code>] (5/5, MDR <code>10.7%</code>, 精确 <code>0%</code> / 不确定 <code>100%</code>)</td>
+</tr>
+<tr>
+<td><strong>S11 失配+阻塞</strong></td>
+<td><code>105.6±0.8s</code> [<code>102.0s</code>] (5/5, MDR <code>35.2%</code>)</td>
+<td><code>43.8±1.2s</code> [<code>40.8s</code>] (5/5, MDR <code>12.2%</code>)</td>
+<td><code>48.2±1.2s</code> [<code>45.2s</code>] (5/5, MDR <code>13.4%</code>)</td>
+<td><strong><code>32.4±1.4s</code></strong> [<code>29.4s</code>] (5/5, MDR <code>9.0%</code>, 精确归因 <code>100%</code>)</td>
 </tr>
 </tbody></table></div>
-<p>从 $10,\text{Hz}$ 降至 $1,\text{Hz}$，存储与计算量下降 <strong>10 倍</strong>，而热/液慢过程检测延迟仅增加 $1.8\text{--}4.1,\text{s}$；但进一步降至 $0.2,\text{Hz}$（5 秒一点）后，S5 流量异常延迟翻倍至 <code>20.0s</code>，对高速冲压缺油保护已偏慢。因此，润滑热/液监测的工程甜点采样率为 <strong>$1\text{--}2,\text{Hz}$</strong>（高频机械冲击另由振动通道处理）。</p>
-<h2>5. 诚实反例与工程局限（S8 场景剖析）</h2>
-<p>在 <strong>S8 诚实反例</strong>中，油品氧化/剪切变稀（$-18%$）与滤芯轻度堵塞（$+22%$）同时发生，导致压差乘积 $1.22 \times 0.82 \approx 1.0004$ 几乎不变，而由此引发的早期微弱摩擦发热又被轴瓦热容与环境噪声淹没——<strong>M1–M4 全部出现 <code>100%</code> 漏报</strong>。</p>
-<p>这一反例清晰揭示了基于"油温推算名义黏度 $\hat{\mu}(T_{\text{oil}})$"的<strong>物理可观性边界</strong>：当系统存在乘性耦合隐退化时，单纯堆砌更复杂的黑盒时序模型无法突破信息论上限，必须通过<strong>增设在线黏度/介电常数传感器</strong>或<strong>定期离线油液理化化验标定</strong>补齐独立观测维度。</p>
-<h2>6. 复现方式</h2>
-<pre><code class="language-bash"># 运行全部 8 场景 + 3 采样率合成仿真并生成结构化结果与 SVG 图表
+<p>关键工程发现（含不利结果）：</p>
+<ol>
+<li><strong>公平校准后 M3 并非稻草人</strong>：在独立校准集上统一冻结阈值后，M3 在 S1–S3 上误报率为 <code>0.00%</code>，并在 S5 流量异常上（<code>12.2s</code>）与 M4（<code>12.6s</code>）表现相当；但在动态热过程（S6 <code>203.4s</code>、S10 <code>98.2s</code>）上明显慢于含动态热平衡观测器的 M4（<code>44.4s</code>、<code>39.6s</code>）。</li>
+<li><strong>S9 暴露物理观测器的参数失配脆弱性（不利结果）</strong>：当热源/换热/环境温度与黏温斜率同时出现 6–10% 级失配时，M4 的紧致物理热平衡残差在正常工况下出现 <code>0.73±1.00%</code> 点级误报（最差 <code>2.67%</code>、平均 <code>10.8</code> 次/小时），而 M2、M3 因校准分布更宽保持 <code>0.00%</code> 误报。工程落地时必须对物理观测器配合在线参数自适应或显式失配裕度。</li>
+<li><strong>S6 与 S10 证实单测温通道的归因不可辨识性</strong>：M4 对热电偶漂移（S6）与真实轴瓦发热（S10）均实现 5/5 快速检出，但如实给出 <code>100%</code> 不确定归因（<code>thermal_residual_ambiguous</code>）。要在工程上区分二者，必须增设冗余热电偶、回油温差测量或高频轴承振动通道。</li>
+</ol>
+<h2>4. 公平采样率对比与影响因素分离</h2>
+<p>所有采样率（$10,\text{Hz}$、$1,\text{Hz}$、$0.2,\text{Hz}$）均从<strong>同一套 $10,\text{Hz}$ 潜过程</strong>经因果盒式抗混叠滤波后抽取，并统一采用 $\alpha = 1 - \exp(-\Delta t / 4.0)$ 与连续 $3.0,\text{s}$ 时间戳持续判据（5 独立测试种子）：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>采样率（同潜过程）</th>
+<th>S1 正常 FAR</th>
+<th>S4 阻塞确认延迟 [首次]</th>
+<th>S5 流量异常确认延迟 [首次]</th>
+<th>S7 变工况阻塞确认延迟 [首次]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>10 Hz</code>（基线）</td>
+<td><code>0.00%</code></td>
+<td><code>34.66±0.39s</code> [<code>31.66s</code>] (5/5)</td>
+<td><code>12.14±0.14s</code> [<code>9.14s</code>] (5/5)</td>
+<td><code>32.24±0.30s</code> [<code>29.24s</code>] (5/5)</td>
+</tr>
+<tr>
+<td><code>1 Hz</code>（10点盒式抗混叠）</td>
+<td><code>0.00%</code></td>
+<td><code>35.60±0.80s</code> [<code>32.60s</code>] (5/5)</td>
+<td><code>12.60±0.49s</code> [<code>9.60s</code>] (5/5)</td>
+<td><code>33.40±1.02s</code> [<code>30.40s</code>] (5/5)</td>
+</tr>
+<tr>
+<td><code>0.2 Hz</code>（50点盒式抗混叠）</td>
+<td><code>0.00%</code></td>
+<td><code>40.00±0.00s</code> [<code>35.00s</code>] (5/5)</td>
+<td><code>17.00±2.45s</code> [<code>12.00s</code>] (5/5)</td>
+<td><code>38.00±2.45s</code> [<code>33.00s</code>] (5/5)</td>
+</tr>
+</tbody></table></div>
+<p>为进一步分离<strong>采样频率、滤波器时间常数、抗混叠与随机测量噪声</strong>四类因素，我们在 S4 上做受控消融（5 独立种子）：</p>
+<ul>
+<li>基线（<code>1 Hz, τ=4.0s, 有噪声</code>）：确认延迟 <code>35.60±0.80s</code>；</li>
+<li>去除测量噪声（<code>1 Hz, τ=4.0s, noise=0</code>）：<code>35.00±0.00s</code>（随机测量噪声仅贡献 <code>+0.60s</code> 均值与 <code>0.80s</code> 标准差）；</li>
+<li>增大 EWMA 时间常数（<code>1 Hz, τ=8.0s, 有噪声</code>）：<code>39.40±0.49s</code>（滤波常数翻倍带来 <code>+3.80s</code> 延迟）；</li>
+<li><code>0.2 Hz</code> 直接抽样无抗混叠（<code>anti_aliasing=False</code>）：<code>37.00±2.45s</code>，相较带 $5,\text{s}$ 因果盒式抗混叠的 <code>40.00±0.00s</code>，抗混叠滤波引入约 $2.5,\text{s}$ 群延迟，同时明显压低了种子间方差。</li>
+</ul>
+<h2>5. 诚实反例的边界限定（S8 场景剖析）</h2>
+<p>在 <strong>S8 诚实反例</strong>中，油液黏度下降（$-18%$）与滤芯轻度堵塞（$+22%$）同步发生，使压差乘积 $1.22 \times 0.82 \approx 1.0004$ 几乎抵消，而早期微弱摩擦发热又被热惯性与噪声掩盖，M1–M4 均出现 <code>0/5</code> 检出（事件 MDR <code>100%</code>）。</p>
+<p><strong>结论边界限定</strong>：该漏报结论严格限定于<strong>当前简化机理模型、仅凭油温推算名义黏度的单通道传感器组合以及本实验的参数幅值条件</strong>；不意味着所有软测量或过程监控方法均必然失效——例如增设在线黏度/介电常数传感器、引入多频段泵压脉动特征或定期离线油液理化标定，均可打破该局部可观测性盲区。</p>
+<h2>6. 复现与两阶段独立验证</h2>
+<pre><code class="language-bash"># 1. 运行全部 11 场景 × 5 独立测试种子 + 公平采样率对比与消融实验，输出 JSON/CSV/SVG 与逐点压缩证据
 python docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py
-# 独立复算校验与单元测试
+# 2. 独立指标复算脚本（不导入仿真源码，仅从 pointwise_alarms_1hz.csv.gz 重新计算全部指标并核对）
+python docs/content/robotics-r11/case/independent_metrics_audit.py
+# 3. 两阶段复核（Stage A 确定性重跑 + Stage B 独立逐点指标复算）与 10 项单元测试
 python docs/content/robotics-r11/case/verify_recompute.py
 python docs/content/robotics-r11/case/test_case_r11.py
 </code></pre>

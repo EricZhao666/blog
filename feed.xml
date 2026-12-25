@@ -5,7 +5,7 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:59:05 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:27:47 +0000</lastBuildDate>
     <item>
       <title>工业时序数据采集架构与时间同步：PTP/NTP 时钟对齐、边缘缓冲与断点续传</title>
       <link>https://ericzhao666.github.io/blog/#/post/industrial-timeseries-acquisition-time-sync</link>
@@ -88,7 +88,7 @@
       <link>https://ericzhao666.github.io/blog/#/post/stamping-press-lubrication-multivariate-diagnosis-case</link>
       <guid>https://ericzhao666.github.io/blog/#/post/stamping-press-lubrication-multivariate-diagnosis-case</guid>
       <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <description>基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。</description>
+      <description>基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。</description>
     </item>
     <item>
       <title>机器人运动学标定、雅可比误差模型与约束微分运动学（QP-IK）</title>
