@@ -196,7 +196,7 @@ jobs:
   deploy:
     name: deploy-github-pages
     needs: [build, package-verify, cross-browser-gate]
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == 'true' && needs.build.result == 'success' && needs.package-verify.result == 'success' && needs.cross-browser-gate.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:

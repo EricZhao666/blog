@@ -5,6 +5,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const vm = require('vm');
 const { chromium } = require('playwright');
 const { createServer, listen } = require('./helpers/server');
 const { createSwitchServer, listen: listenSwitch } = require('./helpers/switch-server');
@@ -109,6 +110,292 @@ async function setHash(page, hash, wait = 420) {
   check('R0 app.js 所有路由解码集中经 safeDecodeURIComponent 包装',
     (appSrc.match(/decodeURIComponent\(/g) || []).length <= 2 && /function safeDecodeURIComponent/.test(appSrc),
     (appSrc.match(/decodeURIComponent\(/g) || []).length);
+
+  // ============================================================ R1 SW 持久化元数据与兜底单测（真实 sw.js + Node vm）
+  {
+    function makeSwHarness(opts) {
+      opts = opts || {};
+      const store = new Map();
+      const listeners = {};
+      const posted = [];
+      const clientsMap = new Map();
+      const waitUntilPromises = [];
+      let putDelayHook = opts.putDelayHook || null;
+      let fetchImpl = opts.fetchImpl || (async () => ({ ok: true, text: async () => "const CACHE_VERSION = '" + SW_VERSION + "';" }));
+      const putLog = [];
+      const rawCache = {
+        match: async (k) => {
+          const key = typeof k === 'string' ? k : (k && k.url);
+          if (!store.has(key)) return undefined;
+          const val = store.get(key);
+          return {
+            ok: true,
+            status: 200,
+            text: async () => val,
+            json: async () => JSON.parse(val),
+            clone: function () { return this; }
+          };
+        },
+        put: async (k, resp) => {
+          const key = typeof k === 'string' ? k : (k && k.url);
+          const body = await resp.text();
+          if (putDelayHook) await putDelayHook(key, body, putLog.length);
+          putLog.push({ key, body });
+          store.set(key, body);
+        },
+        delete: async (k) => store.delete(typeof k === 'string' ? k : (k && k.url)),
+        keys: async () => Array.from(store.keys()).map(u => ({ url: u }))
+      };
+      class FakeResponse {
+        constructor(body, init) {
+          this._body = body == null ? '' : String(body);
+          this.status = (init && init.status) || 200;
+          this.headers = (init && init.headers) || {};
+          this.ok = this.status >= 200 && this.status < 300;
+        }
+        async text() { return this._body; }
+        async json() { return JSON.parse(this._body); }
+        clone() { return new FakeResponse(this._body, { status: this.status, headers: this.headers }); }
+      }
+      class FakeMessageChannel {
+        constructor() {
+          this.port1 = { onmessage: null };
+          const selfCh = this;
+          this.port2 = {
+            postMessage: (data) => {
+              if (typeof selfCh.port1.onmessage === 'function') {
+                setTimeout(() => selfCh.port1.onmessage({ data }), 0);
+              }
+            }
+          };
+        }
+      }
+      const sandbox = {
+        self: {
+          location: { href: 'https://example.test/blog/sw.js' },
+          registration: { scope: 'https://example.test/blog/' },
+          addEventListener: (t, fn) => { listeners[t] = fn; },
+          skipWaiting: async () => {},
+          clients: {
+            get: async (id) => clientsMap.get(id) || null,
+            matchAll: async () => Array.from(clientsMap.values()),
+            claim: async () => {}
+          }
+        },
+        caches: {
+          open: async () => rawCache,
+          match: (k) => rawCache.match(k),
+          keys: async () => ['blog-' + SW_VERSION],
+          delete: async () => true
+        },
+        Response: FakeResponse,
+        Request: function (u) { this.url = String(u); },
+        MessageChannel: FakeMessageChannel,
+        AbortController: typeof AbortController === 'function' ? AbortController : undefined,
+        URL, Promise, Map, Set, Date, Object, Array, JSON, Math, String, Number, Error, RegExp,
+        setTimeout, clearTimeout,
+        console: { log: () => {}, warn: () => {}, error: () => {} },
+        fetch: (...args) => fetchImpl(...args)
+      };
+      if (opts.seedRaw !== undefined) {
+        const metaKey = new URL('__m5a_legacy_clients__', 'https://example.test/blog/sw.js').href;
+        store.set(metaKey, opts.seedRaw);
+      }
+      const ctx = vm.createContext(sandbox);
+      vm.runInContext(
+        swSrc +
+        '\n;globalThis.__sw = { LEGACY_META_KEY, CLIENT_VERSION_CACHE_CAP, VERSION_PROBE_TIMEOUT,' +
+        ' loadLegacyClients, saveLegacyClients, guardVersionSensitive, fetchServerVersion,' +
+        ' _legacyClientIds, _clientVersions, getMetaQueue: () => _metaWriteQueue };',
+        ctx,
+        { filename: 'sw.js' }
+      );
+      const api = ctx.__sw;
+      return {
+        api, store, listeners, posted, clientsMap, waitUntilPromises, putLog,
+        setFetch: (fn) => { fetchImpl = fn; },
+        addClient: (id, replyVersion) => {
+          clientsMap.set(id, {
+            id,
+            postMessage: (msg, ports) => {
+              if (msg && msg.type === 'GET_APP_VERSION' && ports && ports[0]) {
+                if (replyVersion !== undefined) ports[0].postMessage({ type: 'APP_VERSION', version: replyVersion });
+              } else {
+                posted.push({ id, msg });
+              }
+            }
+          });
+        },
+        hello: (id, version) => {
+          const waited = [];
+          listeners.message({
+            data: { type: 'CLIENT_HELLO', version },
+            source: { id },
+            waitUntil: (p) => { waited.push(p); waitUntilPromises.push(p); }
+          });
+          return waited;
+        },
+        guard: (clientId, relPath, factory) => {
+          const waited = [];
+          const p = api.guardVersionSensitive(
+            { clientId, waitUntil: (wp) => { waited.push(wp); waitUntilPromises.push(wp); } },
+            new URL('https://example.test/blog/' + relPath),
+            factory
+          );
+          return p.then(res => ({ res, waited }));
+        },
+        readMeta: () => {
+          const raw = store.get(api.LEGACY_META_KEY);
+          return raw == null ? null : JSON.parse(raw);
+        }
+      };
+    }
+
+    // R1.1 旧数组格式迁移为对象格式 { legacy, versions }
+    {
+      const h = makeSwHarness({ seedRaw: JSON.stringify(['old-1', 'old-2']) });
+      await h.api.loadLegacyClients();
+      h.hello('cur-1', SW_VERSION);
+      await h.api.getMetaQueue();
+      const meta = h.readMeta();
+      check('R1.1 旧数组格式迁移为对象格式且保留历史 legacy ID',
+        h.api._legacyClientIds.has('old-1') && h.api._legacyClientIds.has('old-2') &&
+        meta && Array.isArray(meta.legacy) && meta.legacy.indexOf('old-1') !== -1 &&
+        meta.legacy.indexOf('old-2') !== -1 && meta.versions && meta.versions['cur-1'] === SW_VERSION,
+        JSON.stringify(meta));
+    }
+
+    // R1.2 新对象格式读取
+    {
+      const seed = JSON.stringify({ legacy: ['leg-a'], versions: { 'win-b': SW_VERSION, 'leg-a': '2026-12-18-2' } });
+      const h = makeSwHarness({ seedRaw: seed });
+      await h.api.loadLegacyClients();
+      check('R1.2 新对象格式正确恢复 legacy 与 versions',
+        h.api._legacyClientIds.has('leg-a') &&
+        h.api._clientVersions.get('win-b') === SW_VERSION &&
+        h.api._clientVersions.get('leg-a') === '2026-12-18-2');
+    }
+
+    // R1.3 损坏 JSON / 非法 versions 类型 / 缺失元数据容错
+    {
+      const hBad = makeSwHarness({ seedRaw: '{bad-json' });
+      await hBad.api.loadLegacyClients();
+      const hArr = makeSwHarness({ seedRaw: JSON.stringify({ legacy: 'nope', versions: ['bad'] }) });
+      await hArr.api.loadLegacyClients();
+      const hMiss = makeSwHarness({});
+      await hMiss.api.loadLegacyClients();
+      check('R1.3 损坏/非法/缺失元数据均优雅降级且不污染状态',
+        hBad.api._legacyClientIds.size === 0 && hBad.api._clientVersions.size === 0 &&
+        hArr.api._legacyClientIds.size === 0 && hArr.api._clientVersions.size === 0 &&
+        hMiss.api._legacyClientIds.size === 0 && hMiss.api._clientVersions.size === 0);
+    }
+
+    // R1.4 多客户端并发 CLIENT_HELLO + 乱序写入延迟 + e.waitUntil 生命周期保护
+    {
+      const h = makeSwHarness({
+        putDelayHook: async (_k, _b, idx) => {
+          if (idx === 0) await sleep(60);
+          else await sleep(5);
+        }
+      });
+      const w1 = h.hello('c-1', SW_VERSION);
+      const w2 = h.hello('c-2', SW_VERSION);
+      const w3 = h.hello('c-3', '2026-12-18-2');
+      await Promise.all(h.waitUntilPromises);
+      await h.api.getMetaQueue();
+      const meta = h.readMeta();
+      check('R1.4 并发 CLIENT_HELLO 经串行队列不丢记录且触发 waitUntil',
+        w1.length > 0 && w2.length > 0 && w3.length > 0 &&
+        meta && meta.versions &&
+        meta.versions['c-1'] === SW_VERSION &&
+        meta.versions['c-2'] === SW_VERSION &&
+        meta.versions['c-3'] === '2026-12-18-2' &&
+        meta.legacy.indexOf('c-3') !== -1,
+        JSON.stringify({ w: [w1.length, w2.length, w3.length], meta }));
+    }
+
+    // R1.5 64 条记录上限与 FIFO 淘汰
+    {
+      const h = makeSwHarness({});
+      await h.api.loadLegacyClients();
+      for (let i = 0; i < 70; i++) {
+        h.hello('cap-' + i, SW_VERSION);
+      }
+      await Promise.all(h.waitUntilPromises);
+      await h.api.getMetaQueue();
+      const meta = h.readMeta();
+      const keys = Object.keys((meta && meta.versions) || {});
+      check('R1.5 版本缓存上限 64 条且按 FIFO 淘汰最早 6 条',
+        h.api.CLIENT_VERSION_CACHE_CAP === 64 && keys.length === 64 &&
+        !meta.versions['cap-0'] && !meta.versions['cap-5'] &&
+        meta.versions['cap-6'] === SW_VERSION && meta.versions['cap-69'] === SW_VERSION,
+        'keys=' + keys.length + ' first=' + keys[0] + ' last=' + keys[keys.length - 1]);
+    }
+
+    // R1.6 被淘汰客户端在服务端出现新版本时通过按需探测阻断 503
+    {
+      const h = makeSwHarness({
+        fetchImpl: async () => ({ ok: true, text: async () => "const CACHE_VERSION = '2099-01-01-1';" })
+      });
+      h.addClient('cap-0', '2026-12-18-2');
+      let factoryCalled = false;
+      const out = await h.guard('cap-0', 'js/tech-navigation.js', async () => { factoryCalled = true; return { status: 200 }; });
+      await Promise.all(h.waitUntilPromises);
+      const postedMismatch = h.posted.some(p => p.id === 'cap-0' && p.msg && p.msg.type === 'APP_VERSION_MISMATCH');
+      check('R1.6 被淘汰/未知客户端遇服务端新版本按需探测返回 503 并通知刷新',
+        !factoryCalled && out.res && out.res.status === 503 && postedMismatch,
+        JSON.stringify({ status: out.res && out.res.status, postedMismatch, factoryCalled }));
+    }
+
+    // R1.7 fetchServerVersion 超时有界且不永久 503
+    {
+      const h = makeSwHarness({
+        fetchImpl: (_url, init) => new Promise((_resolve, reject) => {
+          if (init && init.signal) {
+            init.signal.addEventListener('abort', () => reject(new Error('aborted')));
+          }
+        })
+      });
+      h.addClient('timeout-win', SW_VERSION);
+      h.hello('timeout-win', SW_VERSION);
+      const t0 = Date.now();
+      let factoryCalled = false;
+      const out = await h.guard('timeout-win', 'js/tech-navigation.js', async () => { factoryCalled = true; return { status: 200 }; });
+      const elapsed = Date.now() - t0;
+      check('R1.7 服务端版本探测超时有界并降级放行（无挂起/无永久 503）',
+        factoryCalled && out.res && out.res.status === 200 && elapsed >= h.api.VERSION_PROBE_TIMEOUT - 150 && elapsed < h.api.VERSION_PROBE_TIMEOUT + 1500,
+        JSON.stringify({ status: out.res && out.res.status, elapsed, timeout: h.api.VERSION_PROBE_TIMEOUT }));
+    }
+
+    // R1.8 离线 fetch 拒绝时放行缓存响应且不产生 503
+    {
+      const h = makeSwHarness({
+        fetchImpl: async () => { throw new Error('offline'); }
+      });
+      h.hello('offline-win', SW_VERSION);
+      let factoryCalled = false;
+      const out = await h.guard('offline-win', 'js/data.js', async () => { factoryCalled = true; return { status: 200 }; });
+      check('R1.8 离线探测失败时正常放行本地缓存（无 503）',
+        factoryCalled && out.res && out.res.status === 200);
+    }
+
+    // R1.9 新旧页面并存隔离：V1 被 503 拒绝，当前版本 V2 放行
+    {
+      const h = makeSwHarness({
+        fetchImpl: async () => ({ ok: true, text: async () => "const CACHE_VERSION = '" + SW_VERSION + "';" })
+      });
+      h.addClient('old-tab', '2026-12-18-2');
+      h.addClient('new-tab', SW_VERSION);
+      h.hello('old-tab', '2026-12-18-2');
+      h.hello('new-tab', SW_VERSION);
+      await h.api.getMetaQueue();
+      let oldCalled = false; let newCalled = false;
+      const rOld = await h.guard('old-tab', 'js/editor.js', async () => { oldCalled = true; return { status: 200 }; });
+      const rNew = await h.guard('new-tab', 'js/editor.js', async () => { newCalled = true; return { status: 200 }; });
+      check('R1.9 新旧客户端并存时旧页面 503 隔离、新页面正常放行',
+        !oldCalled && rOld.res.status === 503 && newCalled && rNew.res.status === 200);
+    }
+  }
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'm5a-runtime-'));
   const v1 = path.join(tmp, 'v1');
@@ -548,7 +835,7 @@ async function setHash(page, hash, wait = 420) {
 
     // ============================================================ A2b SW 回收重启后的版本一致性
     {
-      swState.active = 0; swState.faults = {}; swState.override = {};
+      swState.active = 0; swState.faults = {}; swState.override = {}; delete swState.delay['/sw.js'];
       const ctx = await browser.newContext({ serviceWorkers: 'allow' });
       const page = await ctx.newPage();
       const errors = [];
@@ -556,16 +843,48 @@ async function setHash(page, hash, wait = 420) {
       await page.goto(swBase + PREFIX + '/', { waitUntil: 'load', timeout: 60000 });
       const controlled = await waitControlled(page);
       await waitHomeReady(page);
-      await sleep(500);
-      check('A2b V1 页面被接管并完成 CLIENT_HELLO 持久化窗口', controlled);
+      await sleep(600);
+      await page.evaluate(() => { window.__R10R1_STAMP__ = 'v1-no-reload'; });
+      const persistedBefore = await page.evaluate(async (ver) => {
+        const cache = await caches.open('blog-' + ver);
+        const keys = await cache.keys();
+        const metaReq = keys.find(r => r.url.indexOf('__m5a_legacy_clients__') !== -1);
+        if (!metaReq) return null;
+        const resp = await cache.match(metaReq);
+        return resp ? await resp.json() : null;
+      }, V1_VERSION);
+      const persistedVerCount = persistedBefore && persistedBefore.versions && typeof persistedBefore.versions === 'object'
+        ? Object.keys(persistedBefore.versions).length : 0;
+      check('A2b V1 页面被接管并写入新对象格式版本元数据',
+        controlled && persistedBefore && !Array.isArray(persistedBefore) &&
+        Array.isArray(persistedBefore.legacy) && persistedVerCount >= 1,
+        JSON.stringify(persistedBefore));
 
-      // 第一次回收 SW（依赖持久化到 __m5a_legacy_clients__ 的版本记录）
+      // 监听 CDP 确认 Worker 真实进入 stopped 状态（证明是真实终止与重启而非仅刷新）
       const cdp = await ctx.newCDPSession(page);
       await cdp.send('ServiceWorker.enable');
-      await cdp.send('ServiceWorker.stopAllWorkers');
-      await sleep(350);
+      const stopEvents = [];
+      cdp.on('ServiceWorker.workerVersionUpdated', (ev) => {
+        (ev.versions || []).forEach(v => {
+          if (v.runningStatus === 'stopped') stopEvents.push(v.versionId);
+        });
+      });
+      const waitStopped = async (prevCount, timeoutMs = 6000) => {
+        const deadline = Date.now() + timeoutMs;
+        while (Date.now() < deadline) {
+          if (stopEvents.length > prevCount) return true;
+          await sleep(80);
+        }
+        return false;
+      };
 
-      // 服务器切到 V2 但注入必需资源 500（新 SW 无法完成安装，仍由旧 SW 重启后服务）
+      const stopMark1 = stopEvents.length;
+      await cdp.send('ServiceWorker.stopAllWorkers');
+      const stopped1 = await waitStopped(stopMark1);
+      await sleep(250);
+      check('A2b 第一次 CDP stopAllWorkers 确实终止 Worker', stopped1, 'stopEvents=' + stopEvents.length);
+
+      // 路径 1：持久化恢复 — 服务器切到 V2 但注入必需资源 500（新 SW 无法安装，仍由旧 SW 重启后服务）
       swState.active = 1;
       swState.faults['/vendor/purify.min.js'] = 500;
       await setHash(page, '#/tech', 900);
@@ -573,18 +892,20 @@ async function setHash(page, hash, wait = 420) {
         const b = document.querySelector('#appUpdateBanner');
         return {
           build: window.__PAGE_BUILD__,
+          stamp: window.__R10R1_STAMP__ || null,
           mark: window.__LAZY_MARK_TECH__ || null,
           loaded: typeof window.TechNavigation !== 'undefined',
           bannerVisible: !!b && !b.hidden,
           reason: b ? b.dataset.reason : ''
         };
       });
-      check('A2b SW 重启后旧页面延迟加载 #/tech 被隔离（不混入 V2）',
-        afterRestartTech.build === 'v1' && afterRestartTech.mark !== 'v2' && !afterRestartTech.loaded &&
+      check('A2b 路径1：SW 重启后持久化记录阻断旧页面 #/tech 混入 V2（未重载）',
+        afterRestartTech.build === 'v1' && afterRestartTech.stamp === 'v1-no-reload' &&
+        afterRestartTech.mark !== 'v2' && !afterRestartTech.loaded &&
         afterRestartTech.bannerVisible && afterRestartTech.reason === 'version-mismatch',
         JSON.stringify(afterRestartTech));
 
-      // 第二次：清除 __m5a_legacy_clients__ 后再次停止 SW，验证按需客户端版本探测兜底
+      // 路径 2：按需探测兜底 — 清除 __m5a_legacy_clients__ 并再次终止 Worker
       await setHash(page, '#/', 400);
       await page.evaluate(async (ver) => {
         const cache = await caches.open('blog-' + ver);
@@ -595,28 +916,78 @@ async function setHash(page, hash, wait = 420) {
           }
         }
       }, V1_VERSION);
+      const stopMark2 = stopEvents.length;
       await cdp.send('ServiceWorker.stopAllWorkers');
-      await sleep(350);
+      const stopped2 = await waitStopped(stopMark2);
+      await sleep(250);
+      check('A2b 第二次 CDP stopAllWorkers 确实终止 Worker', stopped2, 'stopEvents=' + stopEvents.length);
 
       await setHash(page, '#/lab/robot-2r', 900);
       const afterMetaClearLab = await page.evaluate(() => {
         const b = document.querySelector('#appUpdateBanner');
         return {
           build: window.__PAGE_BUILD__,
+          stamp: window.__R10R1_STAMP__ || null,
           mark: window.__LAZY_MARK_LAB__ || null,
           loaded: typeof window.RobotKinematics !== 'undefined',
           bannerVisible: !!b && !b.hidden,
           reason: b ? b.dataset.reason : ''
         };
       });
-      check('A2b 清除持久化元数据并重启 SW 后按需探测仍阻断 V2 混版',
-        afterMetaClearLab.build === 'v1' && afterMetaClearLab.mark !== 'v2' && !afterMetaClearLab.loaded &&
+      check('A2b 路径2：清除持久化元数据并重启 SW 后按需探测仍阻断 V2 混版（未重载）',
+        afterMetaClearLab.build === 'v1' && afterMetaClearLab.stamp === 'v1-no-reload' &&
+        afterMetaClearLab.mark !== 'v2' && !afterMetaClearLab.loaded &&
         afterMetaClearLab.bannerVisible && afterMetaClearLab.reason === 'version-mismatch',
         JSON.stringify(afterMetaClearLab));
 
-      check('A2b SW 重启回归阶段无未捕获页面错误', errors.length === 0, errors.slice(0, 3).join(' | '));
+      // 路径 3：恢复 V1 + SW 重启 + 离线状态 -> 已缓存首页仍正常打开且无 503
       delete swState.faults['/vendor/purify.min.js'];
       swState.active = 0;
+      const offline503 = [];
+      const onResp = (r) => { if (r.status() === 503) offline503.push(r.url()); };
+      page.on('response', onResp);
+      await setHash(page, '#/', 200);
+      await ctx.setOffline(true);
+      const stopMark3 = stopEvents.length;
+      await cdp.send('ServiceWorker.stopAllWorkers');
+      const stopped3 = await waitStopped(stopMark3);
+      await sleep(250);
+      let offlineOk = false;
+      let offlineCards = 0;
+      let offlineErr = '';
+      try {
+        await page.goto(swBase + PREFIX + '/', { waitUntil: 'load', timeout: 20000 });
+        offlineCards = await waitHomeReady(page, 10000);
+        offlineOk = stopped3 && offlineCards > 0 && offline503.length === 0;
+      } catch (e) { offlineErr = String(e && e.message || e); offlineOk = false; }
+      check('A2b 路径3：SW 重启后离线访问已缓存首页成功且无 503', offlineOk,
+        JSON.stringify({ stopped3, offlineCards, errors503: offline503.length, err: offlineErr }));
+      await ctx.setOffline(false);
+
+      // 路径 4：在线 V1 + /sw.js 探测延迟 4500ms（> 3000ms 超时）-> 懒加载仍可在有界时间内完成且无永久 503
+      offline503.length = 0;
+      swState.delay['/sw.js'] = 4500;
+      const t0Probe = Date.now();
+      await setHash(page, '#/courses', 1200);
+      await page.waitForFunction(() => typeof window.__LAZY_MARK_COURSES__ === 'string', null, { timeout: 6000 }).catch(() => {});
+      const probeElapsed = Date.now() - t0Probe;
+      const coursesState = await page.evaluate(() => {
+        const b = document.querySelector('#appUpdateBanner');
+        return {
+          mark: window.__LAZY_MARK_COURSES__ || null,
+          bannerVisible: !!b && !b.hidden,
+          reason: b ? b.dataset.reason : ''
+        };
+      });
+      check('A2b 路径4：/sw.js 探测超时（4500ms）后懒加载正常完成且无 503',
+        coursesState.mark === 'v1' && offline503.length === 0 && probeElapsed < 5800 &&
+        !(coursesState.bannerVisible && coursesState.reason === 'version-mismatch'),
+        JSON.stringify({ ...coursesState, probeElapsed, errors503: offline503.length }));
+
+      page.off('response', onResp);
+      delete swState.delay['/sw.js'];
+      swState.active = 0;
+      check('A2b SW 重启回归阶段无未捕获页面错误', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
 

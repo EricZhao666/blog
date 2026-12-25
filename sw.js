@@ -14,7 +14,7 @@
 //     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
 //     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-24-1';
+const CACHE_VERSION = '2026-12-25-1';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -39,6 +39,7 @@ function versionCompatible(clientVersion, swVersion) {
 const LEGACY_META_KEY = new URL('__m5a_legacy_clients__', self.location.href).href;
 const LEGACY_QUERY_TIMEOUT = 400;
 const VERSION_PROBE_TTL = 0;
+const VERSION_PROBE_TIMEOUT = 3000;
 const CLIENT_VERSION_CACHE_CAP = 64;
 const _legacyClientIds = new Set();
 const _clientVersions = new Map();
@@ -49,6 +50,22 @@ let _legacyLoaded = false;
 let _legacyLoadPromise = null;
 let _activationGate = null;
 let _serverVersionProbe = { at: 0, version: null, promise: null };
+let _metaWriteQueue = Promise.resolve();
+
+function keepAlive(e, promise) {
+  if (e && typeof e.waitUntil === 'function' && promise) {
+    try { e.waitUntil(promise); } catch (err) {}
+  }
+  return promise;
+}
+
+function trimClientVersions() {
+  while (_clientVersions.size > CLIENT_VERSION_CACHE_CAP) {
+    const oldestKey = _clientVersions.keys().next().value;
+    if (oldestKey === undefined) break;
+    _clientVersions.delete(oldestKey);
+  }
+}
 
 function loadLegacyClients() {
   if (_legacyLoaded) return Promise.resolve();
@@ -64,13 +81,14 @@ function loadLegacyClients() {
       if (Array.isArray(data.legacy)) {
         data.legacy.forEach(function (id) { if (id) _legacyClientIds.add(String(id)); });
       }
-      if (data.versions && typeof data.versions === 'object') {
+      if (data.versions && typeof data.versions === 'object' && !Array.isArray(data.versions)) {
         Object.keys(data.versions).forEach(function (id) {
           const ver = data.versions[id];
           if (id && typeof ver === 'string' && ver && !_clientVersions.has(id)) {
             _clientVersions.set(id, ver);
           }
         });
+        trimClientVersions();
       }
     }
   }).catch(function () {}).then(function () {
@@ -81,24 +99,24 @@ function loadLegacyClients() {
 }
 
 function saveLegacyClients() {
-  while (_clientVersions.size > CLIENT_VERSION_CACHE_CAP) {
-    const oldestKey = _clientVersions.keys().next().value;
-    if (oldestKey === undefined) break;
-    _clientVersions.delete(oldestKey);
-  }
-  const versions = {};
-  _clientVersions.forEach(function (ver, id) {
-    if (id && typeof ver === 'string' && ver) versions[id] = ver;
-  });
-  const body = JSON.stringify({
-    legacy: Array.from(_legacyClientIds),
-    versions: versions
-  });
-  return caches.open(CACHE).then(function (cache) {
-    return cache.put(LEGACY_META_KEY, new Response(body, {
-      headers: { 'Content-Type': 'application/json; charset=utf-8' }
-    }));
+  const next = _metaWriteQueue.then(function () {
+    trimClientVersions();
+    const versions = Object.create(null);
+    _clientVersions.forEach(function (ver, id) {
+      if (id && typeof ver === 'string' && ver) versions[id] = ver;
+    });
+    const body = JSON.stringify({
+      legacy: Array.from(_legacyClientIds),
+      versions: versions
+    });
+    return caches.open(CACHE).then(function (cache) {
+      return cache.put(LEGACY_META_KEY, new Response(body, {
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      }));
+    });
   }).catch(function () {});
+  _metaWriteQueue = next;
+  return next;
 }
 
 function queryClientVersion(client) {
@@ -158,12 +176,14 @@ function waitForActivationClassification() {
 }
 
 function notifyClient(clientId, payload) {
-  if (!clientId) return;
+  if (!clientId) return Promise.resolve();
   try {
-    self.clients.get(clientId).then(function (client) {
+    return self.clients.get(clientId).then(function (client) {
       if (client) client.postMessage(payload);
     }).catch(function () {});
-  } catch (err) {}
+  } catch (err) {
+    return Promise.resolve();
+  }
 }
 
 function versionMismatchResponse() {
@@ -197,17 +217,53 @@ function fetchServerVersion() {
   if (now - _serverVersionProbe.at < VERSION_PROBE_TTL) {
     return Promise.resolve(_serverVersionProbe.version);
   }
-  const probe = fetch(new URL('./sw.js', self.registration.scope), { cache: 'no-store' })
-    .then(function (resp) { return resp && resp.ok ? resp.text() : ''; })
-    .then(function (text) {
-      const m = /const\s+CACHE_VERSION\s*=\s*['"]([^'"]+)['"]/.exec(text || '');
-      const version = m ? m[1] : null;
-      _serverVersionProbe = { at: Date.now(), version: version, promise: null };
-      return version;
-    }).catch(function () {
-      _serverVersionProbe = { at: 0, version: null, promise: null };
-      return null;
-    });
+  let controller = null;
+  let timer = null;
+  let timedOut = false;
+  if (typeof AbortController === 'function') {
+    try { controller = new AbortController(); } catch (err) { controller = null; }
+  }
+  const init = controller ? { cache: 'no-store', signal: controller.signal } : { cache: 'no-store' };
+  const probe = new Promise(function (resolve) {
+    let settled = false;
+    const finish = function (version) {
+      if (settled) return;
+      settled = true;
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      if (version === null) {
+        _serverVersionProbe = { at: 0, version: null, promise: null };
+      } else {
+        _serverVersionProbe = { at: Date.now(), version: version, promise: null };
+      }
+      resolve(version);
+    };
+    timer = setTimeout(function () {
+      timedOut = true;
+      if (controller) {
+        try { controller.abort(); } catch (err) {}
+      }
+      finish(null);
+    }, VERSION_PROBE_TIMEOUT);
+    let fetchPromise;
+    try {
+      fetchPromise = fetch(new URL('./sw.js', self.registration.scope), init);
+    } catch (err) {
+      finish(null);
+      return;
+    }
+    Promise.resolve(fetchPromise)
+      .then(function (resp) { return resp && resp.ok ? resp.text() : ''; })
+      .then(function (text) {
+        if (timedOut) return;
+        const m = /const\s+CACHE_VERSION\s*=\s*['"]([^'"]+)['"]/.exec(text || '');
+        finish(m ? m[1] : null);
+      }).catch(function () {
+        finish(null);
+      });
+  });
   _serverVersionProbe.promise = probe;
   return probe;
 }
@@ -228,40 +284,43 @@ function guardVersionSensitive(e, url, factory) {
     if (clientVersion && versionCompatible(clientVersion, CACHE_VERSION)) {
       // 已是当前版本：解除可能残留的 legacy 标记，但继续做 server-newer 探测，
       // 防止本 SW 尚未升级时旧页面静默拉到服务器刚发布的新版本延迟资源。
-      if (_legacyClientIds.delete(clientId)) saveLegacyClients();
+      if (_legacyClientIds.delete(clientId)) keepAlive(e, saveLegacyClients());
     } else if (!clientVersion && clientId && _freshClientIds.has(clientId)) {
       // 本 SW 导航产生的新文档，即使分类查询超时也视为新版本窗口。
       return factory();
     } else if (clientId && _legacyClientIds.has(clientId)) {
       // 已知版本不兼容：直接拒绝。
       if (clientVersion) {
-        notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+        keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' }));
         return versionMismatchResponse();
       }
       // 分类查询超时被标 legacy 的窗口，按需再做一次有界版本握手：
       // 若其已运行当前版本 app.js 则解除误判；老页面/无握手页面仍拒绝。
       return self.clients.get(clientId).then(function (client) {
         if (!client) {
-          notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+          keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' }));
           return versionMismatchResponse();
         }
         return queryClientVersion(client).then(function (version) {
           if (version && versionCompatible(version, CACHE_VERSION)) {
             _clientVersions.set(clientId, version);
             _legacyClientIds.delete(clientId);
-            saveLegacyClients();
+            keepAlive(e, saveLegacyClients());
             return fetchServerVersion().then(function (serverVersion) {
               if (!serverVersion || versionCompatible(version, serverVersion)) return factory();
-              notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+              keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
               return versionMismatchResponse();
             });
           }
-          if (version) _clientVersions.set(clientId, version);
-          notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+          if (version) {
+            _clientVersions.set(clientId, version);
+            keepAlive(e, saveLegacyClients());
+          }
+          keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' }));
           return versionMismatchResponse();
         });
       }).catch(function () {
-        notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
+        keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' }));
         return versionMismatchResponse();
       });
     } else if (!clientVersion) {
@@ -270,27 +329,27 @@ function guardVersionSensitive(e, url, factory) {
         if (!serverVersion || versionCompatible(CACHE_VERSION, serverVersion)) return factory();
         return self.clients.get(clientId).then(function (client) {
           if (!client) {
-            notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+            keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
             return versionMismatchResponse();
           }
           return queryClientVersion(client).then(function (version) {
             if (version) {
               _clientVersions.set(clientId, version);
-              saveLegacyClients();
+              keepAlive(e, saveLegacyClients());
             }
             if (version && versionCompatible(version, serverVersion)) return factory();
-            notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+            keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
             return versionMismatchResponse();
           });
         }).catch(function () {
-          notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+          keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
           return versionMismatchResponse();
         });
       });
     }
     return fetchServerVersion().then(function (serverVersion) {
       if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
-      notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+      keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
       return versionMismatchResponse();
     });
   });
@@ -310,22 +369,22 @@ self.addEventListener('message', function (e) {
       _freshClientIds.delete(id);
       // 兼容握手立即在内存解除 legacy，避免删除持久化尚未完成时被并发请求误读。
       if (_legacyLoaded) {
-        if (_legacyClientIds.delete(id) || versionChanged) saveLegacyClients();
+        if (_legacyClientIds.delete(id) || versionChanged) keepAlive(e, saveLegacyClients());
       } else {
-        loadLegacyClients().then(function () {
+        keepAlive(e, loadLegacyClients().then(function () {
           if (_legacyClientIds.delete(id) || versionChanged) return saveLegacyClients();
-        }).catch(function () {});
+        }).catch(function () {}));
       }
     } else if (_legacyLoaded) {
       const added = !_legacyClientIds.has(id);
       if (added) _legacyClientIds.add(id);
-      if (added || versionChanged) saveLegacyClients();
+      if (added || versionChanged) keepAlive(e, saveLegacyClients());
     } else {
-      loadLegacyClients().then(function () {
+      keepAlive(e, loadLegacyClients().then(function () {
         const added = !_legacyClientIds.has(id);
         if (added) _legacyClientIds.add(id);
         if (added || versionChanged) return saveLegacyClients();
-      }).catch(function () {});
+      }).catch(function () {}));
     }
   } else if (data.type === 'GET_SW_VERSION' && e.ports && e.ports[0]) {
     e.ports[0].postMessage({ type: 'APP_VERSION', version: CACHE_VERSION });

@@ -517,7 +517,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     r.check('M4', 'SW 新版本真正接管且旧页面不强制刷新、草稿保留并提示更新',
       handoffSw && handoffSw.controller === nextSwVersion &&
       handoffSw.hasNewCache && !handoffSw.hasOldCache &&
-      handoffSw.bannerVisible &&
+      handoffSw.bannerVisible && handoffSw.bannerReason === 'update-ready' &&
       forcedNavs === 0 && preReload[0] && preReload[1].alive && preReload[1].hasMarker,
       JSON.stringify({ handoffSw, forcedNavs, homeAlive: preReload[0], editor: preReload[1] }));
 
@@ -565,14 +565,14 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
 
     // Giscus 在外部服务被阻断时优雅降级（真实 SPA 文章页注入 client.js 并验证请求被阻断）
     const ctx = await env.browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
-    let giscusBlockedCount = 0;
+    const giscusBlockedUrls = [];
     await ctx.route('**/*', (route) => {
       const url = route.request().url();
       if (url.startsWith('http://127.0.0.1') || url.startsWith('data:') ||
           url.startsWith('blob:') || url.startsWith('about:')) {
         return route.continue();
       }
-      if (url.includes('giscus.app')) giscusBlockedCount++;
+      if (url.includes('giscus.app')) giscusBlockedUrls.push(url);
       return route.abort('failed');
     });
     const page = await ctx.newPage();
@@ -593,9 +593,10 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
       };
     });
     r.check('M5', 'Giscus 外部服务不可达时 SPA 文章页优雅降级无报错',
-      giscusCheck.hasContainer && giscusCheck.hasClientScript && giscusBlockedCount > 0 &&
+      giscusCheck.hasContainer && giscusCheck.hasClientScript &&
+      giscusBlockedUrls.some((u) => u.includes('giscus.app/client.js')) &&
       giscusCheck.bodyLen > 400 && errs.length === 0,
-      JSON.stringify({ ...giscusCheck, giscusBlockedCount, errs: errs.length }));
+      JSON.stringify({ ...giscusCheck, giscusBlockedCount: giscusBlockedUrls.length, giscusBlockedUrls, errs: errs.length }));
     await ctx.close();
   }
 
