@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。">
+  <title>多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/multivariate-timeseries-correlation-lag-analysis.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵 · Eric's Notebook">
+  <meta property="og:description" content="通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/multivariate-timeseries-correlation-lag-analysis.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵 · Eric's Notebook">
+  <meta name="twitter:description" content="通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵","description":"通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 时滞分析, 因果推断, 传递熵, 多变量","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/multivariate-timeseries-correlation-lag-analysis.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月25日</span>
+          <span class="meta-item">⏱ 6 分钟阅读</span>
+          <span class="meta-item">📚 工业时序数据分析与过程诊断系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%97%B6%E5%BA%8F">工业时序</a><a class="tag" href="../#/tags/%E6%97%B6%E6%BB%9E%E5%88%86%E6%9E%90">时滞分析</a><a class="tag" href="../#/tags/%E5%9B%A0%E6%9E%9C%E6%8E%A8%E6%96%AD">因果推断</a><a class="tag" href="../#/tags/%E4%BC%A0%E9%80%92%E7%86%B5">传递熵</a><a class="tag" href="../#/tags/%E5%A4%9A%E5%8F%98%E9%87%8F">多变量</a></div>
+        </div>
+        <p class="course-notes-summary">通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在复杂工业装备与连续产线中，故障很少孤立发生：油泵流量跌落会在数十秒后引起主轴瓦温升；上游加热炉温度扰动会沿管道传输并在下游反应段体现。如果仅看零时滞（Lag-0）皮尔逊相关系数，不仅可能漏掉真正强耦合的延迟因果链，更可能因为两个变量共享同一慢变趋势或启停周期而得出大量<strong>伪相关（Spurious Correlation）</strong>。</p>
+<p>本文系统梳理多变量时序的时滞估计与有向传播分析方法：从预白化互相关（CCF），到线性 Granger 因果与动态主元（DPCA），再到非线性信息论指标——传递熵（Transfer Entropy）。</p>
+<h2>1. 互相关函数（CCF）与预白化的必要性</h2>
+<p>对于平稳随机过程 $x_t$ 与 $y_t$，滞后 $k$ 步的样本互相关定义为：</p>
+<p>$$\hat{\rho}<em>{xy}(k) = \frac{\sum</em>{t} (x_t - \bar{x})(y_{t+k} - \bar{y})}{\sqrt{\sum_t (x_t - \bar{x})^2 \sum_t (y_t - \bar{y})^2}}$$</p>
+<p><strong>致命陷阱</strong>：如果 $x_t$ 和 $y_t$ 各自具有很强的自相关性（例如两条独立的随机游走或缓慢温升曲线），即使两者物理上完全独立，其原始 CCF 在很宽的滞后区间内也会呈现高达 $0.7\text{--}0.9$ 的虚假显著相关！</p>
+<p>工程标准解法是<strong>预白化（Pre-whitening）</strong>：先对输入序列 $x_t$ 拟合低阶 AR/ARMA 模型 $\phi(B) x_t = a_t$ 提取白噪声残差 $a_t$，再用<strong>同一个滤波器</strong> $\phi(B)$ 作用于 $y_t$ 得到 $b_t = \phi(B) y_t$，最后计算 $(a_t, b_t)$ 的互相关。此时在零假设（两者独立）下，$\hat{\rho}_{ab}(k)$ 渐近服从 $\mathcal{N}(0, 1/N)$，真实的物理传输时滞 $k^*$ 会以尖锐孤峰显现。</p>
+<h2>2. Granger 因果与动态主元分析（DPCA）</h2>
+<p>为了在多变量反馈系统中检验"变量 $x$ 的历史是否显著改善对 $y$ 未来的预测"，<a href="../#/papers?kind=paper&amp;target=pub-granger-causality-1969">Granger，1969</a> 提出了向量自回归（VAR）框架下的预测因果检验：</p>
+<p>$$y_t = \sum_{l=1}^{p} a_l y_{t-l} + \varepsilon_{1,t} \quad \text{vs.} \quad y_t = \sum_{l=1}^{p} a_l' y_{t-l} + \sum_{l=1}^{p} b_l x_{t-l} + \varepsilon_{2,t}$$</p>
+<p>若受限模型与非受限模型的残差方差比通过 $F$-检验（或等价的 $G_{x \to y} = \ln\frac{\operatorname{Var}(\varepsilon_1)}{\operatorname{Var}(\varepsilon_2)}$ 显著大于 $0$），则称 $x$ 在统计预测意义下 Granger 导致 $y$。</p>
+<p>在多变量过程监控中，<a href="../#/papers?kind=paper&amp;target=pub-ku-dynamic-pca-1995">Ku、Storer 与 Georgakis，1995</a> 将时滞增广矩阵 $\mathbf{X}(l) = [\mathbf{x}<em>t, \mathbf{x}</em>{t-1}, \dots, \mathbf{x}_{t-l}]$ 引入主元分析，提出<strong>动态主元分析（DPCA）</strong>，同时捕捉变量间的静态代数约束与动态差分关系。</p>
+<h2>3. 非线性有向传播：传递熵（Transfer Entropy）</h2>
+<p>Granger 因果依赖线性高斯假设，面对液压饱和、热辐射非线性或阀门死区时容易失效。<a href="../#/papers?kind=paper&amp;target=pub-schreiber-transfer-entropy-2000">Schreiber，2000</a> 从信息论出发定义了非参数有向信息流度量——<strong>传递熵（TE）</strong>：</p>
+<p>$$T_{X \to Y} = \sum p!\left(y_{t+1}, \mathbf{y}_t^{(k)}, \mathbf{x}<em>t^{(l)}\right) \log_2 \frac{p!\left(y</em>{t+1} \mid \mathbf{y}_t^{(k)}, \mathbf{x}<em>t^{(l)}\right)}{p!\left(y</em>{t+1} \mid \mathbf{y}_t^{(k)}\right)}$$</p>
+<p>传递熵衡量在已知 $Y$ 自身历史 $\mathbf{y}<em>t^{(k)}$ 的条件下，引入 $X$ 的历史 $\mathbf{x}<em>t^{(l)}$ 所消除的关于 $y</em>{t+1}$ 的不确定性（条件互信息）。<a href="../#/papers?kind=paper&amp;target=pub-bauer-disturbance-propagation-2007">Bauer 等，2007</a> 首次将其成功应用于真实工业化工过程的扰动传播路径追踪，通过计算净信息流 $t</em>{X \to Y} = T_{X \to Y} - T_{Y \to X}$ 与代理数据（Surrogate Data）显著性检验，精准定位全厂振荡的根因回路。</p>
+<h2>4. 可复现示例：预白化 CCF 与线性 Granger 时滞识别</h2>
+<pre><code class="language-python">import numpy as np
+
+def prewhiten_ccf(x: np.ndarray, y: np.ndarray, max_lag: int = 20):
+    """用一阶差分预白化并计算滞后 [-max_lag, max_lag] 互相关。"""
+    dx = np.diff(x)
+    dy = np.diff(y)
+    dx = (dx - dx.mean()) / (dx.std() + 1e-12)
+    dy = (dy - dy.mean()) / (dy.std() + 1e-12)
+    lags = np.arange(-max_lag, max_lag + 1)
+    ccf = []
+    for k in lags:
+        if k &gt;= 0:
+            c = np.mean(dx[: len(dx) - k] * dy[k:]) if k &gt; 0 else np.mean(dx * dy)
+        else:
+            c = np.mean(dx[-k:] * dy[: len(dy) + k])
+        ccf.append(float(c))
+    return lags, np.array(ccf)
+
+rng = np.random.default_rng(42)
+n = 600
+# 模拟油泵流量扰动 x 经 6 步热惯性滞后影响轴瓦温升 y，并叠加共同慢漂移
+drift = np.linspace(0, 4.0, n)
+u = rng.normal(0, 1.0, n)
+x = np.cumsum(0.2 * u) + drift
+y = np.zeros(n)
+for t in range(6, n):
+    y[t] = 0.7 * y[t - 1] - 0.55 * (x[t - 6] - drift[t - 6]) + rng.normal(0, 0.25)
+y = y + drift
+
+raw_corr0 = np.corrcoef(x, y)[0, 1]
+lags, ccf = prewhiten_ccf(x, y, max_lag=15)
+best_lag = int(lags[np.argmax(np.abs(ccf))])
+print(f"Raw Lag-0 corr={raw_corr0:.3f} (spurious!) | Prewhitened best lag={best_lag}, ccf={ccf[lags==best_lag][0]:.3f}")
+</code></pre>
+<h2>5. 适用边界与常见错误</h2>
+<ol>
+<li><strong>把统计因果等同于物理因果</strong>：Granger 因果与传递熵均无法排除<strong>未观测共同混杂变量（Confounder）</strong>。例如当曲轴转速同时驱动油压（时滞 $1,\text{s}$）与轴承温度（时滞 $25,\text{s}$）时，若遗漏转速变量，数据上会得出"油压强因果驱动温度"的误导结论。</li>
+<li><strong>高维估计的维数灾难</strong>：传递熵在直方图或核密度估计下需要大量样本（通常 $N \ge 1000\text{--}3000$）；小样本或高嵌入维下必须使用 Kraskov-Stögbauer-Grassberger（KSG）$k$-NN 估计器并配合置换检验控制假阳性。</li>
+<li><strong>闭环反馈系统的双向耦合</strong>：在 PID/MPC 闭环运行的工业回路中，控制输出与过程输出互为因果，需区分前向通道与反馈通道时滞，必要时引入外生激励或结合物理拓扑图约束。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-granger-causality-1969">Granger，1969：计量经济模型与交叉谱因果关系检验</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-schreiber-transfer-entropy-2000">Schreiber，2000：传递熵（Transfer Entropy）信息流度量</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-bauer-disturbance-propagation-2007">Bauer 等，2007：基于传递熵的工业过程扰动传播方向识别</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ku-dynamic-pca-1995">Ku、Storer 与 Georgakis，1995：动态主元分析（DPCA）扰动检测与隔离</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-soft-sensing-state-estimation.html" class="wikilink" data-wikilink="post:industrial-soft-sensing-state-estimation">工业过程软测量与状态估计</a></li>
+<li><a href="../posts/multivariable-decoupling-rga-control.html" class="wikilink" data-wikilink="post:multivariable-decoupling-rga-control">多变量耦合分析与解耦控制</a></li>
+<li><a href="../posts/stamping-press-lubrication-multivariate-diagnosis-case.html" class="wikilink" data-wikilink="post:stamping-press-lubrication-multivariate-diagnosis-case">综合工程案例：冲压机润滑系统多变量时序诊断</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="multirate-signal-alignment-resampling.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐</span></a>
+      <a class="post-nav-item post-nav-next" href="stamping-press-lubrication-multivariate-diagnosis-case.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/multivariate-timeseries-correlation-lag-analysis">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。">
+  <title>运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/motion-trajectory-differentiation-vibration-features.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征 · Eric's Notebook">
+  <meta property="og:description" content="解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/motion-trajectory-differentiation-vibration-features.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征 · Eric's Notebook">
+  <meta name="twitter:description" content="解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征","description":"解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 数值微分, 振动分析, 特征工程, 信号处理","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/motion-trajectory-differentiation-vibration-features.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月25日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 工业时序数据分析与过程诊断系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%97%B6%E5%BA%8F">工业时序</a><a class="tag" href="../#/tags/%E6%95%B0%E5%80%BC%E5%BE%AE%E5%88%86">数值微分</a><a class="tag" href="../#/tags/%E6%8C%AF%E5%8A%A8%E5%88%86%E6%9E%90">振动分析</a><a class="tag" href="../#/tags/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B">特征工程</a><a class="tag" href="../#/tags/%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86">信号处理</a></div>
+        </div>
+        <p class="course-notes-summary">解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在伺服驱动、冲压曲柄滑块与工业机械臂诊断中，编码器通常只直接输出位置 $q[k]$，而机械冲击、摩擦力跃变与结构谐振往往直接体现在<strong>速度 $\dot{q}$、加速度 $\ddot{q}$ 甚至加加速度（Jerk）$\dddot{q}$</strong> 中。同时，加速度计采集的振动波形需要提炼为对工况变化稳健的特征量，才能输入后续的异常检测与健康评估管线。</p>
+<p>数值微分是一个典型的<strong>高频噪声放大器</strong>。本文系统分析有限差分噪声放大的数学本质，对比 Savitzky-Golay 局部多项式微分与状态空间卡尔曼跟踪微分器，并给出工业振动时域/频域特征提取的工程准则。</p>
+<h2>1. 为什么直接有限差分会灾难性放大噪声？</h2>
+<p>设位置测量为 $y[k] = q(k\Delta t) + \varepsilon[k]$，其中 $\varepsilon[k] \sim \mathcal{N}(0, \sigma_q^2)$ 为独立编码器量化与电子噪声。一阶后向差分与二阶中心差分的噪声方差分别为：</p>
+<p>$$\operatorname{Var}!\left(\frac{y[k] - y[k-1]}{\Delta t}\right) = \frac{2\sigma_q^2}{\Delta t^2}, \qquad \operatorname{Var}!\left(\frac{y[k+1] - 2y[k] + y[k-1]}{\Delta t^2}\right) = \frac{6\sigma_q^2}{\Delta t^4}$$</p>
+<p>当采样周期 $\Delta t = 1,\text{ms}$（$f_s = 1,\text{kHz}$）且编码器噪声仅 $\sigma_q = 10^{-4},\text{rad}$ 时，直接二阶差分得到的加速度噪声标准差高达 $\sqrt{6} \times 10^{-4} / 10^{-6} \approx 245,\text{rad/s}^2$，完全淹没真实机械加速度信号！采样率越高、$\Delta t$ 越小，未滤波差分的噪声放大越剧烈。</p>
+<h2>2. Savitzky-Golay 多项式微分 vs 状态空间跟踪微分</h2>
+<h3>2.1 Savitzky-Golay（SG）局部多项式微分（离线/短延迟批处理）</h3>
+<p><a href="../#/papers?kind=paper&amp;target=pub-savitzky-golay-1964">Savitzky 与 Golay，1964</a> 在长度为 $2M+1$ 的滑动窗内用 $p$ 阶多项式 $P(u) = \sum_{j=0}^{p} c_j u^j$（$u \in [-M, M]$）做最小二乘拟合，窗口中心处的 $r$ 阶导数直接由解析系数 $r! \cdot c_r / \Delta t^r$ 给出。由于多项式基固定，SG 微分等价于一组预先算好的 FIR 卷积核，具有<strong>零相位失真、保峰高</strong>的优点，特别适合离线轨迹诊断与 Jerk 评估。</p>
+<h3>2.2 卡尔曼 / 无迹卡尔曼跟踪微分（在线实时因果）</h3>
+<p>对于闭环控制或在线报警，对称 SG 窗会引入 $M\Delta t$ 的纯延迟。此时可建立三阶恒加速度（CA）或恒加加速度（CJ）状态空间模型 $\mathbf{x}_k = [q_k, \dot{q}_k, \ddot{q}_k]^T$：</p>
+<p>$$\mathbf{x}_{k+1} = \begin{bmatrix} 1 &amp; \Delta t &amp; \frac{1}{2}\Delta t^2 \ 0 &amp; 1 &amp; \Delta t \ 0 &amp; 0 &amp; 1 \end{bmatrix}\mathbf{x}_k + \mathbf{w}_k, \qquad y_k = \begin{bmatrix} 1 &amp; 0 &amp; 0 \end{bmatrix}\mathbf{x}_k + v_k$$</p>
+<p>通过调节过程噪声方差 $q_a$ 与观测噪声方差 $R = \sigma_q^2$ 的比值，卡尔曼滤波器可自适应平衡平滑度与相位滞后；若系统存在非线性运动学映射（如曲柄连杆位移到角速度换算），则可采用 <a href="../#/papers?kind=paper&amp;target=pub-wan-vandermerwe-ukf-2000">Wan 与 van der Merwe，2000</a> 提出的无迹卡尔曼滤波（UKF）直接传递 Sigma 点分布。</p>
+<h2>3. 工业振动特征提取：无量纲冲击指标与频带能量</h2>
+<p>从振动加速度序列 $a[n]$ 提取特征时，需同时覆盖<strong>能量水平（有量纲）<strong>与</strong>冲击形态（无量纲，对转速/负载幅值变化相对不敏感）</strong>：</p>
+<ul>
+<li><strong>有效值（RMS）</strong>：$a_{\text{rms}} = \sqrt{\frac{1}{N}\sum_{n=1}^{N} a[n]^2}$，反映宽带总体振动烈度；</li>
+<li><strong>峰值因子（Crest Factor）</strong>：$CF = \frac{\max |a[n]|}{a_{\text{rms}}}$，对早期局部冲击敏感，但故障发展到中后期 RMS 抬升后反而可能回落；</li>
+<li><strong>峭度（Kurtosis）</strong>：$K = \frac{\frac{1}{N}\sum (a[n]-\bar{a})^4}{\left(\frac{1}{N}\sum (a[n]-\bar{a})^2\right)^2}$，高斯白噪声理论值为 $3$，周期性微弱冲击会显著推高 $K$；</li>
+<li><strong>分频带能量比</strong>：结合 <a href="../#/papers?kind=paper&amp;target=pub-allen-rabiner-stft-1977">Allen 与 Rabiner，1977</a> 的 STFT/Welch 频谱，将低频不平衡带（$1\times\text{--}3\times f_r$）、中频啮合带与高频共振冲击带分别积分。</li>
+</ul>
+<h2>4. 可复现示例：有限差分 vs SG 微分 vs 卡尔曼加速度估计</h2>
+<pre><code class="language-python">import numpy as np
+
+def sg_derivative_kernel(half_win: int, poly_order: int, deriv: int, dt: float) -&gt; np.ndarray:
+    """生成 Savitzky-Golay 中心微分卷积核（纯 NumPy）。"""
+    u = np.arange(-half_win, half_win + 1, dtype=float)
+    V = np.vander(u, N=poly_order + 1, increasing=True)
+    pinv = np.linalg.pinv(V)
+    fact = float(np.math.factorial(deriv)) if hasattr(np, "math") else float(__import__("math").factorial(deriv))
+    return pinv[deriv] * fact / (dt ** deriv)
+
+def kalman_ca_accel(y: np.ndarray, dt: float, r_var: float, q_jerk: float) -&gt; np.ndarray:
+    """恒加速度卡尔曼跟踪微分器（严格因果）。"""
+    F = np.array([[1.0, dt, 0.5 * dt * dt], [0.0, 1.0, dt], [0.0, 0.0, 1.0]])
+    G = np.array([[dt ** 3 / 6.0], [dt ** 2 / 2.0], [dt]])
+    Q = (G @ G.T) * q_jerk
+    H = np.array([[1.0, 0.0, 0.0]])
+    x = np.array([[y[0]], [0.0], [0.0]])
+    P = np.eye(3) * 10.0
+    acc_est = np.zeros(len(y))
+    for k in range(len(y)):
+        x = F @ x
+        P = F @ P @ F.T + Q
+        S = (H @ P @ H.T)[0, 0] + r_var
+        K = (P @ H.T) / S
+        x = x + K * (y[k] - (H @ x)[0, 0])
+        P = (np.eye(3) - K @ H) @ P
+        acc_est[k] = x[2, 0]
+    return acc_est
+
+rng = np.random.default_rng(11)
+dt = 0.002  # 500 Hz
+t = np.arange(0, 2.0, dt)
+q_true = 0.5 * np.sin(2 * np.pi * 1.5 * t)
+a_true = -0.5 * (2 * np.pi * 1.5) ** 2 * np.sin(2 * np.pi * 1.5 * t)
+q_meas = q_true + rng.normal(0.0, 2e-4, len(t))
+
+a_fd = np.diff(q_meas, n=2) / (dt ** 2)
+k_sg = sg_derivative_kernel(half_win=15, poly_order=3, deriv=2, dt=dt)
+a_sg = np.convolve(q_meas, k_sg[::-1], mode="same")
+a_kf = kalman_ca_accel(q_meas, dt=dt, r_var=(2e-4) ** 2, q_jerk=8e4)
+
+sl = slice(30, -30)
+print(f"RMSE FiniteDiff={np.sqrt(np.mean((a_fd[29:-29]-a_true[sl])**2)):.2f}, "
+      f"SG={np.sqrt(np.mean((a_sg[sl]-a_true[sl])**2)):.2f}, "
+      f"Kalman={np.sqrt(np.mean((a_kf[sl]-a_true[sl])**2)):.2f} rad/s^2")
+</code></pre>
+<h2>5. 适用边界与常见错误</h2>
+<ol>
+<li><strong>忽略峭度与峰值因子的"非单调反转"</strong>：轴承或齿轮在早期点蚀阶段峭度可达 $8\text{--}15$，但进入严重剥落后冲击连成宽带噪声，峭度反而跌回 $3\text{--}4$。因此<strong>峭度绝不能单独作为停机联锁判据</strong>，必须与 RMS 联合判断。</li>
+<li><strong>SG 窗长过大削平真实急停冲击</strong>：多项式阶数固定时，窗口越宽等效低通截止频率越低；对冲压机下死点冲击信号，必须校验 SG 等效 $-3,\text{dB}$ 带宽高于目标冲击频带。</li>
+<li><strong>卡尔曼 $Q/R$ 失配引发严重滞后</strong>：过程噪声 $Q$ 设得过小会使跟踪微分器在换向加减速段滞后数十毫秒，产生虚假的残差尖峰。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-savitzky-golay-1964">Savitzky 与 Golay，1964：局部最小二乘多项式平滑与微分</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-wan-vandermerwe-ukf-2000">Wan 与 van der Merwe，2000：无迹卡尔曼滤波（UKF）非线性状态估计</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-allen-rabiner-stft-1977">Allen 与 Rabiner，1977：短时傅里叶分析与综合</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/fft-stft-time-frequency-analysis.html" class="wikilink" data-wikilink="post:fft-stft-time-frequency-analysis">FFT、STFT 与时频域分析</a></li>
+<li><a href="../posts/industrial-steady-state-detection-regime-segmentation.html" class="wikilink" data-wikilink="post:industrial-steady-state-detection-regime-segmentation">工业过程稳态识别与工况分割</a></li>
+<li><a href="../posts/robot-vibration-analysis-input-shaping.html" class="wikilink" data-wikilink="post:robot-vibration-analysis-input-shaping">机器人结构振动分析与抑制</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-tsdb-realtime-streaming-architecture.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业时序数据库与实时分析架构：Gorilla/TSM 压缩、水位线窗口与乱序处理</span></a>
+      <a class="post-nav-item post-nav-next" href="multirate-signal-alignment-resampling.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/motion-trajectory-differentiation-vibration-features">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

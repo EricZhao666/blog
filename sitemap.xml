@@ -157,6 +157,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/changepoint-detection-process-drift-analysis.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/cp-sat-constraint-programming-scheduling.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -248,6 +254,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/fast-lio2-vs-lio-sam-math-architecture.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/fft-stft-time-frequency-analysis.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -361,7 +373,37 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-signal-preprocessing-filtering-outliers.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-soft-sensing-state-estimation.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-steady-state-detection-regime-segmentation.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/industrial-time-series-anomaly-detection-unsupervised.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-timeseries-acquisition-time-sync.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-tsdb-realtime-streaming-architecture.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -421,6 +463,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/motion-trajectory-differentiation-vibration-features.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/moveit2-planning-scene-execution.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -457,7 +505,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/multirate-signal-alignment-resampling.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/multivariable-decoupling-rga-control.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/multivariate-timeseries-correlation-lag-analysis.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -866,6 +926,18 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/soft-sensor-quality-prediction-closed-loop-control.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/timeseries-forecasting-predictive-uncertainty.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -330,11 +330,11 @@ async function swInfo(page) {
       manifest.closure.htmlReferences > 1000 && manifest.closure.sitemapUrls > 0 &&
       manifest.closure.manifestIcons === 3 && manifest.closure.feedInternalLinks > 0,
       JSON.stringify(manifest.closure));
-    check('P1.6 生成内容规模保持（126 文章静态页/正文，15 笔记页）',
-      manifest.generatedContent.posts.count === 138 && manifest.generatedContent.bodies.count === 138 &&
-      manifest.generatedContent.notes.count === 15 && staticPosts.length === 138 &&
-      actualPaths.filter(p => p.startsWith('posts/') && p.endsWith('.html')).length === 138 &&
-      actualPaths.filter(p => p.startsWith('data/posts/') && p.endsWith('.md')).length === 138 &&
+    check('P1.6 生成内容规模保持（150 文章静态页/正文，15 笔记页）',
+      manifest.generatedContent.posts.count === 150 && manifest.generatedContent.bodies.count === 150 &&
+      manifest.generatedContent.notes.count === 15 && staticPosts.length === 150 &&
+      actualPaths.filter(p => p.startsWith('posts/') && p.endsWith('.html')).length === 150 &&
+      actualPaths.filter(p => p.startsWith('data/posts/') && p.endsWith('.md')).length === 150 &&
       actualPaths.filter(p => p.startsWith('notes/') && p.endsWith('.html')).length === 15,
       JSON.stringify(manifest.generatedContent));
 
@@ -463,8 +463,8 @@ async function swInfo(page) {
     const feedItems = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
     const feedLinks = feedItems.map(x => (/<link>([^<]+)<\/link>/.exec(x) || [])[1] || '');
     const feedMissing = feedLinks.filter(l => { const t = mapSiteUrl(l); return !t || !artifactSet.has(t); });
-    check('P5.1 全部 155 个公开 HTML 严格 CSP meta 完全一致，无 unsafe-inline/unsafe-eval',
-      htmlFiles.length === 155 && badCspPages.length === 0 &&
+    check('P5.1 全部 167 个公开 HTML 严格 CSP meta 完全一致，无 unsafe-inline/unsafe-eval',
+      htmlFiles.length === 167 && badCspPages.length === 0 &&
       !/unsafe-inline|unsafe-eval/i.test(EXPECTED_CSP) &&
       EXPECTED_CSP.indexOf("object-src 'none'") !== -1 && EXPECTED_CSP.indexOf("base-uri 'self'") !== -1,
       JSON.stringify({ pages: htmlFiles.length, bad: badCspPages.slice(0, 4) }));
@@ -472,9 +472,9 @@ async function swInfo(page) {
       canonicalCount >= staticPosts.length + 15 && canonicalMismatch.length === 0,
       JSON.stringify({ canonicalCount, mismatch: canonicalMismatch.slice(0, 3) }));
     check('P5.3 sitemap URL 数量与闭合声明一致且全部指向产物内路径',
-      locs.length === manifest.closure.sitemapUrls && locs.length >= 155 && sitemapMissing.length === 0,
+      locs.length === manifest.closure.sitemapUrls && locs.length >= 167 && sitemapMissing.length === 0,
       JSON.stringify({ locs: locs.length, missing: sitemapMissing.slice(0, 3) }));
-    check('P5.4 RSS 138 个 item 与文章规模一致，内部链接全部有效',
+    check('P5.4 RSS 150 个 item 与文章规模一致，内部链接全部有效',
       feedItems.length === staticPosts.length && feedMissing.length === 0,
       JSON.stringify({ items: feedItems.length, missing: feedMissing.slice(0, 3) }));
 
@@ -486,8 +486,8 @@ async function swInfo(page) {
     check('P5.5 搜索索引/知识图谱/论文公开数据完整且与静态文章规模一致',
       searchIds.length === staticPosts.length && missingSearchIds.length === 0 &&
       contentLinks.postCount === staticPosts.length && Array.isArray(contentLinks.nodes) &&
-      contentLinks.nodes.length === 615 && Array.isArray(contentLinks.diagnostics) && contentLinks.diagnostics.length === 0 &&
-      Array.isArray(publicPapers) && publicPapers.length === 300 &&
+      contentLinks.nodes.length === 657 && Array.isArray(contentLinks.diagnostics) && contentLinks.diagnostics.length === 0 &&
+      Array.isArray(publicPapers) && publicPapers.length === 330 &&
       publicPapers.every(x => x && x.id && x.title),
       JSON.stringify({ search: searchIds.length, nodes: contentLinks.nodes.length, papers: publicPapers.length }));
 
@@ -804,7 +804,7 @@ async function swInfo(page) {
     const p8ScriptOut = runPython(['scripts/verify_pages_tar.py', '--root', ROOT, '--json', p8TarJsonPath]);
     const p8Script = readJson(p8TarJsonPath);
     const p8ScriptFiles = (p8Script.positiveCase && Array.isArray(p8Script.positiveCase.files)) ? p8Script.positiveCase.files : [];
-    const p8ScriptFilesOk = p8ScriptFiles.length === 355 &&
+    const p8ScriptFilesOk = p8ScriptFiles.length === 379 &&
       JSON.stringify(p8ScriptFiles.map(f => f.path)) === JSON.stringify(manifestPaths.slice().sort()) &&
       p8ScriptFiles.every(f => /^[0-9a-f]{64}$/.test(f.sha256) &&
         manifestHashes[f.path] && manifestHashes[f.path].size === f.size && manifestHashes[f.path].sha256 === f.sha256);
@@ -826,13 +826,13 @@ async function swInfo(page) {
       p8Script.workflow.uploadPagesArtifactStep.includeHiddenFiles === true,
       JSON.stringify({ direct: p8WorkflowDirectOk, step: p8Script.workflow && p8Script.workflow.uploadPagesArtifactStep,
         errors: p8Script.workflow && p8Script.workflow.errors }));
-    check('P8.1 默认 include-hidden-files=false 官方 tar 负例复现：仅 .nojekyll 被排除，354 文件且 digest 与白名单不一致',
-      !p8Neg.nojekyll.present && p8Neg.files.length === 354 && p8Neg.totalBytes === manifest.summary.totalBytes &&
+    check('P8.1 默认 include-hidden-files=false 官方 tar 负例复现：仅 .nojekyll 被排除，378 文件且 digest 与白名单不一致',
+      !p8Neg.nojekyll.present && p8Neg.files.length === 378 && p8Neg.totalBytes === manifest.summary.totalBytes &&
       p8NegMissing.length === 1 && p8NegMissing[0] === '.nojekyll' && p8NegExtra.length === 0 &&
       p8Neg.hiddenFiles.length === 0 && p8Neg.treeDigest !== manifest.summary.treeDigest,
       JSON.stringify({ files: p8Neg.files.length, missing: p8NegMissing, digest: p8Neg.treeDigest, expected: manifest.summary.treeDigest }));
-    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后 355 文件 / 实时总字节 / treeDigest 及逐文件 SHA-256 与白名单完全一致',
-      p8Pos.files.length === 355 && p8Pos.totalBytes === manifest.summary.totalBytes &&
+    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后 379 文件 / 实时总字节 / treeDigest 及逐文件 SHA-256 与白名单完全一致',
+      p8Pos.files.length === 379 && p8Pos.totalBytes === manifest.summary.totalBytes &&
       p8Pos.treeDigest === manifest.summary.treeDigest &&
       p8PosMatchesManifest,
       JSON.stringify({ files: p8Pos.files.length, bytes: p8Pos.totalBytes, digest: p8Pos.treeDigest, manifestMatch: p8PosMatchesManifest }));
@@ -854,13 +854,13 @@ async function swInfo(page) {
       p8Script.positiveCase.totalBytes === p8Pos.totalBytes &&
       p8ScriptFilesOk,
       JSON.stringify({ out: p8ScriptOut.trim().slice(0, 180), errors: p8Script.errors, files: p8ScriptFiles.length }));
-    check('P8.5 新增未知隐藏文件 .m5c-unknown-hidden 不绕过默认拒绝白名单；显式 include-hidden-files=true 后 tar 仍为 355/固定 digest 且不含未知文件',
+    check('P8.5 新增未知隐藏文件 .m5c-unknown-hidden 不绕过默认拒绝白名单；显式 include-hidden-files=true 后 tar 仍为 379/固定 digest 且不含未知文件',
       p8Script.unknownHiddenFileCase.builderExcludesUnknownHidden === true &&
       p8Script.unknownHiddenFileCase.tarExcludesUnknownHidden === true &&
       p8Script.unknownHiddenFileCase.builderMatchesExpected === true &&
       p8Script.unknownHiddenFileCase.tarMatchesExpected === true &&
-      p8Script.unknownHiddenFileCase.builderFileCount === 355 &&
-      p8Script.unknownHiddenFileCase.tarFileCount === 355 &&
+      p8Script.unknownHiddenFileCase.builderFileCount === 379 &&
+      p8Script.unknownHiddenFileCase.tarFileCount === 379 &&
       p8Script.unknownHiddenFileCase.tarTotalBytes === manifest.summary.totalBytes &&
       p8Script.unknownHiddenFileCase.tarTreeDigest === manifest.summary.treeDigest &&
       p8Script.unknownHiddenFileCase.tarNojekyllPresent === true &&

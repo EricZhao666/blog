@@ -1242,21 +1242,129 @@
       "id": "multiaxis-flexible-servo-motion-vibration-case",
       "metaSha256": "ea4e61e4974d0ace72094a47543db858905e18f1ae15649477bbebbfa15c1f48",
       "readingMinutes": 10
+    },
+    {
+      "contentBytes": 7183,
+      "contentChars": 4297,
+      "contentSha256": "0c6922500d8e1ebe1077025c5d339cdccb850d48fea1889e86cc687082f9aa74",
+      "file": "data/posts/industrial-timeseries-acquisition-time-sync.md",
+      "id": "industrial-timeseries-acquisition-time-sync",
+      "metaSha256": "d9f36a62c60135f669618b158818c39bd6e44d6c4b9255121ebc660604c76b75",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7118,
+      "contentChars": 4138,
+      "contentSha256": "1361dd8580c9ff4f7a97b036cc43420795206ec3b7367e6de8b5dea57ca61139",
+      "file": "data/posts/multirate-signal-alignment-resampling.md",
+      "id": "multirate-signal-alignment-resampling",
+      "metaSha256": "ad363710fe7411b6d23a87cd77c2aecae9eed0b307f03ec8017fe14d101f380d",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7304,
+      "contentChars": 4378,
+      "contentSha256": "e3f09b9cf674a50e64a791257d09d3fb6689d0e8a6563472448a277a0ac4ce0c",
+      "file": "data/posts/industrial-signal-preprocessing-filtering-outliers.md",
+      "id": "industrial-signal-preprocessing-filtering-outliers",
+      "metaSha256": "d1fd7801c6fa24d1aaf7a1a54f866a948aa4a03862d5aa67f706cf87a7d1d0dc",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7114,
+      "contentChars": 4376,
+      "contentSha256": "d1158ad63e6179038dc5df8bbeab67defbcfd85c92de0da8432302df176bf8fc",
+      "file": "data/posts/fft-stft-time-frequency-analysis.md",
+      "id": "fft-stft-time-frequency-analysis",
+      "metaSha256": "09325ee7e786da4841ade323d01b6d9f42767a702d8605c9e1236f862e2743b0",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7718,
+      "contentChars": 5258,
+      "contentSha256": "7414784159c58b9e02472de87f736cbaf1a76cd840bbe9cd2ef52ad17a491b69",
+      "file": "data/posts/motion-trajectory-differentiation-vibration-features.md",
+      "id": "motion-trajectory-differentiation-vibration-features",
+      "metaSha256": "6324ac443f3104fbb9d30ad5ddf70c86e3b71a8e69639153a6fb521610d0209f",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 6874,
+      "contentChars": 4120,
+      "contentSha256": "4836f011ab8357352170dd57e83dda3594eb8f686674acf8a8cd8867256b3ac9",
+      "file": "data/posts/industrial-steady-state-detection-regime-segmentation.md",
+      "id": "industrial-steady-state-detection-regime-segmentation",
+      "metaSha256": "c8591e161ec60d7e5a65ad94b19e44bb240b1e51d4a51e1cdf968bd26e103e8b",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7933,
+      "contentChars": 5237,
+      "contentSha256": "a6d26eb9d03800690d62d5404f11ad3a92131a6aa057b65d285edea7be0c5d06",
+      "file": "data/posts/changepoint-detection-process-drift-analysis.md",
+      "id": "changepoint-detection-process-drift-analysis",
+      "metaSha256": "70166c2ca90923b66d4d58358fd93d579c039fe46c2bcd54b725e600c2dab696",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 7019,
+      "contentChars": 4572,
+      "contentSha256": "dfebc2e62baac64cca9556400a12d70897c237de47e9498a97f6ad46a2bf40ed",
+      "file": "data/posts/multivariate-timeseries-correlation-lag-analysis.md",
+      "id": "multivariate-timeseries-correlation-lag-analysis",
+      "metaSha256": "9f9572327926affdf77afa0d1ab57e041cbac1a5ddf62974ebc0c53782d8b62a",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7541,
+      "contentChars": 4587,
+      "contentSha256": "a3927f77a83fd04ec4ff462fdb09fb16858322535ae0631ccf55e63f22990362",
+      "file": "data/posts/industrial-soft-sensing-state-estimation.md",
+      "id": "industrial-soft-sensing-state-estimation",
+      "metaSha256": "6876e954f34d3f251a5ec2c3098e1159398691205f33f076075ff66f3d4ad1b2",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7654,
+      "contentChars": 4729,
+      "contentSha256": "aa5217e1edcafc39dc6b982ebbde77524024871793ebd520871a6b052985e2cc",
+      "file": "data/posts/timeseries-forecasting-predictive-uncertainty.md",
+      "id": "timeseries-forecasting-predictive-uncertainty",
+      "metaSha256": "ba10038525a276ba7564b46cff7b0d9140bfd0c38e3871e4e50a71ee0adc7eb1",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 7593,
+      "contentChars": 4765,
+      "contentSha256": "b45bf0b3949458a9539f7ad8179ffe7eb31912c078141f51a0b5ed1c9895b343",
+      "file": "data/posts/industrial-tsdb-realtime-streaming-architecture.md",
+      "id": "industrial-tsdb-realtime-streaming-architecture",
+      "metaSha256": "0b61af1114139e9b07e2c5fb747535742c5cb26fdaaf1d887bf31fa03d987c13",
+      "readingMinutes": 6
+    },
+    {
+      "contentBytes": 15414,
+      "contentChars": 9514,
+      "contentSha256": "5e41a05979793abd7358271047318159ab247641b8291a4482dc3fe4b5c5ffac",
+      "file": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
+      "id": "stamping-press-lubrication-multivariate-diagnosis-case",
+      "metaSha256": "3eaa06340b1dea3c08fcb0ce58eb47ad23b25201b5fc0b78f1bca56241dde134",
+      "readingMinutes": 13
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 1113341,
+    "bytes": 1212540,
     "path": "data/search-index.json",
-    "sha256": "33f1657541e81c8b4cbddaf3b82121f485f34a2c1dd3c30aac26f2563bcf4413"
+    "sha256": "aadb5af685a0fd3d2e576c6a3dcde0aa167212f1e003507424e6319adb0a5638"
   },
   "source": {
-    "bytes": 73885,
-    "contentChars": 627916,
+    "bytes": 80632,
+    "contentChars": 687887,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 138,
-    "sha256": "0850df1a20cb98fb4e4c2fafe8a9202c4cb38e000f758cc2cfad99e9360e08eb"
+    "posts": 150,
+    "sha256": "4462dd3af26b240d60f955c3b56f97bf98c5062b2999b4a1db6e4553061667de"
   },
   "tagOrder": [
     "具身智能",

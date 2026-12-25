@@ -1,0 +1,31 @@
+{
+  "phase": "Content-R11-R",
+  "date": "2026-12-25",
+  "posts": 150,
+  "papers": 362,
+  "graphNodes": 657,
+  "graphExplicitEdges": 1351,
+  "graphSeriesEdges": 710,
+  "graphIsolated": 147,
+  "staticPages": 150,
+  "sitemap": 167,
+  "rssItems": 150,
+  "searchEvalCases": 58,
+  "r11SearchEvalCases": 12,
+  "postIdsSha256": "0ec732529084b8578e0d4731d7e3f4a0412b0d114d3c5d3dd0cb1bc10ce26757",
+  "paperIdsSha256": "c547232cac112bbf802665afef1f4d3d74cb40ab1af1d3ba948fd64d6f3812b8",
+  "idsDigest": "fda5b858c1deafc1b6b6cb61e3961964306de541cc9541f71a447b3f58ffddb2",
+  "firstScreenJsBytes": 607397,
+  "firstScreenJsBudgetBytes": 640000,
+  "firstScreenJsHeadroomBytes": 32603,
+  "swVersion": "2026-12-25-4",
+  "swAssetDigest": {
+    "assetCount": 50,
+    "digest": "4a798454f36c2ebd94263407deb97885e2b24c0dc5cf160798e82e596ac2b266",
+    "missing": [],
+    "totalBytes": 3065401
+  },
+  "whitelistFiles": 379,
+  "whitelistBytes": 9461722,
+  "treeDigest": "9d89fb95859d2df4100bed6f5eb9b7eebc7051c0de11e25bffc5a72b0b831187"
+}
