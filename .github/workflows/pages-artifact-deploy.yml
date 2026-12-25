@@ -304,6 +304,26 @@ jobs:
       pages: write
       id-token: write
     steps:
+      - name: 检出二次核验脚本
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: 部署前二次核验最新 main HEAD SHA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/release_eligibility.py \
+            --verify-main-head-only \
+            --repo "${{ github.repository }}" \
+            --target-sha "${{ github.sha }}"
+
       - name: 配置 GitHub Pages
         uses: actions/configure-pages@v6
 
@@ -343,6 +363,9 @@ jobs:
             --base-url https://ericzhao666.github.io/blog/ \
             --manifest evidence/artifact-manifest.json \
             --expected-sha "${{ github.sha }}" \
+            --run-id "${{ github.run_id }}" \
+            --workflow-path ".github/workflows/pages-artifact-deploy.yml" \
+            --branch "main" \
             --max-attempts 8 \
             --retry-delay 15 \
             --json live-verification.json \

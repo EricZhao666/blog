@@ -720,7 +720,7 @@ async function main() {
       const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
       const cacheVer = (/CACHE_VERSION = '([^']+)'/.exec(swSrc) || [])[1] || '';
       const firstScreen = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-      check('B29 SW 版本已随 M4B-2/M4CR/Content-R7/M5A/Content-R9/Content-R10/R10-R1 资源更新递增', /^2026-12-25-1$/.test(cacheVer), cacheVer);
+      check('B29 SW 版本已随 M4B-2/M4CR/Content-R7/M5A/Content-R9/Content-R10/R10-R1/M5C-P-A-R 资源更新递增', /^2026-12-25-2$/.test(cacheVer), cacheVer);
       check('B30 search-discovery 改为按需加载但保留 SW 预缓存清单',
         firstScreen.indexOf('js/search-discovery.js') === -1 && swSrc.indexOf('./js/search-discovery.js') !== -1);
     }

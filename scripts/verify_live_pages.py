@@ -142,7 +142,8 @@ def wait_for_cdn_propagation(base_url, expected_app_ver, expected_sw_ver, expect
     return False, history
 
 
-def verify_live_site(base_url, manifest, expected_sha='', max_attempts=8, retry_delay=15, workers=12):
+def verify_live_site(base_url, manifest, expected_sha='', max_attempts=8, retry_delay=15, workers=12,
+                     run_id='', workflow_path='.github/workflows/pages-artifact-deploy.yml', branch='main'):
     summary = manifest.get('summary') or {}
     version_contract = (manifest.get('closure') or {}).get('versionContract') or {}
     expected_app_ver = str(version_contract.get('appVersion') or '')
@@ -276,6 +277,9 @@ def verify_live_site(base_url, manifest, expected_sha='', max_attempts=8, retry_
             'totalBytes': summary.get('totalBytes'),
             'appVersion': expected_app_ver,
             'cacheVersion': expected_sw_ver,
+            'runId': str(run_id or ''),
+            'workflowPath': str(workflow_path or '.github/workflows/pages-artifact-deploy.yml'),
+            'branch': str(branch or 'main'),
         }
     return report, receipt
 
@@ -285,6 +289,9 @@ def main(argv=None):
     ap.add_argument('--base-url', default='https://ericzhao666.github.io/blog/')
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--expected-sha', default='')
+    ap.add_argument('--run-id', default='')
+    ap.add_argument('--workflow-path', default='.github/workflows/pages-artifact-deploy.yml')
+    ap.add_argument('--branch', default='main')
     ap.add_argument('--max-attempts', type=int, default=8)
     ap.add_argument('--retry-delay', type=int, default=15)
     ap.add_argument('--json', default='')
@@ -299,6 +306,9 @@ def main(argv=None):
         expected_sha=args.expected_sha,
         max_attempts=args.max_attempts,
         retry_delay=args.retry_delay,
+        run_id=args.run_id,
+        workflow_path=args.workflow_path,
+        branch=args.branch,
     )
 
     if args.json:

@@ -443,9 +443,15 @@ def inspect_workflow(path):
                             "needs.eligibility-check.outputs.should_deploy == 'true'" in deploy_block)
     has_live_verify_gate = ('verify_live_pages.py' in live_block and
                             "needs.deploy.result == 'success'" in live_block)
+    has_pre_deploy_head_check = (
+        '--verify-main-head-only' in deploy_block and
+        'actions/deploy-pages' in deploy_block and
+        deploy_block.find('--verify-main-head-only') < deploy_block.find('actions/deploy-pages')
+    )
     auto_gates_ok = (not push_main_only) or (
         'tests-gate' in deploy_block and 'cross-browser-gate' in deploy_block and
         'content-gate' in deploy_block and has_eligibility_gate and
+        has_pre_deploy_head_check and
         "github.ref == 'refs/heads/main'" in deploy_block and unified_concurrency_ok
     )
 
