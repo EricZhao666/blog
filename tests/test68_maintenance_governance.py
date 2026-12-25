@@ -405,19 +405,19 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 607,383 B / 预算 640,000 B / 剩余 32,617 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 607383
+    check('C1 首屏 JS 607,397 B / 预算 640,000 B / 剩余 32,603 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 607397
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 32617)
+          and st['budget']['headroomBytes'] == 32603)
     check('C2 首屏脚本集合为 5 个且字节与 R11 基线一致（early-loader 外置；editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 80618, 205, 80483, 443509]
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 80632, 205, 80483, 443509]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 209,251 B；搜索索引 1,207,269 B；图谱数据 739,074 B',
+    check('C3 首屏 CSS 209,251 B；搜索索引 1,212,540 B；图谱数据 739,087 B',
           st['firstScreen']['cssBytes'] == 209251
-          and st['searchIndex']['bytes'] == 1207269
-          and st['graph']['file']['bytes'] == 739074)
+          and st['searchIndex']['bytes'] == 1212540
+          and st['graph']['file']['bytes'] == 739087)
     check('C4 SW 版本基线一致（2026-12-25-4）且资源清单无缺口',
           st['sw']['cacheVersion'] == '2026-12-25-4'
           and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-25-4'
