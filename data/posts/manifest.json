@@ -1134,21 +1134,129 @@
       "id": "multi-equipment-production-logistics-scheduling-case",
       "metaSha256": "6698c039364cc507fb195251c2009aca53fb521a32c6af21b25836ca83ed9f74",
       "readingMinutes": 15
+    },
+    {
+      "contentBytes": 10329,
+      "contentChars": 7155,
+      "contentSha256": "e6877f3540860035f01f51766a9946e79cec6fe8e2bdd6a2e0c00e981733c731",
+      "file": "data/posts/robot-kinematic-calibration-qp-ik.md",
+      "id": "robot-kinematic-calibration-qp-ik",
+      "metaSha256": "e66fc8df0afceb97063cc9499ca98ad99768281ae7e3dbeba6b152b19f2152b0",
+      "readingMinutes": 9
+    },
+    {
+      "contentBytes": 8174,
+      "contentChars": 5236,
+      "contentSha256": "6e069d0b00d091139ca423536e1e486c2501df27caa93e61dc22a27317586433",
+      "file": "data/posts/robot-dynamics-identification-friction-feedforward.md",
+      "id": "robot-dynamics-identification-friction-feedforward",
+      "metaSha256": "33ed8a24a94cf5b6768eb290a0dd6051a97fce689d6394a9c66b11a40e5c4d35",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8062,
+      "contentChars": 5218,
+      "contentSha256": "d94e35f89857624e817824d3812c4db99912c39907713f97ff68af77bb7eb3a1",
+      "file": "data/posts/path-blending-constrained-time-parameterization.md",
+      "id": "path-blending-constrained-time-parameterization",
+      "metaSha256": "2819fca7d7088bf95d196f0efb1b7715b31c1a7b252aab1b1b51b97ee6ce1c3f",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8031,
+      "contentChars": 5057,
+      "contentSha256": "6f427c40dc6b7b16f68f614a5bcf1dec6dc382bff3ede4d006fad0f5fb3cd597",
+      "file": "data/posts/jerk-limited-online-trajectory-generation.md",
+      "id": "jerk-limited-online-trajectory-generation",
+      "metaSha256": "3dd19c5630bddbf5dc5d1c9181a655ef8492d56da20cdb6ba506762de584c929",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 7695,
+      "contentChars": 4822,
+      "contentSha256": "03310d23f365567820a2a4b85a2e16a28507f1203c4b05be986a0d6dd45e9abf",
+      "file": "data/posts/industrial-servo-cascade-zpetc-dob.md",
+      "id": "industrial-servo-cascade-zpetc-dob",
+      "metaSha256": "1176f2302dc7dcfca18f8353128a485d3e93f749f9edc7dd8a177924453e450e",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8178,
+      "contentChars": 5124,
+      "contentSha256": "b4b8252bf4284554ce7d1604bc2c172cbb21d42dd0994cf2b4947ccce04840a4",
+      "file": "data/posts/multiaxis-synchronization-contour-error-control.md",
+      "id": "multiaxis-synchronization-contour-error-control",
+      "metaSha256": "8c1b91aa9b00a7d194d49ac3124e3ebd44a46b99a66b535023d12a9c42401706",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 7710,
+      "contentChars": 4874,
+      "contentSha256": "fa4c4d2b4c57c887c789d409658a1350db836cbe1bf56239576d1062879144b8",
+      "file": "data/posts/robot-vibration-analysis-input-shaping.md",
+      "id": "robot-vibration-analysis-input-shaping",
+      "metaSha256": "697643fddfb80c20ac28d70b026ab3c57d878ac3c2e2ef0e13cb30c1171931da",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8530,
+      "contentChars": 5340,
+      "contentSha256": "38f4aa710b119441834c1debafdb5a9b54f1a3d9e86444197d3cef348be46591",
+      "file": "data/posts/passivity-impedance-admittance-energy-tank.md",
+      "id": "passivity-impedance-admittance-energy-tank",
+      "metaSha256": "59ea1dd5fc2dee302fa2896ca31892d95452003bf135a81b8dbc66fa2f0f575f",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8341,
+      "contentChars": 5413,
+      "contentSha256": "cc92b82d3abb87594769739bb8b15caecc83d299eff1b68b8faec78c94e8fe37",
+      "file": "data/posts/realtime-mpc-motion-control-solvers.md",
+      "id": "realtime-mpc-motion-control-solvers",
+      "metaSha256": "e169286905ef1230a5430384f0342d20fd6feaf470917c5efdca7f76fca6c129",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 8169,
+      "contentChars": 5365,
+      "contentSha256": "6539836408a9b3478155d57977762c29b082a3d55b5f3fb750942a6fdac25f88",
+      "file": "data/posts/dynamic-motion-planning-cbf-collision-avoidance.md",
+      "id": "dynamic-motion-planning-cbf-collision-avoidance",
+      "metaSha256": "774e080075d71b048060e91d82893037b4929046f72ba81cc5aa87c8a31e8c07",
+      "readingMinutes": 7
+    },
+    {
+      "contentBytes": 9632,
+      "contentChars": 5997,
+      "contentSha256": "60c477268520f74744a015074e996139ca23aa0565abc56ed56b70e7fd2cf6ef",
+      "file": "data/posts/robot-execution-monitoring-collision-fault-recovery.md",
+      "id": "robot-execution-monitoring-collision-fault-recovery",
+      "metaSha256": "ba7ebe9bbe4d579b723c8660fcaf438701cba335d8371f4aa9f813e512e44084",
+      "readingMinutes": 8
+    },
+    {
+      "contentBytes": 12041,
+      "contentChars": 7613,
+      "contentSha256": "4833c5f1e763f4eb357c723ba91ee4755ae64d67d1bfcb384216ce95eee14598",
+      "file": "data/posts/multiaxis-flexible-servo-motion-vibration-case.md",
+      "id": "multiaxis-flexible-servo-motion-vibration-case",
+      "metaSha256": "ea4e61e4974d0ace72094a47543db858905e18f1ae15649477bbebbfa15c1f48",
+      "readingMinutes": 10
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 1005104,
+    "bytes": 1113341,
     "path": "data/search-index.json",
-    "sha256": "4b09c8cd5bb6788a8f6d9c7638bc4c4d75884b5456ae06247318fe8bc89eba18"
+    "sha256": "33f1657541e81c8b4cbddaf3b82121f485f34a2c1dd3c30aac26f2563bcf4413"
   },
   "source": {
-    "bytes": 67525,
-    "contentChars": 560702,
+    "bytes": 73885,
+    "contentChars": 627916,
     "mode": "sync",
     "path": "js/data.js",
-    "posts": 126,
-    "sha256": "f5b51fee965aeffaca1bef83031c7680fe3c96b1aa67ec35cb45f8938ed93355"
+    "posts": 138,
+    "sha256": "0850df1a20cb98fb4e4c2fafe8a9202c4cb38e000f758cc2cfad99e9360e08eb"
   },
   "tagOrder": [
     "具身智能",

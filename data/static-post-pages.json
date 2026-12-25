@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 126,
+  "total": 138,
   "posts": [
     {
       "id": "3d-reconstruction-dust3r-mast3r-vggt",
@@ -125,7 +125,7 @@
       "source": "data/posts/agv-rgv-multi-vehicle-coordination.md",
       "sourceSha256": "100064c068e7a1f9e9f12bfbb0fbcf0ff0846dac4a194b80b92f16eb472d3f63",
       "metaSha256": "3297f42430083727c98a1bb0ffa9369676c71e9e2aa7c5c8ad27a20ed0bc6198",
-      "htmlSha256": "3cdfcaa382c8c936d4193a91259441fb5f05f97428a62bcffc8090b36be79856"
+      "htmlSha256": "8e06587c0bde0c39b4d7d88d2d50c68c8e775eabea603f3fc134a2797a621701"
     },
     {
       "id": "arm-trajectory-planning",
@@ -332,6 +332,24 @@
       "sourceSha256": "af71aaf4eec678d7b20ab00a72841b35352ff6540e21b7fe81945de1ac50aa8e",
       "metaSha256": "3a43b4aa103c09a3a129637fc87dd2537a804025784a8e02d729c5a76778f60a",
       "htmlSha256": "587e91669570bf737d6e5b23f1131c5625ab2c71768157aaadb39c053e6c806c"
+    },
+    {
+      "id": "dynamic-motion-planning-cbf-collision-avoidance",
+      "rel": "posts/dynamic-motion-planning-cbf-collision-avoidance.html",
+      "title": "动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "运动规划",
+        "碰撞规避",
+        "CBF",
+        "安全控制"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/dynamic-motion-planning-cbf-collision-avoidance.md",
+      "sourceSha256": "6539836408a9b3478155d57977762c29b082a3d55b5f3fb750942a6fdac25f88",
+      "metaSha256": "774e080075d71b048060e91d82893037b4929046f72ba81cc5aa87c8a31e8c07",
+      "htmlSha256": "61892f3ea9e762736053e6bd267724876d58964e8ea1607b147cdc05fa17d98b"
     },
     {
       "id": "embodied-ai-notes",
@@ -747,6 +765,24 @@
       "htmlSha256": "d33469ddee5837704f8405ded82fb8683eff679a9614dc2374847a5342970ada"
     },
     {
+      "id": "industrial-servo-cascade-zpetc-dob",
+      "rel": "posts/industrial-servo-cascade-zpetc-dob.html",
+      "title": "工业伺服级联三环整定、零相位误差跟踪与扰动观测器",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "伺服控制",
+        "ZPETC",
+        "DOB",
+        "前馈控制"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/industrial-servo-cascade-zpetc-dob.md",
+      "sourceSha256": "03310d23f365567820a2a4b85a2e16a28507f1203c4b05be986a0d6dd45e9abf",
+      "metaSha256": "1176f2302dc7dcfca18f8353128a485d3e93f749f9edc7dd8a177924453e450e",
+      "htmlSha256": "56d5381653ba9988b56bbefbee81415a8e2794e3acaf64be68565ff46c08494d"
+    },
+    {
       "id": "industrial-time-series-anomaly-detection-unsupervised",
       "rel": "posts/industrial-time-series-anomaly-detection-unsupervised.html",
       "title": "工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器",
@@ -799,6 +835,24 @@
       "sourceSha256": "53510db558522748528a21df58c7dc9acdfa21d588f0cffc58d2f5f817c5a4db",
       "metaSha256": "49f5059f2e4a678aa13808c04eb9aa456ed65c9cd911791399ccb8ef1e456316",
       "htmlSha256": "6ccdaade04bf0d696f0aa4370840a40a583dc05572ebe774ea87cf15d64865ef"
+    },
+    {
+      "id": "jerk-limited-online-trajectory-generation",
+      "rel": "posts/jerk-limited-online-trajectory-generation.html",
+      "title": "Jerk-Limited 在线轨迹生成：七段 S 曲线与多轴时间同步",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "轨迹规划",
+        "S曲线",
+        "OTG",
+        "多轴同步"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/jerk-limited-online-trajectory-generation.md",
+      "sourceSha256": "6f427c40dc6b7b16f68f614a5bcf1dec6dc382bff3ede4d006fad0f5fb3cd597",
+      "metaSha256": "3dd19c5630bddbf5dc5d1c9181a655ef8492d56da20cdb6ba506762de584c929",
+      "htmlSha256": "8ee2a38fa9757baa7518cf4ec37890769009fe3a0dbc9e63036fe0e792f25335"
     },
     {
       "id": "job-shop-flexible-job-shop-modeling",
@@ -983,6 +1037,43 @@
       "htmlSha256": "7b7ce499619b79088be68c017f4a4841e2437c07c8adb3f75db9e9813a4510ef"
     },
     {
+      "id": "multiaxis-flexible-servo-motion-vibration-case",
+      "rel": "posts/multiaxis-flexible-servo-motion-vibration-case.html",
+      "title": "综合工程案例：双轴柔性伺服系统的多轴同步运动与振动抑制",
+      "date": "2026-12-24",
+      "tags": [
+        "综合案例",
+        "运动控制",
+        "多轴同步",
+        "振动抑制",
+        "ZVD",
+        "CCC"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/multiaxis-flexible-servo-motion-vibration-case.md",
+      "sourceSha256": "4833c5f1e763f4eb357c723ba91ee4755ae64d67d1bfcb384216ce95eee14598",
+      "metaSha256": "ea4e61e4974d0ace72094a47543db858905e18f1ae15649477bbebbfa15c1f48",
+      "htmlSha256": "97a30b8e3236d43593a8585636859f6fdca7d939a1b2e41f173c30872cc552a5"
+    },
+    {
+      "id": "multiaxis-synchronization-contour-error-control",
+      "rel": "posts/multiaxis-synchronization-contour-error-control.html",
+      "title": "多轴运动同步与轮廓误差控制：交叉耦合控制（CCC）工程分析",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "多轴同步",
+        "轮廓误差",
+        "CCC",
+        "伺服控制"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/multiaxis-synchronization-contour-error-control.md",
+      "sourceSha256": "b4b8252bf4284554ce7d1604bc2c172cbb21d42dd0994cf2b4947ccce04840a4",
+      "metaSha256": "8c1b91aa9b00a7d194d49ac3124e3ebd44a46b99a66b535023d12a9c42401706",
+      "htmlSha256": "6f8f0e1214413ae33cc1fc49015cf24f5776c133648a6506df1074e30be9b858"
+    },
+    {
       "id": "multivariable-decoupling-rga-control",
       "rel": "posts/multivariable-decoupling-rga-control.html",
       "title": "多变量耦合分析与解耦控制：RGA、配对与工程化折中",
@@ -1085,6 +1176,42 @@
       "sourceSha256": "e1a2148bc06167ef3825fcbff8823c1964920d7d34ee09951f1fd9163a7d183e",
       "metaSha256": "db32bade4efb32a6c79e3fda1a347198138677e7eddda10e143eae96a80026cd",
       "htmlSha256": "51de24204101312277e1946fb7f3addbc47ddb1e05697fbf5a66df4b43c152b1"
+    },
+    {
+      "id": "passivity-impedance-admittance-energy-tank",
+      "rel": "posts/passivity-impedance-admittance-energy-tank.html",
+      "title": "无源性约束下的阻抗与导纳控制：接触稳定与能量罐方法",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "力控",
+        "阻抗控制",
+        "导纳控制",
+        "能量罐"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/passivity-impedance-admittance-energy-tank.md",
+      "sourceSha256": "38f4aa710b119441834c1debafdb5a9b54f1a3d9e86444197d3cef348be46591",
+      "metaSha256": "59ea1dd5fc2dee302fa2896ca31892d95452003bf135a81b8dbc66fa2f0f575f",
+      "htmlSha256": "905b28c950939a67afada172b0c0ccda8f5f3b74799555bb49656571f48f0191"
+    },
+    {
+      "id": "path-blending-constrained-time-parameterization",
+      "rel": "posts/path-blending-constrained-time-parameterization.html",
+      "title": "多段路径拐角光顺与约束时间参数化工程实现",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "轨迹规划",
+        "时间参数化",
+        "B样条",
+        "FIR滤波"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/path-blending-constrained-time-parameterization.md",
+      "sourceSha256": "d94e35f89857624e817824d3812c4db99912c39907713f97ff68af77bb7eb3a1",
+      "metaSha256": "2819fca7d7088bf95d196f0efb1b7715b31c1a7b252aab1b1b51b97ee6ce1c3f",
+      "htmlSha256": "b9a223b33e680b37e400a44a14ca5fd138b34b2b5b5c7c7b37a8dd68536a4abe"
     },
     {
       "id": "physics-residual-model-fault-diagnosis",
@@ -1251,6 +1378,24 @@
       "htmlSha256": "4ef27c0b815b80ba502d190e52a566d97324b92a51997b3d8a50cd67a2ad4a1f"
     },
     {
+      "id": "realtime-mpc-motion-control-solvers",
+      "rel": "posts/realtime-mpc-motion-control-solvers.html",
+      "title": "面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "MPC",
+        "OSQP",
+        "HPIPM",
+        "实时系统"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/realtime-mpc-motion-control-solvers.md",
+      "sourceSha256": "cc92b82d3abb87594769739bb8b15caecc83d299eff1b68b8faec78c94e8fe37",
+      "metaSha256": "e169286905ef1230a5430384f0342d20fd6feaf470917c5efdca7f76fca6c129",
+      "htmlSha256": "c6039528c4a65adff632dac5e24aba858e81241dcdef06ad1834820718b6877f"
+    },
+    {
       "id": "reinforcement-learning-hybrid-production-scheduling",
       "rel": "posts/reinforcement-learning-hybrid-production-scheduling.html",
       "title": "强化学习与混合智能调度：图状态、动作空间与安全回退",
@@ -1354,6 +1499,42 @@
       "htmlSha256": "413bd9866efd3a6c7059066c8cb704114548bbd400c42fcc7f1da4a9fc9153a2"
     },
     {
+      "id": "robot-dynamics-identification-friction-feedforward",
+      "rel": "posts/robot-dynamics-identification-friction-feedforward.html",
+      "title": "机器人动力学参数辨识、摩擦建模与计算力矩前馈控制",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "动力学",
+        "系统辨识",
+        "摩擦建模",
+        "前馈控制"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/robot-dynamics-identification-friction-feedforward.md",
+      "sourceSha256": "6e069d0b00d091139ca423536e1e486c2501df27caa93e61dc22a27317586433",
+      "metaSha256": "33ed8a24a94cf5b6768eb290a0dd6051a97fce689d6394a9c66b11a40e5c4d35",
+      "htmlSha256": "e75f36325638b0d56d64dad8652cb3667968834caf85c61eb97e7338f4cfd968"
+    },
+    {
+      "id": "robot-execution-monitoring-collision-fault-recovery",
+      "rel": "posts/robot-execution-monitoring-collision-fault-recovery.html",
+      "title": "机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "碰撞检测",
+        "故障恢复",
+        "安全控制",
+        "可靠性"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/robot-execution-monitoring-collision-fault-recovery.md",
+      "sourceSha256": "60c477268520f74744a015074e996139ca23aa0565abc56ed56b70e7fd2cf6ef",
+      "metaSha256": "ba7ebe9bbe4d579b723c8660fcaf438701cba335d8371f4aa9f813e512e44084",
+      "htmlSha256": "24ca7179b66c2fd9192fe23a3a21d520ebc625d12145c23f9e078b8d886ff2d5"
+    },
+    {
       "id": "robot-grasping-survey",
       "rel": "posts/robot-grasping-survey.html",
       "title": "机械臂抓取技术：从解析法到学习方法",
@@ -1402,6 +1583,24 @@
       "sourceSha256": "0e4b91d8bda17c27ab74f90eee323b85e01604e5e9b92c7b28bd48b700fddc20",
       "metaSha256": "fd7ad285d851ea52e390a0ddfd9ebf16a6e302c27252f74901b1bb9d4b3b292d",
       "htmlSha256": "8f1c0e263c47b2bd96f89b418392ead3463b9b7412d59451afb4d3a6652784f9"
+    },
+    {
+      "id": "robot-kinematic-calibration-qp-ik",
+      "rel": "posts/robot-kinematic-calibration-qp-ik.html",
+      "title": "机器人运动学标定、雅可比误差模型与约束微分运动学（QP-IK）",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "运动学",
+        "雅可比",
+        "QP-IK",
+        "机器人标定"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/robot-kinematic-calibration-qp-ik.md",
+      "sourceSha256": "e6877f3540860035f01f51766a9946e79cec6fe8e2bdd6a2e0c00e981733c731",
+      "metaSha256": "e66fc8df0afceb97063cc9499ca98ad99768281ae7e3dbeba6b152b19f2152b0",
+      "htmlSha256": "359c8e93c29365b951b0e17d31d846c2dd3cf5d592af95f13c2ea1d446e40b74"
     },
     {
       "id": "robot-learning-end-to-end-case",
@@ -1744,6 +1943,24 @@
       "sourceSha256": "26d58fc66c443b71b4ff8f86bb1950d7f62f52d9c8bd7a64d4dc89df09730cd2",
       "metaSha256": "cccc1f8ee9a76f70cc6183025e40ed0dc3265f4c241ae17cdda9f03bc9073efe",
       "htmlSha256": "925d5991b35d984650ddc80a0fc5ab7c74b04da24d29b158d207ec5f1427fd01"
+    },
+    {
+      "id": "robot-vibration-analysis-input-shaping",
+      "rel": "posts/robot-vibration-analysis-input-shaping.html",
+      "title": "机器人结构振动分析与抑制：输入整形（ZV/ZVD/EI）与谐振阻尼",
+      "date": "2026-12-24",
+      "tags": [
+        "运动控制",
+        "振动抑制",
+        "输入整形",
+        "ZVD",
+        "柔性关节"
+      ],
+      "series": "机器人运动控制与可靠执行系列",
+      "source": "data/posts/robot-vibration-analysis-input-shaping.md",
+      "sourceSha256": "fa4c4d2b4c57c887c789d409658a1350db836cbe1bf56239576d1062879144b8",
+      "metaSha256": "697643fddfb80c20ac28d70b026ab3c57d878ac3c2e2ef0e13cb30c1171931da",
+      "htmlSha256": "00185fa76fb93f5082a369473fe0a0f90bb1502dac79511cea853ef75e6d8205"
     },
     {
       "id": "robot-visual-grasping-ur5-system-design",

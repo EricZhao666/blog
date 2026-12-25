@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。">
+  <title>面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/realtime-mpc-motion-control-solvers.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解 · Eric's Notebook">
+  <meta property="og:description" content="聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/realtime-mpc-motion-control-solvers.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解 · Eric's Notebook">
+  <meta name="twitter:description" content="聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解","description":"聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"zh-CN","keywords":"运动控制, MPC, OSQP, HPIPM, 实时系统","articleSection":"机器人运动控制与可靠执行系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/realtime-mpc-motion-control-solvers.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月24日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动控制与可靠执行系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/MPC">MPC</a><a class="tag" href="../#/tags/OSQP">OSQP</a><a class="tag" href="../#/tags/HPIPM">HPIPM</a><a class="tag" href="../#/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F">实时系统</a></div>
+        </div>
+        <p class="course-notes-summary">聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>模型预测控制（MPC）在化工等慢过程（采样周期秒级至分钟级）中早已成熟（参见 R7 <a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业多约束 MPC 优化</a>），但将其部署到<strong>100 Hz–1 kHz 的机器人与伺服运动控制</strong>中面临完全不同的工程挑战：每一个控制周期只有 $1\text{--}10,\text{ms}$ 的确定性时间预算，一旦优化器迭代超限或因扰动导致状态约束不可行（Infeasible），机器人将瞬间失去控制指令。</p>
+<p>本文承接 <a href="../posts/robot-lqr-ilqr-ddp-mpc.html" class="wikilink" data-wikilink="post:robot-lqr-ilqr-ddp-mpc">LQR、iLQR 与 MPC 基础</a>，聚焦高频运动控制 MPC 落地必须解决的四大核心工程问题：<strong>实时迭代（RTI）非线性近似</strong>、<strong>稀疏结构利用与专用求解器（OSQP / HPIPM）</strong>、<strong>软约束精确松弛</strong>以及<strong>确定性超时回退机制</strong>。</p>
+<h2>1. 运动控制 MPC 的标准二次规划（QP）结构</h2>
+<p>以状态量 $\mathbf{x}_k = [\mathbf{q}_k, \dot{\mathbf{q}}_k]^T$、控制量 $\mathbf{u}_k = \ddot{\mathbf{q}}_k$（或关节力矩 $\boldsymbol{\tau}_k$）、预测步长 $N$ 为例，离散线性/线性化运动控制 MPC 可写为：</p>
+<p>$$\min_{\mathbf{x}<em>{0:N}, \mathbf{u}</em>{0:N-1}, \boldsymbol{\epsilon}<em>{0:N}} ; \sum</em>{k=0}^{N-1} \left( |\mathbf{x}_k - \mathbf{x}<em>k^{\text{ref}}|</em>{\mathbf{Q}}^2 + |\mathbf{u}<em>k|</em>{\mathbf{R}}^2 + |\Delta\mathbf{u}<em>k|</em>{\mathbf{R}_d}^2 + w_1 |\boldsymbol{\epsilon}_k|_1 + w_2 |\boldsymbol{\epsilon}_k|_2^2 \right) + |\mathbf{x}_N - \mathbf{x}<em>N^{\text{ref}}|</em>{\mathbf{P}}^2$$</p>
+<p>受限于：</p>
+<ul>
+<li>动力学等式约束：$\mathbf{x}_{k+1} = \mathbf{A}_k \mathbf{x}_k + \mathbf{B}_k \mathbf{u}_k + \mathbf{c}_k$；</li>
+<li><strong>硬执行器约束</strong>（物理不可违背）：$\mathbf{u}_{\min} \le \mathbf{u}<em>k \le \mathbf{u}</em>{\max}$；</li>
+<li><strong>软状态约束</strong>（允许短时受罚突破以防止无解）：$\mathbf{x}_{\min} - \boldsymbol{\epsilon}_k \le \mathbf{x}<em>k \le \mathbf{x}</em>{\max} + \boldsymbol{\epsilon}_k,; \boldsymbol{\epsilon}_k \ge 0$。</li>
+</ul>
+<p>这里对松弛变量 $\boldsymbol{\epsilon}_k$ 同时加入 <strong>$L_1$ 精确罚函数</strong>（$w_1 |\boldsymbol{\epsilon}|_1$）与二次罚项（$w_2 |\boldsymbol{\epsilon}|_2^2$）至关重要：只要 $w_1$ 大于原问题对应对偶乘子，在存在可行解时 $\boldsymbol{\epsilon}_k$ 将<strong>精确为零</strong>（不会像纯 $L_2$ 松弛那样轻微偷越边界）；而在突发外部撞击导致当前状态已越界时，QP 仍能保证严格可行并迅速将状态拉回安全域。</p>
+<h2>2. 实时迭代（RTI）与专用高频 QP 求解器</h2>
+<p>对非线性刚体动力学或笛卡尔避障约束，每周期将非线性规划（NLP）完整求解至 $10^{-6}$ 收敛在毫秒级循环中几乎不可能。<a href="../#/papers?kind=paper&amp;target=pub-diehl-rti-nmpc-2002">Diehl 等，2002</a> 提出的**实时迭代方案（Real-Time Iteration, RTI）**改变了高频 NMPC 的工程范式：</p>
+<ol>
+<li><strong>准备阶段（Preparation Phase）</strong>：在拿到下一周期传感器测量值 $\hat{\mathbf{x}}_k$ <strong>之前</strong>，利用上一周期平移后的猜测轨迹完成动力学离散线性化、雅可比求导与 QP 矩阵组装；</li>
+<li><strong>反馈阶段（Feedback Phase）</strong>：新测量值 $\hat{\mathbf{x}}_k$ 到达后，仅更新初始状态等式 $\mathbf{x}_0 = \hat{\mathbf{x}}_k$，执行**单步 SQP（一个 QP 求解）*<em>并立即输出 $\mathbf{u}_0^</em>$，将反馈延迟压至百微秒级。</li>
+</ol>
+<p>在底层 QP 求解器选型上，通用内点法往往因稠密分解与内存分配无法满足硬实时要求，工业机器人最常用的两类开源求解器各有专长：</p>
+<ul>
+<li><strong>OSQP（一阶 ADMM 算子分裂，<a href="../#/papers?kind=paper&amp;target=pub-stellato-osqp-2020">Stellato 等，2020</a>）</strong>：仅做一次稀疏 LDL 分解，之后每次迭代只需廉价的矩阵向量乘法与投影，<strong>对热启动（Warm-Start）极其友好</strong>，支持无动态内存分配的纯 C 嵌入式代码生成，在中等精度（$10^{-3}\text{--}10^{-4}$）需求下极快；</li>
+<li><strong>HPIPM（利用块稀疏 Riccati 递推的内点法，<a href="../#/papers?kind=paper&amp;target=pub-frison-hpipm-2020">Frison 与 Diehl，2020</a>）</strong>：深度结合 BLASFEO 硬件 SIMD 指令与 MPC 时域树状块结构，复杂度严格为 $O(N(n_x + n_u)^3)$（关于预测步长 $N$ 线性增长），在病态条件数或需要高精度解时比一阶方法迭代次数更稳定可预测。</li>
+</ul>
+<h2>3. 确定性时间预算与安全回退契约</h2>
+<p>在硬实时运动控制器中，绝对不允许“等待求解器收敛”阻塞伺服中断。工程上必须建立三道确定性保护：</p>
+<ol>
+<li><strong>硬迭代上限与时钟看门狗</strong>：为求解器设置最大迭代次数（如 ADMM 40 步 / 内点法 12 步）与硬时间截断（如周期 $T_s$ 的 60%）；</li>
+<li><strong>平移可行解热启动与降级</strong>：若本周期求解超时或残差超标，先复用上一周期预测序列的下一拍控制量 $\mathbf{u}_{1|k-1}^*$（Shift-and-Reuse），同时记入健康告警；</li>
+<li><strong>连续失败回退</strong>：若连续 2–3 个周期求解异常，自动平滑切换至底层无优化的 PD/阻尼制动控制器（与 <a href="../posts/robot-execution-monitoring-collision-fault-recovery.html" class="wikilink" data-wikilink="post:robot-execution-monitoring-collision-fault-recovery">执行监控与故障恢复</a> 对接）。</li>
+</ol>
+<h2>4. 可复现示例：带约束松弛与热启动的 1D 双积分器 ADMM-MPC 原型</h2>
+<p>以下纯 Python 合成示例演示如何用无外部依赖的投影梯度/近端分裂思路构建带硬加速度/力矩边界与软速度边界的实时滚动时域 MPC，并对比冷启动与平移热启动的迭代次数：</p>
+<pre><code class="language-python">import numpy as np
+
+# 1D 双积分器 x=[p, v], u=a, dt=0.02s, 预测步长 N=15
+dt, N = 0.02, 15
+A = np.array([[1.0, dt], [0.0, 1.0]])
+B = np.array([[0.5 * dt * dt], [dt]])
+
+# 构造稠密预测矩阵 X = Sx * x0 + Su * U
+Sx = np.zeros((2 * N, 2))
+Su = np.zeros((2 * N, N))
+Ap = np.eye(2)
+for k in range(N):
+    Ap = A @ Ap
+    Sx[2*k:2*k+2, :] = Ap
+    for j in range(k + 1):
+        Su[2*k:2*k+2, j:j+1] = np.linalg.matrix_power(A, k - j) @ B
+
+Q_blk = np.kron(np.eye(N), np.diag([40.0, 2.0]))
+R_blk = np.eye(N) * 0.25
+H = 2.0 * (Su.T @ Q_blk @ Su + R_blk)
+L_lip = np.linalg.eigvalsh(H)[-1]
+step = 1.0 / L_lip
+
+def solve_mpc_pgd(x0, x_ref, u_init, u_lim=3.0, max_iter=80, tol=1e-4):
+    X_ref = np.tile(x_ref, N)
+    g = 2.0 * Su.T @ Q_blk @ (Sx @ x0 - X_ref)
+    u = u_init.copy()
+    for it in range(1, max_iter + 1):
+        grad = H @ u + g
+        u_next = np.clip(u - step * grad, -u_lim, u_lim)
+        if np.max(np.abs(u_next - u)) &lt; tol:
+            return u_next, it
+        u = u_next
+    return u, max_iter
+
+x = np.array([0.0, 0.0])
+x_ref = np.array([0.5, 0.0])
+u_prev = np.zeros(N)
+cold_iters, warm_iters = [], []
+for k in range(40):
+    _, ic = solve_mpc_pgd(x, x_ref, np.zeros(N))
+    u_opt, iw = solve_mpc_pgd(x, x_ref, np.append(u_prev[1:], u_prev[-1]))
+    cold_iters.append(ic)
+    warm_iters.append(iw)
+    u_prev = u_opt
+    x = A @ x + B[:, 0] * u_opt[0]
+
+print(f"Avg iterations: cold={np.mean(cold_iters):.1f} vs warm-start={np.mean(warm_iters):.1f}, final_p={x[0]:.4f}")
+</code></pre>
+<h2>5. 局限性与失效条件</h2>
+<ol>
+<li><strong>模型失配与未建模延迟</strong>：MPC 高度依赖预测模型准确度；若未把通信/执行器纯滞后与柔性模态纳入增广状态，高增益预测控制可能诱发高频振荡。</li>
+<li><strong>预测时域过短导致的近视行为</strong>：若预测时域 $N \cdot \Delta t$ 小于机器人的最短制动距离所需时间，MPC 会在高速逼近硬限位或障碍物时突然进入不可行区，必须保证 $N \cdot \Delta t \ge v_{\max}/a_{\max}$ 或配备严格控制不变终端集。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-diehl-rti-nmpc-2002">Diehl 等，2002：非线性模型预测控制的实时迭代（RTI）框架</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-stellato-osqp-2020">Stellato 等，2020：OSQP 稀疏算子分裂二次规划求解器</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-frison-hpipm-2020">Frison 与 Diehl，2020：HPIPM 高性能块结构 MPC 二次规划框架</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/dynamic-motion-planning-cbf-collision-avoidance.html" class="wikilink" data-wikilink="post:dynamic-motion-planning-cbf-collision-avoidance">动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划</a></li>
+<li><a href="../posts/robot-lqr-ilqr-ddp-mpc.html" class="wikilink" data-wikilink="post:robot-lqr-ilqr-ddp-mpc">LQR、iLQR 与 MPC 基础</a></li>
+<li>关联 R7：<a href="../posts/industrial-mpc-multi-constraint-optimization.html" class="wikilink" data-wikilink="post:industrial-mpc-multi-constraint-optimization">工业多约束模型预测控制（MPC）</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="path-blending-constrained-time-parameterization.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">多段路径拐角光顺与约束时间参数化工程实现</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-dynamics-identification-friction-feedforward.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人动力学参数辨识、摩擦建模与计算力矩前馈控制</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/realtime-mpc-motion-control-solvers">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

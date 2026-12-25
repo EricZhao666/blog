@@ -211,6 +211,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/dynamic-motion-planning-cbf-collision-avoidance.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/embodied-ai-notes.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -349,6 +355,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/industrial-servo-cascade-zpetc-dob.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/industrial-time-series-anomaly-detection-unsupervised.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -362,6 +374,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/iterative-learning-run-to-run-control.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/jerk-limited-online-trajectory-generation.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -427,6 +445,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/multiaxis-flexible-servo-motion-vibration-case.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/multiaxis-synchronization-contour-error-control.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/multivariable-decoupling-rga-control.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -458,6 +488,18 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/orb-slam3-vins-mono-visual-inertial.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/passivity-impedance-admittance-energy-tank.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/path-blending-constrained-time-parameterization.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -517,6 +559,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/realtime-mpc-motion-control-solvers.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/reinforcement-learning-hybrid-production-scheduling.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -553,6 +601,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-dynamics-identification-friction-feedforward.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-execution-monitoring-collision-fault-recovery.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-grasping-survey.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -566,6 +626,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-joint-servo-disturbance-compensation.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-kinematic-calibration-qp-ik.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -686,6 +752,12 @@
   </url>
   <url>
     <loc>https://ericzhao666.github.io/blog/posts/robot-trajectory-time-parameterization.html</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ericzhao666.github.io/blog/posts/robot-vibration-analysis-input-shaping.html</loc>
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

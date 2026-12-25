@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。">
+  <title>机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/robot-execution-monitoring-collision-fault-recovery.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机 · Eric's Notebook">
+  <meta property="og:description" content="构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/robot-execution-monitoring-collision-fault-recovery.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机 · Eric's Notebook">
+  <meta name="twitter:description" content="构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机","description":"构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"zh-CN","keywords":"运动控制, 碰撞检测, 故障恢复, 安全控制, 可靠性","articleSection":"机器人运动控制与可靠执行系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/robot-execution-monitoring-collision-fault-recovery.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月24日</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动控制与可靠执行系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E7%A2%B0%E6%92%9E%E6%A3%80%E6%B5%8B">碰撞检测</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E6%81%A2%E5%A4%8D">故障恢复</a><a class="tag" href="../#/tags/%E5%AE%89%E5%85%A8%E6%8E%A7%E5%88%B6">安全控制</a><a class="tag" href="../#/tags/%E5%8F%AF%E9%9D%A0%E6%80%A7">可靠性</a></div>
+        </div>
+        <p class="course-notes-summary">构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>即使上层规划、轨迹生成、伺服控制与避障滤波器都经过严格验证，真实工业现场仍不可避免会出现未预见的异常：工件来料错位导致机械臂意外顶死、人员越界碰触连杆、编码器跳变、伺服驱动器过流或总线上丢帧。<strong>“可靠执行”的底线不是假设永不出错，而是在毫秒级检测到异常、以受控方式安全停机，并在人工或监督确认后无损恢复作业。</strong></p>
+<p>本文结合 <a href="../#/papers?kind=paper&amp;target=pub-haddadin-collision-survey-2017">Haddadin 等，2017</a> 的机器人碰撞检测/隔离/辨识五阶段管线、<a href="../#/papers?kind=paper&amp;target=pub-chen-dobc-overview-2016">Chen 等，2016</a> 的残差观测器框架与 IEC 61800-5-2 / ISO 10218 工业安全停机分层，拆解执行层监控与故障恢复的工程设计。</p>
+<h2>1. 无需加速度测量的广义动量观测器（GMO）</h2>
+<p>在没有昂贵全臂电子皮肤或末端六维力传感器的工业机械臂上，如何仅用电机电流（驱动力矩 $\boldsymbol{\tau}$）与关节编码器（$\mathbf{q}, \dot{\mathbf{q}}$）在 $5\text{--}15,\text{ms}$ 内检测全连杆任意位置的意外碰撞？</p>
+<p>直接套用逆动力学 $\hat{\boldsymbol{\tau}}_{\text{ext}} = \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) + \boldsymbol{\tau}_f - \boldsymbol{\tau}$ 需要对编码器位置做二阶微分求 $\ddot{\mathbf{q}}$，高频噪声会瞬间淹没碰撞信号。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-haddadin-collision-survey-2017">Haddadin 等，2017</a> 系统阐述了工业界广泛采用的<strong>广义动量观测器（Generalized Momentum Observer, GMO）</strong>。定义广义动量 $\mathbf{p} = \mathbf{M}(\mathbf{q})\dot{\mathbf{q}}$，利用刚体动力学反对称性质 $\dot{\mathbf{M}} = \mathbf{C} + \mathbf{C}^T$，其导数为：</p>
+<p>$$\dot{\mathbf{p}} = \boldsymbol{\tau} + \mathbf{C}^T(\mathbf{q}, \dot{\mathbf{q}})\dot{\mathbf{q}} - \mathbf{g}(\mathbf{q}) - \boldsymbol{\tau}<em>f + \boldsymbol{\tau}</em>{\text{ext}}$$</p>
+<p>构造一阶过滤残差向量 $\mathbf{r}(t) \in \mathbb{R}^n$：</p>
+<p>$$\mathbf{r}(t) = \mathbf{K}_O \left[ \mathbf{p}(t) - \mathbf{p}(0) - \int_0^t \left( \boldsymbol{\tau} + \mathbf{C}^T\dot{\mathbf{q}} - \mathbf{g} - \boldsymbol{\tau}_f + \mathbf{r} \right) d\sigma \right]$$</p>
+<p>对其求导可得精确的一阶低通线性关系：</p>
+<p>$$\dot{\mathbf{r}} = \mathbf{K}<em>O\left(\boldsymbol{\tau}</em>{\text{ext}} - \mathbf{r}\right) \implies \mathbf{r}(s) = \frac{\mathbf{K}_O}{s\mathbf{I} + \mathbf{K}<em>O},\boldsymbol{\tau}</em>{\text{ext}}(s)$$</p>
+<p><strong>GMO 的核心工程优势</strong>：</p>
+<ol>
+<li><strong>彻底消除加速度 $\ddot{\mathbf{q}}$ 测量</strong>，抗编码器噪声能力成倍提升；</li>
+<li>对 $\mathbf{M}(\mathbf{q})$ 无需实时求逆，单周期运算量极低；</li>
+<li>与 <a href="../#/papers?kind=paper&amp;target=pub-chen-dobc-overview-2016">Chen 等，2016</a> 综述的非线性扰动观测器在结构上等价，可直接作为碰撞检测、连杆隔离（判断哪一轴之后发生碰撞）与外力辨识的统一残差源。</li>
+</ol>
+<h2>2. 动态自适应阈值与多通道执行监控</h2>
+<p>若对残差 $|\mathbf{r}(t)|$ 采用单一固定阈值，高速加减速阶段因动力学与摩擦模型失配极易误报，而低速阶段又会漏报软碰撞。工程中必须采用<strong>随速度/加速度调度的动态包络阈值</strong>：</p>
+<p>$$\theta_i(\dot{q}<em>i, \ddot{q}<em>i) = \theta</em>{i,0} + c</em>{v,i}|\dot{q}<em>i| + c</em>{a,i}|\ddot{q}_i|$$</p>
+<p>并同步监控 5 类独立执行健康通道，避免单点盲区：</p>
+<ul>
+<li><strong>位置跟踪误差包络</strong>（$|q_d - q| &gt; e_{\max}$）；</li>
+<li><strong>广义动量残差包络</strong>（$|r_i| &gt; \theta_i$，持续 $N_{\text{deb}}$ 个周期防单点毛刺）；</li>
+<li><strong>实时周期抖动与通信看门狗</strong>（EtherCAT/PROFINET 丢帧计数、控制循环超时）；</li>
+<li><strong>执行器持续饱和时长</strong>（防止顶死烧毁电机绕组）；</li>
+<li><strong>交互能量边界</strong>（结合 <a href="../posts/passivity-impedance-admittance-energy-tank.html" class="wikilink" data-wikilink="post:passivity-impedance-admittance-energy-tank">能量罐</a> 监控异常能量注入）。</li>
+</ul>
+<h2>3. 安全停机分层（STO / SS1 / SS2）与无冲击故障恢复</h2>
+<p>检测到异常后，“一刀切直接断电抱闸（Category 0 / STO）”在高速重载下往往是<strong>次优甚至危险的</strong>：机械抱闸锁死瞬间会产生巨大惯性冲击、缩短减速器寿命，并导致机器人偏离原路径扫撞夹具。IEC 61800-5-2 定义了三级标准安全停机响应：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>停机等级</th>
+<th>物理动作</th>
+<th>适用故障场景</th>
+<th>恢复复杂度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>STO</strong>（Safe Torque Off，0 类停机）</td>
+<td>立即切断驱动器功率输出，机械抱闸自由刹停</td>
+<td>硬件急停拍下、电源/编码器彻底失效、过压短路</td>
+<td>高（偏离原路径，需人工确认清场重回零）</td>
+</tr>
+<tr>
+<td><strong>SS1</strong>（Safe Stop 1，1 类停机）</td>
+<td>伺服沿<strong>原路径</strong>执行受控最大减速度刹车至零速，随后触发 STO 抱闸</td>
+<td>软碰撞触发、安全光幕入侵、严重跟踪超差</td>
+<td>中（保持在路径上，清障后可安全复位）</td>
+</tr>
+<tr>
+<td><strong>SS2 / SOS</strong>（Safe Stop 2，2 类停机）</td>
+<td>伺服受控减速至零速并保持闭环位置锁紧（不断电抱闸）</td>
+<td>协作区人员靠近、轻微力矩异常、等待工艺互锁</td>
+<td>低（条件解除后可直接平滑继续执行）</td>
+</tr>
+</tbody></table></div>
+<h3>碰撞后的安全退避与无扰恢复状态机</h3>
+<p>碰撞触发后，标准工业恢复状态机依次执行：</p>
+<ol>
+<li><strong>冻结与零重力退避（Reflex Retraction）</strong>：检测到碰撞方向 $\operatorname{sgn}(\mathbf{r})$ 后，短暂切入低刚度阻抗或沿残差反方向微退 $2\text{--}5,\text{mm}$，迅速释放夹持挤压伤风险；</li>
+<li><strong>安全保持（SS2/SS1）与根因锁存</strong>：锁定故障码与事发前后 $2,\text{s}$ 高频黑匣子环形缓冲区（参考 R5 <code>rosbag2</code> 追溯体系）；</li>
+<li><strong>人工/监督确认复位</strong>：由操作员或安全 PLC 发出确认信号后，利用 <a href="../posts/jerk-limited-online-trajectory-generation.html" class="wikilink" data-wikilink="post:jerk-limited-online-trajectory-generation">Jerk-limited OTG</a> 从当前真实静止位姿平滑重规划回安全衔接点，禁止直接跳回旧轨迹设定值引发阶跃冲击。</li>
+</ol>
+<h2>4. 可复现示例：单轴广义动量观测器（GMO）碰撞检测与 SS1 受控停机仿真</h2>
+<p>以下纯合成 Python 仿真演示单轴机械臂在匀速运动中于 $t=0.50,\text{s}$ 遭遇未知刚性碰撞，GMO 在 $10,\text{ms}$ 内检出残差越界并自动触发沿路径 SS1 受控减速与退避：</p>
+<pre><code class="language-python">import numpy as np
+
+dt = 0.001
+N = 1000
+J, B = 0.25, 0.08
+Ko = 80.0  # 观测器带宽 80 rad/s (~12.7 Hz)
+
+q, dq = 0.0, 0.0
+r = 0.0
+integral_term = 0.0
+state = "RUN"  # RUN -&gt; SS1_STOP -&gt; RETRACT
+detect_time = None
+q_ref = 0.0
+v_cmd = 1.2  # 名义目标速度 1.2 rad/s
+
+for k in range(N):
+    t = k * dt
+    # t=0.50s 在位置 q~0.55 rad 处发生意外刚性碰撞外力矩 (-3.5 N·m)
+    tau_ext = -3.5 if (0.50 &lt;= t &lt;= 0.58 and state == "RUN") else 0.0
+
+    if state == "RUN":
+        q_ref += v_cmd * dt
+        tau = 120.0 * (q_ref - q) + 18.0 * (v_cmd - dq) + B * v_cmd
+    elif state == "SS1_STOP":
+        # 受控减速至零速
+        v_cmd = max(0.0, v_cmd - 12.0 * dt)
+        q_ref += v_cmd * dt
+        tau = 120.0 * (q_ref - q) + 18.0 * (v_cmd - dq)
+        if abs(dq) &lt; 0.02:
+            state = "RETRACT"
+    else:
+        # 停稳后保持微退安全位
+        tau = 40.0 * (q_ref - 0.01 - q) - 10.0 * dq
+
+    # 真实动力学步进
+    ddq = (tau + tau_ext - B * dq) / J
+    dq += ddq * dt
+    q += dq * dt
+
+    # 广义动量观测器更新（仅使用 q, dq, tau，无需 ddq）
+    p = J * dq
+    integral_term += (tau - B * dq + r) * dt
+    r = Ko * (p - integral_term)
+
+    # 动态阈值检测
+    thresh = 0.65 + 0.15 * abs(dq)
+    if state == "RUN" and abs(r) &gt; thresh:
+        state = "SS1_STOP"
+        detect_time = t
+
+print(f"Collision at 0.500s -&gt; GMO detected at {detect_time:.3f}s (latency={(detect_time-0.5)*1000:.1f} ms), final_state={state}")
+</code></pre>
+<h2>5. 局限性与失效条件</h2>
+<ol>
+<li><strong>低速高摩擦区盲区</strong>：在极低速或换向区，未建模静摩擦突变会产生与轻碰撞量级相近的残差尖峰，导致动态阈值被迫抬高，降低对软接触的灵敏度。</li>
+<li><strong>多点同时碰撞的不可隔离性</strong>：单靠关节空间残差 $\mathbf{r} \in \mathbb{R}^n$ 只能定位到最远离基座的受力连杆，无法区分同一连杆上的精确接触点坐标或同时发生的多点碰撞。</li>
+<li><strong>软件安全监控不能替代硬件安全认证</strong>：应用层控制器的 GMO 与 SS1 属于功能增强层；涉及人身安全的高风险场景，必须配备符合 ISO 13849 PL d/e 或 IEC 61508 SIL 2/3 的独立硬件安全 PLC 与安全扭矩关断回路。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-haddadin-collision-survey-2017">Haddadin 等，2017：机器人碰撞检测、隔离、辨识与反应控制综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-chen-dobc-overview-2016">Chen 等，2016：基于扰动观测器的控制方法综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ferraguti-energy-tank-2013">Ferraguti 等，2013：基于能量罐的变刚度无源阻抗控制</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/multiaxis-flexible-servo-motion-vibration-case.html" class="wikilink" data-wikilink="post:multiaxis-flexible-servo-motion-vibration-case">综合工程案例：双轴柔性伺服系统的多轴同步运动与振动抑制</a></li>
+<li><a href="../posts/passivity-impedance-admittance-energy-tank.html" class="wikilink" data-wikilink="post:passivity-impedance-admittance-energy-tank">无源性约束下的阻抗与导纳控制：接触稳定与能量罐方法</a></li>
+<li>关联 R7：<a href="../posts/safety-supervisory-control-fault-degradation.html" class="wikilink" data-wikilink="post:safety-supervisory-control-fault-degradation">安全监督控制、故障降级与控制权交接</a></li>
+<li>关联 R8：<a href="../posts/physics-residual-model-fault-diagnosis.html" class="wikilink" data-wikilink="post:physics-residual-model-fault-diagnosis">物理残差模型与可解释故障诊断</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="robot-dynamics-identification-friction-feedforward.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">机器人动力学参数辨识、摩擦建模与计算力矩前馈控制</span></a>
+      <a class="post-nav-item post-nav-next" href="robot-kinematic-calibration-qp-ik.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">机器人运动学标定、雅可比误差模型与约束微分运动学（QP-IK）</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/robot-execution-monitoring-collision-fault-recovery">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

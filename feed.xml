@@ -5,7 +5,91 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 04:19:46 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:44:39 +0000</lastBuildDate>
+    <item>
+      <title>机器人运动学标定、雅可比误差模型与约束微分运动学（QP-IK）</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robot-kinematic-calibration-qp-ik</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robot-kinematic-calibration-qp-ik</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>解析改良 MDH 几何误差标定、SVD 可辨识性与观测指数，推导带位置/速度/加速度硬约束与奇异阻尼的 QP-IK 微分逆解。</description>
+    </item>
+    <item>
+      <title>机器人动力学参数辨识、摩擦建模与计算力矩前馈控制</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robot-dynamics-identification-friction-feedforward</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robot-dynamics-identification-friction-feedforward</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>涵盖最小惯性参数集、傅里叶激励轨迹、Stribeck/LuGre 摩擦建模，以及计算力矩与指令前馈在工业伺服中的工程边界。</description>
+    </item>
+    <item>
+      <title>多段路径拐角光顺与约束时间参数化工程实现</title>
+      <link>https://ericzhao666.github.io/blog/#/post/path-blending-constrained-time-parameterization</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/path-blending-constrained-time-parameterization</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从轮廓公差受限的圆弧/B 样条拐角过渡出发，对比 Convex TOPP 凸优化、最小 Jerk 规划与 O(1) 级联 FIR 滤波实现。</description>
+    </item>
+    <item>
+      <title>Jerk-Limited 在线轨迹生成：七段 S 曲线与多轴时间同步</title>
+      <link>https://ericzhao666.github.io/blog/#/post/jerk-limited-online-trajectory-generation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/jerk-limited-online-trajectory-generation</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>拆解七段 S 曲线解析剖面、非零初末态 Type IV 在线轨迹生成（Reflexxes）以及多轴时间同步与不可行时间区间处理。</description>
+    </item>
+    <item>
+      <title>工业伺服级联三环整定、零相位误差跟踪与扰动观测器</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-servo-cascade-zpetc-dob</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-servo-cascade-zpetc-dob</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>系统梳理电流-速度-位置三环带宽 5 倍分层、ZPETC 零相位前馈与 DOB 扰动观测器 Q 滤波器权衡及饱和保护。</description>
+    </item>
+    <item>
+      <title>多轴运动同步与轮廓误差控制：交叉耦合控制（CCC）工程分析</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multiaxis-synchronization-contour-error-control</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multiaxis-synchronization-contour-error-control</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>区分轴向跟踪误差与法向轮廓误差，推导 Koren 交叉耦合控制、变增益 CCC 与自适应多轴同步的增益边界与饱和行为。</description>
+    </item>
+    <item>
+      <title>机器人结构振动分析与抑制：输入整形（ZV/ZVD/EI）与谐振阻尼</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robot-vibration-analysis-input-shaping</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robot-vibration-analysis-input-shaping</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>建立两质量柔性传动反谐振/谐振模型，对比 ZV、ZVD 与 EI 输入整形器的频率失配鲁棒性、延时权衡与陷波阻尼组合。</description>
+    </item>
+    <item>
+      <title>无源性约束下的阻抗与导纳控制：接触稳定与能量罐方法</title>
+      <link>https://ericzhao666.github.io/blog/#/post/passivity-impedance-admittance-energy-tank</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/passivity-impedance-admittance-energy-tank</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>对比阻抗与导纳控制的工业因果接口边界，解析交互无源性定理与变刚度能量罐（Energy Tank）的硬无源稳定门控。</description>
+    </item>
+    <item>
+      <title>面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解</title>
+      <link>https://ericzhao666.github.io/blog/#/post/realtime-mpc-motion-control-solvers</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/realtime-mpc-motion-control-solvers</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>聚焦 100 Hz–1 kHz 运动控制 MPC 落地：L1/L2 软约束松弛、RTI 实时迭代、OSQP 与 HPIPM 选型及确定性超时回退。</description>
+    </item>
+    <item>
+      <title>动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划</title>
+      <link>https://ericzhao666.github.io/blog/#/post/dynamic-motion-planning-cbf-collision-avoidance</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/dynamic-motion-planning-cbf-collision-avoidance</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。</description>
+    </item>
+    <item>
+      <title>机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机</title>
+      <link>https://ericzhao666.github.io/blog/#/post/robot-execution-monitoring-collision-fault-recovery</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/robot-execution-monitoring-collision-fault-recovery</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>构建无需加速度测量的广义动量观测器（GMO）与动态包络阈值，结合 STO/SS1/SS2 分层停机与无冲击恢复状态机。</description>
+    </item>
+    <item>
+      <title>综合工程案例：双轴柔性伺服系统的多轴同步运动与振动抑制</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multiaxis-flexible-servo-motion-vibration-case</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multiaxis-flexible-servo-motion-vibration-case</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>基于可复现双轴柔性伺服合成仿真，在 6 类工况下分层对照梯形、五次多项式、S 曲线与 S+ZVD+CCC 策略并呈现反例边界。</description>
+    </item>
     <item>
       <title>智能制造生产调度系统架构：从订单到设备执行的闭环</title>
       <link>https://ericzhao666.github.io/blog/#/post/industrial-production-scheduling-system-architecture</link>

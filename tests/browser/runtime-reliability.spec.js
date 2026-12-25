@@ -694,7 +694,7 @@ async function setHash(page, hash, wait = 420) {
       // 恢复导航并做正常功能回归
       await setHash(page, '#/', 700);
       const homeCards = await waitHomeReady(page, 10000);
-      check('B7 正常功能回归：首页渲染文章卡片', homeCards === 126, homeCards);
+      check('B7 正常功能回归：首页渲染文章卡片', homeCards === 138, homeCards);
       await setHash(page, '#/post/' + encodeURIComponent(samples.postId), 1200);
       await page.waitForFunction(() => {
         const b = document.querySelector('#app .article-detail-body');

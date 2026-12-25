@@ -5036,5 +5036,575 @@
       "工业机器人与智能制造"
     ],
     "retrievedAt": "2026-12-18"
+  },
+  {
+    "id": "pub-hayati-mirmirani-calibration-1985",
+    "title": "Improving the absolute positioning accuracy of robot manipulators",
+    "authors": "S. Hayati, M. Mirmirani",
+    "year": 1985,
+    "date": "1985-12-01",
+    "venue": "Journal of Robotic Systems, 2(4), 397-413",
+    "abstract": "",
+    "url": "https://doi.org/10.1002/rob.4620020406",
+    "doi": "10.1002/rob.4620020406",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "运动学与动力学",
+    "collections": [
+      "运动学与动力学",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-hollerbach-wampler-calibration-1996",
+    "title": "The Calibration Index and Taxonomy for Robot Kinematic Calibration Methods",
+    "authors": "John M. Hollerbach, Charles W. Wampler",
+    "year": 1996,
+    "date": "1996-12-01",
+    "venue": "The International Journal of Robotics Research, 15(6), 573-591",
+    "abstract": "The major approaches toward kinematic calibration are unified by considering an end-point measurement system as forming a joint and closing the kinematic loop. A calibration index is in troduced, based on the mobility equation, that considers sensed and unsensed joints and single and multiple loops and ex presses the surplus of measurements over degrees of freedom at each pose. Past work using open-loop calibration, closed-loop calibration, and screw axis measurement is classified according to t",
+    "url": "https://doi.org/10.1177/027836499601500604",
+    "doi": "10.1177/027836499601500604",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "运动学与动力学",
+    "collections": [
+      "运动学与动力学",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-chiaverini-dls-ik-1994",
+    "title": "Review of the damped least-squares inverse kinematics with experiments on an industrial robot manipulator",
+    "authors": "S. Chiaverini, B. Siciliano, O. Egeland",
+    "year": 1994,
+    "date": "1994-06-01",
+    "venue": "IEEE Transactions on Control Systems Technology, 2(2), 123-134",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/87.294335",
+    "doi": "10.1109/87.294335",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "运动学与动力学",
+    "collections": [
+      "运动学与动力学",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-gautier-khalil-inertial-params-1990",
+    "title": "Direct calculation of minimum set of inertial parameters of serial robots",
+    "authors": "M. Gautier, W. Khalil",
+    "year": 1990,
+    "date": "1990-06-01",
+    "venue": "IEEE Transactions on Robotics and Automation, 6(3), 368-373",
+    "abstract": "The determination of the minimum set of inertial parameters of robots contributes to the reduction of the computational cost of the dynamic models and simplifies the identification of the inertial parameters. These parameters can be obtained from the classical inertial parameters by eliminating those that have no effect on the dynamic model and by regrouping some others. A direct method is presented for determining the minimum set of inertial parameters of serial robots. The method permits deter",
+    "url": "https://doi.org/10.1109/70.56655",
+    "doi": "10.1109/70.56655",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "运动学与动力学",
+    "collections": [
+      "运动学与动力学",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-armstrong-friction-survey-1994",
+    "title": "A survey of models, analysis tools and compensation methods for the control of machines with friction",
+    "authors": "B. Armstrong-Hélouvry, P. Dupont, C. de Wit",
+    "year": 1994,
+    "date": "1994-07-01",
+    "venue": "Automatica, 30(7), 1083-1138",
+    "abstract": "Abstract While considerable progress has been made in friction compensation, this is, apparently, the first survey on the topic. In particular, it is the first to bring to the attention of the controls community the important contributions from the tribology, lubrication and physics literatures. By uniting these results with those of the controls community, a set of models and tools for friction compensation is provided which will be of value to both research and application engineers. The succe",
+    "url": "https://doi.org/10.1016/0005-1098(94)90209-7",
+    "doi": "10.1016/0005-1098(94)90209-7",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "运动学与动力学",
+    "collections": [
+      "运动学与动力学",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-canudas-lugre-friction-1995",
+    "title": "A new model for control of systems with friction",
+    "authors": "C. Canudas de Wit, H. Olsson, K.J. Astrom, P. Lischinsky",
+    "year": 1995,
+    "date": "1995-03-01",
+    "venue": "IEEE Transactions on Automatic Control, 40(3), 419-425",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/9.376053",
+    "doi": "10.1109/9.376053",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "运动学与动力学",
+    "collections": [
+      "运动学与动力学",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-verscheure-convex-topp-2009",
+    "title": "Time-Optimal Path Tracking for Robots: A Convex Optimization Approach",
+    "authors": "Diederik Verscheure, Bram Demeulenaere, J. Swevers, J. de Schutter, M. Diehl",
+    "year": 2009,
+    "date": "2009-09-22",
+    "venue": "IEEE Transactions on Automatic Control, 54(10), 2318-2327",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/TAC.2009.2028959",
+    "doi": "10.1109/TAC.2009.2028959",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "轨迹时间参数化",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-biagiotti-fir-trajectory-2019",
+    "title": "Trajectory generation via FIR filters: A procedure for time-optimization under kinematic and frequency constraints",
+    "authors": "L. Biagiotti, C. Melchiorri",
+    "year": 2019,
+    "date": "2019-06-01",
+    "venue": "Control Engineering Practice, 87, 43-58",
+    "abstract": "Abstract This paper starts from the results reported in the article “FIR Filters for Online Trajectory Planning with Time- and Frequency-Domain Specifications”, where the use of a cascade of FIR (Finite Impulse Response) filters for planning minimum-time multi-segment polynomial trajectories, i.e. trajectories composed of several polynomial segments, under constraints of velocity, acceleration, etc. is proposed. In particular, in that paper the relationship between the limits acting on the traje",
+    "url": "https://doi.org/10.1016/j.conengprac.2019.03.017",
+    "doi": "10.1016/j.conengprac.2019.03.017",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "轨迹时间参数化",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-kroger-otg-2010",
+    "title": "Online Trajectory Generation: Basic Concepts for Instantaneous Reactions to Unforeseen Events",
+    "authors": "T. Kröger, F. Wahl",
+    "year": 2010,
+    "date": "2010-02-01",
+    "venue": "IEEE Transactions on Robotics, 26(1), 94-111",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/TRO.2009.2035744",
+    "doi": "10.1109/TRO.2009.2035744",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "轨迹时间参数化",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-kroger-reflexxes-2011",
+    "title": "Opening the door to new sensor-based robot applications—The Reflexxes Motion Libraries",
+    "authors": "Torsten Kröger",
+    "year": 2011,
+    "date": "2011-05-01",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA), 1-4",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/ICRA.2011.5980578",
+    "doi": "10.1109/ICRA.2011.5980578",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "轨迹时间参数化",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-macfarlane-jerk-bounded-2003",
+    "title": "Jerk-bounded manipulator trajectory planning: design for real-time applications",
+    "authors": "Sonja E. Macfarlane, E. Croft",
+    "year": 2003,
+    "date": "2003-02-19",
+    "venue": "IEEE Transactions on Robotics and Automation, 19(1), 42-52",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/TRA.2002.807548",
+    "doi": "10.1109/TRA.2002.807548",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "轨迹时间参数化",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-tomizuka-zpetc-1987",
+    "title": "Zero Phase Error Tracking Algorithm for Digital Control",
+    "authors": "M. Tomizuka",
+    "year": 1987,
+    "date": "1987-03-01",
+    "venue": "Journal of Dynamic Systems, Measurement, and Control, 109(1), 65-68",
+    "abstract": "",
+    "url": "https://doi.org/10.1115/1.3143822",
+    "doi": "10.1115/1.3143822",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "机械臂控制",
+    "collections": [
+      "机械臂控制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-ohnishi-mechatronics-dob-1996",
+    "title": "Motion Control for Advanced Mechatronics",
+    "authors": "K. Ohnishi, M. Shibata, T. Murakami",
+    "year": 1996,
+    "date": "1996-12-01",
+    "venue": "IEEE/ASME Transactions on Mechatronics, 1(1), 56-67",
+    "abstract": "Motion control is now recognized as a key technology in mechatronics. The robustness of motion control will be represented as a function of stiffness and a basis for practical realization. Target of motion is parameterized by control stiffness which could be variable according to the task reference. However, the system robustness of motion always requires very high stiffness in the controller. The paper shows that control of acceleration realizes specified motion simultaneously with keeping the",
+    "url": "https://doi.org/10.1109/3516.491410",
+    "doi": "10.1109/3516.491410",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "机械臂控制",
+    "collections": [
+      "机械臂控制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-chen-dobc-overview-2016",
+    "title": "Disturbance-Observer-Based Control and Related Methods—An Overview",
+    "authors": "Wen-Hua Chen, J. Yang, Lei Guo, Shi-Hua Li",
+    "year": 2016,
+    "date": "2016-01-01",
+    "venue": "IEEE Transactions on Industrial Electronics, 63(2), 1083-1095",
+    "abstract": "Disturbance-observer-based control (DOBC) and related methods have been researched and applied in various industrial sectors in the last four decades. This survey, at first time, gives a systematic and comprehensive tutorial and summary on the existing disturbance/uncertainty estimation and attenuation techniques, most notably, DOBC, active disturbance rejection control, disturbance accommodation control, and composite hierarchical antidisturbance control. In all of these methods, disturbance an",
+    "url": "https://doi.org/10.1109/TIE.2015.2478397",
+    "doi": "10.1109/TIE.2015.2478397",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "机械臂控制",
+    "collections": [
+      "机械臂控制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-koren-cross-coupled-1980",
+    "title": "Cross-Coupled Biaxial Computer Control for Manufacturing Systems",
+    "authors": "Y. Koren",
+    "year": 1980,
+    "date": "1980-12-01",
+    "venue": "Journal of Dynamic Systems, Measurement, and Control, 102(4), 265-272",
+    "abstract": "",
+    "url": "https://doi.org/10.1115/1.3149612",
+    "doi": "10.1115/1.3149612",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多轴同步与振动抑制",
+    "collections": [
+      "多轴同步与振动抑制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-koren-lo-variable-gain-ccc-1991",
+    "title": "Variable-Gain Cross-Coupling Controller for Contouring",
+    "authors": "Y. Koren, Ch.-Ch Lo",
+    "year": 1991,
+    "date": "1991-01-01",
+    "venue": "CIRP Annals, 40(1), 371-374",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/S0007-8506(07)62009-5",
+    "doi": "10.1016/S0007-8506(07)62009-5",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多轴同步与振动抑制",
+    "collections": [
+      "多轴同步与振动抑制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-sun-adaptive-sync-2003",
+    "title": "Position synchronization of multiple motion axes with adaptive coupling control",
+    "authors": "Dong Sun",
+    "year": 2003,
+    "date": "2003-06-01",
+    "venue": "Automatica, 39(6), 997-1005",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/S0005-1098(03)00037-2",
+    "doi": "10.1016/S0005-1098(03)00037-2",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多轴同步与振动抑制",
+    "collections": [
+      "多轴同步与振动抑制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-singer-seering-input-shaping-1990",
+    "title": "Preshaping Command Inputs to Reduce System Vibration",
+    "authors": "N. Singer, W. Seering",
+    "year": 1990,
+    "date": "1990-03-01",
+    "venue": "Journal of Dynamic Systems, Measurement, and Control, 112(1), 76-82",
+    "abstract": "",
+    "url": "https://doi.org/10.1115/1.2894142",
+    "doi": "10.1115/1.2894142",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多轴同步与振动抑制",
+    "collections": [
+      "多轴同步与振动抑制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-singhose-ei-shaper-1994",
+    "title": "Residual Vibration Reduction Using Vector Diagrams to Generate Shaped Inputs",
+    "authors": "W. Singhose, W. Seering, N. Singer",
+    "year": 1994,
+    "date": "1994-06-01",
+    "venue": "Journal of Mechanical Design, 116(2), 656-659",
+    "abstract": "This paper describes a method for limiting vibration in flexible systems by shaping the input to the system. Unlike most previous input shaping strategies, this method does not require a precise system model or lengthy numerical computation; only estimates of the system natural frequency and damping ratio are required. The effectiveness of this method when there are errors in the system model is explored and quantified. Next, an algorithm is presented, which, given an upper bound on acceptable r",
+    "url": "https://doi.org/10.1115/1.2919428",
+    "doi": "10.1115/1.2919428",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多轴同步与振动抑制",
+    "collections": [
+      "多轴同步与振动抑制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-singhose-command-shaping-review-2009",
+    "title": "Command shaping for flexible systems: A review of the first 50 years",
+    "authors": "W. Singhose",
+    "year": 2009,
+    "date": "2009-10-20",
+    "venue": "International Journal of Precision Engineering and Manufacturing, 10(4), 153-168",
+    "abstract": "",
+    "url": "https://doi.org/10.1007/s12541-009-0084-2",
+    "doi": "10.1007/s12541-009-0084-2",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多轴同步与振动抑制",
+    "collections": [
+      "多轴同步与振动抑制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-hogan-impedance-control-1985",
+    "title": "Impedance Control: An Approach to Manipulation: Part I—Theory",
+    "authors": "N. Hogan",
+    "year": 1985,
+    "date": "1985-03-01",
+    "venue": "Journal of Dynamic Systems, Measurement, and Control, 107(1), 1-7",
+    "abstract": "",
+    "url": "https://doi.org/10.1115/1.3140702",
+    "doi": "10.1115/1.3140702",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "机械臂控制",
+    "collections": [
+      "机械臂控制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-colgate-hogan-passivity-1988",
+    "title": "Robust control of dynamically interacting systems",
+    "authors": "J. Colgate, N. Hogan",
+    "year": 1988,
+    "date": "1988-07-01",
+    "venue": "International Journal of Control, 48(1), 65-88",
+    "abstract": "",
+    "url": "https://doi.org/10.1080/00207178808906161",
+    "doi": "10.1080/00207178808906161",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "机械臂控制",
+    "collections": [
+      "机械臂控制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-ferraguti-energy-tank-2013",
+    "title": "A tank-based approach to impedance control with variable stiffness",
+    "authors": "F. Ferraguti, C. Secchi, C. Fantuzzi",
+    "year": 2013,
+    "date": "2013-05-06",
+    "venue": "IEEE International Conference on Robotics and Automation (ICRA), 4948-4953",
+    "abstract": "In this paper, we present a new impedance control strategy that allows to reproduce a time-varying stiffness. By properly controlling the energy exchanged during the action, we guarantee the system passivity for any choice of the stiffness matrix, especially in case of time-varying stiffness, and therefore a stable behavior of the robot both in free motion and in interaction with an environment.",
+    "url": "https://doi.org/10.1109/ICRA.2013.6631284",
+    "doi": "10.1109/ICRA.2013.6631284",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "机械臂控制",
+    "collections": [
+      "机械臂控制",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-diehl-rti-nmpc-2002",
+    "title": "Real-time optimization and nonlinear model predictive control of processes governed by differential-algebraic equations",
+    "authors": "M. Diehl, H. Bock, J. Schlöder, R. Findeisen, Z. Nagy, F. Allgöwer",
+    "year": 2000,
+    "date": "2000-06-01",
+    "venue": "Journal of Process Control, 12(4), 577-585",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/S0959-1524(01)00023-3",
+    "doi": "10.1016/S0959-1524(01)00023-3",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "最优控制与MPC",
+    "collections": [
+      "最优控制与MPC",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-stellato-osqp-2020",
+    "title": "OSQP: an operator splitting solver for quadratic programs",
+    "authors": "Bartolomeo Stellato, Goran Banjac, Paul Goulart, Alberto Bemporad, Stephen Boyd",
+    "year": 2020,
+    "date": "2020-12-01",
+    "venue": "Mathematical Programming Computation, 12(4), 637-672",
+    "abstract": "We present a general-purpose solver for convex quadratic programs based on the alternating direction method of multipliers, employing a novel operator splitting technique that requires the solution of a quasi-definite linear system with the same coefficient matrix at almost every iteration. Our algorithm is very robust, placing no requirements on the problem data such as positive definiteness of the objective function or linear independence of the constraint functions. It can be configured to be",
+    "url": "https://doi.org/10.1007/s12532-020-00179-2",
+    "doi": "10.1007/s12532-020-00179-2",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "最优控制与MPC",
+    "collections": [
+      "最优控制与MPC",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-frison-hpipm-2020",
+    "title": "HPIPM: a high-performance quadratic programming framework for model predictive control",
+    "authors": "Gianluca Frison, Moritz Diehl",
+    "year": 2020,
+    "date": "2020-03-05",
+    "venue": "IFAC-PapersOnLine, 53(2), 6563-6569 (arXiv:2003.02547)",
+    "abstract": "This paper introduces HPIPM, a high-performance framework for quadratic programming (QP), designed to provide building blocks to efficiently and reliably solve model predictive control problems. HPIPM currently supports three QP types, and provides interior point method (IPM) solvers as well (partial) condensing routines. In particular, the IPM for optimal control QPs is intended to supersede the HPMPC solver, and it largely improves robustness while keeping the focus on speed. Numerical experim",
+    "url": "https://doi.org/10.48550/arXiv.2003.02547",
+    "doi": "10.48550/arXiv.2003.02547",
+    "arxivId": "2003.02547",
+    "type": "journalArticle",
+    "category": "最优控制与MPC",
+    "collections": [
+      "最优控制与MPC",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-khatib-potential-field-1986",
+    "title": "Real-Time Obstacle Avoidance for Manipulators and Mobile Robots",
+    "authors": "O. Khatib",
+    "year": 1985,
+    "date": "1985-03-25",
+    "venue": "The International Journal of Robotics Research, 5(1), 90-98",
+    "abstract": "",
+    "url": "https://doi.org/10.1177/027836498600500106",
+    "doi": "10.1177/027836498600500106",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "碰撞检测",
+    "collections": [
+      "碰撞检测",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-ames-cbf-ecc-2019",
+    "title": "Control Barrier Functions: Theory and Applications",
+    "authors": "A. Ames, Samuel D. Coogan, M. Egerstedt, Gennaro Notomista, Koushil Sreenath, P. Tabuada",
+    "year": 2019,
+    "date": "2019-03-27",
+    "venue": "European Control Conference (ECC), 3420-3431",
+    "abstract": "This paper provides an introduction and overview of recent work on control barrier functions and their use to verify and enforce safety properties in the context of (optimization based) safety-critical controllers. We survey the main technical results and discuss applications to several domains including robotic systems.",
+    "url": "https://doi.org/10.23919/ECC.2019.8796030",
+    "doi": "10.23919/ECC.2019.8796030",
+    "arxivId": "1903.11199",
+    "type": "conferencePaper",
+    "category": "安全控制与故障恢复",
+    "collections": [
+      "安全控制与故障恢复",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-haddadin-collision-survey-2017",
+    "title": "Robot Collisions: A Survey on Detection, Isolation, and Identification",
+    "authors": "S. Haddadin, Alessandro De Luca, A. Albu-Schäffer",
+    "year": 2017,
+    "date": "2017-10-05",
+    "venue": "IEEE Transactions on Robotics, 33(6), 1292-1312",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/TRO.2017.2723903",
+    "doi": "10.1109/TRO.2017.2723903",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "安全控制与故障恢复",
+    "collections": [
+      "安全控制与故障恢复",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-piazzi-visioli-minjerk-2000",
+    "title": "Global minimum-jerk trajectory planning of robot manipulators",
+    "authors": "A. Piazzi, A. Visioli",
+    "year": 2000,
+    "date": "2000-01-01",
+    "venue": "IEEE Transactions on Industrial Electronics, 47(1), 140-149",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/41.824136",
+    "doi": "10.1109/41.824136",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "轨迹时间参数化",
+    "collections": [
+      "轨迹时间参数化",
+      "机器人运动控制与可靠执行"
+    ],
+    "retrievedAt": "2026-12-24"
   }
 ]

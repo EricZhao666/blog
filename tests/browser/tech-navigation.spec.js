@@ -100,11 +100,11 @@ function assertModel() {
   const { posts, graph } = loadFixtures();
   const model = TN.buildModel(posts, graph);
 
-  assert.equal(model.core.length, 9, '必须正好组织 R1–R9 九个核心技术系列');
-  assert.deepEqual(model.core.map(series => series.code), ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9']);
+  assert.equal(model.core.length, 10, '必须正好组织 R1–R10 十个核心技术系列');
+  assert.deepEqual(model.core.map(series => series.code), ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10']);
   assert.equal(model.stats.posts, posts.length, '模型文章总数必须等于权威 POSTS');
   assert.equal(model.routes.length, 3, '必须正好三条学习路线');
-  pass('九个核心系列与三条路线，文章总数动态等于 POSTS(' + posts.length + ')');
+  pass('十个核心系列与三条路线，文章总数动态等于 POSTS(' + posts.length + ')');
 
   const knownIds = new Set(posts.map(post => post.id));
   for (const series of model.core) {
@@ -270,7 +270,7 @@ function assertLinkResilience() {
   const withoutR2 = posts.filter(post => post.series !== '机器人视觉与操作系列');
   const noR2 = TN.buildModel(withoutR2, graph);
   const idsNoR2 = new Set(withoutR2.map(post => post.id));
-  assert.equal(noR2.core.length, 8, '移除 R2 后核心系列应为 8 个');
+  assert.equal(noR2.core.length, 9, '移除 R2 后核心系列应为 9 个');
   assert.equal(noR2.bySlug.vision, undefined, '已移除的系列不得仍可路由');
 
   const r1 = noR2.bySlug.embodied;
@@ -373,7 +373,7 @@ async function inspectRoute(page, base, route, viewport) {
   pass('路线 ' + route.code + ' 可访问，阶段/目标/案例/进度完整（' + viewport.width + 'px）');
 }
 
-async function inspectProgressReadOnly(browser, base) {
+async function inspectProgressReadOnly(browser, base, fundamentalsTotal) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
   const page = await context.newPage();
   const articleId = 'robot-lie-groups-se3-kinematics';
@@ -422,7 +422,7 @@ async function inspectProgressReadOnly(browser, base) {
     const text = document.querySelector('[data-tn-route-progress="fundamentals"] .tn-progress-text');
     return text && text.textContent.includes('已读');
   });
-  assert.ok(/已读 1 \/ 12/.test(await page.locator('[data-tn-route-progress="fundamentals"] .tn-progress-text').innerText()),
+  assert.ok(new RegExp('已读 1 / ' + fundamentalsTotal).test(await page.locator('[data-tn-route-progress="fundamentals"] .tn-progress-text').innerText()),
     '路线进度应复用同一条已读记录');
   const after = await page.evaluate(async () => {
     await Knowledge.flushProgress();
@@ -469,11 +469,11 @@ async function main() {
       }
       await page.locator('.tn-page[data-tn-view="hub"]').waitFor();
       assert.equal(await page.evaluate(() => location.hash), '#/tech', '从首页一键进入技术导航');
-      assert.equal(await page.locator('[data-tn-series]').count(), 9, '技术导航必须展示九个核心系列');
+      assert.equal(await page.locator('[data-tn-series]').count(), 10, '技术导航必须展示十个核心系列');
       assert.equal(await page.locator('.nav-link[data-route="/tech"].active').count(), 1, '技术导航导航项必须高亮');
-      assert.ok((await page.locator('.tn-summary').innerText()).includes('9 个核心技术系列'), '概览必须动态显示系列数');
+      assert.ok((await page.locator('.tn-summary').innerText()).includes('10 个核心技术系列'), '概览必须动态显示系列数');
       await assertNoOverflow(page, '技术导航首页 ' + viewport.width + 'px');
-      pass('首页一键进入技术导航，九系列齐全（' + viewport.width + 'px）');
+      pass('首页一键进入技术导航，十系列齐全（' + viewport.width + 'px）');
 
       for (const series of model.core) await inspectSeries(page, base, series, viewport);
 
@@ -499,7 +499,7 @@ async function main() {
       await context.close();
     }
 
-    await inspectProgressReadOnly(browser, base);
+    await inspectProgressReadOnly(browser, base, model.routeBySlug.fundamentals.articleCount);
 
     // 既有契约轻量冒烟（完整矩阵由对应专项套件覆盖）
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });

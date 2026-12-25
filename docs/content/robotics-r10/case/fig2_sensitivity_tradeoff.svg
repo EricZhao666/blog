@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="28" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">多工况敏感性对比：残余振动幅值（左，mm）与 0.20mm 整定时间（右，s）</text>
+<rect x="56" y="64" width="390" height="260" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="251.0" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">残余振动幅值 (mm)</text>
+<rect x="65.1" y="272.0" width="11.7" height="52.0" fill="#dc2626"/>
+<rect x="78.8" y="321.6" width="11.7" height="2.4" fill="#d97706"/>
+<rect x="92.5" y="312.5" width="11.7" height="11.5" fill="#2563eb"/>
+<rect x="106.2" y="317.7" width="11.7" height="6.3" fill="#059669"/>
+<text x="88.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S1 标称</text>
+<rect x="130.1" y="252.4" width="11.7" height="71.6" fill="#dc2626"/>
+<rect x="143.8" y="320.1" width="11.7" height="3.9" fill="#d97706"/>
+<rect x="157.5" y="304.0" width="11.7" height="20.0" fill="#2563eb"/>
+<rect x="171.2" y="314.2" width="11.7" height="9.8" fill="#059669"/>
+<text x="153.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S2 频率-15%</text>
+<rect x="195.1" y="284.6" width="11.7" height="39.4" fill="#dc2626"/>
+<rect x="208.8" y="322.3" width="11.7" height="1.7" fill="#d97706"/>
+<rect x="222.5" y="316.6" width="11.7" height="7.4" fill="#2563eb"/>
+<rect x="236.2" y="319.4" width="11.7" height="4.6" fill="#059669"/>
+<text x="218.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S3 频率+15%</text>
+<rect x="260.1" y="200.0" width="11.7" height="124.0" fill="#dc2626"/>
+<rect x="273.8" y="315.2" width="11.7" height="8.8" fill="#d97706"/>
+<rect x="287.5" y="258.6" width="11.7" height="65.4" fill="#2563eb"/>
+<rect x="301.2" y="313.8" width="11.7" height="10.2" fill="#059669"/>
+<text x="283.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S4 负载+35%</text>
+<rect x="325.1" y="240.4" width="11.7" height="83.6" fill="#dc2626"/>
+<rect x="338.8" y="321.6" width="11.7" height="2.4" fill="#d97706"/>
+<rect x="352.5" y="289.8" width="11.7" height="34.2" fill="#2563eb"/>
+<rect x="366.2" y="311.3" width="11.7" height="12.7" fill="#059669"/>
+<text x="348.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S5 饱和受限</text>
+<rect x="390.1" y="270.3" width="11.7" height="53.7" fill="#dc2626"/>
+<rect x="403.8" y="314.8" width="11.7" height="9.2" fill="#d97706"/>
+<rect x="417.5" y="311.9" width="11.7" height="12.1" fill="#2563eb"/>
+<rect x="431.2" y="317.3" width="11.7" height="6.7" fill="#059669"/>
+<text x="413.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S6 短行程</text>
+<text x="50" y="328.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">0.0</text>
+<text x="50" y="263.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">1.2</text>
+<text x="50" y="198.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">2.5</text>
+<text x="50" y="133.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">3.8</text>
+<text x="50" y="68.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">5.0</text>
+<rect x="506" y="64" width="390" height="260" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="701.0" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">0.20mm 整定时间 (s)</text>
+<rect x="515.1" y="173.1" width="11.7" height="150.9" fill="#dc2626"/>
+<rect x="528.8" y="123.9" width="11.7" height="200.1" fill="#d97706"/>
+<rect x="542.5" y="168.1" width="11.7" height="155.9" fill="#2563eb"/>
+<rect x="556.2" y="169.2" width="11.7" height="154.8" fill="#059669"/>
+<text x="538.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S1 标称</text>
+<rect x="580.1" y="168.4" width="11.7" height="155.6" fill="#dc2626"/>
+<rect x="593.8" y="124.4" width="11.7" height="199.6" fill="#d97706"/>
+<rect x="607.5" y="163.9" width="11.7" height="160.1" fill="#2563eb"/>
+<rect x="621.2" y="170.1" width="11.7" height="153.9" fill="#059669"/>
+<text x="603.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S2 频率-15%</text>
+<rect x="645.1" y="180.8" width="11.7" height="143.2" fill="#dc2626"/>
+<rect x="658.8" y="123.6" width="11.7" height="200.4" fill="#d97706"/>
+<rect x="672.5" y="176.0" width="11.7" height="148.0" fill="#2563eb"/>
+<rect x="686.2" y="168.6" width="11.7" height="155.4" fill="#059669"/>
+<text x="668.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S3 频率+15%</text>
+<rect x="710.1" y="160.1" width="11.7" height="163.9" fill="#dc2626"/>
+<rect x="723.8" y="116.7" width="11.7" height="207.3" fill="#d97706"/>
+<rect x="737.5" y="155.9" width="11.7" height="168.1" fill="#2563eb"/>
+<rect x="751.2" y="162.3" width="11.7" height="161.7" fill="#059669"/>
+<text x="733.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S4 负载+35%</text>
+<rect x="775.1" y="88.9" width="11.7" height="235.1" fill="#dc2626"/>
+<rect x="788.8" y="123.9" width="11.7" height="200.1" fill="#d97706"/>
+<rect x="802.5" y="80.5" width="11.7" height="243.5" fill="#2563eb"/>
+<rect x="816.2" y="66.5" width="11.7" height="257.5" fill="#059669"/>
+<text x="798.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S5 饱和受限</text>
+<rect x="840.1" y="266.1" width="11.7" height="57.9" fill="#dc2626"/>
+<rect x="853.8" y="259.8" width="11.7" height="64.2" fill="#d97706"/>
+<rect x="867.5" y="261.1" width="11.7" height="62.9" fill="#2563eb"/>
+<rect x="881.2" y="263.3" width="11.7" height="60.7" fill="#059669"/>
+<text x="863.5" y="342" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#475569">S6 短行程</text>
+<text x="500" y="328.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">0.0</text>
+<text x="500" y="263.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">0.6</text>
+<text x="500" y="198.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">1.1</text>
+<text x="500" y="133.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">1.7</text>
+<text x="500" y="68.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#64748b">2.2</text>
+</svg>

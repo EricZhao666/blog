@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。">
+  <title>动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/dynamic-motion-planning-cbf-collision-avoidance.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划 · Eric's Notebook">
+  <meta property="og:description" content="从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/dynamic-motion-planning-cbf-collision-avoidance.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划 · Eric's Notebook">
+  <meta name="twitter:description" content="从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划","description":"从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"zh-CN","keywords":"运动控制, 运动规划, 碰撞规避, CBF, 安全控制","articleSection":"机器人运动控制与可靠执行系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/dynamic-motion-planning-cbf-collision-avoidance.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">动态环境安全运动规划与碰撞规避：控制障碍函数（CBF）与在线重规划</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月24日</span>
+          <span class="meta-item">⏱ 7 分钟阅读</span>
+          <span class="meta-item">📚 机器人运动控制与可靠执行系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">运动控制</a><a class="tag" href="../#/tags/%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92">运动规划</a><a class="tag" href="../#/tags/%E7%A2%B0%E6%92%9E%E8%A7%84%E9%81%BF">碰撞规避</a><a class="tag" href="../#/tags/CBF">CBF</a><a class="tag" href="../#/tags/%E5%AE%89%E5%85%A8%E6%8E%A7%E5%88%B6">安全控制</a></div>
+        </div>
+        <p class="course-notes-summary">从人工势场演进到最小侵入式 CBF-QP 实时安全滤波器与高阶 HOCBF，分析动态障碍补偿、感知延迟膨胀与不可行退避。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>在人机协作装配、移动操作臂（Mobile Manipulator）与动态多机共享工作空间中，障碍物位置不再静止，而是随人员移动、传送带工件或相邻机械臂实时变化。依赖离线一次性全局路径规划（RRT* / CHOMP）已经无法应对百毫秒级突发入侵；而单纯依赖急停（E-Stop）又会造成产线频繁中断。</p>
+<p>工业与机器人前沿的主流工程架构采用<strong>分层在线重规划 + 底层实时安全滤波器（Safety Filter）</strong>：上层以 5–20 Hz 局部重规划躲避动态障碍，底层以 500–1000 Hz 通过人工势场或**控制障碍函数二次规划（CBF-QP）**为任何上层名义控制指令提供可证明的前向不变性安全兜底。</p>
+<h2>1. 从人工势场（APF）到控制障碍函数（CBF）的演进</h2>
+<p><a href="../#/papers?kind=paper&amp;target=pub-khatib-potential-field-1986">Khatib，1986</a> 提出的操作空间**人工势场法（Artificial Potential Field, APF）**奠定了实时反应式避障的基础：目标产生引力，障碍物在影响半径 $\rho_0$ 内产生排斥力：</p>
+<p>$$\mathbf{F}_{\text{rep}}(\mathbf{x}) = \eta \left(\frac{1}{\rho(\mathbf{x})} - \frac{1}{\rho_0}\right)\frac{1}{\rho^2(\mathbf{x})}\nabla \rho(\mathbf{x}), \qquad \rho(\mathbf{x}) \le \rho_0$$</p>
+<p>APF 计算极快、可无缝融入操作空间控制，但在工程中存在两个经典痛点：</p>
+<ol>
+<li>引力与斥力抵消时容易陷入<strong>局部极小点</strong>（如窄通道或对称障碍物前方）；</li>
+<li>排斥力在障碍边界发散且缺乏与执行器限幅耦合的严格安全边界证明。</li>
+</ol>
+<p>为弥补反应式势场缺乏严格安全集保证的短板，<a href="../#/papers?kind=paper&amp;target=pub-ames-cbf-ecc-2019">Ames 等，2019</a> 系统建立了**控制障碍函数（Control Barrier Functions, CBF）**理论框架。</p>
+<h3>控制障碍函数（CBF）的前向不变性条件</h3>
+<p>定义安全集合 $\mathcal{C} = { \mathbf{x} \in \mathbb{R}^n : h(\mathbf{x}) \ge 0 }$，其中 $h(\mathbf{x})$ 为连续可微的距离/安全裕度函数（例如末端或连杆胶囊体到障碍物的有符号距离减去安全半径）。对控制仿射系统 $\dot{\mathbf{x}} = f(\mathbf{x}) + g(\mathbf{x})\mathbf{u}$，若存在扩展 $\mathcal{K}_\infty$ 类函数 $\alpha(\cdot)$（工程中最常用线性衰减 $\alpha(h) = \gamma h, \gamma &gt; 0$），使得每一步控制输入 $\mathbf{u}$ 满足线性不等式：</p>
+<p>$$\dot{h}(\mathbf{x}, \mathbf{u}) = L_f h(\mathbf{x}) + L_g h(\mathbf{x})\mathbf{u} \ge -\gamma,h(\mathbf{x})$$</p>
+<p>则只要初始状态 $\mathbf{x}(0) \in \mathcal{C}$，系统状态在任意时刻都将<strong>严格留在安全集 $\mathcal{C}$ 内</strong>（不会发生碰撞），且越靠近障碍物边界（$h \to 0^+$），允许朝障碍物接近的速度越严格趋近于零！</p>
+<h3>最小侵入式 CBF-QP 安全滤波器</h3>
+<p>给定上层轨迹跟踪、MPC 或遥操作输出的名义控制指令 $\mathbf{u}_{\text{nom}}$，CBF-QP 在每个毫秒周期求解一个极小规模凸二次规划：</p>
+<p>$$\mathbf{u}^* = \arg\min_{\mathbf{u}} ;; \frac{1}{2}|\mathbf{u} - \mathbf{u}<em>{\text{nom}}|<em>2^2 \qquad \text{s.t.} ;; \begin{cases} L_f h_j(\mathbf{x}) + L_g h_j(\mathbf{x})\mathbf{u} \ge -\gamma_j h_j(\mathbf{x}), ;; \forall j=1,\dots,M \ \mathbf{u}</em>{\min} \le \mathbf{u} \le \mathbf{u}</em>{\max} \end{cases}$$</p>
+<p>当机器人远离障碍物时，CBF 约束不激活，$\mathbf{u}^* \equiv \mathbf{u}_{\text{nom}}$（<strong>零侵入</strong>）；当逼近障碍物时，CBF-QP 自动以最小改动幅度将指令投影到安全半空间内，实现丝滑绕障或提前减速。</p>
+<h2>2. 二阶系统的高阶 CBF（HOCBF）与动态障碍补偿</h2>
+<p>对于带加速度/力矩输入的真实机器人（相对阶 $r=2$，即位置距离函数 $h(\mathbf{p})$ 的一阶导数 $\dot{h}$ 中还不显含加速度 $\mathbf{u}$），直接用一阶 CBF 失效，必须采用<strong>指数/高阶 CBF（HOCBF）</strong>，同时考虑当前制动速度：</p>
+<p>$$\ddot{h}(\mathbf{p}, \dot{\mathbf{p}}, \mathbf{u}) + (k_1 + k_2)\dot{h} + k_1 k_2 h \ge 0$$</p>
+<p>对于运动速度为 $\mathbf{v}<em>{\text{obs}}$ 的动态障碍物（例如作业人员伸手进入工位），距离函数显式含时 $h(\mathbf{x}, t)$，只需在不等式左侧补上偏导项 $\frac{\partial h}{\partial t} = -\mathbf{n}^T \mathbf{v}</em>{\text{obs}}$（外加人员加速度保守裕度），即可在动态入侵时主动后撤避让。</p>
+<h2>3. 可复现示例：动态障碍物下的 2D 速度控制 CBF-QP 安全滤波器</h2>
+<p>以下纯合成 Python 仿真演示一个 2D 末端在执行直线点位跟踪时，遭遇横穿路径的动态圆盘障碍物：对比无保护名义控制与 CBF-QP 安全滤波器的最小净距与任务完成表现：</p>
+<pre><code class="language-python">import numpy as np
+
+dt = 0.01
+N = 450
+p_goal = np.array([1.2, 0.0])
+r_safe = 0.18  # 障碍物半径 + 机器人包络 + 安全裕度 (m)
+v_max = 0.65
+
+def obs_state(t):
+    # 动态障碍物沿 Y 轴横穿 X=0.60 处
+    p_o = np.array([0.60, -0.35 + 0.30 * t])
+    v_o = np.array([0.0, 0.30])
+    return p_o, v_o
+
+def solve_cbf_single(u_nom, a_vec, b_rhs, v_lim):
+    # 单约束闭式投影 + 速度幅值限幅：求 min 0.5||u - u_nom||^2 s.t. a^T u &gt;= b
+    if np.dot(a_vec, u_nom) &gt;= b_rhs:
+        u = u_nom
+    else:
+        denom = max(1e-9, np.dot(a_vec, a_vec))
+        u = u_nom + ((b_rhs - np.dot(a_vec, u_nom)) / denom) * a_vec
+    norm_u = np.linalg.norm(u)
+    return u * (v_lim / norm_u) if norm_u &gt; v_lim else u
+
+def run_sim(use_cbf=True):
+    p = np.array([0.0, 0.0])
+    min_clearance = np.inf
+    for k in range(N):
+        t = k * dt
+        p_o, v_o = obs_state(t)
+        diff = p - p_o
+        dist = np.linalg.norm(diff)
+        min_clearance = min(min_clearance, dist - r_safe)
+
+        # 名义比例趋近控制器
+        err = p_goal - p
+        u_nom = np.clip(1.6 * err, -v_max, v_max)
+        if use_cbf:
+            h = dist**2 - r_safe**2
+            # dh/dt = 2*(p - p_o)^T (u - v_o) &gt;= -gamma * h
+            a_vec = 2.0 * diff
+            b_rhs = 2.0 * np.dot(diff, v_o) - 3.5 * h
+            u = solve_cbf_single(u_nom, a_vec, b_rhs, v_max)
+        else:
+            u = u_nom
+        p = p + u * dt
+    return min_clearance, np.linalg.norm(p_goal - p)
+
+c0, e0 = run_sim(False)
+c1, e1 = run_sim(True)
+print(f"No CBF : min_clearance={c0*1000:+.1f} mm (collision={c0&lt;0}), goal_err={e0*1000:.2f} mm")
+print(f"WithCBF: min_clearance={c1*1000:+.1f} mm (collision={c1&lt;0}), goal_err={e1*1000:.2f} mm")
+</code></pre>
+<h2>4. 局限性与失效条件</h2>
+<ol>
+<li><strong>多障碍物与执行器饱和导致的不可行（Infeasibility）</strong>：当机器人在狭窄通道中被多个障碍物夹击且电机加速度受限时，CBF 约束与 $\mathbf{u} \in [\mathbf{u}<em>{\min}, \mathbf{u}</em>{\max}]$ 的交集可能为空！工程上必须给 CBF 准备安全停机备份策略（Backup Controller）并在外层由局部重规划绕开死胡同。</li>
+<li><strong>感知噪声与遮挡边界</strong>：CBF 保证的是“关于估计障碍位置 $\hat{\mathbf{p}}<em>{\text{obs}}$ 的安全”。若深度相机/激光雷达存在测距延迟或遮挡盲区，必须按最大延迟 $\tau</em>{\text{sens}}$ 与最大相对速度膨胀安全半径 $r_{\text{safe}} \leftarrow r_{\text{geom}} + v_{\text{rel,max}}\tau_{\text{sens}}$。</li>
+<li><strong>死锁（Deadlock）问题</strong>：纯局部 CBF-QP 遇到对称迎面障碍物可能停在零速平衡点，需要叠加切向微偏置或交由上层局部重规划打破对称性。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-khatib-potential-field-1986">Khatib，1986：机械臂与移动机器人的实时人工势场避障</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ames-cbf-ecc-2019">Ames 等，2019：控制障碍函数（CBF）理论与工程应用综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/robot-execution-monitoring-collision-fault-recovery.html" class="wikilink" data-wikilink="post:robot-execution-monitoring-collision-fault-recovery">机器人执行监控、碰撞检测与安全故障恢复：广义动量残差与受控停机</a></li>
+<li><a href="../posts/robot-collision-detection-realtime-planning.html" class="wikilink" data-wikilink="post:robot-collision-detection-realtime-planning">碰撞检测与实时运动规划基础</a></li>
+<li><a href="../posts/realtime-mpc-motion-control-solvers.html" class="wikilink" data-wikilink="post:realtime-mpc-motion-control-solvers">面向高频运动控制的实时 MPC：约束松弛、热启动与确定性求解</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <span class="post-nav-item post-nav-empty"></span>
+      <a class="post-nav-item post-nav-next" href="industrial-servo-cascade-zpetc-dob.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业伺服级联三环整定、零相位误差跟踪与扰动观测器</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/dynamic-motion-planning-cbf-collision-avoidance">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

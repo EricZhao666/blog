@@ -577,7 +577,7 @@ function resumeTargetMatches(res, progress) {
       d2.link && d2.link.href === '#/post/robot-lie-groups-se3-kinematics' &&
       d2.link.text.indexOf('继续学习：') === 0, JSON.stringify(d2.link));
     check('B2.2 路线进度显示已读/在读/已有进度/学习中语义',
-      d2.progress === '已读 1 / 12 · 在读 1（40%） · 学习中' && d2.progressState === 'ready', d2.progress);
+      d2.progress === '已读 1 / 24 · 在读 1（40%） · 学习中' && d2.progressState === 'ready', d2.progress);
     check('B2.3 阶段进度显示已读/在读/总数/状态与当前阶段',
       d2.stages[0].text.indexOf('已读 0 / 2') !== -1 && d2.stages[0].text.indexOf('在读 1（40%）') !== -1 &&
       d2.stages[0].text.indexOf('学习中') !== -1 && d2.stages[0].text.indexOf('当前阶段') !== -1 &&
@@ -620,10 +620,10 @@ function resumeTargetMatches(res, progress) {
     await s3.page.evaluate(async () => {
       await Knowledge.setReadState('post', 'robot-lie-groups-se3-kinematics', 'done', 0.5);
     });
-    const t3b = await waitProgressText(s3.page, 'fundamentals', '已读 2 / 12');
+    const t3b = await waitProgressText(s3.page, 'fundamentals', '已读 2 / 24');
     d3 = await readRouteDetail(s3.page, 'fundamentals');
     check('B3.2 已完成（即使保留旧 progress=0.5）会跳过，不生成续读入口',
-      t3b.indexOf('已读 2 / 12') !== -1 &&
+      t3b.indexOf('已读 2 / 24') !== -1 &&
       d3.link && d3.link.href === '#/post/robot-inverse-kinematics-jacobian-singularity' &&
       !d3.link.resume && d3.stages[0].text.indexOf('已读 1 / 2') !== -1 &&
       d3.stages[0].text.indexOf('学习中') !== -1,
@@ -706,7 +706,7 @@ function resumeTargetMatches(res, progress) {
     const cA = cardsDone.find(c => c.slug === 'fundamentals');
     check('B3.7 全部核心文章已读后路线卡片显示已完成且无虚假下一篇',
       cA.slotState === 'complete' && cA.link === null && cA.resumeCount === 0 &&
-      /路线核心阅读已完成/.test(cA.slotText) && /已读 12 \/ 12/.test(cA.progress) &&
+      /路线核心阅读已完成/.test(cA.slotText) && /已读 24 \/ 24/.test(cA.progress) &&
       cA.slotText.indexOf('/#/post/') === -1 &&
       cardsDone.filter(c => c.slug !== 'fundamentals').every(c => c.link && c.link.href.indexOf('#/post/') === 0),
       JSON.stringify({ slot: cA.slotText, progress: cA.progress }));
@@ -808,19 +808,19 @@ function resumeTargetMatches(res, progress) {
       await Knowledge.recordView('post', id, { title: id });
       await Knowledge.setReadState('post', id, 'done', 1);
     }, introId);
-    let t7 = await waitProgressText(s7.page, 'fundamentals', '已读 1 / 12');
+    let t7 = await waitProgressText(s7.page, 'fundamentals', '已读 1 / 24');
     let d7 = await readRouteDetail(s7.page, 'fundamentals');
     check('C3.1 人工标记已读后技术导航进度实时同步',
-      t7.indexOf('已读 1 / 12') !== -1 && t7.indexOf('学习中') !== -1 &&
+      t7.indexOf('已读 1 / 24') !== -1 && t7.indexOf('学习中') !== -1 &&
       d7.link && d7.link.href === '#/post/robot-lie-groups-se3-kinematics' &&
       d7.link.text.indexOf('继续学习：') === 0 && !d7.link.resume,
       JSON.stringify({ t7, link: d7.link }));
 
     await s7.page.evaluate(async id => { await Knowledge.setReadState('post', id, 'none', 0); }, introId);
-    t7 = await waitProgressText(s7.page, 'fundamentals', '已读 0 / 12');
+    t7 = await waitProgressText(s7.page, 'fundamentals', '已读 0 / 24');
     d7 = await readRouteDetail(s7.page, 'fundamentals');
     check('C3.2 人工标记未读后进度回退为未开始且下一篇回到最早核心内容',
-      t7.indexOf('已读 0 / 12') !== -1 && t7.indexOf('未开始') !== -1 &&
+      t7.indexOf('已读 0 / 24') !== -1 && t7.indexOf('未开始') !== -1 &&
       d7.link && d7.link.href === '#/post/robot-motion-planning-control-panorama' &&
       d7.link.text.indexOf('开始学习：') === 0, JSON.stringify({ t7, link: d7.link }));
 
@@ -829,11 +829,11 @@ function resumeTargetMatches(res, progress) {
       await Knowledge.setReadState('post', introId, 'done', 1);
       await Knowledge.setReadState('post', secondId, 'done', 1);
     }, { introId, secondId: 'robot-lie-groups-se3-kinematics' });
-    await waitProgressText(s7.page, 'fundamentals', '已读 2 / 12');
+    await waitProgressText(s7.page, 'fundamentals', '已读 2 / 24');
     await s7.page.evaluate(id => Knowledge.remove('post:' + id), introId);
-    t7 = await waitProgressText(s7.page, 'fundamentals', '已读 1 / 12');
+    t7 = await waitProgressText(s7.page, 'fundamentals', '已读 1 / 24');
     check('C3.3 删除个人记录后进度同步更新',
-      t7.indexOf('已读 1 / 12') !== -1 && t7.indexOf('学习中') !== -1, t7);
+      t7.indexOf('已读 1 / 24') !== -1 && t7.indexOf('学习中') !== -1, t7);
 
     const imp = await s7.page.evaluate(async () => {
       const id = 'robot-inverse-kinematics-jacobian-singularity';
@@ -853,10 +853,10 @@ function resumeTargetMatches(res, progress) {
       const r = await Knowledge.applyImport(v.payload, { mode: 'merge', resolve: () => true });
       return { validate: v.ok, apply: r };
     });
-    t7 = await waitProgressText(s7.page, 'fundamentals', '已读 2 / 12');
+    t7 = await waitProgressText(s7.page, 'fundamentals', '已读 2 / 24');
     check('C3.4 导入个人记录后进度实时同步',
       imp.validate === true && imp.apply && imp.apply.ok === true && imp.apply.imported === 1 &&
-      t7.indexOf('已读 2 / 12') !== -1,
+      t7.indexOf('已读 2 / 24') !== -1,
       JSON.stringify({ imp, t7 }));
     await s7.ctx.close();
 
@@ -875,7 +875,7 @@ function resumeTargetMatches(res, progress) {
     try {
       await s8.page.waitForFunction(() => {
         const el = document.querySelector('[data-tn-route-progress="fundamentals"] .tn-progress-text');
-        return el && el.textContent.indexOf('已读 1 / 12') !== -1;
+        return el && el.textContent.indexOf('已读 1 / 24') !== -1;
       }, null, { timeout: 6000 });
       crossSynced = true;
     } catch (e) { crossSynced = false; }
@@ -890,7 +890,7 @@ function resumeTargetMatches(res, progress) {
     await openTechRoute(s8.page, 'fundamentals');
     const t8 = await s8.page.evaluate(() => document.querySelector('[data-tn-route-progress="fundamentals"] .tn-progress-text').textContent);
     check('C3.6 离开页面后重新进入路线读取最新个人状态',
-      t8.indexOf('已读 2 / 12') !== -1 && t8.indexOf('学习中') !== -1, t8);
+      t8.indexOf('已读 2 / 24') !== -1 && t8.indexOf('学习中') !== -1, t8);
     await tabB.close();
     await s8.ctx.close();
 
@@ -917,7 +917,7 @@ function resumeTargetMatches(res, progress) {
       return { n, text };
     });
     check('C4.1 异步结果乱序时旧快照结果不覆盖新状态',
-      race1.n >= 2 && race1.text.indexOf('已读 2 / 12') !== -1, JSON.stringify(race1));
+      race1.n >= 2 && race1.text.indexOf('已读 2 / 24') !== -1, JSON.stringify(race1));
 
     const race2 = await s9.page.evaluate(async () => {
       const orig = Knowledge.snapshot;
@@ -1012,7 +1012,7 @@ function resumeTargetMatches(res, progress) {
     // 数据库读取失败（snapshot reject）：保留记录，不自动清除
     await openTechRoute(s10.page, 'fundamentals');
     await seedProgress(s10.page, introId, 'done', 1);
-    await waitProgressText(s10.page, 'fundamentals', '已读 1 / 12');
+    await waitProgressText(s10.page, 'fundamentals', '已读 1 / 24');
     const failRes = await s10.page.evaluate(async () => {
       const orig = Knowledge.snapshot;
       Knowledge.snapshot = () => Promise.reject(new Error('injected db failure'));
@@ -1040,7 +1040,7 @@ function resumeTargetMatches(res, progress) {
       failRes.state === 'unavailable' && failRes.text.indexOf('暂不可用') !== -1 &&
       failRes.slotState === 'unavailable' && failRes.slotLinks === 0 &&
       failRes.rowsAfter.some(r => r.refId === introId && r.readState === 'done') &&
-      failRes.textAfter.indexOf('已读 1 / 12') !== -1,
+      failRes.textAfter.indexOf('已读 1 / 24') !== -1,
       JSON.stringify({ s: failRes.state, t: failRes.text, after: failRes.textAfter }));
     await s10.ctx.close();
 
@@ -1282,7 +1282,7 @@ function resumeTargetMatches(res, progress) {
 
     const swText = read('sw.js');
     check('D4.3 SW 版本递增并预热学习进度模块',
-      /const CACHE_VERSION = '2026-12-23-1'/.test(swText) && swText.indexOf("'./js/learning-progress.js'") !== -1);
+      /const CACHE_VERSION = '2026-12-24-1'/.test(swText) && swText.indexOf("'./js/learning-progress.js'") !== -1);
     check('D4.4 按需加载与客户端交互全程无未捕获异常',
       s17.errors.length === 0, s17.errors.join(';'));
     await s17.ctx.close();
@@ -1316,7 +1316,7 @@ function resumeTargetMatches(res, progress) {
           const slot = document.querySelector('[data-tn-route-continue]');
           const prog = document.querySelector('[data-tn-route-progress] .tn-progress-text');
           return slot && slot.getAttribute('data-tn-continue-state') === 'ready' &&
-            prog && prog.textContent.indexOf('已读 1 / 12') !== -1;
+            prog && prog.textContent.indexOf('已读 1 / 24') !== -1;
         }, null, { timeout: 15000 });
         offlineOk = true;
       } catch (e) { offlineOk = false; }
@@ -1328,7 +1328,7 @@ function resumeTargetMatches(res, progress) {
       }));
       await sOff.ctx.setOffline(false);
       check('D5.1 离线重载后路线进度仍从本地快照只读显示',
-        warmed && offlineOk && offState.state === 'ready' && offState.text.indexOf('已读 1 / 12') !== -1,
+        warmed && offlineOk && offState.state === 'ready' && offState.text.indexOf('已读 1 / 24') !== -1,
         JSON.stringify({ warmed, offlineOk, offState }));
       check('D5.2 离线路线页无运行时异常', sOff.errors.length === 0, sOff.errors.join(';'));
     } finally {

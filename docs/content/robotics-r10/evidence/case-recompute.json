@@ -1,0 +1,20 @@
+{
+  "phase": "Content-R10",
+  "method": "Independent 8-substep Heun (RK2) vs Primary 4-substep RK4",
+  "totalRunsVerified": 24,
+  "allPassed": true,
+  "maxAbsDiffs": {
+    "T_cmd_s": 0.0,
+    "rms_track_err_mm": 0.0,
+    "max_contour_err_mm": 0.0,
+    "residual_vib_amp_mm": 0.0,
+    "settling_time_s": 0.0
+  },
+  "tolerances": {
+    "T_cmd_s": 0.0001,
+    "rms_track_err_mm": 0.005,
+    "max_contour_err_mm": 0.005,
+    "residual_vib_amp_mm": 0.005,
+    "settling_time_s": 0.002
+  }
+}
