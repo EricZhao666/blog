@@ -105,8 +105,8 @@ function postId() {
     }
     check('S1 全站静态 HTML 均部署同一严格 CSP meta（' + htmlFiles.length + ' 页）',
       htmlBad.length === 0, htmlBad.slice(0, 8).join(' | '));
-    check('S1 静态文章页 126 篇、静态笔记页 14 篇（含索引 15 页）均已纳入扫描',
-      postFiles.length === 138 && noteFiles.length === 15 && noteFiles.filter(f => f !== 'index.html').length === 14,
+    check('S1 静态文章页 150 篇、静态笔记页 14 篇（含索引 15 页）均已纳入扫描',
+      postFiles.length === 150 && noteFiles.length === 15 && noteFiles.filter(f => f !== 'index.html').length === 14,
       'posts=' + postFiles.length + ' notes=' + noteFiles.filter(f => f !== 'index.html').length);
 
     check('S2 正式 CSP 含全部原则指令且无 unsafe-eval / unsafe-inline',

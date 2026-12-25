@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="冲压机润滑诊断四类方法对比">
+<rect width="100%" height="100%" fill="#0f172a" rx="10"/>
+<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">冲压机润滑系统多变量时序诊断（1 Hz 合成仿真）：四类方法对照</text>
+<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：正常工况平均误报率 FAR (S1–S3, 越低越好) ｜ 右：典型故障平均检测延迟 (S4–S7, 秒, 越低越好)</text>
+<text x="24" y="100" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M1 固定阈值</text>
+<rect x="148" y="85" width="110.6" height="22" fill="#ef4444" rx="4"/>
+<text x="264.6" y="100" fill="#cbd5e1" font-size="11" font-family="monospace">13.17%</text>
+<text x="24" y="152" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M2 PCA-SPC</text>
+<rect x="148" y="137" width="4.0" height="22" fill="#f59e0b" rx="4"/>
+<text x="158.0" y="152" fill="#cbd5e1" font-size="11" font-family="monospace">0.00%</text>
+<text x="24" y="204" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M3 工况残差</text>
+<rect x="148" y="189" width="138.1" height="22" fill="#3b82f6" rx="4"/>
+<text x="292.1" y="204" fill="#cbd5e1" font-size="11" font-family="monospace">16.44%</text>
+<text x="24" y="256" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M4 多变量物理诊断</text>
+<rect x="148" y="241" width="4.0" height="22" fill="#10b981" rx="4"/>
+<text x="158.0" y="256" fill="#cbd5e1" font-size="11" font-family="monospace">0.00%</text>
+<text x="410" y="100" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M1 固定阈值</text>
+<rect x="534" y="85" width="147.6" height="22" fill="#ef4444" rx="4"/>
+<text x="687.6" y="100" fill="#cbd5e1" font-size="11" font-family="monospace">84.3s</text>
+<text x="410" y="152" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M2 PCA-SPC</text>
+<rect x="534" y="137" width="168.4" height="22" fill="#f59e0b" rx="4"/>
+<text x="708.4" y="152" fill="#cbd5e1" font-size="11" font-family="monospace">96.2s</text>
+<text x="410" y="204" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M3 工况残差</text>
+<rect x="534" y="189" width="37.9" height="22" fill="#3b82f6" rx="4"/>
+<text x="577.9" y="204" fill="#cbd5e1" font-size="11" font-family="monospace">21.7s</text>
+<text x="410" y="256" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">M4 多变量物理诊断</text>
+<rect x="534" y="241" width="62.1" height="22" fill="#10b981" rx="4"/>
+<text x="602.1" y="256" fill="#cbd5e1" font-size="11" font-family="monospace">35.5s</text>
+<text x="24" y="302" fill="#64748b" font-size="10" font-family="system-ui,sans-serif">数据来源：docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py (seed=20261225，合成仿真非真实产线实测)</text>
+</svg>

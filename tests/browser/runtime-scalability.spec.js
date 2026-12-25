@@ -139,9 +139,9 @@ function checkProductionIsolation() {
   const feed = fs.readFileSync(path.join(ROOT, 'feed.xml'), 'utf8');
   const postPages = fs.readdirSync(path.join(ROOT, 'posts')).filter(f => f.endsWith('.html'));
   const locs = (sitemap.match(/<loc>/g) || []).length;
-  check('RS1.1 正式内容规模基线不变（126 文章 / 302 论文 / 573 节点 / 126 静态页 / 143 sitemap）',
-    posts.length === 138 && papersPack.PAPERS.length === 332 && cl.nodes.length === 615 &&
-    postPages.length === 138 && locs === 155,
+  check('RS1.1 正式内容规模基线不变（150 文章 / 362 论文 / 657 节点 / 150 静态页 / 167 sitemap）',
+    posts.length === 150 && papersPack.PAPERS.length === 362 && cl.nodes.length === 657 &&
+    postPages.length === 150 && locs === 167,
     JSON.stringify({ posts: posts.length, papers: papersPack.PAPERS.length, nodes: cl.nodes.length, pages: postPages.length, locs }));
 
   const prodBlobs = [dataSrc, papersSrc, fs.readFileSync(path.join(ROOT, 'data/content-links.json'), 'utf8'),
@@ -852,7 +852,7 @@ async function runSwOffline(browser) {
       await p.waitForFunction(() => document.querySelectorAll('#app .article-card').length >= 5, null, { timeout: 20000 });
       offCards = await p.evaluate(() => document.querySelectorAll('#app .article-card').length);
     } catch (e) { offCards = 0; }
-    check('RS10.2 离线重载首页仍渲染正式文章列表', offCards === 138, offCards);
+    check('RS10.2 离线重载首页仍渲染正式文章列表', offCards === 150, offCards);
     await s.ctx.setOffline(false);
     // 离线访问已缓存文章
     await p.evaluate(() => { location.hash = '#/post/robot-grasping-survey'; });

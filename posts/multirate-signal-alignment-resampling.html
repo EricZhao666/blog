@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。">
+  <title>多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/multirate-signal-alignment-resampling.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐 · Eric's Notebook">
+  <meta property="og:description" content="建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/multirate-signal-alignment-resampling.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐 · Eric's Notebook">
+  <meta name="twitter:description" content="建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐","description":"建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 多采样率, 重采样, 信号处理, 抗混叠","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/multirate-signal-alignment-resampling.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月25日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 工业时序数据分析与过程诊断系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%97%B6%E5%BA%8F">工业时序</a><a class="tag" href="../#/tags/%E5%A4%9A%E9%87%87%E6%A0%B7%E7%8E%87">多采样率</a><a class="tag" href="../#/tags/%E9%87%8D%E9%87%87%E6%A0%B7">重采样</a><a class="tag" href="../#/tags/%E4%BF%A1%E5%8F%B7%E5%A4%84%E7%90%86">信号处理</a><a class="tag" href="../#/tags/%E6%8A%97%E6%B7%B7%E5%8F%A0">抗混叠</a></div>
+        </div>
+        <p class="course-notes-summary">建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>工业设备的多源数据天然存在显著的<strong>采样率异构性</strong>：轴承加速度计可能以 $10,\text{kHz}$ 采样，伺服扭矩与编码器以 $1,\text{kHz}$ 采样，液压压力传感器以 $20,\text{Hz}$ 采样，而温度热电偶或 PLC 工艺状态则以 $1,\text{Hz}$ 甚至事件触发方式上报。要将这些信号送入统一的多变量残差模型或过程诊断管线，必须经过严格的多采样率重采样与时间网格对齐。</p>
+<p>如果直接用简单的"每隔 $M$ 点取一个点"做降采样，或对非均匀采样直接做高阶多项式插值，会引入严重的频谱混叠（Aliasing）与龙格振荡。本文结合经典多采样率信号处理理论与工业工程实践，给出可落地的重采样与对齐方法。</p>
+<h2>1. 抽取（Decimation）与抗混叠滤波</h2>
+<p>设原始离散信号 $x[n]$ 的采样率为 $f_s$，需要按整数倍 $M$ 降采样至 $f_s' = f_s / M$。若直接抽取 $y[m] = x[mM]$，其频谱满足：</p>
+<p>$$Y(e^{j\omega}) = \frac{1}{M}\sum_{k=0}^{M-1} X!\left(e^{j(\omega - 2\pi k)/M}\right)$$</p>
+<p>当原始信号在 $|f| &gt; f_s / (2M)$ 频段存在能量（如工业高频机械冲击、变频器开关谐波或电磁噪声）时，这些高频分量会折叠回低频基带，变成无法事后剥离的伪信号。</p>
+<p><a href="../#/papers?kind=paper&amp;target=pub-crochiere-rabiner-multirate-1981">Crochiere 与 Rabiner，1981</a> 在经典多采样率综述中给出了标准两步抽取架构：</p>
+<ol>
+<li><strong>前置抗混叠低通滤波</strong>：使用截止频率 $\omega_c \le \pi / M$（工程上常取 $0.8 \cdot \pi/M$ 以留出过渡带）的线性相位 FIR 滤波器 $h[n]$ 对 $x[n]$ 滤波；</li>
+<li><strong>多相结构（Polyphase）抽取</strong>：将滤波与 $M$ 倍抽取合并，仅在输出采样时刻计算卷积，使计算量下降为原来的 $1/M$。</li>
+</ol>
+<p>对于大倍率降采样（如 $10,\text{kHz} \to 10,\text{Hz}$，$M=1000$），单级 FIR 滤波器阶数会高达数千阶，工程上必须采用<strong>多级级联抽取</strong>（例如 $10 \times 10 \times 10$ 或 CIC + 半带滤波器 + 补偿 FIR），在保证阻带衰减（$\ge 60\text{--}80,\text{dB}$）的同时将群延迟与算力降至最低。</p>
+<h2>2. 插值（Interpolation）与有理倍重采样</h2>
+<p>将低速信号按整数倍 $L$ 升采样至 $L f_s$ 时，先在相邻样本间插入 $L-1$ 个零值，再通过增益为 $L$、截止频率为 $\pi/L$ 的抗镜像低通滤波器平滑。若需要将采样率变换为有理倍数 $L/M$（例如 $48,\text{kHz} \leftrightarrow 44.1,\text{kHz}$ 或 $25,\text{Hz} \to 10,\text{Hz}$），应采用先 $L$ 倍插值、单级低通滤波（截止频率 $\min(\pi/L, \pi/M)$）、再 $M$ 倍抽取的结构。</p>
+<p>需要特别区分<strong>物理连续量</strong>与<strong>离散状态量</strong>的重采样语义：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
+<thead>
+<tr>
+<th>信号类型</th>
+<th>推荐重采样 / 对齐方式</th>
+<th>禁止操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>振动/电流/高频压力（降采样）</td>
+<td>抗混叠 FIR + 抽取，或窗口 RMS/峰值聚合</td>
+<td>直接隔点抽样（严重混叠）</td>
+</tr>
+<tr>
+<td>温度/慢变压力（升采样对齐）</td>
+<td>线性插值或保单调 PCHIP（分段三次埃尔米特）</td>
+<td>高阶多项式/自然样条（易过冲）</td>
+</tr>
+<tr>
+<td>PLC 开关量/工况模式/报警位</td>
+<td>零阶保持（ZOH / <code>ffill</code>，受最大过期时长限制）</td>
+<td>线性插值（产生无意义的 0.5 状态）</td>
+</tr>
+<tr>
+<td>累积量（能耗、流量计脉冲）</td>
+<td>区间差分对齐后再按时间占比分配</td>
+<td>直接点采样丢弃脉冲</td>
+</tr>
+</tbody></table></div>
+<h2>3. 非均匀时间戳与多源网格对齐</h2>
+<p>工业 OPC UA / MQTT 上报的数据往往采用"死区压缩（Report-by-Exception）"，导致时间戳非均匀。对齐到统一分析网格 ${t_k = k\Delta t}$ 时，必须同时处理<strong>时间偏置、缺失上限与因果性</strong>：</p>
+<ul>
+<li><strong>在线实时场景（严格因果）</strong>：在时刻 $t_k$ 只能使用 $t \le t_k$ 的历史样本，不能向未来插值，否则会在离线回测中引入"未来信息泄漏（Look-ahead Leakage）"。</li>
+<li><strong>离线诊断场景（非因果允许）</strong>：可使用双向线性插值或 PCHIP，但当相邻有效点间隔超过最大允许空洞 $\Delta t_{\max}$（如传感器断线 $30,\text{s}$）时，必须显式保留 <code>NaN</code> 掩码，而不能强行拉直线填补。</li>
+</ul>
+<pre><code class="language-python">import numpy as np
+
+def causal_asof_align(grid_t: np.ndarray, src_t: np.ndarray, src_y: np.ndarray, max_age: float) -&gt; np.ndarray:
+    """严格因果的前向最近邻对齐（带最大有效期限制，防止过期值污染）。"""
+    out = np.full(len(grid_t), np.nan, dtype=float)
+    idx = np.searchsorted(src_t, grid_t, side="right") - 1
+    valid = idx &gt;= 0
+    ages = np.where(valid, grid_t - src_t[np.maximum(idx, 0)], np.inf)
+    ok = valid &amp; (ages &lt;= max_age)
+    out[ok] = src_y[idx[ok]]
+    return out
+
+def block_rms_downsample(x: np.ndarray, factor: int) -&gt; np.ndarray:
+    """高频振动信号降采样到低频诊断网格时，保留能量特征而非直接抽点。"""
+    n_blocks = len(x) // factor
+    trimmed = x[: n_blocks * factor].reshape(n_blocks, factor)
+    return np.sqrt(np.mean(trimmed ** 2, axis=1))
+
+# 合成演示：对比 100 Hz 高频正弦直接 10 倍抽样（混叠）与 RMS 能量保留
+t_hi = np.arange(0, 2.0, 0.01)  # 100 Hz
+sig_hi = np.sin(2 * np.pi * 43.0 * t_hi)  # 43 Hz &gt; 10 Hz / 2 = 5 Hz (必然混叠)
+aliased = sig_hi[::10]  # 折叠成伪 3 Hz 慢变信号
+rms_10hz = block_rms_downsample(sig_hi, 10)
+print(f"Direct decimate std={aliased.std():.3f}, RMS envelope mean={rms_10hz.mean():.3f}")
+</code></pre>
+<h2>4. 适用边界与常见错误</h2>
+<ol>
+<li><strong>对高频振动直接低通降采样到 $1,\text{Hz}$</strong>：虽然消除了混叠，但也把原本承载故障信息的 $1\text{--}5,\text{kHz}$ 冲击能量全部滤除。正确做法是在高频侧先提取 RMS、峭度、包络能量等特征，再将特征序列对齐到 $1,\text{Hz}$ 过程网格。</li>
+<li><strong>忽略滤波器群延迟（Group Delay）</strong>：阶数为 $N$ 的对称 FIR 滤波器引入 $N / (2 f_s)$ 的恒定延迟；若不同通道采用了不同阶数的滤波与抽取链，未做群延迟补偿就会在多变量时滞分析中制造虚假的"因果先后"。</li>
+<li><strong>无界前向填充（Unbounded <code>ffill</code>）</strong>：传感器掉线数小时后仍沿用最后一个读数，会导致控制或诊断模型误判工况稳定。<a href="../#/papers?kind=paper&amp;target=pub-khaleghi-multisensor-fusion-2013">Khaleghi 等，2013</a> 指出，多源对齐必须同步传递数据新鲜度与不确定性。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-crochiere-rabiner-multirate-1981">Crochiere 与 Rabiner，1981：数字信号插值与抽取经典综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-khaleghi-multisensor-fusion-2013">Khaleghi 等，2013：多传感器数据融合综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/industrial-timeseries-acquisition-time-sync.html" class="wikilink" data-wikilink="post:industrial-timeseries-acquisition-time-sync">工业时序数据采集架构与时间同步</a></li>
+<li><a href="../posts/industrial-signal-preprocessing-filtering-outliers.html" class="wikilink" data-wikilink="post:industrial-signal-preprocessing-filtering-outliers">工业信号预处理、滤波与异常值识别</a></li>
+<li><a href="../posts/multivariate-timeseries-correlation-lag-analysis.html" class="wikilink" data-wikilink="post:multivariate-timeseries-correlation-lag-analysis">多变量时序相关性与时滞分析</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="motion-trajectory-differentiation-vibration-features.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征</span></a>
+      <a class="post-nav-item post-nav-next" href="multivariate-timeseries-correlation-lag-analysis.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/multirate-signal-alignment-resampling">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

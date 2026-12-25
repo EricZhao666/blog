@@ -1363,6 +1363,126 @@ const POSTS = [
     series: '机器人运动控制与可靠执行系列',
     seriesOrder: 12,
     readingMinutes: 10
+  },
+  {
+    id: 'industrial-timeseries-acquisition-time-sync',
+    title: '工业时序数据采集架构与时间同步：PTP/NTP 时钟对齐、边缘缓冲与断点续传',
+    date: '2026-12-25',
+    tags: ['工业时序', '时间同步', 'PTP', '边缘采集', '工业通信'],
+    excerpt: '解析产线多源采集中的时钟漂移、NTP/PTP 同步误差、边缘环形缓冲与乱序断点续传架构，避免多变量时滞与诊断失真。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 1,
+    readingMinutes: 9
+  },
+  {
+    id: 'multirate-signal-alignment-resampling',
+    title: '多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐',
+    date: '2026-12-25',
+    tags: ['工业时序', '多采样率', '重采样', '信号处理', '抗混叠'],
+    excerpt: '建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 2,
+    readingMinutes: 9
+  },
+  {
+    id: 'industrial-signal-preprocessing-filtering-outliers',
+    title: '工业信号预处理、滤波与异常值识别：零相位 IIR/FIR、Hampel 滤波与去趋势',
+    date: '2026-12-25',
+    tags: ['工业时序', '信号预处理', '异常值识别', '滤波', '数据质量'],
+    excerpt: '对比离线零相位滤波与在线低延迟因果滤波，结合 Hampel 抗野值滤波、缺失值插补与基线去趋势构建稳健预处理流水线。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 3,
+    readingMinutes: 9
+  },
+  {
+    id: 'fft-stft-time-frequency-analysis',
+    title: 'FFT、STFT 与时频域分析：窗函数泄漏、海森堡权衡与同步压缩谱',
+    date: '2026-12-25',
+    tags: ['工业时序', '频谱分析', 'STFT', '时频分析', '信号处理'],
+    excerpt: '剖析工业非平稳信号频谱泄漏、窗函数主旁瓣权衡、STFT 时频分辨率极限与同步压缩变换，并给出工程诊断判据。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 4,
+    readingMinutes: 9
+  },
+  {
+    id: 'motion-trajectory-differentiation-vibration-features',
+    title: '运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征',
+    date: '2026-12-25',
+    tags: ['工业时序', '数值微分', '振动分析', '特征工程', '信号处理'],
+    excerpt: '解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 5,
+    readingMinutes: 10
+  },
+  {
+    id: 'industrial-steady-state-detection-regime-segmentation',
+    title: '工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类',
+    date: '2026-12-25',
+    tags: ['工业时序', '稳态识别', '工况分割', '多工况', '过程监控'],
+    excerpt: '利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 6,
+    readingMinutes: 9
+  },
+  {
+    id: 'changepoint-detection-process-drift-analysis',
+    title: '变化点检测与过程漂移识别：离线 PELT、在线 BOCPD 与渐进漂移解耦',
+    date: '2026-12-25',
+    tags: ['工业时序', '变化点检测', '过程漂移', 'PELT', 'BOCPD'],
+    excerpt: '对比离线 PELT 与在线贝叶斯变化点检测 BOCPD，结合多变量重构贡献度解耦阶跃突变、渐进漂移与工况切换。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 7,
+    readingMinutes: 10
+  },
+  {
+    id: 'multivariate-timeseries-correlation-lag-analysis',
+    title: '多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵',
+    date: '2026-12-25',
+    tags: ['工业时序', '时滞分析', '因果推断', '传递熵', '多变量'],
+    excerpt: '通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 8,
+    readingMinutes: 9
+  },
+  {
+    id: 'industrial-soft-sensing-state-estimation',
+    title: '工业过程软测量与状态估计：偏最小二乘、高斯过程与非线性观测器融合',
+    date: '2026-12-25',
+    tags: ['工业时序', '软测量', '状态估计', 'PLS', 'UKF'],
+    excerpt: '面向难以在线高频测量的工业关键质量与隐含状态，融合 PLS、自适应软测量、贝叶斯推理与无迹卡尔曼滤波实现可信估计。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 9,
+    readingMinutes: 10
+  },
+  {
+    id: 'timeseries-forecasting-predictive-uncertainty',
+    title: '时序预测与预测不确定性：状态空间、分位数回归与共形预测区间校准',
+    date: '2026-12-25',
+    tags: ['工业时序', '时序预测', '不确定性量化', '共形预测', '预测区间'],
+    excerpt: '从 ETS 状态空间与概率预测出发，引入分位数共形回归 CQR 校准工业多步预测区间覆盖率，并明确分布漂移下的失效边界。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 10,
+    readingMinutes: 10
+  },
+  {
+    id: 'industrial-tsdb-realtime-streaming-architecture',
+    title: '工业时序数据库与实时分析架构：Gorilla/TSM 压缩、水位线窗口与乱序处理',
+    date: '2026-12-25',
+    tags: ['工业时序', '时序数据库', '流计算', '系统架构', '实时分析'],
+    excerpt: '剖析 Gorilla 压缩、LSM/TSM 存储引擎、Dataflow 水位线与延迟数据处理机制，构建低延迟可回放的工业实时诊断流水线。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 11,
+    readingMinutes: 10
+  },
+  {
+    id: 'stamping-press-lubrication-multivariate-diagnosis-case',
+    title: '综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）',
+    date: '2026-12-25',
+    tags: ['工业时序', '综合案例', '过程诊断', '多变量', '故障诊断'],
+    excerpt: '基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。',
+    series: '工业时序数据分析与过程诊断系列',
+    seriesOrder: 12,
+    readingMinutes: 12
   }
 ];
 

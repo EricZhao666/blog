@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "seed": 20261225,
+  "checks": {
+    "exact_json_recompute_match": true,
+    "seed_fixed_20261225": true,
+    "synthetic_label_explicit": true,
+    "scenarios_count_8": true,
+    "sampling_rates_3": true,
+    "m4_zero_far_normal_s1_s3": true,
+    "m4_detects_and_isolates_s4_s7": true,
+    "m4_beats_m1_on_s4_s7_delay": true,
+    "s8_honest_counterexample_documented": true,
+    "svg_figures_present": true
+  }
+}

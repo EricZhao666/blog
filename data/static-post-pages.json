@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "gen_post_pages.js",
-  "total": 138,
+  "total": 150,
   "posts": [
     {
       "id": "3d-reconstruction-dust3r-mast3r-vggt",
@@ -174,6 +174,24 @@
       "sourceSha256": "45a0738ebec2c6efa91d99d3fbd8edc8418b317399d57f470fca46d5c8a733af",
       "metaSha256": "ce028bba01c749b9abb4dfb25aaacc2739935598742a3de7d2e9be3890d5a20f",
       "htmlSha256": "ef083146f94494d0d74f49f5a5fed6792fb5d4db6ce5569dd152072662fc03af"
+    },
+    {
+      "id": "changepoint-detection-process-drift-analysis",
+      "rel": "posts/changepoint-detection-process-drift-analysis.html",
+      "title": "变化点检测与过程漂移识别：离线 PELT、在线 BOCPD 与渐进漂移解耦",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "变化点检测",
+        "过程漂移",
+        "PELT",
+        "BOCPD"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/changepoint-detection-process-drift-analysis.md",
+      "sourceSha256": "a6d26eb9d03800690d62d5404f11ad3a92131a6aa057b65d285edea7be0c5d06",
+      "metaSha256": "c12d894d3390894e5ed678ca26ec6ab4ca749db86b84e9e549b76a6383066d3d",
+      "htmlSha256": "57739bc6216fcfbe8c954ff631dcc7dcd292be4a8e143cbc2d6b218cd525ed83"
     },
     {
       "id": "cp-sat-constraint-programming-scheduling",
@@ -349,7 +367,7 @@
       "source": "data/posts/dynamic-motion-planning-cbf-collision-avoidance.md",
       "sourceSha256": "6539836408a9b3478155d57977762c29b082a3d55b5f3fb750942a6fdac25f88",
       "metaSha256": "774e080075d71b048060e91d82893037b4929046f72ba81cc5aa87c8a31e8c07",
-      "htmlSha256": "61892f3ea9e762736053e6bd267724876d58964e8ea1607b147cdc05fa17d98b"
+      "htmlSha256": "935d316c65177ceddd84fb183e8c43b2dc8ff1c41158d95890885b64532386a9"
     },
     {
       "id": "embodied-ai-notes",
@@ -456,6 +474,24 @@
       "sourceSha256": "6f7a37ccd374001fe0ca5e1bf4153ead1fe52a659528add8633ad86a21d908ce",
       "metaSha256": "df17af3580f5fb6336219cf19675f257d974cf9eb8e263499812a0655766fec3",
       "htmlSha256": "71efbe8d258ea81b7925844c83a2b9bdefda44b71bb4001691d25b545e419a35"
+    },
+    {
+      "id": "fft-stft-time-frequency-analysis",
+      "rel": "posts/fft-stft-time-frequency-analysis.html",
+      "title": "FFT、STFT 与时频域分析：窗函数泄漏、海森堡权衡与同步压缩谱",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "频谱分析",
+        "STFT",
+        "时频分析",
+        "信号处理"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/fft-stft-time-frequency-analysis.md",
+      "sourceSha256": "d1158ad63e6179038dc5df8bbeab67defbcfd85c92de0da8432302df176bf8fc",
+      "metaSha256": "81268912cc7fbd33e99c5e139e09db911661d01e41251ffd286c3b5e861c3e36",
+      "htmlSha256": "af9ca5cad4c75354c89175a2b6d90d6daa2dcd146f6c7a1702e11b862d866059"
     },
     {
       "id": "finite-buffer-production-logistics-optimization",
@@ -783,6 +819,60 @@
       "htmlSha256": "56d5381653ba9988b56bbefbee81415a8e2794e3acaf64be68565ff46c08494d"
     },
     {
+      "id": "industrial-signal-preprocessing-filtering-outliers",
+      "rel": "posts/industrial-signal-preprocessing-filtering-outliers.html",
+      "title": "工业信号预处理、滤波与异常值识别：零相位 IIR/FIR、Hampel 滤波与去趋势",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "信号预处理",
+        "异常值识别",
+        "滤波",
+        "数据质量"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/industrial-signal-preprocessing-filtering-outliers.md",
+      "sourceSha256": "e3f09b9cf674a50e64a791257d09d3fb6689d0e8a6563472448a277a0ac4ce0c",
+      "metaSha256": "f2de00b48c9561929725a13387132dc4652f5e7e5b5fcfbf81fce2fb7055a5bb",
+      "htmlSha256": "336159a855bcbde15e08b71df0786f5d99a8bdf6feb7eb91773fcb80829d4362"
+    },
+    {
+      "id": "industrial-soft-sensing-state-estimation",
+      "rel": "posts/industrial-soft-sensing-state-estimation.html",
+      "title": "工业过程软测量与状态估计：偏最小二乘、高斯过程与非线性观测器融合",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "软测量",
+        "状态估计",
+        "PLS",
+        "UKF"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/industrial-soft-sensing-state-estimation.md",
+      "sourceSha256": "a3927f77a83fd04ec4ff462fdb09fb16858322535ae0631ccf55e63f22990362",
+      "metaSha256": "4bf303e773c9069ae6b3c5344a43364f055a641a12b4d04e344f00b51ce7d68f",
+      "htmlSha256": "4bdc72123f753b64c4371078b0681c495b07be2b817cd18546293dce58410b67"
+    },
+    {
+      "id": "industrial-steady-state-detection-regime-segmentation",
+      "rel": "posts/industrial-steady-state-detection-regime-segmentation.html",
+      "title": "工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "稳态识别",
+        "工况分割",
+        "多工况",
+        "过程监控"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/industrial-steady-state-detection-regime-segmentation.md",
+      "sourceSha256": "4836f011ab8357352170dd57e83dda3594eb8f686674acf8a8cd8867256b3ac9",
+      "metaSha256": "8d79be3978530fc7f3fd35f4e28ca9cdee5935bb732c1f6082852e70a823a3ad",
+      "htmlSha256": "8a09d56cc73f8ab4ee87f6875859f47bfbd0a970b5ac22b3a850a84dd483ffd4"
+    },
+    {
       "id": "industrial-time-series-anomaly-detection-unsupervised",
       "rel": "posts/industrial-time-series-anomaly-detection-unsupervised.html",
       "title": "工业时序异常检测与无监督学习：阈值、PCA、隔离森林与自编码器",
@@ -800,6 +890,42 @@
       "sourceSha256": "c02eb5a16a1fcd564c2e325bd56c043a82e669fb072fa125248f149606b60bca",
       "metaSha256": "fb08923a14f63b359ce4f5471f71dc796f18f6e10da6e268857864f29496fc7e",
       "htmlSha256": "d8b632c1962cb7d5e9e0165c6cb4e470eb37f854483e5a6a0bebc02c812d7621"
+    },
+    {
+      "id": "industrial-timeseries-acquisition-time-sync",
+      "rel": "posts/industrial-timeseries-acquisition-time-sync.html",
+      "title": "工业时序数据采集架构与时间同步：PTP/NTP 时钟对齐、边缘缓冲与断点续传",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "时间同步",
+        "PTP",
+        "边缘采集",
+        "工业通信"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/industrial-timeseries-acquisition-time-sync.md",
+      "sourceSha256": "0c6922500d8e1ebe1077025c5d339cdccb850d48fea1889e86cc687082f9aa74",
+      "metaSha256": "6df85b9a17754b0fa1f4a21722b26a880d592eaee74a4780a0696eed088d7bf3",
+      "htmlSha256": "acaca37c9ddc9967e7c3dd29ecd512e41e7c638ef90ca18955708568ce629d3a"
+    },
+    {
+      "id": "industrial-tsdb-realtime-streaming-architecture",
+      "rel": "posts/industrial-tsdb-realtime-streaming-architecture.html",
+      "title": "工业时序数据库与实时分析架构：Gorilla/TSM 压缩、水位线窗口与乱序处理",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "时序数据库",
+        "流计算",
+        "系统架构",
+        "实时分析"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/industrial-tsdb-realtime-streaming-architecture.md",
+      "sourceSha256": "b45bf0b3949458a9539f7ad8179ffe7eb31912c078141f51a0b5ed1c9895b343",
+      "metaSha256": "732996c8c56105123768ebca8b5c96a8060d42ce5e62d65c9d5058303e6cc543",
+      "htmlSha256": "ad564aec89bdb2c1307ccbf19b7bd04cc0b84f64cd11056c224d6a5edbd0c32b"
     },
     {
       "id": "iql-cql-offline-robot-rl",
@@ -963,6 +1089,24 @@
       "htmlSha256": "4847f717690972aa59aac5aa8b215ba94e3ed756c0ec8eaf9bca1526c295c768"
     },
     {
+      "id": "motion-trajectory-differentiation-vibration-features",
+      "rel": "posts/motion-trajectory-differentiation-vibration-features.html",
+      "title": "运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "数值微分",
+        "振动分析",
+        "特征工程",
+        "信号处理"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/motion-trajectory-differentiation-vibration-features.md",
+      "sourceSha256": "7414784159c58b9e02472de87f736cbaf1a76cd840bbe9cd2ef52ad17a491b69",
+      "metaSha256": "f82ce4a6054d06c075f4f438c76a166c85cd4cdd9271ccd9382dd26b1c9abe50",
+      "htmlSha256": "d0fb5fcb13a1f1fc4c180dc0fb6086ec30e892c54637fc669f57ff56abe2d76c"
+    },
+    {
       "id": "moveit2-planning-scene-execution",
       "rel": "posts/moveit2-planning-scene-execution.html",
       "title": "MoveIt 2 运动规划架构、Planning Scene 与轨迹执行",
@@ -1074,6 +1218,24 @@
       "htmlSha256": "6f8f0e1214413ae33cc1fc49015cf24f5776c133648a6506df1074e30be9b858"
     },
     {
+      "id": "multirate-signal-alignment-resampling",
+      "rel": "posts/multirate-signal-alignment-resampling.html",
+      "title": "多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "多采样率",
+        "重采样",
+        "信号处理",
+        "抗混叠"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/multirate-signal-alignment-resampling.md",
+      "sourceSha256": "1361dd8580c9ff4f7a97b036cc43420795206ec3b7367e6de8b5dea57ca61139",
+      "metaSha256": "4a30d92b1fc3eb6111a503b5deda1617ced24afee46d56ff9c1e1b84800abf60",
+      "htmlSha256": "627718e23cc04231c90ff5c98a9a30cd46cd83f62c42059740feae7a67ad76de"
+    },
+    {
       "id": "multivariable-decoupling-rga-control",
       "rel": "posts/multivariable-decoupling-rga-control.html",
       "title": "多变量耦合分析与解耦控制：RGA、配对与工程化折中",
@@ -1092,6 +1254,24 @@
       "sourceSha256": "4b988f1d85762a383343fd0f4ffcb8d5d2b4e4cfc66b28f1c68df263f783adb9",
       "metaSha256": "78a65ce25ce4edbdd6980c5097a277926912a615639d3a56f8cb2a12f79a21c0",
       "htmlSha256": "07d07c17db416fc139fa8a6631e0628abb64242e773d43d0320d4dc956d7f67d"
+    },
+    {
+      "id": "multivariate-timeseries-correlation-lag-analysis",
+      "rel": "posts/multivariate-timeseries-correlation-lag-analysis.html",
+      "title": "多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "时滞分析",
+        "因果推断",
+        "传递熵",
+        "多变量"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/multivariate-timeseries-correlation-lag-analysis.md",
+      "sourceSha256": "dfebc2e62baac64cca9556400a12d70897c237de47e9498a97f6ad46a2bf40ed",
+      "metaSha256": "b626117e7f534def9c70eaa16af917ab4124bf31b0274bbfb7c8377e8ca6aa6f",
+      "htmlSha256": "12a39a1eb8f968622c86108f87a69349e57d9d5f404f28f842e5571aba490154"
     },
     {
       "id": "nav2-behavior-tree-navigation",
@@ -2272,6 +2452,42 @@
       "sourceSha256": "e6169f58e0e6d25948fbb20ce2fb3ee02a19c99fc5948c6af1b222b7e3fda4b4",
       "metaSha256": "106600a6be556df8a17bb03f53d83af4edaa5feb8edf70cab6de8314df4d64b4",
       "htmlSha256": "3b4d4c5f6654a97f9ffe399dc8f2c09e2254950b6ba5d3de6c89d4e3ebf924a7"
+    },
+    {
+      "id": "stamping-press-lubrication-multivariate-diagnosis-case",
+      "rel": "posts/stamping-press-lubrication-multivariate-diagnosis-case.html",
+      "title": "综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "综合案例",
+        "过程诊断",
+        "多变量",
+        "故障诊断"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
+      "sourceSha256": "f94d6725bbe8e6c8fb8f485da02fe4ca9ffe0b3d99a6c235f69cdb5978be598b",
+      "metaSha256": "1a560d2d0af163121c19bab52cd004c1664d5d5d06c99f2dc1054ed82a6fcc0f",
+      "htmlSha256": "dcfbb1cb8b6140c96ac501795d5d82423a57a2ccdb29baf8f23b0153499f0786"
+    },
+    {
+      "id": "timeseries-forecasting-predictive-uncertainty",
+      "rel": "posts/timeseries-forecasting-predictive-uncertainty.html",
+      "title": "时序预测与预测不确定性：状态空间、分位数回归与共形预测区间校准",
+      "date": "2026-12-25",
+      "tags": [
+        "工业时序",
+        "时序预测",
+        "不确定性量化",
+        "共形预测",
+        "预测区间"
+      ],
+      "series": "工业时序数据分析与过程诊断系列",
+      "source": "data/posts/timeseries-forecasting-predictive-uncertainty.md",
+      "sourceSha256": "aa5217e1edcafc39dc6b982ebbde77524024871793ebd520871a6b052985e2cc",
+      "metaSha256": "9145de806d3fb0658442663aa729267919c116946ff6969584219f18677a3497",
+      "htmlSha256": "3b89362507c47cdc066e1ad27b6bdb0f8558d18f12024773adaf00f50cb8d27c"
     },
     {
       "id": "urdf-xacro-srdf-tf2-model",

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="description" content="利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。">
+  <title>工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类 · Eric's Notebook</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="canonical" href="https://ericzhao666.github.io/blog/posts/industrial-steady-state-detection-regime-segmentation.html">
+  <link rel="alternate" type="application/rss+xml" title="Eric's Notebook RSS" href="../feed.xml">
+  <script src="../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/atom-one-light.min.css">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Eric's Notebook">
+  <meta property="og:title" content="工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类 · Eric's Notebook">
+  <meta property="og:description" content="利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。">
+  <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/industrial-steady-state-detection-regime-segmentation.html">
+  <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类 · Eric's Notebook">
+  <meta name="twitter:description" content="利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。">
+  <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类","description":"利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 稳态识别, 工况分割, 多工况, 过程监控","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/industrial-steady-state-detection-regime-segmentation.html"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../#/" class="logo"><span class="logo-icon">🦐</span><span class="logo-text">Eric's Notebook</span></a>
+      <nav class="nav" id="siteNav">
+        <a class="nav-link" href="../#/">首页</a>
+        <a class="nav-link" href="../#/archive">文章</a>
+        <a class="nav-link" href="../#/courses">课程</a>
+        <a class="nav-link" href="../#/papers">论文</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="菜单"
+              aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main class="container" id="app">
+    <a class="article-back" href="../#/archive">← 全部文章</a>
+    <article class="article-detail">
+      <div class="article-detail-header">
+        <h1 class="article-detail-title">工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类</h1>
+        <div class="article-detail-meta">
+          <span class="meta-item">📅 2026年十二月25日</span>
+          <span class="meta-item">⏱ 9 分钟阅读</span>
+          <span class="meta-item">📚 工业时序数据分析与过程诊断系列</span>
+          <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%97%B6%E5%BA%8F">工业时序</a><a class="tag" href="../#/tags/%E7%A8%B3%E6%80%81%E8%AF%86%E5%88%AB">稳态识别</a><a class="tag" href="../#/tags/%E5%B7%A5%E5%86%B5%E5%88%86%E5%89%B2">工况分割</a><a class="tag" href="../#/tags/%E5%A4%9A%E5%B7%A5%E5%86%B5">多工况</a><a class="tag" href="../#/tags/%E8%BF%87%E7%A8%8B%E7%9B%91%E6%8E%A7">过程监控</a></div>
+        </div>
+        <p class="course-notes-summary">利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。</p>
+      </div>
+      <div class="article-detail-body markdown-body">
+
+<p>工业设备很少永远停留在单一额定工况下。冲压机有待机、低速试模、额定连续冲压、高速冲压与停机冷却；化工与热工过程有冷态启机、变负荷爬坡、稳定运行与清洗切换。如果把所有时刻混在一起计算均值、协方差或训练异常检测模型，<strong>正常的工况切换与启停瞬态就会成为最大的误报来源</strong>。</p>
+<p>本文承接 <a href="../posts/multi-condition-equipment-health-assessment-baseline.html" class="wikilink" data-wikilink="post:multi-condition-equipment-health-assessment-baseline">多工况设备健康评估与条件基线建模</a>，系统推导在线稳态识别的经典 $R$-统计量方法、多变量工况分割策略，以及工况边界缓冲的工程实现。</p>
+<h2>1. 为什么先做稳态识别与工况分割？</h2>
+<p>许多工业物理关系（如静态热平衡、稳态压差-流量特性、效率曲线）只在**准稳态（Quasi-Steady State）**下成立。在转速阶跃或冷启动温升阶段，热容与流体容积效应会导致输入与输出之间出现显著动态滞后：</p>
+<ul>
+<li>若在瞬态段强行评估静态基线，误报率（FAR）常飙升至 $20%\text{--}50%$；</li>
+<li>反之，若为了压低瞬态误报而粗暴放宽全局阈值，稳态下的早期微弱故障（如过滤器缓慢堵塞、轻微泄漏）又会被彻底漏报。</li>
+</ul>
+<p><a href="../#/papers?kind=paper&amp;target=pub-qin-process-monitoring-survey-2012">Qin，2012</a> 与 <a href="../#/papers?kind=paper&amp;target=pub-ge-databased-monitoring-2013">Ge、Song 与 Gao，2013</a> 在多变量过程监控综述中均指出，多模态/多工况分割是工业数据驱动诊断从实验室走向产线的首要前置步骤。</p>
+<h2>2. 在线稳态识别：Cao-Rhinehart $R$-统计量</h2>
+<p>传统滑动窗口回归斜率检验需要缓存长窗口并手工设定阈值，对噪声方差变化敏感。<a href="../#/papers?kind=paper&amp;target=pub-cao-rhinehart-steady-state-1995">Cao 与 Rhinehart，1995</a> 提出了计算极简且对绝对噪声幅值尺度不变的**滤波方差比（$R$-Statistic）**方法。</p>
+<p>对单变量过程信号 $x_k$，递推计算三个指数加权平滑量（滤波因子 $\lambda_1, \lambda_2, \lambda_3 \in (0, 1)$）：</p>
+<ol>
+<li>滤波均值：$x_{f,k} = \lambda_1 x_k + (1 - \lambda_1) x_{f,k-1}$；</li>
+<li>均方偏差估计（反映趋势 + 噪声）：$v_{f,k}^2 = \lambda_2 (x_k - x_{f,k-1})^2 + (1 - \lambda_2) v_{f,k-1}^2$；</li>
+<li>相邻一阶差分均方估计（主要反映高频噪声）：$\delta_{f,k}^2 = \lambda_3 (x_k - x_{k-1})^2 + (1 - \lambda_3) \delta_{f,k-1}^2$。</li>
+</ol>
+<p>定义 $R$-统计量：</p>
+<p>$$R_k = \frac{(2 - \lambda_1), v_{f,k}^2}{\delta_{f,k}^2}$$</p>
+<ul>
+<li>当过程处于<strong>纯稳态</strong>（无趋势，仅独立同分布白噪声）时，分子与分母均为真实方差 $\sigma^2$ 的无偏比例估计，$R_k$ 在 $1.0$ 附近波动；</li>
+<li>当过程处于<strong>爬坡、阶跃或慢漂移瞬态</strong>时，$(x_k - x_{f,k-1})^2$ 显著大于相邻差分 $(x_k - x_{k-1})^2$，$R_k$ 会迅速跃升远大于 $1$（如 $R_k &gt; R_{\text{crit}} \approx 2.0\text{--}3.0$）。</li>
+</ul>
+<p>该方法仅需 $O(1)$ 内存与常数次浮点运算，非常适合部署在 PLC、边缘网关或高频流式作业中。</p>
+<h2>3. 多变量工况分割：物理状态机 + 聚类协同</h2>
+<p>在多传感器系统中，单变量稳态不足以界定工况。工程上推荐采用<strong>两级混合分割</strong>：</p>
+<ol>
+<li><strong>一级物理状态机（硬边界）</strong>：依据主驱动/控制变量（如曲轴转速 <code>rpm</code>、主电机电流、阀门开度或 PLC 工艺段号）划分明确模式（<code>STOP</code> / <code>IDLE</code> / <code>LOW</code> / <code>NOMINAL</code> / <code>HIGH</code>），并引入**迟滞带（Hysteresis）<strong>与</strong>最小驻留时长（Min Dwell Time）**防止边界抖动；</li>
+<li><strong>二级无监督细分子工况</strong>：在连续运行模式内，对核心工况自变量（注意：<strong>仅使用驱动/设定类工况变量，严禁把被监测的故障响应变量如轴承温升、过滤压差混入聚类特征</strong>）使用 GMM 或 K-Means 划分局部工况簇，为每个簇分别拟合条件基线。</li>
+</ol>
+<h2>4. 可复现示例：Cao-Rhinehart $R$-统计量稳态检测</h2>
+<pre><code class="language-python">import numpy as np
+
+def cao_rhinehart_r_stat(x: np.ndarray, l1: float = 0.2, l2: float = 0.1, l3: float = 0.1) -&gt; np.ndarray:
+    """递推计算 Cao-Rhinehart (1995) R-统计量。"""
+    n = len(x)
+    r_vals = np.ones(n, dtype=float)
+    xf = x[0]
+    vf2 = 1e-4
+    df2 = 1e-4
+    for k in range(1, n):
+        vf2 = l2 * ((x[k] - xf) ** 2) + (1.0 - l2) * vf2
+        xf = l1 * x[k] + (1.0 - l1) * xf
+        df2 = l3 * ((x[k] - x[k - 1]) ** 2) + (1.0 - l3) * df2
+        r_vals[k] = (2.0 - l1) * vf2 / max(df2, 1e-9)
+    return r_vals
+
+rng = np.random.default_rng(21)
+# 0-120s 稳态 50 rpm -&gt; 120-200s 爬坡到 100 rpm -&gt; 200-350s 稳态 100 rpm
+t = np.arange(350)
+rpm_true = np.where(t &lt; 120, 50.0, np.where(t &lt; 200, 50.0 + 50.0 * (t - 120) / 80.0, 100.0))
+rpm_meas = rpm_true + rng.normal(0.0, 0.35, len(t))
+
+r_stat = cao_rhinehart_r_stat(rpm_meas)
+is_steady = r_stat &lt; 2.2
+print(f"Steady ratio [20..115]={is_steady[20:115].mean():.2f}, "
+      f"Ramp [130..195]={is_steady[130:195].mean():.2f}, "
+      f"Steady [230..345]={is_steady[230:345].mean():.2f}")
+</code></pre>
+<h2>5. 适用边界与常见错误</h2>
+<ol>
+<li><strong>强自相关采样破坏 $R$-统计量假设</strong>：如果传感器采样率远高于过程带宽（或信号先经过了重度低通滤波），相邻差分 $(x_k - x_{k-1})^2$ 会被极度压小，导致 $R_k$ 即使在稳态下也远大于 $1$。解决方法是对 $R$-统计量计算前先降采样至过程时间常数的合理比例，或以步长 $d$ 差分 $(x_k - x_{k-d})^2$ 替代一阶差分。</li>
+<li><strong>把故障响应变量放进工况聚类</strong>：若把轴承温度或过滤器压差也作为聚类特征，设备发生堵塞后会被模型"自动归类为一个新正常工况"，从而彻底屏蔽报警！工况特征必须严格限定于外生设定/负载变量。</li>
+<li><strong>缺少切换过渡期隔离（Blanking / Transient Guard）</strong>：刚完成工况切换的 $10\text{--}30,\text{s}$ 内，热/液动态尚未平衡，稳态模型应暂停触发硬告警或切换至动态观测器模式。</li>
+</ol>
+<h2>相关文献与站内延伸</h2>
+<ul>
+<li><a href="../#/papers?kind=paper&amp;target=pub-cao-rhinehart-steady-state-1995">Cao 与 Rhinehart，1995：在线稳态识别的 R-统计量高效算法</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-qin-process-monitoring-survey-2012">Qin，2012：数据驱动工业过程监控与诊断综述</a></li>
+<li><a href="../#/papers?kind=paper&amp;target=pub-ge-databased-monitoring-2013">Ge、Song 与 Gao，2013：基于数据的工业过程监控近期进展综述</a></li>
+</ul>
+<p>继续学习：</p>
+<ul>
+<li><a href="../posts/changepoint-detection-process-drift-analysis.html" class="wikilink" data-wikilink="post:changepoint-detection-process-drift-analysis">变化点检测与过程漂移识别</a></li>
+<li><a href="../posts/multi-condition-equipment-health-assessment-baseline.html" class="wikilink" data-wikilink="post:multi-condition-equipment-health-assessment-baseline">多工况设备健康评估与条件基线建模</a></li>
+<li><a href="../posts/stamping-press-lubrication-multivariate-diagnosis-case.html" class="wikilink" data-wikilink="post:stamping-press-lubrication-multivariate-diagnosis-case">综合工程案例：冲压机润滑系统多变量时序诊断</a></li>
+</ul>
+
+      </div>
+    </article>
+
+    <nav class="post-nav" aria-label="文章导航">
+      <a class="post-nav-item" href="industrial-soft-sensing-state-estimation.html"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">工业过程软测量与状态估计：偏最小二乘、高斯过程与非线性观测器融合</span></a>
+      <a class="post-nav-item post-nav-next" href="industrial-timeseries-acquisition-time-sync.html"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">工业时序数据采集架构与时间同步：PTP/NTP 时钟对齐、边缘缓冲与断点续传</span></a>
+    </nav>
+    <p class="notes-static-hint">本页为静态版本，便于搜索引擎收录与分享；
+      <a href="../#/post/industrial-steady-state-detection-regime-segmentation">交互版（评论、收藏、知识库与相关推荐）→</a> ·
+      <a href="../#/archive">全部文章</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024-2026 Eric's Notebook · 用文字记录思考</p>
+      <p class="footer-sub">Powered by vanilla JS &amp; Markdown</p>
+    </div>
+  </footer>
+  <script src="../vendor/highlight.min.js"></script>
+  <script src="../js/static-page.js"></script>
+</body>
+</html>

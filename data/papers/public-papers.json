@@ -5606,5 +5606,575 @@
       "机器人运动控制与可靠执行"
     ],
     "retrievedAt": "2026-12-24"
+  },
+  {
+    "id": "pub-mills-ntp-1991",
+    "title": "Internet time synchronization: the network time protocol",
+    "authors": "D.L. Mills",
+    "year": 1991,
+    "date": "1991-01-01",
+    "venue": "IEEE Transactions on Communications",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/26.103043",
+    "doi": "10.1109/26.103043",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "工业时序采集与时间同步",
+    "collections": [
+      "工业时序采集与时间同步",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-pelkonen-gorilla-tsdb-2015",
+    "title": "Gorilla: a fast, scalable, in-memory time series database",
+    "authors": "Tuomas Pelkonen, Scott Franklin, Justin Teller, Paul Cavallaro, Qi Huang, Justin Meza, Kaushik Veeraraghavan",
+    "year": 2015,
+    "date": "2015-01-01",
+    "venue": "Proceedings of the VLDB Endowment",
+    "abstract": "Large-scale internet services aim to remain highly available and responsive in the presence of unexpected failures. Providing this service often requires monitoring and analyzing tens of millions of measurements per second across a large number of systems, and one particularly effective solution is to store and query such measurements in a time series database (TSDB). A key challenge in the design of TSDBs is how to strike the right balance between efficiency, scalability, and reliability. In this paper we introduce Gorilla, Facebook's in-memory TSDB. Our insight is that users of monitoring...",
+    "url": "https://doi.org/10.14778/2824032.2824078",
+    "doi": "10.14778/2824032.2824078",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "工业时序数据库与实时流处理",
+    "collections": [
+      "工业时序数据库与实时流处理",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-akidau-dataflow-2015",
+    "title": "The dataflow model: a practical approach to balancing correctness, latency, and cost in massive-scale, unbounded, out-of-order data processing",
+    "authors": "Tyler Akidau, Robert Bradshaw, Craig Chambers, Slava Chernyak, Rafael J. Fernández-Moctezuma, Reuven Lax, Sam McVeety, Daniel Mills, Frances Perry, Eric Schmidt, Sam Whittle",
+    "year": 2015,
+    "date": "2015-01-01",
+    "venue": "Proceedings of the VLDB Endowment",
+    "abstract": "Unbounded, unordered, global-scale datasets are increasingly common in day-to-day business (e.g. Web logs, mobile usage statistics, and sensor networks). At the same time, consumers of these datasets have evolved sophisticated requirements, such as event-time ordering and windowing by features of the data themselves, in addition to an insatiable hunger for faster answers. Meanwhile, practicality dictates that one can never fully optimize along all dimensions of correctness, latency, and cost for these types of input. As a result, data processing practitioners are left with the quandary of h...",
+    "url": "https://doi.org/10.14778/2824032.2824076",
+    "doi": "10.14778/2824032.2824076",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "工业时序数据库与实时流处理",
+    "collections": [
+      "工业时序数据库与实时流处理",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-crochiere-rabiner-multirate-1981",
+    "title": "Interpolation and decimation of digital signals—A tutorial review",
+    "authors": "R.E. Crochiere, L.R. Rabiner",
+    "year": 1981,
+    "date": "1981-01-01",
+    "venue": "Proceedings of the IEEE",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/PROC.1981.11969",
+    "doi": "10.1109/PROC.1981.11969",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "多采样率信号处理",
+    "collections": [
+      "多采样率信号处理",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-savitzky-golay-1964",
+    "title": "Smoothing and Differentiation of Data by Simplified Least Squares Procedures.",
+    "authors": "Abraham. Savitzky, M. J. E. Golay",
+    "year": 1964,
+    "date": "1964-01-01",
+    "venue": "Analytical Chemistry",
+    "abstract": "",
+    "url": "https://doi.org/10.1021/ac60214a047",
+    "doi": "10.1021/ac60214a047",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "信号平滑与微分特征提取",
+    "collections": [
+      "信号平滑与微分特征提取",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-pearson-outliers-process-2002",
+    "title": "Outliers in process modeling and identification",
+    "authors": "R.K. Pearson",
+    "year": 2002,
+    "date": "2002-01-01",
+    "venue": "IEEE Transactions on Control Systems Technology",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/87.974338",
+    "doi": "10.1109/87.974338",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "工业信号预处理与异常值识别",
+    "collections": [
+      "工业信号预处理与异常值识别",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-allen-rabiner-stft-1977",
+    "title": "A unified approach to short-time Fourier analysis and synthesis",
+    "authors": "J.B. Allen, L.R. Rabiner",
+    "year": 1977,
+    "date": "1977-01-01",
+    "venue": "Proceedings of the IEEE",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/PROC.1977.10770",
+    "doi": "10.1109/PROC.1977.10770",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "时频域分析",
+    "collections": [
+      "时频域分析",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-daubechies-synchrosqueezed-2011",
+    "title": "Synchrosqueezed wavelet transforms: An empirical mode decomposition-like tool",
+    "authors": "Ingrid Daubechies, Jianfeng Lu, Hau-Tieng Wu",
+    "year": 2011,
+    "date": "2011-01-01",
+    "venue": "Applied and Computational Harmonic Analysis",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.acha.2010.08.002",
+    "doi": "10.1016/j.acha.2010.08.002",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "时频域分析",
+    "collections": [
+      "时频域分析",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-cao-rhinehart-steady-state-1995",
+    "title": "An efficient method for on-line identification of steady state",
+    "authors": "Songling Cao, R.Russell Rhinehart",
+    "year": 1995,
+    "date": "1995-01-01",
+    "venue": "Journal of Process Control",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/0959-1524(95)00009-F",
+    "doi": "10.1016/0959-1524(95)00009-F",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "稳态识别与工况分割",
+    "collections": [
+      "稳态识别与工况分割",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-killick-pelt-changepoint-2012",
+    "title": "Optimal Detection of Changepoints With a Linear Computational Cost",
+    "authors": "R. Killick, P. Fearnhead, I. A. Eckley",
+    "year": 2012,
+    "date": "2012-01-01",
+    "venue": "Journal of the American Statistical Association",
+    "abstract": "",
+    "url": "https://doi.org/10.1080/01621459.2012.737745",
+    "doi": "10.1080/01621459.2012.737745",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "变化点检测与漂移识别",
+    "collections": [
+      "变化点检测与漂移识别",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-adams-mackay-bocpd-2007",
+    "title": "Bayesian Online Changepoint Detection",
+    "authors": "Ryan Prescott Adams, David J. C. MacKay",
+    "year": 2007,
+    "date": "2007-01-01",
+    "venue": "arXiv:0710.3742",
+    "abstract": "Changepoints are abrupt variations in the generative parameters of a data sequence. Online detection of changepoints is useful in modelling and prediction of time series in application areas such as finance, biometrics, and robotics. While frequentist methods have yielded online filtering and prediction techniques, most Bayesian papers have focused on the retrospective segmentation problem. Here we examine the case where the model parameters before and after the changepoint are independent and we derive an online algorithm for exact inference of the most recent changepoint. We compute the p...",
+    "url": "https://arxiv.org/abs/0710.3742",
+    "doi": "",
+    "arxivId": "0710.3742",
+    "type": "preprint",
+    "category": "变化点检测与漂移识别",
+    "collections": [
+      "变化点检测与漂移识别",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-truong-changepoint-review-2020",
+    "title": "Selective review of offline change point detection methods",
+    "authors": "Charles Truong, Laurent Oudre, Nicolas Vayatis",
+    "year": 2020,
+    "date": "2020-01-01",
+    "venue": "Signal Processing",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.sigpro.2019.107299",
+    "doi": "10.1016/j.sigpro.2019.107299",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "变化点检测与漂移识别",
+    "collections": [
+      "变化点检测与漂移识别",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-granger-causality-1969",
+    "title": "Investigating Causal Relations by Econometric Models and Cross-spectral Methods",
+    "authors": "C. W. J. Granger",
+    "year": 1969,
+    "date": "1969-01-01",
+    "venue": "Econometrica",
+    "abstract": "",
+    "url": "https://doi.org/10.2307/1912791",
+    "doi": "10.2307/1912791",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量相关性与时滞分析",
+    "collections": [
+      "多变量相关性与时滞分析",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-schreiber-transfer-entropy-2000",
+    "title": "Measuring Information Transfer",
+    "authors": "Thomas Schreiber",
+    "year": 2000,
+    "date": "2000-01-01",
+    "venue": "Physical Review Letters",
+    "abstract": "",
+    "url": "https://doi.org/10.1103/PhysRevLett.85.461",
+    "doi": "10.1103/PhysRevLett.85.461",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量相关性与时滞分析",
+    "collections": [
+      "多变量相关性与时滞分析",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-bauer-disturbance-propagation-2007",
+    "title": "Finding the Direction of Disturbance Propagation in a Chemical Process Using Transfer Entropy",
+    "authors": "Margret Bauer, John W. Cox, Michelle H. Caveness, James J. Downs, Nina F. Thornhill",
+    "year": 2007,
+    "date": "2007-01-01",
+    "venue": "IEEE Transactions on Control Systems Technology",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/TCST.2006.883234",
+    "doi": "10.1109/TCST.2006.883234",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量相关性与时滞分析",
+    "collections": [
+      "多变量相关性与时滞分析",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-qin-process-monitoring-survey-2012",
+    "title": "Survey on data-driven industrial process monitoring and diagnosis",
+    "authors": "S. Joe Qin",
+    "year": 2012,
+    "date": "2012-01-01",
+    "venue": "Annual Reviews in Control",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.arcontrol.2012.09.004",
+    "doi": "10.1016/j.arcontrol.2012.09.004",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量过程监控",
+    "collections": [
+      "多变量过程监控",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-ku-dynamic-pca-1995",
+    "title": "Disturbance detection and isolation by dynamic principal component analysis",
+    "authors": "Wenfu Ku, Robert H. Storer, Christos Georgakis",
+    "year": 1995,
+    "date": "1995-01-01",
+    "venue": "Chemometrics and Intelligent Laboratory Systems",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/0169-7439(95)00076-3",
+    "doi": "10.1016/0169-7439(95)00076-3",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量过程监控",
+    "collections": [
+      "多变量过程监控",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-alcala-qin-rbc-2009",
+    "title": "Reconstruction-based contribution for process monitoring",
+    "authors": "Carlos F. Alcala, S. Joe Qin",
+    "year": 2009,
+    "date": "2009-01-01",
+    "venue": "Automatica",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.automatica.2009.02.027",
+    "doi": "10.1016/j.automatica.2009.02.027",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量过程监控",
+    "collections": [
+      "多变量过程监控",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-ge-databased-monitoring-2013",
+    "title": "Review of Recent Research on Data-Based Process Monitoring",
+    "authors": "Zhiqiang Ge, Zhihuan Song, Furong Gao",
+    "year": 2013,
+    "date": "2013-01-01",
+    "venue": "Industrial &amp; Engineering Chemistry Research",
+    "abstract": "",
+    "url": "https://doi.org/10.1021/ie302069q",
+    "doi": "10.1021/ie302069q",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多变量过程监控",
+    "collections": [
+      "多变量过程监控",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-blazquez-ts-anomaly-review-2021",
+    "title": "A Review on Outlier/Anomaly Detection in Time Series Data",
+    "authors": "Ane Blázquez-García, Angel Conde, Usue Mori, Jose A. Lozano",
+    "year": 2021,
+    "date": "2021-01-01",
+    "venue": "ACM Computing Surveys",
+    "abstract": "Recent advances in technology have brought major breakthroughs in data collection, enabling a large amount of data to be gathered over time and thus generating time series. Mining this data has become an important task for researchers and practitioners in the past few years, including the detection of outliers or anomalies that may represent errors or events of interest. This review aims to provide a structured and comprehensive state-of-the-art on unsupervised outlier detection techniques in the context of time series. To this end, a taxonomy is presented based on the main aspects that cha...",
+    "url": "https://doi.org/10.1145/3444690",
+    "doi": "10.1145/3444690",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "时序异常检测",
+    "collections": [
+      "时序异常检测",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-hundman-telemanom-2018",
+    "title": "Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Thresholding",
+    "authors": "Kyle Hundman, Valentino Constantinou, Christopher Laporte, Ian Colwell, Tom Soderstrom",
+    "year": 2018,
+    "date": "2018-01-01",
+    "venue": "Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining",
+    "abstract": "",
+    "url": "https://doi.org/10.1145/3219819.3219845",
+    "doi": "10.1145/3219819.3219845",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "时序异常检测",
+    "collections": [
+      "时序异常检测",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-su-omnianomaly-2019",
+    "title": "Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network",
+    "authors": "Ya Su, Youjian Zhao, Chenhao Niu, Rong Liu, Wei Sun, Dan Pei",
+    "year": 2019,
+    "date": "2019-01-01",
+    "venue": "Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining",
+    "abstract": "",
+    "url": "https://doi.org/10.1145/3292500.3330672",
+    "doi": "10.1145/3292500.3330672",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "时序异常检测",
+    "collections": [
+      "时序异常检测",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-khatibisepehr-bayesian-softsensor-2013",
+    "title": "Design of inferential sensors in the process industry: A review of Bayesian methods",
+    "authors": "Shima Khatibisepehr, Biao Huang, Swanand Khare",
+    "year": 2013,
+    "date": "2013-01-01",
+    "venue": "Journal of Process Control",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.jprocont.2013.05.007",
+    "doi": "10.1016/j.jprocont.2013.05.007",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "工业软测量与状态估计",
+    "collections": [
+      "工业软测量与状态估计",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-kadlec-adaptive-softsensors-2011",
+    "title": "Review of adaptation mechanisms for data-driven soft sensors",
+    "authors": "Petr Kadlec, Ratko Grbić, Bogdan Gabrys",
+    "year": 2011,
+    "date": "2011-01-01",
+    "venue": "Computers &amp; Chemical Engineering",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.compchemeng.2010.07.034",
+    "doi": "10.1016/j.compchemeng.2010.07.034",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "工业软测量与状态估计",
+    "collections": [
+      "工业软测量与状态估计",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-wold-pls-regression-2001",
+    "title": "PLS-regression: a basic tool of chemometrics",
+    "authors": "Svante Wold, Michael Sjöström, Lennart Eriksson",
+    "year": 2001,
+    "date": "2001-01-01",
+    "venue": "Chemometrics and Intelligent Laboratory Systems",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/S0169-7439(01)00155-1",
+    "doi": "10.1016/S0169-7439(01)00155-1",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "工业软测量与状态估计",
+    "collections": [
+      "工业软测量与状态估计",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-wan-vandermerwe-ukf-2000",
+    "title": "The unscented Kalman filter for nonlinear estimation",
+    "authors": "E.A. Wan, R. Van Der Merwe",
+    "year": 2000,
+    "date": "2000-01-01",
+    "venue": "Proceedings of the IEEE 2000 Adaptive Systems for Signal Processing, Communications, and Control Symposium (Cat. No.00EX373)",
+    "abstract": "",
+    "url": "https://doi.org/10.1109/ASSPCC.2000.882463",
+    "doi": "10.1109/ASSPCC.2000.882463",
+    "arxivId": "",
+    "type": "conferencePaper",
+    "category": "工业软测量与状态估计",
+    "collections": [
+      "工业软测量与状态估计",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-hyndman-ets-statespace-2002",
+    "title": "A state space framework for automatic forecasting using exponential smoothing methods",
+    "authors": "Rob J Hyndman, Anne B Koehler, Ralph D Snyder, Simone Grose",
+    "year": 2002,
+    "date": "2002-01-01",
+    "venue": "International Journal of Forecasting",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/S0169-2070(01)00110-8",
+    "doi": "10.1016/S0169-2070(01)00110-8",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "时序预测与不确定性量化",
+    "collections": [
+      "时序预测与不确定性量化",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-salinas-deepar-2020",
+    "title": "DeepAR: Probabilistic forecasting with autoregressive recurrent networks",
+    "authors": "David Salinas, Valentin Flunkert, Jan Gasthaus, Tim Januschowski",
+    "year": 2020,
+    "date": "2020-01-01",
+    "venue": "International Journal of Forecasting",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.ijforecast.2019.07.001",
+    "doi": "10.1016/j.ijforecast.2019.07.001",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "时序预测与不确定性量化",
+    "collections": [
+      "时序预测与不确定性量化",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-romano-cqr-2019",
+    "title": "Conformalized Quantile Regression",
+    "authors": "Yaniv Romano, Evan Patterson, Emmanuel J. Candès",
+    "year": 2019,
+    "date": "2019-01-01",
+    "venue": "arXiv:1905.03222",
+    "abstract": "Conformal prediction is a technique for constructing prediction intervals that attain valid coverage in finite samples, without making distributional assumptions. Despite this appeal, existing conformal methods can be unnecessarily conservative because they form intervals of constant or weakly varying length across the input space. In this paper we propose a new method that is fully adaptive to heteroscedasticity. It combines conformal prediction with classical quantile regression, inheriting the advantages of both. We establish a theoretical guarantee of valid coverage, supplemented by ext...",
+    "url": "https://arxiv.org/abs/1905.03222",
+    "doi": "",
+    "arxivId": "1905.03222",
+    "type": "preprint",
+    "category": "时序预测与不确定性量化",
+    "collections": [
+      "时序预测与不确定性量化",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
+  },
+  {
+    "id": "pub-khaleghi-multisensor-fusion-2013",
+    "title": "Multisensor data fusion: A review of the state-of-the-art",
+    "authors": "Bahador Khaleghi, Alaa Khamis, Fakhreddine O. Karray, Saiedeh N. Razavi",
+    "year": 2013,
+    "date": "2013-01-01",
+    "venue": "Information Fusion",
+    "abstract": "",
+    "url": "https://doi.org/10.1016/j.inffus.2011.08.001",
+    "doi": "10.1016/j.inffus.2011.08.001",
+    "arxivId": "",
+    "type": "journalArticle",
+    "category": "多传感器数据融合",
+    "collections": [
+      "多传感器数据融合",
+      "工业时序数据分析与过程诊断"
+    ],
+    "retrievedAt": "2026-12-25"
   }
 ]

@@ -79,7 +79,7 @@ async function run() {
     assert.ok(!r5.nextReason.includes('R7'), 'R5 nextReason 不应误写为 R7');
   });
 
-  await test('TechNavigation: R1–R10 全量渲染文案动态一致，无残留 R1–R8/八个核心', () => {
+  await test('TechNavigation: R1–R11 全量渲染文案动态一致，无残留 R1–R8/八个核心', () => {
     const samplePosts = TechNavigation.CORE_SERIES.map((s, idx) => ({
       id: 'post-' + s.slug,
       title: s.name + '导论',
@@ -90,19 +90,19 @@ async function run() {
       tags: ['机器人']
     }));
     const model = TechNavigation.buildModel(samplePosts, null);
-    assert.strictEqual(model.core.length, 10);
+    assert.strictEqual(model.core.length, 11);
 
     const hubSeries = TechNavigation.renderPage({ kind: 'hub', tab: 'series' }, model);
-    assert.ok(hubSeries.html.includes('10 个核心技术系列（R1–R10）'), '标题应动态显示 10 个核心技术系列（R1–R10）');
-    assert.ok(hubSeries.html.includes('10 个核心系列（R1–R10）'), '页头描述应动态显示 10 个核心系列（R1–R10）');
-    assert.ok(hubSeries.desc.includes('R1–R10'), 'hub desc 应包含 R1–R10');
+    assert.ok(hubSeries.html.includes('11 个核心技术系列（R1–R11）'), '标题应动态显示 11 个核心技术系列（R1–R11）');
+    assert.ok(hubSeries.html.includes('11 个核心系列（R1–R11）'), '页头描述应动态显示 11 个核心系列（R1–R11）');
+    assert.ok(hubSeries.desc.includes('R1–R11'), 'hub desc 应包含 R1–R11');
     assert.ok(!/R1[–-]R8|八个核心/.test(hubSeries.html), '不应残留 R1–R8 或 八个核心');
 
     const hubRoutes = TechNavigation.renderPage({ kind: 'hub', tab: 'routes' }, model);
     assert.ok(hubRoutes.html.includes('3 条系统化学习路线'), '路线标题应动态显示 3 条系统化学习路线');
 
     const r5Page = TechNavigation.renderPage({ kind: 'series', slug: 'software' }, model);
-    assert.ok(r5Page.html.includes('顺序来自 R1–R10 体系'), '系列关联说明应动态显示 R1–R10');
+    assert.ok(r5Page.html.includes('顺序来自 R1–R11 体系'), '系列关联说明应动态显示 R1–R11');
     assert.ok(r5Page.html.includes('后续系列 · R6'), 'R5 后续系列应为 R6');
     assert.ok(!r5Page.html.includes('R1–R8'), '系列详情不应残留 R1–R8');
   });

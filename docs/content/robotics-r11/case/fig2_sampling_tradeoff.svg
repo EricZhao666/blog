@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="不同采样率对检测延迟与误报率的影响">
+<rect width="100%" height="100%" fill="#0f172a" rx="10"/>
+<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">采样率敏感性分析（10 Hz / 1 Hz / 0.2 Hz）：M4 多变量物理诊断</text>
+<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">比较 S4 过滤器阻塞、S5 流量异常、S7 变工况阻塞在不同采样频率下的检测延迟（秒）</text>
+<text x="24" y="106" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">S4 过滤器阻塞</text>
+<rect x="165" y="82" width="157.1" height="13" fill="#38bdf8" rx="3"/>
+<text x="329.1" y="93" fill="#cbd5e1" font-size="10.5" font-family="monospace">10 Hz: 37.2s</text>
+<rect x="165" y="99" width="164.7" height="13" fill="#10b981" rx="3"/>
+<text x="336.7" y="110" fill="#cbd5e1" font-size="10.5" font-family="monospace">1 Hz: 39.0s</text>
+<rect x="165" y="116" width="232.2" height="13" fill="#f59e0b" rx="3"/>
+<text x="404.2" y="127" fill="#cbd5e1" font-size="10.5" font-family="monospace">0.2 Hz: 55.0s</text>
+<text x="24" y="170" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">S5 流量异常</text>
+<rect x="165" y="146" width="31.2" height="13" fill="#38bdf8" rx="3"/>
+<text x="203.2" y="157" fill="#cbd5e1" font-size="10.5" font-family="monospace">10 Hz: 7.4s</text>
+<rect x="165" y="163" width="42.2" height="13" fill="#10b981" rx="3"/>
+<text x="214.2" y="174" fill="#cbd5e1" font-size="10.5" font-family="monospace">1 Hz: 10.0s</text>
+<rect x="165" y="180" width="84.4" height="13" fill="#f59e0b" rx="3"/>
+<text x="256.4" y="191" fill="#cbd5e1" font-size="10.5" font-family="monospace">0.2 Hz: 20.0s</text>
+<text x="24" y="234" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">S7 变工况阻塞</text>
+<rect x="165" y="210" width="147.4" height="13" fill="#38bdf8" rx="3"/>
+<text x="319.4" y="221" fill="#cbd5e1" font-size="10.5" font-family="monospace">10 Hz: 34.9s</text>
+<rect x="165" y="227" width="164.7" height="13" fill="#10b981" rx="3"/>
+<text x="336.7" y="238" fill="#cbd5e1" font-size="10.5" font-family="monospace">1 Hz: 39.0s</text>
+<rect x="165" y="244" width="211.1" height="13" fill="#f59e0b" rx="3"/>
+<text x="383.1" y="255" fill="#cbd5e1" font-size="10.5" font-family="monospace">0.2 Hz: 50.0s</text>
+<text x="24" y="274" fill="#64748b" font-size="10" font-family="system-ui,sans-serif">注：0.2 Hz 采样在 3s 持续判据下受采样间隔量化限制，延迟增加但正常误报保持极低（seed=20261225）</text>
+</svg>

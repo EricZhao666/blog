@@ -14,7 +14,7 @@
 //     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
 //     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-25-2';
+const CACHE_VERSION = '2026-12-25-3';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;

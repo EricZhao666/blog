@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "phase": "Content-R11",
+  "seed": 20261225,
+  "dataNature": "synthetic_physics_informed_simulation",
+  "nominalFsHz": 1.0,
+  "scenarios": [
+    {
+      "scenario": "S1_normal_thermal_ramp",
+      "fs": 1.0,
+      "fault_type": "none",
+      "fault_start_s": null,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 4.67,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        }
+      }
+    },
+    {
+      "scenario": "S2_intermittent_cooling",
+      "fs": 1.0,
+      "fault_type": "none",
+      "fault_start_s": null,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 6.5,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        }
+      }
+    },
+    {
+      "scenario": "S3_rpm_viscosity_shift",
+      "fs": 1.0,
+      "fault_type": "none",
+      "fault_start_s": null,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 28.33,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 49.33,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        }
+      }
+    },
+    {
+      "scenario": "S4_filter_clogging",
+      "fs": 1.0,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 220.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 111.0,
+          "missed_detection_rate_pct": 29.21,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 41.0,
+          "missed_detection_rate_pct": 10.79,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 14.09,
+          "detection_delay_s": 0.0,
+          "missed_detection_rate_pct": 7.11,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 41.0,
+          "missed_detection_rate_pct": 10.79,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S5_flow_anomaly",
+      "fs": 1.0,
+      "fault_type": "flow_anomaly",
+      "fault_start_s": 240.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 43.0,
+          "missed_detection_rate_pct": 66.67,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 35.0,
+          "missed_detection_rate_pct": 9.72,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 11.0,
+          "missed_detection_rate_pct": 3.06,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 11.0,
+          "missed_detection_rate_pct": 3.06,
+          "detected": true,
+          "isolated_fault": "flow_anomaly",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S6_sensor_drift_missing",
+      "fs": 1.0,
+      "fault_type": "sensor_drift",
+      "fault_start_s": 220.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": 100.0,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 268.0,
+          "missed_detection_rate_pct": 70.0,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": 100.0,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 52.0,
+          "missed_detection_rate_pct": 13.68,
+          "detected": true,
+          "isolated_fault": "sensor_drift",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S7_regime_switch_with_clogging",
+      "fs": 1.0,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 260.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 46.15,
+          "detection_delay_s": 99.0,
+          "missed_detection_rate_pct": 39.12,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 41.0,
+          "missed_detection_rate_pct": 12.06,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 43.85,
+          "detection_delay_s": 54.0,
+          "missed_detection_rate_pct": 15.88,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 38.0,
+          "missed_detection_rate_pct": 11.18,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S8_honest_counterexample_coupled_drift",
+      "fs": 1.0,
+      "fault_type": "coupled_mild_clogging_viscosity",
+      "fault_start_s": 240.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": 100.0,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": 100.0,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": 100.0,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": 100.0,
+          "detected": false,
+          "isolated_fault": "none",
+          "isolation_match": false
+        }
+      }
+    }
+  ],
+  "samplingSensitivity": [
+    {
+      "scenario": "S1_normal_thermal_ramp",
+      "fs": 10.0,
+      "fault_type": "none",
+      "fault_start_s": null,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 4.98,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        }
+      }
+    },
+    {
+      "scenario": "S4_filter_clogging",
+      "fs": 10.0,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 220.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 111.0,
+          "missed_detection_rate_pct": 29.05,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 36.8,
+          "missed_detection_rate_pct": 9.68,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 18.59,
+          "detection_delay_s": 0.0,
+          "missed_detection_rate_pct": 6.63,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 37.2,
+          "missed_detection_rate_pct": 9.79,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S5_flow_anomaly",
+      "fs": 10.0,
+      "fault_type": "flow_anomaly",
+      "fault_start_s": 240.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 42.5,
+          "missed_detection_rate_pct": 67.33,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 34.9,
+          "missed_detection_rate_pct": 9.64,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 7.3,
+          "missed_detection_rate_pct": 2.03,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 7.4,
+          "missed_detection_rate_pct": 2.06,
+          "detected": true,
+          "isolated_fault": "flow_anomaly",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S7_regime_switch_with_clogging",
+      "fs": 10.0,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 260.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 46.12,
+          "detection_delay_s": 98.3,
+          "missed_detection_rate_pct": 39.29,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 38.8,
+          "missed_detection_rate_pct": 11.41,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 45.38,
+          "detection_delay_s": 50.8,
+          "missed_detection_rate_pct": 14.88,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 34.9,
+          "missed_detection_rate_pct": 10.26,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S1_normal_thermal_ramp",
+      "fs": 1.0,
+      "fault_type": "none",
+      "fault_start_s": null,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 4.83,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        }
+      }
+    },
+    {
+      "scenario": "S4_filter_clogging",
+      "fs": 1.0,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 220.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 111.0,
+          "missed_detection_rate_pct": 29.21,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 39.0,
+          "missed_detection_rate_pct": 10.26,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 15.45,
+          "detection_delay_s": 0.0,
+          "missed_detection_rate_pct": 6.84,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 39.0,
+          "missed_detection_rate_pct": 10.26,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S5_flow_anomaly",
+      "fs": 1.0,
+      "fault_type": "flow_anomaly",
+      "fault_start_s": 240.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 43.0,
+          "missed_detection_rate_pct": 68.06,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 35.0,
+          "missed_detection_rate_pct": 9.72,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 9.0,
+          "missed_detection_rate_pct": 2.5,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 10.0,
+          "missed_detection_rate_pct": 2.78,
+          "detected": true,
+          "isolated_fault": "flow_anomaly",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S7_regime_switch_with_clogging",
+      "fs": 1.0,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 260.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 46.15,
+          "detection_delay_s": 102.0,
+          "missed_detection_rate_pct": 40.29,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 41.0,
+          "missed_detection_rate_pct": 12.06,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 43.85,
+          "detection_delay_s": 54.0,
+          "missed_detection_rate_pct": 15.88,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 39.0,
+          "missed_detection_rate_pct": 11.47,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S1_normal_thermal_ramp",
+      "fs": 0.2,
+      "fault_type": "none",
+      "fault_start_s": null,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 4.17,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": null,
+          "missed_detection_rate_pct": null,
+          "detected": false
+        }
+      }
+    },
+    {
+      "scenario": "S4_filter_clogging",
+      "fs": 0.2,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 220.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 115.0,
+          "missed_detection_rate_pct": 30.26,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 50.0,
+          "missed_detection_rate_pct": 13.16,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 70.0,
+          "missed_detection_rate_pct": 18.42,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 55.0,
+          "missed_detection_rate_pct": 14.47,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S5_flow_anomaly",
+      "fs": 0.2,
+      "fault_type": "flow_anomaly",
+      "fault_start_s": 240.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 40.0,
+          "missed_detection_rate_pct": 66.67,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 45.0,
+          "missed_detection_rate_pct": 12.5,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 20.0,
+          "missed_detection_rate_pct": 5.56,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 20.0,
+          "missed_detection_rate_pct": 5.56,
+          "detected": true,
+          "isolated_fault": "flow_anomaly",
+          "isolation_match": true
+        }
+      }
+    },
+    {
+      "scenario": "S7_regime_switch_with_clogging",
+      "fs": 0.2,
+      "fault_type": "filter_clogging",
+      "fault_start_s": 260.0,
+      "methods": {
+        "M1_fixed_threshold": {
+          "false_alarm_rate_pct": 46.15,
+          "detection_delay_s": 100.0,
+          "missed_detection_rate_pct": 39.71,
+          "detected": true
+        },
+        "M2_pca_spc": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 50.0,
+          "missed_detection_rate_pct": 14.71,
+          "detected": true
+        },
+        "M3_regime_residual": {
+          "false_alarm_rate_pct": 25.0,
+          "detection_delay_s": 70.0,
+          "missed_detection_rate_pct": 20.59,
+          "detected": true
+        },
+        "M4_multivariate_physics_diag": {
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay_s": 50.0,
+          "missed_detection_rate_pct": 14.71,
+          "detected": true,
+          "isolated_fault": "filter_clogging",
+          "isolation_match": true
+        }
+      }
+    }
+  ]
+}

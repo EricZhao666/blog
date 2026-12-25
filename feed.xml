@@ -5,7 +5,91 @@
     <link>https://ericzhao666.github.io/blog</link>
     <description>Eric 的个人技术随笔 — 智能制造、机器人、具身智能与生活思考</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 10:44:39 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 07:27:18 +0000</lastBuildDate>
+    <item>
+      <title>工业时序数据采集架构与时间同步：PTP/NTP 时钟对齐、边缘缓冲与断点续传</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-timeseries-acquisition-time-sync</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-timeseries-acquisition-time-sync</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>解析产线多源采集中的时钟漂移、NTP/PTP 同步误差、边缘环形缓冲与乱序断点续传架构，避免多变量时滞与诊断失真。</description>
+    </item>
+    <item>
+      <title>多采样率信号对齐与数据重采样：抗混叠滤波、多相抽取插值与非均匀网格对齐</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multirate-signal-alignment-resampling</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multirate-signal-alignment-resampling</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。</description>
+    </item>
+    <item>
+      <title>工业信号预处理、滤波与异常值识别：零相位 IIR/FIR、Hampel 滤波与去趋势</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-signal-preprocessing-filtering-outliers</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-signal-preprocessing-filtering-outliers</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>对比离线零相位滤波与在线低延迟因果滤波，结合 Hampel 抗野值滤波、缺失值插补与基线去趋势构建稳健预处理流水线。</description>
+    </item>
+    <item>
+      <title>FFT、STFT 与时频域分析：窗函数泄漏、海森堡权衡与同步压缩谱</title>
+      <link>https://ericzhao666.github.io/blog/#/post/fft-stft-time-frequency-analysis</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/fft-stft-time-frequency-analysis</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>剖析工业非平稳信号频谱泄漏、窗函数主旁瓣权衡、STFT 时频分辨率极限与同步压缩变换，并给出工程诊断判据。</description>
+    </item>
+    <item>
+      <title>运动轨迹微分、加速度与振动特征提取：Savitzky-Golay、卡尔曼跟踪微分与冲击特征</title>
+      <link>https://ericzhao666.github.io/blog/#/post/motion-trajectory-differentiation-vibration-features</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/motion-trajectory-differentiation-vibration-features</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。</description>
+    </item>
+    <item>
+      <title>工业过程稳态识别与工况分割：R 统计量、滑动方差比与多变量工况聚类</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-steady-state-detection-regime-segmentation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-steady-state-detection-regime-segmentation</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。</description>
+    </item>
+    <item>
+      <title>变化点检测与过程漂移识别：离线 PELT、在线 BOCPD 与渐进漂移解耦</title>
+      <link>https://ericzhao666.github.io/blog/#/post/changepoint-detection-process-drift-analysis</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/changepoint-detection-process-drift-analysis</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>对比离线 PELT 与在线贝叶斯变化点检测 BOCPD，结合多变量重构贡献度解耦阶跃突变、渐进漂移与工况切换。</description>
+    </item>
+    <item>
+      <title>多变量时序相关性与时滞分析：互相关、预白化、Granger 因果与传递熵</title>
+      <link>https://ericzhao666.github.io/blog/#/post/multivariate-timeseries-correlation-lag-analysis</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/multivariate-timeseries-correlation-lag-analysis</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。</description>
+    </item>
+    <item>
+      <title>工业过程软测量与状态估计：偏最小二乘、高斯过程与非线性观测器融合</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-soft-sensing-state-estimation</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-soft-sensing-state-estimation</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>面向难以在线高频测量的工业关键质量与隐含状态，融合 PLS、自适应软测量、贝叶斯推理与无迹卡尔曼滤波实现可信估计。</description>
+    </item>
+    <item>
+      <title>时序预测与预测不确定性：状态空间、分位数回归与共形预测区间校准</title>
+      <link>https://ericzhao666.github.io/blog/#/post/timeseries-forecasting-predictive-uncertainty</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/timeseries-forecasting-predictive-uncertainty</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>从 ETS 状态空间与概率预测出发，引入分位数共形回归 CQR 校准工业多步预测区间覆盖率，并明确分布漂移下的失效边界。</description>
+    </item>
+    <item>
+      <title>工业时序数据库与实时分析架构：Gorilla/TSM 压缩、水位线窗口与乱序处理</title>
+      <link>https://ericzhao666.github.io/blog/#/post/industrial-tsdb-realtime-streaming-architecture</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/industrial-tsdb-realtime-streaming-architecture</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>剖析 Gorilla 压缩、LSM/TSM 存储引擎、Dataflow 水位线与延迟数据处理机制，构建低延迟可回放的工业实时诊断流水线。</description>
+    </item>
+    <item>
+      <title>综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）</title>
+      <link>https://ericzhao666.github.io/blog/#/post/stamping-press-lubrication-multivariate-diagnosis-case</link>
+      <guid>https://ericzhao666.github.io/blog/#/post/stamping-press-lubrication-multivariate-diagnosis-case</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。</description>
+    </item>
     <item>
       <title>机器人运动学标定、雅可比误差模型与约束微分运动学（QP-IK）</title>
       <link>https://ericzhao666.github.io/blog/#/post/robot-kinematic-calibration-qp-ik</link>
