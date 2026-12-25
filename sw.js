@@ -14,7 +14,7 @@
 //     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
 //     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-25-1';
+const CACHE_VERSION = '2026-12-25-2';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
@@ -201,6 +201,21 @@ function versionMismatchResponse() {
   });
 }
 
+function versionUnverifiedResponse() {
+  return new Response(JSON.stringify({
+    error: 'version_probe_failed',
+    version: CACHE_VERSION
+  }), {
+    status: 503,
+    statusText: 'Version Unverified',
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-App-Version-Unverified': '1'
+    }
+  });
+}
+
 function isVersionSensitivePath(pathname) {
   let scope = '/';
   try { scope = new URL(self.registration.scope).pathname; } catch (err) {}
@@ -270,9 +285,23 @@ function fetchServerVersion() {
 
 // 版本敏感资源保护：
 //   1) 新 SW 接管时记录的旧客户端（含没有版本握手的老页面）一律拒绝新资源；
-//   2) 旧 SW 仍控制页面但服务器已发布新 sw.js 时，对已知版本的旧页面拒绝拉取新资源。
-// 旧版本已缓存的资源仍可通过离线缓存路径使用；拿不到安全资源时由页面给出刷新提示。
-function guardVersionSensitive(e, url, factory) {
+//   2) 旧 SW 仍控制页面但服务器已发布新 sw.js 时，对已知版本的旧页面拒绝拉取新资源；
+//   3) 若 /sw.js 版本探测失败或超时（离线或局部网络故障），仅允许返回当前 SW 已验证兼容的
+//      本地缓存（cacheFallback），严禁放行未验证版本的网络资源，避免旧页混入新版本延迟模块。
+function guardVersionSensitive(e, url, factory, cacheFallback) {
+  function resolveByServerVersion(clientId, expectedVersion, serverVersion) {
+    if (serverVersion) {
+      if (versionCompatible(expectedVersion, serverVersion)) return factory();
+      keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
+      return versionMismatchResponse();
+    }
+    if (typeof cacheFallback === 'function') {
+      return Promise.resolve(cacheFallback()).then(function (cached) {
+        return cached || versionUnverifiedResponse();
+      });
+    }
+    return factory();
+  }
   return loadLegacyClients().then(function () {
     return waitForActivationClassification();
   }).then(function () {
@@ -307,9 +336,7 @@ function guardVersionSensitive(e, url, factory) {
             _legacyClientIds.delete(clientId);
             keepAlive(e, saveLegacyClients());
             return fetchServerVersion().then(function (serverVersion) {
-              if (!serverVersion || versionCompatible(version, serverVersion)) return factory();
-              keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
-              return versionMismatchResponse();
+              return resolveByServerVersion(clientId, version, serverVersion);
             });
           }
           if (version) {
@@ -326,7 +353,10 @@ function guardVersionSensitive(e, url, factory) {
     } else if (!clientVersion) {
       if (!clientId) return factory();
       return fetchServerVersion().then(function (serverVersion) {
-        if (!serverVersion || versionCompatible(CACHE_VERSION, serverVersion)) return factory();
+        if (!serverVersion) {
+          return resolveByServerVersion(clientId, CACHE_VERSION, null);
+        }
+        if (versionCompatible(CACHE_VERSION, serverVersion)) return factory();
         return self.clients.get(clientId).then(function (client) {
           if (!client) {
             keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
@@ -348,9 +378,7 @@ function guardVersionSensitive(e, url, factory) {
       });
     }
     return fetchServerVersion().then(function (serverVersion) {
-      if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
-      keepAlive(e, notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' }));
-      return versionMismatchResponse();
+      return resolveByServerVersion(clientId, clientVersion, serverVersion);
     });
   });
 }
@@ -1015,7 +1043,7 @@ self.addEventListener('fetch', function (e) {
         }).catch(function () { return cached; });
         return cached || network;
       });
-    }));
+    }, function () { return matchAny(req); }));
     return;
   }
 
@@ -1024,7 +1052,7 @@ self.addEventListener('fetch', function (e) {
   if (key) {
     e.respondWith(guardVersionSensitive(e, url, function () {
       return firstScreenResponse(req, key, e);
-    }));
+    }, function () { return matchCore(key); }));
     return;
   }
 
@@ -1043,7 +1071,7 @@ self.addEventListener('fetch', function (e) {
         }).catch(function () { return cached; });
         return cached || network;
       });
-    }));
+    }, function () { return matchAny(req); }));
     return;
   }
 
@@ -1056,7 +1084,7 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () {
         return matchAny(req).then(function (cached) { return cached || Response.error(); });
       });
-    }));
+    }, function () { return matchAny(req); }));
     return;
   }
 
@@ -1073,5 +1101,5 @@ self.addEventListener('fetch', function (e) {
         return Response.error();
       });
     });
-  }));
+  }, function () { return matchAny(req); }));
 });

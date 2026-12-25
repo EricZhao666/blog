@@ -1,0 +1,104 @@
+{
+  "categories": {
+    "icon": {
+      "bytes": 533303,
+      "count": 4
+    },
+    "notes-index": {
+      "bytes": 7674,
+      "count": 1
+    },
+    "post-body": {
+      "bytes": 1088013,
+      "count": 138
+    },
+    "root-public": {
+      "bytes": 167863,
+      "count": 8
+    },
+    "runtime-data": {
+      "bytes": 2049085,
+      "count": 3
+    },
+    "runtime-js": {
+      "bytes": 2292376,
+      "count": 42
+    },
+    "static-note-page": {
+      "bytes": 194559,
+      "count": 14
+    },
+    "static-post-page": {
+      "bytes": 2275897,
+      "count": 138
+    },
+    "stylesheet": {
+      "bytes": 209131,
+      "count": 3
+    },
+    "vendor": {
+      "bytes": 126700,
+      "count": 4
+    }
+  },
+  "closure": {
+    "cssReferences": 0,
+    "feedInternalLinks": 139,
+    "firstScreenJs": {
+      "budgetBytes": 640000,
+      "bytes": 600650,
+      "files": [
+        "js/early-loader.js",
+        "js/data.js",
+        "js/user-posts.js",
+        "js/knowledge.js",
+        "js/app.js"
+      ],
+      "headroomBytes": 39350,
+      "method": "scripts/resource_budget.py:first_screen_manifest(index.html)"
+    },
+    "htmlPages": 155,
+    "htmlReferences": 4841,
+    "manifestIcons": 3,
+    "missingReferences": 0,
+    "sitemapUrls": 155,
+    "swAssetLists": {
+      "FIRST_SCREEN_ASSETS": 9,
+      "OPTIONAL_ASSETS": 31,
+      "OPTIONAL_CORE": 9,
+      "REQUIRED_ASSETS": 10
+    },
+    "versionContract": {
+      "appVersion": "2026-12-25-2",
+      "cacheVersion": "2026-12-25-2",
+      "consistent": true
+    }
+  },
+  "fileCount": 355,
+  "generatedContent": {
+    "bodies": {
+      "count": 138,
+      "manifest": "data/posts/manifest.json"
+    },
+    "notes": {
+      "count": 15,
+      "module": "js/note-slugs.js"
+    },
+    "posts": {
+      "count": 138,
+      "manifest": "data/static-post-pages.json"
+    }
+  },
+  "ok": true,
+  "policySha256": "93ade4859b4e49f9f674c1a5f32206e39f6ac721f4671afdf85c64b3f341d276",
+  "reproducible": {
+    "sameBytes": true,
+    "sameCount": true,
+    "sameDigest": true,
+    "sameFileHashes": true,
+    "sameOutputListing": true
+  },
+  "totalBytes": 8944601,
+  "treeDigest": "09deb3890aaaa63f2646c156a3f7bb98142b26223b9ddf29d42957c1af6281b2",
+  "warnings": []
+}

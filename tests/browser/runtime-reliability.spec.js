@@ -235,12 +235,13 @@ async function setHash(page, hash, wait = 420) {
           });
           return waited;
         },
-        guard: (clientId, relPath, factory) => {
+        guard: (clientId, relPath, factory, cacheFallback) => {
           const waited = [];
           const p = api.guardVersionSensitive(
             { clientId, waitUntil: (wp) => { waited.push(wp); waitUntilPromises.push(wp); } },
             new URL('https://example.test/blog/' + relPath),
-            factory
+            factory,
+            cacheFallback
           );
           return p.then(res => ({ res, waited }));
         },
@@ -394,6 +395,47 @@ async function setHash(page, hash, wait = 420) {
       const rNew = await h.guard('new-tab', 'js/editor.js', async () => { newCalled = true; return { status: 200 }; });
       check('R1.9 新旧客户端并存时旧页面 503 隔离、新页面正常放行',
         !oldCalled && rOld.res.status === 503 && newCalled && rNew.res.status === 200);
+    }
+
+    // R1.10 M5C-P-A：/sw.js 探测失败/超时时，已缓存资源仅返回已验证同版本本地缓存，不触达网络 factory
+    {
+      const h = makeSwHarness({
+        fetchImpl: async () => ({ ok: false, status: 500, text: async () => 'probe failed' })
+      });
+      h.hello('probe-fail-cached', SW_VERSION);
+      let networkFactoryCalled = false;
+      const out = await h.guard(
+        'probe-fail-cached',
+        'js/tech-navigation.js',
+        async () => { networkFactoryCalled = true; return { status: 200, source: 'unverified-network-v2' }; },
+        async () => ({ status: 200, source: 'verified-local-cache-v1' })
+      );
+      check('R1.10 /sw.js 探测失败时仅返回已验证本地缓存，不放行未验证网络请求',
+        !networkFactoryCalled && out.res && out.res.status === 200 && out.res.source === 'verified-local-cache-v1',
+        JSON.stringify({ networkFactoryCalled, res: out.res }));
+    }
+
+    // R1.11 M5C-P-A：/sw.js 探测失败/超时且本地缓存未命中时，返回 503（X-App-Version-Unverified: 1）阻止混版
+    {
+      const h = makeSwHarness({
+        fetchImpl: async () => { throw new Error('probe-timeout-or-network-error'); }
+      });
+      h.hello('probe-fail-miss', SW_VERSION);
+      let networkFactoryCalled = false;
+      const out = await h.guard(
+        'probe-fail-miss',
+        'js/codefiles.js',
+        async () => { networkFactoryCalled = true; return { status: 200, source: 'unverified-network-v2' }; },
+        async () => null
+      );
+      const unverifiedHdr = out.res && out.res.headers
+        ? (typeof out.res.headers.get === 'function'
+          ? out.res.headers.get('X-App-Version-Unverified')
+          : out.res.headers['X-App-Version-Unverified']) || ''
+        : '';
+      check('R1.11 /sw.js 探测失败且缓存未命中时返回 503 阻止未验证网络资源',
+        !networkFactoryCalled && out.res && out.res.status === 503 && unverifiedHdr === '1',
+        JSON.stringify({ networkFactoryCalled, status: out.res && out.res.status, unverifiedHdr }));
     }
   }
 

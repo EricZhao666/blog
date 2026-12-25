@@ -14,6 +14,8 @@ name: tests
 #   当前代次会缺少未重跑分片的报告，汇总保守失败并要求全量重跑。
 on:
   push:
+    branches-ignore:
+      - main
   pull_request:
   workflow_dispatch:
     inputs:
@@ -25,15 +27,22 @@ on:
         options:
           - parallel
           - serial
+  workflow_call:
+    inputs:
+      mode:
+        description: '回归模式：parallel=四分片（默认） / serial=完整串行回退'
+        required: false
+        default: 'parallel'
+        type: string
 
 # 最小权限：只需要读仓库内容（不发布、不写 PR、用不到任何 Secrets）
 permissions:
   contents: read
 
-# 同一分支的旧任务在新提交到达时自动取消，避免排队
+# 同一分支的旧任务在新提交到达时自动取消，避免排队；作为可复用工作流调用时不自动取消
 concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
 
 jobs:
   plan:

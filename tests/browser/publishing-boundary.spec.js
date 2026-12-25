@@ -778,7 +778,7 @@ async function swInfo(page) {
     }
     const p8WorkflowDirectOk = p8DeployIndex !== -1 && p8UsesIndex !== -1 && stepStartSafe(p8StepBlock) &&
       deployWfText.indexOf('workflow_dispatch:') !== -1 &&
-      !/^\s*(push|pull_request|schedule):/m.test(deployWfText) &&
+      !/^\s*(pull_request|schedule):/m.test(deployWfText) &&
       /default:\s*'false'/.test(deployWfText) &&
       deployWfText.indexOf("inputs.deploy == 'true'") !== -1 &&
       deployWfText.indexOf("github.event_name == 'workflow_dispatch'") !== -1 &&
@@ -809,9 +809,9 @@ async function swInfo(page) {
       p8ScriptFiles.every(f => /^[0-9a-f]{64}$/.test(f.sha256) &&
         manifestHashes[f.path] && manifestHashes[f.path].size === f.size && manifestHashes[f.path].sha256 === f.sha256);
 
-    check('P8.0 部署 workflow 仅在 deploy job 的 upload-pages-artifact@v5 步骤显式 include-hidden-files: true，且手动触发/默认 false/github-pages/权限保护不变',
+    check('P8.0 部署 workflow 在打包链路显式 include-hidden-files: true，受控触发/默认 false/github-pages/全门禁与最小权限保护不变',
       p8WorkflowDirectOk && p8Script.workflow && p8Script.workflow.ok === true &&
-      p8Script.workflow.manualDispatchOnly === true && p8Script.workflow.deployDefaultFalse === true &&
+      p8Script.workflow.controlledTriggersOk === true && p8Script.workflow.deployDefaultFalse === true &&
       p8Script.workflow.deployRequiresExplicitTrue === true && p8Script.workflow.githubPagesEnvironmentPreserved === true &&
       p8Script.workflow.topLevelPermissionsEmpty === true && p8Script.workflow.buildJobPermissionsUnchanged === true &&
       p8Script.workflow.packageVerifyJobPermissionsOk === true &&
@@ -819,6 +819,7 @@ async function swInfo(page) {
       p8Script.workflow.hasDownloadedDirManifestGate === true &&
       p8Script.workflow.hasActualPagesTarGate === true &&
       p8Script.workflow.deployBlockedOnPackageVerify === true &&
+      p8Script.workflow.autoGatesOk === true &&
       p8Script.workflow.uploadPagesArtifactStep.found === true &&
       p8Script.workflow.uploadPagesArtifactStep.inPackagingChain === true &&
       p8Script.workflow.uploadPagesArtifactStep.path === '_site' &&

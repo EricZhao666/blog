@@ -7,6 +7,8 @@ name: cross-browser
 # - 不触碰 GitHub Pages 发布配置或部署权限（最小只读 permissions: contents: read）。
 on:
   push:
+    branches-ignore:
+      - main
   pull_request:
   workflow_dispatch:
   workflow_call:

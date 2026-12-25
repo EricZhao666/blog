@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 2,
+  "phase": "M5C-P-A-R",
+  "generatedAt": "2026-12-25T03:41:12+00:00",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "A",
+      "title": "合法 main 更新且全部门禁成功：允许部署",
+      "ok": true,
+      "detail": {
+        "decision": "deploy_approved",
+        "shouldDeploy": true
+      }
+    },
+    {
+      "id": "B",
+      "title": "正式测试失败：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_gate_not_success",
+        "failedGates": [
+          "tests=failure"
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "title": "跨浏览器失败：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_gate_not_success",
+        "failedGates": [
+          "cross_browser=failure"
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "title": "内容审计失败：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_gate_not_success",
+        "failedGates": [
+          "content_gate=failure"
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "title": "CI 未完成/取消/跳过/超时：禁止部署",
+      "ok": true,
+      "detail": {
+        "states": [
+          [
+            "cancelled",
+            false,
+            "deny_gate_not_success",
+            1
+          ],
+          [
+            "skipped",
+            false,
+            "deny_gate_not_success",
+            1
+          ],
+          [
+            "timed_out",
+            false,
+            "deny_gate_not_success",
+            1
+          ],
+          [
+            "",
+            false,
+            "deny_gate_not_success",
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "title": "非 main 分支与 PR 事件：禁止生产部署",
+      "ok": true,
+      "detail": {
+        "branchCase": "deny_non_main_branch",
+        "prCase": "deny_invalid_event"
+      }
+    },
+    {
+      "id": "G",
+      "title": "SHA 不匹配：禁止部署",
+      "ok": true,
+      "detail": {
+        "decision": "deny_sha_mismatch"
+      }
+    },
+    {
+      "id": "H",
+      "title": "过期提交、旧工作流重跑及主干状态不可验证：禁止覆盖新版本",
+      "ok": true,
+      "detail": {
+        "stale": "deny_stale_commit",
+        "unverified": "deny_main_head_unverified"
+      }
+    },
+    {
+      "id": "I",
+      "title": "未授权文件注入：verify_pages_tar 拦截并禁止部署",
+      "ok": true,
+      "detail": {
+        "unexpectedPaths": [
+          "README.md"
+        ],
+        "decision": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "J",
+      "title": "tar 内容篡改：verify_pages_tar 独立解包拦截并禁止部署",
+      "ok": true,
+      "detail": {
+        "hashMismatches": [
+          "index.html"
+        ],
+        "decision": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "K",
+      "title": "手动 deploy=false：特性分支仅预演不要求最新 main，门禁失败仍阻断",
+      "ok": true,
+      "detail": {
+        "okCase": "skip_manual_dry_run",
+        "failCase": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "L",
+      "title": "手动 deploy=true：遵循完整门禁（全过允许、任一失败禁止）",
+      "ok": true,
+      "detail": {
+        "passCase": "deploy_approved",
+        "failCase": "deny_gate_not_success"
+      }
+    },
+    {
+      "id": "M",
+      "title": "无运行时变化优化：回执与最新生产部署关联且一致时跳过，否则正常发布",
+      "ok": true,
+      "detail": {
+        "skip": "skip_unchanged_tree_digest",
+        "unverifiedFallback": "deploy_approved",
+        "changed": "deploy_approved"
+      }
+    },
+    {
+      "id": "N",
+      "title": "并发自动与手动发布：统一并发组不中断在途部署，仅允许最新合法版本上线",
+      "ok": true,
+      "detail": {
+        "unifiedConcurrencyOk": true,
+        "oldSha": "deny_stale_commit",
+        "newSha": "deploy_approved"
+      }
+    },
+    {
+      "id": "O",
+      "title": "严格 Manifest SHA 校验：缺失/空/非法格式/不匹配在生产与 deploy=false 均拒绝",
+      "ok": true,
+      "detail": {
+        "prod": [
+          [
+            "missing_none",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "empty_str",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "spaces",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "non_string_int",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "short_sha",
+            false,
+            "deny_manifest_sha_invalid",
+            1,
+            true
+          ],
+          [
+            "literal_head",
+            false,
+            "deny_manifest_sha_invalid",
+            1,
+            true
+          ],
+          [
+            "non_hex_40",
+            false,
+            "deny_manifest_sha_invalid",
+            1,
+            true
+          ],
+          [
+            "mismatch_40",
+            false,
+            "deny_sha_mismatch",
+            1,
+            true
+          ]
+        ],
+        "dryRun": [
+          [
+            "missing_none",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "empty_str",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "spaces",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "non_string_int",
+            false,
+            "deny_manifest_sha_missing",
+            1,
+            true
+          ],
+          [
+            "short_sha",
+            false,
+            "deny_manifest_sha_invalid",
+            1,
+            true
+          ],
+          [
+            "literal_head",
+            false,
+            "deny_manifest_sha_invalid",
+            1,
+            true
+          ],
+          [
+            "non_hex_40",
+            false,
+            "deny_manifest_sha_invalid",
+            1,
+            true
+          ],
+          [
+            "mismatch_40",
+            false,
+            "deny_sha_mismatch",
+            1,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "P",
+      "title": "历史回执错误跳过防护：A成功→B验收失败→C同摘要、来源不匹配或API不可用均正常部署",
+      "ok": true,
+      "detail": {
+        "abcLiveFail": "latest_live_verify_not_success",
+        "shaMismatch": "receipt_commit_mismatch_latest_deployment",
+        "wfMismatch": "deployment_workflow_mismatch",
+        "apiUnavailable": "production_deployment_state_unavailable"
+      }
+    },
+    {
+      "id": "Q",
+      "title": "生产状态 API 扫描：遇最新部署 B 验收失败即停且绝不回退读 A；API 故障保守返回空",
+      "ok": true,
+      "detail": {
+        "depB": {
+          "runId": "2002",
+          "workflowPath": ".github/workflows/pages-artifact-deploy.yml",
+          "branch": "main",
+          "commitSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "deployJobId": 21,
+          "deployConclusion": "success",
+          "liveVerifyJobId": 22,
+          "liveVerifyConclusion": "failure"
+        },
+        "recB": null,
+        "apiDown": [
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "R",
+      "title": "deploy Job 前最新 main SHA 二次核验：一致放行，过期或 API 失败均拒绝部署",
+      "ok": true,
+      "detail": {
+        "pass": "pre_deploy_main_head_verified",
+        "stale": "deny_stale_commit_pre_deploy",
+        "apiFail": "deny_main_head_unverified",
+        "cliStaleRc": 1,
+        "cliPassRc": 0
+      }
+    },
+    {
+      "id": "S",
+      "title": "force_deploy=true 仅覆盖相同摘要跳过，绝不绕过门禁/SHA/分支/新鲜度保护",
+      "ok": true,
+      "detail": {
+        "overrideSkip": "deploy_approved",
+        "gateFail": "deny_gate_not_success",
+        "manifestMissing": "deny_manifest_sha_missing",
+        "nonMain": "deny_non_main_branch",
+        "stale": "deny_stale_commit"
+      }
+    },
+    {
+      "id": "T",
+      "title": "Workflow 契约：deploy 前二次主干核验、统一不中断并发组与回执来源参数齐全",
+      "ok": true,
+      "detail": {
+        "workflowOk": true,
+        "hasPreCheckBeforeDeploy": true,
+        "hasReceiptProvenanceArgs": true
+      }
+    }
+  ]
+}
