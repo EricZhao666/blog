@@ -39,6 +39,7 @@ function versionCompatible(clientVersion, swVersion) {
 const LEGACY_META_KEY = new URL('__m5a_legacy_clients__', self.location.href).href;
 const LEGACY_QUERY_TIMEOUT = 400;
 const VERSION_PROBE_TTL = 0;
+const CLIENT_VERSION_CACHE_CAP = 64;
 const _legacyClientIds = new Set();
 const _clientVersions = new Map();
 // M5B-R3：本 SW 处理过导航、正在载入新版本文档的 resultingClientId。
@@ -56,8 +57,22 @@ function loadLegacyClients() {
     return cache.match(LEGACY_META_KEY);
   }).then(function (resp) {
     return resp ? resp.json() : [];
-  }).then(function (ids) {
-    if (Array.isArray(ids)) ids.forEach(function (id) { if (id) _legacyClientIds.add(String(id)); });
+  }).then(function (data) {
+    if (Array.isArray(data)) {
+      data.forEach(function (id) { if (id) _legacyClientIds.add(String(id)); });
+    } else if (data && typeof data === 'object') {
+      if (Array.isArray(data.legacy)) {
+        data.legacy.forEach(function (id) { if (id) _legacyClientIds.add(String(id)); });
+      }
+      if (data.versions && typeof data.versions === 'object') {
+        Object.keys(data.versions).forEach(function (id) {
+          const ver = data.versions[id];
+          if (id && typeof ver === 'string' && ver && !_clientVersions.has(id)) {
+            _clientVersions.set(id, ver);
+          }
+        });
+      }
+    }
   }).catch(function () {}).then(function () {
     _legacyLoaded = true;
     _legacyLoadPromise = null;
@@ -66,7 +81,19 @@ function loadLegacyClients() {
 }
 
 function saveLegacyClients() {
-  const body = JSON.stringify(Array.from(_legacyClientIds));
+  while (_clientVersions.size > CLIENT_VERSION_CACHE_CAP) {
+    const oldestKey = _clientVersions.keys().next().value;
+    if (oldestKey === undefined) break;
+    _clientVersions.delete(oldestKey);
+  }
+  const versions = {};
+  _clientVersions.forEach(function (ver, id) {
+    if (id && typeof ver === 'string' && ver) versions[id] = ver;
+  });
+  const body = JSON.stringify({
+    legacy: Array.from(_legacyClientIds),
+    versions: versions
+  });
   return caches.open(CACHE).then(function (cache) {
     return cache.put(LEGACY_META_KEY, new Response(body, {
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
@@ -221,8 +248,13 @@ function guardVersionSensitive(e, url, factory) {
         return queryClientVersion(client).then(function (version) {
           if (version && versionCompatible(version, CACHE_VERSION)) {
             _clientVersions.set(clientId, version);
-            if (_legacyClientIds.delete(clientId)) saveLegacyClients();
-            return factory();
+            _legacyClientIds.delete(clientId);
+            saveLegacyClients();
+            return fetchServerVersion().then(function (serverVersion) {
+              if (!serverVersion || versionCompatible(version, serverVersion)) return factory();
+              notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+              return versionMismatchResponse();
+            });
           }
           if (version) _clientVersions.set(clientId, version);
           notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: CACHE_VERSION, reason: 'legacy-client' });
@@ -233,7 +265,28 @@ function guardVersionSensitive(e, url, factory) {
         return versionMismatchResponse();
       });
     } else if (!clientVersion) {
-      return factory();
+      if (!clientId) return factory();
+      return fetchServerVersion().then(function (serverVersion) {
+        if (!serverVersion || versionCompatible(CACHE_VERSION, serverVersion)) return factory();
+        return self.clients.get(clientId).then(function (client) {
+          if (!client) {
+            notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+            return versionMismatchResponse();
+          }
+          return queryClientVersion(client).then(function (version) {
+            if (version) {
+              _clientVersions.set(clientId, version);
+              saveLegacyClients();
+            }
+            if (version && versionCompatible(version, serverVersion)) return factory();
+            notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+            return versionMismatchResponse();
+          });
+        }).catch(function () {
+          notifyClient(clientId, { type: 'APP_VERSION_MISMATCH', version: serverVersion, reason: 'server-newer' });
+          return versionMismatchResponse();
+        });
+      });
     }
     return fetchServerVersion().then(function (serverVersion) {
       if (!serverVersion || versionCompatible(clientVersion, serverVersion)) return factory();
@@ -249,29 +302,29 @@ self.addEventListener('message', function (e) {
     const id = e.source && e.source.id;
     const version = typeof data.version === 'string' ? data.version : '';
     if (!id || !version) return;
+    const prevVersion = _clientVersions.get(id);
     _clientVersions.set(id, version);
+    const versionChanged = prevVersion !== version;
     const compatible = versionCompatible(version, CACHE_VERSION);
     if (compatible) {
       _freshClientIds.delete(id);
       // 兼容握手立即在内存解除 legacy，避免删除持久化尚未完成时被并发请求误读。
       if (_legacyLoaded) {
-        if (_legacyClientIds.delete(id)) saveLegacyClients();
+        if (_legacyClientIds.delete(id) || versionChanged) saveLegacyClients();
       } else {
         loadLegacyClients().then(function () {
-          if (_legacyClientIds.delete(id)) return saveLegacyClients();
+          if (_legacyClientIds.delete(id) || versionChanged) return saveLegacyClients();
         }).catch(function () {});
       }
     } else if (_legacyLoaded) {
-      if (!_legacyClientIds.has(id)) {
-        _legacyClientIds.add(id);
-        saveLegacyClients();
-      }
+      const added = !_legacyClientIds.has(id);
+      if (added) _legacyClientIds.add(id);
+      if (added || versionChanged) saveLegacyClients();
     } else {
       loadLegacyClients().then(function () {
-        if (!_legacyClientIds.has(id)) {
-          _legacyClientIds.add(id);
-          return saveLegacyClients();
-        }
+        const added = !_legacyClientIds.has(id);
+        if (added) _legacyClientIds.add(id);
+        if (added || versionChanged) return saveLegacyClients();
       }).catch(function () {});
     }
   } else if (data.type === 'GET_SW_VERSION' && e.ports && e.ports[0]) {
@@ -865,7 +918,7 @@ self.addEventListener('fetch', function (e) {
       if (incomingId) {
         if (_freshClientIds.size > 200) _freshClientIds.clear();
         _freshClientIds.add(incomingId);
-        _clientVersions.delete(incomingId);
+        if (_clientVersions.delete(incomingId)) changed = true;
         if (_legacyClientIds.delete(incomingId)) changed = true;
       }
       return changed ? saveLegacyClients() : null;

@@ -126,6 +126,12 @@ function startArtifactServer(siteDir) {
         "const CACHE_VERSION = '" + swVersionOverride + "';"
       );
       body = Buffer.from(txt, 'utf8');
+    } else if (decoded === '/js/app.js' && swVersionOverride) {
+      const txt = body.toString('utf8').replace(
+        /const APP_VERSION = '([^']+)';/,
+        "const APP_VERSION = '" + swVersionOverride + "';"
+      );
+      body = Buffer.from(txt, 'utf8');
     }
     res.writeHead(200, { 'Content-Type': ct, 'Cache-Control': 'no-cache' });
     res.end(body);
@@ -137,6 +143,7 @@ function startArtifactServer(siteDir) {
       const port = server.address().port;
       resolve({
         server,
+        siteDir,
         base: 'http://127.0.0.1:' + port + PREFIX,
         setSwVersionOverride(v) { swVersionOverride = v; },
         setNetworkDown(v) { networkDown = !!v; }
@@ -175,6 +182,13 @@ const capabilitySnapshots = {};
 async function runSuiteForEngine(env, serverCtrl, manifest) {
   const r = env.reporter;
   const BASE = serverCtrl.base;
+  const expectedPosts = Number(manifest && manifest.generatedContent && manifest.generatedContent.posts && manifest.generatedContent.posts.count) || 0;
+  const expectedSitemapUrls = Number(manifest && manifest.closure && manifest.closure.sitemapUrls) || 0;
+  const swSrcPath = path.join(serverCtrl.siteDir || ROOT, 'sw.js');
+  const baseSwVersion = (/const CACHE_VERSION = '([^']+)';/.exec(fs.readFileSync(swSrcPath, 'utf8')) || [])[1] || '';
+  const nextSwVersion = /^(\d{4}-\d{2}-\d{2}-)(\d+)$/.test(baseSwVersion)
+    ? baseSwVersion.replace(/^(\d{4}-\d{2}-\d{2}-)(\d+)$/, (_, p, n) => p + (Number(n) + 1))
+    : '2099-01-01-1';
 
   // ---------------- M0: 浏览器能力探测 ----------------
   {
@@ -215,7 +229,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60000 });
     await page.waitForSelector('#app a[href^="#/post/"]', { timeout: 30000 });
     const homePosts = await page.locator('#app a[href^="#/post/"]').count();
-    r.check('M1', '白名单产物首页加载 138 篇文章', homePosts === 138, 'posts=' + homePosts);
+    r.check('M1', '白名单产物首页加载全部正式文章（' + expectedPosts + ' 篇）', expectedPosts > 0 && homePosts === expectedPosts, 'posts=' + homePosts + ' expected=' + expectedPosts);
 
     // 非法 SPA 路由与不存在文章 ID 容错
     await page.evaluate(() => { location.hash = '#/does-not-exist-route-m5d'; });
@@ -432,7 +446,7 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     } finally {
       serverCtrl.setNetworkDown(false);
     }
-    r.check('M4', '离线模式可正常加载已缓存首页', offlineLinks === 138, 'offline_links=' + offlineLinks);
+    r.check('M4', '离线模式可正常加载已缓存首页', expectedPosts > 0 && offlineLinks === expectedPosts, 'offline_links=' + offlineLinks + ' expected=' + expectedPosts);
 
     // 双版本交接：打开编辑器写未保存草稿 + 标记令牌 -> 服务端切换新 SW 版本 -> 触发 update -> 验证无强制刷新、草稿不丢、手动刷新后正常
     const editorTab = await ctx.newPage();
@@ -452,12 +466,46 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     page.on('framenavigated', onNav);
     editorTab.on('framenavigated', onNav);
 
-    serverCtrl.setSwVersionOverride('2026-12-24-1-m5d-v2');
+    serverCtrl.setSwVersionOverride(nextSwVersion);
     await page.evaluate(async () => {
       const reg = await navigator.serviceWorker.getRegistration();
       if (reg) await reg.update();
     });
-    await sleep(1500);
+
+    const queryControllerState = (p) => p.evaluate(async (args) => {
+      const ctrl = navigator.serviceWorker && navigator.serviceWorker.controller;
+      const version = ctrl ? await new Promise((resolve) => {
+        const ch = new MessageChannel();
+        const timer = setTimeout(() => resolve(null), 1000);
+        ch.port1.onmessage = (ev) => {
+          clearTimeout(timer);
+          resolve((ev.data && ev.data.version) || null);
+        };
+        try { ctrl.postMessage({ type: 'GET_SW_VERSION' }, [ch.port2]); }
+        catch (err) { clearTimeout(timer); resolve(null); }
+      }) : null;
+      const names = await caches.keys();
+      const banner = document.getElementById('appUpdateBanner');
+      return {
+        controller: version,
+        hasNewCache: names.some((n) => n.indexOf(args.next) !== -1),
+        hasOldCache: names.some((n) => n.indexOf(args.base) !== -1),
+        caches: names,
+        appVersion: window.__APP_VERSION__ || null,
+        bannerVisible: !!banner && !banner.hidden,
+        bannerReason: banner ? (banner.dataset.reason || '') : ''
+      };
+    }, { next: nextSwVersion, base: baseSwVersion });
+
+    let handoffSw = null;
+    const handoffDeadline = Date.now() + 15000;
+    while (Date.now() < handoffDeadline) {
+      handoffSw = await queryControllerState(page);
+      if (handoffSw.controller === nextSwVersion && handoffSw.hasNewCache && !handoffSw.hasOldCache) break;
+      await sleep(200);
+    }
+    await sleep(300);
+    handoffSw = await queryControllerState(page);
 
     const preReload = await Promise.all([
       page.evaluate(() => window.__M5D_NO_FORCED_RELOAD__ === 'ALIVE'),
@@ -466,23 +514,32 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
         hasMarker: (document.getElementById('editorContent').value || '').includes(m)
       }), draftMarker)
     ]);
-    r.check('M4', 'SW 新版本到达时旧页面不强制刷新且草稿不丢失',
+    r.check('M4', 'SW 新版本真正接管且旧页面不强制刷新、草稿保留并提示更新',
+      handoffSw && handoffSw.controller === nextSwVersion &&
+      handoffSw.hasNewCache && !handoffSw.hasOldCache &&
+      handoffSw.bannerVisible &&
       forcedNavs === 0 && preReload[0] && preReload[1].alive && preReload[1].hasMarker,
-      JSON.stringify({ forcedNavs, homeAlive: preReload[0], editor: preReload[1] }));
+      JSON.stringify({ handoffSw, forcedNavs, homeAlive: preReload[0], editor: preReload[1] }));
 
     page.off('framenavigated', onNav);
     editorTab.off('framenavigated', onNav);
 
-    // 首次手动刷新后草稿与正文正常恢复
+    // 首次手动刷新后草稿与正文正常恢复且进入新版本无 503
+    errors503.length = 0;
     await editorTab.reload({ waitUntil: 'load', timeout: 60000 });
     await editorTab.waitForSelector('#editorContent', { state: 'visible', timeout: 25000 });
     const restoredAfterHandoff = await editorTab.inputValue('#editorContent');
     await page.reload({ waitUntil: 'load', timeout: 60000 });
     await page.waitForSelector('#app a[href^="#/post/"]', { timeout: 25000 });
     const homeAfterHandoff = await page.locator('#app a[href^="#/post/"]').count();
-    r.check('M4', '首次手动刷新后正文与草稿正常恢复且无 503',
-      restoredAfterHandoff.includes(draftMarker) && homeAfterHandoff === 138 && errors503.length === 0,
-      'home=' + homeAfterHandoff + ' errors503=' + errors503.length);
+    const postReloadSw = await queryControllerState(page);
+    r.check('M4', '首次手动刷新后进入新版本、正文与草稿正常恢复且无 503',
+      postReloadSw.appVersion === nextSwVersion &&
+      postReloadSw.controller === nextSwVersion &&
+      restoredAfterHandoff.includes(draftMarker) &&
+      expectedPosts > 0 && homeAfterHandoff === expectedPosts &&
+      errors503.length === 0,
+      JSON.stringify({ app: postReloadSw.appVersion, ctrl: postReloadSw.controller, home: homeAfterHandoff, expected: expectedPosts, errors503: errors503.length }));
 
     serverCtrl.setSwVersionOverride(null);
     r.check('M4', 'CSP/SW/交接流程无未处理异常', pageErrors.length === 0, pageErrors.join(' | ') || 'none');
@@ -500,27 +557,45 @@ async function runSuiteForEngine(env, serverCtrl, manifest) {
     const testJs = await fetchStatus(BASE + '/tests/test8.js');
 
     r.check('M5', '白名单产物 /blog/feed.xml 与 /blog/sitemap.xml 有效',
-      rss.status === 200 && rss.body.includes('<rss') && sm.status === 200 && smUrls === 155,
-      'rss=' + rss.status + ' sitemapUrls=' + smUrls);
+      rss.status === 200 && rss.body.includes('<rss') && sm.status === 200 && expectedSitemapUrls > 0 && smUrls === expectedSitemapUrls,
+      'rss=' + rss.status + ' sitemapUrls=' + smUrls + ' expected=' + expectedSitemapUrls);
     r.check('M5', '白名单产物自定义 404 与非运行时路径阻断',
       missing.status === 404 && readme.status === 404 && pkg.status === 404 && testJs.status === 404,
       JSON.stringify({ missing: missing.status, readme: readme.status, pkg: pkg.status, testJs: testJs.status }));
 
-    // Giscus 在外部服务被阻断时优雅降级
+    // Giscus 在外部服务被阻断时优雅降级（真实 SPA 文章页注入 client.js 并验证请求被阻断）
     const ctx = await env.browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
-    await blockExternalRequests(ctx);
+    let giscusBlockedCount = 0;
+    await ctx.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith('http://127.0.0.1') || url.startsWith('data:') ||
+          url.startsWith('blob:') || url.startsWith('about:')) {
+        return route.continue();
+      }
+      if (url.includes('giscus.app')) giscusBlockedCount++;
+      return route.abort('failed');
+    });
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', (e) => errs.push(e.message));
-    await page.goto(BASE + '/posts/vla-model-intro.html', { waitUntil: 'load', timeout: 60000 });
+    await page.goto(BASE + '/#/post/vla-model-intro', { waitUntil: 'load', timeout: 60000 });
+    await page.waitForSelector('.article-detail-body', { timeout: 30000 });
+    await page.waitForSelector('#giscus-container script[src*="giscus.app/client.js"]', { state: 'attached', timeout: 15000 });
     await sleep(800);
-    const giscusCheck = await page.evaluate(() => ({
-      hasGiscusMarkup: document.documentElement.innerHTML.includes('giscus'),
-      bodyLen: (document.body.innerText || '').trim().length
-    }));
-    r.check('M5', 'Giscus 外部服务不可达时文章页优雅降级无报错',
-      giscusCheck.hasGiscusMarkup && giscusCheck.bodyLen > 400 && errs.length === 0,
-      JSON.stringify({ ...giscusCheck, errs: errs.length }));
+    const giscusCheck = await page.evaluate(() => {
+      const container = document.getElementById('giscus-container');
+      const script = container ? container.querySelector('script[src="https://giscus.app/client.js"]') : null;
+      const body = document.querySelector('.article-detail-body');
+      return {
+        hasContainer: !!container,
+        hasClientScript: !!script,
+        bodyLen: body ? (body.innerText || '').trim().length : 0
+      };
+    });
+    r.check('M5', 'Giscus 外部服务不可达时 SPA 文章页优雅降级无报错',
+      giscusCheck.hasContainer && giscusCheck.hasClientScript && giscusBlockedCount > 0 &&
+      giscusCheck.bodyLen > 400 && errs.length === 0,
+      JSON.stringify({ ...giscusCheck, giscusBlockedCount, errs: errs.length }));
     await ctx.close();
   }
 

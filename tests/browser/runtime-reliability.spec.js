@@ -14,6 +14,7 @@ const PREFIX = '/blog';
 const CHANNEL = process.env.PW_CHANNEL || 'chrome';
 const SW_VERSION = (/const CACHE_VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8')) || [])[1] || '';
 const APP_VERSION = (/const APP_VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8')) || [])[1] || '';
+const EXPECTED_POSTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'static-post-pages.json'), 'utf8')).posts.length;
 const V1_VERSION = '2026-12-17-9';
 const POST_ID = 'smart-manufacturing-joint-simulation-case';
 const DRAFT_NEW_MARK = '未保存草稿内容 M5A-DRAFT-MARK';
@@ -545,6 +546,80 @@ async function setHash(page, hash, wait = 420) {
       await ctx.close();
     }
 
+    // ============================================================ A2b SW 回收重启后的版本一致性
+    {
+      swState.active = 0; swState.faults = {}; swState.override = {};
+      const ctx = await browser.newContext({ serviceWorkers: 'allow' });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', e => errors.push(String(e.message || e)));
+      await page.goto(swBase + PREFIX + '/', { waitUntil: 'load', timeout: 60000 });
+      const controlled = await waitControlled(page);
+      await waitHomeReady(page);
+      await sleep(500);
+      check('A2b V1 页面被接管并完成 CLIENT_HELLO 持久化窗口', controlled);
+
+      // 第一次回收 SW（依赖持久化到 __m5a_legacy_clients__ 的版本记录）
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send('ServiceWorker.enable');
+      await cdp.send('ServiceWorker.stopAllWorkers');
+      await sleep(350);
+
+      // 服务器切到 V2 但注入必需资源 500（新 SW 无法完成安装，仍由旧 SW 重启后服务）
+      swState.active = 1;
+      swState.faults['/vendor/purify.min.js'] = 500;
+      await setHash(page, '#/tech', 900);
+      const afterRestartTech = await page.evaluate(() => {
+        const b = document.querySelector('#appUpdateBanner');
+        return {
+          build: window.__PAGE_BUILD__,
+          mark: window.__LAZY_MARK_TECH__ || null,
+          loaded: typeof window.TechNavigation !== 'undefined',
+          bannerVisible: !!b && !b.hidden,
+          reason: b ? b.dataset.reason : ''
+        };
+      });
+      check('A2b SW 重启后旧页面延迟加载 #/tech 被隔离（不混入 V2）',
+        afterRestartTech.build === 'v1' && afterRestartTech.mark !== 'v2' && !afterRestartTech.loaded &&
+        afterRestartTech.bannerVisible && afterRestartTech.reason === 'version-mismatch',
+        JSON.stringify(afterRestartTech));
+
+      // 第二次：清除 __m5a_legacy_clients__ 后再次停止 SW，验证按需客户端版本探测兜底
+      await setHash(page, '#/', 400);
+      await page.evaluate(async (ver) => {
+        const cache = await caches.open('blog-' + ver);
+        const keys = await cache.keys();
+        for (const req of keys) {
+          if (req.url.indexOf('__m5a_legacy_clients__') !== -1) {
+            await cache.delete(req);
+          }
+        }
+      }, V1_VERSION);
+      await cdp.send('ServiceWorker.stopAllWorkers');
+      await sleep(350);
+
+      await setHash(page, '#/lab/robot-2r', 900);
+      const afterMetaClearLab = await page.evaluate(() => {
+        const b = document.querySelector('#appUpdateBanner');
+        return {
+          build: window.__PAGE_BUILD__,
+          mark: window.__LAZY_MARK_LAB__ || null,
+          loaded: typeof window.RobotKinematics !== 'undefined',
+          bannerVisible: !!b && !b.hidden,
+          reason: b ? b.dataset.reason : ''
+        };
+      });
+      check('A2b 清除持久化元数据并重启 SW 后按需探测仍阻断 V2 混版',
+        afterMetaClearLab.build === 'v1' && afterMetaClearLab.mark !== 'v2' && !afterMetaClearLab.loaded &&
+        afterMetaClearLab.bannerVisible && afterMetaClearLab.reason === 'version-mismatch',
+        JSON.stringify(afterMetaClearLab));
+
+      check('A2b SW 重启回归阶段无未捕获页面错误', errors.length === 0, errors.slice(0, 3).join(' | '));
+      delete swState.faults['/vendor/purify.min.js'];
+      swState.active = 0;
+      await ctx.close();
+    }
+
     // ============================================================ B 路由安全解码
     {
       const ctx = await browser.newContext();
@@ -694,7 +769,7 @@ async function setHash(page, hash, wait = 420) {
       // 恢复导航并做正常功能回归
       await setHash(page, '#/', 700);
       const homeCards = await waitHomeReady(page, 10000);
-      check('B7 正常功能回归：首页渲染文章卡片', homeCards === 138, homeCards);
+      check('B7 正常功能回归：首页渲染文章卡片', EXPECTED_POSTS > 0 && homeCards === EXPECTED_POSTS, homeCards + ' / ' + EXPECTED_POSTS);
       await setHash(page, '#/post/' + encodeURIComponent(samples.postId), 1200);
       await page.waitForFunction(() => {
         const b = document.querySelector('#app .article-detail-body');
