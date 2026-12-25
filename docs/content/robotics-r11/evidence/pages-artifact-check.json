@@ -13,15 +13,15 @@
       "count": 150
     },
     "root-public": {
-      "bytes": 177752,
+      "bytes": 177749,
       "count": 8
     },
     "runtime-data": {
-      "bytes": 2225151,
+      "bytes": 2225148,
       "count": 3
     },
     "runtime-js": {
-      "bytes": 2324466,
+      "bytes": 2324457,
       "count": 42
     },
     "static-note-page": {
@@ -29,7 +29,7 @@
       "count": 14
     },
     "static-post-page": {
-      "bytes": 2466516,
+      "bytes": 2466495,
       "count": 150
     },
     "stylesheet": {
@@ -46,7 +46,7 @@
     "feedInternalLinks": 151,
     "firstScreenJs": {
       "budgetBytes": 640000,
-      "bytes": 607392,
+      "bytes": 607383,
       "files": [
         "js/early-loader.js",
         "js/data.js",
@@ -54,7 +54,7 @@
         "js/knowledge.js",
         "js/app.js"
       ],
-      "headroomBytes": 32608,
+      "headroomBytes": 32617,
       "method": "scripts/resource_budget.py:first_screen_manifest(index.html)"
     },
     "htmlPages": 167,
@@ -98,7 +98,7 @@
     "sameFileHashes": true,
     "sameOutputListing": true
   },
-  "totalBytes": 9444527,
-  "treeDigest": "cc7afea57e63281fff73c4cda89296a7a7f9547355f5c2d110a13b36c50a07e2",
+  "totalBytes": 9444491,
+  "treeDigest": "6c49c87dd44653d0db2db1b39f936b34bb6c9ddd21a9668638d5bc421560fe06",
   "warnings": []
 }

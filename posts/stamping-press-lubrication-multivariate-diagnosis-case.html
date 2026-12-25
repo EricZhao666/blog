@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
-  <meta name="description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
+  <meta name="description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
   <title>综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照） · Eric's Notebook</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Eric's Notebook">
   <meta property="og:title" content="综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照） · Eric's Notebook">
-  <meta property="og:description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
+  <meta property="og:description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
   <meta property="og:url" content="https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html">
   <meta property="og:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照） · Eric's Notebook">
-  <meta name="twitter:description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
+  <meta name="twitter:description" content="基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。">
   <meta name="twitter:image" content="https://ericzhao666.github.io/blog/icons/icon-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）","description":"基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 综合案例, 过程诊断, 多变量, 故障诊断","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）","description":"基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"zh-CN","keywords":"工业时序, 综合案例, 过程诊断, 多变量, 故障诊断","articleSection":"工业时序数据分析与过程诊断系列","author":{"@type":"Person","name":"Eric Zhao"},"publisher":{"@type":"Organization","name":"Eric's Notebook"},"image":"https://ericzhao666.github.io/blog/icons/icon-512.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://ericzhao666.github.io/blog/posts/stamping-press-lubrication-multivariate-diagnosis-case.html"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#app">跳到主要内容</a>
@@ -51,11 +51,11 @@
         <h1 class="article-detail-title">综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）</h1>
         <div class="article-detail-meta">
           <span class="meta-item">📅 2026年十二月25日</span>
-          <span class="meta-item">⏱ 12 分钟阅读</span>
+          <span class="meta-item">⏱ 8 分钟阅读</span>
           <span class="meta-item">📚 工业时序数据分析与过程诊断系列</span>
           <div class="article-card-tags"><a class="tag" href="../#/tags/%E5%B7%A5%E4%B8%9A%E6%97%B6%E5%BA%8F">工业时序</a><a class="tag" href="../#/tags/%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B">综合案例</a><a class="tag" href="../#/tags/%E8%BF%87%E7%A8%8B%E8%AF%8A%E6%96%AD">过程诊断</a><a class="tag" href="../#/tags/%E5%A4%9A%E5%8F%98%E9%87%8F">多变量</a><a class="tag" href="../#/tags/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD">故障诊断</a></div>
         </div>
-        <p class="course-notes-summary">基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。</p>
+        <p class="course-notes-summary">基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。</p>
       </div>
       <div class="article-detail-body markdown-body">
 

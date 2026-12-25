@@ -15,12 +15,12 @@
   "postIdsSha256": "0ec732529084b8578e0d4731d7e3f4a0412b0d114d3c5d3dd0cb1bc10ce26757",
   "paperIdsSha256": "c547232cac112bbf802665afef1f4d3d74cb40ab1af1d3ba948fd64d6f3812b8",
   "idsDigest": "fda5b858c1deafc1b6b6cb61e3961964306de541cc9541f71a447b3f58ffddb2",
-  "firstScreenJsBytes": 607392,
+  "firstScreenJsBytes": 607383,
   "firstScreenJsBudgetBytes": 640000,
-  "firstScreenJsHeadroomBytes": 32608,
+  "firstScreenJsHeadroomBytes": 32617,
   "swVersion": "2026-12-25-3",
-  "swAssetDigest": "32a7dcfba1e0def34ffcf77d03b323dd07354f466aeb624bd222d420024a3bbe",
+  "swAssetDigest": "0640c2f66edcc547458edec8e928779ac9cba98c35e4924d52eea954a197fcb2",
   "whitelistFiles": 379,
-  "whitelistBytes": 9444527,
-  "treeDigest": "cc7afea57e63281fff73c4cda89296a7a7f9547355f5c2d110a13b36c50a07e2"
+  "whitelistBytes": 9444491,
+  "treeDigest": "6c49c87dd44653d0db2db1b39f936b34bb6c9ddd21a9668638d5bc421560fe06"
 }

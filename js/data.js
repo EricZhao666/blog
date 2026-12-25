@@ -1372,7 +1372,7 @@ const POSTS = [
     excerpt: '解析产线多源采集中的时钟漂移、NTP/PTP 同步误差、边缘环形缓冲与乱序断点续传架构，避免多变量时滞与诊断失真。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 1,
-    readingMinutes: 9
+    readingMinutes: 6
   },
   {
     id: 'multirate-signal-alignment-resampling',
@@ -1382,7 +1382,7 @@ const POSTS = [
     excerpt: '建立多采样率异构传感信号的抗混叠抽取、多相插值与事件驱动非均匀网格对齐方法，量化重采样引起的相位与幅值畸变。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 2,
-    readingMinutes: 9
+    readingMinutes: 6
   },
   {
     id: 'industrial-signal-preprocessing-filtering-outliers',
@@ -1392,7 +1392,7 @@ const POSTS = [
     excerpt: '对比离线零相位滤波与在线低延迟因果滤波，结合 Hampel 抗野值滤波、缺失值插补与基线去趋势构建稳健预处理流水线。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 3,
-    readingMinutes: 9
+    readingMinutes: 6
   },
   {
     id: 'fft-stft-time-frequency-analysis',
@@ -1402,7 +1402,7 @@ const POSTS = [
     excerpt: '剖析工业非平稳信号频谱泄漏、窗函数主旁瓣权衡、STFT 时频分辨率极限与同步压缩变换，并给出工程诊断判据。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 4,
-    readingMinutes: 9
+    readingMinutes: 6
   },
   {
     id: 'motion-trajectory-differentiation-vibration-features',
@@ -1412,7 +1412,7 @@ const POSTS = [
     excerpt: '解决编码器位置数值微分的高频噪声放大问题，对比 Savitzky-Golay 与卡尔曼跟踪微分，并系统提炼时频域冲击振动特征。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 5,
-    readingMinutes: 10
+    readingMinutes: 7
   },
   {
     id: 'industrial-steady-state-detection-regime-segmentation',
@@ -1422,7 +1422,7 @@ const POSTS = [
     excerpt: '利用 Cao-Rhinehart R 统计量与多变量工况聚类区分稳态与过渡态，消除换型与启停引发的过程监控误报。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 6,
-    readingMinutes: 9
+    readingMinutes: 6
   },
   {
     id: 'changepoint-detection-process-drift-analysis',
@@ -1432,7 +1432,7 @@ const POSTS = [
     excerpt: '对比离线 PELT 与在线贝叶斯变化点检测 BOCPD，结合多变量重构贡献度解耦阶跃突变、渐进漂移与工况切换。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 7,
-    readingMinutes: 10
+    readingMinutes: 7
   },
   {
     id: 'multivariate-timeseries-correlation-lag-analysis',
@@ -1442,7 +1442,7 @@ const POSTS = [
     excerpt: '通过预白化互相关、Granger 因果检验与非线性传递熵定位工业扰动传播路径与纯滞后，避免伪相关与反馈闭环误判。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 8,
-    readingMinutes: 9
+    readingMinutes: 6
   },
   {
     id: 'industrial-soft-sensing-state-estimation',
@@ -1452,7 +1452,7 @@ const POSTS = [
     excerpt: '面向难以在线高频测量的工业关键质量与隐含状态，融合 PLS、自适应软测量、贝叶斯推理与无迹卡尔曼滤波实现可信估计。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 9,
-    readingMinutes: 10
+    readingMinutes: 6
   },
   {
     id: 'timeseries-forecasting-predictive-uncertainty',
@@ -1462,7 +1462,7 @@ const POSTS = [
     excerpt: '从 ETS 状态空间与概率预测出发，引入分位数共形回归 CQR 校准工业多步预测区间覆盖率，并明确分布漂移下的失效边界。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 10,
-    readingMinutes: 10
+    readingMinutes: 6
   },
   {
     id: 'industrial-tsdb-realtime-streaming-architecture',
@@ -1472,17 +1472,17 @@ const POSTS = [
     excerpt: '剖析 Gorilla 压缩、LSM/TSM 存储引擎、Dataflow 水位线与延迟数据处理机制，构建低延迟可回放的工业实时诊断流水线。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 11,
-    readingMinutes: 10
+    readingMinutes: 6
   },
   {
     id: 'stamping-press-lubrication-multivariate-diagnosis-case',
     title: '综合工程案例：冲压机润滑系统多变量时序诊断（四类方法同输入对照）',
     date: '2026-12-25',
     tags: ['工业时序', '综合案例', '过程诊断', '多变量', '故障诊断'],
-    excerpt: '基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 种采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。',
+    excerpt: '基于可复现冲压机润滑系统合成仿真，在 8 类工况与 3 采样率下同输入对照四类诊断方法，并呈现耦合漂移反例边界。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 12,
-    readingMinutes: 12
+    readingMinutes: 8
   }
 ];
 
