@@ -1,31 +1,36 @@
 #!/usr/bin/env python3
-"""Content-R11-R Reproducible Engineering Case Study:
+"""Content-R11-R1 Reproducible Engineering Case Study (Alarm Persistence & False Alarm Boundary Fix):
 Stamping Press Lubrication System Multivariate Time-Series Diagnosis (Synthetic Simulation).
 
 Strictly synthetic physics-informed simulation. No real factory or enterprise data is used.
+Historical lineage: extends merged Content-R11-R (PR #84, merge commit 86b1984fc8876682794f7adc3aae9a389ee6f9b6);
+R11-R original frozen reports/baselines/evidence are preserved unchanged and archived byte-for-byte under
+docs/content/robotics-r11/r11-r1/history_r11_r/.
 
-Key engineering properties (remediated in Content-R11-R):
-1. Physical viscosity units: distinguishes ISO VG 68 nominal kinematic viscosity
-   nu_40 = 68.0 mm^2/s at 40 C, synthetic oil density rho(T) in g/cm^3, and dynamic
-   viscosity mu(T) = rho(T) * nu(T) in mPa*s (synthetic exponential approximation, NOT
-   a calibrated commercial ISO VG 68 ASTM D341 curve).
-2. Honest method naming matching actual implementations:
-   - M1_fixed_threshold: Fixed threshold
-   - M2_reg_mahalanobis_ewma: Regularized Mahalanobis distance + EWMA
-   - M3_regime_residual_ewma: Regime-normalized residual + EWMA
-   - M4_multivariate_physics_ewma_rules: Multivariate physics residual + EWMA + rule attribution
-3. Strict disjoint split:
+Key engineering properties:
+1. Physical viscosity units: distinguishes ISO VG 68 nominal kinematic viscosity nu_40 = 68.0 mm^2/s,
+   synthetic density rho(T), and dynamic viscosity mu(T) = rho(T) * nu(T) in mPa*s (synthetic exponential approximation).
+2. Honest method naming matching actual signal-processing models (frozen keys for schema continuity):
+   - M1_fixed_threshold: Fixed threshold (4 independent channels: dp, bearing_temp raw w/o fill, flow, p_post)
+   - M2_reg_mahalanobis_ewma: Regularized Mahalanobis distance + EWMA (1 T2 EWMA channel)
+   - M3_regime_residual_ewma: Regime-normalized residual + EWMA (3 independent channels: dp, -q, tb)
+   - M4_multivariate_physics_ewma_rules: Multivariate physics residual + EWMA + state-machine rule attribution
+     (3 independent channels: clog/ewma_r, flow/-ewma_q, tb/ewma_tb)
+3. Three-layer alarm pipeline (Content-R11-R1, see r11-r1/ALARM_STATE_MACHINE_DESIGN.md):
+   - Layer 1: independent 5-state persistence machine per channel (IDLE/PENDING/ACTIVE/RECOVERING/HOLD_INVALID),
+     real timestamp durations, hysteresis release thresholds (1/1.06 or 1.06 margin), graded missing-data expiry,
+     high-water timestamp gate and max sampling gap (1.5 * expected_dt_s).
+   - Layer 2: method-family-local OR fusion of already-confirmed channel latch states only (zero cross-channel
+     duration accumulators); event_id allocated on real 0->1 fusion latch rising edges with channel confirmation;
+     never split by fault_active boundaries.
+   - Layer 3: fault attribution decoupled from alarm confirmation; S6 sensor drift and S10 real bearing overheating
+     remain 'thermal_residual_ambiguous' (single thermocouple physical identifiability boundary preserved).
+4. Strict disjoint split (unchanged):
    - TRAIN_SEEDS = [10001, 10002] (normal S1-S3) -> parameter fitting
-   - CALIB_SEEDS = [20001, 20002] (normal S1-S3) -> threshold calibration & freeze
-   - TEST_SEEDS  = [30001, 30002, 30003, 30004, 30005] -> independent multi-seed evaluation
-4. Ideal model-matched baseline + physical parameter mismatch (S9, S11) + genuine bearing
-   overheating (S10) + honest coupled counterexample (S8). Single bearing thermocouple cannot
-   distinguish sensor drift from real bearing overheating -> M4 outputs
-   'thermal_residual_ambiguous' rather than forcing 'sensor_drift'.
-5. Fair sampling-rate comparison (10 Hz, 1 Hz, 0.2 Hz): derived from the SAME 10 Hz latent
-   physical trajectory with causal anti-aliasing boxcar decimation, unified physical EWMA time
-   constant alpha = 1 - exp(-dt / tau), and timestamp-based sustained alarm persistence.
-6. Exports deterministic gzipped pointwise alarm & attribution evidence for independent audit.
+   - CALIB_SEEDS = [20001, 20002] (normal S1-S3) -> threshold calibration & freeze (margin factor 1.06 unchanged)
+   - TEST_SEEDS  = [30001, 30002, 30003, 30004, 30005] -> independent multi-seed evaluation (never used to tune thresholds)
+5. Fair sampling-rate comparison (10 Hz, 1 Hz, 0.2 Hz) and factor ablation; deterministic gzipped rich pointwise
+   evidence including raw sensor values, per-channel states/durations/flags and fused alarm/event ids for standalone audit.
 """
 import csv
 import gzip
@@ -33,9 +38,14 @@ import io
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
 CASE_DIR = Path(__file__).resolve().parent
+if str(CASE_DIR) not in sys.path:
+    sys.path.insert(0, str(CASE_DIR))
+
+import alarm_state_machine as asm  # noqa: E402
 
 TRAIN_SEEDS = [10001, 10002]
 CALIB_SEEDS = [20001, 20002]
@@ -46,6 +56,8 @@ DURATION_S = 600.0
 EWMA_TAU_S = 4.0
 DECAY_TAU_S = 10.0
 PERSIST_DURATION_S = 3.0
+CALIB_MARGIN_FACTOR = 1.06
+MAX_GAP_FACTOR = 1.5
 
 # Synthetic physical model constants (nominal observer values)
 ISO_VG68_NU40_MM2S = 68.0      # Nominal kinematic viscosity at 40 C (mm^2/s, cSt)
@@ -596,13 +608,13 @@ def fit_and_calibrate_models(
                 ewma_m4_q *= decay
 
     # Freeze thresholds strictly from calibration set (99.5% quantile * 1.06 margin)
-    m2_thresh = round(max(12.0, _quantile(cal_t2, 0.995) * 1.06), 4)
-    m3_dp_thresh = round(max(2.6, _quantile(cal_m3_dp, 0.995) * 1.06), 4)
-    m3_q_thresh = round(max(2.8, _quantile(cal_m3_q, 0.995) * 1.06), 4)
-    m3_tb_thresh = round(max(2.6, _quantile(cal_m3_tb, 0.995) * 1.06), 4)
-    m4_r_thresh = round(max(2.8, _quantile(cal_m4_r, 0.995) * 1.06), 4)
-    m4_q_thresh = round(max(3.0, _quantile(cal_m4_q, 0.995) * 1.06), 4)
-    m4_tb_thresh = round(max(3.0, _quantile(cal_m4_tb, 0.995) * 1.06), 4)
+    m2_thresh = round(max(12.0, _quantile(cal_t2, 0.995) * CALIB_MARGIN_FACTOR), 4)
+    m3_dp_thresh = round(max(2.6, _quantile(cal_m3_dp, 0.995) * CALIB_MARGIN_FACTOR), 4)
+    m3_q_thresh = round(max(2.8, _quantile(cal_m3_q, 0.995) * CALIB_MARGIN_FACTOR), 4)
+    m3_tb_thresh = round(max(2.6, _quantile(cal_m3_tb, 0.995) * CALIB_MARGIN_FACTOR), 4)
+    m4_r_thresh = round(max(2.8, _quantile(cal_m4_r, 0.995) * CALIB_MARGIN_FACTOR), 4)
+    m4_q_thresh = round(max(3.0, _quantile(cal_m4_q, 0.995) * CALIB_MARGIN_FACTOR), 4)
+    m4_tb_thresh = round(max(3.0, _quantile(cal_m4_tb, 0.995) * CALIB_MARGIN_FACTOR), 4)
 
     return {
         "ewma_tau_s": ewma_tau_s,
@@ -632,20 +644,49 @@ def fit_and_calibrate_models(
     }
 
 
-def apply_timestamp_persistence(timestamps: list, raw_seq: list, persist_duration_s: float = PERSIST_DURATION_S) -> list:
-    """Confirm alarm when raw_seq remains True continuously for >= persist_duration_s seconds.
-    Uses actual timestamps (t - onset_t >= persist_duration_s) so physical duration is
-    consistent across sampling rates (10 Hz, 1 Hz, 0.2 Hz).
+def apply_timestamp_persistence(
+    timestamps: list,
+    raw_seq: list,
+    persist_duration_s: float = PERSIST_DURATION_S,
+    expected_dt_s: float = None,
+) -> list:
+    """Compatibility persistence wrapper based on real timestamps and strict monotonicity.
+
+    - Missing/False samples break the exceedance chain immediately (never extend duration).
+    - Duplicate, rollback, or non-finite timestamps never advance time (chain reset).
+    - Forward gaps larger than max_gap_s reset the chain at the jump point (no direct confirm).
+    When expected_dt_s is omitted, max_gap_s = min(1.5 * median_positive_dt, 2.0 * persist_duration_s)
+    to preserve legacy callers' sparse timestamp behavior. Production experiments use the
+    per-channel ChannelStateMachine instead of this stateless OR filter.
     """
+    diffs = []
+    for a, b in zip(timestamps, timestamps[1:]):
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) and math.isfinite(a) and math.isfinite(b):
+            if b > a:
+                diffs.append(float(b - a))
+    if expected_dt_s is None:
+        diffs_s = sorted(diffs)
+        med_dt = diffs_s[len(diffs_s) // 2] if diffs_s else float(persist_duration_s)
+        max_gap_s = min(1.5 * med_dt, 2.0 * persist_duration_s)
+    else:
+        max_gap_s = MAX_GAP_FACTOR * float(expected_dt_s)
+
     confirmed = []
     onset_t = None
+    last_t = None
     for t, flag in zip(timestamps, raw_seq):
-        if flag:
-            if onset_t is None:
-                onset_t = t
+        ts_ok = isinstance(t, (int, float)) and not isinstance(t, bool) and math.isfinite(t) and (last_t is None or t > last_t)
+        if not ts_ok:
+            onset_t = None
+            confirmed.append(False)
+            continue
+        gap_jump = last_t is not None and (t - last_t) > max_gap_s + 1e-9
+        last_t = t
+        if flag and not gap_jump:
+            onset_t = t if onset_t is None else onset_t
             confirmed.append((t - onset_t) >= (persist_duration_s - 1e-9))
         else:
-            onset_t = None
+            onset_t = t if (flag and gap_jump) else None
             confirmed.append(False)
     return confirmed
 
@@ -659,17 +700,51 @@ def compute_run_metrics(
     fault_type: str,
     dt: float,
     attr_seq: list = None,
-) -> dict:
-    """Compute operational detection, false alarm, missed detection, and attribution metrics."""
+    event_id_seq: list = None,
+    valid_eval_seq: list = None,
+    fusion_modes: list = None,
+    ch_alarm_masks: list = None,
+    rel_strs: list = None,
+    retrigger_seq: list = None,
+    expected_dt_s: float = None,
+    return_events: bool = False,
+):
+    """Compute detection, false alarm, missed detection, delay, and attribution metrics.
+
+    Contract:
+    - When event_id_seq is None (legacy direct callers): run the original R11-R metric formula
+      unchanged so external contracts (0.0s vs None distinction, fixed-grid length normal duration,
+      fault-boundary rising-edge episodes) remain exact.
+    - Production R11-R1 experiments ALWAYS pass event_id_seq and use the event-level, real-timestamp
+      step-weighted engineering metric suite from alarm_state_machine.compute_engineering_metrics.
+    """
+    if event_id_seq is not None:
+        m_dict, ev_list = asm.compute_engineering_metrics(
+            timestamps=timestamps,
+            fault_active=fault_active,
+            raw_seq=raw_seq,
+            confirmed_seq=confirmed_seq,
+            fault_start_s=fault_start_s,
+            fault_type=fault_type,
+            expected_dt_s=expected_dt_s if expected_dt_s is not None else dt,
+            attr_seq=attr_seq,
+            event_id_seq=event_id_seq,
+            valid_eval_seq=valid_eval_seq,
+            fusion_modes=fusion_modes,
+            ch_alarm_masks=ch_alarm_masks,
+            rel_strs=rel_strs,
+            retrigger_seq=retrigger_seq,
+        )
+        return (m_dict, ev_list) if return_events else m_dict
+
+    # Legacy formula branch (kept verbatim for R11-R direct function contracts)
     n = len(timestamps)
     normal_idx = [i for i in range(n) if not fault_active[i]]
     fault_idx = [i for i in range(n) if fault_active[i]]
 
-    # Point-level FAR on confirmed alarms during normal operation
     fa_points = sum(1 for i in normal_idx if confirmed_seq[i])
     point_far_pct = (fa_points / len(normal_idx) * 100.0) if normal_idx else 0.0
 
-    # False alarm episodes (rising edges of confirmed alarm within normal operation)
     fa_events = 0
     in_ep = False
     for i in range(n):
@@ -723,7 +798,6 @@ def compute_run_metrics(
     if attr_seq is not None and fault_idx:
         confirmed_labels = [attr_seq[i] for i in fault_idx if confirmed_seq[i] and attr_seq[i] != "none"]
         if confirmed_labels:
-            # Deterministic tie-break by sorted label name
             counts = {}
             for lbl in confirmed_labels:
                 counts[lbl] = counts.get(lbl, 0) + 1
@@ -734,25 +808,115 @@ def compute_run_metrics(
         out["attribution_exact_match"] = (top_label == fault_type)
         out["attribution_uncertain"] = top_label.endswith("_ambiguous")
 
-    return out
+    return (out, []) if return_events else out
 
 
-def evaluate_methods(scenario: dict, models: dict) -> tuple:
-    """Run M1-M4 on a single scenario using frozen models. Returns (metrics_dict, pointwise_rows)."""
-    rows = scenario["rows"]
-    fs = scenario["fs"]
+# Family keys and bit-ordered channel specifications (design document section 2.2)
+FAMILY_METHOD_KEY = {
+    "m1": "M1_fixed_threshold",
+    "m2": "M2_reg_mahalanobis_ewma",
+    "m3": "M3_regime_residual_ewma",
+    "m4": "M4_multivariate_physics_ewma_rules",
+}
+FAMILY_ORDER = ["m1", "m2", "m3", "m4"]
+METHOD_SHORT_KEY = {
+    "M1_fixed_threshold": "m1",
+    "M2_reg_mahalanobis_ewma": "m2",
+    "M3_regime_residual_ewma": "m3",
+    "M4_multivariate_physics_ewma_rules": "m4",
+}
+
+# Method-level CSV column suffixes (prefix is m1/m2/m3/m4)
+METHOD_CSV_FIELDS = [
+    "raw", "alarm", "event_id", "fusion_mode",
+    "enabled_mask", "valid_mask", "exceed_mask", "ch_alarm_mask", "new_confirm_mask",
+    "rel", "valid_eval",
+]
+CHANNEL_CSV_SUFFIXES = ["score", "state", "dur", "recov", "hold", "flags"]
+SENSOR_CSV_COLUMNS = [
+    "rpm", "torque", "oil_temp", "mu_est_mpas", "p_pump", "p_post", "delta_p", "flow", "bearing_temp",
+]
+
+
+def build_pointwise_fieldnames() -> list:
+    cols = ["seed", "scenario", "t", "fault_active", "fault_type", "fault_start_s"] + list(SENSOR_CSV_COLUMNS)
+    for fam, chans in build_channel_specs_by_models_keys():
+        for ch in chans:
+            for suf in CHANNEL_CSV_SUFFIXES:
+                cols.append(f"{ch['prefix']}_{suf}")
+    for fam in FAMILY_ORDER:
+        for suf in METHOD_CSV_FIELDS:
+            cols.append(f"{fam}_{suf}")
+    cols.append("m4_attr")
+    return cols
+
+
+def build_channel_specs(models: dict) -> dict:
+    """Ordered channel definitions for M1..M4 from frozen model parameters."""
+    m1, m2, m3, m4 = models["m1"], models["m2"], models["m3"], models["m4"]
+    return {
+        "m1": [
+            {"bit": 0, "id": "dp", "prefix": "m1_dp", "mode": "gt", "enter_th": m1["dp_max"], "enabled_rule": "always", "needs_tb": False},
+            {"bit": 1, "id": "tb", "prefix": "m1_tb", "mode": "gt", "enter_th": m1["tb_max"], "enabled_rule": "always", "needs_tb": True},
+            {"bit": 2, "id": "flow", "prefix": "m1_flow", "mode": "lt", "enter_th": m1["flow_min_running"], "enabled_rule": "running", "needs_tb": False},
+            {"bit": 3, "id": "ppost", "prefix": "m1_ppost", "mode": "lt", "enter_th": m1["ppost_min_running"], "enabled_rule": "running", "needs_tb": False},
+        ],
+        "m2": [
+            {"bit": 0, "id": "t2", "prefix": "m2_t2", "mode": "gt", "enter_th": m2["t2_thresh"], "enabled_rule": "running", "needs_tb": True},
+        ],
+        "m3": [
+            {"bit": 0, "id": "dp", "prefix": "m3_dp", "mode": "abs_gt", "enter_th": m3["dp_thresh"], "enabled_rule": "regime_guard", "needs_tb": False},
+            {"bit": 1, "id": "q", "prefix": "m3_q", "mode": "gt", "enter_th": m3["q_thresh"], "enabled_rule": "regime_guard", "needs_tb": False},
+            {"bit": 2, "id": "tb", "prefix": "m3_tb", "mode": "abs_gt", "enter_th": m3["tb_thresh"], "enabled_rule": "regime_guard", "needs_tb": True},
+        ],
+        "m4": [
+            {"bit": 0, "id": "clog", "prefix": "m4_clog", "mode": "gt", "enter_th": m4["r_thresh"], "enabled_rule": "m4_guard", "needs_tb": False},
+            {"bit": 1, "id": "flow", "prefix": "m4_flow", "mode": "gt", "enter_th": m4["q_thresh"], "enabled_rule": "m4_guard", "needs_tb": False},
+            {"bit": 2, "id": "tb", "prefix": "m4_tb", "mode": "abs_gt", "enter_th": m4["tb_thresh"], "enabled_rule": "always", "needs_tb": True},
+        ],
+    }
+
+
+def build_channel_specs_by_models_keys() -> list:
+    # Ordered names only (no model values needed for static field list)
+    return [
+        ("m1", [{"prefix": "m1_dp"}, {"prefix": "m1_tb"}, {"prefix": "m1_flow"}, {"prefix": "m1_ppost"}]),
+        ("m2", [{"prefix": "m2_t2"}]),
+        ("m3", [{"prefix": "m3_dp"}, {"prefix": "m3_q"}, {"prefix": "m3_tb"}]),
+        ("m4", [{"prefix": "m4_clog"}, {"prefix": "m4_flow"}, {"prefix": "m4_tb"}]),
+    ]
+
+
+POINTWISE_FIELDNAMES = build_pointwise_fieldnames()
+
+EVENT_CSV_FIELDNAMES = [
+    "seed", "scenario", "method", "event_id", "start_index", "end_index", "start_t", "end_t",
+    "span_s", "duration_s", "start_fault_active", "end_fault_active", "crosses_fault_boundary",
+    "onset_class", "end_reason", "retrigger_count", "start_channel_mask", "fusion_mode_max",
+    "overlaps_fault", "overlaps_normal", "attribution_label",
+]
+
+# Bit positions for packed per-channel flags integer in pointwise CSV
+FLAG_ENABLED_BIT = 1 << 0
+FLAG_CH_VALID_BIT = 1 << 1
+FLAG_TS_OK_BIT = 1 << 2
+FLAG_EXCEED_BIT = 1 << 3
+FLAG_BELOW_REL_BIT = 1 << 4
+FLAG_ALARM_BIT = 1 << 5
+FLAG_RETRIGGER_BIT = 1 << 6
+
+
+def compute_signal_scores(rows: list, fs: float, models: dict) -> dict:
+    """Compute per-channel scores and data_valid/enabled sequences with frozen R11-R filter equations.
+
+    On uniform regular timestamps (ts_ok and not gap_jump) dt_step == 1/fs, so filter scores are
+    bit-identical to R11-R. Invalid/duplicate/rollback timestamps and excessive time gaps freeze
+    filter integration (never inject dynamics from unobserved intervals).
+    """
     dt = 1.0 / fs
-    fault_start = scenario["fault_start_s"]
-    fault_type = scenario["fault_type"]
-
-    m1 = models["m1"]
-    m2 = models["m2"]
-    m3 = models["m3"]
-    m4 = models["m4"]
-
-    alpha = ewma_alpha(dt, models["ewma_tau_s"])
-    decay = math.exp(-dt / DECAY_TAU_S)
-    persist_s = models["persist_duration_s"]
+    max_gap_s = MAX_GAP_FACTOR * dt
+    tau = models["ewma_tau_s"]
+    m2, m3, m4 = models["m2"], models["m3"], models["m4"]
 
     ewma_t2 = 0.0
     ewma_m3_dp = 0.0
@@ -763,138 +927,233 @@ def evaluate_methods(scenario: dict, models: dict) -> tuple:
     ewma_m4_tb = 0.0
     tb_obs = rows[0]["bearing_temp"] if rows[0]["bearing_temp"] is not None else rows[0]["oil_temp"] + 4.0
     last_tb = tb_obs
+    hw_t = None
 
-    timestamps = [r["t"] for r in rows]
-    fault_active = [r["fault_active"] for r in rows]
-    raw_alarms = {k: [] for k, _, _ in METHODS}
-    m4_attr_raw = []
+    data = {}
+    for fam, chans in build_channel_specs(models).items():
+        data[fam] = {ch["id"]: {"score": [], "enabled": [], "data_valid": []} for ch in chans}
 
     for r in rows:
+        t = r["t"]
+        ts_ok = isinstance(t, (int, float)) and math.isfinite(t) and (hw_t is None or t > hw_t)
+        dt_step = (t - hw_t) if (ts_ok and hw_t is not None) else dt
+        gap_jump = bool(ts_ok and hw_t is not None and dt_step > max_gap_s + 1e-9)
+        if ts_ok:
+            hw_t = t
+        do_ew = ts_ok and not gap_jump
+
         tb_raw = r["bearing_temp"]
+        # Internal filter value for M2/M3 continuity retains baseline last_tb fill, while
+        # data_valid=False on missing temperature prevents any exceedance evidence at that point.
         tb_val = last_tb if tb_raw is None else tb_raw
         if tb_raw is not None:
             last_tb = tb_raw
         running = r["rpm"] > 10.0
+        flow_gt1 = r["flow"] > 1.0
+        en3 = running and flow_gt1
+        en4 = running and flow_gt1 and r["mu_est_mpas"] > 1.0
 
-        # M1: Fixed threshold
-        a1 = (
-            r["delta_p"] > m1["dp_max"]
-            or tb_val > m1["tb_max"]
-            or (running and r["flow"] < m1["flow_min_running"])
-            or (running and r["p_post"] < m1["ppost_min_running"])
-        )
-        raw_alarms["M1_fixed_threshold"].append(bool(a1))
+        if do_ew:
+            alpha_s = ewma_alpha(dt_step, tau)
+            decay_s = math.exp(-dt_step / DECAY_TAU_S)
 
-        # M2: Regularized Mahalanobis distance + EWMA
-        if running:
-            t2 = _compute_m2_t2(r, tb_val, m2)
-            ewma_t2 = (1.0 - alpha) * ewma_t2 + alpha * t2
-            a2 = ewma_t2 > m2["t2_thresh"]
-        else:
-            ewma_t2 *= decay
-            a2 = False
-        raw_alarms["M2_reg_mahalanobis_ewma"].append(bool(a2))
-
-        # M3: Regime-normalized residual + EWMA
-        if running and r["flow"] > 1.0:
-            q_pred = Q_PER_RPM_NOM * r["rpm"]
-            dp_pred = R0_FILTER_NOM * r["mu_est_mpas"] * q_pred
-            z_dp = (r["delta_p"] - dp_pred) / max(0.18, 0.14 * dp_pred)
-            z_q = (r["flow"] - q_pred) / m3["q_std"]
-            tb_static = r["oil_temp"] + 0.18 * r["rpm"]
-            z_tb = (tb_val - tb_static - m3["m3_tb_mean"]) / m3["m3_tb_std"]
-            ewma_m3_dp = (1.0 - alpha) * ewma_m3_dp + alpha * z_dp
-            ewma_m3_q = (1.0 - alpha) * ewma_m3_q + alpha * z_q
-            ewma_m3_tb = (1.0 - alpha) * ewma_m3_tb + alpha * z_tb
-            a3 = (
-                abs(ewma_m3_dp) > m3["dp_thresh"]
-                or (-ewma_m3_q) > m3["q_thresh"]
-                or abs(ewma_m3_tb) > m3["tb_thresh"]
-            )
-        else:
-            ewma_m3_dp *= decay
-            ewma_m3_q *= decay
-            ewma_m3_tb *= decay
-            a3 = False
-        raw_alarms["M3_regime_residual_ewma"].append(bool(a3))
-
-        # M4: Multivariate physics residual + EWMA + rule attribution
-        mu = r["mu_est_mpas"]
-        heat = K_HEAT_BEARING_MECH * r["rpm"] * (r["torque"] / 55.0) + K_HEAT_BEARING_VISC * mu * (r["rpm"] / 80.0) ** 2
-        h_cool = H_COOL_BASE + H_COOL_FLOW * r["flow"]
-        tb_obs = tb_obs + dt * (heat - h_cool * (tb_obs - r["oil_temp"]) - H_AMB_NOM * (tb_obs - T_AMB_NOM))
-
-        if tb_raw is not None:
-            z_tb_phys = (tb_raw - tb_obs - m4["tb_mean"]) / m4["tb_std"]
-            ewma_m4_tb = (1.0 - alpha) * ewma_m4_tb + alpha * z_tb_phys
-
-        if running and r["flow"] > 1.0 and mu > 1.0:
-            r_eff = r["delta_p"] / (mu * r["flow"])
-            z_r = (r_eff - m4["r_mean"]) / m4["r_std"]
-            z_q4 = (r["flow"] - Q_PER_RPM_NOM * r["rpm"] - m4["q_mean"]) / m4["q_std"]
-            ewma_m4_r = (1.0 - alpha) * ewma_m4_r + alpha * z_r
-            ewma_m4_q = (1.0 - alpha) * ewma_m4_q + alpha * z_q4
-        else:
-            ewma_m4_r *= decay
-            ewma_m4_q *= decay
-
-        clog_alarm = ewma_m4_r > m4["r_thresh"]
-        flow_alarm = (-ewma_m4_q) > m4["q_thresh"]
-        tb_alarm = abs(ewma_m4_tb) > m4["tb_thresh"]
-        a4 = clog_alarm or flow_alarm or tb_alarm
-        raw_alarms["M4_multivariate_physics_ewma_rules"].append(bool(a4))
-
-        # Honest rule-based attribution: single bearing thermocouple CANNOT distinguish
-        # thermocouple drift from genuine bearing overheating -> thermal_residual_ambiguous
-        if a4:
-            if clog_alarm and flow_alarm:
-                m4_attr_raw.append("hydraulic_compound_ambiguous")
-            elif clog_alarm:
-                m4_attr_raw.append("filter_clogging")
-            elif flow_alarm:
-                m4_attr_raw.append("flow_anomaly")
-            elif tb_alarm:
-                m4_attr_raw.append("thermal_residual_ambiguous")
+            if running:
+                t2 = _compute_m2_t2(r, tb_val, m2)
+                ewma_t2 = (1.0 - alpha_s) * ewma_t2 + alpha_s * t2
             else:
-                m4_attr_raw.append("unknown_ambiguous")
-        else:
-            m4_attr_raw.append("none")
+                ewma_t2 *= decay_s
 
-    confirmed_alarms = {
-        m_name: apply_timestamp_persistence(timestamps, raw_alarms[m_name], persist_duration_s=persist_s)
-        for m_name, _, _ in METHODS
-    }
+            if en3:
+                q_pred = Q_PER_RPM_NOM * r["rpm"]
+                dp_pred = R0_FILTER_NOM * r["mu_est_mpas"] * q_pred
+                z_dp = (r["delta_p"] - dp_pred) / max(0.18, 0.14 * dp_pred)
+                z_q = (r["flow"] - q_pred) / m3["q_std"]
+                tb_static = r["oil_temp"] + 0.18 * r["rpm"]
+                z_tb = (tb_val - tb_static - m3["m3_tb_mean"]) / m3["m3_tb_std"]
+                ewma_m3_dp = (1.0 - alpha_s) * ewma_m3_dp + alpha_s * z_dp
+                ewma_m3_q = (1.0 - alpha_s) * ewma_m3_q + alpha_s * z_q
+                ewma_m3_tb = (1.0 - alpha_s) * ewma_m3_tb + alpha_s * z_tb
+            else:
+                ewma_m3_dp *= decay_s
+                ewma_m3_q *= decay_s
+                ewma_m3_tb *= decay_s
+
+            mu = r["mu_est_mpas"]
+            heat = K_HEAT_BEARING_MECH * r["rpm"] * (r["torque"] / 55.0) + K_HEAT_BEARING_VISC * mu * (r["rpm"] / 80.0) ** 2
+            h_cool = H_COOL_BASE + H_COOL_FLOW * r["flow"]
+            tb_obs = tb_obs + dt_step * (heat - h_cool * (tb_obs - r["oil_temp"]) - H_AMB_NOM * (tb_obs - T_AMB_NOM))
+            if tb_raw is not None:
+                z_tb_phys = (tb_raw - tb_obs - m4["tb_mean"]) / m4["tb_std"]
+                ewma_m4_tb = (1.0 - alpha_s) * ewma_m4_tb + alpha_s * z_tb_phys
+
+            if en4:
+                r_eff = r["delta_p"] / (mu * r["flow"])
+                z_r = (r_eff - m4["r_mean"]) / m4["r_std"]
+                z_q4 = (r["flow"] - Q_PER_RPM_NOM * r["rpm"] - m4["q_mean"]) / m4["q_std"]
+                ewma_m4_r = (1.0 - alpha_s) * ewma_m4_r + alpha_s * z_r
+                ewma_m4_q = (1.0 - alpha_s) * ewma_m4_q + alpha_s * z_q4
+            else:
+                ewma_m4_r *= decay_s
+                ewma_m4_q *= decay_s
+
+        # Record M1 scores (raw physical quantities; tb uses measured bearing_temp ONLY, never last_tb)
+        data["m1"]["dp"]["score"].append(r["delta_p"])
+        data["m1"]["dp"]["enabled"].append(True)
+        data["m1"]["dp"]["data_valid"].append(r["delta_p"] is not None and math.isfinite(r["delta_p"]))
+
+        data["m1"]["tb"]["score"].append(tb_raw if tb_raw is not None else None)
+        data["m1"]["tb"]["enabled"].append(True)
+        data["m1"]["tb"]["data_valid"].append(tb_raw is not None and math.isfinite(tb_raw))
+
+        data["m1"]["flow"]["score"].append(r["flow"])
+        data["m1"]["flow"]["enabled"].append(running)
+        data["m1"]["flow"]["data_valid"].append(r["flow"] is not None and math.isfinite(r["flow"]))
+
+        data["m1"]["ppost"]["score"].append(r["p_post"])
+        data["m1"]["ppost"]["enabled"].append(running)
+        data["m1"]["ppost"]["data_valid"].append(r["p_post"] is not None and math.isfinite(r["p_post"]))
+
+        # Record M2 scores
+        data["m2"]["t2"]["score"].append(ewma_t2)
+        data["m2"]["t2"]["enabled"].append(running)
+        data["m2"]["t2"]["data_valid"].append(tb_raw is not None)
+
+        # Record M3 scores
+        data["m3"]["dp"]["score"].append(ewma_m3_dp)
+        data["m3"]["dp"]["enabled"].append(en3)
+        data["m3"]["dp"]["data_valid"].append(True)
+        data["m3"]["q"]["score"].append(-ewma_m3_q)
+        data["m3"]["q"]["enabled"].append(en3)
+        data["m3"]["q"]["data_valid"].append(True)
+        data["m3"]["tb"]["score"].append(ewma_m3_tb)
+        data["m3"]["tb"]["enabled"].append(en3)
+        data["m3"]["tb"]["data_valid"].append(tb_raw is not None)
+
+        # Record M4 scores
+        data["m4"]["clog"]["score"].append(ewma_m4_r)
+        data["m4"]["clog"]["enabled"].append(en4)
+        data["m4"]["clog"]["data_valid"].append(True)
+        data["m4"]["flow"]["score"].append(-ewma_m4_q)
+        data["m4"]["flow"]["enabled"].append(en4)
+        data["m4"]["flow"]["data_valid"].append(True)
+        data["m4"]["tb"]["score"].append(ewma_m4_tb)
+        data["m4"]["tb"]["enabled"].append(True)
+        data["m4"]["tb"]["data_valid"].append(tb_raw is not None)
+
+    return data
+
+
+def evaluate_methods(scenario: dict, models: dict) -> tuple:
+    """Run M1-M4 through the R11-R1 three-layer pipeline. Returns (run_dict, pointwise_dict_rows)."""
+    rows = scenario["rows"]
+    fs = scenario["fs"]
+    dt = 1.0 / fs
+    fault_start = scenario["fault_start_s"]
+    fault_type = scenario["fault_type"]
+    persist_s = models["persist_duration_s"]
+
+    timestamps = [r["t"] for r in rows]
+    fault_active = [bool(r["fault_active"]) for r in rows]
+    scores_in = compute_signal_scores(rows, fs, models)
+    ch_specs = build_channel_specs(models)
 
     metrics = {}
-    for m_name, _, _ in METHODS:
-        metrics[m_name] = compute_run_metrics(
+    events = {}
+    fam_fused = {}
+    fam_ch_steps = {}
+
+    for fam in FAMILY_ORDER:
+        specs = ch_specs[fam]
+        names = [ch["id"] for ch in specs]
+        ch_steps_list = []
+        for ch in specs:
+            d = scores_in[fam][ch["id"]]
+            steps = asm.run_channel_state_machine(
+                timestamps, d["enabled"], d["data_valid"], d["score"],
+                enter_th=ch["enter_th"], mode=ch["mode"], persist_s=persist_s, expected_dt_s=dt,
+            )
+            ch_steps_list.append(steps)
+        fused = asm.fuse_channel_results(timestamps, ch_steps_list, names, dt, attribution=(fam == "m4"))
+        fam_ch_steps[fam] = ch_steps_list
+        fam_fused[fam] = fused
+
+        m_name = FAMILY_METHOD_KEY[fam]
+        m_dict, ev_list = compute_run_metrics(
             timestamps=timestamps,
             fault_active=fault_active,
-            raw_seq=raw_alarms[m_name],
-            confirmed_seq=confirmed_alarms[m_name],
+            raw_seq=[f["raw"] for f in fused],
+            confirmed_seq=[f["alarm"] for f in fused],
             fault_start_s=fault_start,
             fault_type=fault_type,
             dt=dt,
-            attr_seq=m4_attr_raw if m_name == "M4_multivariate_physics_ewma_rules" else None,
+            attr_seq=[f["attr"] for f in fused] if fam == "m4" else None,
+            event_id_seq=[f["event_id"] for f in fused],
+            valid_eval_seq=[
+                bool(f["enabled_mask"] == f["valid_mask"] and f["ts_ok_row"] == 1)
+                for f in fused
+            ],
+            fusion_modes=[f["fusion_mode"] for f in fused],
+            ch_alarm_masks=[f["ch_alarm_mask"] for f in fused],
+            rel_strs=[f["rel_str"] for f in fused],
+            retrigger_seq=[f["retrig"] for f in fused],
+            expected_dt_s=dt,
+            return_events=True,
         )
+        metrics[m_name] = m_dict
+        events[m_name] = ev_list
 
     pointwise = []
     for i in range(len(rows)):
-        pointwise.append([
-            scenario["seed"],
-            scenario["name"],
-            timestamps[i],
-            1 if fault_active[i] else 0,
-            1 if raw_alarms["M1_fixed_threshold"][i] else 0,
-            1 if confirmed_alarms["M1_fixed_threshold"][i] else 0,
-            1 if raw_alarms["M2_reg_mahalanobis_ewma"][i] else 0,
-            1 if confirmed_alarms["M2_reg_mahalanobis_ewma"][i] else 0,
-            1 if raw_alarms["M3_regime_residual_ewma"][i] else 0,
-            1 if confirmed_alarms["M3_regime_residual_ewma"][i] else 0,
-            1 if raw_alarms["M4_multivariate_physics_ewma_rules"][i] else 0,
-            1 if confirmed_alarms["M4_multivariate_physics_ewma_rules"][i] else 0,
-            m4_attr_raw[i] if confirmed_alarms["M4_multivariate_physics_ewma_rules"][i] else "none",
-        ])
+        r = rows[i]
+        pw = {
+            "seed": scenario["seed"],
+            "scenario": scenario["name"],
+            "t": r["t"],
+            "fault_active": 1 if fault_active[i] else 0,
+            "fault_type": fault_type,
+            "fault_start_s": "" if fault_start is None else fault_start,
+        }
+        for col in SENSOR_CSV_COLUMNS:
+            val = r[col]
+            pw[col] = "" if val is None else val
+
+        for fam in FAMILY_ORDER:
+            specs = ch_specs[fam]
+            for c_idx, ch in enumerate(specs):
+                st_o = fam_ch_steps[fam][c_idx][i]
+                sc_val = scores_in[fam][ch["id"]]["score"][i]
+                pw[f"{ch['prefix']}_score"] = "" if sc_val is None else sc_val
+                pw[f"{ch['prefix']}_state"] = st_o["state"]
+                pw[f"{ch['prefix']}_dur"] = st_o["dur_s"]
+                pw[f"{ch['prefix']}_recov"] = st_o["recov_s"]
+                pw[f"{ch['prefix']}_hold"] = st_o["hold_s"]
+                flags = 0
+                flags |= FLAG_ENABLED_BIT if st_o["enabled"] else 0
+                flags |= FLAG_CH_VALID_BIT if st_o["ch_valid"] else 0
+                flags |= FLAG_TS_OK_BIT if st_o["ts_ok"] else 0
+                flags |= FLAG_EXCEED_BIT if st_o["exceed"] else 0
+                flags |= FLAG_BELOW_REL_BIT if st_o["below_rel"] else 0
+                flags |= FLAG_ALARM_BIT if st_o["alarm"] else 0
+                flags |= FLAG_RETRIGGER_BIT if st_o["retrigger"] else 0
+                pw[f"{ch['prefix']}_flags"] = flags
+
+            fus = fam_fused[fam][i]
+            pw[f"{fam}_raw"] = fus["raw"]
+            pw[f"{fam}_alarm"] = fus["alarm"]
+            pw[f"{fam}_event_id"] = fus["event_id"]
+            pw[f"{fam}_fusion_mode"] = fus["fusion_mode"]
+            pw[f"{fam}_enabled_mask"] = fus["enabled_mask"]
+            pw[f"{fam}_valid_mask"] = fus["valid_mask"]
+            pw[f"{fam}_exceed_mask"] = fus["exceed_mask"]
+            pw[f"{fam}_ch_alarm_mask"] = fus["ch_alarm_mask"]
+            pw[f"{fam}_new_confirm_mask"] = fus["new_confirm_mask"]
+            pw[f"{fam}_rel"] = fus["rel_str"]
+            valid_eval = bool(fus["enabled_mask"] == fus["valid_mask"] and fus["ts_ok_row"] == 1)
+            pw[f"{fam}_valid_eval"] = 1 if valid_eval else 0
+            if fam == "m4":
+                pw["m4_attr"] = fus["attr"]
+
+        pointwise.append(pw)
 
     return {
         "scenario": scenario["name"],
@@ -905,15 +1164,29 @@ def evaluate_methods(scenario: dict, models: dict) -> tuple:
         "fault_type": fault_type,
         "fault_start_s": fault_start,
         "methods": metrics,
+        "events": events,
     }, pointwise
 
 
 def aggregate_seed_runs(runs: list) -> dict:
-    """Aggregate metrics across independent test seeds: mean, std, min, max (worst-case)."""
+    """Aggregate R11-R1 engineering metrics across independent test seeds.
+
+    Preserves all legacy aggregate keys used by callers/reports and adds per-seed arrays,
+    standard deviations, worst-case values, event-duration & recurrence statistics, and
+    multi-denominator uncertain-attribution ratios.
+    """
     assert runs, "runs must be non-empty"
     ref = runs[0]
     n_seeds = len(runs)
     agg_methods = {}
+
+    def _stats(vals):
+        m, s = _mean_std(vals)
+        return round(m, 2), round(s, 2), round(max(vals), 2)
+
+    def _mean_or_none(vals):
+        vv = [v for v in vals if v is not None]
+        return round(sum(vv) / len(vv), 2) if vv else None
 
     for m_name, _, _ in METHODS:
         ms = [r["methods"][m_name] for r in runs]
@@ -921,22 +1194,62 @@ def aggregate_seed_runs(runs: list) -> dict:
         fa_ev_hr = [x["false_alarm_events_per_hour"] for x in ms]
         far_mean, far_std = _mean_std(far_vals)
         ev_mean, ev_std = _mean_std(fa_ev_hr)
+        fa_cnts = [x["false_alarm_events"] for x in ms]
+        al_cnts = [x["alarm_count"] for x in ms]
+        fa_durs = [x["false_alarm_duration_s"] for x in ms]
 
         entry = {
             "n_seeds": n_seeds,
             "point_far_pct_mean": round(far_mean, 2),
             "point_far_pct_std": round(far_std, 2),
             "point_far_pct_worst": round(max(far_vals), 2),
+            "point_far_pct_min": round(min(far_vals), 2),
+            "point_far_pct_per_seed": list(far_vals),
+            "point_far_time_weighted_pct_mean": _mean_or_none([x["point_far_time_weighted_pct"] for x in ms]),
+            "point_far_valid_obs_pct_mean": _mean_or_none([x["point_far_valid_obs_pct"] for x in ms]),
+            "false_alarm_events_mean": round(_mean_std(fa_cnts)[0], 2),
+            "false_alarm_events_std": round(_mean_std(fa_cnts)[1], 2),
+            "false_alarm_events_worst": max(fa_cnts),
+            "false_alarm_events_per_seed": list(fa_cnts),
             "false_alarm_events_per_hour_mean": round(ev_mean, 2),
             "false_alarm_events_per_hour_std": round(ev_std, 2),
             "false_alarm_events_per_hour_worst": round(max(fa_ev_hr), 2),
+            "false_alarm_events_per_hour_min": round(min(fa_ev_hr), 2),
+            "false_alarm_events_per_hour_per_seed": list(fa_ev_hr),
+            "false_alarm_events_overlap_normal_total": sum(x["false_alarm_events_overlap_normal"] for x in ms),
+            "boundary_straddling_events_total": sum(x["boundary_straddling_events"] for x in ms),
+            "false_alarm_duration_s_mean": _stats(fa_durs)[0],
+            "false_alarm_duration_s_std": _stats(fa_durs)[1],
+            "false_alarm_duration_s_worst": _stats(fa_durs)[2],
+            "false_alarm_duration_s_per_seed": list(fa_durs),
+            "false_alarm_duration_ratio_pct_mean": _mean_or_none([x["false_alarm_duration_ratio_pct"] for x in ms]),
+            "false_alarm_duration_ratio_pct_worst": max(x["false_alarm_duration_ratio_pct"] for x in ms),
+            "false_alarm_mean_span_s_mean": _mean_or_none([x["false_alarm_mean_span_s"] for x in ms]),
+            "alarm_count_mean": _stats(al_cnts)[0],
+            "alarm_count_std": _stats(al_cnts)[1],
+            "alarm_count_worst": max(al_cnts),
+            "alarm_count_per_seed": list(al_cnts),
+            "alarm_count_total": sum(al_cnts),
+            "release_count_total": sum(x["release_count"] for x in ms),
+            "open_at_end_count_total": sum(x["open_at_end_count"] for x in ms),
+            "alarm_events_per_hour_all_mean": _mean_or_none([x["alarm_events_per_hour_all"] for x in ms]),
+            "zero_span_event_count_total": sum(x["zero_span_event_count"] for x in ms),
+            "false_alarm_zero_span_count_total": sum(x["false_alarm_zero_span_count"] for x in ms),
+            "alarm_recurrence_count_total": sum(x["alarm_recurrence_count"] for x in ms),
+            "alarm_recurrence_per_hour_mean": _mean_or_none([x["alarm_recurrence_per_hour"] for x in ms]),
+            "alarm_recurrence_per_hour_worst": max(x["alarm_recurrence_per_hour"] for x in ms),
+            "false_alarm_recurrence_count_total": sum(x["false_alarm_recurrence_count"] for x in ms),
+            "chatter_retrigger_count_total": sum(x["chatter_retrigger_count"] for x in ms),
+            "normal_missing_held_alarm_points_total": sum(x["normal_missing_held_alarm_points"] for x in ms),
+            "missing_held_alarm_points_total": sum(x["missing_held_alarm_points"] for x in ms),
+            "missing_invalid_eval_points_total": sum(x["missing_invalid_eval_points"] for x in ms),
         }
 
         if ref["fault_type"] != "none":
             first_delays = [x["first_exceed_delay_s"] for x in ms if x["first_exceed_delay_s"] is not None]
             conf_delays = [x["confirm_delay_s"] for x in ms if x["confirm_delay_s"] is not None]
             pt_mdrs = [x["point_mdr_pct"] for x in ms]
-            n_det = len(conf_delays)
+            n_det = sum(1 for x in ms if x["detected"])
             pt_mdr_mean, pt_mdr_std = _mean_std(pt_mdrs)
 
             entry["detected_events"] = n_det
@@ -945,6 +1258,9 @@ def aggregate_seed_runs(runs: list) -> dict:
             entry["point_mdr_pct_mean"] = round(pt_mdr_mean, 2)
             entry["point_mdr_pct_std"] = round(pt_mdr_std, 2)
             entry["point_mdr_pct_worst"] = round(max(pt_mdrs), 2)
+            entry["point_mdr_pct_per_seed"] = list(pt_mdrs)
+            entry["point_mdr_time_weighted_pct_mean"] = _mean_or_none([x["point_mdr_time_weighted_pct"] for x in ms])
+            entry["point_mdr_valid_obs_pct_mean"] = _mean_or_none([x["point_mdr_valid_obs_pct"] for x in ms])
 
             if first_delays:
                 fd_m, fd_s = _mean_std(first_delays)
@@ -955,6 +1271,7 @@ def aggregate_seed_runs(runs: list) -> dict:
                 entry["conditional_first_exceed_delay_s_mean"] = None
                 entry["conditional_first_exceed_delay_s_std"] = None
                 entry["conditional_first_exceed_delay_s_worst"] = None
+            entry["first_exceed_delay_s_per_seed"] = [x["first_exceed_delay_s"] for x in ms]
 
             if conf_delays:
                 cd_m, cd_s = _mean_std(conf_delays)
@@ -965,6 +1282,12 @@ def aggregate_seed_runs(runs: list) -> dict:
                 entry["conditional_confirm_delay_s_mean"] = None
                 entry["conditional_confirm_delay_s_std"] = None
                 entry["conditional_confirm_delay_s_worst"] = None
+            entry["confirm_delay_s_per_seed"] = [x["confirm_delay_s"] for x in ms]
+            entry["alarm_confirmation_delay_s_mean"] = entry["conditional_confirm_delay_s_mean"]
+            entry["pre_fault_alarm_masking_seeds"] = sum(1 for x in ms if x["pre_fault_alarm_masking"])
+            entry["fault_episodes_total_sum"] = sum(x["fault_episodes_total"] for x in ms)
+            entry["fault_episodes_detected_sum"] = sum(x["fault_episodes_detected"] for x in ms)
+            entry["fault_episodes_missed_sum"] = sum(x["fault_episodes_missed"] for x in ms)
 
             if m_name == "M4_multivariate_physics_ewma_rules":
                 exact_n = sum(1 for x in ms if x.get("attribution_exact_match"))
@@ -973,6 +1296,15 @@ def aggregate_seed_runs(runs: list) -> dict:
                 entry["attribution_accuracy_pct"] = round(exact_n / n_seeds * 100.0, 2)
                 entry["uncertain_attribution_rate_pct"] = round(uncert_n / n_seeds * 100.0, 2)
                 entry["attribution_labels"] = labels
+                lbl_counts = {}
+                for lb in labels:
+                    lbl_counts[lb] = lbl_counts.get(lb, 0) + 1
+                entry["attribution_label_counts"] = lbl_counts
+                f_ev_tot = sum(x["fault_overlap_events"] for x in ms)
+                f_ev_exact = sum(x["fault_event_exact_match_count"] for x in ms)
+                entry["event_attribution_accuracy_pct"] = round(100.0 * f_ev_exact / f_ev_tot, 2) if f_ev_tot > 0 else None
+                entry["uncertain_point_ratio_pct_mean"] = _mean_or_none([x.get("uncertain_point_ratio_pct") for x in ms])
+                entry["uncertain_event_ratio_pct_mean"] = _mean_or_none([x.get("uncertain_event_ratio_pct") for x in ms])
 
         agg_methods[m_name] = entry
 
@@ -1016,10 +1348,10 @@ def write_svg_comparison(agg_scenarios: list, out_path: Path):
 
     w, h = 840, 340
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="冲压机润滑诊断四类方法5种子独立测试对比">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="R11-R1 冲压机润滑诊断四类方法5种子独立测试对比">',
         '<rect width="100%" height="100%" fill="#0f172a" rx="10"/>',
-        '<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">冲压机润滑系统多变量时序诊断（1 Hz · 5 独立测试种子均值对照）</text>',
-        '<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：正常工况点级误报率均值 (S1–S3) ｜ 右：典型故障条件确认延迟均值 (S4–S7，仅统计已检出事件，附 检出/总事件数)</text>',
+        '<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Content-R11-R1 冲压机润滑系统诊断（1 Hz · 5 独立测试种子 · 三层状态机口径）</text>',
+        '<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：正常工况点级 FAR 均值 (S1–S3，辅助指标) ｜ 右：典型故障新事件确认延迟均值 (S4–S7，附 检出/总试验数)</text>',
     ]
     max_far = max(25.0, max(avg_far.values()) * 1.15)
     for idx, (key, label, color) in enumerate(METHODS):
@@ -1048,7 +1380,7 @@ def write_svg_comparison(agg_scenarios: list, out_path: Path):
     lines.append('<text x="24" y="312" fill="#94a3b8" font-size="10" font-family="system-ui,sans-serif">注：训练集(10001–10002)、校准集(20001–20002)与测试集(30001–30005)严格分离；未检出事件不赋伪延迟，零延迟(0.0s)与未检出明确区分。</text>')
     lines.append('<text x="24" y="328" fill="#64748b" font-size="10" font-family="system-ui,sans-serif">来源：docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py（纯合成物理近似仿真，非真实产线实测）</text>')
     lines.append('</svg>')
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
 def write_svg_sampling(sampling_agg: list, out_path: Path):
@@ -1059,7 +1391,7 @@ def write_svg_sampling(sampling_agg: list, out_path: Path):
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="同潜过程不同采样率对M4确认延迟的影响">',
         '<rect width="100%" height="100%" fill="#0f172a" rx="10"/>',
-        '<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">采样率公平对比（同 10 Hz 潜过程抽取 · 统一 EWMA τ=4.0s · 时间戳持续 3.0s）</text>',
+        '<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Content-R11-R1 采样率公平对比（同 10 Hz 潜过程抽取 · τ=4.0s · 通道独立真实时间 3.0s 持续）</text>',
         '<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">M4 多变量物理残差在 5 独立测试种子下的条件报警确认延迟均值（秒，附 检出/总事件数）</text>',
     ]
     colors = {10.0: "#38bdf8", 1.0: "#10b981", 0.2: "#f59e0b"}
@@ -1089,7 +1421,62 @@ def write_svg_sampling(sampling_agg: list, out_path: Path):
                 lines.append(f'<text x="{172 + bw:.1f}" y="{y + 11}" fill="#cbd5e1" font-size="10.5" font-family="monospace">{fs:g} Hz: {d:.1f}s ({det_ev}/{tot_ev})</text>')
     lines.append('<text x="24" y="295" fill="#64748b" font-size="10" font-family="system-ui,sans-serif">注：1 Hz 与 0.2 Hz 均由同一 10 Hz 潜过程经因果盒式抗混叠滤波后抽取，α=1-exp(-dt/τ) 保持物理时间常数一致。</text>')
     lines.append('</svg>')
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+
+
+def write_svg_false_alarm_boundary(agg_scenarios: list, out_path: Path):
+    """R11-R1 engineering false-alarm boundary chart: S9 per-seed event frequency & M4 fault detection."""
+    w, h = 880, 360
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Content-R11-R1 S9误报警事件频率与M4检出延迟证据">',
+        '<rect width="100%" height="100%" fill="#0f172a" rx="10"/>',
+        '<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Content-R11-R1 工程误报边界（S9 逐种子误报警事件频率与确认延迟/漏检对照）</text>',
+        '<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：S9 参数失配正常工况 M4 每小时误报警事件数（5 独立种子，附点级 FAR% 与误报秒数） ｜ 右：M4 各故障场景条件确认延迟</text>',
+    ]
+    s9 = next(r for r in agg_scenarios if r["scenario"] == "S9_model_mismatch_normal")
+    m4 = s9["methods"]["M4_multivariate_physics_ewma_rules"]
+    evh_list = m4["false_alarm_events_per_hour_per_seed"]
+    far_list = m4["point_far_pct_per_seed"]
+    fdur_list = m4["false_alarm_duration_s_per_seed"]
+    max_evh = max(30.0, max(evh_list) * 1.25)
+    for idx in range(len(evh_list)):
+        y = 92 + idx * 38
+        v = evh_list[idx]
+        bw = max(2.0, (v / max_evh) * 190.0)
+        lines.append(f'<text x="24" y="{y + 14}" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">种子 {TEST_SEEDS[idx]}</text>')
+        lines.append(f'<rect x="98" y="{y}" width="{bw:.1f}" height="20" fill="#38bdf8" rx="4"/>')
+        lines.append(f'<text x="{106 + bw:.1f}" y="{y + 14}" fill="#cbd5e1" font-size="10.5" font-family="monospace">{v:.1f}/h | FAR {far_list[idx]:.2f}% | {fdur_list[idx]:.0f}s</text>')
+    mean_evh = m4["false_alarm_events_per_hour_mean"]
+    mx = 98 + (mean_evh / max_evh) * 190.0
+    lines.append(f'<line x1="{mx:.1f}" y1="82" x2="{mx:.1f}" y2="272" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>')
+    lines.append(f'<text x="{mx + 4:.1f}" y="82" fill="#f59e0b" font-size="10" font-family="monospace">mean {mean_evh:.1f}/h</text>')
+
+    fault_scs = [r for r in agg_scenarios if r["scenario"] in (
+        "S4_filter_clogging", "S5_flow_anomaly", "S6_sensor_drift_missing",
+        "S7_regime_switch_with_clogging", "S8_honest_counterexample_coupled_drift",
+        "S10_real_bearing_overheat", "S11_mismatched_filter_clogging",
+    )]
+    short_labels = ["S4", "S5", "S6", "S7", "S8", "S10", "S11"]
+    max_cd = max(60.0, max((r["methods"]["M4_multivariate_physics_ewma_rules"]["conditional_confirm_delay_s_mean"] or 0.0) for r in fault_scs) * 1.2)
+    for idx, r in enumerate(fault_scs):
+        y = 88 + idx * 28
+        m = r["methods"]["M4_multivariate_physics_ewma_rules"]
+        cd = m["conditional_confirm_delay_s_mean"]
+        det, tot = m["detected_events"], m["total_events"]
+        lines.append(f'<text x="500" y="{y + 13}" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">{short_labels[idx]}</text>')
+        if cd is None:
+            lines.append(f'<rect x="534" y="{y}" width="5" height="16" fill="#475569" rx="2"/>')
+            lines.append(f'<text x="545" y="{y + 12}" fill="#fca5a5" font-size="10.5" font-family="monospace">未检出 ({det}/{tot}) MDR=100%</text>')
+        else:
+            bw = max(4.0, (cd / max_cd) * 190.0)
+            lbl = m.get("attribution_labels", ["none"])[0]
+            tag = "unc" if str(lbl).endswith("_ambiguous") else "exact"
+            lines.append(f'<rect x="534" y="{y}" width="{bw:.1f}" height="16" fill="#10b981" rx="3"/>')
+            lines.append(f'<text x="{540 + bw:.1f}" y="{y + 12}" fill="#cbd5e1" font-size="10.5" font-family="monospace">{cd:.1f}s ({det}/{tot}) {tag}</text>')
+    lines.append('<text x="24" y="326" fill="#94a3b8" font-size="10" font-family="system-ui,sans-serif">口径说明：每小时误报警事件数为主指标之一；点级 FAR 与误报持续秒数为并列约束披露，不以事后合并事件压低头数。</text>')
+    lines.append('<text x="24" y="343" fill="#64748b" font-size="10" font-family="system-ui,sans-serif">unc = thermal_residual_ambiguous（S6/S10 不确定归因保留）；来源：R11-R1 simulate_lubrication_diagnosis.py（纯合成仿真）</text>')
+    lines.append('</svg>')
+    out_path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 
 def run_all(write_outputs: bool = True) -> dict:
@@ -1124,10 +1511,7 @@ def run_all(write_outputs: bool = True) -> dict:
         agg_scenarios_1hz.append(aggregate_seed_runs(sc_runs))
 
     # 3. Fair sampling-rate sensitivity from the SAME 10 Hz latent processes across 5 independent TEST_SEEDS
-    # Also includes a controlled factor ablation at 1 Hz (no-noise vs nominal noise, tau=4s vs tau=8s)
-    # and 0.2 Hz anti-aliasing vs naive decimation.
     samp_scenarios = ["S1_normal_thermal_ramp", "S4_filter_clogging", "S5_flow_anomaly", "S7_regime_switch_with_clogging"]
-    # Pre-generate shared 10 Hz latent trajectories for train/calib/test
     train_latents = {(s, n): simulate_latent_10hz(n, seed=s * 100 + i) for s in TRAIN_SEEDS for i, n in enumerate(NORMAL_SCENARIOS)}
     calib_latents = {(s, n): simulate_latent_10hz(n, seed=s * 100 + i) for s in CALIB_SEEDS for i, n in enumerate(NORMAL_SCENARIOS)}
     test_latents = {(s, n): simulate_latent_10hz(n, seed=s * 100 + 50 + i) for s in TEST_SEEDS for i, n in enumerate(samp_scenarios)}
@@ -1145,13 +1529,8 @@ def run_all(write_outputs: bool = True) -> dict:
                 runs_fs.append(r_fs)
             sampling_agg.append(aggregate_seed_runs(runs_fs))
 
-    # Factor separation ablation on S4_filter_clogging (5 test seeds):
-    # (a) 1 Hz, tau=4.0s, noise=1.0 (baseline)
-    # (b) 1 Hz, tau=4.0s, noise=0.0 (isolates measurement noise effect)
-    # (c) 1 Hz, tau=8.0s, noise=1.0 (isolates EWMA filter time-constant effect)
-    # (d) 0.2 Hz, tau=4.0s, anti_aliasing=False, noise=1.0 (isolates anti-aliasing effect)
+    # 4. Factor separation ablation on S4_filter_clogging (5 test seeds, fixed frozen training/calibration policy)
     factor_ablation = []
-    # Reuse 1 Hz models for (b) and fit tau=8.0s model for (c)
     tr_tau8 = [sample_from_latent(train_latents[(s, n)], fs=1.0, noise_seed=s * 1000 + i * 17 + 10) for s in TRAIN_SEEDS for i, n in enumerate(NORMAL_SCENARIOS)]
     ca_tau8 = [sample_from_latent(calib_latents[(s, n)], fs=1.0, noise_seed=s * 1000 + i * 17 + 10) for s in CALIB_SEEDS for i, n in enumerate(NORMAL_SCENARIOS)]
     mod_tau8 = fit_and_calibrate_models(tr_tau8, ca_tau8, ewma_tau_s=8.0)
@@ -1180,9 +1559,39 @@ def run_all(write_outputs: bool = True) -> dict:
         agg_ab["ewma_tau_s"] = tau_s
         factor_ablation.append(agg_ab)
 
+    ch_specs_1hz = build_channel_specs(frozen_models_1hz)
+    channel_config_meta = [
+        {
+            "family": fam,
+            "method": FAMILY_METHOD_KEY[fam],
+            "bit": ch["bit"],
+            "id": ch["id"],
+            "prefix": ch["prefix"],
+            "mode": ch["mode"],
+            "enterTh": ch["enter_th"],
+            "releaseTh": asm.release_threshold_for(ch["enter_th"], ch["mode"], CALIB_MARGIN_FACTOR),
+            "enabledRule": ch["enabled_rule"],
+            "needsTb": ch["needs_tb"],
+        }
+        for fam in FAMILY_ORDER for ch in ch_specs_1hz[fam]
+    ]
+
     payload = {
-        "schemaVersion": 2,
-        "phase": "Content-R11-R",
+        "schemaVersion": 3,
+        "phase": "Content-R11-R1",
+        "historyReference": {
+            "previousPhase": "Content-R11-R",
+            "previousPr": 84,
+            "previousMergeCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+            "archiveDir": "docs/content/robotics-r11/r11-r1/history_r11_r",
+            "frozenOriginalPathsUnchanged": [
+                "docs/content/robotics-r11/R11_CONTENT_REPORT.md",
+                "docs/content/robotics-r11/baseline.json",
+                "docs/content/robotics-r11/evidence/",
+                "docs/content/robotics-r11/search-eval-r11.json",
+            ],
+            "note": "This summary reports Content-R11-R1 results only. R11-R original results remain in history_r11_r/ and frozen paths.",
+        },
         "dataNature": "synthetic_physics_informed_simulation",
         "viscosityModel": {
             "gradeNominal": "ISO VG 68 (nominal kinematic viscosity nu_40 = 68.0 mm^2/s at 40 C)",
@@ -1208,6 +1617,33 @@ def run_all(write_outputs: bool = True) -> dict:
             "m3": {k: frozen_models_1hz["m3"][k] for k in ("dp_thresh", "q_thresh", "tb_thresh")},
             "m4": {k: frozen_models_1hz["m4"][k] for k in ("r_thresh", "q_thresh", "tb_thresh")},
         },
+        "frozenModelParameters1Hz": frozen_models_1hz,
+        "stateMachineConfig": {
+            "designDoc": "docs/content/robotics-r11/r11-r1/ALARM_STATE_MACHINE_DESIGN.md",
+            "states": {"IDLE": 0, "PENDING": 1, "ACTIVE": 2, "RECOVERING": 3, "HOLD_INVALID": 4},
+            "latchedStates": [2, 3, 4],
+            "persistDurationS": PERSIST_DURATION_S,
+            "calibMarginFactor": CALIB_MARGIN_FACTOR,
+            "maxGapFactor": MAX_GAP_FACTOR,
+            "maxMissingHoldS": PERSIST_DURATION_S,
+            "expectedDtSFormula": "1/fs",
+            "recoverySFormula": "expected_dt_s",
+            "fusionWindowSFormula": "expected_dt_s",
+            "ewmaTauS": EWMA_TAU_S,
+            "decayTauS": DECAY_TAU_S,
+            "physicsConstants": {
+                "R0_FILTER_NOM": R0_FILTER_NOM,
+                "Q_PER_RPM_NOM": Q_PER_RPM_NOM,
+                "K_HEAT_BEARING_MECH": K_HEAT_BEARING_MECH,
+                "K_HEAT_BEARING_VISC": K_HEAT_BEARING_VISC,
+                "H_COOL_BASE": H_COOL_BASE,
+                "H_COOL_FLOW": H_COOL_FLOW,
+                "H_AMB_NOM": H_AMB_NOM,
+                "T_AMB_NOM": T_AMB_NOM,
+            },
+            "channelConfig": channel_config_meta,
+            "metricProtocol": "R11-R1 event-level onset classification (never split by fault_active), real-timestamp step weights, pre-fault new-event confirmation rule",
+        },
         "nominalFsHz": NOMINAL_FS_HZ,
         "baseLatentFsHz": BASE_FS_HZ,
         "scenariosAggregated": agg_scenarios_1hz,
@@ -1218,18 +1654,23 @@ def run_all(write_outputs: bool = True) -> dict:
 
     if write_outputs:
         CASE_DIR.mkdir(parents=True, exist_ok=True)
-        (CASE_DIR / "results_summary.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (CASE_DIR / "results_summary.json").write_bytes(
+            (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        )
 
-        with (CASE_DIR / "results_summary.csv").open("w", encoding="utf-8", newline="\n") as f:
-            w = csv.writer(f)
+        # Aggregated CSV (44 scenario x method rows)
+        with (CASE_DIR / "results_summary.csv").open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
             w.writerow([
                 "scenario", "fs", "fault_type", "method",
                 "point_far_pct_mean", "point_far_pct_std", "point_far_pct_worst",
-                "fa_events_per_hr_mean", "fa_events_per_hr_worst",
+                "fa_events_per_hr_mean", "fa_events_per_hr_std", "fa_events_per_hr_worst",
+                "false_alarm_duration_s_mean", "false_alarm_duration_s_worst",
+                "alarm_count_mean", "alarm_count_worst", "zero_span_event_count_total",
                 "detected_events", "total_events", "event_mdr_pct",
-                "point_mdr_pct_mean", "cond_first_exceed_s_mean",
-                "cond_confirm_delay_s_mean", "cond_confirm_delay_s_std", "cond_confirm_delay_s_worst",
-                "attribution_accuracy_pct", "uncertain_attribution_rate_pct",
+                "point_mdr_pct_mean", "point_mdr_valid_obs_pct_mean",
+                "cond_first_exceed_s_mean", "cond_confirm_delay_s_mean", "cond_confirm_delay_s_std", "cond_confirm_delay_s_worst",
+                "attribution_accuracy_pct", "uncertain_attribution_rate_pct", "event_attribution_accuracy_pct",
             ])
             for r in agg_scenarios_1hz:
                 for m_name, _, _ in METHODS:
@@ -1237,35 +1678,84 @@ def run_all(write_outputs: bool = True) -> dict:
                     w.writerow([
                         r["scenario"], r["fs"], r["fault_type"], m_name,
                         m["point_far_pct_mean"], m["point_far_pct_std"], m["point_far_pct_worst"],
-                        m["false_alarm_events_per_hour_mean"], m["false_alarm_events_per_hour_worst"],
+                        m["false_alarm_events_per_hour_mean"], m["false_alarm_events_per_hour_std"], m["false_alarm_events_per_hour_worst"],
+                        m["false_alarm_duration_s_mean"], m["false_alarm_duration_s_worst"],
+                        m["alarm_count_mean"], m["alarm_count_worst"], m["zero_span_event_count_total"],
                         m.get("detected_events", ""), m.get("total_events", ""), m.get("event_mdr_pct", ""),
-                        m.get("point_mdr_pct_mean", ""), m.get("conditional_first_exceed_delay_s_mean", ""),
-                        m.get("conditional_confirm_delay_s_mean", ""), m.get("conditional_confirm_delay_s_std", ""), m.get("conditional_confirm_delay_s_worst", ""),
+                        m.get("point_mdr_pct_mean", ""), m.get("point_mdr_valid_obs_pct_mean", ""),
+                        m.get("conditional_first_exceed_delay_s_mean", ""), m.get("conditional_confirm_delay_s_mean", ""),
+                        m.get("conditional_confirm_delay_s_std", ""), m.get("conditional_confirm_delay_s_worst", ""),
                         m.get("attribution_accuracy_pct", ""), m.get("uncertain_attribution_rate_pct", ""),
+                        m.get("event_attribution_accuracy_pct", ""),
                     ])
 
-        # Export deterministic gzipped pointwise alarms & attributions for independent audit
-        buf = io.StringIO()
-        pw_writer = csv.writer(buf, lineterminator="\n")
-        pw_writer.writerow([
-            "seed", "scenario", "t", "fault_active",
-            "m1_raw", "m1_alarm", "m2_raw", "m2_alarm",
-            "m3_raw", "m3_alarm", "m4_raw", "m4_alarm", "m4_attr",
-        ])
+        # Per-seed CSV (11 scenarios x 5 seeds x 4 methods = 220 rows) for direct audit of 5-seed statistics
+        with (CASE_DIR / "results_per_seed.csv").open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow([
+                "scenario", "seed", "fs", "fault_type", "method",
+                "point_far_pct", "false_alarm_events", "false_alarm_events_per_hour",
+                "false_alarm_duration_s", "alarm_count", "release_count", "zero_span_event_count",
+                "alarm_recurrence_count", "first_exceed_delay_s", "confirm_delay_s",
+                "point_mdr_pct", "point_mdr_valid_obs_pct", "event_mdr_pct", "detected",
+                "missing_held_alarm_points", "missing_invalid_eval_points",
+                "attribution_label", "attribution_exact_match", "attribution_uncertain",
+            ])
+            for r in per_seed_runs_1hz:
+                for m_name, _, _ in METHODS:
+                    m = r["methods"][m_name]
+                    w.writerow([
+                        r["scenario"], r["seed"], r["fs"], r["fault_type"], m_name,
+                        m["point_far_pct"], m["false_alarm_events"], m["false_alarm_events_per_hour"],
+                        m["false_alarm_duration_s"], m["alarm_count"], m["release_count"], m["zero_span_event_count"],
+                        m["alarm_recurrence_count"], "" if m["first_exceed_delay_s"] is None else m["first_exceed_delay_s"],
+                        "" if m["confirm_delay_s"] is None else m["confirm_delay_s"],
+                        "" if m["point_mdr_pct"] is None else m["point_mdr_pct"],
+                        "" if m["point_mdr_valid_obs_pct"] is None else m["point_mdr_valid_obs_pct"],
+                        "" if m["event_mdr_pct"] is None else m["event_mdr_pct"],
+                        1 if m["detected"] else 0, m["missing_held_alarm_points"], m["missing_invalid_eval_points"],
+                        m.get("attribution_label", ""), "" if "attribution_exact_match" not in m else (1 if m["attribution_exact_match"] else 0),
+                        "" if "attribution_uncertain" not in m else (1 if m["attribution_uncertain"] else 0),
+                    ])
+
+        # Event-level evidence CSV (every alarm event of all 55 runs x 4 methods)
+        with (CASE_DIR / "alarm_events_1hz.csv").open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(EVENT_CSV_FIELDNAMES)
+            for r in per_seed_runs_1hz:
+                for m_name, _, _ in METHODS:
+                    for ev in r["events"][m_name]:
+                        w.writerow([
+                            r["seed"], r["scenario"], m_name,
+                            ev["event_id"], ev["start_index"], ev["end_index"], ev["start_t"], ev["end_t"],
+                            ev["span_s"], ev["duration_s"],
+                            1 if ev["start_fault_active"] else 0, 1 if ev["end_fault_active"] else 0,
+                            1 if ev["crosses_fault_boundary"] else 0,
+                            ev["onset_class"], ev["end_reason"], ev["retrigger_count"],
+                            ev["start_channel_mask"], ev["fusion_mode_max"],
+                            1 if ev["overlaps_fault"] else 0, 1 if ev["overlaps_normal"] else 0,
+                            ev["attribution_label"],
+                        ])
+
+        # Deterministic gzipped rich pointwise evidence (33,000 rows at 1 Hz)
+        buf = io.StringIO(newline="")
+        pw_writer = csv.DictWriter(buf, fieldnames=POINTWISE_FIELDNAMES, lineterminator="\n", extrasaction="raise")
+        pw_writer.writeheader()
         pw_writer.writerows(all_pointwise_1hz)
         gz_bytes = gzip.compress(buf.getvalue().encode("utf-8"), compresslevel=9, mtime=0)
         (CASE_DIR / "pointwise_alarms_1hz.csv.gz").write_bytes(gz_bytes)
 
-        # Sample nominal time-series (S7 first test seed, every 2s -> 300 rows)
-        with (CASE_DIR / "s7_timeseries_sample.csv").open("w", encoding="utf-8", newline="\n") as f:
+        # Sample nominal time-series (S7 first test seed, every 2s -> 300 rows, LF)
+        with (CASE_DIR / "s7_timeseries_sample.csv").open("w", encoding="utf-8", newline="") as f:
             cols = ["t", "rpm", "torque", "oil_temp", "nu_est_mm2s", "rho_est_g_cm3", "mu_est_mpas", "p_pump", "p_post", "delta_p", "flow", "bearing_temp", "fault_active"]
-            w = csv.DictWriter(f, fieldnames=cols)
+            w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
             w.writeheader()
             for r in s7_sample_rows[::2]:
-                w.writerow({c: r[c] for c in cols})
+                w.writerow({c: ("" if r[c] is None else r[c]) for c in cols})
 
         write_svg_comparison(agg_scenarios_1hz, CASE_DIR / "fig1_lubrication_comparison.svg")
         write_svg_sampling(sampling_agg, CASE_DIR / "fig2_sampling_tradeoff.svg")
+        write_svg_false_alarm_boundary(agg_scenarios_1hz, CASE_DIR / "fig3_false_alarm_boundary.svg")
 
     return payload
 

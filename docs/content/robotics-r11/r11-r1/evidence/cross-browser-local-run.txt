@@ -1,0 +1,41 @@
+Local cross-browser verification following .github/workflows/cross-browser.yml commands and env
+Env per engine: PW_BROWSER=<engine>, PW_CHANNEL=<engine>, M5D_CAP_OUT=tests/reports/m5d-capabilities-<engine>.json
+Playwright 1.64.1 (local installed browsers: chromium-1248 v156, firefox-1555 v157, webkit-2370 v27.2)
+Note: final cross-browser acceptance is performed by CI cross-browser (...) jobs on the final commit SHA.
+
+=== START local cross-browser matrix ===
+>>> node tests/browser/cross-browser.spec.js --engines=firefox [firefox]
+ENGINE [firefox] version=157.0 playwright=1.64.1 node=v22.23.2
+SUMMARY [firefox] pass=77 fail=0 skip=1 blocked=0 duration=24.0s json=tests/reports/b8e4\cross-browser-firefox.json
+TOTAL pass=77 fail=0 skip=1 blocked=0 engines=firefox
+RC=0
+>>> node tests/browser/cross-browser-offline.spec.js --engines=firefox [firefox]
+ENGINE [firefox] version=157.0 playwright=1.64.1 node=v22.23.2
+SUMMARY [firefox] pass=30 fail=0 skip=0 blocked=0 duration=35.4s json=tests/reports/b8e4\cross-browser-offline-firefox.json
+TOTAL pass=30 fail=0 skip=0 blocked=0 engines=firefox
+RC=0
+>>> node tests/browser/cross-browser-m5d.spec.js --engines=firefox [firefox]
+ENGINE [firefox] version=157.0 playwright=1.64.1 node=v22.23.2
+SUMMARY [firefox] pass=33 fail=0 skip=0 blocked=0 duration=18.7s json=tests/reports/b8e4\cross-browser-m5d-firefox.json
+TOTAL pass=33 fail=0 skip=0 blocked=0 engines=firefox
+RC=0
+>>> node tests/browser/cross-browser.spec.js --engines=webkit [webkit]
+ENGINE [webkit] version=27.2 playwright=1.64.1 node=v22.23.2
+SUMMARY [webkit] pass=77 fail=0 skip=1 blocked=0 duration=23.9s json=tests/reports/b8e4\cross-browser-webkit.json
+TOTAL pass=77 fail=0 skip=1 blocked=0 engines=webkit
+RC=0
+>>> node tests/browser/cross-browser-offline.spec.js --engines=webkit [webkit]
+ENGINE [webkit] version=27.2 playwright=1.64.1 node=v22.23.2
+SUMMARY [webkit] pass=30 fail=0 skip=0 blocked=0 duration=25.4s json=tests/reports/b8e4\cross-browser-offline-webkit.json
+TOTAL pass=30 fail=0 skip=0 blocked=0 engines=webkit
+RC=0
+>>> node tests/browser/cross-browser-m5d.spec.js --engines=webkit [webkit]
+ENGINE [webkit] version=27.2 playwright=1.64.1 node=v22.23.2
+SUMMARY [webkit] pass=33 fail=0 skip=0 blocked=0 duration=16.2s json=tests/reports/b8e4\cross-browser-m5d-webkit.json
+TOTAL pass=33 fail=0 skip=0 blocked=0 engines=webkit
+RC=0
+ENGINE [chromium] version=156.0.8078.4 playwright=1.64.1 node=v22.23.2
+SUMMARY [chromium] pass=33 fail=0 skip=0 blocked=0 duration=16.5s json=tests/reports/b8e4\cross-browser-m5d-chromium.json
+TOTAL pass=33 fail=0 skip=0 blocked=0 engines=chromium
+RC=0
+=== ALL DONE ===

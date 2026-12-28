@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "independentOfSimulator": true,
+  "phase": "Content-R11-R1",
+  "pointwiseRowsAudited": 33000,
+  "perSeedMethodChecks": 220,
+  "aggregatedMethodChecks": 44,
+  "eventsCsvRowsAudited": 152,
+  "mismatchCount": 0,
+  "mismatches": [],
+  "categoryCounts": {
+    "config_integrity": 0,
+    "pointwise_structure": 0,
+    "channel_score": 0,
+    "channel_state": 0,
+    "channel_duration": 0,
+    "channel_flags": 0,
+    "fusion_output": 0,
+    "attribution": 0,
+    "point_metrics": 0,
+    "event_evidence": 0,
+    "aggregate_metrics": 0,
+    "summary_csv": 0
+  },
+  "categorySamples": {},
+  "checksPerformed": {
+    "configThresholdsAndSeedGuardPassed": true,
+    "channelScoresRecomputedFromRawSensors": true,
+    "channelStateMachinesIndependentlyRecomputed": true,
+    "fusionEventIdsAndMasksIndependentlyRecomputed": true,
+    "eventSlicingNeverSplitByFaultBoundary": true,
+    "s6S10UncertainAttributionIndependentlyVerified": true,
+    "independentS9FiveSeedSummaryComplete": true
+  },
+  "independentS9M4Summary": {
+    "false_alarm_events_per_hour_mean": 8.4,
+    "false_alarm_events_per_hour_std": 8.98,
+    "false_alarm_events_per_hour_worst": 24.0,
+    "false_alarm_events_per_hour_per_seed": [
+      12.0,
+      24.0,
+      0.0,
+      6.0,
+      0.0
+    ],
+    "point_far_pct_mean": 2.33,
+    "point_far_pct_std": 3.17,
+    "point_far_pct_worst": 8.5,
+    "point_far_pct_per_seed": [
+      1.33,
+      8.5,
+      0.0,
+      1.83,
+      0.0
+    ],
+    "false_alarm_duration_s_per_seed": [
+      8.0,
+      51.0,
+      0,
+      11.0,
+      0
+    ]
+  }
+}

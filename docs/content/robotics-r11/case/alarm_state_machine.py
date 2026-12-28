@@ -508,6 +508,10 @@ def compute_engineering_metrics(
     Returns (metrics_dict, event_records_list).
     """
     n = len(timestamps)
+    seqs = (fault_active, raw_seq, confirmed_seq, event_id_seq or confirmed_seq,
+            valid_eval_seq or confirmed_seq, fusion_modes or confirmed_seq)
+    if not all(len(s) == n for s in seqs):
+        raise ValueError("All input sequences must share the same length as timestamps")
     max_gap_s = MAX_GAP_FACTOR * expected_dt_s
     w = compute_step_weights(timestamps, expected_dt_s, max_gap_s)
 

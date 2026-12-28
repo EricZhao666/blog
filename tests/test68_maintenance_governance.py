@@ -414,13 +414,13 @@ def main():
           ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 80632, 205, 80483, 443509]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 209,251 B；搜索索引 1,212,540 B；图谱数据 739,087 B',
+    check('C3 首屏 CSS 209,251 B；搜索索引 1,231,326 B；图谱数据 739,087 B',
           st['firstScreen']['cssBytes'] == 209251
-          and st['searchIndex']['bytes'] == 1212540
+          and st['searchIndex']['bytes'] == 1231326
           and st['graph']['file']['bytes'] == 739087)
-    check('C4 SW 版本基线一致（2026-12-25-4）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-25-4'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-25-4'
+    check('C4 SW 版本基线一致（2026-12-28-1）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-28-1'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-28-1'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
@@ -439,7 +439,7 @@ def main():
           and '<script src="js/early-loader.js"></script>' in idx_src
           and "js/editor.js" in early_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-25-4'" in sw_src)
+          and "CACHE_VERSION = '2026-12-28-1'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -1229,10 +1229,10 @@ def main():
     if os.path.isfile(os.path.join(m5a_ev_dir, 'sw-baseline.json')):
         m5a_sw = read_json('docs/maintenance/m5a-reliability/sw-baseline.json')
         gov_sw = read_json('docs/maintenance/m4c-governance/sw-baseline.json')
-        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R11 2026-12-25-4',
+        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R11-R1 2026-12-28-1',
               m5a_sw.get('cacheVersion') == '2026-12-18-2'
               and m5a_sw.get('assetDigest') != gov_sw.get('assetDigest')
-              and gov_sw.get('cacheVersion') == '2026-12-25-4'
+              and gov_sw.get('cacheVersion') == '2026-12-28-1'
               and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
 
     # ------------------------------------------------------------ K M5B 前端安全交付物与契约
@@ -1326,7 +1326,7 @@ def main():
     m5b_hist_sw = read_json('docs/maintenance/m5b-security/sw-baseline.json')
     check('L4 G5 版本契约一致且 M5A/M5B/M5B-R3 历史 SW 基线保留',
           r3_sw.get('cacheVersion') == '2026-12-22-1'
-          and "const APP_VERSION = '2026-12-25-4'" in app_src
+          and "const APP_VERSION = '2026-12-28-1'" in app_src
           and m5b_hist_sw.get('cacheVersion') == '2026-12-21-1'
           and m5a_sw.get('cacheVersion') == '2026-12-18-2'
           and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
@@ -1612,7 +1612,121 @@ def main():
           (m5c_tar_ev.get('ok'), tar_ev_pos.get('fileCount'), tar_ev_pos.get('treeDigest'),
            tar_ev_unknown.get('tarExcludesUnknownHidden')))
 
+    # ------------------------------------------------------------ P Content-R11-R1 报警持续性与误报修复治理
+    import hashlib as _hashlib
+
+    r11_dir = os.path.join(ROOT, 'docs', 'content', 'robotics-r11')
+    r11_case_dir = os.path.join(r11_dir, 'case')
+    r11_r1_dir = os.path.join(r11_dir, 'r11-r1')
+    r11_r1_ev = os.path.join(r11_r1_dir, 'evidence')
+    r11_reports = [
+        'STAGE_A_AUDIT_REPORT.md',
+        'ALARM_STATE_MACHINE_DESIGN.md',
+        'BEFORE_AFTER_DIFF_REPORT.md',
+        'FIVE_SEED_EXPERIMENT_REPORT.md',
+        'INDEPENDENT_RECOMPUTE_REPORT.md',
+        'SPECIALIZED_TEST_REPORT.md',
+        'R11_R1_SUMMARY.md',
+    ]
+    rep_missing = [fn for fn in r11_reports if not os.path.isfile(os.path.join(r11_r1_dir, fn)) or os.path.getsize(os.path.join(r11_r1_dir, fn)) == 0]
+    rep_local_path_hits = []
+    for fn in r11_reports:
+        rp = os.path.join(r11_r1_dir, fn)
+        if os.path.isfile(rp):
+            rt = open(rp, 'r', encoding='utf-8').read()
+            if ('D:' + chr(92) in rt) or ('D:/' in rt) or ('C:' + chr(92) + 'Users' in rt) or (('C:/' + 'Users') in rt):
+                rep_local_path_hits.append(fn)
+    check('P1 R11-R1 七份正式阶段/设计/实验/复算/测试/摘要报告齐全且不含本机绝对路径',
+          not rep_missing and not rep_local_path_hits, {'missing': rep_missing, 'localPaths': rep_local_path_hits})
+
+    def _sha256_file_local(p):
+        return _hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+    manifest_path = os.path.join(r11_r1_dir, 'history_r11_r', 'archive_manifest.json')
+    manifest_ok = os.path.isfile(manifest_path)
+    manifest = json.loads(open(manifest_path, encoding='utf-8').read()) if manifest_ok else {}
+    arch_all_ok = manifest.get('sourceCommit') == '86b1984fc8876682794f7adc3aae9a389ee6f9b6' and len(manifest.get('archivedFiles', [])) == 16
+    if arch_all_ok:
+        for ent in manifest.get('archivedFiles', []):
+            ap = os.path.join(ROOT, ent['archivedPath'].replace('/', os.sep))
+            if not os.path.isfile(ap) or _sha256_file_local(ap) != ent['sha256']:
+                arch_all_ok = False
+                break
+    test_c11_py = os.path.join(r11_case_dir, 'test_case_r11.py')
+    run_tests_py = os.path.join(ROOT, 'scripts', 'run_tests.py')
+    pins_ok = (
+        os.path.isfile(test_c11_py)
+        and _sha256_file_local(test_c11_py) == '37ddd7ea92090b72dfa4e48eddeee96f6a47a0d19d015eb15a3226238d657149'
+        and os.path.isfile(run_tests_py)
+        and _sha256_file_local(run_tests_py) == 'f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42'
+    )
+    hist_case_rec_path = os.path.join(r11_dir, 'evidence', 'case-recompute.json')
+    hist_case_rec = read_json('docs/content/robotics-r11/evidence/case-recompute.json') if os.path.isfile(hist_case_rec_path) else {}
+    check('P2 R11-R 16 个归档哈希、原 test_case_r11.py 0 字节改动、run_tests.py 117 套注册表与历史 case-recompute 未覆盖',
+          bool(arch_all_ok) and pins_ok and hist_case_rec.get('phase') == 'Content-R11-R')
+
+    cur_sum = read_json('docs/content/robotics-r11/case/results_summary.json')
+    old_sum = read_json('docs/content/robotics-r11/r11-r1/history_r11_r/results_summary.json')
+    sp = cur_sum.get('splits', {})
+    train_s, cal_s, test_s = set(sp.get('trainSeeds', [])), set(sp.get('calibrationSeeds', [])), set(sp.get('testSeeds', []))
+    m4k = 'M4_multivariate_physics_ewma_rules'
+    s9_rows = [r for r in cur_sum.get('perSeedRuns1Hz', []) if r.get('scenario') == 'S9_model_mismatch_normal']
+    s9_agg = next((r['methods'][m4k] for r in cur_sum.get('scenariosAggregated', []) if r.get('scenario') == 'S9_model_mismatch_normal'), {})
+    evh_arr = [r['methods'][m4k].get('false_alarm_events_per_hour') for r in s9_rows if isinstance(r.get('methods'), dict) and m4k in r['methods']]
+    s9_evh_ok = len(evh_arr) == 5 and all(isinstance(v, (int, float)) for v in evh_arr)
+    if s9_evh_ok:
+        _em = sum(evh_arr) / 5.0
+        _es = max(1e-6, (sum((v - _em) ** 2 for v in evh_arr) / 5.0) ** 0.5)
+        s9_evh_ok = (
+            abs(round(_em, 2) - s9_agg.get('false_alarm_events_per_hour_mean', -1)) < 1e-9
+            and abs(round(_es, 2) - s9_agg.get('false_alarm_events_per_hour_std', -1)) < 1e-9
+            and abs(round(max(evh_arr), 2) - s9_agg.get('false_alarm_events_per_hour_worst', -1)) < 1e-9
+            and s9_agg.get('alarm_count_total') == s9_agg.get('release_count_total') + s9_agg.get('open_at_end_count_total')
+        )
+    check('P3 R11-R1 数据切分/冻结阈值与 R11-R 完全一致（未测试集调参），S9 五种子均值/标准差/最差与事件恒等式成立',
+          cur_sum.get('phase') == 'Content-R11-R1' and cur_sum.get('schemaVersion') == 3
+          and sp.get('testSeeds') == [30001, 30002, 30003, 30004, 30005]
+          and not (train_s & cal_s) and not (train_s & test_s) and not (cal_s & test_s)
+          and cur_sum.get('frozenThresholds1Hz') == old_sum.get('frozenThresholds1Hz')
+          and sp == old_sum.get('splits') and s9_evh_ok)
+
+    unc_runs = [r for r in cur_sum.get('perSeedRuns1Hz', []) if r.get('scenario') in ('S6_sensor_drift_missing', 'S10_real_bearing_overheat')]
+    unc_ok = len(unc_runs) == 10 and all(
+        r['methods'][m4k].get('detected') is True
+        and r['methods'][m4k].get('attribution_label') == 'thermal_residual_ambiguous'
+        and r['methods'][m4k].get('attribution_uncertain') is True
+        for r in unc_runs
+    )
+    ind_j = read_json('docs/content/robotics-r11/r11-r1/evidence/independent-metrics-audit.json') if os.path.isfile(os.path.join(r11_r1_ev, 'independent-metrics-audit.json')) else {}
+    ind_s9 = ind_j.get('independentS9M4Summary') or {}
+    ind_ok = (
+        ind_j.get('ok') is True and ind_j.get('mismatchCount') == 0
+        and all(bool(v) for v in (ind_j.get('checksPerformed') or {}).values())
+        and bool(ind_j.get('checksPerformed', {}).get('s6S10UncertainAttributionIndependentlyVerified'))
+        and ind_j.get('pointwiseRowsAudited') == 33000 and ind_j.get('eventsCsvRowsAudited') == 152
+        and bool(ind_s9) and ind_s9.get('false_alarm_events_per_hour_mean') == s9_agg.get('false_alarm_events_per_hour_mean')
+    )
+    check('P4 S6/S10 不确定归因在全部 10 个运行保留且通用报警全检出；独立审计 JSON 全通过且 S9 独立汇总非空一致',
+          unc_ok and ind_ok)
+
+    def _run_case_subproc(script_name, expect_fragments, timeout_s):
+        spath = os.path.join(r11_case_dir, script_name)
+        pr = subprocess.run([sys.executable, spath], cwd=ROOT, capture_output=True,
+                            text=True, encoding='utf-8', errors='replace', timeout=timeout_s)
+        out = (pr.stdout or '') + '\n' + (pr.stderr or '')
+        return pr.returncode == 0 and all(f in out for f in expect_fragments), out.strip().splitlines()[-3:]
+
+    ok_c10, tail_c10 = _run_case_subproc('test_case_r11.py', ['Ran 10 tests', 'OK'], 300)
+    check('P5 原 R11 案例 10 项测试在正式回归内子进程通过（0 字节改动契约）', ok_c10, tail_c10)
+
+    ok_c35, tail_c35 = _run_case_subproc('test_alarm_persistence_r11_r1.py', ['Ran 35 tests', 'OK'], 300)
+    check('P6 R11-R1 新增 35 项报警持续性/属性/边界/故障注入专项测试在正式回归内子进程通过', ok_c35, tail_c35)
+
+    ok_vr, tail_vr = _run_case_subproc('verify_recompute.py', ['CASE_R11_R1_VERIFY: PASS', 'exact_json_recompute_match'], 300)
+    check('P7 R11-R1 两阶段确定性重跑、独立逐点复算与历史完整性验证通过且不覆盖历史证据', ok_vr, tail_vr)
+
     print('')
+
     print('共 %d 项，PASS %d，FAIL %d' % (PASS + FAIL, PASS, FAIL))
     if FAILURES:
         print('失败项: ' + ', '.join(FAILURES))

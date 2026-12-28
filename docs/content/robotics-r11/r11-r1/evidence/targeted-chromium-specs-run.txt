@@ -1,0 +1,19 @@
+Command: python scripts/run_tests.py --only search-discovery learning-connections learning-progress --workers 1 --skip-syntax
+Env: PW_CHANNEL=chromium
+Scope: targeted verification of the 3 registered browser suites whose SW version literals were bumped from 2026-12-25-4 to 2026-12-28-1 (full 117-suite regression is left to CI on the final SHA)
+
+== 运行器 ==
+  分组: full；套件: 3；workers: 1（请求）
+== 环境 ==
+  playwright 已就绪（浏览器通道: chromium）
+
+== 测试 == 共 3 套
+  [1/3] search-discovery (browser) PASS    20.8s (73/73)
+  [2/3] learning-connections (browser) PASS    40.1s (88/88)
+  [3/3] learning-progress (browser) PASS    30.7s (96/96)
+
+== 汇总 ==
+  PASS 3 / FAIL 0 / SKIP 0 / BLOCKED 0
+  结论: PASS
+  总耗时: 91.7s
+  Exit-Code: 0

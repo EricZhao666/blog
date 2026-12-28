@@ -1,91 +1,234 @@
 #!/usr/bin/env python3
-"""Two-stage verification for Content-R11-R lubrication diagnosis case study:
-Stage A: Deterministic rerun verification (`sim.run_all(write_outputs=False) == saved`).
-Stage B: Independent pointwise metrics recomputation via standalone `independent_metrics_audit.py`
-         (which does NOT import `simulate_lubrication_diagnosis.py`).
+"""Two-stage verification for Content-R11-R1 lubrication diagnosis case study.
+
+Stage A: Deterministic rerun verification (`sim.run_all(write_outputs=False) == saved`) plus
+         schema/split/frozen-threshold/S9-stats/S6-S10-uncertainty contract checks.
+Stage B: Independent pointwise & state-machine recomputation via standalone
+         `independent_metrics_audit.py` (which NEVER imports simulation or state machine code).
+Stage H: Frozen R11-R historical evidence, archive hashes, original test_case_r11.py (0-byte
+         change) and run_tests.py registry integrity verification.
+
+Output JSON is written ONLY to docs/content/robotics-r11/r11-r1/evidence/case-recompute.json.
+Historical docs/content/robotics-r11/evidence/case-recompute.json is NEVER overwritten.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 CASE_DIR = Path(__file__).resolve().parent
 ROOT = CASE_DIR.parents[3]
+R11_DIR = CASE_DIR.parent
+R11_R1_DIR = R11_DIR / "r11-r1"
+EV_OUT_PATH = R11_R1_DIR / "evidence" / "case-recompute.json"
+ARCHIVE_DIR = R11_R1_DIR / "history_r11_r"
+
 sys.path.insert(0, str(CASE_DIR))
 
 import independent_metrics_audit as audit  # noqa: E402
 import simulate_lubrication_diagnosis as sim  # noqa: E402
 
+RUN_TESTS_PIN_SHA256 = "f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42"
+SEARCH_EVAL_R11_PIN_SHA256 = "51c69835d60af6fd2cb81246d81ce894becb460c7be6e42a689b2e1937cbfa5b"
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_frozen_history_integrity(root: Path = ROOT) -> dict:
+    """Verify byte-identical preservation of R11-R frozen evidence, archives and legacy tests."""
+    checks = {}
+    mismatches = []
+
+    def record(name, cond, detail=""):
+        checks[name] = bool(cond)
+        if not cond:
+            mismatches.append(f"{name}: {detail}")
+
+    manifest_path = ARCHIVE_DIR / "archive_manifest.json"
+    record("archive_manifest_present", manifest_path.exists(), str(manifest_path))
+    if not manifest_path.exists():
+        return {"ok": False, "checks": checks, "mismatches": mismatches}
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    archived_ok = True
+    archived_details = []
+    for entry in manifest.get("archivedFiles", []):
+        ap = root / entry["archivedPath"]
+        ok_one = ap.exists() and _sha256(ap) == entry["sha256"] and ap.stat().st_size == entry["bytes"]
+        archived_ok = archived_ok and ok_one
+        archived_details.append({"archivedPath": entry["archivedPath"], "sha256Matches": ok_one})
+    record("all_16_archived_files_sha256_match_manifest", archived_ok and len(archived_details) == 16)
+
+    frozen_original_prefixes = ("docs/content/robotics-r11/evidence/",)
+    frozen_online_ok = True
+    frozen_online_names = []
+    for entry in manifest.get("archivedFiles", []):
+        op = entry["originalPath"]
+        is_frozen_online = (
+            op.startswith(frozen_original_prefixes)
+            or op in (
+                "docs/content/robotics-r11/R11_CONTENT_REPORT.md",
+                "docs/content/robotics-r11/baseline.json",
+            )
+        )
+        if is_frozen_online:
+            fp = root / op
+            ok_one = fp.exists() and _sha256(fp) == entry["sha256"]
+            frozen_online_ok = frozen_online_ok and ok_one
+            frozen_online_names.append(op)
+            if not ok_one:
+                mismatches.append(f"Online frozen R11-R file changed or missing: {op}")
+    record("online_frozen_r11_r_reports_baselines_evidence_unchanged", frozen_online_ok and len(frozen_online_names) == 8)
+
+    se_path = root / "docs/content/robotics-r11/search-eval-r11.json"
+    record(
+        "search_eval_r11_frozen_json_unchanged",
+        se_path.exists() and _sha256(se_path) == SEARCH_EVAL_R11_PIN_SHA256,
+    )
+
+    # Verify original 10-case test file is 0 bytes changed via manifest sourceScriptPins
+    test_pin = manifest.get("sourceScriptPins", {}).get("docs/content/robotics-r11/case/test_case_r11.py", {})
+    tc_path = root / "docs/content/robotics-r11/case/test_case_r11.py"
+    record(
+        "original_test_case_r11_py_0_byte_change",
+        tc_path.exists() and _sha256(tc_path) == test_pin.get("sha256") and tc_path.stat().st_size == test_pin.get("bytes"),
+    )
+
+    rt_path = root / "scripts/run_tests.py"
+    record("run_tests_registry_0_byte_change_117_suites", rt_path.exists() and _sha256(rt_path) == RUN_TESTS_PIN_SHA256)
+
+    return {
+        "ok": all(checks.values()),
+        "checks": checks,
+        "archivedFilesVerified": archived_details,
+        "onlineFrozenFilesVerified": frozen_online_names,
+        "mismatches": mismatches,
+    }
+
 
 def main() -> int:
     saved_path = CASE_DIR / "results_summary.json"
     saved = json.loads(saved_path.read_text(encoding="utf-8"))
-
-    # Stage A: Deterministic rerun verification
     recomputed = sim.run_all(write_outputs=False)
-    exact_match = (saved == recomputed)
 
+    exact_match = (saved == recomputed)
     splits = recomputed["splits"]
     train_set = set(splits["trainSeeds"])
     calib_set = set(splits["calibrationSeeds"])
     test_set = set(splits["testSeeds"])
     sc_map = {r["scenario"]: r["methods"] for r in recomputed["scenariosAggregated"]}
+    m4_key = "M4_multivariate_physics_ewma_rules"
+    s9_m4 = sc_map["S9_model_mismatch_normal"][m4_key]
+    s9_runs = [r for r in recomputed["perSeedRuns1Hz"] if r["scenario"] == "S9_model_mismatch_normal"]
+
+    # S9 5-seed statistics internal consistency check (mean/std/worst/per-seed frequency + FAR)
+    import math as _m
+    evh_list = [r["methods"][m4_key]["false_alarm_events_per_hour"] for r in s9_runs]
+    evh_mean = sum(evh_list) / len(evh_list)
+    evh_std = max(1e-6, _m.sqrt(sum((x - evh_mean) ** 2 for x in evh_list) / len(evh_list)))
+    s9_stats_ok = (
+        len(s9_runs) == 5
+        and s9_m4.get("n_seeds") == 5
+        and len(s9_m4.get("false_alarm_events_per_hour_per_seed", [])) == 5
+        and s9_m4["false_alarm_events_per_hour_per_seed"] == evh_list
+        and abs(s9_m4["false_alarm_events_per_hour_mean"] - round(evh_mean, 2)) < 1e-9
+        and abs(s9_m4["false_alarm_events_per_hour_std"] - round(evh_std, 2)) < 1e-9
+        and abs(s9_m4["false_alarm_events_per_hour_worst"] - round(max(evh_list), 2)) < 1e-9
+        and len(s9_m4.get("point_far_pct_per_seed", [])) == 5
+        and len(s9_m4.get("false_alarm_duration_s_per_seed", [])) == 5
+    )
 
     deterministic_checks = {
         "exact_json_recompute_match": exact_match,
-        "schema_v2_r11_r": recomputed["schemaVersion"] == 2 and recomputed["phase"] == "Content-R11-R",
+        "schema_v3_r11_r1": recomputed["schemaVersion"] == 3 and recomputed["phase"] == "Content-R11-R1",
+        "exact_preserved_train_seeds": splits["trainSeeds"] == [10001, 10002],
+        "exact_preserved_calibration_seeds": splits["calibrationSeeds"] == [20001, 20002],
+        "exact_preserved_five_test_seeds": splits["testSeeds"] == [30001, 30002, 30003, 30004, 30005],
+        "disjoint_train_calib_test_splits": (
+            len(test_set) == 5 and train_set.isdisjoint(calib_set)
+            and train_set.isdisjoint(test_set) and calib_set.isdisjoint(test_set)
+        ),
+        "persist_duration_3s_and_margin_1_06_unchanged": (
+            recomputed["frozenThresholds1Hz"]["persist_duration_s"] == 3.0
+            and recomputed["stateMachineConfig"]["persistDurationS"] == 3.0
+            and recomputed["stateMachineConfig"]["calibMarginFactor"] == 1.06
+        ),
         "synthetic_label_explicit": recomputed["dataNature"] == "synthetic_physics_informed_simulation",
         "viscosity_kinematic_dynamic_distinguished": (
             recomputed["viscosityModel"]["nu40_mm2s"] == 68.0
             and abs(recomputed["viscosityModel"]["mu40_mpas"] - 59.5) < 1e-3
         ),
-        "disjoint_train_calib_test_splits": (
-            len(test_set) >= 5
-            and train_set.isdisjoint(calib_set)
-            and train_set.isdisjoint(test_set)
-            and calib_set.isdisjoint(test_set)
-        ),
         "scenarios_count_11_including_mismatch_and_overheat": len(recomputed["scenariosAggregated"]) == 11,
+        "every_scenario_evaluated_on_all_5_test_seeds": (
+            all(
+                sorted(r["seed"] for r in recomputed["perSeedRuns1Hz"] if r["scenario"] == sc) == [t * 100 + idx for t in [30001, 30002, 30003, 30004, 30005]]
+                for idx, sc in enumerate([x["scenario"] for x in recomputed["scenariosAggregated"]])
+            )
+            and len({r["seed"] for r in recomputed["perSeedRuns1Hz"]}) == 55
+        ),
         "sampling_rates_3_from_same_latent": sorted({r["fs"] for r in recomputed["samplingSensitivity"]}) == [0.2, 1.0, 10.0],
+        "s1_s2_s3_m4_zero_false_alarm_events": all(
+            sc_map[sc][m4_key]["false_alarm_events_per_hour_mean"] == 0.0
+            and sc_map[sc][m4_key]["point_far_pct_mean"] == 0.0
+            for sc in ("S1_normal_thermal_ramp", "S2_intermittent_cooling", "S3_rpm_viscosity_shift")
+        ),
+        "s9_5seed_mean_std_worst_and_event_frequency_complete": s9_stats_ok,
         "s6_and_s10_honest_ambiguous_thermal_attribution": (
-            sc_map["S6_sensor_drift_missing"]["M4_multivariate_physics_ewma_rules"]["uncertain_attribution_rate_pct"] == 100.0
-            and sc_map["S10_real_bearing_overheat"]["M4_multivariate_physics_ewma_rules"]["uncertain_attribution_rate_pct"] == 100.0
+            sc_map["S6_sensor_drift_missing"][m4_key]["detected_events"] == 5
+            and sc_map["S10_real_bearing_overheat"][m4_key]["detected_events"] == 5
+            and sc_map["S6_sensor_drift_missing"][m4_key]["uncertain_attribution_rate_pct"] == 100.0
+            and sc_map["S10_real_bearing_overheat"][m4_key]["uncertain_attribution_rate_pct"] == 100.0
         ),
         "s8_honest_counterexample_none_delay": (
-            sc_map["S8_honest_counterexample_coupled_drift"]["M4_multivariate_physics_ewma_rules"]["detected_events"] == 0
-            and sc_map["S8_honest_counterexample_coupled_drift"]["M4_multivariate_physics_ewma_rules"]["conditional_confirm_delay_s_mean"] is None
+            sc_map["S8_honest_counterexample_coupled_drift"][m4_key]["detected_events"] == 0
+            and sc_map["S8_honest_counterexample_coupled_drift"][m4_key]["conditional_confirm_delay_s_mean"] is None
         ),
         "svg_figures_and_pointwise_gz_present": (
             (CASE_DIR / "fig1_lubrication_comparison.svg").exists()
             and (CASE_DIR / "fig2_sampling_tradeoff.svg").exists()
+            and (CASE_DIR / "fig3_false_alarm_boundary.svg").exists()
             and (CASE_DIR / "pointwise_alarms_1hz.csv.gz").exists()
+            and (CASE_DIR / "alarm_events_1hz.csv").exists()
+            and (CASE_DIR / "results_per_seed.csv").exists()
+        ),
+        "r11_r_frozen_evidence_path_not_overwritten": (
+            (R11_DIR / "evidence" / "case-recompute.json").exists()
+            and json.loads((R11_DIR / "evidence" / "case-recompute.json").read_text(encoding="utf-8")).get("phase") == "Content-R11-R"
         ),
     }
 
-    # Stage B: Standalone independent metrics audit from pointwise_alarms_1hz.csv.gz
     independent_audit = audit.audit_pointwise_evidence(CASE_DIR)
+    history_check = check_frozen_history_integrity(ROOT)
 
-    ok = all(deterministic_checks.values()) and independent_audit["ok"]
-    ev_dir = ROOT / "docs/content/robotics-r11/evidence"
-    ev_dir.mkdir(parents=True, exist_ok=True)
+    ok = all(deterministic_checks.values()) and independent_audit["ok"] and history_check["ok"]
     report = {
         "ok": ok,
-        "phase": "Content-R11-R",
+        "phase": "Content-R11-R1",
+        "schemaVersion": 3,
         "stageA_deterministicRerun": {
             "ok": all(deterministic_checks.values()),
             "checks": deterministic_checks,
         },
         "stageB_independentPointwiseMetricsAudit": independent_audit,
+        "stageH_historicalFrozenEvidenceIntegrity": history_check,
     }
-    (ev_dir / "case-recompute.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    EV_OUT_PATH.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
-    print("=== Stage A: Deterministic Rerun ===")
+    print("=== Stage A: Deterministic Rerun (Content-R11-R1) ===")
     for k, v in deterministic_checks.items():
         print(f"  [{'PASS' if v else 'FAIL'}] {k}")
-    print("=== Stage B: Independent Pointwise Metrics Audit ===")
+    print("=== Stage B: Independent Pointwise & State Machine Audit ===")
     print(f"  [{'PASS' if independent_audit['ok'] else 'FAIL'}] rows={independent_audit['pointwiseRowsAudited']} "
           f"per_seed={independent_audit['perSeedMethodChecks']} agg={independent_audit['aggregatedMethodChecks']} "
-          f"mismatches={independent_audit['mismatchCount']}")
-    print(f"CASE_R11_R_VERIFY: {'PASS' if ok else 'FAIL'}")
+          f"events_csv={independent_audit.get('eventsCsvRowsAudited')} mismatches={independent_audit['mismatchCount']}")
+    print("=== Stage H: Historical Frozen Evidence & Legacy Test Integrity ===")
+    for k, v in history_check["checks"].items():
+        print(f"  [{'PASS' if v else 'FAIL'}] {k}")
+    print(f"Output report: docs/content/robotics-r11/r11-r1/evidence/case-recompute.json")
+    print(f"CASE_R11_R1_VERIFY: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 

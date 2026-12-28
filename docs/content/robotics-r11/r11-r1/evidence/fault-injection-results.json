@@ -1,0 +1,486 @@
+{
+  "phase": "Content-R11-R1",
+  "methodology": "Executed actual unittest methods with audit_pointwise_evidence wrapped to capture exact returned audit reports; all test assertions ran and passed.",
+  "totalCases": 15,
+  "faultInjectionCount": 14,
+  "allPassed": true,
+  "unmodifiedControl": {
+    "testMethod": "test_fi_control_unmodified_copy_passes_audit",
+    "testPassedOwnAssertions": true,
+    "auditCallCount": 1,
+    "primaryAuditResult": {
+      "test": "test_fi_control_unmodified_copy_passes_audit",
+      "ok": true,
+      "mismatchCount": 0,
+      "nonzeroCategoryCounts": {},
+      "mismatchSamples": []
+    },
+    "allAuditCalls": [
+      {
+        "test": "test_fi_control_unmodified_copy_passes_audit",
+        "ok": true,
+        "mismatchCount": 0,
+        "nonzeroCategoryCounts": {},
+        "mismatchSamples": []
+      }
+    ]
+  },
+  "faultInjections": [
+    {
+      "testMethod": "test_fi_01_fused_alarm_flip_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_01_fused_alarm_flip_caught",
+        "ok": false,
+        "mismatchCount": 6,
+        "nonzeroCategoryCounts": {
+          "fusion_output": 6
+        },
+        "mismatchSamples": [
+          "[fusion_output] (S9_model_mismatch_normal, seed=3000108) m4_alarm[i=0] audit=0 CSV=1",
+          "[fusion_output] (S9_model_mismatch_normal, seed=3000108) m4_alarm[i=1] audit=0 CSV=1"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_01_fused_alarm_flip_caught",
+          "ok": false,
+          "mismatchCount": 6,
+          "nonzeroCategoryCounts": {
+            "fusion_output": 6
+          },
+          "mismatchSamples": [
+            "[fusion_output] (S9_model_mismatch_normal, seed=3000108) m4_alarm[i=0] audit=0 CSV=1",
+            "[fusion_output] (S9_model_mismatch_normal, seed=3000108) m4_alarm[i=1] audit=0 CSV=1"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_02_event_id_manipulation_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_02_event_id_manipulation_caught",
+        "ok": false,
+        "mismatchCount": 1,
+        "nonzeroCategoryCounts": {
+          "fusion_output": 1
+        },
+        "mismatchSamples": [
+          "[fusion_output] (S9_model_mismatch_normal, seed=3000108) m4_event_id[i=0] audit=0 CSV=42"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_02_event_id_manipulation_caught",
+          "ok": false,
+          "mismatchCount": 1,
+          "nonzeroCategoryCounts": {
+            "fusion_output": 1
+          },
+          "mismatchSamples": [
+            "[fusion_output] (S9_model_mismatch_normal, seed=3000108) m4_event_id[i=0] audit=0 CSV=42"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_03_channel_duration_fabrication_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_03_channel_duration_fabrication_caught",
+        "ok": false,
+        "mismatchCount": 10,
+        "nonzeroCategoryCounts": {
+          "channel_duration": 10
+        },
+        "mismatchSamples": [
+          "[channel_duration] (S9_model_mismatch_normal, seed=3000108) m4_tb_dur[i=0] audit=0.0 CSV=99.5",
+          "[channel_duration] (S9_model_mismatch_normal, seed=3000108) m4_tb_dur[i=1] audit=0.0 CSV=99.5"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_03_channel_duration_fabrication_caught",
+          "ok": false,
+          "mismatchCount": 10,
+          "nonzeroCategoryCounts": {
+            "channel_duration": 10
+          },
+          "mismatchSamples": [
+            "[channel_duration] (S9_model_mismatch_normal, seed=3000108) m4_tb_dur[i=0] audit=0.0 CSV=99.5",
+            "[channel_duration] (S9_model_mismatch_normal, seed=3000108) m4_tb_dur[i=1] audit=0.0 CSV=99.5"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_04_channel_state_fabrication_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_04_channel_state_fabrication_caught",
+        "ok": false,
+        "mismatchCount": 5,
+        "nonzeroCategoryCounts": {
+          "channel_state": 5
+        },
+        "mismatchSamples": [
+          "[channel_state] (S9_model_mismatch_normal, seed=3000108) m4_tb[i=0] state audit=0 CSV=2",
+          "[channel_state] (S9_model_mismatch_normal, seed=3000108) m4_tb[i=1] state audit=0 CSV=2"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_04_channel_state_fabrication_caught",
+          "ok": false,
+          "mismatchCount": 5,
+          "nonzeroCategoryCounts": {
+            "channel_state": 5
+          },
+          "mismatchSamples": [
+            "[channel_state] (S9_model_mismatch_normal, seed=3000108) m4_tb[i=0] state audit=0 CSV=2",
+            "[channel_state] (S9_model_mismatch_normal, seed=3000108) m4_tb[i=1] state audit=0 CSV=2"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_05_raw_sensor_tamper_without_score_update_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_05_raw_sensor_tamper_without_score_update_caught",
+        "ok": false,
+        "mismatchCount": 2279,
+        "nonzeroCategoryCounts": {
+          "channel_score": 395,
+          "channel_state": 130,
+          "channel_duration": 96,
+          "channel_flags": 130,
+          "fusion_output": 1307,
+          "attribution": 36,
+          "point_metrics": 60,
+          "event_evidence": 5,
+          "aggregate_metrics": 120
+        },
+        "mismatchSamples": [
+          "[channel_score] (S6_sensor_drift_missing, seed=3000105) m1_tb[i=1] score audit=95.914 CSV='45.914'",
+          "[channel_state] (S6_sensor_drift_missing, seed=3000105) m1_tb[i=1] state audit=1 CSV=0"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_05_raw_sensor_tamper_without_score_update_caught",
+          "ok": false,
+          "mismatchCount": 2279,
+          "nonzeroCategoryCounts": {
+            "channel_score": 395,
+            "channel_state": 130,
+            "channel_duration": 96,
+            "channel_flags": 130,
+            "fusion_output": 1307,
+            "attribution": 36,
+            "point_metrics": 60,
+            "event_evidence": 5,
+            "aggregate_metrics": 120
+          },
+          "mismatchSamples": [
+            "[channel_score] (S6_sensor_drift_missing, seed=3000105) m1_tb[i=1] score audit=95.914 CSV='45.914'",
+            "[channel_state] (S6_sensor_drift_missing, seed=3000105) m1_tb[i=1] state audit=1 CSV=0"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_06_event_csv_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_06_event_csv_tamper_caught",
+        "ok": false,
+        "mismatchCount": 1,
+        "nonzeroCategoryCounts": {
+          "event_evidence": 1
+        },
+        "mismatchSamples": [
+          "[event_evidence] alarm_events_1hz.csv row 0 field start_t: CSV='10.0' audit=3.0"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_06_event_csv_tamper_caught",
+          "ok": false,
+          "mismatchCount": 1,
+          "nonzeroCategoryCounts": {
+            "event_evidence": 1
+          },
+          "mismatchSamples": [
+            "[event_evidence] alarm_events_1hz.csv row 0 field start_t: CSV='10.0' audit=3.0"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_07_json_event_list_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_07_json_event_list_tamper_caught",
+        "ok": false,
+        "mismatchCount": 1,
+        "nonzeroCategoryCounts": {
+          "event_evidence": 1
+        },
+        "mismatchSamples": [
+          "[event_evidence] (S4_filter_clogging, seed=3000103) M4_multivariate_physics_ewma_rules event#0 fields ['duration_s'] differ (audit [('duration_s', 344.0)] vs saved [('duration_s', 357.0)])"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_07_json_event_list_tamper_caught",
+          "ok": false,
+          "mismatchCount": 1,
+          "nonzeroCategoryCounts": {
+            "event_evidence": 1
+          },
+          "mismatchSamples": [
+            "[event_evidence] (S4_filter_clogging, seed=3000103) M4_multivariate_physics_ewma_rules event#0 fields ['duration_s'] differ (audit [('duration_s', 344.0)] vs saved [('duration_s', 357.0)])"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_08_aggregate_s9_rate_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_08_aggregate_s9_rate_tamper_caught",
+        "ok": false,
+        "mismatchCount": 2,
+        "nonzeroCategoryCounts": {
+          "aggregate_metrics": 1,
+          "summary_csv": 1
+        },
+        "mismatchSamples": [
+          "[aggregate_metrics] Agg (S9_model_mismatch_normal, M4_multivariate_physics_ewma_rules.false_alarm_events_per_hour_mean): audit=8.4 saved=9.9",
+          "[summary_csv] results_summary.csv ('S9_model_mismatch_normal', 'M4_multivariate_physics_ewma_rules') fa_events_per_hr_mean: CSV='8.4' expected=9.9"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_08_aggregate_s9_rate_tamper_caught",
+          "ok": false,
+          "mismatchCount": 2,
+          "nonzeroCategoryCounts": {
+            "aggregate_metrics": 1,
+            "summary_csv": 1
+          },
+          "mismatchSamples": [
+            "[aggregate_metrics] Agg (S9_model_mismatch_normal, M4_multivariate_physics_ewma_rules.false_alarm_events_per_hour_mean): audit=8.4 saved=9.9",
+            "[summary_csv] results_summary.csv ('S9_model_mismatch_normal', 'M4_multivariate_physics_ewma_rules') fa_events_per_hr_mean: CSV='8.4' expected=9.9"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_09_point_metric_delay_and_mdr_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_09_point_metric_delay_and_mdr_tamper_caught",
+        "ok": false,
+        "mismatchCount": 4,
+        "nonzeroCategoryCounts": {
+          "point_metrics": 2,
+          "summary_csv": 2
+        },
+        "mismatchSamples": [
+          "[point_metrics] (S4_filter_clogging, seed=3000103) M4_multivariate_physics_ewma_rules.confirm_delay_s: audit=36.0 saved=35.0",
+          "[point_metrics] (S4_filter_clogging, seed=3000103) M4_multivariate_physics_ewma_rules.point_mdr_pct: audit=9.47 saved=11.47"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_09_point_metric_delay_and_mdr_tamper_caught",
+          "ok": false,
+          "mismatchCount": 4,
+          "nonzeroCategoryCounts": {
+            "point_metrics": 2,
+            "summary_csv": 2
+          },
+          "mismatchSamples": [
+            "[point_metrics] (S4_filter_clogging, seed=3000103) M4_multivariate_physics_ewma_rules.confirm_delay_s: audit=36.0 saved=35.0",
+            "[point_metrics] (S4_filter_clogging, seed=3000103) M4_multivariate_physics_ewma_rules.point_mdr_pct: audit=9.47 saved=11.47"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_10_threshold_relaxation_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_10_threshold_relaxation_tamper_caught",
+        "ok": false,
+        "mismatchCount": 19,
+        "nonzeroCategoryCounts": {
+          "config_integrity": 2,
+          "event_evidence": 1,
+          "aggregate_metrics": 16
+        },
+        "mismatchSamples": [
+          "[config_integrity] frozenThresholds1Hz persistence or EWMA tau altered",
+          "[config_integrity] frozenModelParameters1Hz inconsistent with frozenThresholds1Hz"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_10_threshold_relaxation_tamper_caught",
+          "ok": false,
+          "mismatchCount": 19,
+          "nonzeroCategoryCounts": {
+            "config_integrity": 2,
+            "event_evidence": 1,
+            "aggregate_metrics": 16
+          },
+          "mismatchSamples": [
+            "[config_integrity] frozenThresholds1Hz persistence or EWMA tau altered",
+            "[config_integrity] frozenModelParameters1Hz inconsistent with frozenThresholds1Hz"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_11_summary_csv_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_11_summary_csv_tamper_caught",
+        "ok": false,
+        "mismatchCount": 1,
+        "nonzeroCategoryCounts": {
+          "summary_csv": 1
+        },
+        "mismatchSamples": [
+          "[summary_csv] results_summary.csv ('S9_model_mismatch_normal', 'M4_multivariate_physics_ewma_rules') fa_events_per_hr_mean: CSV='13.4' expected=8.4"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_11_summary_csv_tamper_caught",
+          "ok": false,
+          "mismatchCount": 1,
+          "nonzeroCategoryCounts": {
+            "summary_csv": 1
+          },
+          "mismatchSamples": [
+            "[summary_csv] results_summary.csv ('S9_model_mismatch_normal', 'M4_multivariate_physics_ewma_rules') fa_events_per_hr_mean: CSV='13.4' expected=8.4"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_12_uncertain_attribution_summary_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_12_uncertain_attribution_summary_tamper_caught",
+        "ok": false,
+        "mismatchCount": 20,
+        "nonzeroCategoryCounts": {
+          "point_metrics": 15,
+          "summary_csv": 5
+        },
+        "mismatchSamples": [
+          "[point_metrics] (S10_real_bearing_overheat, seed=3000109) M4_multivariate_physics_ewma_rules.attribution_label: audit=thermal_residual_ambiguous saved=thermal_anomaly",
+          "[point_metrics] (S10_real_bearing_overheat, seed=3000109) M4_multivariate_physics_ewma_rules.attribution_exact_match: audit=False saved=True"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_12_uncertain_attribution_summary_tamper_caught",
+          "ok": false,
+          "mismatchCount": 20,
+          "nonzeroCategoryCounts": {
+            "point_metrics": 15,
+            "summary_csv": 5
+          },
+          "mismatchSamples": [
+            "[point_metrics] (S10_real_bearing_overheat, seed=3000109) M4_multivariate_physics_ewma_rules.attribution_label: audit=thermal_residual_ambiguous saved=thermal_anomaly",
+            "[point_metrics] (S10_real_bearing_overheat, seed=3000109) M4_multivariate_physics_ewma_rules.attribution_exact_match: audit=False saved=True"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_13_pointwise_attribution_label_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_13_pointwise_attribution_label_tamper_caught",
+        "ok": false,
+        "mismatchCount": 8,
+        "nonzeroCategoryCounts": {
+          "attribution": 8
+        },
+        "mismatchSamples": [
+          "[attribution] (S4_filter_clogging, seed=3000103) m4_attr[i=256] audit='filter_clogging' CSV='flow_anomaly'",
+          "[attribution] (S4_filter_clogging, seed=3000103) m4_attr[i=257] audit='filter_clogging' CSV='flow_anomaly'"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_13_pointwise_attribution_label_tamper_caught",
+          "ok": false,
+          "mismatchCount": 8,
+          "nonzeroCategoryCounts": {
+            "attribution": 8
+          },
+          "mismatchSamples": [
+            "[attribution] (S4_filter_clogging, seed=3000103) m4_attr[i=256] audit='filter_clogging' CSV='flow_anomaly'",
+            "[attribution] (S4_filter_clogging, seed=3000103) m4_attr[i=257] audit='filter_clogging' CSV='flow_anomaly'"
+          ]
+        }
+      ]
+    },
+    {
+      "testMethod": "test_fi_14_seed_split_tamper_caught",
+      "testPassedOwnAssertions": true,
+      "auditCallCount": 1,
+      "primaryAuditResult": {
+        "test": "test_fi_14_seed_split_tamper_caught",
+        "ok": false,
+        "mismatchCount": 18,
+        "nonzeroCategoryCounts": {
+          "config_integrity": 1,
+          "event_evidence": 1,
+          "aggregate_metrics": 16
+        },
+        "mismatchSamples": [
+          "[config_integrity] TEST_SEEDS altered: [10001, 30002, 30003, 30004, 30005]",
+          "[aggregate_metrics] Missing independently recomputed run for S6_sensor_drift_missing test_seed=30001 (run key 3000105)"
+        ]
+      },
+      "allAuditCalls": [
+        {
+          "test": "test_fi_14_seed_split_tamper_caught",
+          "ok": false,
+          "mismatchCount": 18,
+          "nonzeroCategoryCounts": {
+            "config_integrity": 1,
+            "event_evidence": 1,
+            "aggregate_metrics": 16
+          },
+          "mismatchSamples": [
+            "[config_integrity] TEST_SEEDS altered: [10001, 30002, 30003, 30004, 30005]",
+            "[aggregate_metrics] Missing independently recomputed run for S6_sensor_drift_missing test_seed=30001 (run key 3000105)"
+          ]
+        }
+      ]
+    }
+  ]
+}
