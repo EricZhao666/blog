@@ -1,0 +1,1485 @@
+{
+  "phase": "Content-R11-R1-StageB",
+  "ok": true,
+  "enterThInLiteralTests": 106.0,
+  "releaseThInLiteralTests": 100.0,
+  "productionModule": "docs/content/robotics-r11/case/alarm_state_machine.py",
+  "referenceModel": "independent segment-partitioned chain-span batch model (no shared onset/recov pointers)",
+  "transitionLeaves": {
+    "gridCells45": 45,
+    "subBranchLeaves2": 2,
+    "totalLeaves": 47,
+    "passed": 47,
+    "failed": 0,
+    "records": [
+      {
+        "leaf": "S0_C1",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C2",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C3",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C4",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C5",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C6",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C7",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C8",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S0_C9",
+        "prevState": 0,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C1",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C2",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C3",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C4",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C5",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C6",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C7",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 1.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 1.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C8",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C9",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S2_C1",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S2_C2",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "regime_exit"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "regime_exit"
+        }
+      },
+      {
+        "leaf": "S2_C3",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S2_C4",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S2_C5",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S2_C6",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S2_C7",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 4.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 4.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S2_C8",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S2_C9",
+        "prevState": 2,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S3_C1",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S3_C2",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "regime_exit"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "regime_exit"
+        }
+      },
+      {
+        "leaf": "S3_C3",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 1.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S3_C4",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S3_C5",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S3_C6",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S3_C7",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 1,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 1,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S3_C8",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "recovered"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "recovered"
+        }
+      },
+      {
+        "leaf": "S3_C9",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S4_C1",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S4_C2",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "regime_exit"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "regime_exit"
+        }
+      },
+      {
+        "leaf": "S4_C3",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 4,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 2.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S4_C4",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 3.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 3.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S4_C5",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 1,
+          "alarm": 0,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S4_C6",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        },
+        "actual": {
+          "state": 0,
+          "alarm": 0,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": "time_gap_reset"
+        }
+      },
+      {
+        "leaf": "S4_C7",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S4_C8",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S4_C9",
+        "prevState": 4,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 0,
+          "dur_s": 0.0,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S1_C7_ex_reach3s_subleaf",
+        "prevState": 1,
+        "ok": true,
+        "expected": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 4.2,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 2,
+          "alarm": 1,
+          "exceed": 1,
+          "below_rel": 0,
+          "dur_s": 4.2,
+          "recov_s": 0.0,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      },
+      {
+        "leaf": "S3_C8_bel_under_subleaf",
+        "prevState": 3,
+        "ok": true,
+        "expected": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.5,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        },
+        "actual": {
+          "state": 3,
+          "alarm": 1,
+          "exceed": 0,
+          "below_rel": 1,
+          "dur_s": 0.0,
+          "recov_s": 0.5,
+          "hold_s": 0.0,
+          "retrigger": 0,
+          "release_reason": ""
+        }
+      }
+    ],
+    "extraBoundaryDirectedChecks": {
+      "cases": 4,
+      "passed": 4
+    }
+  },
+  "differentialAdversarial": {
+    "streams": 220,
+    "pointsPerStream": 10000,
+    "totalPoints": 2200000,
+    "fieldMismatchCount": 0,
+    "mismatchExamples": [],
+    "configs": [
+      {
+        "fs_hz": 0.2,
+        "mode": "gt",
+        "enterTh": 3.0
+      },
+      {
+        "fs_hz": 0.2,
+        "mode": "abs_gt",
+        "enterTh": 2.8
+      },
+      {
+        "fs_hz": 0.2,
+        "mode": "lt",
+        "enterTh": 9.5
+      },
+      {
+        "fs_hz": 1.0,
+        "mode": "gt",
+        "enterTh": 3.0
+      },
+      {
+        "fs_hz": 1.0,
+        "mode": "abs_gt",
+        "enterTh": 2.8
+      },
+      {
+        "fs_hz": 1.0,
+        "mode": "lt",
+        "enterTh": 9.5
+      },
+      {
+        "fs_hz": 2.0,
+        "mode": "gt",
+        "enterTh": 3.0
+      },
+      {
+        "fs_hz": 2.0,
+        "mode": "abs_gt",
+        "enterTh": 2.8
+      },
+      {
+        "fs_hz": 2.0,
+        "mode": "lt",
+        "enterTh": 9.5
+      },
+      {
+        "fs_hz": 5.0,
+        "mode": "gt",
+        "enterTh": 3.0
+      },
+      {
+        "fs_hz": 5.0,
+        "mode": "abs_gt",
+        "enterTh": 2.8
+      },
+      {
+        "fs_hz": 5.0,
+        "mode": "lt",
+        "enterTh": 9.5
+      },
+      {
+        "fs_hz": 10.0,
+        "mode": "gt",
+        "enterTh": 3.0
+      },
+      {
+        "fs_hz": 10.0,
+        "mode": "abs_gt",
+        "enterTh": 2.8
+      },
+      {
+        "fs_hz": 10.0,
+        "mode": "lt",
+        "enterTh": 9.5
+      }
+    ],
+    "perturbations": [
+      "duplicate timestamps",
+      "rollback timestamps",
+      "large forward gaps",
+      "NaN/inf/None timestamps",
+      "non-uniform dt (0.6x/1.4x)",
+      "missing scores",
+      "regime disabled periods",
+      "exceed / hysteresis-band / below-release residence"
+    ]
+  },
+  "invariants": {
+    "I1_latch_state_equivalence_violations": 0,
+    "I2_validity_exceed_dur_violations": 0,
+    "I3_real_exceed_chain_span_violations": 0,
+    "I4_confirmation_only_after_3s_valid_chain_violations": 0,
+    "I5_recovery_timer_only_in_recovering_violations": 0,
+    "I6_release_reason_on_unlatch_violations": 0,
+    "I7_retrigger_flag_rule_violations": 0,
+    "I8_cross_channel_isolation_violations": 0,
+    "I9_alternating_exceed_immunity_violations": 0,
+    "I9_max_states_under_alternation": {
+      "tb_max_state": 1,
+      "flow_max_state": 1,
+      "target_states": [
+        2,
+        3,
+        4
+      ]
+    },
+    "I10_multi_rate_physical_time_checks": [
+      {
+        "fs_hz": 0.2,
+        "dt_s": 5.0,
+        "firstExceedT": 100.0,
+        "confirmT": 105.0,
+        "elapsedToConfirm_s": 5.0,
+        "allowedWindow": [
+          3.0,
+          8.0
+        ],
+        "ok": true
+      },
+      {
+        "fs_hz": 0.5,
+        "dt_s": 2.0,
+        "firstExceedT": 100.0,
+        "confirmT": 104.0,
+        "elapsedToConfirm_s": 4.0,
+        "allowedWindow": [
+          3.0,
+          5.0
+        ],
+        "ok": true
+      },
+      {
+        "fs_hz": 1.0,
+        "dt_s": 1.0,
+        "firstExceedT": 100.0,
+        "confirmT": 103.0,
+        "elapsedToConfirm_s": 3.0,
+        "allowedWindow": [
+          3.0,
+          4.0
+        ],
+        "ok": true
+      },
+      {
+        "fs_hz": 2.0,
+        "dt_s": 0.5,
+        "firstExceedT": 100.0,
+        "confirmT": 103.0,
+        "elapsedToConfirm_s": 3.0,
+        "allowedWindow": [
+          3.0,
+          3.5
+        ],
+        "ok": true
+      },
+      {
+        "fs_hz": 5.0,
+        "dt_s": 0.2,
+        "firstExceedT": 100.0,
+        "confirmT": 103.0,
+        "elapsedToConfirm_s": 3.0,
+        "allowedWindow": [
+          3.0,
+          3.2
+        ],
+        "ok": true
+      },
+      {
+        "fs_hz": 10.0,
+        "dt_s": 0.1,
+        "firstExceedT": 100.0,
+        "confirmT": 103.0,
+        "elapsedToConfirm_s": 3.0,
+        "allowedWindow": [
+          3.0,
+          3.1
+        ],
+        "ok": true
+      }
+    ],
+    "fusionEventInvariants": {
+      "traces": 60,
+      "points": 180000,
+      "violations": 0
+    },
+    "totalInvariantViolations": 0
+  },
+  "elapsedSeconds": 6.32
+}
