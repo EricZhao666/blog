@@ -2377,14 +2377,27 @@ class TestW9HonestyAndDeliveryGates(unittest.TestCase):
             )
 
         changed = set()
-        diff_proc = run(["git", "diff", "--name-only", BASE_COMMIT])
-        if diff_proc.returncode == 0:
-            for line in diff_proc.stdout.splitlines():
-                line = line.strip()
-                if line:
-                    changed.add(line)
+        parents_proc = run(["git", "rev-list", "--parents", "-n", "1", "HEAD"])
+        parent_tokens = parents_proc.stdout.split() if parents_proc.returncode == 0 else []
+        # GitHub pull_request checkouts use a synthetic merge commit whose second parent
+        # is the PR branch tip. Compare committed scope against that tip so main-side
+        # files carried by the merge commit are not falsely attributed to this PR.
+        committed_ref = parent_tokens[2] if len(parent_tokens) == 3 else "HEAD"
+        for diff_args in (
+            ["git", "diff", "--name-only", BASE_COMMIT, committed_ref],
+            ["git", "diff", "--name-only", "HEAD"],
+        ):
+            diff_proc = run(diff_args)
+            if diff_proc.returncode == 0:
+                for line in diff_proc.stdout.splitlines():
+                    line = line.strip()
+                    if line:
+                        changed.add(line)
         status_proc = run(["git", "status", "--porcelain", "--untracked-files=all"])
         self.assertEqual(status_proc.returncode, 0, msg=status_proc.stderr)
+        # CI harness files are created after checkout by the workflow itself
+        # (downloaded shard plan and sealed shard reports); they are not PR edits.
+        harness_prefixes = ("ci-artifacts/",)
         for line in status_proc.stdout.splitlines():
             if not line.strip():
                 continue
@@ -2396,6 +2409,8 @@ class TestW9HonestyAndDeliveryGates(unittest.TestCase):
             path = line[3:].strip()
             if " -> " in path:
                 path = path.split(" -> ", 1)[1].strip()
+            if path == "ci-artifacts" or path.startswith(harness_prefixes):
+                continue
             changed.add(path)
         self.assertTrue(changed, msg="diff gate must observe R11-R2 changes")
         violations = [
