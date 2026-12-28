@@ -424,98 +424,122 @@
       {
         "idx": 0,
         "t": 0.0,
-        "action": "flow_xlow",
+        "ewma_m4_r": -0.07694341183831353,
+        "ewma_m4_q": -13.004123479900091,
+        "ewma_m4_tb": -0.09812810081303014,
         "clogAlarm": false,
         "flowAlarm": true,
         "thermalAlarm": false,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 0,
-        "m4AttrPointwise": "none"
+        "m4AttrPointwise": "none",
+        "action": "flow_xlow"
       },
       {
         "idx": 1,
         "t": 1.0,
-        "action": "tb_neg",
+        "ewma_m4_r": -0.031515200297401465,
+        "ewma_m4_q": -10.409330298966346,
+        "ewma_m4_tb": -22.198678148701458,
         "clogAlarm": false,
         "flowAlarm": true,
         "thermalAlarm": true,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 0,
-        "m4AttrPointwise": "none"
+        "m4AttrPointwise": "none",
+        "action": "tb_neg"
       },
       {
         "idx": 2,
         "t": 2.0,
-        "action": "tb_pos",
+        "ewma_m4_r": -0.02634512052126291,
+        "ewma_m4_q": -8.114825612052883,
+        "ewma_m4_tb": 4.828286081242382,
         "clogAlarm": false,
         "flowAlarm": true,
         "thermalAlarm": true,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 0,
-        "m4AttrPointwise": "none"
+        "m4AttrPointwise": "none",
+        "action": "tb_pos"
       },
       {
         "idx": 3,
         "t": 3.0,
-        "action": "flow_high",
+        "ewma_m4_r": -0.029650117618301202,
+        "ewma_m4_q": 2.8749408304051576,
+        "ewma_m4_tb": 3.669365109990074,
         "clogAlarm": false,
         "flowAlarm": false,
         "thermalAlarm": true,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 1,
-        "m4AttrPointwise": "thermal_residual_ambiguous"
+        "m4AttrPointwise": "thermal_residual_ambiguous",
+        "action": "flow_high"
       },
       {
         "idx": 4,
         "t": 4.0,
-        "action": "flow_xlow",
+        "ewma_m4_r": 0.017587265952648402,
+        "ewma_m4_q": -10.757350201029446,
+        "ewma_m4_tb": 2.902435509027441,
         "clogAlarm": false,
         "flowAlarm": true,
         "thermalAlarm": false,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 1,
-        "m4AttrPointwise": "flow_anomaly"
+        "m4AttrPointwise": "flow_anomaly",
+        "action": "flow_xlow"
       },
       {
         "idx": 5,
         "t": 5.0,
-        "action": "neutral",
+        "ewma_m4_r": -0.055797425845842824,
+        "ewma_m4_q": -8.068798837660582,
+        "ewma_m4_tb": 2.175879330735893,
         "clogAlarm": false,
         "flowAlarm": true,
         "thermalAlarm": false,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 1,
-        "m4AttrPointwise": "flow_anomaly"
+        "m4AttrPointwise": "flow_anomaly",
+        "action": "neutral"
       },
       {
         "idx": 6,
         "t": 6.0,
-        "action": "tb_neg",
+        "ewma_m4_r": -0.08100050105987358,
+        "ewma_m4_q": -6.126934890688911,
+        "ewma_m4_tb": -20.590408964523586,
         "clogAlarm": false,
         "flowAlarm": true,
         "thermalAlarm": true,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 1,
-        "m4AttrPointwise": "flow_anomaly"
+        "m4AttrPointwise": "flow_anomaly",
+        "action": "tb_neg"
       },
       {
         "idx": 7,
         "t": 7.0,
-        "action": "flow_high",
+        "ewma_m4_r": -0.056584947052454704,
+        "ewma_m4_q": 4.443699295253931,
+        "ewma_m4_tb": -16.080715159107434,
         "clogAlarm": false,
         "flowAlarm": false,
         "thermalAlarm": true,
         "a4Or": true,
         "m4Raw": 1,
         "m4Alarm": 1,
-        "m4AttrPointwise": "thermal_residual_ambiguous"
+        "m4AttrPointwise": "thermal_residual_ambiguous",
+        "action": "flow_high"
       }
     ],
     "e2eMaxSingleChannelContinuousSpanS": {
@@ -523,7 +547,9 @@
       "flow": 2.0,
       "thermal": 2.0
     },
-    "e2eFirstConfirmTimestamp": 3.0
+    "e2eFirstConfirmTimestamp": 3.0,
+    "channelVerificationMethod": "sys.settrace on evaluate_methods line 849 reading exact simulator local variables ewma_m4_r, ewma_m4_q, ewma_m4_tb, clog_alarm, flow_alarm, tb_alarm, a4",
+    "attributionPriorityOrder": "if a4: (clog and flow)->hydraulic_compound_ambiguous; elif clog->filter_clogging; elif flow->flow_anomaly; elif tb->thermal_residual_ambiguous; else unknown_ambiguous"
   },
   "timestampAndMetricDefects": {
     "timestampAnomalies": [
