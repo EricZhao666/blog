@@ -29,7 +29,7 @@
 - L1 新增 `ChannelStateMachine.step()` 前置 stale 分支（S3/S4a/S4b）、`tick(rx_now_s=None)`、`set_enabled(enabled, rx_now_s=None)`；`MethodFusion.step(t, ch_steps)` 签名保持不变，新增非数据融合 `tick(ch_steps)`。
 - 新建 `SingleWriterWatchdogEngine`：frozen dataclass 事件、极小堆 `(key_rx, rank, seq)`、同刻优先级 `RegimeEvent(0) < WatchdogTick(1) < DataEvent(2)`、线程亲和性断言、手动虚拟时钟 `advance_to/pump_once/drain` 与线程模式 `start/stop`、监听器故障隔离、事件生命周期追踪器。
 - `independent_metrics_audit.py` 保持零生产模块 import；同步 `_AuditChannelSM.tick/set_enabled/前置 stale/S4a/S4b` 与独立融合函数；为 `_AuditChannelSM` 增加可选 `data_timeout_s` 参数，使随机差分在显式超时预算下严格同参比较；既有 33,000 行审计路径与已提交 JSON 完全一致。
-- `verify_recompute.py` 新增 Stage W `run_watchdog_r11r2_stage()`：加载新测试并断言 98 项、0 failures/errors/skipped；结果纳入退出码与 stdout `CASE_R11_R2_WATCHDOG_VERIFY`，并单独写入 `docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json`，不修改 R11-R1 `case-recompute.json` 的键集与字节。
+- `verify_recompute.py` 新增 Stage W `run_watchdog_r11r2_stage()`：以 3 个隔离子进程分组并行执行全部 98 项新测试并与主进程 Stage A/B/H/C 并发（旧证据写入延后到全部子进程 join 后），断言 98 项、0 failures/errors/skipped；结果纳入退出码与 stdout `CASE_R11_R2_WATCHDOG_VERIFY`，并单独写入 `docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json`，不修改 R11-R1 `case-recompute.json` 的键集与字节。
 - 修复过程中对新增测试自身三处场景构造错误进行了修正（未修改任何历史/冻结测试断言）：`persist` 与超时预算对齐、冻结时间戳洪泛下允许数据路径 S4a 或 watchdog tick 释放、随机差分审计超时参数显式对齐；另将引擎入队日志事件类型统一为 `tick`。
 
 ## 4. 新增边界测试清单（98 项）

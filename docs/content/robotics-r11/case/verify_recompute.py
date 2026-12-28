@@ -16,11 +16,16 @@ Output JSON is written to docs/content/robotics-r11/r11-r1/evidence/case-recompu
 bytes preserved) and docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json.
 Historical docs/content/robotics-r11/evidence/case-recompute.json is NEVER overwritten.
 """
+import concurrent.futures
 import hashlib
 import importlib
 import io
 import json
+import os
+import re
+import subprocess
 import sys
+import threading
 import unittest
 from pathlib import Path
 
@@ -154,25 +159,91 @@ def run_redteam_round2_stage() -> dict:
     }
 
 
+STAGE_W_BATCHES = (
+    (
+        "batchA_timing_and_deterministic",
+        (
+            "TestW3RealTimeThreaded",
+            "TestW1TickReadOnly",
+            "TestW2PreStaleAndRecovery",
+            "TestW4ControllableClockScenarios",
+            "TestW6FusionSlicingMetrics",
+            "TestW9HonestyAndDeliveryGates",
+        ),
+    ),
+    ("batchB_frozen_evidence", ("TestW8FrozenEvidenceZeroDiff",)),
+    (
+        "batchC_audit_differential",
+        ("TestW7IndependentAuditDifferential", "TestW5Concurrency"),
+    ),
+)
+
+
+def _run_stagew_batch(batch: tuple) -> dict:
+    name, classes = batch
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    cmd = [sys.executable, "-B", "-m", "unittest"] + [
+        f"test_r11_r2_watchdog.{cls}" for cls in classes
+    ]
+    proc = subprocess.run(
+        cmd,
+        cwd=str(CASE_DIR),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=180,
+        env=env,
+    )
+    out = proc.stdout or ""
+    ran_match = re.search(r"Ran (\d+) tests? in", out)
+    ran = int(ran_match.group(1)) if ran_match else 0
+    failures = errors = skipped = 0
+    fm = re.findall(r"failures=(\d+)", out)
+    em = re.findall(r"errors=(\d+)", out)
+    sm = re.findall(r"skipped=(\d+)", out)
+    if fm:
+        failures = int(fm[-1])
+    if em:
+        errors = int(em[-1])
+    if sm:
+        skipped = int(sm[-1])
+    if proc.returncode != 0 and failures == 0 and errors == 0:
+        errors = 1
+    return {
+        "name": name,
+        "testsRun": ran,
+        "failures": failures,
+        "errors": errors,
+        "skipped": skipped,
+        "returncode": int(proc.returncode),
+    }
+
+
 def run_watchdog_r11r2_stage() -> dict:
-    """Stage W (R11-R2): run the 98-test watchdog/data-outage suite and verify no skips."""
+    """Stage W (R11-R2): run all 98 watchdog/data-outage tests across 3 isolated workers."""
     if "test_r11_r2_watchdog" in sys.modules:
         mod = importlib.reload(sys.modules["test_r11_r2_watchdog"])
     else:
         import test_r11_r2_watchdog as mod
-    buf = io.StringIO()
-    suite = unittest.TestLoader().loadTestsFromModule(mod)
-    res = unittest.TextTestRunner(stream=buf, verbosity=2).run(suite)
     expected = int(getattr(mod, "EXPECTED_R11R2_TESTS", -1))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(STAGE_W_BATCHES)) as pool:
+        batches = list(pool.map(_run_stagew_batch, STAGE_W_BATCHES))
+    tests_run = sum(b["testsRun"] for b in batches)
+    failures = sum(b["failures"] for b in batches)
+    errors = sum(b["errors"] for b in batches)
+    skipped = sum(b["skipped"] for b in batches)
     checks = {
         "r11r2_expected_98_tests_present_and_passing": (
             expected == 98
-            and res.testsRun == expected
-            and res.wasSuccessful()
-            and len(res.failures) == 0
-            and len(res.errors) == 0
+            and tests_run == expected
+            and failures == 0
+            and errors == 0
+            and all(b["returncode"] == 0 for b in batches)
         ),
-        "r11r2_zero_skipped": len(res.skipped) == 0,
+        "r11r2_zero_skipped": skipped == 0,
         "r11r2_watchdog_engine_module_present": (CASE_DIR / "alarm_watchdog_engine.py").is_file(),
         "r11r2_fault_injection_evidence_present": (
             R11_R2_DIR / "evidence" / "watchdog-fault-injection-r11r2.json"
@@ -181,15 +252,29 @@ def run_watchdog_r11r2_stage() -> dict:
     return {
         "ok": all(checks.values()),
         "expectedTests": expected,
-        "testsRun": int(res.testsRun),
-        "failures": len(res.failures),
-        "errors": len(res.errors),
-        "skipped": len(res.skipped),
+        "testsRun": int(tests_run),
+        "failures": failures,
+        "errors": errors,
+        "skipped": skipped,
+        "batches": batches,
         "checks": checks,
     }
 
 
 def main() -> int:
+    stage_w_box = {}
+
+    def _stage_w_worker():
+        try:
+            stage_w_box["result"] = run_watchdog_r11r2_stage()
+        except Exception as exc:  # pragma: no cover - fail closed on worker crash
+            stage_w_box["error"] = f"{type(exc).__name__}: {exc}"
+
+    stage_w_thread = threading.Thread(
+        target=_stage_w_worker, name="r11r2-stage-w", daemon=True
+    )
+    stage_w_thread.start()
+
     saved_path = CASE_DIR / "results_summary.json"
     saved = json.loads(saved_path.read_text(encoding="utf-8"))
     recomputed = sim.run_all(write_outputs=False)
@@ -283,7 +368,22 @@ def main() -> int:
     independent_audit = audit.audit_pointwise_evidence(CASE_DIR)
     history_check = check_frozen_history_integrity(ROOT)
     stage_c = run_redteam_round2_stage()
-    stage_w = run_watchdog_r11r2_stage()
+    stage_w_thread.join()
+    stage_w = stage_w_box.get("result")
+    if stage_w is None:
+        stage_w = {
+            "ok": False,
+            "expectedTests": 98,
+            "testsRun": 0,
+            "failures": 0,
+            "errors": 1,
+            "skipped": 0,
+            "batches": [],
+            "checks": {
+                "r11r2_stagew_worker_completed": False,
+                "r11r2_stagew_error": stage_w_box.get("error", "unknown"),
+            },
+        }
 
     legacy_ok = all(deterministic_checks.values()) and independent_audit["ok"] and history_check["ok"] and stage_c["ok"]
     ok = legacy_ok and stage_w["ok"]

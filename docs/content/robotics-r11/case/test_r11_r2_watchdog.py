@@ -2388,6 +2388,11 @@ class TestW9HonestyAndDeliveryGates(unittest.TestCase):
         for line in status_proc.stdout.splitlines():
             if not line.strip():
                 continue
+            # Tracked content changes are already covered by `git diff BASE_COMMIT`.
+            # Only untracked files need to be merged here; this avoids false positives
+            # from CRLF-only stat noise written by pre-existing Windows test helpers.
+            if not line.startswith("?? "):
+                continue
             path = line[3:].strip()
             if " -> " in path:
                 path = path.split(" -> ", 1)[1].strip()

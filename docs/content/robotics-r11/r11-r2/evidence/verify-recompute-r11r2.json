@@ -7,6 +7,32 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
+    "batches": [
+      {
+        "name": "batchA_timing_and_deterministic",
+        "testsRun": 70,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "returncode": 0
+      },
+      {
+        "name": "batchB_frozen_evidence",
+        "testsRun": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "returncode": 0
+      },
+      {
+        "name": "batchC_audit_differential",
+        "testsRun": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "returncode": 0
+      }
+    ],
     "checks": {
       "r11r2_expected_98_tests_present_and_passing": true,
       "r11r2_zero_skipped": true,
