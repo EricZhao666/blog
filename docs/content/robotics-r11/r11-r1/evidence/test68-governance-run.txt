@@ -1,6 +1,6 @@
 Command: python tests/test68_maintenance_governance.py (cwd = repository root)
 Exit-Code: 0
-Elapsed-Seconds: 115.6
+Elapsed-Seconds: 118.1
 CaseRecomputeSha256Before: 4fddd66d1f7a1b947fb8604070df3ad3a741a29e3739d4958229e501ed9571cd
 CaseRecomputeSha256After: 4fddd66d1f7a1b947fb8604070df3ad3a741a29e3739d4958229e501ed9571cd
 ByteIdenticalAfterRerun: True
@@ -24,8 +24,8 @@ PASS B13 Content-R9 历史基线证据保留未篡改
 PASS B4 统一审计报告证据存在且 PASS
 PASS C1 首屏 JS 607,397 B / 预算 640,000 B / 剩余 32,603 B（未放宽预算）
 PASS C2 首屏脚本集合为 5 个且字节与 R11 基线一致（early-loader 外置；editor.js 不在首屏）
-PASS C3 首屏 CSS 209,251 B；搜索索引 1,231,326 B；图谱数据 739,087 B
-PASS C4 SW 版本基线一致（2026-12-28-1）且资源清单无缺口
+PASS C3 首屏 CSS 209,251 B；搜索索引 1,235,091 B；图谱数据 739,087 B
+PASS C4 SW 版本基线一致（2026-12-28-2）且资源清单无缺口
 PASS C5 资源归因类别覆盖 6 类变更 + 人工审查
 PASS C6 按需编辑器模块 js/editor.js 存在且大小 98,752 B
 PASS C7 首页保持 4 个 defer 脚本 + 外置 early-loader，/editor 早期预加载包含 js/editor.js
@@ -42,7 +42,7 @@ PASS F4 重复论文标识被识别并定位到 js/papers.js (论文标识重复
 PASS F5 无效学习路线目标被识别并定位到路线/阶段 (js/tech-navigation.js#fundamentals/空间描述与运动学.articleIds)
 PASS F6 静态页面遗漏被识别并定位到 posts/<id>.html (posts/3d-reconstruction-dust3r-mast3r-vggt.html)
 PASS F7 sitemap 不一致被识别并定位到 sitemap.xml (sitemap 缺少 1 条（期望 167 / 实际 166）: ['https://ericzhao666.github.io/blog/posts/3d-reconstruction-dust3r-mast3r-vggt.html'])
-PASS F8 SW 版本不一致被识别并定位到 sw.js (CACHE_VERSION 与基线不一致: sw.js='2099-01-01-9'，基线='2026-12-28-1')
+PASS F8 SW 版本不一致被识别并定位到 sw.js (CACHE_VERSION 与基线不一致: sw.js='2099-01-01-9'，基线='2026-12-28-2')
 PASS F9 合成数据污染被识别并定位到具体文件:行 (data/search-index.json:1)
 PASS F10 首屏资源预算超限被识别并定位到 index.html 与新增脚本 (首屏 JS 641079 B 超出预算 640000 B（超出 1079 B）；脚本: js/early-loader.js=2568, js/data.js=80632, js/user-posts.js=205, js/knowledge.js=80483, js/app.js=443509, js/m4c-blo)
 PASS E1 正式套件 117 套（含 M5B csp-security、M5B-R3 version-handoff、M5C publishing-boundary、G5 g3-quality-regression）且包含 maintenance-governance 专项 (117)
@@ -160,7 +160,7 @@ PASS J3 M5A 测试矩阵覆盖双版本/多标签页/草稿保留/非法路由/�
 PASS J4 M5A 证据目录齐全（修复前复现/浏览器日志/审计/预算/基线/演练/搜索/README/分片） ([])
 PASS J5 README 内容统计一致性检查通过（5/5）
 PASS J6 维护指南包含 SW 发布更新流程、版本一致性、路由错误、外链安全与 M5B–M5E 待办
-PASS J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R11-R1 2026-12-28-1
+PASS J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R11-R1 2026-12-28-2
 PASS K1 M5B 主报告与测试矩阵存在
 PASS K2 M5B 报告覆盖动态执行审计/CSP 矩阵/Report-Only/正式策略/DOM/预算/限制/验收标记 ([])
 PASS K3 M5B 证据目录齐全（审计/CSP 矩阵/基线/日志/回归/审计/预算/SW/演练/搜索/README/分片） ([])
@@ -180,7 +180,7 @@ PASS N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/�
 PASS N4 发布策略为默认拒绝白名单（根文件/显式运行时/生成器清单；tests/scripts/docs/.github 等拒绝） ((56, 8))
 PASS N5 构建产物清单为 331 文件 / 8,394,309 B / 固定 treeDigest 且双次构建可复现
 PASS N6 脱敏审计 0 真实凭据、分类 1/2 为空、产物 0 阻断/0 未知/0 缺失且 CSV 覆盖全部跟踪文件 ((1407, {'1': 0, '2': 0, '3': 139, '4': 269, '5': 4}, 0, []))
-PASS N7 当前工作树双次构建可复现、白名单动态闭合与版本/预算契约一致且现场扫描 0 凭据/0 阻断（不锁死历史阶段固定文件数与字节数） ((379, 9516437, '1428636b86ebc71fc835d43f6320e175dda117e9ff512bc328c430fad0a04855', 0))
+PASS N7 当前工作树双次构建可复现、白名单动态闭合与版本/预算契约一致且现场扫描 0 凭据/0 阻断（不锁死历史阶段固定文件数与字节数） ((379, 9527465, 'd1d94d66f96b1eb7633c861e372b485b497d804ed9ec2eebb05a354d7b83ff64', 0))
 PASS N8 独立部署工作流受控触发（main push + 手动默认 deploy=false）、全门禁与最小权限不变；upload-pages-artifact@v5 显式 include-hidden-files: true；content-gate 接入构建/审计门禁
 PASS N9 publishing-boundary 正式注册为第 116 套且真实浏览器专项 38 项覆盖 P1-P8（含最终 Pages tar 打包/解包与未知隐藏文件）
 PASS N10 M5C-R 全量回归摘要记录 116 套/四分片/38 项新专项/最终 Pages tar 验证/静态检查/CI 记录
@@ -190,8 +190,7 @@ PASS P1 R11-R1 七份正式阶段/设计/实验/复算/测试/摘要报告齐全
 PASS P2 R11-R 16 个归档哈希、原 test_case_r11.py 0 字节改动、run_tests.py 117 套注册表与历史 case-recompute 未覆盖
 PASS P3 R11-R1 数据切分/冻结阈值与 R11-R 完全一致（未测试集调参），S9 五种子均值/标准差/最差与事件恒等式成立
 PASS P4 S6/S10 不确定归因在全部 10 个运行保留且通用报警全检出；独立审计 JSON 全通过且 S9 独立汇总非空一致
-PASS P5 原 R11 案例 10 项测试在正式回归内子进程通过（0 字节改动契约） (['Ran 10 tests in 22.973s', '', 'OK'])
-PASS P6 R11-R1 新增 35 项报警持续性/属性/边界/故障注入专项测试在正式回归内子进程通过 (['Ran 35 tests in 35.308s', '', 'OK'])
+PASS P5 原 R11 案例 10 项测试在正式回归内子进程通过（0 字节改动契约） (['Ran 10 tests in 22.873s', '', 'OK'])
+PASS P6 R11-R1 新增 35 项报警持续性/属性/边界/故障注入专项测试在正式回归内子进程通过 (['Ran 35 tests in 36.088s', '', 'OK'])
 PASS P7 R11-R1 两阶段确定性重跑、独立逐点复算与历史完整性验证通过且不覆盖历史证据 (['  [PASS] run_tests_registry_0_byte_change_117_suites', 'Output report: docs/content/robotics-r11/r11-r1/evidence/case-recompute.json', 'CASE_R11_R1_VERIFY: PASS'])
-
 共 188 项，PASS 188，FAIL 0

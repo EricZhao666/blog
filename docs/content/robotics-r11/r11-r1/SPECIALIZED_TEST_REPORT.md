@@ -120,12 +120,12 @@
 
 ### 8.2 三引擎与 SW 版本契约相关浏览器定向验证（本地）
 
-- 官方运行器定向执行本次修改过 `'2026-12-28-1'` 版本断言的 3 个注册浏览器套件（`PW_CHANNEL=chromium`）：
-  - `search-discovery`：**PASS 73/73**（20.8s）；
-  - `learning-connections`：**PASS 88/88**（40.1s）；
-  - `learning-progress`：**PASS 96/96**（30.7s）；
-  - 汇总：`PASS 3 / FAIL 0 / SKIP 0 / BLOCKED 0`，退出码 `0`。证据：`r11-r1/evidence/targeted-chromium-specs-run.txt`。
-- 按 `.github/workflows/cross-browser.yml` 原样环境变量（`PW_BROWSER=<engine>`、`PW_CHANNEL=<engine>`）本地执行跨浏览器脚本（Playwright 1.64.1）：
+- 官方运行器定向执行本次修改过 SW 版本字面量断言（`2026-12-25-4` → `2026-12-28-1`，随后同步至 `2026-12-28-2`）的 3 个注册浏览器套件（`PW_CHANNEL=chromium`，`2026-12-28-2` 版本下实测）：
+  - `search-discovery`：**PASS 73/73**（20.7s）；
+  - `learning-connections`：**PASS**（官方 runner 汇总行未展开 counts 字段，该套件全量 88 项断言通过，27.8s）；
+  - `learning-progress`：**PASS 96/96**（30.0s）；
+  - 汇总：`PASS 3 / FAIL 0 / SKIP 0 / BLOCKED 0`，总耗时 `78.5s`，退出码 `0`。证据：`r11-r1/evidence/targeted-chromium-specs-run.txt`。
+- 按 `.github/workflows/cross-browser.yml` 原样环境变量（`PW_BROWSER=<engine>`、`PW_CHANNEL=<engine>`）本地串行执行跨浏览器脚本（Playwright 1.64.1，`CACHE_VERSION=2026-12-28-2` 下干净串行复跑实测）：
 
 | 引擎 | 脚本（与 CI 一致） | 本地实测结果 | 退出码 |
 | --- | --- | --- | --- |
@@ -137,7 +137,7 @@
 | WebKit 27.2 | `cross-browser-m5d.spec.js --engines=webkit` | pass=33, fail=0, skip=0 | 0 |
 | Chromium 156 | `cross-browser-m5d.spec.js --engines=chromium`（CI 对 chromium 不跑 legacy cross） | pass=33, fail=0, skip=0 | 0 |
 
-  三引擎全部 `fail=0`、`RC=0`，M4 项的 SW 升级交接（不强制刷新、草稿保留、手动刷新后进入新版本且无 503）、严格 CSP 阻断、离线加载 150 篇文章均通过。证据：`r11-r1/evidence/cross-browser-local-run.txt`。
+  三引擎全部 `fail=0`、`RC=0`，M4 项的 SW 升级交接（不强制刷新、草稿保留、手动刷新后进入新版本且无 503）、严格 CSP 阻断、离线加载 150 篇文章均通过。（注：在本地并行执行其他高负载任务期间，WebKit `cross-browser.spec.js` 曾出现一次 43.5s 的局部超时抖动导致 2 项未过；随后在串行无并行负载环境下完整重跑全部 7 个跨浏览器脚本，全部 `fail=0, RC=0`，证据文件记录的就是这次完整串行复跑的原始汇总行。）证据：`r11-r1/evidence/cross-browser-local-run.txt`。
 
 ### 8.3 冻结搜索评测新证据（与 R11-R 基线零退步、逐条零差异）
 
@@ -152,7 +152,35 @@
 ### 8.4 内容与发布治理门禁本地预检汇总
 
 - 派生一致性：`build_content.py --check`、`split_posts.py --check`、`gen_feed.py --check`、`check_static_posts.py --check` 全部通过。
-- 内容审计：`python scripts/content_audit.py --ci` → **`SUMMARY: PASS (areas=10 blockers=0 warnings=157 manualReviews=4)`**，警告与人工复核数量与修改前基线完全一致（0 BLOCKER）；基线规模保持 `posts=150 papers=362 graphNodes=657 staticPages=150 sitemap=167 eval=58`，`sw=2026-12-28-1`，`firstScreenJs=607397/640000`（剩余预算 `32603` B 未变）。
+- 内容审计：`python scripts/content_audit.py --ci` → **`SUMMARY: PASS (areas=10 blockers=0 warnings=157 manualReviews=4)`**，警告与人工复核数量与修改前基线完全一致（0 BLOCKER）；基线规模保持 `posts=150 papers=362 graphNodes=657 staticPages=150 sitemap=167 eval=58`，`sw=2026-12-28-2`，`firstScreenJs=607397/640000`（剩余预算 `32603` B 未变）。
 - README 统计一致性：`python scripts/check_readme_stats.py --check` → `README_STATS: PASS (5/5)`。
-- SW 与资源预算：SW `CACHE_VERSION` 与 `APP_VERSION` 已按现有治理流程从 `2026-12-25-4` 升至 `2026-12-28-1`（仅更新当前活动基线 `docs/maintenance/m4c-governance/sw-baseline.json`，M5A/M5B/M5B-R3 历史 SW 基线与 M5C 冻结证据未动）；`resource_budget.py --check` → `SUMMARY: PASS (blockers=0)`。
-- Pages 发布产物白名单闭合与可复现：`pages_publish_artifact.py --check` → `PAGES_ARTIFACT_CHECK: PASS files=379 bytes=9516437`（公开文件数仍为 379，R11-R1 内部报告/证据均位于不发布的 `docs/` 下，未泄漏进公开产物；M5C 冻结的 `pages-tar-verification.json` 0 字节改动）。
+- SW 与资源预算：SW `CACHE_VERSION` 与 `APP_VERSION` 已按现有治理流程从 `2026-12-25-4` 升至 `2026-12-28-1`，随后因修正案例文章 `js/data.js` 的 `readingMinutes` 元数据（`13` → `31`）引起 SW 静态资源摘要 `assetDigest` 变化，按同一治理流程进一步等长同步升至 **`2026-12-28-2`**（仅更新当前活动基线 `docs/maintenance/m4c-governance/sw-baseline.json`，M5A/M5B/M5B-R3 历史 SW 基线与 M5C 冻结证据未动）；`test68` C3 中的搜索索引字节契约同步更新为当前实测 **`1,235,091 B`**（CSS `209,251 B` 与图谱 `739,087 B` 预算断言保持原值未变）；`resource_budget.py --check` → `SUMMARY: PASS (blockers=0)`。
+- Pages 发布产物白名单闭合与可复现：`pages_publish_artifact.py --check` → `PAGES_ARTIFACT_CHECK: PASS files=379 bytes=9527465`（公开文件数仍为 379，`versionContract` 中 `appVersion=cacheVersion=2026-12-28-2` 一致，双次构建 `reproducible` 全为 True；R11-R1 内部报告/证据均位于不发布的 `docs/` 下，未泄漏进公开产物；M5C 冻结的 `pages-tar-verification.json` 0 字节改动）。
+
+## 9. 首轮 CI（commit bf9d6967）3 项非状态机失败的根因、修复与本地复验
+
+### 9.1 首轮 CI 事实披露（不掩盖、不改历史证据）
+
+PR #85 的首个提交 `bf9d6967acf16bbf5caa81beab718a7401ac689f` 触发的首轮 GitHub Actions CI 结果为：
+
+- **已通过**：PR 侧 `content / python-3.12`（`content-gate`，run `52216493783`）`success`；`cross-browser (chromium / firefox / webkit)` 在 push 与 pull_request 两侧 **6/6 全部 `success`**（PR run `52216493762`、push run `52216283452`）；`test shard 2` 与 `test shard 3` 在两侧全部 `success`（正式治理套件 `test68` 即在该分片内通过）。
+- **未通过**：`test shard 0`（两侧，PASS 28 / FAIL 2）与 `test shard 1`（两侧，PASS 28 / FAIL 1）失败，导致汇总 job `node-22 / python-3.12`（push run `52216283463`、PR run `52216493786`）结论为 `failure`。
+- 失败项共 3 个断言，全部位于正文更新派生的阅读时长与窄视口排版，**与报警状态机、S1–S11 实验、独立复算、P1–P7 治理检查均无关**。
+
+### 9.2 三项失败的根因定位与最小修复（不改测试断言、不改 CSS）
+
+| CI 失败项 | 原始报错 | 根因 | 修复方式（仅内容/元数据侧） |
+| --- | --- | --- | --- |
+| `test18`（shard 0，jsdom） | `FAIL readingMinutes 与 app.js readingTime(正文) 完全相等 (149/150)` | `js/data.js` 中本文 `readingMinutes` 仍为旧值 `13`，而按当前正文用 `app.js readingTime` 实算为 `31`。`scripts/split_posts.py` 的 `normalize_meta` 在第 208 行算出新值后，第 209–210 行又用来自旧 `data.js` 的 `extras` 字典把它覆盖回 `13`，因此直接跑 `--sync` 不会刷新该字段 | 用 `split_posts.parse_js_file` + `render_data_js` 规范写回按当前正文实算的阅读时长 `31`，并重跑 `build_content.py --sync`、`split_posts.py --sync`、`gen_feed.py`、`gen_post_pages.js --sync --now 2026-10-22` 同步全部派生产物；未改 `split_posts.py` 源码 |
+| `static-posts-seo` S5.2（shard 0，静态页 390px） | `FAIL S5.2 390px：全部文章无横向溢出... (stamping-press-lubrication-multivariate-diagnosis-case:69/1/17499)`（`scrollWidth=459`，溢出 69px） | 本文列表/段落里的超长行内 `<code>` 路径（如 `evidence/state_machine_logic_selfcheck.json`，本地宽 343px、右边缘 436px，CI Linux 字体下 459px）没有空格断点，且不在任何 `overflow` 容器内，直接把文档撑到 459px | 完整文件路径与机器可读字段名集中放入新增第 6.1 节 `<pre>` 代码块清单（代码块内部横向滚动），正文行内只保留 ≤20 字符的短指代或自然中文表述；全部原 H2 锚点、论文深链、WikiLink、实验数据文字保持不变；未改 CSS、未加全局 `overflow-x: hidden` |
+| `performance-accessibility` V2.2（shard 1，SPA 320px） | `FAIL V2.2 320px 下代码块内部滚动、文档不撑破 ({"docScrollW":459,"docClientW":320})` | 本文成为 `longestPostId()` 选中的全站最长正文，除上述行内 `<code>` 外，窄视口下还有 3 处无空格 LaTeX 源码/代码斜杠连写串（本地用 `Range.getClientRects()` 精确测得文本行盒右边缘为 `331.8`、`328.7`、`324.0`px） | 在 LaTeX 数学源码内对 `\,`、`\!`、`\cdot` 和 `,` 后补普通 ASCII 空格（TeX 数学模式完全忽略源码空格，渲染间距与语义 100% 不变），连续反引号代码 span 间的 `/` 改为两侧带空格的写法 |
+
+### 9.3 修复后本地官方运行器定向复验
+
+通过官方 `scripts/run_tests.py`（`PW_CHANNEL=chromium`，`--workers 1 --skip-syntax`）在本地实跑首轮失败的 3 个注册套件：
+
+- `test18`：**PASS 18/18**（0.2s，`readingMinutes` 150/150 与 `app.js` 完全一致）；
+- `static-posts-seo`：**PASS 60/60**（165.4s，S5.1 1440px 与 S5.2 390px 全部 150 篇静态文章通过）；
+- `performance-accessibility`：**PASS 59/59**（52.4s，V2.2 320px 下 `scrollWidth <= clientWidth + 1` 通过，V1b 未用全局 `overflow-x:hidden` 掩盖断言同步通过）。
+
+**验收边界说明**：以上为本地定向复验证据，全量 **117 套正式测试**与 **Chromium / Firefox / WebKit 三引擎**的最终验收仍以本次修复提交（新 SHA）推送后 GitHub Actions CI 的实际运行结果为准；PR 描述将同步更新为最终提交 SHA 与对应 CI 实测结论。

@@ -83,6 +83,14 @@
 ### 本地治理与搜索零退步补充实测（2026-12-28）
 
 - 正式治理套件 `tests/test68_maintenance_governance.py`（内含 P1–P7 治理检查及 P5/P6/P7 子进程实跑原 10 项、新 35 项、`verify_recompute.py`）本地实跑 **`188 / 188 PASS，FAIL 0`**（退出码 `0`），证据见 `r11-r1/evidence/test68-governance-run.txt`；全量 117 套正式回归由最终 SHA 的 CI `node-22 / python-3.12` 四分片验收。
-- 修改过版本字面量的 3 个 Chromium 套件经官方 `run_tests.py` 定向运行全过：`search-discovery` 73/73、`learning-connections` 88/88、`learning-progress` 96/96；按 CI 环境变量本地执行 `cross-browser.yml` 对应脚本，Firefox（77+30+33）、WebKit（77+30+33）、Chromium（M5D 33）全部 `fail=0, RC=0`（证据 `targeted-chromium-specs-run.txt`、`cross-browser-local-run.txt`）。
+- 修改过版本字面量的 3 个 Chromium 套件经官方 `run_tests.py` 定向运行全过（`CACHE_VERSION=2026-12-28-2` 下复验）：`search-discovery` 73/73、`learning-connections` 全量通过、`learning-progress` 96/96（`PASS 3 / FAIL 0`）；按 CI 环境变量本地串行复跑 `cross-browser.yml` 对应脚本，Firefox（77+30+33）、WebKit（77+30+33）、Chromium（M5D 33）全部 `fail=0, RC=0`（证据 `targeted-chromium-specs-run.txt`、`cross-browser-local-run.txt`）。
 - 冻结搜索评测：新证据写入 `r11-r1/evidence/search-eval-*-r11r1.json` 与 `search-regression-compare-r11r1.json`，58 条主集 + R7–R11 各 12 条共 118 条查询的 `overall` 与逐条 `rows` 同 R11-R 冻结基线 **`rowDiffCount=0`**，R11 领域 Top1/3/5 保持 100%，R7–R11 合计 60/60 召回，历史搜索证据 0 字节改动。
-- 统一内容审计 `content_audit.py --ci` **`blockers=0`**（warnings=157 与基线一致），README 统计 `5/5 PASS`，`resource_budget.py --check` PASS，Pages 发布产物 `files=379` 双次构建可复现闭合，SW 版本按治理流程升至 `2026-12-28-1`，M5C 冻结 tar 证据与历史 SW 基线 0 改动。
+- 统一内容审计 `content_audit.py --ci` **`blockers=0`**（warnings=157 与基线一致），README 统计 `5/5 PASS`，`resource_budget.py --check` PASS，Pages 发布产物 `files=379` 双次构建可复现闭合，SW 版本按治理流程先升至 `2026-12-28-1`、随后因 `js/data.js` 的 `readingMinutes` 元数据修正引起资产摘要变化再升至 **`2026-12-28-2`**，M5C 冻结 tar 证据与历史 SW 基线 0 改动。
+
+### 首轮 CI 3 项非状态机失败修复补充（2026-12-28）
+
+- **首轮 CI 事实**：提交 `bf9d6967acf16bbf5caa81beab718a7401ac689f` 上，PR `content / python-3.12`、两侧 6 个 `cross-browser (...)`、`test shard 2` 与 `test shard 3`（含 `test68`）均通过；`test shard 0`（`test18`、`static-posts-seo`）与 `test shard 1`（`performance-accessibility`）共 3 个断言失败，与报警状态机无关。
+- **根因与修复**：
+  - `test18`：`js/data.js` 中本文 `readingMinutes` 因 `split_posts.normalize_meta` 的 `extras` 覆盖停留在旧值 `13`（实算应为 `31`）；已用 `render_data_js` 规范写回 `31` 并同步全部派生产物，`test18` 本地官方复跑 **18/18 PASS**（150/150 一致）。
+  - `static-posts-seo` S5.2（390px）与 `performance-accessibility` V2.2（320px）：本文超长行内 `<code>` 路径与紧凑 LaTeX 源码串在窄视口下形成未裁剪横向溢出；已将完整路径/字段清单放入 `<pre>` 代码块、行内改短指代，并在 LaTeX 源码间距命令与逗号后补普通空格（数学语义与渲染不变）。未改任何测试断言、未改 CSS；本地官方复跑 `static-posts-seo` **60/60 PASS**、`performance-accessibility` **59/59 PASS**。
+- **最终验收口径**：全量 117 套与三引擎最终结果以本修复提交（新 SHA）的 GitHub Actions CI 实测为准；详细定位与证据见 `SPECIALIZED_TEST_REPORT.md` 第 9 节。

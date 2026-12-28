@@ -2,24 +2,24 @@
 
 高速与中大型工业冲压机的曲轴主轴瓦润滑系统一旦发生滤芯堵塞、管路泄漏或供油不足，往往在数分钟内就会诱发轴瓦烧蚀甚至抱轴停机。然而在真实运行中，**冷态启机黏度高、正常连续运行温升、间歇启停冷却、转速切换与油品黏度变化**都会大幅改变油压、压差与轴瓦温度——传统固定阈值容易在冷机和变工况下频繁误报，也容易在缓慢漂移或早期退化阶段漏报。
 
-本案例以一套**完全可复现的物理启发合成仿真**（脚本位于 `docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py`，**严格声明：全部数据均为合成仿真，未使用任何企业真实产线数据**）为统一输入，在严格隔离的训练、校准与 5 组独立测试种子上对比四类诊断方法，如实报告误报率、误报警事件率、首次超限与确认延迟、漏检率、物理参数失配表现、归因不确定性以及**诚实反例**。
+本案例以一套**完全可复现的物理启发合成仿真**（脚本位于 case 目录下的仿真主脚本（完整路径见第 6 节清单），**严格声明：全部数据均为合成仿真，未使用任何企业真实产线数据**）为统一输入，在严格隔离的训练、校准与 5 组独立测试种子上对比四类诊断方法，如实报告误报率、误报警事件率、首次超限与确认延迟、漏检率、物理参数失配表现、归因不确定性以及**诚实反例**。
 > 版本说明（Content-R11-R1）：当前正文为 PR #84（Content-R11-R）合并后的独立报警持续性与误报工程修复版本，全部 11 场景在 5 个独立测试种子上统一重跑；R11-R 原始报告与实验证据已逐字节冻结保留，不作为当前结果引用。
 
 ## 1. 耦合润滑系统物理建模与黏度物理量定义
 
-系统以常微分方程与流体阻力定律在 $f_{\text{base}} = 10\,\text{Hz}$ 潜过程上耦合 9 维核心变量（每工况仿真 $600\,\text{s}$），并经因果抗混叠滤波抽取至目标采样率（名义 $1\,\text{Hz}$）：
+系统以常微分方程与流体阻力定律在 $f_{\text{base}} = 10\, \text{Hz}$ 潜过程上耦合 9 维核心变量（每工况仿真 $600\, \text{s}$），并经因果抗混叠滤波抽取至目标采样率（名义 $1\, \text{Hz}$）：
 
 - **驱动与负载**：曲轴转速 $\omega$（`rpm`，0–115 rpm）、曲轴冲击扭矩 $\tau$（`torque`，N·m）；
 - **油液热物理与黏度单位区分**：
-  - **运动黏度 $\nu$**（单位 $\text{mm}^2/\text{s}$）：ISO VG 68 在 $40\,^\circ\text{C}$ 下的名义运动黏度为 $\nu_{40} = 68.0\,\text{mm}^2/\text{s}$；
-  - **合成油液密度 $\rho$**（单位 $\text{g/cm}^3$）：采用线性热膨胀合成近似 $\rho(T_{\text{oil}}) = 0.875 - 0.00065\,(T_{\text{oil}} - 40)$（限幅于 $[0.80, 0.95]\,\text{g/cm}^3$）；
-  - **动力黏度 $\mu$**（单位 $\text{mPa}\cdot\text{s}$）：由 $\mu(T_{\text{oil}}) = \rho(T_{\text{oil}}) \cdot \nu(T_{\text{oil}})$ 换算（量纲严格满足 $1\,\text{g/cm}^3 \times 1\,\text{mm}^2/\text{s} = 1\,\text{mPa}\cdot\text{s}$），在 $40\,^\circ\text{C}$ 名义点处 $\mu_{40} = 59.50\,\text{mPa}\cdot\text{s}$；
+  - **运动黏度 $\nu$**（单位 $\text{mm}^2/\text{s}$）：ISO VG 68 在 $40\, ^\circ\text{C}$ 下的名义运动黏度为 $\nu_{40} = 68.0\, \text{mm}^2/\text{s}$；
+  - **合成油液密度 $\rho$**（单位 $\text{g/cm}^3$）：采用线性热膨胀合成近似 $\rho(T_{\text{oil}}) = 0.875 - 0.00065\, (T_{\text{oil}} - 40)$（限幅于 $[0.80, 0.95]\, \text{g/cm}^3$）；
+  - **动力黏度 $\mu$**（单位 $\text{mPa}\cdot \text{s}$）：由 $\mu(T_{\text{oil}}) = \rho(T_{\text{oil}}) \cdot \nu(T_{\text{oil}})$ 换算（量纲严格满足 $1\, \text{g/cm}^3 \times 1\, \text{mm}^2/\text{s} = 1\, \text{mPa}\cdot \text{s}$），在 $40\, ^\circ\text{C}$ 名义点处 $\mu_{40} = 59.50\, \text{mPa}\cdot \text{s}$；
   - **合成指数黏温近似**：
-    $$\nu(T_{\text{oil}}) = \gamma \cdot 68.0 \cdot \exp\!\left(-0.036\,(T_{\text{oil}} - 40)\right), \qquad \mu(T_{\text{oil}}) = \rho(T_{\text{oil}})\,\nu(T_{\text{oil}})$$
+    $$\nu(T_{\text{oil}}) = \gamma \cdot 68.0 \cdot \exp\! \left (-0.036\, (T_{\text{oil}} - 40)\right ), \qquad \mu(T_{\text{oil}}) = \rho(T_{\text{oil}})\, \nu(T_{\text{oil}})$$
     **边界声明**：该指数形式仅为合成近似，**不是**真实商用 ISO VG 68 润滑油的 ASTM D341 标定黏温曲线。
-- **液压回路**：润滑油流量 $Q$（L/min）、滤芯压差 $\Delta P = R_f(t)\,\mu(T_{\text{oil}})\,Q$（bar，已按 $\mu_{40}=59.50\,\text{mPa}\cdot\text{s}$ 同步标定名义阻力系数 $R_0 = 0.00166$）、滤后主油路压力 $P_{\text{post}}$（bar）、油泵出口压力 $P_{\text{pump}} = \min(8.5,\, P_{\text{post}} + \Delta P)$（bar）；
+- **液压回路**：润滑油流量 $Q$（L/min）、滤芯压差 $\Delta P = R_f(t)\, \mu(T_{\text{oil}})\, Q$（bar，已按 $\mu_{40}=59.50\, \text{mPa}\cdot \text{s}$ 同步标定名义阻力系数 $R_0 = 0.00166$）、滤后主油路压力 $P_{\text{post}}$（bar）、油泵出口压力 $P_{\text{pump}} = \min(8.5, \, P_{\text{post}} + \Delta P)$（bar）；
 - **曲轴轴瓦热平衡**：
-  $$\dot{T}_b = k_f \omega \tau + k_v \mu \omega^2 - h(Q)\,(T_b - T_{\text{oil}}) - h_a\,(T_b - T_{\text{amb}})$$
+  $$\dot{T}_b = k_f \omega \tau + k_v \mu \omega^2 - h(Q)\, (T_b - T_{\text{oil}}) - h_a\, (T_b - T_{\text{amb}})$$
 
 观测端仅配备单支曲轴轴瓦热电偶（无在线黏度计、无冗余轴瓦测温），依据实测油温推算名义动力黏度 $\hat{\mu}(T_{\text{oil}}) = \rho(T_{\text{oil}})\hat{\nu}(T_{\text{oil}})$，并叠加测量噪声；在 S6 中额外注入 $8\%$ 随机丢包。
 
@@ -32,24 +32,82 @@
 - **独立测试集**（`TEST_SEEDS = [30001, 30002, 30003, 30004, 30005]`，共 5 组独立种子）：覆盖全部 11 类正常与故障场景，所有指标均报告 5 种子均值、标准差与最差值。
 
 ### 2.2 四类诊断方法（名称与实际实现严格一致）
-- **M1（固定阈值）**：$\Delta P > 2.15\,\text{bar}$、$T_b > 68\,^\circ\text{C}$、运行期 $Q < 9.5\,\text{L/min}$ 或 $P_{\text{post}} < 1.2\,\text{bar}$；
+- **M1（固定阈值）**：$\Delta P > 2.15\, \text{bar}$、$T_b > 68\, ^\circ\text{C}$、运行期 $Q < 9.5\, \text{L/min}$ 或 $P_{\text{post}} < 1.2\, \text{bar}$；
 - **M2（正则化 Mahalanobis 距离 + EWMA）**：在运行期 8 维标准化特征上构造加岭正则化（$\lambda = 0.08$）的协方差逆，计算 Mahalanobis 距离平方并经物理时间常数 EWMA 平滑后与冻结阈值比较；
 - **M3（工况归一化残差 + EWMA）**：按当前转速与油温估计名义 $\hat{\Delta P}$、$\hat{Q}$ 与静态 $\hat{T}_b$ 残差，对三路标准化残差施加 EWMA 并与校准冻结阈值比较；
-- **M4（多变量物理残差 + EWMA + 规则归因）**：融合等效滤芯阻力 $R_{\text{eff}} = \Delta P / (\hat{\mu}(T_{\text{oil}})Q)$、流量守恒残差与一阶动态轴瓦热平衡观测器残差（带缺失掩码保护），经统一时间常数 EWMA 滤波后通过确定性规则输出归因。**重要物理边界**：当仅热平衡残差越限而液压阻力与流量正常时，单支轴瓦热电偶无法区分"热电偶漂移"与"真实轴瓦异常发热"，此时 M4 如实输出 `thermal_residual_ambiguous`（热残差异常 / 归因不确定），而**不强制输出 `sensor_drift`**。
+- **M4（多变量物理残差 + EWMA + 规则归因）**：融合等效滤芯阻力 $R_{\text{eff}} = \Delta P / (\hat{\mu}(T_{\text{oil}})Q)$、流量守恒残差与一阶动态轴瓦热平衡观测器残差（带缺失掩码保护），经统一时间常数 EWMA 滤波后通过确定性规则输出归因。**重要物理边界**：当仅热平衡残差越限而液压阻力与流量正常时，单支轴瓦热电偶无法区分"热电偶漂移"与"真实轴瓦异常发热"，此时 M4 如实输出 热残差不确定归因标签（完整标签名见 2.4 节代码块）（热残差异常 / 归因不确定），而**不强制输出 `sensor_drift`**。
+
+
+### 6.1 完整文件路径与字段名速查（代码块内可横向滚动）
+
+```
+# 核心脚本（docs/content/robotics-r11/case/）
+docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py
+docs/content/robotics-r11/case/independent_metrics_audit.py
+docs/content/robotics-r11/case/verify_recompute.py
+docs/content/robotics-r11/case/test_case_r11.py
+docs/content/robotics-r11/case/test_alarm_persistence_r11_r1.py
+tests/test68_maintenance_governance.py
+
+# 汇总、逐点与事件证据（docs/content/robotics-r11/case/）
+docs/content/robotics-r11/case/results_summary.json
+docs/content/robotics-r11/case/results_summary.csv
+docs/content/robotics-r11/case/results_per_seed.csv
+docs/content/robotics-r11/case/alarm_events_1hz.csv
+docs/content/robotics-r11/case/pointwise_alarms_1hz.csv.gz
+docs/content/robotics-r11/case/fig1_lubrication_comparison.svg
+docs/content/robotics-r11/case/fig2_sampling_tradeoff.svg
+docs/content/robotics-r11/case/fig3_false_alarm_boundary.svg
+
+# 独立复算与历史边界（保留 R11-R 原始证据不覆盖）
+docs/content/robotics-r11/r11-r1/evidence/independent-metrics-audit.json
+docs/content/robotics-r11/r11-r1/evidence/case-recompute.json
+docs/content/robotics-r11/evidence/case-recompute.json
+docs/content/robotics-r11/r11-r1/history_r11_r/
+docs/content/robotics-r11/r11-r1/history_r11_r/archive_manifest.json
+
+# 正式报告与治理证据（docs/content/robotics-r11/r11-r1/）
+docs/content/robotics-r11/r11-r1/STAGE_A_AUDIT_REPORT.md
+docs/content/robotics-r11/r11-r1/ALARM_STATE_MACHINE_DESIGN.md
+docs/content/robotics-r11/r11-r1/BEFORE_AFTER_DIFF_REPORT.md
+docs/content/robotics-r11/r11-r1/FIVE_SEED_EXPERIMENT_REPORT.md
+docs/content/robotics-r11/r11-r1/INDEPENDENT_RECOMPUTE_REPORT.md
+docs/content/robotics-r11/r11-r1/SPECIALIZED_TEST_REPORT.md
+docs/content/robotics-r11/r11-r1/R11_R1_SUMMARY.md
+docs/content/robotics-r11/r11-r1/evidence/stage-a-audit-reproductions.json
+docs/content/robotics-r11/r11-r1/evidence/state_machine_logic_selfcheck.json
+docs/content/robotics-r11/r11-r1/evidence/fault-injection-results.json
+
+# 关键审计函数与工程字段名
+audit_pointwise_evidence / frozenThresholds1Hz / CALIB_MARGIN_FACTOR
+synthetic_physics_informed_simulation
+chatter_retrigger_count_total / alarm_recurrence_count_total
+```
 
 > 背景文献参考：[Qin，2012](#/papers?kind=paper&target=pub-qin-process-monitoring-survey-2012)、[Ku 等，1995](#/papers?kind=paper&target=pub-ku-dynamic-pca-1995)、[Alcala 与 Qin，2009](#/papers?kind=paper&target=pub-alcala-qin-rbc-2009) 与 [Ge 等，2013](#/papers?kind=paper&target=pub-ge-databased-monitoring-2013) 为工业多变量过程监控与故障隔离提供了理论背景，但本案例的 M2/M3/M4 分别实际实现为上述正则化 Mahalanobis + EWMA、工况归一化残差 + EWMA 与物理残差 + EWMA + 规则归因，而非 DPCA、SPE、CUSUM 或 RBC。
 
-在 **Content-R11-R1** 中，上述四种方法的名称、数学定义与校准冻结进入阈值全部保持不变（本阶段经程序断言 `frozenThresholds1Hz` 与 R11-R **逐字段相等**，测试集绝不参与调参）；变化集中在报警**持续性判定、滞回解除、缺失与异常时间戳处理以及事件级工程口径**。R11-R 原有的“各通道先布尔 OR 再做统一样本数持续、并用上一时刻温度 `last_tb` 填充缺失”做法存在两处严重缺陷：一是单次热残差越限后连续 3 个缺失样本仍会在第 3 个缺失样本处确认报警；二是热残差与流量每秒交替越限能凑成一次通用持续报警，而没有任何单一通道持续越限满 3 秒。R11-R1 用下述三层五态状态机彻底替换该逻辑。
+在 **Content-R11-R1** 中，上述四种方法的名称、数学定义与校准冻结进入阈值全部保持不变（本阶段经程序断言 冻结阈值字段（完整名见第 6 节清单） 与 R11-R **逐字段相等**，测试集绝不参与调参）；变化集中在报警**持续性判定、滞回解除、缺失与异常时间戳处理以及事件级工程口径**。R11-R 原有的“各通道先布尔 OR 再做统一样本数持续、并用上一时刻温度 `last_tb` 填充缺失”做法存在两处严重缺陷：一是单次热残差越限后连续 3 个缺失样本仍会在第 3 个缺失样本处确认报警；二是热残差与流量每秒交替越限能凑成一次通用持续报警，而没有任何单一通道持续越限满 3 秒。R11-R1 用下述三层五态状态机彻底替换该逻辑。
 
 ### 2.3 十一类研究场景（含参数失配与真实发热对照）
 在原有 S1–S8（正常温升、间歇冷却、转速+黏度偏移、过滤器阻塞、流量异常、热电偶漂移+8%缺失、变工况+阻塞、黏度-堵塞耦合抵消反例）基础上，新增三类贴近现场边界的测试场景：
-- **S9（物理参数失配下的正常运行）**：真实热源系数 $+10\%$、换热系数 $-8\%$、环境温度 $+4\,^\circ\text{C}$、黏温斜率 $-8\%$，检验物理观测器在模型失配下的误报暴露；
-- **S10（真实轴瓦摩擦发热异常）**：$t=230\,\text{s}$ 起注入真实轴瓦额外热源，液压通道完全正常，用于检验与 S6 传感器漂移的可区分性；
-- **S11（物理参数失配 + 过滤器阻塞）**：在热源 $+8\%$、冷却 $-6\%$、环境 $+3\,^\circ\text{C}$、黏温斜率 $-6\%$ 失配条件下于 $t=240\,\text{s}$ 发生滤芯堵塞。
+- **S9（物理参数失配下的正常运行）**：真实热源系数 $+10\%$、换热系数 $-8\%$、环境温度 $+4\, ^\circ\text{C}$、黏温斜率 $-8\%$，检验物理观测器在模型失配下的误报暴露；
+- **S10（真实轴瓦摩擦发热异常）**：$t=230\, \text{s}$ 起注入真实轴瓦额外热源，液压通道完全正常，用于检验与 S6 传感器漂移的可区分性；
+- **S11（物理参数失配 + 过滤器阻塞）**：在热源 $+8\%$、冷却 $-6\%$、环境 $+3\, ^\circ\text{C}$、黏温斜率 $-6\%$ 失配条件下于 $t=240\, \text{s}$ 发生滤芯堵塞。
 
 ### 2.4 R11-R1 报警持续性三层状态机、滞回释放与事件切分规则
 
-为防止“跨通道拼凑持续时间”“把缺失数据当成越限证据”以及“阈值附近微抖动刷出大量误报警事件”，R11-R1 将检测、融合与故障归因严格拆为三层，并为 Layer 1 每个通道配置独立的五态状态机（`IDLE=0, PENDING=1, ACTIVE=2, RECOVERING=3, HOLD_INVALID=4`；其中 `ACTIVE/RECOVERING/HOLD_INVALID` 为锁存态，锁存态即 `alarm=1`）：
+为防止“跨通道拼凑持续时间”“把缺失数据当成越限证据”以及“阈值附近微抖动刷出大量误报警事件”，R11-R1 将检测、融合与故障归因严格拆为三层，并为 Layer 1 每个通道配置独立的五态状态机（`IDLE=0, PENDING=1, ACTIVE=2, RECOVERING=3, HOLD_INVALID=4`；其中 `ACTIVE` / `RECOVERING` / `HOLD_INVALID` 三态 为锁存态，锁存态即 `alarm=1`）：
+
+归因与融合字段的完整机器可读字符串如下（行内为避免窄屏折行只写简称，精确取值以本代码块和 `results_summary` 汇总文件为准）：
+
+```
+synthetic_physics_informed_simulation
+thermal_residual_ambiguous
+hydraulic_compound_ambiguous
+onset_class = "false_alarm" | "true_fault"
+pre_fault_alarm_masking = true | false
+```
+
 
 1. **Layer 1 单通道异常检测（11 个独立通道状态机，各自持有 `onset_t` 与 `dur_s`，绝不共享累计器）**：
    - **真实时间戳持续时间**：当且仅当当前行有效越限（`exceed=1`）时，`dur_s = t - onset_t`，达到 `persist_s = 3.0s` 才由 `PENDING` 进入 `ACTIVE`。10 Hz 下需从首个越限样本起实际跨度满 3.0s（例如 `t=0.0..3.0s` 的第 31 个点），0.2 Hz 下同样按物理秒数判定，绝不按固定点数冒充 3 秒。
@@ -57,16 +115,16 @@
    - **分级失效而非一刀切全清**：已锁存态遇到短时缺失进入 `HOLD_INVALID`（`alarm=1` 保持报警输出，但 `dur_s=0`、不累计持续时长），当距最近一次有效样本的真实时间超过物理保持预算 `max_missing_hold_s = 3.0s` 时触发 `evidence_expired` 解除回 `IDLE`。因此“连续缺失 3 个样本”的后果取决于通道当前状态和采样率：未确认态在第 1 个缺失样本就已清零，已锁存态在 10 Hz 下 3 个样本仅 0.3s 属于短暂保持，而在 0.2 Hz 下 3 个样本对应约 15s 必然超预算失效。这避免了“所有缺失一律重置全部报警”导致的已确认故障在瞬时丢包时闪断。
    - **异常时间戳与采样跳变中断**：时间戳非有限或不大于上一合法时间戳（回退、重复、乱序）时触发最高优先级 C1 规则：保持当前状态不变、清空 `onset_t` 与恢复起点、`dur_s=0`，并且**不回退内部高水位 `last_t`**（避免时间回退后把旧区间错误累加）。相邻合法时间戳间隔超过 `max_gap_s = 1.5 * expected_dt_s` 时触发跳变中断：不跨越空洞累计持续时间；跳变目标样本若有效越限只作为新链起点（`onset_t=t, dur_s=0`）进入 `PENDING`，已锁存态则以 `time_gap_reset` 解除锁存。
    - **工况守卫与数据有效性分离**：工况使能 `enabled`（`rpm>10` 且 `flow>1.0` 且 `mu>1.0`）为 false 时以 `regime_exit` 回 `IDLE`；数据本身有效性 `ch_valid`（输入有效且 score 为有限数值，非 `nan/inf`）独立记录，不与工况守卫混为一谈。
-2. **Layer 1 滞回释放与重触发规则**：释放阈值直接由校准裕度系数 `1.06`（`CALIB_MARGIN_FACTOR`）推导，零新增经验常数：`gt` 与 `abs_gt` 通道释放线为 `enter/1.06`，`lt` 通道释放线为 `enter*1.06`。连续低于释放阈值满 `recovery_s = expected_dt_s`（去抖）后才以 `recovered` 回 `IDLE` 解除报警；处于进入线与释放线之间的滞回带时清未确认的 `onset_t`（`dur_s=0`）但已锁存报警保持；`RECOVERING` 中若再次有效越限则回 `ACTIVE` 并记 `retrigger=1`，仍归属同一个报警事件（同一 `event_id`）。
+2. **Layer 1 滞回释放与重触发规则**：释放阈值直接由校准裕度系数 `1.06`（校准裕度系数常量）推导，零新增经验常数：`gt` 与 `abs_gt` 通道释放线为 `enter/1.06`，`lt` 通道释放线为 `enter*1.06`。连续低于释放阈值满 `recovery_s = expected_dt_s`（去抖）后才以 `recovered` 回 `IDLE` 解除报警；处于进入线与释放线之间的滞回带时清未确认的 `onset_t`（`dur_s=0`）但已锁存报警保持；`RECOVERING` 中若再次有效越限则回 `ACTIVE` 并记 `retrigger=1`，仍归属同一个报警事件（同一 `event_id`）。
 3. **Layer 2 多变量综合异常判断（方法族内融合，融合层无任何持续时间计时器）**：只在同一个方法族内部融合 Layer 1 **已锁存（`alarm=1`）**的通道状态，绝不跨方法族互相抬升报警。融合窗口为 `fusion_window_s = expected_dt_s`：窗口内仅 1 个通道锁存时为单通道确认（`fusion_mode=1`），2 个及以上通道同时处于 `ACTIVE` 时为多变量融合确认（`fusion_mode=2`）。由于融合层本身不累加持续时间，**不同通道交替越限永远不可能拼凑出通用持续报警**。融合报警由 `0` 变 `1` 才分配新的递增 `event_id`，同一连续报警段保持同一 `event_id`。
-4. **Layer 3 故障归因（允许不确定，不强绑报警）**：M4 归因只读取 `ACTIVE`（`state=2`，不含恢复尾或无效保持态）的通道组合：仅堵塞通道给 `filter_clogging`，仅流量通道给 `flow_anomaly`；热残差通道 `tb` 参与锁存（单独或组合）统一输出不确定归因 `thermal_residual_ambiguous`，堵塞+流量但无热残差给 `hydraulic_compound_ambiguous`，恢复尾/无效保持态无 `ACTIVE` 证据时继承当前事件归因，未报警时输出 `none`。归因与通用异常报警解耦：即使只能给出不确定归因，合法的通用异常报警依然正常确认。
+4. **Layer 3 故障归因（允许不确定，不强绑报警）**：M4 归因只读取 `ACTIVE`（`state=2`，不含恢复尾或无效保持态）的通道组合：仅堵塞通道给 `filter_clogging`，仅流量通道给 `flow_anomaly`；热残差通道 `tb` 参与锁存（单独或组合）统一输出不确定归因 热残差不确定归因标签（完整标签名见 2.4 节代码块），堵塞+流量但无热残差给 水力复合不确定标签（完整名见 2.4 节代码块），恢复尾/无效保持态无 `ACTIVE` 证据时继承当前事件归因，未报警时输出 `none`。归因与通用异常报警解耦：即使只能给出不确定归因，合法的通用异常报警依然正常确认。
 5. **工程事件与指标口径**：
-   - 报警事件只按 `event_id`（连续报警段）切分，**绝不按 `fault_active` 边界切断正在持续的报警**；起点在故障前的事件记为误报事件（`onset_class=false_alarm`），若它跨入故障段并延续，故障段内没有新事件起点，记 `pre_fault_alarm_masking=True` 且 `detected=False`（绝不把故障前已有报警冒充故障检出、记 0s 延迟）。
-   - 正常持续时长与误报持续时间采用**步长积分权重** `w[0]=expected_dt_s`、`w[i]=t[i]-t[i-1]`（仅当 `0<d<=1.5*expected_dt_s` 计入，否则为 0），替代旧的 `正常样本数 × Δt`，采样空洞不虚增时长。每小时误报警事件数 = `误报警事件数 / (正常时长秒数 / 3600)`；连续报警段真实解除后重新报警才计新事件，绝不人为把多个独立事件合并压次数。
+   - 报警事件只按 `event_id`（连续报警段）切分，**绝不按 `fault_active` 边界切断正在持续的报警**；起点在故障前的事件记为误报事件（起点类别为误报（`onset_class` = `false_alarm`）），若它跨入故障段并延续，故障段内没有新事件起点，记 故障前报警遮蔽标记置真（完整字段名见代码块） 且 `detected=False`（绝不把故障前已有报警冒充故障检出、记 0s 延迟）。
+   - 正常持续时长与误报持续时间采用**步长积分权重** `w[0]=expected_dt_s`、`w[i]=t[i]-t[i-1]`（仅当 满足 `0 < d <= 1.5 * expected_dt_s` 的有效步长窗口 计入，否则为 0），替代旧的 `正常样本数 × Δt`，采样空洞不虚增时长。每小时误报警事件数 = `误报警事件数 / (正常时长秒数 / 3600)`；连续报警段真实解除后重新报警才计新事件，绝不人为把多个独立事件合并压次数。
 
 ## 3. 5 组独立测试种子核心结果（1 Hz 名义采样）
 
-以下所有表格均为当前有效的 **Content-R11-R1** 实测结果（1 Hz 名义网格，5 个独立测试种子 `[30001, 30002, 30003, 30004, 30005]`），由 `docs/content/robotics-r11/case/results_summary.json` 直接生成。数据性质声明：`synthetic_physics_informed_simulation`。
+以下所有表格均为当前有效的 **Content-R11-R1** 实测结果（1 Hz 名义网格，5 个独立测试种子 `[30001, 30002, 30003, 30004, 30005]`），由 仿真结果汇总 JSON（完整路径见第 6 节清单） 直接生成。数据性质声明：物理启发合成仿真标识（完整字符串见第 6 节清单）。
 
 ### 3.1 正常与参数失配正常工况：每小时误报警事件数（主指标）与点级 FAR（辅助）并列
 
@@ -82,7 +140,7 @@
 ### 3.2 S9 参数失配正常工况：M4 收益与代价完整披露
 
 - **R11-R1 的 5 个独立测试种子逐种子表现（M4）**：每小时误报警事件数逐种子为 `[12, 24, 0, 6, 0]` /h（对应误报事件数 2、4、0、1、0 次），均值 **`8.40 /h`**，总体标准差 **`8.98`**，最差值 **`24.00 /h`**；点级 FAR 逐种子为 `[1.33, 8.50, 0.00, 1.83, 0.00]` %，均值 **`2.33%`**（标准差 `3.17%`、最差 `8.50%`）；误报警积分持续时间逐种子为 `[8.0, 51.0, 0.0, 11.0, 0.0]` s（均值 **`14.00s`**、标准差 `19.01s`、最差 `51s`）。
-- **事件结构真实披露（不硬合并独立事件）**：5 个种子共 `7` 个报警事件，其中 `6` 个在记录内正常解除、`1` 个持续至记录结束仍未解除（满足 `alarm_count = release_count + open_at_end_count`），零时间跨度（`span_s=0`）误报毛刺为 **`0` 个**，事件内重触发（`chatter_retrigger_count_total`）为 **`0` 次**，重复报警/恢复后新报警计数 `alarm_recurrence_count_total` 为 **`0`**（对应恢复后再次发生的新误报事件）。
+- **事件结构真实披露（不硬合并独立事件）**：5 个种子共 `7` 个报警事件，其中 `6` 个在记录内正常解除、`1` 个持续至记录结束仍未解除（满足 `alarm_count = release_count + open_at_end_count`），零时间跨度（`span_s=0`）误报毛刺为 **`0` 个**，事件内重触发（事件内重触发计数（字段名见第 6 节清单））为 **`0` 次**，重复报警/恢复后新报警计数 重复报警计数（字段名见第 6 节清单） 为 **`0`**（对应恢复后再次发生的新误报事件）。
 - **与 R11-R 历史基线的对照（注意：R11-R 为 PR #84 已冻结历史基线，非当前结果）**：R11-R 在 S9 M4 上每小时误报警事件数为均值 `10.80 /h`、标准差 `13.36`、最差 `36.00 /h`（逐种子 `[12, 36, 0, 6, 0]` /h），点级 FAR 均值 `0.73%`（最差 `2.67%`）。
   - **收益**：引入物理滞回与恢复去抖后，S9 的每小时误报警事件频率均值从 `10.8/h` 降至 `8.4/h`（-22.22%），标准差从 `13.36` 降至 `8.98`，最差种子值从 `36/h` 降至 `24/h`（-33.33%）；直接从归档逐点数据重算，R11-R 的 9 段连续误报中有 4 段是 `span_s=0` 的单采样毛刺、6 段跨度不超过 1s，而 R11-R1 的这 7 段事件时间跨度均在 7s 以上、`span_s=0` 毛刺降为 0，消除了单采样微脉冲骚扰。
   - **代价（必须并列阅读）**：窄滞回（`enter/1.06`）让已确认报警在回到进入线下方至释放线上方的滞回带内继续锁存，因此单次误报持续更长：S9 点级误报率 FAR 均值从 `0.73%` 升至 `2.33%`（最差从 `2.67%` 升至 `8.50%`），平均误报警持续时间从约 `4.4s` 升至 `14.0s`。若现场更关注点级可用率而非报警次数，不能把 R11-R1 的误报改善片面解读为“FAR 也同步下降”；进一步压低 S9 残余热残差误报需依靠模型失配自适应补偿，而不是放宽校准阈值或持续判据。
@@ -110,7 +168,7 @@
 1. **正常工况（S1–S3）误报受控**：M4 在 S1 正常温升、S2 间歇冷却、S3 转速+黏度偏移三种正常工况下点级 FAR 全部为 `0.00%`、每小时误报警事件数全部为 `0/h`（5/5 种子无误报）。M1 固定阈值缺乏工况补偿，在 S3 转速+黏度偏移下 FAR 均值达 `30.23%`、误报频率均值 `12.00/h`，体现了工况补偿与固定阈值的差距。
 2. **S4 滤芯堵塞、S5 流量异常与 S7 变工况叠加堵塞**：M4 在 S4 确认延迟 `35.00s`（首次越限 `32s`、点级 MDR `9.21%`、事件级 MDR `0%`），标签 100% 为 `filter_clogging`；S5 流量异常 M4 确认延迟 `12.60s`、点级 MDR `3.50%`、归因全为 `flow_anomaly`；S7 在工况切换叠加堵塞下 M4 仍 `5/5` 检出、确认延迟 `32.80s`、点级 MDR `9.65%`、标签全为 `filter_clogging`。
 3. **S6 漂移+8%缺失：确认口径严格化与双 MDR 披露**：M4 在 S6 检出 `5/5`，首次越限延迟均值 `41.40s`、确认延迟均值 `44.40s`（标准差 `1.02s`、最差 `46s`）。缺失保持点不增加持续时长也不充当新越限证据：全点口径点级 MDR 为 `11.69%`，剔除无效观测点后的有效观测口径 MDR 为 `11.73%`，5 种子故障段内 `HOLD_INVALID` 保持报警点共 `150` 点。相比之下，M1 固定阈值在 S6 为 **`0/5` 检出（5 个全部漏检、事件级 MDR `100%`、点级 MDR `100%`）**。
-4. **S6 与 S10 不确定归因结论保留**：真实轴瓦摩擦发热（S10）与热电偶热漂移/缺失（S6）在单支轴瓦热电偶观测下呈现相似的热残差上升，M4 在 S6 和 S10（确认延迟 `39.60s`、首次越限 `36.6s`、点级 MDR `10.70%`）均做到 `5/5` 通用异常检出，但归因标签全部为 `thermal_residual_ambiguous`（不确定归因比例 `100%`、精确归因率 `0%`），绝不为了精确的归因比例强行分类。S11 参数失配叠加滤芯堵塞下 M4 为 `5/5` 检出、确认延迟 `32.40s`、归因 100% 为 `filter_clogging`。
+4. **S6 与 S10 不确定归因结论保留**：真实轴瓦摩擦发热（S10）与热电偶热漂移/缺失（S6）在单支轴瓦热电偶观测下呈现相似的热残差上升，M4 在 S6 和 S10（确认延迟 `39.60s`、首次越限 `36.6s`、点级 MDR `10.70%`）均做到 `5/5` 通用异常检出，但归因标签全部为 热残差不确定归因标签（完整标签名见 2.4 节代码块）（不确定归因比例 `100%`、精确归因率 `0%`），绝不为了精确的归因比例强行分类。S11 参数失配叠加滤芯堵塞下 M4 为 `5/5` 检出、确认延迟 `32.40s`、归因 100% 为 `filter_clogging`。
 5. **S8 耦合抵消反例保持诚实**：参数失配与反向耦合干扰相互抵消后，M1–M4 全部 `0/5` 检出、事件级 MDR 均为 `100%`、条件确认延迟均为未检出、M4 标签均为 `none`，没有被状态机改造粉饰为可检出（边界限定见第 5 节）。
 
 ## 4. 公平采样率对比与影响因素分离
@@ -186,20 +244,20 @@ python docs/content/robotics-r11/case/test_case_r11.py
 python docs/content/robotics-r11/case/test_alarm_persistence_r11_r1.py
 ```
 
-- **历史冻结证据绝不覆盖**：`independent_metrics_audit.py` 的审计结果写入 `docs/content/robotics-r11/r11-r1/evidence/independent-metrics-audit.json`（审计函数 `audit_pointwise_evidence` 本身只读不写）；`verify_recompute.py` 的输出**只写** `docs/content/robotics-r11/r11-r1/evidence/case-recompute.json`，**绝不覆盖**历史 `docs/content/robotics-r11/evidence/case-recompute.json`、原 R11-R 报告、`baseline.json` 或 R11-R `evidence/` 下的冻结文件。R11-R 原始 16 个文件在 `docs/content/robotics-r11/r11-r1/history_r11_r/` 做了字节级归档（附 `archive_manifest.json` 哈希清单）。
-- **测试保障**：`test_case_r11.py`（10 项原测试）保持 0 字节改动通过；`test_alarm_persistence_r11_r1.py`（35 项）覆盖任务指定的全部 10 条专项测试、精确边界、随机对抗属性测试、14 项故障注入（全部被独立审计捕获）及未篡改对照。二者已挂载进正式回归 `tests/test68_maintenance_governance.py` 中，随 CI 117 套四分片执行。
+- **历史冻结证据绝不覆盖**：独立审计脚本（文件名见第 6 节清单） 的审计结果写入 R11-R1 `evidence` 目录下的独立审计结果文件（完整路径见第 6 节清单）（审计函数 独立审计函数（函数名见第 6 节清单） 本身只读不写）；`verify_recompute.py` 的输出**只写** R11-R1 `evidence` 目录下的 `case-recompute` 文件（完整路径见第 6 节清单），**绝不覆盖**历史 R11 历史 `evidence` 目录下的 `case-recompute` 文件（完整路径见第 6 节清单）、原 R11-R 报告、`baseline.json` 或 R11-R `evidence/` 下的冻结文件。R11-R 原始 16 个文件在 R11-R1 下的 `history_r11_r` 归档目录 做了字节级归档（附 归档清单 JSON（文件名见第 6 节清单） 哈希清单）。
+- **测试保障**：`test_case_r11.py`（10 项原测试）保持 0 字节改动通过；R11-R1 新增专项测试脚本（完整文件名见第 6 节清单）（35 项）覆盖任务指定的全部 10 条专项测试、精确边界、随机对抗属性测试、14 项故障注入（全部被独立审计捕获）及未篡改对照。二者已挂载进正式回归 正式治理测试 `test68`（`tests/` 目录下，完整文件名见第 6 节清单） 中，随 CI 117 套四分片执行。
 - **逐点证据与工程台账**：
-  - `docs/content/robotics-r11/case/pointwise_alarms_1hz.csv.gz`：**33,000 数据行、126 列**逐点证据（原始物理输入、11 通道 score/五态/`dur_s`/`recov_s`/`hold_s`/flags、融合 `event_id` 与掩码、M4 归因标签）
-  - `docs/content/robotics-r11/case/alarm_events_1hz.csv`：**152 行**报警事件台账（起止时间、时间跨度 `span_s`、积分时长 `duration_s`、起点类别 `onset_class`、结束原因、重触发次数、融合模式与归因标签）
-  - `docs/content/robotics-r11/case/results_per_seed.csv`（220 行）、`results_summary.csv`（44 行）与 `results_summary.json`（`schemaVersion=3, phase="Content-R11-R1"`）
-  - SVG 图件（作为版本化证据保存于 `docs/content/robotics-r11/case/fig1_lubrication_comparison.svg`、`fig2_sampling_tradeoff.svg`、`fig3_false_alarm_boundary.svg`；网站正文不直接嵌入 `docs/` 路径图片以保证线上页面无坏图，全部关键数据已在正文表格完整给出）。
-- **正式分阶段报告索引（均位于 `docs/content/robotics-r11/r11-r1/`）**：
-  - `STAGE_A_AUDIT_REPORT.md`：阶段 A 只读审计报告与最小复现（`evidence/stage-a-audit-reproductions.json`）
-  - `ALARM_STATE_MACHINE_DESIGN.md`：报警状态机设计文档与 47 叶穷举 + 220 万对抗点自检（`evidence/state_machine_logic_selfcheck.json`）
-  - `BEFORE_AFTER_DIFF_REPORT.md`：R11-R 与 R11-R1 修复前后差异报告
-  - `FIVE_SEED_EXPERIMENT_REPORT.md`：五独立测试种子 S1–S11 全量实验报告与 S9 事件清单
-  - `INDEPENDENT_RECOMPUTE_REPORT.md`：独立复算报告与故障注入拦截数据（`evidence/fault-injection-results.json`）
-  - `SPECIALIZED_TEST_REPORT.md`：专项测试报告与测试日志（`evidence/*.txt`）
+  - 逐点压缩证据文件（`case/` 目录，完整文件名见第 6 节清单）：**33,000 数据行、126 列**逐点证据（原始物理输入、11 通道 score/五态/`dur_s` / `recov_s` / `hold_s`/flags、融合 `event_id` 与掩码、M4 归因标签）
+  - 报警事件台账 CSV（`case/` 目录，完整文件名见第 6 节清单）：**152 行**报警事件台账（起止时间、时间跨度 `span_s`、积分时长 `duration_s`、起点类别 `onset_class`、结束原因、重触发次数、融合模式与归因标签）
+  - 逐种子结果 CSV（`case/` 目录，完整文件名见第 6 节清单）（220 行）、汇总 CSV（文件名见第 6 节清单）（44 行）与 汇总 JSON（文件名见第 6 节清单）（`schemaVersion=3` 且 `phase` 为 `Content-R11-R1`）
+  - SVG 图件（作为版本化证据保存于 图 1 对比 SVG（`case/` 目录，完整文件名见第 6 节清单）、图 2 SVG（文件名见第 6 节清单）、图 3 SVG（文件名见第 6 节清单）；网站正文不直接嵌入 `docs/` 路径图片以保证线上页面无坏图，全部关键数据已在正文表格完整给出）。
+- **正式分阶段报告索引（均位于 `r11-r1/` 报告目录（完整父路径见第 6 节清单））**：
+  - 阶段 A 审计报告（文件名见第 6 节清单）：阶段 A 只读审计报告与最小复现（审计复现 JSON（`evidence/` 目录下审计复现文件））
+  - 状态机设计文档（文件名见第 6 节清单）：报警状态机设计文档与 47 叶穷举 + 220 万对抗点自检（状态机自检 JSON（`evidence/` 目录下自检结果文件））
+  - 修复前后差异报告（文件名见第 6 节清单）：R11-R 与 R11-R1 修复前后差异报告
+  - 五种子实验报告（文件名见第 6 节清单）：五独立测试种子 S1–S11 全量实验报告与 S9 事件清单
+  - 独立复算报告（文件名见第 6 节清单）：独立复算报告与故障注入拦截数据（故障注入 JSON（`evidence/` 目录下故障注入结果文件））
+  - 专项测试报告（文件名见第 6 节清单）：专项测试报告与测试日志（`evidence/*.txt`）
   - `R11_R1_SUMMARY.md`：R11-R1 修复摘要与最终验收条件对照
 
 ## 相关文献与站内延伸

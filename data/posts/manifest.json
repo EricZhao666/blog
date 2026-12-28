@@ -1343,28 +1343,28 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 34121,
-      "contentChars": 19959,
-      "contentSha256": "8f44de3069f58a771ca746e483f9cddc5243c234b41e58a484b740b3200547b1",
+      "contentBytes": 37826,
+      "contentChars": 22010,
+      "contentSha256": "d7bfcebf4e0cb38b43a9902a562a19d1a4329deed8eb1925d0a3e2edccca31cc",
       "file": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
       "id": "stamping-press-lubrication-multivariate-diagnosis-case",
-      "metaSha256": "3eaa06340b1dea3c08fcb0ce58eb47ad23b25201b5fc0b78f1bca56241dde134",
-      "readingMinutes": 13
+      "metaSha256": "da410fd44a1c57af3c07a47fe21393a36c55701f014c635cc9103bf51542f47e",
+      "readingMinutes": 31
     }
   ],
   "readingMinutesRule": "app.js readingTime(): ceil(中文/400 + 英文/200)，至少 1",
   "searchIndex": {
-    "bytes": 1231326,
+    "bytes": 1235091,
     "path": "data/search-index.json",
-    "sha256": "7e151d1856e4aecb2f7b87c12f824f53d478bb5ac2b4aec3743a85d017e302c1"
+    "sha256": "c68f70bca99ed0bb2c9fb8784289e755f3003ad7719fb615081de473fe08c8b7"
   },
   "source": {
     "bytes": 80632,
-    "contentChars": 698332,
+    "contentChars": 700383,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 150,
-    "sha256": "4462dd3af26b240d60f955c3b56f97bf98c5062b2999b4a1db6e4553061667de"
+    "sha256": "d2e7da206317c5635de518126157a9de032061b04180d932c8644b9e3236fd89"
   },
   "tagOrder": [
     "具身智能",
