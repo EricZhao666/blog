@@ -1,0 +1,810 @@
+{
+  "label": "r11-r10",
+  "root": "D:\\win_MCP\\workspaces\\blog-m5c-p",
+  "generatedAt": "2026-12-25T07:36:50.313Z",
+  "evalVersion": "R10-SEARCH-EVAL-1",
+  "contract": "M3BR-EVAL-1",
+  "dataReady": true,
+  "techNavigationLoaded": true,
+  "discoverySupported": true,
+  "overall": {
+    "internal": {
+      "count": 12,
+      "top1": 1,
+      "top3": 1,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 0.9167,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 1,
+      "top3": 1,
+      "top5": 1
+    }
+  },
+  "byCategory": {
+    "mixed": {
+      "count": 7,
+      "internal": {
+        "count": 7,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 7,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 7,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "zh-term": {
+      "count": 3,
+      "internal": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 3,
+        "top1": 0.6667,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "abbrev": {
+      "count": 2,
+      "internal": {
+        "count": 2,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 2,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 2,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    }
+  },
+  "recall": {
+    "recalled": 12,
+    "unrecalled": 0,
+    "rankedLow": 0
+  },
+  "noResult": {
+    "count": 0,
+    "passed": 0,
+    "rows": []
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "e01",
+      "category": "mixed",
+      "query": "QP-IK 运动学标定",
+      "expect": [
+        "post:robot-kinematic-calibration-qp-ik",
+        "post:robot-inverse-kinematics-jacobian-singularity",
+        "series:robot-motion-control"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 4,
+      "discoveryCount": 1,
+      "top": [
+        "post:robot-kinematic-calibration-qp-ik",
+        "series:robot-motion-control",
+        "post:robot-dynamics-identification-friction-feedforward",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "uiTop": [
+        "series:robot-motion-control",
+        "post:robot-kinematic-calibration-qp-ik",
+        "post:robot-dynamics-identification-friction-feedforward",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-kinematic-calibration-qp-ik",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "series:robot-motion-control",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:robot-dynamics-identification-friction-feedforward",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-flexible-servo-motion-vibration-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "mixed",
+      "query": "LuGre 摩擦建模 前馈",
+      "expect": [
+        "post:robot-dynamics-identification-friction-feedforward",
+        "paper:pub-canudas-lugre-friction-1995",
+        "paper:pub-armstrong-friction-survey-1994"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:robot-dynamics-identification-friction-feedforward"
+      ],
+      "uiTop": [
+        "post:robot-dynamics-identification-friction-feedforward"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-dynamics-identification-friction-feedforward",
+          "score": 2042,
+          "fields": [
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "zh-term",
+      "query": "拐角光顺 时间参数化",
+      "expect": [
+        "post:path-blending-constrained-time-parameterization",
+        "post:robot-trajectory-time-parameterization"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 2,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": false,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 4,
+      "discoveryCount": 1,
+      "top": [
+        "post:path-blending-constrained-time-parameterization",
+        "series:robot-motion-control",
+        "post:jerk-limited-online-trajectory-generation",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "uiTop": [
+        "series:robot-motion-control",
+        "post:path-blending-constrained-time-parameterization",
+        "post:jerk-limited-online-trajectory-generation",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "scores": [
+        {
+          "id": "post:path-blending-constrained-time-parameterization",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "series:robot-motion-control",
+          "score": 2031,
+          "fields": [
+            "summary"
+          ]
+        },
+        {
+          "id": "post:jerk-limited-online-trajectory-generation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-flexible-servo-motion-vibration-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "mixed",
+      "query": "Jerk-Limited S曲线 OTG",
+      "expect": [
+        "post:jerk-limited-online-trajectory-generation",
+        "paper:pub-kroger-otg-2010",
+        "paper:pub-kroger-reflexxes-2011"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:jerk-limited-online-trajectory-generation"
+      ],
+      "uiTop": [
+        "post:jerk-limited-online-trajectory-generation"
+      ],
+      "scores": [
+        {
+          "id": "post:jerk-limited-online-trajectory-generation",
+          "score": 1400,
+          "fields": [
+            "tokens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "abbrev",
+      "query": "ZPETC DOB 伺服",
+      "expect": [
+        "post:industrial-servo-cascade-zpetc-dob",
+        "paper:pub-tomizuka-zpetc-1987",
+        "paper:pub-ohnishi-mechatronics-dob-1996"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 3,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-servo-cascade-zpetc-dob",
+        "post:robot-dynamics-identification-friction-feedforward",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "uiTop": [
+        "post:industrial-servo-cascade-zpetc-dob",
+        "post:robot-dynamics-identification-friction-feedforward",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-servo-cascade-zpetc-dob",
+          "score": 3073,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-dynamics-identification-friction-feedforward",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-flexible-servo-motion-vibration-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "mixed",
+      "query": "轮廓误差 交叉耦合 CCC",
+      "expect": [
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:multiaxis-flexible-servo-motion-vibration-case",
+        "paper:pub-koren-cross-coupled-1980"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 4,
+      "discoveryCount": 0,
+      "top": [
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:industrial-servo-cascade-zpetc-dob",
+        "post:robot-vibration-analysis-input-shaping",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "uiTop": [
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:industrial-servo-cascade-zpetc-dob",
+        "post:robot-vibration-analysis-input-shaping",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "scores": [
+        {
+          "id": "post:multiaxis-synchronization-contour-error-control",
+          "score": 4542,
+          "fields": [
+            "title",
+            "excerpt",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-servo-cascade-zpetc-dob",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-vibration-analysis-input-shaping",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-flexible-servo-motion-vibration-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "mixed",
+      "query": "输入整形 ZVD 振动抑制",
+      "expect": [
+        "post:robot-vibration-analysis-input-shaping",
+        "post:multiaxis-flexible-servo-motion-vibration-case",
+        "paper:pub-singer-seering-input-shaping-1990"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 3,
+      "discoveryCount": 0,
+      "top": [
+        "post:robot-vibration-analysis-input-shaping",
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "uiTop": [
+        "post:robot-vibration-analysis-input-shaping",
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:multiaxis-flexible-servo-motion-vibration-case"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-vibration-analysis-input-shaping",
+          "score": 3073,
+          "fields": [
+            "tags",
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-synchronization-contour-error-control",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-flexible-servo-motion-vibration-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "mixed",
+      "query": "能量罐 阻抗控制 无源性",
+      "expect": [
+        "post:passivity-impedance-admittance-energy-tank",
+        "paper:pub-ferraguti-energy-tank-2013",
+        "paper:pub-hogan-impedance-control-1985"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 2,
+      "discoveryCount": 0,
+      "top": [
+        "post:passivity-impedance-admittance-energy-tank",
+        "post:robot-execution-monitoring-collision-fault-recovery"
+      ],
+      "uiTop": [
+        "post:passivity-impedance-admittance-energy-tank",
+        "post:robot-execution-monitoring-collision-fault-recovery"
+      ],
+      "scores": [
+        {
+          "id": "post:passivity-impedance-admittance-energy-tank",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-execution-monitoring-collision-fault-recovery",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "category": "abbrev",
+      "query": "OSQP HPIPM MPC",
+      "expect": [
+        "post:realtime-mpc-motion-control-solvers",
+        "paper:pub-stellato-osqp-2020",
+        "paper:pub-frison-hpipm-2020"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:realtime-mpc-motion-control-solvers"
+      ],
+      "uiTop": [
+        "post:realtime-mpc-motion-control-solvers"
+      ],
+      "scores": [
+        {
+          "id": "post:realtime-mpc-motion-control-solvers",
+          "score": 3099,
+          "fields": [
+            "tags",
+            "excerpt",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "category": "mixed",
+      "query": "CBF 控制障碍函数 碰撞规避",
+      "expect": [
+        "post:dynamic-motion-planning-cbf-collision-avoidance",
+        "paper:pub-ames-cbf-ecc-2019"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 2,
+      "discoveryCount": 0,
+      "top": [
+        "post:dynamic-motion-planning-cbf-collision-avoidance",
+        "post:realtime-mpc-motion-control-solvers"
+      ],
+      "uiTop": [
+        "post:dynamic-motion-planning-cbf-collision-avoidance",
+        "post:realtime-mpc-motion-control-solvers"
+      ],
+      "scores": [
+        {
+          "id": "post:dynamic-motion-planning-cbf-collision-avoidance",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:realtime-mpc-motion-control-solvers",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "category": "zh-term",
+      "query": "广义动量 碰撞检测 受控停机",
+      "expect": [
+        "post:robot-execution-monitoring-collision-fault-recovery",
+        "paper:pub-haddadin-collision-survey-2017"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 3,
+      "discoveryCount": 0,
+      "top": [
+        "post:robot-execution-monitoring-collision-fault-recovery",
+        "post:passivity-impedance-admittance-energy-tank",
+        "post:dynamic-motion-planning-cbf-collision-avoidance"
+      ],
+      "uiTop": [
+        "post:robot-execution-monitoring-collision-fault-recovery",
+        "post:passivity-impedance-admittance-energy-tank",
+        "post:dynamic-motion-planning-cbf-collision-avoidance"
+      ],
+      "scores": [
+        {
+          "id": "post:robot-execution-monitoring-collision-fault-recovery",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:passivity-impedance-admittance-energy-tank",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:dynamic-motion-planning-cbf-collision-avoidance",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "category": "zh-term",
+      "query": "双轴柔性伺服 同步 振动抑制",
+      "expect": [
+        "post:multiaxis-flexible-servo-motion-vibration-case",
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:robot-vibration-analysis-input-shaping"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 5,
+      "discoveryCount": 0,
+      "top": [
+        "post:multiaxis-flexible-servo-motion-vibration-case",
+        "post:jerk-limited-online-trajectory-generation",
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:robot-vibration-analysis-input-shaping",
+        "post:robot-execution-monitoring-collision-fault-recovery"
+      ],
+      "uiTop": [
+        "post:multiaxis-flexible-servo-motion-vibration-case",
+        "post:jerk-limited-online-trajectory-generation",
+        "post:multiaxis-synchronization-contour-error-control",
+        "post:robot-vibration-analysis-input-shaping",
+        "post:robot-execution-monitoring-collision-fault-recovery"
+      ],
+      "scores": [
+        {
+          "id": "post:multiaxis-flexible-servo-motion-vibration-case",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:jerk-limited-online-trajectory-generation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:multiaxis-synchronization-contour-error-control",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-vibration-analysis-input-shaping",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        },
+        {
+          "id": "post:robot-execution-monitoring-collision-fault-recovery",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    }
+  ]
+}

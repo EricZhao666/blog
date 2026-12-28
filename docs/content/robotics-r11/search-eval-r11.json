@@ -1,0 +1,115 @@
+{
+  "hitRule": "Top-k 命中 = 期望集合中任一稳定 ID 出现在合并排序（discovery + 四类结果，按 score 降序、类型序、order、id 升序）的前 k 位。空期望集合 = 排序结果为空才算命中（Top-1/3/5 同时记命中或同时记未命中）。",
+  "idScheme": {
+    "post": "post:<post.id>",
+    "course": "course:<course.id>",
+    "paper": "paper:<paper.id>",
+    "material": "material:<material.id>",
+    "series": "series:<slug>",
+    "route": "route:<slug>",
+    "lab": "lab:<slug>"
+  },
+  "version": "R11-SEARCH-EVAL-1",
+  "frozenAt": "2026-12-25",
+  "authoring": "人工策展：覆盖 Content-R11 工业时序数据分析与过程诊断主题的中文、英文、缩写和混合查询；预期集合依据文章标题与工程主题定义，不参考算法实际返回。",
+  "queries": [
+    {
+      "id": "r11-01",
+      "category": "mixed",
+      "query": "PTP NTP 时钟同步 边缘缓冲",
+      "expect": [
+        "post:industrial-timeseries-acquisition-time-sync",
+        "series:industrial-time-series"
+      ]
+    },
+    {
+      "id": "r11-02",
+      "category": "chinese",
+      "query": "多采样率信号对齐 抗混叠滤波 重采样",
+      "expect": [
+        "post:multirate-signal-alignment-resampling",
+        "series:industrial-time-series"
+      ]
+    },
+    {
+      "id": "r11-03",
+      "category": "mixed",
+      "query": "零相位滤波 Hampel 异常值识别",
+      "expect": [
+        "post:industrial-signal-preprocessing-filtering-outliers"
+      ]
+    },
+    {
+      "id": "r11-04",
+      "category": "mixed",
+      "query": "STFT 窗函数泄漏 同步压缩谱",
+      "expect": [
+        "post:fft-stft-time-frequency-analysis"
+      ]
+    },
+    {
+      "id": "r11-05",
+      "category": "mixed",
+      "query": "Savitzky-Golay 轨迹微分 振动特征",
+      "expect": [
+        "post:motion-trajectory-differentiation-vibration-features"
+      ]
+    },
+    {
+      "id": "r11-06",
+      "category": "chinese",
+      "query": "工业过程稳态识别 工况分割 方差比",
+      "expect": [
+        "post:industrial-steady-state-detection-regime-segmentation"
+      ]
+    },
+    {
+      "id": "r11-07",
+      "category": "mixed",
+      "query": "PELT BOCPD 变化点检测 过程漂移",
+      "expect": [
+        "post:changepoint-detection-process-drift-analysis"
+      ]
+    },
+    {
+      "id": "r11-08",
+      "category": "mixed",
+      "query": "预白化 Granger 因果 传递熵 时滞",
+      "expect": [
+        "post:multivariate-timeseries-correlation-lag-analysis"
+      ]
+    },
+    {
+      "id": "r11-09",
+      "category": "mixed",
+      "query": "工业软测量 偏最小二乘 UKF 状态估计",
+      "expect": [
+        "post:industrial-soft-sensing-state-estimation"
+      ]
+    },
+    {
+      "id": "r11-10",
+      "category": "mixed",
+      "query": "时序预测 共形预测 CQR 预测区间",
+      "expect": [
+        "post:timeseries-forecasting-predictive-uncertainty"
+      ]
+    },
+    {
+      "id": "r11-11",
+      "category": "mixed",
+      "query": "Gorilla TSM 压缩 水位线 时序数据库",
+      "expect": [
+        "post:industrial-tsdb-realtime-streaming-architecture"
+      ]
+    },
+    {
+      "id": "r11-12",
+      "category": "chinese",
+      "query": "冲压机润滑系统 多变量时序诊断 滤芯堵塞",
+      "expect": [
+        "post:stamping-press-lubrication-multivariate-diagnosis-case"
+      ]
+    }
+  ]
+}

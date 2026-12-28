@@ -60,6 +60,7 @@ def check(root=ROOT):
     r8 = eval_query_count('docs/content/robotics-r8/search-eval-r8.json')
     r9 = eval_query_count('docs/content/robotics-r9/search-eval-r9.json')
     r10 = eval_query_count('docs/content/robotics-r10/search-eval-r10.json')
+    r11 = eval_query_count('docs/content/robotics-r11/search-eval-r11.json')
     expected_row = '%d | %d | %d | %d | %d | %d | %d | %d' % (
         b.get('posts'), b.get('papers'), b.get('staticPages'), b.get('courseCount'),
         b.get('materialCount'), len(b.get('labSlugs') or []), b.get('graphNodes'), b.get('sitemap'))
@@ -79,13 +80,13 @@ def check(root=ROOT):
                 break
     add('README 内容规模表与实时内容清单一致', readme_row == expected_row,
         'readme=%r expected=%r' % (readme_row, expected_row))
-    add('技术导航系列覆盖当前核心系列数', core_series is not None and ('R1–R%d' % core_series) in text and '十个核心系列' in text,
+    add('技术导航系列覆盖当前核心系列数', core_series is not None and ('R1–R%d' % core_series) in text and '十一个核心系列' in text,
         'coreSeries=%r' % core_series)
     add('正式测试套件数与注册表一致', ('%d 套正式回归' % suites) in text, 'suites=%d' % suites)
     add('搜索评测口径与评测集一致',
-        b.get('searchEvalCases') == 58 and (r7, r8, r9, r10) == (12, 12, 12, 12)
-        and '58 条冻结搜索评测' in text and 'R7/R8/R9/R10 各 12 条领域评测' in text,
-        'frozen=%r r7=%d r8=%d r9=%d r10=%d' % (b.get('searchEvalCases'), r7, r8, r9, r10))
+        b.get('searchEvalCases') == 58 and (r7, r8, r9, r10, r11) == (12, 12, 12, 12, 12)
+        and '58 条冻结搜索评测' in text and 'R7/R8/R9/R10/R11 各 12 条领域评测' in text,
+        'frozen=%r r7=%d r8=%d r9=%d r10=%d r11=%d' % (b.get('searchEvalCases'), r7, r8, r9, r10, r11))
     add('知识图谱统计与实时间清单一致',
         all(s in text for s in (
             '{:,}'.format(b.get('graphNodes')),

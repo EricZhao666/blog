@@ -300,9 +300,9 @@ def main():
     check('A1 当前正式内容审计 0 BLOCKER',
           rep['summary']['status'] == 'PASS' and rep['summary']['blockers'] == 0,
           rep['summary'])
-    check('A2 当前内容规模 138/332/615/138/155/58',
-          b.get('posts') == 138 and b.get('papers') == 332 and b.get('graphNodes') == 615
-          and b.get('staticPages') == 138 and b.get('sitemap') == 155
+    check('A2 当前内容规模 150/362/657/150/167/58',
+          b.get('posts') == 150 and b.get('papers') == 362 and b.get('graphNodes') == 657
+          and b.get('staticPages') == 150 and b.get('sitemap') == 167
           and b.get('searchEvalCases') == 58,
           (b.get('posts'), b.get('papers'), b.get('graphNodes'), b.get('staticPages'),
            b.get('sitemap'), b.get('searchEvalCases')))
@@ -405,22 +405,22 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 600,652 B / 预算 640,000 B / 剩余 39,348 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 600650
+    check('C1 首屏 JS 607,397 B / 预算 640,000 B / 剩余 32,603 B（未放宽预算）',
+          st['budget']['firstScreenJsBytes'] == 607397
           and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 39350)
-    check('C2 首屏脚本集合为 5 个且字节与 R10 基线一致（early-loader 外置；editor.js 不在首屏）',
+          and st['budget']['headroomBytes'] == 32603)
+    check('C2 首屏脚本集合为 5 个且字节与 R11 基线一致（early-loader 外置；editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 73885, 205, 80483, 443509]
+          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 80632, 205, 80483, 443509]
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 209,251 B；搜索索引 1,113,741 B；图谱数据 685,870 B',
+    check('C3 首屏 CSS 209,251 B；搜索索引 1,212,540 B；图谱数据 739,087 B',
           st['firstScreen']['cssBytes'] == 209251
-          and st['searchIndex']['bytes'] == 1113341
-          and st['graph']['file']['bytes'] == 685870)
-    check('C4 SW 版本基线一致（2026-12-25-2）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-25-2'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-25-2'
+          and st['searchIndex']['bytes'] == 1212540
+          and st['graph']['file']['bytes'] == 739087)
+    check('C4 SW 版本基线一致（2026-12-25-4）且资源清单无缺口',
+          st['sw']['cacheVersion'] == '2026-12-25-4'
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-25-4'
           and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
           and st['status'] == 'PASS')
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
@@ -439,7 +439,7 @@ def main():
           and '<script src="js/early-loader.js"></script>' in idx_src
           and "js/editor.js" in early_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-25-2'" in sw_src)
+          and "CACHE_VERSION = '2026-12-25-4'" in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -1229,10 +1229,10 @@ def main():
     if os.path.isfile(os.path.join(m5a_ev_dir, 'sw-baseline.json')):
         m5a_sw = read_json('docs/maintenance/m5a-reliability/sw-baseline.json')
         gov_sw = read_json('docs/maintenance/m4c-governance/sw-baseline.json')
-        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 M5C-P-A-R 2026-12-25-2',
+        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R11 2026-12-25-4',
               m5a_sw.get('cacheVersion') == '2026-12-18-2'
               and m5a_sw.get('assetDigest') != gov_sw.get('assetDigest')
-              and gov_sw.get('cacheVersion') == '2026-12-25-2'
+              and gov_sw.get('cacheVersion') == '2026-12-25-4'
               and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
 
     # ------------------------------------------------------------ K M5B 前端安全交付物与契约
@@ -1326,7 +1326,7 @@ def main():
     m5b_hist_sw = read_json('docs/maintenance/m5b-security/sw-baseline.json')
     check('L4 G5 版本契约一致且 M5A/M5B/M5B-R3 历史 SW 基线保留',
           r3_sw.get('cacheVersion') == '2026-12-22-1'
-          and "const APP_VERSION = '2026-12-25-2'" in app_src
+          and "const APP_VERSION = '2026-12-25-4'" in app_src
           and m5b_hist_sw.get('cacheVersion') == '2026-12-21-1'
           and m5a_sw.get('cacheVersion') == '2026-12-18-2'
           and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])

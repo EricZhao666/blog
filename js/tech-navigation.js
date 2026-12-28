@@ -111,6 +111,15 @@
       positioning: '聚焦高精度、高动态与安全可靠的执行层：运动学标定与 QP-IK、动力学辨识与摩擦前馈、拐角光顺与时间参数化、Jerk-limited 在线轨迹、伺服三环与 DOB、多轴 CCC 轮廓控制、ZVD/EI 振动抑制、能量罐阻抗控制、实时 MPC、CBF 安全滤波、广义动量碰撞监控与双轴柔性伺服综合案例。',
       prereq: ['R4 的运动学、动力学与基础控制', '自动控制原理与线性代数', 'Python 数值仿真基础'],
       outcomes: ['区分指令平滑性、伺服跟踪/轮廓误差与机械结构残余振动三层口径', '设计并调优 Jerk 受限轨迹、ZVD 输入整形、CCC 与无源能量罐控制律', '建立广义动量碰撞检测与 STO/SS1/SS2 分层安全恢复边界'],
+      nextReason: 'R11 聚焦工业时序数据工程、信号预处理、稳态/变化点/因果诊断、软测量与实时流计算架构，补齐从采集到过程诊断的数据闭环。'
+    },
+    {
+      slug: 'industrial-time-series',
+      code: 'R11',
+      name: '工业时序数据分析与过程诊断系列',
+      positioning: '面向高噪声、多采样率、非平稳与多变量耦合的工业过程数据：从 PTP/NTP 时间同步、重采样与零相位/Hampel 预处理、STFT 与数值微分特征，到稳态分割、PELT/BOCPD 变化点、Granger/传递熵时滞因果、软测量、CQR 预测区间、TSDB 流计算架构与冲压机润滑系统多变量诊断综合案例。',
+      prereq: ['概率统计、信号处理与线性代数基础', 'Python 数据分析基础', 'R6/R7/R8 的工业现场、过程控制与设备健康基础'],
+      outcomes: ['构建从时钟同步、多采样率对齐到抗野值预处理的工业时序数据底座', '区分工况切换、阶跃突变、渐进漂移与多变量因果传播并量化不确定性', '在同输入与反例验证框架下设计可复现的多变量过程诊断流水线'],
       nextReason: ''
     }
   ];
@@ -388,10 +397,28 @@
           articleIds: ['agv-rgv-multi-vehicle-coordination', 'finite-buffer-production-logistics-optimization', 'rolling-horizon-dynamic-rescheduling', 'discrete-event-simulation-production-digital-twin', 'production-bottleneck-identification-capacity', 'reinforcement-learning-hybrid-production-scheduling', 'multi-equipment-production-logistics-scheduling-case'],
           labs: [{ href: '#/lab/agv-scheduling', label: 'AGV/RGV 调度实验室' }, { href: '#/lab/oee-analysis', label: 'OEE 生产效率实验室' }],
           caseIds: ['multi-equipment-production-logistics-scheduling-case']
+        },
+        {
+          title: '工业时序采集、预处理与频域特征',
+          goal: '把多源时钟同步、多采样率重采样、抗野值滤波、STFT 时频分析、运动微分特征与稳态工况分割做成可靠的数据底座。',
+          prereq: '信号处理、概率统计与 Python 基础；了解工业传感与过程控制基础。',
+          note: '时间不同步与未抗混叠重采样会直接污染后续因果与诊断结论；先守住采集与稳态边界，再建诊断模型。',
+          articleIds: ['industrial-timeseries-acquisition-time-sync', 'multirate-signal-alignment-resampling', 'industrial-signal-preprocessing-filtering-outliers', 'fft-stft-time-frequency-analysis', 'motion-trajectory-differentiation-vibration-features', 'industrial-steady-state-detection-regime-segmentation'],
+          labs: [{ href: '#/lab/spc-analysis', label: 'SPC 过程控制实验室' }]
+        },
+        {
+          title: '过程变化点、因果诊断、软测量与实时流架构',
+          goal: '综合运用 PELT/BOCPD 变化点、预白化时滞与传递熵、PLS/UKF 软测量、CQR 预测区间与 TSDB 流架构完成多变量过程诊断。',
+          prereq: '完成工业时序采集与稳态分割阶段；掌握多元统计与状态估计基础。',
+          note: '最终落到冲压机润滑系统 8 工况与 3 采样率对照案例，并明确耦合退化的可观测性反例边界。',
+          articleIds: ['changepoint-detection-process-drift-analysis', 'multivariate-timeseries-correlation-lag-analysis', 'industrial-soft-sensing-state-estimation', 'timeseries-forecasting-predictive-uncertainty', 'industrial-tsdb-realtime-streaming-architecture', 'stamping-press-lubrication-multivariate-diagnosis-case'],
+          labs: [{ href: '#/lab/kalman-filter', label: '卡尔曼滤波实验室' }, { href: '#/lab/spc-analysis', label: 'SPC 过程控制实验室' }],
+          caseIds: ['stamping-press-lubrication-multivariate-diagnosis-case']
         }
       ],
-      caseIds: ['smart-manufacturing-joint-simulation-case', 'long-term-autonomous-industrial-control-architecture', 'long-term-autonomous-equipment-health-management-case', 'multi-equipment-production-logistics-scheduling-case'],
+      caseIds: ['smart-manufacturing-joint-simulation-case', 'long-term-autonomous-industrial-control-architecture', 'long-term-autonomous-equipment-health-management-case', 'multi-equipment-production-logistics-scheduling-case', 'stamping-press-lubrication-multivariate-diagnosis-case'],
       extensions: [
+        { label: 'R11 · 工业时序数据分析与过程诊断系列', href: '#/tech/series/industrial-time-series', note: '系统掌握时间同步、多采样率对齐、预处理、变化点、因果时滞、软测量与 TSDB 流式诊断。' },
         { label: 'R9 · 工业智能调度与生产系统优化系列', href: '#/tech/series/industrial-scheduling', note: '把调度建模、约束优化、物流协同与仿真评价接到同一产线优化体系。' },
         { label: 'R8 · 设备健康评估与预测性维护系列', href: '#/tech/series/equipment-health', note: '把设备状态监测、诊断、RUL 与维护决策接入长期自主架构。' },
         { label: 'R7 · 工业闭环控制与过程优化系列', href: '#/tech/series/process-control', note: '把闭环优化展开为辨识、约束、监督与逐件质量闭环。' },
