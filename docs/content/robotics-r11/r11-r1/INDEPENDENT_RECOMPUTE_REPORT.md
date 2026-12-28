@@ -117,7 +117,7 @@
 
 ## 6. 两阶段重跑验证与历史完整性校验（`verify_recompute.py`）
 
-`verify_recompute.py` 按三个阶段执行，输出**只写** `r11-r1/evidence/case-recompute.json`，日志保存在 `r11-r1/evidence/verify-recompute-run.txt`：
+`verify_recompute.py` 首轮按三个阶段（Stage A/B/H）执行（首轮日志在 `r11-r1/evidence/verify-recompute-run.txt`）；第二轮红队修复新增 **Stage C**（第二轮 20 项回归与受保护文件 SHA 钉，详见第 7 节），现按 **Stage A、Stage B、Stage C、Stage H** 四部分执行（为保证既有检查代码顺序与 Stage H 末尾锚点语义不变，代码内执行顺序为 A → B → H → C），输出**只写** `r11-r1/evidence/case-recompute.json`；第二轮完整实跑日志保存在 `r11-r1/evidence/verify-recompute-round2.txt`：
 
 1. **Stage A：确定性重算与契约自检**（调用 `sim.run_all(write_outputs=False)` 在内存中完整重跑全部实验，与磁盘已保存的 `results_summary.json` 做**深度完全相等**比对，并执行全部契约检查）：`ok = True`，共 **18 项**检查全部为 `True`：
 
@@ -152,3 +152,31 @@
 
 - `archive_manifest.json` 共核验 `16` 个归档文件 SHA-256 与字节数，全部匹配（`archivedFilesVerified` 列表 16 项全 `true`）；线上 8 个冻结文件（`R11_CONTENT_REPORT.md`、`baseline.json` 与 6 个历史 `evidence/*.json`）SHA-256 与基线提交完全一致。
 - 历史 `docs/content/robotics-r11/evidence/case-recompute.json` 保持 `phase = "Content-R11-R"` 未覆盖；`test_case_r11.py`（6,538 B，SHA-256 `37ddd7ea92090b72dfa4e48eddeee96f6a47a0d19d015eb15a3226238d657149`）与 `scripts/run_tests.py`（117 套注册表，SHA-256 `f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42`）均 0 字节改动。
+
+---
+
+## 7. 第二轮修复后的独立复算与 Stage C 扩展（Content-R11-R1 Round 2）
+
+第二轮修复保持「独立复算器绝不 import 仿真或生产状态机源码」的硬边界，同时让独立实现覆盖本轮新增的三项规则（P1-1 事件号解耦、P1-2 单调时钟超时失效保护、P2-7 非均匀积分权重分离）。所有复算结果均可复现，落盘日志见 `evidence/verify-recompute-round2.txt`，JSON 证据见 `evidence/case-recompute.json` 与 `evidence/round2-fix-verification.json`。
+
+### 7.1 独立复算器 `independent_metrics_audit.py` 的同步独立实现
+
+| 修复项 | 独立审计器中的独立实现位置与函数 | 与生产实现的隔离方式 |
+| --- | --- | --- |
+| P1-1 `MethodFusion` 事件号不变量（`ts_ok_row=False` 下分配与清零解耦） | `_fuse_family_stream`（`independent_metrics_audit.py` 第 382 行起）：每行独立由通道审计状态机结果计算锁存掩码与报警位，随后在 `ts_ok_row` 分支外统一执行 `event_id` 归零与递增分配 | 纯 Python 独立编写，不调用 `alarm_state_machine.MethodFusion` 或 `slice_events` |
+| P1-2 时间戳异常与本地单调时钟超时（`data_timeout_s`、`regime_exit` / `data_invalid_timeout`、`data_quality`、`diag_valid`） | `_AuditChannelSM.update`（第 221 行起，签名 `update(self, t_raw, enabled, data_valid, score, rx_now_s=None)`）：独立实现 C1 清锚点、`stale_s` 单调时钟超时判据与 `data_quality`/`diag_valid` 输出 | 仅使用 Python 标准库 `time` 等基础库；AST 静态检查禁止 import `simulate_lubrication_diagnosis`、`alarm_state_machine`、`test_alarm_persistence_r11_r1`、`state_machine_selfcheck`（由 `test_audit_channel_c1_timeout_parity_and_ast_independence` 实测通过） |
+| P2-7 非均匀采样状态覆盖权重 `w_st` | `_step_weights`（第 479 行，对应观测权重 `w`）与 `_state_cover_weights`（第 496 行，独立推导状态覆盖权重 `w_st`）：在 `_slice_and_metrics`（第 547 行）中事件 `duration_s` 与 `false_alarm_duration_s` 用状态覆盖权重积分、正常时长分母用观测权重 | 独立按右开区间 `[t[i], t[i+1])` 数学定义重写，未复制生产 `slice_events` / `compute_engineering_metrics` 调用结构 |
+
+### 7.2 重跑实测结果（第二轮完整复算）
+
+`python docs/content/robotics-r11/case/verify_recompute.py` 完整执行退出码为 `0`，末尾打印 `CASE_R11_R1_VERIFY: PASS`，四个阶段结果如下：
+
+1. **Stage A（确定性重算与契约自检）**：`ok=True`，全部 **18 项**契约检查全部为 `True`，`exact_json_recompute_match=True`（在内存中以固定种子重新运行 S1–S11 全部实验，与磁盘 `results_summary.json` 深度完全相等）。
+2. **Stage B（独立逐点与指标审计）**：`rows=33000`、`per_seed=220`、`agg=44`、`events_csv=152`、`mismatches=0`。所有点级报警状态、单通道持续时间、状态编号、综合报警掩码与事件切分、报警事件起止时间、误报频率、漏检与延迟、故障归因与不确定归因均由独立审计器从原始传感器列重算得到且 **0 偏差**。重跑生成的落盘审计结果 `independent-metrics-audit.json` 与首轮 HEAD **0 字节差异**（证明 33,000 行均匀 1Hz 实验网格上的逐点状态、事件号、指标在第二轮修复后完全不变）。
+3. **Stage C（第二轮红队回归套件，新增 `stageC_redteamRound2Regression`）**：`ok=True`，3 项检查全部通过：
+   - `round2_suite_exact_20_tests_present_and_passing`：子进程执行 `test_r11_r1_redteam_round2.py`，实测 `Ran 20 tests`，`failures=0, errors=0`，跳过数为 0；
+   - `original_r11_r1_35_test_file_sha_untouched`：原 35 项测试文件 SHA-256 等于首轮基线（断言 0 字节未改）；
+   - `test68_governance_sha_untouched`：`tests/test68_maintenance_governance.py` 的 SHA-256 等于基线（确保 Stage C 挂载代码不篡改正式治理套件）。
+4. **Stage H（历史冻结证据与旧测试/注册表完整性）**：`ok=True`，原有 **6 项**历史冻结检查全部为 `True`（16 个 `history_r11_r` 归档 SHA-256 与 `archive_manifest.json` 完全匹配、线上 8 个 R11-R 冻结文件 0 字节改动、`search-eval-r11.json` 0 字节改动、`test_case_r11.py` 0 字节改动、`scripts/run_tests.py` 117 套注册表 0 字节改动、历史 `docs/content/robotics-r11/evidence/case-recompute.json` 保持 `phase="Content-R11-R"`）。
+
+`case-recompute.json` 与首轮 HEAD 相比**仅新增 `stageC_redteamRound2Regression` 对象字段**（12 行），原有 Stage A、Stage B、Stage H 数值 0 差异，`phase` 仍为 `"Content-R11-R1"`、`schemaVersion` 仍为 `3`。

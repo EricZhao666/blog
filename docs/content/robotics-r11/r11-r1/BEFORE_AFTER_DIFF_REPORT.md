@@ -46,14 +46,14 @@
 
 | 编号 | 问题项 | R11-R 旧实现 | R11-R1 新实现 | 验证手段 |
 | --- | --- | --- | --- | --- |
-| C1 | 重复/回退/非有限时间戳 | 回退后不更新计时或仅返回 False 但内部 `last_t` 被回退值污染（如 `[10,5,6,7,8]` 永不确认） | `ts_ok=0` 时不推进高水位 `last_t`、状态保持（C1 优先）、清空 `onset_t` 与 `recov_start_t`、`dur_s=0`、已锁存态 `alarm=1` | `test_05`、属性测试、自检 I1–I10 |
+| C1 | 重复/回退/非有限时间戳 | 回退后不更新计时或仅返回 False 但内部 `last_t` 被回退值污染（如 `[10,5,6,7,8]` 永不确认） | `ts_ok=0` 时不推进高水位 `last_t`、清空 `onset_t` 与 `recov_start_t`、`dur_s=0`；距最近有效新数据的本地单调时钟间隔 `stale_s` 未超预算（默认 `3.0s`，严格 `>`）时保持原锁存（`alarm=1`，`dq='ts_invalid'`，不伪报 `recovered`）；超预算后独立数据失效保护：`enabled=False` 转 `IDLE` 记 `regime_exit`（`dq='regime_inactive'`），`enabled=True` 转 `IDLE` 记 `data_invalid_timeout`（`dq='data_timeout'`），绝不永久屏蔽 `regime_exit` 或无限期锁存 | `test_05`、属性测试、自检 I1–I10、第二轮 `test_p12_*` 八类场景测试 |
 | C2 | 工况使能守卫与传感器数据有效性混同 | `rpm`/`flow`/`mu` 未使能时与缺失未严格区分，恢复使能可能继承旧锚点 | `enabled=False`（`rpm<=10` 或 `flow<=1` 或 `mu<=1`）走 `regime_exit` 回 `IDLE`；`ch_valid` 独立于 `enabled` 单独审计；`enabled=False` 行 `ex/bel` 强制 0 | `test_property_*` 随机使能开关不变量 |
 | C3 | 未确认态缺失处理 | 填充 `last_tb` 或不区分确认态保持计时 | `PENDING`/`IDLE` 缺失立即回 `IDLE`，绝不确认 | `test_02`、`test_08` |
 | C4 | 已锁存态缺失处理 | 无限期保持或误增持续时间 | `HOLD_INVALID`（4）：按 `t - last_valid_t <= max_missing_hold_s(3.0s)` 保持锁存报警，但 `dur_s=0`、`exceed=0`；超预算 `evidence_expired` 解除 | `test_02`、`test_boundary_exact_missing_hold_budget`、`test_10`（10Hz 与 0.2Hz 对比） |
 | C5 | 采样间隔跳变（`dt_prev > 1.5*expected_dt_s`） | 时间跳变直接 `t - onset >= 3` 确认（如 `t=0` 越限、`t=100` 直接确认） | 时间间隔超限不桥接空洞：未锁存且越限只进 `PENDING` 并以跳变点 `t` 为新锚点（`dur_s=0`，不直接确认）；已锁存态解除锁存并记 `time_gap_reset` | `test_05`、`test_boundary_exact_max_gap_s_threshold` |
 | C6 | 报警解除无滞回/零恢复去抖 | 无独立释放阈值，单点回落即解除，紧邻阈值波动反复起停 | 释放阈值 `enter/1.06`（`gt`/`abs_gt`）或 `enter*1.06`（`lt`）；连续低于释放阈值满 `recovery_s = expected_dt_s` 才 `recovered`；短暂恢复后再越限记 `retrigger` 且保持同一 `event_id`；滞回带清 `onset_t` 但保持锁存 | `test_07`、`test_boundary_exact_recovery_debounce_threshold` |
-| C7 | 跨通道/跨方法混淆与归因强绑报警 | 通道先 OR 再计时；归因标签与报警点绑定不清 | 单通道独立计时 → 方法族内融合锁存态（窗口 `fusion_window_s = expected_dt_s` 内 >=2 个 `ACTIVE` 通道记 `fusion_mode=2`，否则 `1`）→ Layer 3 归因与报警解耦，输出 `thermal_residual_ambiguous` / `hydraulic_compound_ambiguous` 等不确定归因 | `test_03`、`test_04`、`test_09` |
-| C8 | 事件切分与工程指标失真 | `len(normal_idx)*dt` 虚算正常时长；按 `fault_active` 切断事件统计误报；故障前已有报警算 `confirm_delay=0` 且 `detected=True`；CSV 仅 13 列；独立审计只照抄 `*_alarm` 列 | 步长权重 `w[0]=expected_dt_s`、`w[i]=t[i]-t[i-1]`（仅当 `0<d<=1.5*expected_dt_s` 计时否则 0）；按融合 `event_id` 切事件绝不按 `fault_active` 切；起点在故障前的事件恒记 `false_alarm` 且跨边界延续不算新检出（`pre_fault_alarm_masking=True`）；126 列逐点证据（含 11 通道分数/五态/dur/recov/hold/7 位 flags、融合掩码、归因、`valid_eval`）；独立审计从原始 9 个传感器列重算一切 | `test_05`、`test_property_*`、14 项故障注入测试 |
+| C7 | 跨通道/跨方法混淆与归因强绑报警 | 通道先 OR 再计时；归因标签与报警点绑定不清 | 单通道独立计时 → 方法族内融合锁存态（窗口 `fusion_window_s = expected_dt_s` 内最近有效 `ACTIVE` 证据（`last_active_valid_t`）>=2 且 `ts_ok_row` 时记 `fusion_mode=2`（允许参与通道本帧处于 `RECOVERING` 恢复去抖），其余有报警情况记 `1`（含 `ts_ok_row=False` 时有报警））→ Layer 3 归因与报警解耦，输出 `thermal_residual_ambiguous` / `hydraulic_compound_ambiguous` 等不确定归因 | `test_03`、`test_04`、`test_09` |
+| C8 | 事件切分与工程指标失真 | `len(normal_idx)*dt` 虚算正常时长；按 `fault_active` 切断事件统计误报；故障前已有报警算 `confirm_delay=0` 且 `detected=True`；CSV 仅 13 列；独立审计只照抄 `*_alarm` 列 | 观测步长权重 `w`（`w[0]=expected_dt_s`，`w[i]=t[i]-t[i-1]` 仅当 `0<d<=1.5*expected_dt_s` 否则 0）作为正常/故障/观测总时长分母；报警占用时长 `duration_s` 与积分误报时长 `false_alarm_duration_s` 的分子改用状态覆盖权重 `w_st`（对齐 `[t[i], t[i+1])`，均匀网格下 `w_st==w`）；按融合 `event_id` 切事件绝不按 `fault_active` 切；起点在故障前的事件恒记 `false_alarm` 且跨边界延续不算新检出（`pre_fault_alarm_masking=True`）；126 列逐点证据（含 11 通道分数/五态/dur/recov/hold/7 位 flags、融合掩码、归因、`valid_eval`）；独立审计从原始 9 个传感器列重算一切 | `test_05`、`test_property_*`、14 项故障注入测试 |
 
 ## 3. S1–S11 全场景修复前后核心指标对照（1 Hz，5 独立测试种子）
 
@@ -118,7 +118,7 @@
 ## 4. S9 参数失配正常工况专项差异分析（主工程指标 + 代价并列披露）
 
 - **每小时误报警事件频率（工程主指标之一）**：5 种子逐值由 R11-R 的 `[12, 36, 0, 6, 0]`（事件数 `[2, 6, 0, 1, 0]`）变为 R11-R1 的 `[12, 24, 0, 6, 0]`（事件数 `[2, 4, 0, 1, 0]`）。均值 **`10.80 → 8.40/h`**（相对变化 `-22.22%`），总体标准差 **`13.36 → 8.98`**，最差值 **`36.00 → 24.00/h`**（最差值变化 `-33.33%`）。
-- **0 秒时间跨度（`span_s = end_t - start_t = 0`）单采样毛刺事件**：直接从归档逐点数据重算，R11-R S9 的 9 个 `m4_alarm` 连续段时间跨度分别为 `[0.0, 0.0, 1.0, 0.0, 0.0, 4.0, 4.0, 1.0, 3.0]`（秒），其中 **`span_s=0` 单采样毛刺共 4 个**、`span_s<=1.0s` 短毛刺共 6 个、`span_s>=3.0s` 段共 3 个；R11-R1 的 7 个 S9 `m4_alarm` 事件段 **`span_s=0` 毛刺为 0 个**，所有事件 `span_s` 均 >= 7s（最短持续段积分时长 >= 8s）。消除机制是物理滞回与恢复去抖（释放阈值 `enter/1.06`、连续低于释放阈值满 `Δt` 才解除），**不是**把多个独立恢复后的报警事件硬合并：R11-R1 对 `alarm` 已完全解除后重新越限的事件严格分配新的递增 `event_id`（S9 5 种子共发生 `release_count_total=6` 次真实解除，`open_at_end_count_total=1` 个报警持续至记录结束未解除，`alarm_count_total=7` 恰等于 `release_count_total + open_at_end_count_total`）。
+- **0 秒时间跨度（`span_s = end_t - start_t = 0`）单采样毛刺事件**：直接从归档逐点数据重算，R11-R S9 的 9 个 `m4_alarm` 连续段时间跨度分别为 `[0.0, 0.0, 1.0, 0.0, 0.0, 4.0, 4.0, 1.0, 3.0]`（秒），其中 **`span_s=0` 单采样毛刺共 4 个**、`span_s<=1.0s` 短毛刺共 6 个、`span_s>=3.0s` 段共 3 个；R11-R1 的 7 个 S9 `m4_alarm` 事件段 **`span_s=0` 毛刺为 0 个（4→0）**，`span_s<=1.0s` 短毛刺由 6 个降为 **1 个**（唯一残余为种子 30001 的 `event_id=2`，`t=[393,394]`，`span_s=1.0s`、积分 `duration_s=2.0s`；其余 6 个事件 `span_s` 分别为 `[5, 3, 25, 6, 13, 10]`s、积分时长 `[6, 4, 26, 7, 14, 11]`s）。消除机制是物理滞回与恢复去抖（释放阈值 `enter/1.06`、连续低于释放阈值满 `Δt` 才解除），**不是**把多个独立恢复后的报警事件硬合并：R11-R1 对 `alarm` 已完全解除后重新越限的事件严格分配新的递增 `event_id`（S9 5 种子共发生 `release_count_total=6` 次真实解除，`open_at_end_count_total=1` 个报警持续至记录结束未解除，`alarm_count_total=7` 恰等于 `release_count_total + open_at_end_count_total`）。
 - **必须同时披露的代价**：
   1. **点级误报率 FAR 上升**：均值 **`0.73% → 2.33%`**（+1.60 个百分点），标准差 `1.00% → 3.17%`，最差值 `2.67% → 8.50%`；5 种子逐种子 FAR 由 `[0.33, 2.67, 0, 0.67, 0]%` 变为 `[1.33, 8.5, 0, 1.83, 0]%`。
   2. **误报警积分持续时间上升**：S9 每次 600s 正常运行的累计误报警时长均值约由 **`4.4s`（R11-R 正常点报警样本积分：[2, 16, 0, 4, 0] 点）** 增至 **`14.0s`**（逐种子 `[8, 51, 0, 11, 0]` 秒，最差 `51.0s`）。
@@ -132,3 +132,49 @@
 - **R11-R（PR #84）** 历史报告与证据完整保留在 `docs/content/robotics-r11/R11_CONTENT_REPORT.md` 与 `docs/content/robotics-r11/r11-r1/history_r11_r/`，正文中引用其 S9 数字时一律显式标注“R11-R 历史基线（非当前结果）”。
 - **严禁混用的已废止口径**：R11 初版的 8 工况单种子未隔离结果、R11 初版 S6 检测延迟、R11-R 的“通道布尔 OR 后按固定采样点/填充值持续”报警持续性逻辑，以及早期不符合实现的 `DPCA / SPE / CUSUM / RBC` 算法名称均不再作为当前结果或当前实现引用。当前方法名称保持与代码一致：**M1 固定阈值**、**M2 正则化 Mahalanobis 距离 + EWMA**、**M3 工况归一化残差 + EWMA**、**M4 多变量物理残差 + EWMA + 规则归因**，报警持续性与解除由本阶段三层五态状态机承担。
 - **关于 S6 确认延迟数值的说明**：R11-R1 M4 在 S6 的 5 种子确认延迟均值为 `44.4s`（首次越限 `41.4s`），数值虽与 R11-R 表中的 M4 S6 均值相近，但物理与统计口径已根本改变（无缺失填充确认、独立热残差通道持续证据、预故障报警不计检出、步长积分时长）。R11-R1 S6 全点口径点级 MDR 为 `11.69%`、有效观测口径为 `11.73%`，`HOLD_INVALID` 保持报警点共 `150` 点（5 种子合计）如实披露。
+
+---
+
+## 第二轮修复前后对照（Content-R11-R1 第二轮红队修复，相对首轮 R11-R1 提交）
+
+机器可读原始逐行对照数据见 `r11-r1/evidence/round2-fix-verification.json`（由修复前基线模块导出副本 `asm_old` 与当前模块在完全相同输入序列下实跑生成）。
+
+### A. P1-1：`MethodFusion` 事件号不变量（Repro A / Repro B）
+
+根因位置：首轮 `MethodFusion.step` 把 `cur_event_id` 的清零/分配放在 `if ts_ok_row:` 内，却在 `else`（`ts_ok_row=False`）分支输出 `alarm = int(ch_alarm_mask != 0)` 与 `event_id = self.cur_event_id if alarm else 0`。当前修复（`alarm_state_machine.py` 第 446–455 行）把 `alarm` 计算与 `cur_event_id` 清零/分配移出 `ts_ok_row` 分支，每行无条件执行。
+
+| 复现案例 | 输入摘要（两通道参数 `enter_th=5.0, persist_s=3.0s, expected_dt_s=1.0s`） | 修复前 `event_id` 序列 | 修复前切事件结果 | 修复后 `event_id` 序列 | 修复后切事件结果 |
+| --- | --- | --- | --- | --- | --- |
+| **Repro A** | `(tA,sA,tB,sB)` = `(0,20,0,0), (1,20,1,0), (2,20,100,0), (3,20,3,0)`；第 4 行 B 的 `tB=3` 相对 `last_tB=100` 回退导致 `ts_ok_row=False`，但 A 的 `tA` 正常到 3 满足 3s 刚确认 `ACTIVE` | `[0, 0, 0, 0]`（`alarm=[0,0,0,1]`） | **抛异常**：`ValueError: Non-contiguous or non-monotonic event_id 0 at index 3 (expected 1)` | `[0, 0, 0, 1]`（`alarm=[0,0,0,1]`） | **正常**：切出 1 个事件 `event_id=[1]`，区间 `[[3.0, 3.0]]` |
+| **Repro B** | 通道 A 在 `idx 0..3`（`tA=0..3, sA=20`）建立事件 1（`idx 3` 进入 `ACTIVE`）；`idx 4` 给 `(tA=4, enA=False)` 与 `(tB=3)`：A 的 `ts_ok_A=1` 但 `enabled=False` 走 C2 以 `regime_exit` 回 `IDLE`（`alarm=0`），而 B 的 `tB=3` 与自身 `last_tB` 重复导致 `ts_ok_B=0`、整行 `ts_ok_row=False`；`idx 5..8` 继续重复 `tA=4`（`ts_ok_A=0`）同时给 B `tB=4,5,6,7, sB=20`，B 在 `idx 8`（`tB=7`）满 3s 进入 `ACTIVE` | `[0, 0, 0, 1, 0, 0, 0, 0, 1]`（第 5 行解除时未清 `cur_event_id=1`，第 9 行直接复用 1） | **抛异常**：`ValueError: Non-contiguous or non-monotonic event_id 1 at index 8 (expected 2)` | `[0, 0, 0, 1, 0, 0, 0, 0, 2]` | **正常**：切出 2 个事件 `event_id=[1, 2]`，首末行索引区间 `[[3, 3], [8, 8]]`（本测试脚本向 `slice_events` 的 `timestamps` 形参传入了行号 `0..8` 以聚焦事件号不变量；对应真实通道时间分别为事件 1 在 `t=3` 确认、事件 2 在 `tB=7` 确认），严格递增、不复用已解除号 |
+
+（注：上表「区间」列的索引坐标见 `round2-fix-verification.json` 中 `spans` 与 `rows` 数组，均来自 `slice_events` 实际返回值；无论索引坐标还是秒坐标，`event_id` 序列与切分合法性结论完全一致。）
+
+### B. P1-2：时间戳异常与单调时钟失效保护（修复前 vs 修复后实测）
+
+测试参数：`enter_th=5.0`（释放阈值 `5.0/1.06 ≈ 4.717`）、`persist_s=3.0s`、`expected_dt_s=1.0s`（`max_gap_s=1.5s`、`data_timeout_s=3.0s`），`last_fresh_rx` 初值为最后一条有效样本的 `rx`。完整逐帧记录见 `round2-fix-verification.json` 的 `p12TimestampInvalidation`。
+
+| 场景（均先以 `t=0,1,2,3, score=20` 建立 `ACTIVE, alarm=1` 或 `t=0,1,2` 建立 `PENDING`） | 输入序列关键参数 | 修复前（首轮 HEAD）逐步实测表现 | 第二轮修复后逐步实测表现 |
+| --- | --- | --- | --- |
+| **重复时间戳连续 20 帧（PENDING 超预算）** | `t=0,1,2`（`rx=0,1,2` 进 `PENDING, dur=2.0`）后连续 20 帧 `t=2.0` 重复，`rx` 从 `2.1` 每帧 +0.2s 到 `5.9`；随后恢复 `t=3,4,5,5.99,6.0` | 20 帧与后续恢复初段：**全程卡在 `PENDING (state=1), dur_s=0` 无超时复位**；恢复 `t` 后又需从 `t=3` 重积累到 `t=6.0`（`dur_s=3.0`）才确认 | 前 15 帧重复（`rx=2.1..4.9`，`stale_s<=2.9s`）保持 `state=1, alarm=0, dur_s=0, R='', dq='ts_invalid', diag_valid=0`；**第 16 帧（`rx=5.1, stale_s=3.1s`）超时转 `state=0, alarm=0, dur_s=0, R='data_invalid_timeout', dq='data_timeout'`**；后续重复帧 `R=''`；恢复 `t=3.0` 后 `dur_s=0` 重新积累，至 `t=6.0`（`dur_s=3.0`）确认 `ACTIVE` |
+| **重复时间戳 20 帧（ACTIVE 短时密集突发未超时）** | 已在 `t=3.0` 进 `ACTIVE` 后，20 帧重复 `t=3.0`，但 `rx` 仅从 `3.30` 推进到 `3.49`（真实仅过 0.19s），随后 `t=4.0, rx=3.50` | 保持 `state=2, alarm=1, dur_s=0` | 同样保持 `state=2, alarm=1, dur_s=0, R=''`，`dq='ts_invalid', diag_valid=0`；恢复 `t=4.0` 后 `dq='ok', diag_valid=1`——证明**超时按本地单调时钟而非重复帧数**，短时帧突发不误释放锁存 |
+| **时钟回退连续发生 + 单调时钟超时** | `t=3.0` 锁存后，连续输入回退 `t = 2.0, 1.5, 1.0, 0.0, -1.0, -5.0, 2.9`，`rx = 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.05` | 全程 `state=2, alarm=1, dur_s=0, R=''`（永久锁存不放） | 前 6 帧（`rx=3.5..6.0, stale_s<=3.0s`）保持 `state=2, alarm=1, dur_s=0, dq='ts_invalid'`；最后一帧 `rx=6.05`（`stale_s=3.05s>3.0s`）**转 `state=0, alarm=0, dur_s=0, R='data_invalid_timeout'`** |
+| **时间戳 `NaN / +Inf / -Inf / None`** | `t=3.0` 锁存后依次给非有限/空时间戳，`rx` 仅推进至 `3.4s`（未超时），随后给 `t=4.0, rx=3.6` | 异常帧 `state=2, alarm=1, dur_s=0, R=''` | 异常帧 `state=2, alarm=1, dur_s=0, R='', dq='ts_invalid', diag_valid=0`；恢复 `t=4.0`（`dt` 间隔未触发超时）保持 `state=2, alarm=1, dq='ok'` |
+| **时间戳冻结且 `enabled=False`** | `t=3.0` 锁存后，持续给 `t=3.0, enabled=False, score=1.0`，`rx` 从 `3.2` 到 `6.4` | **全程（直到 `rx=6.4`）卡死在 `state=2, alarm=1, dur_s=0, R=''`——`regime_exit` 被时间戳异常永久屏蔽！** | `rx=3.2..6.0`（`stale_s<=3.0s`）暂保持锁存 `dq='ts_invalid'`；**`rx=6.2`（`stale_s=3.2s`）超时立即转 `state=0, alarm=0, dur_s=0, R='regime_exit', dq='regime_inactive', diag_valid=0`**；`rx=6.4` 保持 `IDLE` 且 `R=''` |
+| **时间戳冻结且 `score` 低于释放阈值（`score=1.0`）** | `t=3.0` 锁存后，持续给 `t=3.0, enabled=True, score=1.0`，`rx` 从 `3.1` 到 `6.3` | 全程卡死 `state=2, alarm=1, dur_s=0, R=''`（既不解除也不报数据失效） | 冻结期（含未超时与超时所有帧）**没有任何一帧报 `recovered`**；`rx=6.1`（`stale_s=3.1s`）超时转 `state=0, alarm=0, dur_s=0, R='data_invalid_timeout', dq='data_timeout', diag_valid=0` |
+| **时间戳冻结且 `data_valid=False`（`score=None`）** | `t=3.0` 锁存后，持续给 `t=3.0, enabled=True, data_valid=False, score=None` | 全程卡死 `state=2, alarm=1, dur_s=0, R=''` | `rx=6.1`（`stale_s=3.1s`）超时转 `state=0, alarm=0, dur_s=0, R='data_invalid_timeout', dq='data_timeout'`；全程不报 `recovered` |
+| **本地单调时钟超时（默认时钟回退验证）** | `step(..., rx_now_s=None)` 不传单调时钟参数时内部调用 `time.monotonic()` | 旧版无此参数与保护 | 代码正常运行不抛错，C1 下 `dur_s=0`、`state` 锁存保持、`data_quality='ts_invalid'`；长时间未收到有效新数据后按真实单调时钟超时解除（测试用 `unittest.mock` 精确控制时钟并验证帧数无关性） |
+| **数据失效超时后恢复有效时间戳** | 超时回 `IDLE`（`rx=6.5`）后，给新时间戳 `t=11.0, 12.0, 13.0, 14.0`（`score=20.0`） | 旧版从未进入超时 `IDLE`，一直在 `ACTIVE`（`alarm=1`），恢复后直接显示已报警且 `dur_s` 延续旧链 | 超时后已回 `IDLE, alarm=0`；恢复首帧 `t=11.0` `state=1 (PENDING), alarm=0, dur_s=0.0`；`t=12.0, 13.0` `dur_s=1.0, 2.0` 仍为 `PENDING`；**直到 `t=14.0` 重新满 `dur_s=3.0s` 才进入 `ACTIVE (alarm=1)`**——完全不继承失效前的持续证据；后续正常去抖后仍以 `recovered` 正常释放 |
+
+### C. P2-7 非均匀采样积分权重对齐前后对照（`compute_engineering_metrics` 函数级实测）
+
+参数：`fault_active=[False]*n`（全部为正常工况区间，故 `false_alarm_duration_s` 即积分误报时长），`expected_dt_s=2.0`（`max_gap_s=3.0`，使 `2.0s` 间隔属于合法观测间隔而非空洞跳变）。
+
+| 算例时间戳 `t` | 报警序列 `alarm` | 真实点亮状态生效区间 `[t_start, t_end)` | 修复前 `duration_s` / `false_alarm_duration_s` (s) | 修复后 `duration_s` / `false_alarm_duration_s` (s) | `span_s` (s) | 偏差根因说明 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `[10, 11, 12, 13.5]` | `[0, 1, 1, 0]` | `[11, 13.5)`（长 2.5s） | **2.0** | **2.5** | 2.5 | 旧左区间权重 `w=[1,1,1,1.5]` 取 `w[1]+w[2]=1+1=2.0`，把未报警的 `[10,11)` 计入、漏算了仍报警的 `[12,13.5)` 中的 0.5s；新 `w_st=[1,1,1.5,1]` 精确得 `2.5s` |
+| `[10.0, 10.2, 11.2, 12.4]` | `[0, 1, 0, 0]` | `[10.2, 11.2)`（长 1.0s） | **0.2** | **1.0** | 1.0 | 报警仅在 `t=10.2` 点亮并在 `t=11.2` 解除，实际点亮区间长 `1.0s`；旧 `w[1]=10.2-10.0=0.2` 严重低估为 `0.2s`，新 `w_st[1]=11.2-10.2=1.0` 精确等于 1.0s |
+| `[10, 12, 12.5, 14]` | `[0, 1, 0, 0]` | `[12, 12.5)`（长 0.5s） | **2.0** | **0.5** | 0.5 | 真实点亮区间仅 0.5s，旧口径把前一段 `[10,12)` 未报警的 `2.0s` 间隔权重算给 `alarm[1]` 导致高估 4 倍（2.0s）；新口径 `w_st[1]=0.5` 精确对齐 |
+| `[10.0, 11.4, 12.5, 13.5]` | `[0, 1, 1, 0]` | `[11.4, 13.5)`（长 2.1s） | **2.5** | **2.1** | 2.1 | 旧 `w[1]+w[2]=1.4+1.1=2.5` 平移了区间边界；新 `w_st[1]+w_st[2]=1.1+1.0=2.1` 精确等于 `13.5-11.4=2.1s` |
+
+在全部 S1–S11 正式实验（均匀 1 Hz 网格）中，`w_st` 与 `w` 逐元素相等，因此本修复对实验基线 `duration_s` 与 `false_alarm_duration_s` **零影响**（33,000 行逐点文件与全部实验结果文件 0 字节差异）。

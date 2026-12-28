@@ -144,7 +144,7 @@
 
 | 输入类别（按优先级从高到低互斥划分） | `IDLE` (0) | `PENDING` (1) | `ACTIVE` (2) | `RECOVERING` (3) | `HOLD_INVALID` (4) |
 | --- | --- | --- | --- | --- | --- |
-| **C1 `TS_INVALID`**（`not ts_ok`：重复/回退/非有限时间戳） | `st'=0`, `alarm=0`（`state` 不变） | `st'=1`, `alarm=0`（`state` 不变） | `st'=2`, `alarm=1`（保持原锁存，零时间推进） | `st'=3`, `alarm=1`（保持原锁存，零时间推进） | `st'=4`, `alarm=1`（保持原锁存，零时间推进） |
+| **C1 `TS_INVALID`**（`not ts_ok` 或数据无效且未触发单调时钟超时：重复/回退/非有限时间戳） | `st'=0`, `alarm=0`（`state` 不变） | `st'=1`, `alarm=0`（`state` 不变） | `st'=2`, `alarm=1`（保持原锁存，`dur_s=0` 零时间推进） | `st'=3`, `alarm=1`（保持原锁存，`dur_s=0` 零时间推进） | `st'=4`, `alarm=1`（保持原锁存，`dur_s=0` 零时间推进）。注：若距最近有效新数据的本地单调时钟间隔 `stale_s > data_timeout_s + EPS`（默认预算 3.0s），C1 升级触发数据失效保护转 `IDLE`（`enabled=False` 时 `R='regime_exit'`、`enabled=True` 时 `R='data_invalid_timeout'`，绝不报 `recovered`），见附录 A.2。 |
 | **C2 `REGIME_OFF`**（`ts_ok` 且 `enabled=False`） | `st'=0` | `st'=0` | `st'=0`, `R='regime_exit'` | `st'=0`, `R='regime_exit'` | `st'=0`, `R='regime_exit'` |
 | **C3 `MISSING_BUDGET`**（`ts_ok`, `enabled=True`, `v=False`，`not gap_jump` 且 `hold_s <= max_missing_hold_s + 1e-9`） | `st'=0`, `alarm=0` | **`st'=0`, `alarm=0`（未确认直接作废，绝不确认！）** | `st'=4`, `alarm=1` | `st'=4`, `alarm=1` | `st'=4`, `alarm=1`（`hold_s` 持续按真实时间增长） |
 | **C4 `MISSING_EXPIRE`**（`ts_ok`, `enabled=True`, `v=False`，且 `gap_jump` 或 `hold_s > max_missing_hold_s + 1e-9`） | `st'=0`, `alarm=0` | `st'=0`, `alarm=0` | `st'=0`, `alarm=0`（`gap_jump` 时 `R='time_gap_reset'`，否则 `R='evidence_expired'`） | 同 `ACTIVE` 列 | 同 `ACTIVE` 列 |
@@ -204,12 +204,12 @@
 对方法 `m` 在采样点 `i`（以该行高水位时间戳规则判定 `ts_ok_row`）：
 
 1. **通道锁存掩码** `ch_alarm_mask[i]`：第 `c` 位为 `1` 当且仅当通道 `c` 本行 `state ∈ LATCHED`。
-2. **综合报警状态** `mX_alarm[i]`：若 `ts_ok_row` 为真，则 `mX_alarm[i] = 1` 当且仅当 `ch_alarm_mask[i] != 0`（至少一个独立通道自身已完成 3s 持续确认）；若 `ts_ok_row=False`（行时间戳非单调），融合状态与事件号**保持上一行**（不累加任何时间，不新分配 `event_id`——因为所有通道 `state` 也不变，两者结果一致）。
+2. **综合报警状态** `mX_alarm[i]`（第二轮 P1-1 修复后口径）：**无论 `ts_ok_row` 是否为真**，恒有 `mX_alarm[i] = 1` 当且仅当 `ch_alarm_mask[i] != 0`（至少一个独立通道自身已完成 3s 持续确认或处于锁存保持）。`ts_ok_row=False` 时各通道在 C1 分支内保持自身 `state` 锁存（或按超时规则解除），因此融合报警状态直接由本行通道锁存掩码 `ch_alarm_mask` 决定，不再人为保持上一行的融合标志（代码 `alarm_state_machine.py` 第 446–448 行）。
 3. **融合瞬时原始越限** `mX_raw[i]`：仅作“首次越限”参考，定义为 `mX_exceed_mask[i] != 0`（至少一个通道本行有**有效、使能、时间戳合法**的瞬时超阈值 `exceed`，无保持、无填充）。
 4. **事件切分与 `event_id`**：
    - 维护 `next_event_id`（初值 0）与 `cur_event_id`（初值 0）。
    - 当 `mX_alarm` 发生 `0 → 1` 上升沿：`next_event_id += 1`，`cur_event_id = next_event_id`，并记录 `start_channel_mask = ch_alarm_mask[i]`、`start_new_confirm_mask`（本行刚由 `PENDING` 或 `IDLE` 进入 `ACTIVE` 的通道集合——任何新事件必须有非空的 `start_new_confirm_mask`！独立审计强制核对：`mX_alarm` 每次新事件起点必须存在至少一个通道 `prev_state ∈ {IDLE, PENDING}` 且 `curr_state == ACTIVE`，即该通道在本行凭借 `dur_s >= 3.0s` 的有效越限刚完成确认）。
-   - 当 `mX_alarm == 1`：`event_id = cur_event_id`；当 `mX_alarm == 0`：`cur_event_id = 0`、`event_id = 0`。
+   - 当 `mX_alarm == 1`：`event_id = cur_event_id`；当 `mX_alarm == 0`：`cur_event_id = 0`、`event_id = 0`。该清零与分配逻辑在每行无条件执行（**不受 `ts_ok_row` 影响**，代码 `alarm_state_machine.py` 第 448–455 行），从而保证 `alarm=1 ⇒ event_id>0`、每个新事件 `event_id` 严格递增（`eid_{k+1} = eid_k + 1`）且已解除事件号绝不复用（第二轮 P1-1 修复）。
    - **事件只随融合报警的真实 `0→1` 和 `1→0` 产生与终结**，与 `fault_active` 何时翻转完全无关。一次报警跨越故障起点时仍是同一个 `event_id`（记 `crosses_fault_boundary=True`），既不重复计为两个新报警，也不把故障前的误报伪造成故障确认（见 7.3 预存在报警掩蔽规则）。
 5. **融合时间窗口（用于多变量同期融合标记 `fusion_mode`）**：
    - 定义融合对齐窗口 `fusion_window_s = expected_dt_s`（一个标称采样周期，1 Hz 下为 1.0s）。
@@ -218,6 +218,7 @@
      - 若 `popcount(recent_active_mask) >= 2` → `fusion_mode = 2`（**多通道融合确认/同期多变量异常**：至少两个独立通道在 1 个采样周期对齐窗口内各自具有有效 `ACTIVE` 证据）；
      - 否则 → `fusion_mode = 1`（**单通道确认的综合报警**：至少一个通道已满足 3s 持续条件但当前无第二个通道同期有效活动证据）。
    - `mX_alarm == 0` 时 `fusion_mode = 0`。
+   - **与代码完全对齐的补充（P2-5，第二轮修复明确）**：`last_active_valid_t[c]` 只在该通道处于 `state == ST_ACTIVE` 且 `ts_ok`、`enabled`、数据有效时更新（代码第 457–467 行）；在 `mX_alarm == 1` 且 `ts_ok_row=False` 时，`recent_active_mask` 不纳入新窗口项，此时 `fusion_mode = 1`；`fusion_mode = 2` 的精确含义是「窗口内 `t[i] - last_active_valid_t[c] <= fusion_window_s + 1e-9` 的有效 `ACTIVE` 证据通道数 ≥2」，**允许某参与通道在本帧已处于恢复去抖 `RECOVERING`（或缺失锁存保持）而非字面 `ACTIVE`**——即 `fusion_mode=2` 表示窗口内多通道有效持续证据融合，而不是要求本帧所有参与通道的字面值状态都等于 `ACTIVE`。
    - **关于阶段 C 第 4 项测试（“两个独立通道分别满足持续条件，按融合规则确认综合报警”）**：
      - 融合规则是“各通道独立持续确认后再融合”，因此：两个独立通道各自连续越限 ≥3s 都确认时，综合报警必然确认且 `fusion_mode=2`（多变量同期融合）；若只有其中一个独立通道满足持续条件而另一个只在窗口内短暂交替，则综合报警仅由真正满足持续条件的那个通道触发（`fusion_mode=1`），交替越限通道自己的 `dur_s` 为 0、状态为 `PENDING/IDLE`——绝不共享 3s 时长。阶段 C 测试将同时验证这两种情况。
 
@@ -258,7 +259,7 @@
 - 事件记录字段（写入 `results_summary.json` 中对应运行的 `events[m_name]`，同时写入 `case/alarm_events_1hz.csv`，两者均被独立审计核对）：
   - `event_id`、`start_index`、`end_index`、`start_t`、`end_t`；
   - `span_s = round(end_t - start_t, 3)`（首末样本时间跨度；`span_s == 0` 表示单采样时刻报警，单独计数披露 `zero_span_event_count`）；
-  - `duration_s = round(sum(w[s:e+1]), 3)`（按真实时间步长权重积分的报警占用秒数）；
+  - `duration_s = round(sum(w_st[s:e+1]), 3)`（按**状态覆盖权重** `w_st` 积分的报警占用秒数，代码第 89–118、646、562 行）：`w_st = compute_state_interval_weights` 与 `t[i]` 更新后的状态所覆盖的右开区间 `[t[i], t[i+1])` 对齐（`dn = t[i+1]-t[i]` 在 `(0, max_gap_s]` 内取 `dn`，超 `max_gap_s` 取 `min(expected_dt_s, max_gap_s)`，非正增量取 `0`，末行取 `expected_dt_s`）；正常观测时长分母（`normal_duration_s` 等）仍用观测步长权重 `w = compute_step_weights`。在均匀采样下 `w_st == w` 逐元素相等，在非均匀采样下旧口径用左区间 `w[i] = t[i]-t[i-1]` 乘在右区间状态上会产生平移偏差，第二轮 P2-7 已修正为 `w_st`；
   - `start_fault_active`、`end_fault_active`（布尔）；`crosses_fault_boundary`（布尔：事件从非故障起始并跨入故障期，或反之）；
   - `onset_class`：`"false_alarm"`（事件起点 `fault_active=False`）或 `"fault_alarm"`（事件起点 `fault_active=True`）——**事件归属由事件起点工况决定，绝不因中途 `fault_active` 翻转把一个连续事件切成两半或重复计数**；
   - `end_reason`：该事件最后一行 `end_index` 的下一行（`end_index + 1 < n`）的方法释放原因汇总字符串（由该时刻所有发生释放的通道以 `通道名:原因` 用 `|` 拼接而成，逐点记录在 CSV 的 `mX_rel` 列；若报警一直持续到记录末尾则为 `"end_of_record"`）；
@@ -270,7 +271,7 @@
 | 概念 | 精确定义 | 对应字段 |
 | --- | --- | --- |
 | **连续报警事件** | 一段 `mX_alarm` 持续为 1（含窄死区保持、合法恢复确认与合法缺失保持）且 `event_id` 不变的连续区间 | 单个事件记录 |
-| **报警解除** | 从锁存态经恢复确认（`recovered`）/超预算缺失失效（`evidence_expired`）/大时间跳变（`time_gap_reset`）/工况退出（`regime_exit`）转为 `IDLE`，`mX_alarm` 由 1 变 0 | `release_count`（在记录结束前解除的事件数）+ `end_reason` |
+| **报警解除** | 从锁存态经恢复确认（`recovered`）/超预算缺失失效（`evidence_expired`）/大时间跳变（`time_gap_reset`）/工况退出（`regime_exit`）/数据长时间未有效更新超时（`data_invalid_timeout`）转为 `IDLE`，`mX_alarm` 由 1 变 0（其中只有 `recovered` 表示物理指标恢复确认，`data_invalid_timeout` 明确表示数据失效保护解除、非设备恢复） | `release_count`（在记录结束前解除的事件数）+ `end_reason` |
 | **新报警事件** | 融合报警从 `0` 变 `1` 的上升沿，分配新的 `event_id`（要求至少一个通道刚从 `PENDING/IDLE` 经 ≥3s 有效越限进入 `ACTIVE`） | `alarm_count`（总报警事件数）、`new_alarm_rising_edges`（恒等于 `alarm_count`） |
 | **同一故障的重复报警** | 在同一段连续 `fault_active=True` 故障区间内，第 1 个故障内起始的报警事件解除（或前一个故障内事件结束之后）又发生的第 2、第 3…个起始点落在该故障区间内的独立 `event_id` 事件 | `alarm_recurrence_count` 与 `alarm_recurrence_per_hour` |
 | **事件内重触发（非新报警事件）** | 报警仍锁存时短暂进入 `RECOVERING`（未解除）又重新 `ex` 回到 `ACTIVE` | `chatter_retrigger_count`（与 `alarm_count` 严格分开统计！） |
@@ -369,3 +370,51 @@
 - S8 耦合抵消不可辨识反例预计在 `M4` 继续保持低/零检出（若重跑结果有变将按实测如实报告，不预设必然通过，但绝不修改阈值去迎合）。
 - S6 与 S10 的不确定归因标签为**物理传感器配置决定的科学结论**，不是算法缺陷；修复后与 R11-R 一样保留 `thermal_residual_ambiguous` 及 `uncertain_attribution_rate_pct = 100%`，同时杜绝把缺失期保持点当作新证据。
 
+
+---
+
+## 附录 A. 第二轮状态机设计变更（Content-R11-R1 第二轮红队修复）
+
+本附录与《第二轮修复设计评审》（`REDTEAM_ROUND2_DESIGN_REVIEW.md`）配套，记录第二轮修复相对 R11-R1 首轮设计的增量变更。所有变更不改变 5 态结构、不改变冻结阈值（`CALIB_MARGIN_FACTOR=1.06`、`persist_s=3.0s`、释放去抖时间预算、最大允许间隔因子 `MAX_GAP_FACTOR=1.5`），也不改变 `TRAIN/CALIB/TEST` 种子集。
+
+### A.1 四个正交概念的严格分离
+
+第二轮设计评审明确将以下四件事分开建模，禁止混为一个布尔量：
+
+1. **设备采样时间戳 `t`（`ts`）**：决定物理持续时间 `dur_s` 与采样间隔有效性。只有满足有限值且严格递增（`t > last_t`）且相对前一行有效间隔不超过 `max_gap_s = 1.5 * expected_dt_s` 的时间戳，才构成有效物理时间推进；`ts_ok=False`（重复、回退、`NaN`、`Inf`、`None`）时一律清空 `onset_t` 与 `recov_start_t`、`dur_s=0.0`、不推进高水位 `last_t`。
+2. **本地单调接收时钟 `rx_now_s`（默认 `time.monotonic()`）**：衡量距最近一次收到「时间戳有效且数据有效且工况启用」的新数据实际流逝了多少真实物理秒，与设备采样时间戳是否冻结、回退或重复帧数无关（2 帧间隔 10s 与 20 帧间隔 0.1s 在单调时钟下等价判定超时，绝不把重复帧数直接折算成物理秒）。
+3. **数据有效性（`data_valid` 且 `score` 为有限值，记 `data_ok`）与数据质量状态 `data_quality`**：`data_quality` 覆盖全部 6 个代码枚举值——C1 时间戳异常分支（`ts_ok=False`）只会出现 `ts_invalid`（时间戳非有限或非递增且未超单调时钟预算）、`data_timeout`（启用态下超预算失效）、`regime_inactive`（`enabled=False` 下超预算退出）；`ts_ok=True` 分支按优先级取 `regime_inactive`（`enabled=False`，C2）、`time_gap_jump`（`dt > max_gap_s + EPS`，C5）、`missing_data`（启用态但数据缺失/无效，C3/C4）或 `ok`（正常有效观测，C7–C9）（代码第 214/221/224 与 328–335 行）。配套输出 `diag_valid = 1 if data_quality == "ok" else 0`（1 表示本帧存在基于新鲜有效观测数据的诊断依据，0 表示本帧无有效新诊断依据），与 `alarm` 锁存输出严格分离。
+4. **工况启用状态（`enabled`）**：决定超时后走正常工况域退出（`regime_exit`）还是故障域数据失效保护（`data_invalid_timeout`），也决定非超时的短窗口内是否暂时保留锁存以防瞬态误释放。
+
+### A.2 C1 分支与单调时钟超时保护真值表（P1-2）
+
+设 `last_fresh_rx` 为最近一次「时间戳有效且数据有效且 `enabled=True`」帧的本地单调接收时刻，`stale_s = rx_now - last_fresh_rx`，默认超时预算 `data_timeout_s = persist_s = 3.0s`，严格超时判据为 `stale_s > data_timeout_s + EPS`（代码 `alarm_state_machine.py` 第 206 行）。
+
+- **非超时窗口内（含 `ts_ok=False` 或启用态下 `data_valid=False` 但 `stale_s` 未超预算）**：保持原 `state` 与锁存 `alarm`（`PENDING` 保持 `PENDING` 但 `dur_s=0`、`alarm=0`；`ACTIVE/RECOVERING/HOLD_INVALID` 保持原锁存但 `dur_s=0`），`onset_t=None`、`recov_start_t=None`（因此恢复去抖计时器在无效期完全不推进，**绝不伪报 `recovered`**），输出 `data_quality='ts_invalid'`、`diag_valid=0`、`release_reason=''`。即使 `enabled=False` 出现在短暂无效窗口内，也不会在未超时前误清锁存。
+- **超时后且 `enabled=False`**（或锁存态处于非启用域且单调时钟超预算）：强制转 `IDLE`（`st'=0, alarm=0, dur_s=0`），清空缺失保持锚点 `last_valid_t=None`（高水位 `last_t` 不回退；`last_fresh_rx` 保留最后有效新数据的单调时刻以持续统计 `stale_s`），`release_reason='regime_exit'`（仅对原先处于锁存态的通道给出；若原已是 `IDLE` 则给空串，避免重复制造释放事件），`data_quality='regime_inactive'`、`diag_valid=0`。**这消除了旧实现中「时间戳一冻结就永久屏蔽 `regime_exit`、非启用工况仍无限期锁存报警」的缺陷。**
+- **超时后且 `enabled=True`**：强制转 `IDLE`（`st'=0, alarm=0, dur_s=0`），清 `last_valid_t=None`（使后续缺失保持预算不再引用失效前锚点；高水位 `last_t` 不回退），`release_reason='data_invalid_timeout'`（仅当原 `state != ST_IDLE` 时给出；持续处于 `IDLE` 的后续超时不重复发释放原因），`data_quality='data_timeout'`、`diag_valid=0`。**绝不输出 `recovered`**——数据失效解除不等于设备故障已恢复。
+- **恢复有效时间戳后**：第一帧有效新数据以 `dur_s=0` 建立全新证据起点（`last_t=t`、`last_valid_t=t`、`onset_t` 重新按当前 `score` 起算），绝不继承失效前的持续时间；后续须重新积累满 3.0s 连续有效越限才能再次进入 `ACTIVE`。状态机输出的 `dur_s` 精确定义为「**本帧当前超阈证据链的持续时间**」（代码第 326 行：`dur_s = t - onset_t` 仅当本帧 `ts_ok` 且 `ex=True`（当前超阈成立）且 `onset_t` 非空时非零；在 C1 无效时间戳、滞回带保持（非 `ex` 非 `bel`）、恢复去抖（`bel`）、缺失保持、工况未启用或跳变帧，`dur_s` 一律为 `0.0`，而 `alarm` 锁存由 `state` 独立保持）。测试中对 `dur_s` 的断言与该精确定义一致。
+
+| 场景（`ts_ok=False` 或数据无效） | 单调时钟状态 | 旧实现（首轮 HEAD）行为 | 第二轮修复后行为 |
+|---|---|---|---|
+| `PENDING`（`t=2.0` 已积累 `dur_s=2.0s`）后连续重复 `t=2.0` 20 帧，本地单调时钟每帧推进 0.2s（`rx=2.1..5.9`） | 自 `last_fresh_rx=2.0` 起 `stale_s` 在 `rx>5.0` 后超过 3.0s 预算 | 20 帧全程停留在 `PENDING (state=1)`，`R=''`，`dur_s=0`，无任何超时复位机制 | 前 15 个重复帧（`rx=2.1..4.9`，`stale_s<=2.9s`）保持 `PENDING, dur_s=0`；第 16 个重复帧（`rx=5.1`，`stale_s=3.1s>3.0s`）转 `IDLE, alarm=0, R='data_invalid_timeout', dq='data_timeout'`，后续 IDLE 重复帧 `R=''` |
+| `ACTIVE (alarm=1)` 后 `t` 冻结、`enabled=False` | `stale_s` 超过 3.0s 预算 | 永久卡在 `ACTIVE, alarm=1, R=''`（`regime_exit` 被屏蔽） | 未超时前保持锁存；超预算后转 `IDLE, alarm=0, R='regime_exit', dq='regime_inactive'` |
+| `ACTIVE (alarm=1)` 后 `t` 冻结、`score < release_th` 或 `data_valid=False` | `stale_s` 超过 3.0s 预算 | 永久卡在 `ACTIVE, alarm=1, R=''`，无任何数据失效保护 | 冻结期绝不报 `recovered`；超预算后转 `IDLE, alarm=0, R='data_invalid_timeout'`，不伪报 `recovered` |
+| 连续 20 帧重复 `t` 但本地单调时钟仅推进约 0.2s（高密度突发帧） | `stale_s` 远小于预算 | 保持锁存，`dur_s=0` | 同样保持锁存、`alarm` 不变、帧间融合事件号稳定（`dur_s=0` 仅表示本帧无新增有效时间推进） |
+| 恢复有效时间戳（`t` 重新严格递增） | `rx_now` 恢复正常 | 依赖残留 `last_valid_t` 判定间隔 | `last_valid_t` 已在超时时清空或重新以当前 `t` 对齐，从 `dur_s=0` 重新积累满 3.0s 才确认报警 |
+
+### A.3 `MethodFusion` 事件号不变量（P1-1）
+
+旧实现（首轮 `5465db6` 基线 `MethodFusion.step` 第 344–355 行）将 `event_id` 的清零/分配放在 `if ts_ok_row:` 内，却在 `else`（`ts_ok_row=False`）分支中照常输出 `alarm = int(ch_alarm_mask != 0)` 与 `event_id = self.cur_event_id if alarm else 0`，产生两个可复现破坏点：
+
+- **Repro A**：某通道在 `ts_ok_row=False` 行首次满足 3.0s 持续条件进入 `ACTIVE`（另一通道 `t` 回退导致整行 `ts_ok_row=False`），输出 `alarm=1` 而 `cur_event_id` 仍为 0 → `event_id=0`，事件切分器抛出 `ValueError`。
+- **Repro B**：事件的解除发生在 `ts_ok_row=False` 行，`cur_event_id` 未清零（残留 1）；后续 `ts_ok_row=False` 行再次出现 `alarm=1` 时直接复用已解除的事件号 `1` → 新事件 `event_id` 非严格递增，事件切分器抛出 `ValueError`。
+
+第二轮修复（`alarm_state_machine.py` 第 448–455 行）将事件号维护移出 `if ts_ok_row:` 块，对**每一行无条件执行**：
+
+1. 先计算本行锁存掩码 `ch_alarm_mask` 与 `alarm = int(ch_alarm_mask != 0)`（与 `ts_ok_row` 无关）；
+2. 若 `alarm == 0`：无条件 `self.cur_event_id = 0`；
+3. 若 `alarm == 1` 且 `self.cur_event_id == 0`（表示当前不处于任何已开启事件中）：无条件 `self.next_event_id += 1; self.cur_event_id = self.next_event_id`；
+4. 输出行 `event_id = self.cur_event_id if alarm else 0`。
+
+由此对任意输入序列（含时间戳回退、NaN/Inf、跨通道独立时戳）恒成立：`alarm == 1 ⇔ event_id > 0`；任意两个不同连续事件的事件号严格满足 `eid_{k+1} = eid_k + 1` 严格递增；已解除事件号永不复用；单通道与融合层的持续时间累计器从不跨通道共享。

@@ -1,0 +1,19 @@
+=== r11_original_case_10_tests ===
+command: python docs/content/robotics-r11/case/test_case_r11.py
+exit_code: 0
+
+test_continuous_and_multiple_alarm_episodes (__main__.TestLubricationDiagnosisCaseR11R.test_continuous_and_multiple_alarm_episodes) ... ok
+test_determinism_fixed_splits (__main__.TestLubricationDiagnosisCaseR11R.test_determinism_fixed_splits) ... ok
+test_disjoint_train_calibration_test_seeds (__main__.TestLubricationDiagnosisCaseR11R.test_disjoint_train_calibration_test_seeds) ... ok
+test_honest_ambiguous_thermal_attribution_s6_and_s10 (__main__.TestLubricationDiagnosisCaseR11R.test_honest_ambiguous_thermal_attribution_s6_and_s10) ... ok
+test_hydraulic_faults_and_s8_counterexample (__main__.TestLubricationDiagnosisCaseR11R.test_hydraulic_faults_and_s8_counterexample) ... ok
+test_independent_pointwise_metrics_audit (__main__.TestLubricationDiagnosisCaseR11R.test_independent_pointwise_metrics_audit) ... ok
+test_kinematic_and_dynamic_viscosity_physics (__main__.TestLubricationDiagnosisCaseR11R.test_kinematic_and_dynamic_viscosity_physics) ... ok
+test_low_sampling_rate_persistence_and_ewma_alpha (__main__.TestLubricationDiagnosisCaseR11R.test_low_sampling_rate_persistence_and_ewma_alpha) ... ok
+test_missing_samples_handling_in_s6 (__main__.TestLubricationDiagnosisCaseR11R.test_missing_samples_handling_in_s6) ... ok
+test_zero_delay_distinct_from_undetected (__main__.TestLubricationDiagnosisCaseR11R.test_zero_delay_distinct_from_undetected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 26.281s
+
+OK

@@ -1343,9 +1343,9 @@
       "readingMinutes": 6
     },
     {
-      "contentBytes": 37826,
-      "contentChars": 22010,
-      "contentSha256": "d7bfcebf4e0cb38b43a9902a562a19d1a4329deed8eb1925d0a3e2edccca31cc",
+      "contentBytes": 37858,
+      "contentChars": 21389,
+      "contentSha256": "73ec7a675aa53e362f085106aa73a0aeae679b901384cb6f721439a982c6c2d0",
       "file": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
       "id": "stamping-press-lubrication-multivariate-diagnosis-case",
       "metaSha256": "da410fd44a1c57af3c07a47fe21393a36c55701f014c635cc9103bf51542f47e",
@@ -1356,11 +1356,11 @@
   "searchIndex": {
     "bytes": 1235091,
     "path": "data/search-index.json",
-    "sha256": "c68f70bca99ed0bb2c9fb8784289e755f3003ad7719fb615081de473fe08c8b7"
+    "sha256": "4c4b7ca990ade07407911e698801d0a39b549b53143e5eacd88314615a72f93b"
   },
   "source": {
     "bytes": 80632,
-    "contentChars": 700383,
+    "contentChars": 699762,
     "mode": "sync",
     "path": "js/data.js",
     "posts": 150,

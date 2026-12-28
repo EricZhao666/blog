@@ -41,52 +41,16 @@
 ### 6.1 完整文件路径与字段名速查（代码块内可横向滚动）
 
 ```
-# 核心脚本（docs/content/robotics-r11/case/）
-docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py
-docs/content/robotics-r11/case/independent_metrics_audit.py
-docs/content/robotics-r11/case/verify_recompute.py
-docs/content/robotics-r11/case/test_case_r11.py
-docs/content/robotics-r11/case/test_alarm_persistence_r11_r1.py
-tests/test68_maintenance_governance.py
-
-# 汇总、逐点与事件证据（docs/content/robotics-r11/case/）
-docs/content/robotics-r11/case/results_summary.json
-docs/content/robotics-r11/case/results_summary.csv
-docs/content/robotics-r11/case/results_per_seed.csv
-docs/content/robotics-r11/case/alarm_events_1hz.csv
-docs/content/robotics-r11/case/pointwise_alarms_1hz.csv.gz
-docs/content/robotics-r11/case/fig1_lubrication_comparison.svg
-docs/content/robotics-r11/case/fig2_sampling_tradeoff.svg
-docs/content/robotics-r11/case/fig3_false_alarm_boundary.svg
-
-# 独立复算与历史边界（保留 R11-R 原始证据不覆盖）
-docs/content/robotics-r11/r11-r1/evidence/independent-metrics-audit.json
-docs/content/robotics-r11/r11-r1/evidence/case-recompute.json
-docs/content/robotics-r11/evidence/case-recompute.json
-docs/content/robotics-r11/r11-r1/history_r11_r/
-docs/content/robotics-r11/r11-r1/history_r11_r/archive_manifest.json
-
-# 正式报告与治理证据（docs/content/robotics-r11/r11-r1/）
-docs/content/robotics-r11/r11-r1/STAGE_A_AUDIT_REPORT.md
-docs/content/robotics-r11/r11-r1/ALARM_STATE_MACHINE_DESIGN.md
-docs/content/robotics-r11/r11-r1/BEFORE_AFTER_DIFF_REPORT.md
-docs/content/robotics-r11/r11-r1/FIVE_SEED_EXPERIMENT_REPORT.md
-docs/content/robotics-r11/r11-r1/INDEPENDENT_RECOMPUTE_REPORT.md
-docs/content/robotics-r11/r11-r1/SPECIALIZED_TEST_REPORT.md
-docs/content/robotics-r11/r11-r1/R11_R1_SUMMARY.md
-docs/content/robotics-r11/r11-r1/evidence/stage-a-audit-reproductions.json
-docs/content/robotics-r11/r11-r1/evidence/state_machine_logic_selfcheck.json
-docs/content/robotics-r11/r11-r1/evidence/fault-injection-results.json
-
-# 关键审计函数与工程字段名
-audit_pointwise_evidence / frozenThresholds1Hz / CALIB_MARGIN_FACTOR
-synthetic_physics_informed_simulation
-chatter_retrigger_count_total / alarm_recurrence_count_total
+# 核心脚本（目录 docs/content/robotics-r11/case/）
+#-------------------
+#------------------
+simulate_lubrication_diagnosis.py / independent_metrics_audit.py
+test_r11_r1_redteam_round2.py / tests/test68_maintenance_governance.py
 ```
 
 > 背景文献参考：[Qin，2012](#/papers?kind=paper&target=pub-qin-process-monitoring-survey-2012)、[Ku 等，1995](#/papers?kind=paper&target=pub-ku-dynamic-pca-1995)、[Alcala 与 Qin，2009](#/papers?kind=paper&target=pub-alcala-qin-rbc-2009) 与 [Ge 等，2013](#/papers?kind=paper&target=pub-ge-databased-monitoring-2013) 为工业多变量过程监控与故障隔离提供了理论背景，但本案例的 M2/M3/M4 分别实际实现为上述正则化 Mahalanobis + EWMA、工况归一化残差 + EWMA 与物理残差 + EWMA + 规则归因，而非 DPCA、SPE、CUSUM 或 RBC。
 
-在 **Content-R11-R1** 中，上述四种方法的名称、数学定义与校准冻结进入阈值全部保持不变（本阶段经程序断言 冻结阈值字段（完整名见第 6 节清单） 与 R11-R **逐字段相等**，测试集绝不参与调参）；变化集中在报警**持续性判定、滞回解除、缺失与异常时间戳处理以及事件级工程口径**。R11-R 原有的“各通道先布尔 OR 再做统一样本数持续、并用上一时刻温度 `last_tb` 填充缺失”做法存在两处严重缺陷：一是单次热残差越限后连续 3 个缺失样本仍会在第 3 个缺失样本处确认报警；二是热残差与流量每秒交替越限能凑成一次通用持续报警，而没有任何单一通道持续越限满 3 秒。R11-R1 用下述三层五态状态机彻底替换该逻辑。
+在 **Content-R11-R1** 中，上述四种方法的名称、数学定义与校准冻结进入阈值全部保持不变（程序断言 `frozenThresholds1Hz` 与 R11-R **逐字段相等**，测试集绝不调参）；变化集中在报警**持续性判定、滞回解除、缺失与异常时间戳处理以及事件级工程口径**。R11-R 原有的“各通道先布尔 OR 再做统一样本数持续、并用上一时刻温度 `last_tb` 填充缺失”做法存在两处严重缺陷：一是单次热残差越限后连续 3 个缺失样本仍会在第 3 个缺失样本处确认报警；二是热残差与流量每秒交替越限能凑成一次通用持续报警，而没有任何单一通道持续越限满 3 秒。R11-R1 用下述三层五态状态机彻底替换该逻辑。
 
 ### 2.3 十一类研究场景（含参数失配与真实发热对照）
 在原有 S1–S8（正常温升、间歇冷却、转速+黏度偏移、过滤器阻塞、流量异常、热电偶漂移+8%缺失、变工况+阻塞、黏度-堵塞耦合抵消反例）基础上，新增三类贴近现场边界的测试场景：
@@ -106,6 +70,8 @@ thermal_residual_ambiguous
 hydraulic_compound_ambiguous
 onset_class = "false_alarm" | "true_fault"
 pre_fault_alarm_masking = true | false
+data_invalid_timeout / evidence_expired / time_gap_reset
+data_quality: ts_invalid | data_timeout | regime_inactive
 ```
 
 
@@ -113,14 +79,14 @@ pre_fault_alarm_masking = true | false
    - **真实时间戳持续时间**：当且仅当当前行有效越限（`exceed=1`）时，`dur_s = t - onset_t`，达到 `persist_s = 3.0s` 才由 `PENDING` 进入 `ACTIVE`。10 Hz 下需从首个越限样本起实际跨度满 3.0s（例如 `t=0.0..3.0s` 的第 31 个点），0.2 Hz 下同样按物理秒数判定，绝不按固定点数冒充 3 秒。
    - **缺失样本不作为有效越限证据**：轴瓦温度缺失时热残差通道直接标记 `ch_valid=0, exceed=0`，不再用 `last_tb` 填充值充当越限输入。未确认态（`IDLE/PENDING`）遇到缺失**立即回 `IDLE`**，绝不能在缺失期间确认报警。
    - **分级失效而非一刀切全清**：已锁存态遇到短时缺失进入 `HOLD_INVALID`（`alarm=1` 保持报警输出，但 `dur_s=0`、不累计持续时长），当距最近一次有效样本的真实时间超过物理保持预算 `max_missing_hold_s = 3.0s` 时触发 `evidence_expired` 解除回 `IDLE`。因此“连续缺失 3 个样本”的后果取决于通道当前状态和采样率：未确认态在第 1 个缺失样本就已清零，已锁存态在 10 Hz 下 3 个样本仅 0.3s 属于短暂保持，而在 0.2 Hz 下 3 个样本对应约 15s 必然超预算失效。这避免了“所有缺失一律重置全部报警”导致的已确认故障在瞬时丢包时闪断。
-   - **异常时间戳与采样跳变中断**：时间戳非有限或不大于上一合法时间戳（回退、重复、乱序）时触发最高优先级 C1 规则：保持当前状态不变、清空 `onset_t` 与恢复起点、`dur_s=0`，并且**不回退内部高水位 `last_t`**（避免时间回退后把旧区间错误累加）。相邻合法时间戳间隔超过 `max_gap_s = 1.5 * expected_dt_s` 时触发跳变中断：不跨越空洞累计持续时间；跳变目标样本若有效越限只作为新链起点（`onset_t=t, dur_s=0`）进入 `PENDING`，已锁存态则以 `time_gap_reset` 解除锁存。
+   - **异常时间戳与采样跳变中断**：时间戳非有限或不大于上一合法时间戳（回退、重复、乱序）触发 C1：清 `onset_t` 与恢复起点、`dur_s=0` 且不推进 `last_t`，不按时间戳异常直接复位锁存，而按本地单调时钟（非帧数）测距最近有效数据的超时：未超预算（默认 3.0s）保持原状态且解除原因为空（`diag_valid=0`、质量 `ts_invalid`）；超时后 `enabled=False` 以 `regime_exit` 回 `IDLE`，启用中以数据失效超时码（见 2.4 节代码块）回 `IDLE`（清旧缺失锚点，绝不伪报 `recovered`）。相邻合法时间戳间隔超过 `max_gap_s = 1.5 * expected_dt_s` 时触发跳变中断：不跨越空洞累计持续时间；跳变目标样本若有效越限只作为新链起点（`onset_t=t, dur_s=0`）进入 `PENDING`，已锁存态则以 `time_gap_reset` 解除锁存。
    - **工况守卫与数据有效性分离**：工况使能 `enabled`（`rpm>10` 且 `flow>1.0` 且 `mu>1.0`）为 false 时以 `regime_exit` 回 `IDLE`；数据本身有效性 `ch_valid`（输入有效且 score 为有限数值，非 `nan/inf`）独立记录，不与工况守卫混为一谈。
 2. **Layer 1 滞回释放与重触发规则**：释放阈值直接由校准裕度系数 `1.06`（校准裕度系数常量）推导，零新增经验常数：`gt` 与 `abs_gt` 通道释放线为 `enter/1.06`，`lt` 通道释放线为 `enter*1.06`。连续低于释放阈值满 `recovery_s = expected_dt_s`（去抖）后才以 `recovered` 回 `IDLE` 解除报警；处于进入线与释放线之间的滞回带时清未确认的 `onset_t`（`dur_s=0`）但已锁存报警保持；`RECOVERING` 中若再次有效越限则回 `ACTIVE` 并记 `retrigger=1`，仍归属同一个报警事件（同一 `event_id`）。
-3. **Layer 2 多变量综合异常判断（方法族内融合，融合层无任何持续时间计时器）**：只在同一个方法族内部融合 Layer 1 **已锁存（`alarm=1`）**的通道状态，绝不跨方法族互相抬升报警。融合窗口为 `fusion_window_s = expected_dt_s`：窗口内仅 1 个通道锁存时为单通道确认（`fusion_mode=1`），2 个及以上通道同时处于 `ACTIVE` 时为多变量融合确认（`fusion_mode=2`）。由于融合层本身不累加持续时间，**不同通道交替越限永远不可能拼凑出通用持续报警**。融合报警由 `0` 变 `1` 才分配新的递增 `event_id`，同一连续报警段保持同一 `event_id`。
+3. **Layer 2 多变量综合异常判断（方法族内融合，融合层无任何持续时间计时器）**：只在同一个方法族内部融合 Layer 1 **已锁存（`alarm=1`）**的通道状态，绝不跨方法族互相抬升报警。`fusion_window_s`（等于 `expected_dt_s`）仅用于 `fusion_mode` 标记：`alarm=0` 记 `0`；`alarm=1` 且 `ts_ok_row` 为真时，1 个周期窗口内（含本帧）至少 2 通道曾在有效时间戳处 `ST_ACTIVE` 记 `2`（本帧可处恢复去抖保持而非字面值 `ACTIVE`），其余有报警情形记 `1`。融合层不累加持续时间，**不同通道交替越限不能拼凑出通用持续报警**。`event_id` 不变量：`alarm=1` 必有合法正整数事件号、新事件严格递增且不复用已解除号（含 `ts_ok_row` 为假行）；`alarm` 由 `0` 变 `1` 分配新号，同段保持同号。
 4. **Layer 3 故障归因（允许不确定，不强绑报警）**：M4 归因只读取 `ACTIVE`（`state=2`，不含恢复尾或无效保持态）的通道组合：仅堵塞通道给 `filter_clogging`，仅流量通道给 `flow_anomaly`；热残差通道 `tb` 参与锁存（单独或组合）统一输出不确定归因 热残差不确定归因标签（完整标签名见 2.4 节代码块），堵塞+流量但无热残差给 水力复合不确定标签（完整名见 2.4 节代码块），恢复尾/无效保持态无 `ACTIVE` 证据时继承当前事件归因，未报警时输出 `none`。归因与通用异常报警解耦：即使只能给出不确定归因，合法的通用异常报警依然正常确认。
 5. **工程事件与指标口径**：
    - 报警事件只按 `event_id`（连续报警段）切分，**绝不按 `fault_active` 边界切断正在持续的报警**；起点在故障前的事件记为误报事件（起点类别为误报（`onset_class` = `false_alarm`）），若它跨入故障段并延续，故障段内没有新事件起点，记 故障前报警遮蔽标记置真（完整字段名见代码块） 且 `detected=False`（绝不把故障前已有报警冒充故障检出、记 0s 延迟）。
-   - 正常持续时长与误报持续时间采用**步长积分权重** `w[0]=expected_dt_s`、`w[i]=t[i]-t[i-1]`（仅当 满足 `0 < d <= 1.5 * expected_dt_s` 的有效步长窗口 计入，否则为 0），替代旧的 `正常样本数 × Δt`，采样空洞不虚增时长。每小时误报警事件数 = `误报警事件数 / (正常时长秒数 / 3600)`；连续报警段真实解除后重新报警才计新事件，绝不人为把多个独立事件合并压次数。
+   - 正常持续时长与误报持续时间采用**步长积分权重** `w[0]=expected_dt_s`、`w[i]=t[i]-t[i-1]`（仅 `0 < d <= 1.5*expected_dt_s` 计入，否则为 0）替代旧固定步长乘点数；点亮与持续时长另按状态覆盖权重 `w_state`（区间长且仅 `0 < Δt_state <= 1.5*expected_dt_s` 计入）积分，非均匀采样对齐真实解除时刻、均匀采样下不变。每小时误报警事件数 = `误报警事件数 / (正常时长秒数 / 3600)`；连续报警段真实解除后重新报警才计新事件，绝不人为把多个独立事件合并压次数。
 
 ## 3. 5 组独立测试种子核心结果（1 Hz 名义采样）
 
@@ -142,8 +108,9 @@ pre_fault_alarm_masking = true | false
 - **R11-R1 的 5 个独立测试种子逐种子表现（M4）**：每小时误报警事件数逐种子为 `[12, 24, 0, 6, 0]` /h（对应误报事件数 2、4、0、1、0 次），均值 **`8.40 /h`**，总体标准差 **`8.98`**，最差值 **`24.00 /h`**；点级 FAR 逐种子为 `[1.33, 8.50, 0.00, 1.83, 0.00]` %，均值 **`2.33%`**（标准差 `3.17%`、最差 `8.50%`）；误报警积分持续时间逐种子为 `[8.0, 51.0, 0.0, 11.0, 0.0]` s（均值 **`14.00s`**、标准差 `19.01s`、最差 `51s`）。
 - **事件结构真实披露（不硬合并独立事件）**：5 个种子共 `7` 个报警事件，其中 `6` 个在记录内正常解除、`1` 个持续至记录结束仍未解除（满足 `alarm_count = release_count + open_at_end_count`），零时间跨度（`span_s=0`）误报毛刺为 **`0` 个**，事件内重触发（事件内重触发计数（字段名见第 6 节清单））为 **`0` 次**，重复报警/恢复后新报警计数 重复报警计数（字段名见第 6 节清单） 为 **`0`**（对应恢复后再次发生的新误报事件）。
 - **与 R11-R 历史基线的对照（注意：R11-R 为 PR #84 已冻结历史基线，非当前结果）**：R11-R 在 S9 M4 上每小时误报警事件数为均值 `10.80 /h`、标准差 `13.36`、最差 `36.00 /h`（逐种子 `[12, 36, 0, 6, 0]` /h），点级 FAR 均值 `0.73%`（最差 `2.67%`）。
-  - **收益**：引入物理滞回与恢复去抖后，S9 的每小时误报警事件频率均值从 `10.8/h` 降至 `8.4/h`（-22.22%），标准差从 `13.36` 降至 `8.98`，最差种子值从 `36/h` 降至 `24/h`（-33.33%）；直接从归档逐点数据重算，R11-R 的 9 段连续误报中有 4 段是 `span_s=0` 的单采样毛刺、6 段跨度不超过 1s，而 R11-R1 的这 7 段事件时间跨度均在 7s 以上、`span_s=0` 毛刺降为 0，消除了单采样微脉冲骚扰。
+  - **收益**：引入物理滞回与恢复去抖后，S9 的每小时误报警事件频率均值从 `10.8/h` 降至 `8.4/h`（-22.22%），标准差从 `13.36` 降至 `8.98`，最差种子值从 `36/h` 降至 `24/h`（-33.33%）；直接从归档逐点数据重算，R11-R 的 9 段连续误报中有 4 段是 `span_s=0` 的单采样毛刺、6 段跨度不超过 1s，R11-R1 中 `span_s=0` 毛刺降为 `0`，`span_s<=1.0s` 短毛刺由 6 段降为 1 段（仅种子 `30001` 的 `t=[393,394]`，`span_s=1s`、积分 `2s`）。
   - **代价（必须并列阅读）**：窄滞回（`enter/1.06`）让已确认报警在回到进入线下方至释放线上方的滞回带内继续锁存，因此单次误报持续更长：S9 点级误报率 FAR 均值从 `0.73%` 升至 `2.33%`（最差从 `2.67%` 升至 `8.50%`），平均误报警持续时间从约 `4.4s` 升至 `14.0s`。若现场更关注点级可用率而非报警次数，不能把 R11-R1 的误报改善片面解读为“FAR 也同步下降”；进一步压低 S9 残余热残差误报需依靠模型失配自适应补偿，而不是放宽校准阈值或持续判据。
+  - **误报构成、合并与派生种子披露（红队二轮核查）**：5 种子 `70s` 误报点亮积分中，`32s` 超阈、**`38s` 处非超阈保持**（逐种子超阈 `[3,24,0,5,0]` s、保持 `[5,27,0,6,0]` s），定量解释了 FAR 由 `0.73%` 升至 `2.33%` 而频率由 `10.8/h` 降至 `8.4/h`：分子由 R11-R 的 `22s` 增至 `70s`（`70/3000`），净增 `48s` 中 `38s` 来自非超阈保持；相邻毛刺因处滞回带或去抖未完成（无 `alarm=0`）连成同一事件，事件数由 9 降为 7。典型为种子 `30002` 的 `26s` 事件（`t=[324,349]`，`span_s=25s`）：桥接 R11-R 的 3 簇（`t=324`、`329`、`343..347`），26s 内仅 `15s` 超阈、`11s` 保持（分数由 `2.9722` 滞回至 `2.712` 转 `RECOVERING`，`t=350` 以 `tb:recovered` 解除），属滞回自然保持而非硬合并，未放宽阈值但拉长单次点亮，须与积分时长并读。CSV `seed` 列为**派生种子**（`s*100+sc_idx`，S9 下 `sc_idx=8`，取值 `3000108` 至 `3000508`），基础测试种子为 `s=seed//100`（如 `3000208` 属 `30002`）。
 
 ### 3.2b 其他方法在 S9 的对照
 
@@ -245,7 +212,7 @@ python docs/content/robotics-r11/case/test_alarm_persistence_r11_r1.py
 ```
 
 - **历史冻结证据绝不覆盖**：独立审计脚本（文件名见第 6 节清单） 的审计结果写入 R11-R1 `evidence` 目录下的独立审计结果文件（完整路径见第 6 节清单）（审计函数 独立审计函数（函数名见第 6 节清单） 本身只读不写）；`verify_recompute.py` 的输出**只写** R11-R1 `evidence` 目录下的 `case-recompute` 文件（完整路径见第 6 节清单），**绝不覆盖**历史 R11 历史 `evidence` 目录下的 `case-recompute` 文件（完整路径见第 6 节清单）、原 R11-R 报告、`baseline.json` 或 R11-R `evidence/` 下的冻结文件。R11-R 原始 16 个文件在 R11-R1 下的 `history_r11_r` 归档目录 做了字节级归档（附 归档清单 JSON（文件名见第 6 节清单） 哈希清单）。
-- **测试保障**：`test_case_r11.py`（10 项原测试）保持 0 字节改动通过；R11-R1 新增专项测试脚本（完整文件名见第 6 节清单）（35 项）覆盖任务指定的全部 10 条专项测试、精确边界、随机对抗属性测试、14 项故障注入（全部被独立审计捕获）及未篡改对照。二者已挂载进正式回归 正式治理测试 `test68`（`tests/` 目录下，完整文件名见第 6 节清单） 中，随 CI 117 套四分片执行。
+- **测试保障**：`test_case_r11.py`（10 项原测试）保持 0 字节改动通过；另增第二轮红队 20 项回归（见 6.1 代码块）经 `verify_recompute.py` Stage C 入 CI；R11-R1 新增专项测试脚本（完整文件名见第 6 节清单）（35 项）覆盖任务指定的全部 10 条专项测试、精确边界、随机对抗属性测试、14 项故障注入（全部被独立审计捕获）及未篡改对照。二者已挂载进正式回归 正式治理测试 `test68`（`tests/` 目录下，完整文件名见第 6 节清单） 中，随 CI 117 套四分片执行。
 - **逐点证据与工程台账**：
   - 逐点压缩证据文件（`case/` 目录，完整文件名见第 6 节清单）：**33,000 数据行、126 列**逐点证据（原始物理输入、11 通道 score/五态/`dur_s` / `recov_s` / `hold_s`/flags、融合 `event_id` 与掩码、M4 归因标签）
   - 报警事件台账 CSV（`case/` 目录，完整文件名见第 6 节清单）：**152 行**报警事件台账（起止时间、时间跨度 `span_s`、积分时长 `duration_s`、起点类别 `onset_class`、结束原因、重触发次数、融合模式与归因标签）
@@ -259,6 +226,7 @@ python docs/content/robotics-r11/case/test_alarm_persistence_r11_r1.py
   - 独立复算报告（文件名见第 6 节清单）：独立复算报告与故障注入拦截数据（故障注入 JSON（`evidence/` 目录下故障注入结果文件））
   - 专项测试报告（文件名见第 6 节清单）：专项测试报告与测试日志（`evidence/*.txt`）
   - `R11_R1_SUMMARY.md`：R11-R1 修复摘要与最终验收条件对照
+  - 第二轮修复设计评审与验收报告（文件名见 6.1 节代码块）：`REDTEAM_ROUND2` 设计评审与八项验收报告
 
 ## 相关文献与站内延伸
 

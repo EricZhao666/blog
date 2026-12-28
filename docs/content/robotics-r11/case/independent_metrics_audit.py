@@ -29,6 +29,7 @@ import gzip
 import json
 import math
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -181,6 +182,27 @@ class _AuditChannelSM:
         self.rec_start = None
         self.hw_last = None
         self.last_good_t = None
+        # 独立实现的本地单调接收时钟（不依赖设备采样时间戳）
+        self.rx_hw = None
+        self.rx_fresh = None
+
+    def _rx_clock(self, rx_now_s):
+        cand = None
+        if rx_now_s is not None and not isinstance(rx_now_s, bool):
+            try:
+                val = float(rx_now_s)
+                if math.isfinite(val):
+                    cand = val
+            except (TypeError, ValueError):
+                cand = None
+        if cand is None:
+            cand = time.monotonic()
+        if self.rx_hw is not None and cand < self.rx_hw:
+            cand = self.rx_hw
+        self.rx_hw = cand
+        if self.rx_fresh is None:
+            self.rx_fresh = cand
+        return cand
 
     def _predicates(self, s_val):
         if s_val is None or not math.isfinite(s_val):
@@ -196,7 +218,7 @@ class _AuditChannelSM:
             bel = s_val >= self.rel_th
         return ex, bel
 
-    def update(self, t_raw, enabled, data_valid, score):
+    def update(self, t_raw, enabled, data_valid, score, rx_now_s=None):
         if data_valid and score is not None:
             try:
                 sv = float(score)
@@ -208,10 +230,28 @@ class _AuditChannelSM:
             sv = None
             ok = False
 
+        rx_now = self._rx_clock(rx_now_s)
         ts_ok = t_raw is not None and isinstance(t_raw, (int, float)) and math.isfinite(t_raw) and (self.hw_last is None or float(t_raw) > self.hw_last)
         if not ts_ok:
             self.onset = None
             self.rec_start = None
+            stale = rx_now - (self.rx_fresh if self.rx_fresh is not None else rx_now)
+            prev_st = self.st
+            rel = ""
+            if not enabled and stale > self.hold_limit + 1e-9:
+                # 时间戳异常但工况已退出且本地单调时钟超时：按工况退出解除，不伪报 recovered
+                self.st = 0
+                self.last_good_t = None
+                rel = "regime_exit" if prev_st in (2, 3, 4) else ""
+                dq = "regime_inactive"
+            elif enabled and stale > self.hold_limit + 1e-9:
+                # 本地单调时钟数据失效超时保护：独立超时解除锁存，不标记为恢复正常
+                self.st = 0
+                self.last_good_t = None
+                rel = "data_invalid_timeout" if prev_st != 0 else ""
+                dq = "data_timeout"
+            else:
+                dq = "ts_invalid"
             return {
                 "state": self.st,
                 "enabled": 1 if enabled else 0,
@@ -224,8 +264,13 @@ class _AuditChannelSM:
                 "dur_s": 0.0,
                 "recov_s": 0.0,
                 "hold_s": 0.0,
-                "rel": "",
+                "rel": rel,
+                "data_quality": dq,
+                "diag_valid": 1 if dq == "ok" else 0,
             }
+
+        if enabled and ok:
+            self.rx_fresh = rx_now
 
         t = float(t_raw)
         prev = self.hw_last
@@ -308,6 +353,14 @@ class _AuditChannelSM:
 
         dur_out = round(t - self.onset, 6) if (ex and self.onset is not None) else 0.0
         rec_out = round(t - self.rec_start, 6) if (self.st == 3 and bel and self.rec_start is not None) else 0.0
+        if not enabled:
+            dq = "regime_inactive"
+        elif jumped:
+            dq = "time_gap_jump"
+        elif not ok:
+            dq = "missing_data"
+        else:
+            dq = "ok"
         return {
             "state": self.st,
             "enabled": 1 if enabled else 0,
@@ -321,6 +374,8 @@ class _AuditChannelSM:
             "recov_s": rec_out,
             "hold_s": hold_out,
             "rel": R,
+            "data_quality": dq,
+            "diag_valid": 1 if dq == "ok" else 0,
         }
 
 
@@ -357,16 +412,14 @@ def _fuse_family_stream(names, ch_out_series, timestamps, expected_dt_s, do_attr
                 rel_items.append(f"{names[c]}:{s['rel']}")
             prev_states[c] = s["state"]
 
+        # 独立事件编号不变量：与 ts_ok_row 解耦，新事件分配严格递增不复用 id，解除立即归零
         alm = 1 if ca_m != 0 else 0
-        if ts_ok_row:
-            if alm and cur_eid == 0:
-                next_eid += 1
-                cur_eid = next_eid
-            elif not alm:
-                cur_eid = 0
-            eid = cur_eid if alm else 0
-        else:
-            eid = cur_eid if alm else 0
+        if alm and cur_eid == 0:
+            next_eid += 1
+            cur_eid = next_eid
+        elif not alm:
+            cur_eid = 0
+        eid = cur_eid if alm else 0
 
         if not alm:
             fmode = 0
@@ -440,6 +493,33 @@ def _step_weights(ts, expected_dt_s, max_gap_s):
     return w
 
 
+def _state_cover_weights(ts, expected_dt_s, max_gap_s):
+    """独立编写的状态覆盖区间权重：[t[i], t[i+1]) 的覆盖长度（跳变空洞不扩张，最多标称周期）。"""
+    out = []
+    n = len(ts)
+    edt = float(expected_dt_s)
+    for i in range(n):
+        t0 = ts[i]
+        if t0 is None or not isinstance(t0, (int, float)) or not math.isfinite(t0):
+            out.append(0.0)
+            continue
+        if i + 1 >= n:
+            out.append(edt)
+            continue
+        t1 = ts[i + 1]
+        if t1 is None or not isinstance(t1, (int, float)) or not math.isfinite(t1):
+            out.append(0.0)
+            continue
+        dn = float(t1) - float(t0)
+        if dn <= 0.0:
+            out.append(0.0)
+        elif dn <= max_gap_s + 1e-9:
+            out.append(dn)
+        else:
+            out.append(min(edt, float(max_gap_s)))
+    return out
+
+
 def _runs_of(mask):
     res = []
     i = 0
@@ -468,6 +548,7 @@ def _slice_and_metrics(ts, fa, raw_s, alm_s, eid_s, fmode_s, ca_m_s, rel_s, rt_s
     """Independent event slicing + engineering metric computation from spec formulas."""
     n = len(ts)
     w = _step_weights(ts, edt, 1.5 * edt)
+    w_st = _state_cover_weights(ts, edt, 1.5 * edt)
 
     # 1. Event slicing: strictly group maximal runs of equal positive event_id (never split by fault_active)
     events = []
@@ -499,7 +580,7 @@ def _slice_and_metrics(ts, fa, raw_s, alm_s, eid_s, fmode_s, ca_m_s, rel_s, rt_s
     ev_records = []
     for (s, e, eid) in events:
         span_s = round(float(ts[e]) - float(ts[s]), 3)
-        dur_s = round(sum(w[s : e + 1]), 3)
+        dur_s = round(sum(w_st[s : e + 1]), 3)
         fa_seg = fa[s : e + 1]
         if e + 1 < n:
             end_r = rel_s[e + 1] if rel_s[e + 1] else ""
@@ -535,8 +616,9 @@ def _slice_and_metrics(ts, fa, raw_s, alm_s, eid_s, fmode_s, ca_m_s, rel_s, rt_s
 
     fa_pts = sum(1 for i in normal_idx if alm_s[i])
     far_pct = round((fa_pts / len(normal_idx) * 100.0) if normal_idx else 0.0, 2)
-    fa_dur_w = sum(w[i] for i in normal_idx if alm_s[i])
-    far_tw = round((fa_dur_w / normal_dur * 100.0) if normal_dur > 0 else 0.0, 2)
+    fa_dur_w = sum(w_st[i] for i in normal_idx if alm_s[i])
+    norm_st_total = sum(w_st[i] for i in normal_idx)
+    far_tw = round((fa_dur_w / norm_st_total * 100.0) if norm_st_total > 0 else 0.0, 2)
     norm_valid = [i for i in normal_idx if valid_s[i]]
     far_vo = round(sum(1 for i in norm_valid if alm_s[i]) / len(norm_valid) * 100.0, 2) if norm_valid else None
 
@@ -547,7 +629,7 @@ def _slice_and_metrics(ts, fa, raw_s, alm_s, eid_s, fmode_s, ca_m_s, rel_s, rt_s
     straddle = sum(1 for e in ev_records if e["crosses_fault_boundary"])
 
     fa_dur_s = round(fa_dur_w, 3)
-    fa_dur_ratio = round(fa_dur_w / normal_dur * 100.0, 2) if normal_dur > 0 else 0.0
+    fa_dur_ratio = round(fa_dur_w / norm_st_total * 100.0, 2) if norm_st_total > 0 else 0.0
     fa_tot_span = round(sum(e["span_s"] for e in fa_evs), 3)
     fa_mean_span = round(fa_tot_span / n_fa, 3) if n_fa else None
 
@@ -614,7 +696,8 @@ def _slice_and_metrics(ts, fa, raw_s, alm_s, eid_s, fmode_s, ca_m_s, rel_s, rt_s
 
     if fault_idx:
         pt_mdr = round(sum(1 for i in fault_idx if not alm_s[i]) / len(fault_idx) * 100.0, 2)
-        pt_mdr_tw = round(sum(w[i] for i in fault_idx if not alm_s[i]) / fault_dur * 100.0, 2) if fault_dur > 0 else 0.0
+        fault_st_total = sum(w_st[i] for i in fault_idx)
+        pt_mdr_tw = round(sum(w_st[i] for i in fault_idx if not alm_s[i]) / fault_st_total * 100.0, 2) if fault_st_total > 0 else 0.0
         fv = [i for i in fault_idx if valid_s[i]]
         pt_mdr_vo = round(sum(1 for i in fv if not alm_s[i]) / len(fv) * 100.0, 2) if fv else None
         miss_inv = sum(1 for i in fault_idx if not valid_s[i])

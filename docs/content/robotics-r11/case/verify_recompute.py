@@ -12,8 +12,11 @@ Output JSON is written ONLY to docs/content/robotics-r11/r11-r1/evidence/case-re
 Historical docs/content/robotics-r11/evidence/case-recompute.json is NEVER overwritten.
 """
 import hashlib
+import importlib
+import io
 import json
 import sys
+import unittest
 from pathlib import Path
 
 CASE_DIR = Path(__file__).resolve().parent
@@ -105,6 +108,42 @@ def check_frozen_history_integrity(root: Path = ROOT) -> dict:
         "archivedFilesVerified": archived_details,
         "onlineFrozenFilesVerified": frozen_online_names,
         "mismatches": mismatches,
+    }
+
+
+def run_redteam_round2_stage() -> dict:
+    """Stage C (Red-Team Round-2 fix): run 20 round-2 regression tests and pin legacy test hashes."""
+    if "test_r11_r1_redteam_round2" in sys.modules:
+        mod = importlib.reload(sys.modules["test_r11_r1_redteam_round2"])
+    else:
+        import test_r11_r1_redteam_round2 as mod
+    buf = io.StringIO()
+    suite = unittest.TestLoader().loadTestsFromModule(mod)
+    res = unittest.TextTestRunner(stream=buf, verbosity=2).run(suite)
+    legacy35 = CASE_DIR / "test_alarm_persistence_r11_r1.py"
+    test68 = ROOT / "tests" / "test68_maintenance_governance.py"
+    checks = {
+        "round2_suite_exact_20_tests_present_and_passing": (
+            res.testsRun == 20 and res.wasSuccessful() and not res.skipped
+        ),
+        "original_r11_r1_35_test_file_sha_untouched": (
+            legacy35.exists()
+            and hashlib.sha256(legacy35.read_bytes()).hexdigest()
+            == "27e8cb3c6562668cbe05a6f3cc5ad00b9cc23898104a622855f1f2e447d562f5"
+        ),
+        "test68_governance_sha_untouched": (
+            test68.exists()
+            and hashlib.sha256(test68.read_bytes()).hexdigest()
+            == "369c797973ccbae80f9d492b14c9c5abf55202fb52ea1b2a2c764c93f257f458"
+        ),
+    }
+    return {
+        "ok": all(checks.values()),
+        "testsRun": int(res.testsRun),
+        "failures": len(res.failures),
+        "errors": len(res.errors),
+        "skipped": len(res.skipped),
+        "checks": checks,
     }
 
 
@@ -201,8 +240,9 @@ def main() -> int:
 
     independent_audit = audit.audit_pointwise_evidence(CASE_DIR)
     history_check = check_frozen_history_integrity(ROOT)
+    stage_c = run_redteam_round2_stage()
 
-    ok = all(deterministic_checks.values()) and independent_audit["ok"] and history_check["ok"]
+    ok = all(deterministic_checks.values()) and independent_audit["ok"] and history_check["ok"] and stage_c["ok"]
     report = {
         "ok": ok,
         "phase": "Content-R11-R1",
@@ -213,6 +253,7 @@ def main() -> int:
         },
         "stageB_independentPointwiseMetricsAudit": independent_audit,
         "stageH_historicalFrozenEvidenceIntegrity": history_check,
+        "stageC_redteamRound2Regression": stage_c,
     }
     EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     EV_OUT_PATH.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
@@ -227,6 +268,10 @@ def main() -> int:
     print("=== Stage H: Historical Frozen Evidence & Legacy Test Integrity ===")
     for k, v in history_check["checks"].items():
         print(f"  [{'PASS' if v else 'FAIL'}] {k}")
+    print("=== Stage C: Red-Team Round-2 Regression Suite ===")
+    for k, v in stage_c["checks"].items():
+        print(f"  [{'PASS' if v else 'FAIL'}] {k}")
+    print(f"  Ran {stage_c['testsRun']} tests, failures={stage_c['failures']}, errors={stage_c['errors']}")
     print(f"Output report: docs/content/robotics-r11/r11-r1/evidence/case-recompute.json")
     print(f"CASE_R11_R1_VERIFY: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1

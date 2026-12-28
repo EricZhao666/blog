@@ -184,3 +184,71 @@ PR #85 的首个提交 `bf9d6967acf16bbf5caa81beab718a7401ac689f` 触发的首�
 - `performance-accessibility`：**PASS 59/59**（52.4s，V2.2 320px 下 `scrollWidth <= clientWidth + 1` 通过，V1b 未用全局 `overflow-x:hidden` 掩盖断言同步通过）。
 
 **验收边界说明**：以上为本地定向复验证据，全量 **117 套正式测试**与 **Chromium / Firefox / WebKit 三引擎**的最终验收仍以本次修复提交（新 SHA）推送后 GitHub Actions CI 的实际运行结果为准；PR 描述将同步更新为最终提交 SHA 与对应 CI 实测结论。
+
+---
+
+## 10. 第二轮红队修复专项测试（20 项新增回归）与本地预检证据
+
+### 10.1 为什么新增测试放在独立文件并经 Stage C 挂载（保护既有断言 0 改动）
+
+第二轮修复遵守「不允许修改现有正式测试的断言来获得通过」的硬约束。由于首轮正式治理套件 `tests/test68_maintenance_governance.py` 的 P5/P6/P7 子进程门禁硬编码断言：
+
+- `test_alarm_persistence_r11_r1.py` 子进程必须输出 `Ran 35 tests`（P5）；
+- `test_case_r11.py` 子进程必须输出 `Ran 10 tests`（P6）；
+- `verify_recompute.py` 子进程必须退出码 `0` 且输出包含 `CASE_R11_R1_VERIFY: PASS` 与 `exact_json_recompute_match`（P7）；
+
+同时 `test68_maintenance_governance.py` 自身的 SHA-256 又被新测试钉住以防篡改，因此**绝不能向 35 项文件塞入第 36 个测试，也不能改 `test68` 放宽计数**。采用的结构是：
+
+1. 20 项新测试全部放在独立新文件 `docs/content/robotics-r11/case/test_r11_r1_redteam_round2.py`（`unittest` 标准套件）；
+2. 在 `verify_recompute.py` 新增 `run_redteam_round2_stage()`（第 114 行起）并以 `stageC_redteamRound2Regression` 键写入 `case-recompute.json`、并入主函数 `ok` 与退出码判定（要求新测试精确为 **20 个且 failures=0、errors=0、skipped=0**），同时用 SHA-256 钉住旧 35 项文件与 `test68` 文件；原有 `CASE_R11_R1_VERIFY: PASS` 与 `exact_json_recompute_match` 打印保持不变；
+3. 由于 `test68` P7 会在 117 套正式回归中子进程调用 `verify_recompute.py` 并要求退出码 0，这 20 项新测试由此**自动纳入 CI 的 117 套四分片正式回归**（在 `test68` 所属分片执行），无需改动 `scripts/run_tests.py` 的 117 套清单，也无需改动 `test68` 的任何一行。
+
+### 10.2 新增 20 项测试清单（精确类名与方法名，全部实跑通过）
+
+| # | 测试类与测试方法 | 覆盖要求与核心断言维度 |
+| ---: | --- | --- |
+| 1 | `TestMethodFusionEventIdRedTeamR2.test_repro_A_alarm1_must_have_valid_event_id_when_ts_ok_row_false` | Repro A 回归：`ts_ok_row=False` 行 `alarm=1` 必须 `event_id>0`，事件号严格递增，切事件无异常 |
+| 2 | `TestMethodFusionEventIdRedTeamR2.test_repro_B_released_event_id_cleared_and_never_reused_on_ts_row_not_ok` | Repro B 回归：`ts_ok_row=False` 行解除时 `cur_event_id` 清零，新事件获得严格递增新号（`1→2`），已解除号绝不复用 |
+| 3 | `TestMethodFusionEventIdRedTeamR2.test_independent_audit_fusion_event_id_parity_on_repros` | 独立审计器 `_fuse_family_stream` 在 Repro A/B 及随机序列上与生产融合 `alarm/event_id` 完全一致 |
+| 4 | `TestMethodFusionEventIdRedTeamR2.test_event_lifecycle_retrigger_recovery_and_nonmonotonic_property` | **属性测试**：60 组随机对抗序列 × 120 步（混合时间戳回退/重复/NaN/Inf、使能开关、高低分、随机单调接收时钟），验证 `alarm=1 ⇔ event_id>0`、新事件号严格递增、切分器零异常、`retrigger` 与恢复重新报警生命周期；非单调时间戳行不增 `dur_s` |
+| 5 | `TestMethodFusionEventIdRedTeamR2.test_family_isolation_no_shared_accumulators_or_fusion` | 多通道融合边界：热残差与流量残差交替越限（各自 <3s）不累积；两通道各自满 3s 但时间区间不重叠不按单通道持续累加；跨方法族无共享累计器与错误融合 |
+| 6 | `TestTimestampAnomalyInvalidationP12.test_p12_01_duplicate_timestamps_20_consecutive_frames` | 指定场景 1：**重复时间戳连续 20 帧**（含未超时预算内保持、单调时钟超预算后 `data_invalid_timeout`、恢复后无继承重捕），同时断言 `alarm`、`event_id`（融合层）、`dur_s`、`release_reason` |
+| 7 | `TestTimestampAnomalyInvalidationP12.test_p12_02_clock_rollback_continuous_occurrence` | 指定场景 2：**时钟回退连续发生**（连续回退跨超预算点），同时断言 `alarm/event_id/dur_s/release_reason` |
+| 8 | `TestTimestampAnomalyInvalidationP12.test_p12_03_timestamp_nan_inf_never_progress` | 指定场景 3：**时间戳 `NaN` / `Inf` / `-Inf` / `None`** 不增加 `dur_s`、不回退 `last_t`、不污染后续锚点，同时断言 `alarm/event_id/dur_s/release_reason` |
+| 9 | `TestTimestampAnomalyInvalidationP12.test_p12_04_timestamp_frozen_enabled_false` | 指定场景 4：**时间戳冻结且 `enabled=False`**：未超时保持、`stale_s > 3.0s` 超时后以 `release_reason='regime_exit'`（非 `recovered`）回 `IDLE`，`dq='regime_inactive'`，同时断言四字段 |
+| 10 | `TestTimestampAnomalyInvalidationP12.test_p12_05_timestamp_frozen_below_release_score_never_reports_recovered` | 指定场景 5：**时间戳冻结且 `score` 低于释放阈值**：冻结期与超时后均**绝不输出 `recovered`**；超预算后以 `data_invalid_timeout` 保护解除（`dq='data_timeout', diag_valid=0`），同时断言四字段 |
+| 11 | `TestTimestampAnomalyInvalidationP12.test_p12_06_timestamp_frozen_data_invalid` | 指定场景 6：**时间戳冻结且 `data_ok=False`（`data_valid=False` / `score=None`）**：不增加持续时间，超预算后走 `data_invalid_timeout`，同时断言四字段 |
+| 12 | `TestTimestampAnomalyInvalidationP12.test_p12_07_local_monotonic_clock_timeout_frame_count_independence_and_default_clock` | 指定场景 7：**本地单调时钟超时**：证明帧数多但单调时钟间隔短时不超时、帧数少但单调时钟间隔长时超时（帧数无关性），并验证 `rx_now_s=None` 时默认 `time.monotonic()` 时钟路径正常工作 |
+| 13 | `TestTimestampAnomalyInvalidationP12.test_p12_08_recovery_after_valid_timestamps_clean_state_no_inherited_duration` | 指定场景 8（兼覆盖恢复要求）：**恢复有效时间戳后的状态恢复**：从 `dur_s=0` 重新积累满 3.0s 才再确认，不继承失效前持续时间，并验证 `retrigger` 与 `recovered` 正常释放 |
+| 14 | `TestMissingAndHysteresisBoundaryMatrix.test_missing_samples_in_all_five_states` | 红队边界矩阵：缺失样本发生在 `IDLE`、`PENDING`、`ACTIVE`、`RECOVERING`、`HOLD_INVALID` 五个状态下的状态转换，含连续缺失、间歇缺失与恰好 `3.0s` 保持预算边界（缺失不是有效越限证据） |
+| 15 | `TestMissingAndHysteresisBoundaryMatrix.test_hold_invalid_recovery_duration_anchor_does_not_inherit_pre_missing_dur` | `HOLD_INVALID` 恢复采样后不错误继承缺失前持续时间（`onset_t` 锚点规则） |
+| 16 | `TestMissingAndHysteresisBoundaryMatrix.test_exact_3s_and_exact_1p5x_expected_dt_boundaries` | 精确数值边界：`dur` 恰好 `3.0s` 确认、`dt` 恰好 `1.5 * expected_dt_s`（合法）与略大于（`+1e-6` 等超限）触发跳变中断；滞回恢复再越限符合规则 |
+| 17 | `TestNonUniformIntegrationP27.test_redteam_nonuniform_cases_exact_aligned_durations` | P2-7 非均匀采样专项：精确断言本报告与 `BEFORE_AFTER_DIFF_REPORT.md` 表列的非均匀算例积分时长（2.5s、1.0s、0.5s 等）及 `span_s` 不变性 |
+| 18 | `TestNonUniformIntegrationP27.test_nonuniform_integration_property_and_event_reconciliation` | **属性测试**：随机非均匀网格与随机报警序列下，`sum(事件 duration_s)`、`normal_duration_s`、`fault_duration_s` 与逐点 `w_st` 掩码积分严格对账，超 `max_gap_s` 空洞不被积分成点亮时长 |
+| 19 | `TestIndependentAuditAndGovernanceR2.test_audit_channel_c1_timeout_parity_and_ast_independence` | 独立审计器 `_AuditChannelSM.update` 与生产 C1 超时一致性抽查 + **AST 静态检查**确认审计器未 import 仿真、生产状态机、自检或旧测试模块 |
+| 20 | `TestIndependentAuditAndGovernanceR2.test_frozen_legacy_tests_and_registry_zero_byte_change` | 治理保护：钉死旧 35 项测试文件、`test_case_r11.py`、`test68_maintenance_governance.py`、`scripts/run_tests.py` 的精确 SHA-256 与 `search-eval-r11.json` 哈希，任何篡改旧断言行为立即失败 |
+
+> 注：P1-2 共 8 个测试方法覆盖用户要求的 8 个显式时间戳场景 + 本地单调时钟超时共 9 类测试条目（其中「恢复有效时间戳后的状态恢复」在 `test_p12_08` 中作为完整链路断言，并在 `test_p12_01/02/05/06/07` 中交叉复验；指定「9 类新测试」中的「所有情况均检查 `alarm`、`event_id`、`dur_s`、`release_reason`」由通道级四字段 + 融合/重触发链路 `event_id` 断言共同覆盖）。
+
+### 10.3 本地实跑结果与证据日志（全部 UTF-8 无 BOM、LF）
+
+| 测试 / 门禁项 | 实测命令对象 | 实测结果 | 耗时 | 证据文件（相对 `docs/content/robotics-r11/r11-r1/`） |
+| --- | --- | --- | --- | --- |
+| 第二轮新增红队专项 20 项 | `case/test_r11_r1_redteam_round2.py` | **Ran 20 tests，OK**（failures=0, errors=0, skipped=0），退出码 0 | `0.078s` | `evidence/round2-redteam-tests.txt` |
+| 首轮 35 项专项（文件 0 字节改动复跑） | `case/test_alarm_persistence_r11_r1.py` | **Ran 35 tests，OK**（35/35 PASS） | `40.230s` | `evidence/r11-r1-tests-round2-rerun.txt` |
+| 原案例 10 项（文件 0 字节改动复跑） | `case/test_case_r11.py` | **Ran 10 tests，OK**（10/10 PASS） | `26.281s` | `evidence/case-tests-round2-rerun.txt` |
+| 完整复算 + Stage A/B/C/H | `case/verify_recompute.py` | 退出码 `0`，打印 `CASE_R11_R1_VERIFY: PASS`；Stage A 18 项 True、Stage B `mismatches=0`、Stage C 3 项 PASS（`Ran 20 tests`）、Stage H 6 项 PASS | — | `evidence/verify-recompute-round2.txt` 与 `evidence/case-recompute.json` |
+| 机器可读前后实测对照与基线证明 | 临时脚本对比基线 `asm_old` 与当前模块 | Repro A/B、9 类 P1-2 场景逐帧对照、P2-7 四算例、实验产物 0 字节差异、受保护 SHA、16 归档 SHA、种子/阈值一致 | — | `evidence/round2-fix-verification.json` |
+| 正式治理套件 `test68` | `python tests/test68_maintenance_governance.py` | **共 188 项，PASS 188，FAIL 0**（退出码 0；P5/P6/P7 子进程内全部通过） | 数分钟（含 3 个子进程套件） | `evidence/test68-governance-round2.txt` |
+| 内容审计 | `python scripts/content_audit.py --ci` | **`SUMMARY: PASS (areas=10 blockers=0 warnings=157 manualReviews=4)`**（`warnings=157` 与基线一致，`firstScreenJs=607397/640000`） | — | 本地运行输出（见本节说明） |
+| 构建一致性 | `python scripts/build_content.py --check` | **PASS** | — | 本地运行输出 |
+| 正文元数据与窄屏三套件（官方运行器 `run_tests.py`） | `python scripts/run_tests.py --only test18 static-posts-seo performance-accessibility --skip-syntax --workers 1` | **`PASS 3 / FAIL 0 / SKIP 0 / BLOCKED 0`**：`test18` **18/18 PASS**（`readingMinutes=31` 一致）、`static-posts-seo` **60/60 PASS**（390px `S5.2` 无横向溢出）、`performance-accessibility` **59/59 PASS**（320px `V2.2` 通过） | 三套件分别约 0.2s / 192s / 54s | 机器可读结果另存于运行报告（不入库覆盖历史证据） |
+
+### 10.4 正式 `test68` 治理门禁与远程 CI 核验口径
+
+- 本地 `tests/test68_maintenance_governance.py` 全量实跑日志已保存为 `r11-r1/evidence/test68-governance-round2.txt`：**实测 `共 188 项，PASS 188，FAIL 0`（退出码 0）**。其中 P1（报告齐全且无本机路径）、P2（历史归档/测试/注册表 0 改动）、P3（切分/冻结阈值一致）、P4（S6/S10 不确定归因与独立审计一致）全部 PASS；P5 子进程实测 `Ran 10 tests in 26.300s OK`；P6 子进程实测 `Ran 35 tests in 40.488s OK`；P7 子进程实跑 `verify_recompute.py` 捕获 `Ran 20 tests, failures=0, errors=0` 与 `CASE_R11_R1_VERIFY: PASS`。
+- **正式 117 套与跨浏览器 CI 验收口径**：不在报告内自引用包含报告自身的提交 SHA。正式验收以 PR #85 最终 head 提交上的 GitHub Actions 实际 Checks 为准：
+  - `tests.yml`：`test shard 0..3`（`30+29+28+30=117` 套正式测试）与汇总 job `node-22 / python-3.12`，在 **push 到 `fix/r11-alarm-persistence`** 与 **pull_request（#85）两侧**均需 `success`；
+  - `cross-browser.yml`：`cross-browser (chromium)`、`cross-browser (firefox)`、`cross-browser (webkit)` 在 **push 非 main 分支**与 **pull_request** 两侧均需 `success`；
+  - `content-gate.yml`：`content / python-3.12` 需 `success`（含内容审计 `blockers=0`、SW 与资源预算、冻结基线等门禁）。
+- 上述远程 CI 的具体 run ID、job 结论与最终 40 位 head SHA 统一在 PR #85 描述与本阶段交付总结中同步更新，确保报告数据与正式 CI 证据一致且不产生自引用哈希悖论。

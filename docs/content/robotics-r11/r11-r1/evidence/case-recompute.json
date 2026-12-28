@@ -176,5 +176,17 @@
       "docs/content/robotics-r11/evidence/search-eval-r11-r11.json"
     ],
     "mismatches": []
+  },
+  "stageC_redteamRound2Regression": {
+    "ok": true,
+    "testsRun": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "checks": {
+      "round2_suite_exact_20_tests_present_and_passing": true,
+      "original_r11_r1_35_test_file_sha_untouched": true,
+      "test68_governance_sha_untouched": true
+    }
   }
 }

@@ -1,0 +1,35 @@
+=== Stage A: Deterministic Rerun (Content-R11-R1) ===
+  [PASS] exact_json_recompute_match
+  [PASS] schema_v3_r11_r1
+  [PASS] exact_preserved_train_seeds
+  [PASS] exact_preserved_calibration_seeds
+  [PASS] exact_preserved_five_test_seeds
+  [PASS] disjoint_train_calib_test_splits
+  [PASS] persist_duration_3s_and_margin_1_06_unchanged
+  [PASS] synthetic_label_explicit
+  [PASS] viscosity_kinematic_dynamic_distinguished
+  [PASS] scenarios_count_11_including_mismatch_and_overheat
+  [PASS] every_scenario_evaluated_on_all_5_test_seeds
+  [PASS] sampling_rates_3_from_same_latent
+  [PASS] s1_s2_s3_m4_zero_false_alarm_events
+  [PASS] s9_5seed_mean_std_worst_and_event_frequency_complete
+  [PASS] s6_and_s10_honest_ambiguous_thermal_attribution
+  [PASS] s8_honest_counterexample_none_delay
+  [PASS] svg_figures_and_pointwise_gz_present
+  [PASS] r11_r_frozen_evidence_path_not_overwritten
+=== Stage B: Independent Pointwise & State Machine Audit ===
+  [PASS] rows=33000 per_seed=220 agg=44 events_csv=152 mismatches=0
+=== Stage H: Historical Frozen Evidence & Legacy Test Integrity ===
+  [PASS] archive_manifest_present
+  [PASS] all_16_archived_files_sha256_match_manifest
+  [PASS] online_frozen_r11_r_reports_baselines_evidence_unchanged
+  [PASS] search_eval_r11_frozen_json_unchanged
+  [PASS] original_test_case_r11_py_0_byte_change
+  [PASS] run_tests_registry_0_byte_change_117_suites
+=== Stage C: Red-Team Round-2 Regression Suite ===
+  [PASS] round2_suite_exact_20_tests_present_and_passing
+  [PASS] original_r11_r1_35_test_file_sha_untouched
+  [PASS] test68_governance_sha_untouched
+  Ran 20 tests, failures=0, errors=0
+Output report: docs/content/robotics-r11/r11-r1/evidence/case-recompute.json
+CASE_R11_R1_VERIFY: PASS

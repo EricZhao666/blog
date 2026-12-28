@@ -10,6 +10,7 @@ Layer 3: m4_attribution_step — deterministic rule attribution with explicit un
 Metrics: slice_events + compute_engineering_metrics (event-based, real timestamp durations).
 """
 import math
+import time
 
 ST_IDLE = 0
 ST_PENDING = 1
@@ -85,6 +86,38 @@ def compute_step_weights(timestamps: list, expected_dt_s: float, max_gap_s: floa
     return w
 
 
+def compute_state_interval_weights(timestamps: list, expected_dt_s: float, max_gap_s: float) -> list:
+    """State-coverage interval weights aligned with state AFTER step at t[i]: interval [t[i], t[i+1]).
+
+    - next delta d_next = t[i+1] - t[i] in (0, max_gap_s] -> w = d_next;
+    - excessive next gap (> max_gap_s) -> w = min(expected_dt_s, max_gap_s) (do not integrate unknown gap void);
+    - non-increasing next timestamp or non-finite timestamp -> w = 0.0; last row -> expected_dt_s.
+    On a uniform grid with 0 < expected_dt_s <= max_gap_s this equals compute_step_weights elementwise.
+    """
+    n = len(timestamps)
+    w = [0.0] * n
+    edt = float(expected_dt_s)
+    mg = float(max_gap_s)
+    for i in range(n):
+        ti = timestamps[i]
+        if ti is None or not isinstance(ti, (int, float)) or not math.isfinite(ti):
+            continue
+        if i == n - 1:
+            w[i] = edt
+            continue
+        tn = timestamps[i + 1]
+        if tn is None or not isinstance(tn, (int, float)) or not math.isfinite(tn):
+            continue
+        dn = float(tn) - float(ti)
+        if dn <= 0.0:
+            w[i] = 0.0
+        elif dn <= mg + EPS:
+            w[i] = dn
+        else:
+            w[i] = min(edt, mg)
+    return w
+
+
 class ChannelStateMachine:
     """Independent single-channel 5-state persistence machine (zero shared accumulators)."""
 
@@ -96,6 +129,7 @@ class ChannelStateMachine:
         expected_dt_s: float = 1.0,
         calib_margin_factor: float = CALIB_MARGIN_FACTOR,
         max_gap_factor: float = MAX_GAP_FACTOR,
+        data_timeout_s: float = None,
     ):
         if mode not in MODES:
             raise ValueError(f"Unsupported mode: {mode}")
@@ -109,15 +143,40 @@ class ChannelStateMachine:
         self.recovery_s = float(expected_dt_s)
         self.max_hold_s = float(persist_s)
         self.max_gap_s = float(max_gap_factor * expected_dt_s)
+        self.data_timeout_s = float(persist_s) if data_timeout_s is None else float(data_timeout_s)
 
         # Per-channel internal state variables (never shared with any other channel)
         self.state = ST_IDLE
         self.onset_t = None
         self.recov_start_t = None
-        self.last_t = None          # high-water accepted timestamp
+        self.last_t = None          # high-water accepted timestamp (device sampling clock)
         self.last_valid_t = None    # last valid data observation timestamp
+        self.last_rx_now = None     # local monotonic receive clock high-water (seconds)
+        self.last_fresh_rx = None   # local monotonic receive time of last fresh valid data
 
-    def step(self, t_raw, enabled: bool, data_valid: bool, score) -> dict:
+    def _resolve_rx_now(self, rx_now_s) -> float:
+        """Resolve local monotonic receive clock: finite explicit injection preferred, else time.monotonic().
+
+        Clamped to be non-decreasing across calls so a backward caller-supplied rx clock never fabricates timeouts.
+        """
+        rx_f = None
+        if rx_now_s is not None and not isinstance(rx_now_s, bool):
+            try:
+                cand = float(rx_now_s)
+                if math.isfinite(cand):
+                    rx_f = cand
+            except (TypeError, ValueError):
+                rx_f = None
+        if rx_f is None:
+            rx_f = time.monotonic()
+        if self.last_rx_now is not None and rx_f < self.last_rx_now:
+            rx_f = self.last_rx_now
+        self.last_rx_now = rx_f
+        if self.last_fresh_rx is None:
+            self.last_fresh_rx = rx_f
+        return rx_f
+
+    def step(self, t_raw, enabled: bool, data_valid: bool, score, rx_now_s=None) -> dict:
         data_ok = False
         if data_valid and score is not None:
             try:
@@ -131,15 +190,38 @@ class ChannelStateMachine:
         enabled_b = bool(enabled)
         v = bool(enabled_b and data_ok)
 
+        # Local monotonic receive clock advances on every call regardless of device timestamp validity
+        rx_now = self._resolve_rx_now(rx_now_s)
+
         ts_ok = False
         if t_raw is not None and isinstance(t_raw, (int, float)) and math.isfinite(t_raw):
             t_f = float(t_raw)
             ts_ok = (self.last_t is None or t_f > self.last_t)
 
-        # C1: invalid timestamp (duplicate, rollback, non-finite) -> zero time progress, keep state
+        # C1: invalid timestamp (duplicate, rollback, non-finite) -> zero physical duration progress
         if not ts_ok:
             self.onset_t = None
             self.recov_start_t = None
+            stale_s = max(0.0, rx_now - (self.last_fresh_rx if self.last_fresh_rx is not None else rx_now))
+            timed_out = stale_s > self.data_timeout_s + EPS
+            prev_state = self.state
+            R = ""
+            if timed_out and not enabled_b:
+                # Regime exit is never permanently masked by timestamp anomalies (local monotonic timeout);
+                # release reason is regime_exit, never recovered; diagnostic validity flagged false.
+                self.state = ST_IDLE
+                self.last_valid_t = None
+                dq = "regime_inactive"
+                R = "regime_exit" if prev_state in LATCHED_STATES else ""
+            elif timed_out:
+                # Independent data-invalid timeout protection (local monotonic clock, not frame count):
+                # clears untrusted latch, never claims device recovered (diag_valid=0, data_quality=data_timeout).
+                self.state = ST_IDLE
+                self.last_valid_t = None
+                dq = "data_timeout"
+                R = "data_invalid_timeout" if prev_state != ST_IDLE else ""
+            else:
+                dq = "ts_invalid"
             alarm = int(self.state in LATCHED_STATES)
             return {
                 "state": self.state,
@@ -153,8 +235,13 @@ class ChannelStateMachine:
                 "recov_s": 0.0,
                 "hold_s": 0.0,
                 "retrigger": 0,
-                "release_reason": "",
+                "release_reason": R,
+                "data_quality": dq,
+                "diag_valid": int(dq == "ok"),
             }
+
+        if v:
+            self.last_fresh_rx = rx_now
 
         t = float(t_raw)
         last_prev = self.last_t
@@ -238,6 +325,14 @@ class ChannelStateMachine:
         alarm = int(self.state in LATCHED_STATES)
         dur_s = (round(t - self.onset_t, 6) + 0.0) if (ex and self.onset_t is not None) else 0.0
         recov_s = (round(t - self.recov_start_t, 6) + 0.0) if (self.state == ST_RECOVERING and bel and self.recov_start_t is not None) else 0.0
+        if not enabled_b:
+            dq = "regime_inactive"
+        elif gap_jump:
+            dq = "time_gap_jump"
+        elif not v:
+            dq = "missing_data"
+        else:
+            dq = "ok"
         return {
             "state": self.state,
             "alarm": alarm,
@@ -251,6 +346,8 @@ class ChannelStateMachine:
             "hold_s": hold_out,
             "retrigger": rt,
             "release_reason": R,
+            "data_quality": dq,
+            "diag_valid": int(dq == "ok"),
         }
 
 
@@ -263,9 +360,14 @@ def run_channel_state_machine(
     mode: str = "gt",
     persist_s: float = 3.0,
     expected_dt_s: float = 1.0,
+    rx_now_seq: list = None,
 ) -> list:
     sm = ChannelStateMachine(enter_th, mode=mode, persist_s=persist_s, expected_dt_s=expected_dt_s)
-    return [sm.step(timestamps[i], enabled_seq[i], data_valid_seq[i], scores[i]) for i in range(len(timestamps))]
+    use_rx = rx_now_seq is not None and len(rx_now_seq) == len(timestamps)
+    return [
+        sm.step(timestamps[i], enabled_seq[i], data_valid_seq[i], scores[i], rx_now_seq[i] if use_rx else None)
+        for i in range(len(timestamps))
+    ]
 
 
 def m4_attribution_step(alarm: int, ch_states: list, last_ev_attr: str) -> tuple:
@@ -341,18 +443,16 @@ class MethodFusion:
             retrig_total += s["retrigger"]
             self.prev_states[c] = s["state"]
 
-        if ts_ok_row:
-            alarm = int(ch_alarm_mask != 0)
-            if alarm and self.cur_event_id == 0:
-                self.next_event_id += 1
-                self.cur_event_id = self.next_event_id
-            elif not alarm:
-                self.cur_event_id = 0
-            event_id = self.cur_event_id if alarm else 0
-        else:
-            # Non-monotonic row timestamps: channels also hold state; no new event id allocated
-            alarm = int(ch_alarm_mask != 0)
-            event_id = self.cur_event_id if alarm else 0
+        # Event ID invariants are decoupled from ts_ok_row:
+        # alarm=1 always carries a positive event_id; every new event gets a strictly increasing, never-reused id;
+        # released events clear cur_event_id immediately even on non-monotonic timestamp rows.
+        alarm = int(ch_alarm_mask != 0)
+        if not alarm:
+            self.cur_event_id = 0
+        elif self.cur_event_id == 0:
+            self.next_event_id += 1
+            self.cur_event_id = self.next_event_id
+        event_id = self.cur_event_id if alarm else 0
 
         if not alarm:
             fusion_mode = 0
@@ -514,6 +614,9 @@ def compute_engineering_metrics(
         raise ValueError("All input sequences must share the same length as timestamps")
     max_gap_s = MAX_GAP_FACTOR * expected_dt_s
     w = compute_step_weights(timestamps, expected_dt_s, max_gap_s)
+    # State-coverage weights align with the state updated at t[i] (interval [t[i], t[i+1]));
+    # w (observed-interval weights) remains the physical observation duration denominator.
+    w_st = compute_state_interval_weights(timestamps, expected_dt_s, max_gap_s)
 
     if event_id_seq is None:
         event_id_seq = [0] * n
@@ -540,7 +643,7 @@ def compute_engineering_metrics(
 
     events = slice_events(
         timestamps, confirmed_seq, event_id_seq, fusion_modes, ch_alarm_masks,
-        rel_strs, retrigger_seq, w, fault_active, attr_seq=attr_seq,
+        rel_strs, retrigger_seq, w_st, fault_active, attr_seq=attr_seq,
     )
 
     normal_idx = [i for i in range(n) if not fault_active[i]]
@@ -548,12 +651,14 @@ def compute_engineering_metrics(
     normal_dur = round(sum(w[i] for i in normal_idx), 3) + 0.0
     fault_dur = round(sum(w[i] for i in fault_idx), 3) + 0.0
     obs_dur = round(sum(w), 3) + 0.0
+    normal_st_dur = sum(w_st[i] for i in normal_idx)
+    fault_st_dur = sum(w_st[i] for i in fault_idx)
 
     # Point-wise FAR (sample ratio, auxiliary) + time-weighted FAR + valid-observation FAR
     fa_pts = sum(1 for i in normal_idx if confirmed_seq[i])
     point_far_pct = round((fa_pts / len(normal_idx) * 100.0) if normal_idx else 0.0, 2)
-    fa_dur_w = sum(w[i] for i in normal_idx if confirmed_seq[i])
-    point_far_tw_pct = round((fa_dur_w / normal_dur * 100.0) if normal_dur > 0 else 0.0, 2)
+    fa_dur_w = sum(w_st[i] for i in normal_idx if confirmed_seq[i])
+    point_far_tw_pct = round((fa_dur_w / normal_st_dur * 100.0) if normal_st_dur > 0 else 0.0, 2)
     normal_valid_idx = [i for i in normal_idx if valid_eval_seq[i]]
     point_far_valid_pct = (
         round(sum(1 for i in normal_valid_idx if confirmed_seq[i]) / len(normal_valid_idx) * 100.0, 2)
@@ -568,7 +673,7 @@ def compute_engineering_metrics(
     straddle_events = sum(1 for ev in events if ev["crosses_fault_boundary"])
 
     fa_dur_s = round(fa_dur_w, 3) + 0.0
-    fa_dur_ratio_pct = round((fa_dur_w / normal_dur * 100.0) if normal_dur > 0 else 0.0, 2)
+    fa_dur_ratio_pct = round((fa_dur_w / normal_st_dur * 100.0) if normal_st_dur > 0 else 0.0, 2)
     fa_total_span = round(sum(ev["span_s"] for ev in fa_events), 3) + 0.0
     fa_mean_span = round(fa_total_span / n_fa, 3) + 0.0 if n_fa > 0 else None
 
@@ -651,7 +756,7 @@ def compute_engineering_metrics(
     if fault_idx:
         missed_pts = sum(1 for i in fault_idx if not confirmed_seq[i])
         point_mdr_pct = round(missed_pts / len(fault_idx) * 100.0, 2)
-        point_mdr_tw_pct = round((sum(w[i] for i in fault_idx if not confirmed_seq[i]) / fault_dur * 100.0) if fault_dur > 0 else 0.0, 2)
+        point_mdr_tw_pct = round((sum(w_st[i] for i in fault_idx if not confirmed_seq[i]) / fault_st_dur * 100.0) if fault_st_dur > 0 else 0.0, 2)
         fault_valid_idx = [i for i in fault_idx if valid_eval_seq[i]]
         point_mdr_valid_pct = (
             round(sum(1 for i in fault_valid_idx if not confirmed_seq[i]) / len(fault_valid_idx) * 100.0, 2)
