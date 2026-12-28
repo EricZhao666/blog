@@ -7,8 +7,13 @@ Stage B: Independent pointwise & state-machine recomputation via standalone
          `independent_metrics_audit.py` (which NEVER imports simulation or state machine code).
 Stage H: Frozen R11-R historical evidence, archive hashes, original test_case_r11.py (0-byte
          change) and run_tests.py registry integrity verification.
+Stage W: R11-R2 independent watchdog & complete data-outage protection suite (test_r11_r2_watchdog,
+         expected 98 tests, zero failures/errors/skips). Stage W result is written separately to
+         docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json so the legacy
+         R11-R1 evidence JSON stays byte-identical.
 
-Output JSON is written ONLY to docs/content/robotics-r11/r11-r1/evidence/case-recompute.json.
+Output JSON is written to docs/content/robotics-r11/r11-r1/evidence/case-recompute.json (legacy
+bytes preserved) and docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json.
 Historical docs/content/robotics-r11/evidence/case-recompute.json is NEVER overwritten.
 """
 import hashlib
@@ -23,7 +28,9 @@ CASE_DIR = Path(__file__).resolve().parent
 ROOT = CASE_DIR.parents[3]
 R11_DIR = CASE_DIR.parent
 R11_R1_DIR = R11_DIR / "r11-r1"
+R11_R2_DIR = R11_DIR / "r11-r2"
 EV_OUT_PATH = R11_R1_DIR / "evidence" / "case-recompute.json"
+R11R2_STAGE_W_OUT_PATH = R11_R2_DIR / "evidence" / "verify-recompute-r11r2.json"
 ARCHIVE_DIR = R11_R1_DIR / "history_r11_r"
 
 sys.path.insert(0, str(CASE_DIR))
@@ -147,6 +154,41 @@ def run_redteam_round2_stage() -> dict:
     }
 
 
+def run_watchdog_r11r2_stage() -> dict:
+    """Stage W (R11-R2): run the 98-test watchdog/data-outage suite and verify no skips."""
+    if "test_r11_r2_watchdog" in sys.modules:
+        mod = importlib.reload(sys.modules["test_r11_r2_watchdog"])
+    else:
+        import test_r11_r2_watchdog as mod
+    buf = io.StringIO()
+    suite = unittest.TestLoader().loadTestsFromModule(mod)
+    res = unittest.TextTestRunner(stream=buf, verbosity=2).run(suite)
+    expected = int(getattr(mod, "EXPECTED_R11R2_TESTS", -1))
+    checks = {
+        "r11r2_expected_98_tests_present_and_passing": (
+            expected == 98
+            and res.testsRun == expected
+            and res.wasSuccessful()
+            and len(res.failures) == 0
+            and len(res.errors) == 0
+        ),
+        "r11r2_zero_skipped": len(res.skipped) == 0,
+        "r11r2_watchdog_engine_module_present": (CASE_DIR / "alarm_watchdog_engine.py").is_file(),
+        "r11r2_fault_injection_evidence_present": (
+            R11_R2_DIR / "evidence" / "watchdog-fault-injection-r11r2.json"
+        ).is_file(),
+    }
+    return {
+        "ok": all(checks.values()),
+        "expectedTests": expected,
+        "testsRun": int(res.testsRun),
+        "failures": len(res.failures),
+        "errors": len(res.errors),
+        "skipped": len(res.skipped),
+        "checks": checks,
+    }
+
+
 def main() -> int:
     saved_path = CASE_DIR / "results_summary.json"
     saved = json.loads(saved_path.read_text(encoding="utf-8"))
@@ -241,10 +283,12 @@ def main() -> int:
     independent_audit = audit.audit_pointwise_evidence(CASE_DIR)
     history_check = check_frozen_history_integrity(ROOT)
     stage_c = run_redteam_round2_stage()
+    stage_w = run_watchdog_r11r2_stage()
 
-    ok = all(deterministic_checks.values()) and independent_audit["ok"] and history_check["ok"] and stage_c["ok"]
+    legacy_ok = all(deterministic_checks.values()) and independent_audit["ok"] and history_check["ok"] and stage_c["ok"]
+    ok = legacy_ok and stage_w["ok"]
     report = {
-        "ok": ok,
+        "ok": legacy_ok,
         "phase": "Content-R11-R1",
         "schemaVersion": 3,
         "stageA_deterministicRerun": {
@@ -257,6 +301,16 @@ def main() -> int:
     }
     EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     EV_OUT_PATH.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    R11R2_STAGE_W_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    stage_w_report = {
+        "phase": "Content-R11-R2",
+        "stageW_watchdogDataOutageSuite": stage_w,
+        "legacyR11R1Ok": bool(legacy_ok),
+        "allOk": bool(ok),
+    }
+    R11R2_STAGE_W_OUT_PATH.write_bytes(
+        (json.dumps(stage_w_report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    )
 
     print("=== Stage A: Deterministic Rerun (Content-R11-R1) ===")
     for k, v in deterministic_checks.items():
@@ -272,8 +326,17 @@ def main() -> int:
     for k, v in stage_c["checks"].items():
         print(f"  [{'PASS' if v else 'FAIL'}] {k}")
     print(f"  Ran {stage_c['testsRun']} tests, failures={stage_c['failures']}, errors={stage_c['errors']}")
+    print("=== Stage W: R11-R2 Independent Watchdog & Data-Outage Suite ===")
+    for k, v in stage_w["checks"].items():
+        print(f"  [{'PASS' if v else 'FAIL'}] {k}")
+    print(
+        f"  Ran {stage_w['testsRun']}/{stage_w['expectedTests']} tests, "
+        f"failures={stage_w['failures']}, errors={stage_w['errors']}, skipped={stage_w['skipped']}"
+    )
+    print(f"  [{'PASS' if stage_w['ok'] else 'FAIL'}] CASE_R11_R2_WATCHDOG_VERIFY: {'PASS' if stage_w['ok'] else 'FAIL'}")
     print(f"Output report: docs/content/robotics-r11/r11-r1/evidence/case-recompute.json")
-    print(f"CASE_R11_R1_VERIFY: {'PASS' if ok else 'FAIL'}")
+    print(f"R11-R2 Stage W report: docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json")
+    print(f"CASE_R11_R1_VERIFY: {'PASS' if legacy_ok else 'FAIL'}")
     return 0 if ok else 1
 
 

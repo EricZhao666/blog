@@ -1,0 +1,19 @@
+{
+  "phase": "Content-R11-R2",
+  "stageW_watchdogDataOutageSuite": {
+    "ok": true,
+    "expectedTests": 98,
+    "testsRun": 98,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "checks": {
+      "r11r2_expected_98_tests_present_and_passing": true,
+      "r11r2_zero_skipped": true,
+      "r11r2_watchdog_engine_module_present": true,
+      "r11r2_fault_injection_evidence_present": true
+    }
+  },
+  "legacyR11R1Ok": true,
+  "allOk": true
+}

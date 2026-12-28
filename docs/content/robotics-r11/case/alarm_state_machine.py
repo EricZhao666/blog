@@ -154,6 +154,11 @@ class ChannelStateMachine:
         self.last_rx_now = None     # local monotonic receive clock high-water (seconds)
         self.last_fresh_rx = None   # local monotonic receive time of last fresh valid data
 
+        # Content-R11-R2 pure-additive internal anchors (single-writer owned; no new external semantics)
+        self._last_enabled = True
+        self._last_obs_dq = "missing_data"
+        self._event_latch_rx = None
+
     def _resolve_rx_now(self, rx_now_s) -> float:
         """Resolve local monotonic receive clock: finite explicit injection preferred, else time.monotonic().
 
@@ -176,6 +181,24 @@ class ChannelStateMachine:
             self.last_fresh_rx = rx_f
         return rx_f
 
+    def _finalize_out(self, out: dict, rx_now: float, stale_s: float, prev_alarm: int) -> dict:
+        """Attach R11-R2 pure-additive observation keys and maintain latch/dq anchors."""
+        alarm_now = int(out["alarm"])
+        if alarm_now == 0:
+            self._event_latch_rx = None
+        elif prev_alarm == 0:
+            self._event_latch_rx = rx_now
+        self._last_obs_dq = out["data_quality"]
+        out["stale_s"] = round(max(0.0, stale_s), 6) + 0.0
+        out["event_elapsed_rx_s"] = (
+            round(rx_now - self._event_latch_rx, 6) + 0.0
+            if self._event_latch_rx is not None else 0.0
+        )
+        out["is_data_invalidation_release"] = (
+            1 if out["release_reason"] in ("data_invalid_timeout", "evidence_expired", "time_gap_reset") else 0
+        )
+        return out
+
     def step(self, t_raw, enabled: bool, data_valid: bool, score, rx_now_s=None) -> dict:
         data_ok = False
         if data_valid and score is not None:
@@ -189,6 +212,7 @@ class ChannelStateMachine:
             s_val = None
         enabled_b = bool(enabled)
         v = bool(enabled_b and data_ok)
+        self._last_enabled = enabled_b
 
         # Local monotonic receive clock advances on every call regardless of device timestamp validity
         rx_now = self._resolve_rx_now(rx_now_s)
@@ -198,34 +222,27 @@ class ChannelStateMachine:
             t_f = float(t_raw)
             ts_ok = (self.last_t is None or t_f > self.last_t)
 
-        # C1: invalid timestamp (duplicate, rollback, non-finite) -> zero physical duration progress
-        if not ts_ok:
+        # R11-R2 S3: staleness bookkeeping is computed BEFORE any ts_ok branch dispatch.
+        stale_s = max(0.0, rx_now - (self.last_fresh_rx if self.last_fresh_rx is not None else rx_now))
+        timed_out = stale_s > self.data_timeout_s + EPS
+        prev_alarm = int(self.state in LATCHED_STATES)
+
+        # S4a: invalid timestamp after local receive-clock timeout -> clear untrusted latch (identical to R11-R1 C1 timeout)
+        if timed_out and not ts_ok:
+            prev_state = self.state
+            self.state = ST_IDLE
             self.onset_t = None
             self.recov_start_t = None
-            stale_s = max(0.0, rx_now - (self.last_fresh_rx if self.last_fresh_rx is not None else rx_now))
-            timed_out = stale_s > self.data_timeout_s + EPS
-            prev_state = self.state
-            R = ""
-            if timed_out and not enabled_b:
-                # Regime exit is never permanently masked by timestamp anomalies (local monotonic timeout);
-                # release reason is regime_exit, never recovered; diagnostic validity flagged false.
-                self.state = ST_IDLE
-                self.last_valid_t = None
+            self.last_valid_t = None
+            if not enabled_b:
                 dq = "regime_inactive"
                 R = "regime_exit" if prev_state in LATCHED_STATES else ""
-            elif timed_out:
-                # Independent data-invalid timeout protection (local monotonic clock, not frame count):
-                # clears untrusted latch, never claims device recovered (diag_valid=0, data_quality=data_timeout).
-                self.state = ST_IDLE
-                self.last_valid_t = None
+            else:
                 dq = "data_timeout"
                 R = "data_invalid_timeout" if prev_state != ST_IDLE else ""
-            else:
-                dq = "ts_invalid"
-            alarm = int(self.state in LATCHED_STATES)
-            return {
+            out = {
                 "state": self.state,
-                "alarm": alarm,
+                "alarm": 0,
                 "enabled": int(enabled_b),
                 "ch_valid": int(data_ok),
                 "ts_ok": 0,
@@ -239,7 +256,75 @@ class ChannelStateMachine:
                 "data_quality": dq,
                 "diag_valid": int(dq == "ok"),
             }
+            return self._finalize_out(out, rx_now, stale_s, prev_alarm)
 
+        # S4b: fresh valid frame arriving after a receive-clock stale timeout (RT-WD-P1-2):
+        # terminate the old event atomically and treat this frame as second 0 of a clean new chain.
+        if timed_out and ts_ok and v:
+            prev_state = self.state
+            timeout_R = "data_invalid_timeout" if prev_state != ST_IDLE else ""
+            self.state = ST_IDLE
+            self.onset_t = None
+            self.recov_start_t = None
+            self.last_valid_t = None
+            t = float(t_raw)
+            last_prev = self.last_t
+            dt_prev = (t - last_prev) if last_prev is not None else self.expected_dt_s
+            gap_jump = bool(last_prev is not None and dt_prev > self.max_gap_s + EPS)
+            self.last_t = t
+            self.last_fresh_rx = rx_now
+            self.last_valid_t = t
+            ex = exceed_flag(s_val, self.enter_th, self.mode)
+            bel = below_release_flag(s_val, self.release_th, self.mode)
+            self.recov_start_t = t if (bel and not ex) else None
+            if ex:
+                self.onset_t = t
+                self.state = ST_PENDING
+            else:
+                self.onset_t = None
+                self.state = ST_IDLE
+            dq = "time_gap_jump" if gap_jump else "ok"
+            out = {
+                "state": self.state,
+                "alarm": 0,
+                "enabled": 1,
+                "ch_valid": int(data_ok),
+                "ts_ok": 1,
+                "exceed": int(ex),
+                "below_rel": int(bel and not ex),
+                "dur_s": 0.0,
+                "recov_s": 0.0,
+                "hold_s": 0.0,
+                "retrigger": 0,
+                "release_reason": timeout_R,
+                "data_quality": dq,
+                "diag_valid": int(dq == "ok"),
+            }
+            return self._finalize_out(out, rx_now, stale_s, prev_alarm)
+
+        # S5: non-timeout C1 invalid timestamp -> chain clear only, state latch preserved
+        if not ts_ok:
+            self.onset_t = None
+            self.recov_start_t = None
+            out = {
+                "state": self.state,
+                "alarm": int(self.state in LATCHED_STATES),
+                "enabled": int(enabled_b),
+                "ch_valid": int(data_ok),
+                "ts_ok": 0,
+                "exceed": 0,
+                "below_rel": 0,
+                "dur_s": 0.0,
+                "recov_s": 0.0,
+                "hold_s": 0.0,
+                "retrigger": 0,
+                "release_reason": "",
+                "data_quality": "ts_invalid",
+                "diag_valid": 0,
+            }
+            return self._finalize_out(out, rx_now, stale_s, prev_alarm)
+
+        # S6: ts_ok=True C2-C9 unchanged from R11-R1
         if v:
             self.last_fresh_rx = rx_now
 
@@ -333,7 +418,7 @@ class ChannelStateMachine:
             dq = "missing_data"
         else:
             dq = "ok"
-        return {
+        out = {
             "state": self.state,
             "alarm": alarm,
             "enabled": int(enabled_b),
@@ -349,6 +434,112 @@ class ChannelStateMachine:
             "data_quality": dq,
             "diag_valid": int(dq == "ok"),
         }
+        return self._finalize_out(out, rx_now, stale_s, prev_alarm)
+
+    def tick(self, rx_now_s=None) -> dict:
+        """Independent watchdog tick (R11-R2): pure time observation, never fabricates a data frame.
+
+        Non-timeout tick is strictly non-destructive (state/onset_t/recov_start_t/last_t/last_valid_t/
+        last_fresh_rx/_last_enabled unchanged). Timeout tick releases stale latches once via local monotonic
+        clock and never reports 'recovered'.
+        """
+        fresh_was_none = self.last_fresh_rx is None
+        rx_now = self._resolve_rx_now(rx_now_s)
+        if fresh_was_none:
+            # A watchdog tick is not a fresh data observation and must not seed last_fresh_rx.
+            self.last_fresh_rx = None
+            stale_s = 0.0
+        else:
+            stale_s = max(0.0, rx_now - self.last_fresh_rx)
+        timed_out = stale_s > self.data_timeout_s + EPS
+        enabled_b = bool(self._last_enabled)
+        prev_state = self.state
+        prev_alarm = int(prev_state in LATCHED_STATES)
+        R = ""
+        if timed_out:
+            self.state = ST_IDLE
+            self.onset_t = None
+            self.recov_start_t = None
+            self.last_valid_t = None
+            self._event_latch_rx = None
+            if not enabled_b:
+                dq = "regime_inactive"
+                R = "regime_exit" if prev_state in LATCHED_STATES else ""
+            else:
+                dq = "data_timeout"
+                R = "data_invalid_timeout" if prev_state != ST_IDLE else ""
+        else:
+            dq = "regime_inactive" if not enabled_b else self._last_obs_dq
+        out = {
+            "state": self.state,
+            "alarm": int(self.state in LATCHED_STATES),
+            "enabled": int(enabled_b),
+            "ch_valid": 0,
+            "ts_ok": 0,
+            "exceed": 0,
+            "below_rel": 0,
+            "dur_s": 0.0,
+            "recov_s": 0.0,
+            "hold_s": 0.0,
+            "retrigger": 0,
+            "release_reason": R,
+            "data_quality": dq,
+            "diag_valid": int(dq == "ok"),
+        }
+        return self._finalize_out(out, rx_now, stale_s, prev_alarm)
+
+    def set_enabled(self, enabled, rx_now_s=None) -> dict:
+        """Regime event interface (R11-R2): decoupled from data arrival; disable exits immediately."""
+        enabled_b = bool(enabled)
+        was_enabled = bool(self._last_enabled)
+        self._last_enabled = enabled_b
+        fresh_was_none = self.last_fresh_rx is None
+        rx_now = self._resolve_rx_now(rx_now_s)
+        if fresh_was_none:
+            # Regime events are not data observations and never seed last_fresh_rx.
+            self.last_fresh_rx = None
+            stale_s = 0.0
+        else:
+            stale_s = max(0.0, rx_now - self.last_fresh_rx)
+        prev_state = self.state
+        prev_alarm = int(prev_state in LATCHED_STATES)
+        R = ""
+        if not enabled_b:
+            self.state = ST_IDLE
+            self.onset_t = None
+            self.recov_start_t = None
+            self.last_valid_t = None
+            self._event_latch_rx = None
+            dq = "regime_inactive"
+            R = "regime_exit" if prev_state in LATCHED_STATES else ""
+        elif not was_enabled:
+            # Real False -> True enabling edge: never inherit old state/chain/event duration.
+            self.state = ST_IDLE
+            self.onset_t = None
+            self.recov_start_t = None
+            self.last_valid_t = None
+            self._event_latch_rx = None
+            dq = "regime_inactive"
+        else:
+            # Idempotent enabled=True heartbeat: preserve state/anchors/_last_obs_dq.
+            dq = "regime_inactive" if not enabled_b else self._last_obs_dq
+        out = {
+            "state": self.state,
+            "alarm": int(self.state in LATCHED_STATES),
+            "enabled": int(enabled_b),
+            "ch_valid": 0,
+            "ts_ok": 0,
+            "exceed": 0,
+            "below_rel": 0,
+            "dur_s": 0.0,
+            "recov_s": 0.0,
+            "hold_s": 0.0,
+            "retrigger": 0,
+            "release_reason": R,
+            "data_quality": dq,
+            "diag_valid": int(dq == "ok"),
+        }
+        return self._finalize_out(out, rx_now, stale_s, prev_alarm)
 
 
 def run_channel_state_machine(
@@ -412,6 +603,13 @@ class MethodFusion:
         self.last_ev_attr = "unknown_ambiguous"
 
     def step(self, t, ch_steps: list) -> dict:
+        return self._fuse_rows(ch_steps, t)
+
+    def tick(self, ch_steps: list) -> dict:
+        """Non-data row fusion (watchdog tick / regime event): no device timestamp, ts_ok_row=0."""
+        return self._fuse_rows(ch_steps, None)
+
+    def _fuse_rows(self, ch_steps: list, t) -> dict:
         ts_ok_row = all(s["ts_ok"] == 1 for s in ch_steps)
         enabled_mask = 0
         valid_mask = 0

@@ -164,7 +164,7 @@ class _MismatchCollector:
 class _AuditChannelSM:
     """Independent single-channel 5-state reference machine (written from spec table C1-C9)."""
 
-    def __init__(self, enter_th: float, mode: str, persist_s: float, expected_dt_s: float, margin: float, max_gap_factor: float):
+    def __init__(self, enter_th: float, mode: str, persist_s: float, expected_dt_s: float, margin: float, max_gap_factor: float, data_timeout_s=None):
         self.enter = float(enter_th)
         if mode == "lt":
             self.rel_th = float(enter_th) * margin
@@ -175,6 +175,7 @@ class _AuditChannelSM:
         self.edt = float(expected_dt_s)
         self.recov_target = float(expected_dt_s)
         self.hold_limit = float(persist_s)
+        self.timeout = float(persist_s) if data_timeout_s is None else float(data_timeout_s)
         self.max_gap = float(max_gap_factor * expected_dt_s)
 
         self.st = 0
@@ -185,6 +186,10 @@ class _AuditChannelSM:
         # 独立实现的本地单调接收时钟（不依赖设备采样时间戳）
         self.rx_hw = None
         self.rx_fresh = None
+        # R11-R2 独立状态锚点（仅标准库实现，不导入生产模块）
+        self._en_known = True
+        self._dq_known = "missing_data"
+        self._latch_rx0 = None
 
     def _rx_clock(self, rx_now_s):
         cand = None
@@ -218,6 +223,23 @@ class _AuditChannelSM:
             bel = s_val >= self.rel_th
         return ex, bel
 
+    def _finish(self, out, rx_now, stale, prev_alm):
+        """追加 R11-R2 观测键并维护锁存锚点/最近 dq（独立实现，不调用生产模块）。"""
+        if out["alarm"] == 0:
+            self._latch_rx0 = None
+        elif prev_alm == 0:
+            self._latch_rx0 = rx_now
+        self._dq_known = out["data_quality"]
+        out["stale_s"] = round(max(0.0, stale), 6) + 0.0
+        out["event_elapsed_rx_s"] = (
+            round(rx_now - self._latch_rx0, 6) + 0.0
+            if self._latch_rx0 is not None else 0.0
+        )
+        out["is_data_invalidation_release"] = (
+            1 if out["rel"] in ("data_invalid_timeout", "evidence_expired", "time_gap_reset") else 0
+        )
+        return out
+
     def update(self, t_raw, enabled, data_valid, score, rx_now_s=None):
         if data_valid and score is not None:
             try:
@@ -229,32 +251,33 @@ class _AuditChannelSM:
         else:
             sv = None
             ok = False
+        enabled_b = bool(enabled)
+        self._en_known = enabled_b
 
         rx_now = self._rx_clock(rx_now_s)
+        stale = max(0.0, rx_now - (self.rx_fresh if self.rx_fresh is not None else rx_now))
+        timed_out = stale > self.timeout + 1e-9
         ts_ok = t_raw is not None and isinstance(t_raw, (int, float)) and math.isfinite(t_raw) and (self.hw_last is None or float(t_raw) > self.hw_last)
-        if not ts_ok:
+        prev_alm = 1 if self.st in (2, 3, 4) else 0
+
+        # S4a: 本地单调时钟超时 + 时间戳无效 -> 清除不可信锁存
+        if timed_out and not ts_ok:
             self.onset = None
             self.rec_start = None
-            stale = rx_now - (self.rx_fresh if self.rx_fresh is not None else rx_now)
+            self.last_good_t = None
             prev_st = self.st
             rel = ""
-            if not enabled and stale > self.hold_limit + 1e-9:
-                # 时间戳异常但工况已退出且本地单调时钟超时：按工况退出解除，不伪报 recovered
+            if not enabled_b:
                 self.st = 0
-                self.last_good_t = None
                 rel = "regime_exit" if prev_st in (2, 3, 4) else ""
                 dq = "regime_inactive"
-            elif enabled and stale > self.hold_limit + 1e-9:
-                # 本地单调时钟数据失效超时保护：独立超时解除锁存，不标记为恢复正常
+            else:
                 self.st = 0
-                self.last_good_t = None
                 rel = "data_invalid_timeout" if prev_st != 0 else ""
                 dq = "data_timeout"
-            else:
-                dq = "ts_invalid"
-            return {
+            out = {
                 "state": self.st,
-                "enabled": 1 if enabled else 0,
+                "enabled": 1 if enabled_b else 0,
                 "ch_valid": 1 if ok else 0,
                 "ts_ok": 0,
                 "exceed": 0,
@@ -268,8 +291,69 @@ class _AuditChannelSM:
                 "data_quality": dq,
                 "diag_valid": 1 if dq == "ok" else 0,
             }
+            return self._finish(out, rx_now, stale, prev_alm)
 
-        if enabled and ok:
+        # S4b: 超时后到达的新鲜有效帧 -> 旧事件终止，本帧作为新链第 0 秒
+        if timed_out and ts_ok and enabled_b and ok:
+            prev_st = self.st
+            timeout_rel = "data_invalid_timeout" if prev_st != 0 else ""
+            self.st = 0
+            self.onset = None
+            self.rec_start = None
+            self.last_good_t = None
+            t = float(t_raw)
+            prev = self.hw_last
+            dt_step = (t - prev) if prev is not None else self.edt
+            jumped = prev is not None and dt_step > self.max_gap + 1e-9
+            self.hw_last = t
+            self.rx_fresh = rx_now
+            self.last_good_t = t
+            ex_f, bel_f = self._predicates(sv)
+            self.onset = t if ex_f else None
+            self.rec_start = t if (bel_f and not ex_f) else None
+            self.st = 1 if ex_f else 0
+            dq = "time_gap_jump" if jumped else "ok"
+            out = {
+                "state": self.st,
+                "enabled": 1,
+                "ch_valid": 1,
+                "ts_ok": 1,
+                "exceed": 1 if ex_f else 0,
+                "below_rel": 1 if (bel_f and not ex_f) else 0,
+                "alarm": 0,
+                "retrigger": 0,
+                "dur_s": 0.0,
+                "recov_s": 0.0,
+                "hold_s": 0.0,
+                "rel": timeout_rel,
+                "data_quality": dq,
+                "diag_valid": 1 if dq == "ok" else 0,
+            }
+            return self._finish(out, rx_now, stale, prev_alm)
+
+        # S5: 非超时的时间戳无效 -> 清链但保持状态锁存
+        if not ts_ok:
+            self.onset = None
+            self.rec_start = None
+            out = {
+                "state": self.st,
+                "enabled": 1 if enabled_b else 0,
+                "ch_valid": 1 if ok else 0,
+                "ts_ok": 0,
+                "exceed": 0,
+                "below_rel": 0,
+                "alarm": 1 if self.st in (2, 3, 4) else 0,
+                "retrigger": 0,
+                "dur_s": 0.0,
+                "recov_s": 0.0,
+                "hold_s": 0.0,
+                "rel": "",
+                "data_quality": "ts_invalid",
+                "diag_valid": 0,
+            }
+            return self._finish(out, rx_now, stale, prev_alm)
+
+        if enabled_b and ok:
             self.rx_fresh = rx_now
 
         t = float(t_raw)
@@ -285,7 +369,7 @@ class _AuditChannelSM:
         rt = 0
         hold_out = 0.0
 
-        if not enabled:
+        if not enabled_b:
             if self.st in (2, 3, 4):
                 R = "regime_exit"
             self.st = 0
@@ -353,7 +437,7 @@ class _AuditChannelSM:
 
         dur_out = round(t - self.onset, 6) if (ex and self.onset is not None) else 0.0
         rec_out = round(t - self.rec_start, 6) if (self.st == 3 and bel and self.rec_start is not None) else 0.0
-        if not enabled:
+        if not enabled_b:
             dq = "regime_inactive"
         elif jumped:
             dq = "time_gap_jump"
@@ -361,13 +445,13 @@ class _AuditChannelSM:
             dq = "missing_data"
         else:
             dq = "ok"
-        return {
+        out = {
             "state": self.st,
-            "enabled": 1 if enabled else 0,
+            "enabled": 1 if enabled_b else 0,
             "ch_valid": 1 if ok else 0,
             "ts_ok": 1,
-            "exceed": 1 if (ex and enabled and ok) else 0,
-            "below_rel": 1 if (bel and enabled and ok) else 0,
+            "exceed": 1 if (ex and enabled_b and ok) else 0,
+            "below_rel": 1 if (bel and enabled_b and ok) else 0,
             "alarm": 1 if self.st in (2, 3, 4) else 0,
             "retrigger": rt,
             "dur_s": dur_out,
@@ -377,6 +461,103 @@ class _AuditChannelSM:
             "data_quality": dq,
             "diag_valid": 1 if dq == "ok" else 0,
         }
+        return self._finish(out, rx_now, stale, prev_alm)
+
+    def tick(self, rx_now_s=None):
+        """独立 watchdog tick：非超时严格非破坏；超时仅凭本地单调时钟解除锁存，不报 recovered。"""
+        fresh_was_none = self.rx_fresh is None
+        rx_now = self._rx_clock(rx_now_s)
+        if fresh_was_none:
+            self.rx_fresh = None
+            stale = 0.0
+        else:
+            stale = max(0.0, rx_now - self.rx_fresh)
+        timed_out = stale > self.timeout + 1e-9
+        enabled_b = bool(self._en_known)
+        prev_st = self.st
+        prev_alm = 1 if prev_st in (2, 3, 4) else 0
+        rel = ""
+        if timed_out:
+            self.st = 0
+            self.onset = None
+            self.rec_start = None
+            self.last_good_t = None
+            self._latch_rx0 = None
+            if not enabled_b:
+                dq = "regime_inactive"
+                rel = "regime_exit" if prev_st in (2, 3, 4) else ""
+            else:
+                dq = "data_timeout"
+                rel = "data_invalid_timeout" if prev_st != 0 else ""
+        else:
+            dq = "regime_inactive" if not enabled_b else self._dq_known
+        out = {
+            "state": self.st,
+            "enabled": 1 if enabled_b else 0,
+            "ch_valid": 0,
+            "ts_ok": 0,
+            "exceed": 0,
+            "below_rel": 0,
+            "alarm": 1 if self.st in (2, 3, 4) else 0,
+            "retrigger": 0,
+            "dur_s": 0.0,
+            "recov_s": 0.0,
+            "hold_s": 0.0,
+            "rel": rel,
+            "data_quality": dq,
+            "diag_valid": 1 if dq == "ok" else 0,
+        }
+        return self._finish(out, rx_now, stale, prev_alm)
+
+    def set_enabled(self, enabled, rx_now_s=None):
+        """独立 regime 事件接口：与数据到达解耦，禁用立即退出并清链。"""
+        enabled_b = bool(enabled)
+        was_enabled = bool(self._en_known)
+        self._en_known = enabled_b
+        fresh_was_none = self.rx_fresh is None
+        rx_now = self._rx_clock(rx_now_s)
+        if fresh_was_none:
+            self.rx_fresh = None
+            stale = 0.0
+        else:
+            stale = max(0.0, rx_now - self.rx_fresh)
+        prev_st = self.st
+        prev_alm = 1 if prev_st in (2, 3, 4) else 0
+        rel = ""
+        if not enabled_b:
+            self.st = 0
+            self.onset = None
+            self.rec_start = None
+            self.last_good_t = None
+            self._latch_rx0 = None
+            dq = "regime_inactive"
+            rel = "regime_exit" if prev_st in (2, 3, 4) else ""
+        elif not was_enabled:
+            self.st = 0
+            self.onset = None
+            self.rec_start = None
+            self.last_good_t = None
+            self._latch_rx0 = None
+            dq = "regime_inactive"
+        else:
+            dq = "regime_inactive" if not enabled_b else self._dq_known
+        out = {
+            "state": self.st,
+            "enabled": 1 if enabled_b else 0,
+            "ch_valid": 0,
+            "ts_ok": 0,
+            "exceed": 0,
+            "below_rel": 0,
+            "alarm": 1 if self.st in (2, 3, 4) else 0,
+            "retrigger": 0,
+            "dur_s": 0.0,
+            "recov_s": 0.0,
+            "hold_s": 0.0,
+            "rel": rel,
+            "data_quality": dq,
+            "diag_valid": 1 if dq == "ok" else 0,
+        }
+        return self._finish(out, rx_now, stale, prev_alm)
 
 
 def _fuse_family_stream(names, ch_out_series, timestamps, expected_dt_s, do_attr):
@@ -474,6 +655,228 @@ def _fuse_family_stream(names, ch_out_series, timestamps, expected_dt_s, do_attr
             "ts_ok_row": 1 if ts_ok_row else 0,
         })
     return out
+
+
+def _fuse_nondata_tick(
+    prev_states,
+    last_ev_attr,
+    ch_ticks,
+    names,
+    attribution=False,
+    cur_event_id=0,
+    next_event_id=0,
+):
+    """独立实现的非数据行（watchdog tick / regime event）融合。
+
+    ts_ok_row 恒为 0：不刷新 last_active_valid_t，fusion_mode 只要锁存即为 1，
+    事件编号照常分配/清零（与 ts_ok_row 解耦），归因沿用上次有效标签。
+    返回融合字段并在附加键中点出更新后的 prev_states/事件编号状态。
+    """
+    prev = list(prev_states)
+    en_m = va_m = ex_m = ca_m = act_m = nc_m = 0
+    rel_items = []
+    retrig_tot = 0
+    states = [s["state"] for s in ch_ticks]
+    for c, s in enumerate(ch_ticks):
+        bit = 1 << c
+        if s["enabled"]:
+            en_m |= bit
+        if s["enabled"] and s["ch_valid"]:
+            va_m |= bit
+        if s["exceed"]:
+            ex_m |= bit
+        if s["alarm"]:
+            ca_m |= bit
+        if s["state"] == 2:
+            act_m |= bit
+        if s["state"] == 2 and prev[c] in (0, 1):
+            nc_m |= bit
+        if s["rel"]:
+            rel_items.append(f"{names[c]}:{s['rel']}")
+        retrig_tot += int(s.get("retrigger", 0))
+        prev[c] = s["state"]
+
+    alm = 1 if ca_m != 0 else 0
+    if not alm:
+        cur_eid = 0
+        nxt_eid = int(next_event_id)
+    elif int(cur_event_id) == 0:
+        nxt_eid = int(next_event_id) + 1
+        cur_eid = nxt_eid
+    else:
+        nxt_eid = int(next_event_id)
+        cur_eid = int(cur_event_id)
+    eid = cur_eid if alm else 0
+    fmode = 0 if not alm else 1
+
+    if attribution:
+        if not alm:
+            attr = "none"
+            last_attr = "unknown_ambiguous"
+        else:
+            c_act = states[0] == 2
+            f_act = states[1] == 2
+            t_act = states[2] == 2
+            if not (c_act or f_act or t_act):
+                attr = last_ev_attr
+            elif t_act and (c_act or f_act):
+                attr = "thermal_residual_ambiguous"
+            elif t_act:
+                attr = "thermal_residual_ambiguous"
+            elif c_act and not f_act:
+                attr = "filter_clogging"
+            elif f_act and not c_act:
+                attr = "flow_anomaly"
+            elif c_act and f_act:
+                attr = "hydraulic_compound_ambiguous"
+            else:
+                attr = "unknown_ambiguous"
+            last_attr = attr
+    else:
+        attr = "none"
+        last_attr = last_ev_attr
+
+    return {
+        "raw": 1 if ex_m != 0 else 0,
+        "alarm": alm,
+        "event_id": eid,
+        "fusion_mode": fmode,
+        "enabled_mask": en_m,
+        "valid_mask": va_m,
+        "exceed_mask": ex_m,
+        "ch_alarm_mask": ca_m,
+        "active_state_mask": act_m,
+        "new_confirm_mask": nc_m,
+        "rel": "|".join(rel_items),
+        "retrig": retrig_tot,
+        "attr": attr,
+        "ts_ok_row": 0,
+        "prev_states": prev,
+        "last_ev_attr": last_attr,
+        "cur_event_id": cur_eid,
+        "next_event_id": nxt_eid,
+    }
+
+
+def _fuse_data_row(
+    prev_states,
+    last_active_valid,
+    last_ev_attr,
+    cur_event_id,
+    next_event_id,
+    t,
+    ch_steps,
+    do_attr=False,
+    expected_dt_s=1.0,
+    names=None,
+):
+    """独立实现的单数据行融合（供 R11-R2 随机交错差分使用；不参与既有 33,000 行审计路径）。"""
+    prev = list(prev_states)
+    lav = list(last_active_valid)
+    names = list(names) if names is not None else [
+        s.get("name", f"c{c}") for c, s in enumerate(ch_steps)
+    ]
+    ts_ok_row = all(s["ts_ok"] == 1 for s in ch_steps)
+    en_m = va_m = ex_m = ca_m = act_m = nc_m = 0
+    rel_items = []
+    retrig_tot = 0
+    states = [s["state"] for s in ch_steps]
+    for c, s in enumerate(ch_steps):
+        bit = 1 << c
+        if s["enabled"]:
+            en_m |= bit
+        if s["enabled"] and s["ch_valid"]:
+            va_m |= bit
+        if s["exceed"]:
+            ex_m |= bit
+        if s["alarm"]:
+            ca_m |= bit
+        if s["state"] == 2:
+            act_m |= bit
+            if s["ts_ok"] == 1 and s["enabled"] and s["ch_valid"]:
+                lav[c] = float(t)
+        if s["state"] == 2 and prev[c] in (0, 1):
+            nc_m |= bit
+        if s["rel"]:
+            rel_items.append(f"{names[c]}:{s['rel']}")
+        retrig_tot += int(s.get("retrigger", 0))
+        prev[c] = s["state"]
+
+    alm = 1 if ca_m != 0 else 0
+    if not alm:
+        cur_eid = 0
+        nxt_eid = int(next_event_id)
+    elif int(cur_event_id) == 0:
+        nxt_eid = int(next_event_id) + 1
+        cur_eid = nxt_eid
+    else:
+        nxt_eid = int(next_event_id)
+        cur_eid = int(cur_event_id)
+    eid = cur_eid if alm else 0
+
+    if not alm:
+        fmode = 0
+    else:
+        rec_mask = 0
+        t_f = (
+            float(t)
+            if (ts_ok_row and isinstance(t, (int, float)) and math.isfinite(t))
+            else None
+        )
+        if t_f is not None:
+            for c in range(len(ch_steps)):
+                if lav[c] is not None and (t_f - lav[c]) <= float(expected_dt_s) + 1e-9:
+                    rec_mask |= (1 << c)
+        fmode = 2 if bin(rec_mask).count("1") >= 2 else 1
+
+    if do_attr:
+        if not alm:
+            attr = "none"
+            last_attr = "unknown_ambiguous"
+        else:
+            c_act = states[0] == 2
+            f_act = states[1] == 2
+            t_act = states[2] == 2
+            if not (c_act or f_act or t_act):
+                attr = last_ev_attr
+            elif t_act and (c_act or f_act):
+                attr = "thermal_residual_ambiguous"
+            elif t_act:
+                attr = "thermal_residual_ambiguous"
+            elif c_act and not f_act:
+                attr = "filter_clogging"
+            elif f_act and not c_act:
+                attr = "flow_anomaly"
+            elif c_act and f_act:
+                attr = "hydraulic_compound_ambiguous"
+            else:
+                attr = "unknown_ambiguous"
+            last_attr = attr
+    else:
+        attr = "none"
+        last_attr = last_ev_attr
+
+    return {
+        "raw": 1 if ex_m != 0 else 0,
+        "alarm": alm,
+        "event_id": eid,
+        "fusion_mode": fmode,
+        "enabled_mask": en_m,
+        "valid_mask": va_m,
+        "exceed_mask": ex_m,
+        "ch_alarm_mask": ca_m,
+        "active_state_mask": act_m,
+        "new_confirm_mask": nc_m,
+        "rel": "|".join(rel_items),
+        "retrig": retrig_tot,
+        "attr": attr,
+        "ts_ok_row": 1 if ts_ok_row else 0,
+        "prev_states": prev,
+        "last_active_valid": lav,
+        "last_ev_attr": last_attr,
+        "cur_event_id": cur_eid,
+        "next_event_id": nxt_eid,
+    }
 
 
 def _step_weights(ts, expected_dt_s, max_gap_s):
