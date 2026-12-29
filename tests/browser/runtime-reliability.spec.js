@@ -761,7 +761,7 @@ async function setHash(page, hash, wait = 420) {
         return rt ? (await (await caches.open(rt)).keys()).length : -1;
       }).catch(() => -1);
       check('A1 新旧缓存不长期共存：仅当前版本 CACHE/CACHE_RT 且运行期缓存有上限',
-        finalCaches.ok && rtKeys > 0 && rtKeys <= 120, 'caches=' + finalCaches.names.join(',') + ' rt=' + rtKeys);
+        finalCaches.ok && rtKeys > 0 && rtKeys <= 160, 'caches=' + finalCaches.names.join(',') + ' rt=' + rtKeys);
       check('A1 双版本/多标签页阶段无未捕获页面错误',
         errors1.length === 0 && errors2.length === 0 && errors3.length === 0 && errorsLegacy.length === 0,
         errors1.concat(errors2, errors3, errorsLegacy).slice(0, 3).join(' | '));

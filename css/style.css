@@ -9024,3 +9024,69 @@ mark.search-hit {
 .editor-preview-error { color: #e53e3e; }
 .code-project-body[hidden],
 .editor-settings[hidden] { display: none; }
+
+/* ============================================================
+   Math-Q1：全站数学公式渲染样式（浅色/深色主题 + 移动端横向滚动）
+   ============================================================ */
+.markdown-body .math-block {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem 0;
+  padding: 0.35rem 0.25rem;
+  text-align: center;
+  color: var(--color-text);
+}
+.markdown-body .math-block:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+.markdown-body .math-block .katex-display {
+  margin: 0.15em 0;
+  overflow-x: visible;
+  overflow-y: visible;
+}
+.markdown-body .math-block .katex-display > .katex {
+  white-space: nowrap;
+}
+.markdown-body .math-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  margin: 0 0.08em;
+  color: var(--color-text);
+}
+.markdown-body .math-inline .katex {
+  font-size: 1.04em;
+}
+.markdown-body .math-source {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+  padding: 0.08em 0.3em;
+  border-radius: var(--radius-xs);
+  overflow-wrap: anywhere;
+}
+.markdown-body .math-error {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-danger);
+  padding: 0.12em 0.4em;
+}
+.markdown-body math[display="block"] {
+  display: block;
+  margin: 0.3em auto;
+  font-size: 1.08em;
+}
+@media (max-width: 640px) {
+  .markdown-body .math-block {
+    padding: 0.4rem 0.15rem;
+    font-size: 0.94em;
+  }
+}

@@ -77,11 +77,11 @@
 </ul>
 <h2>2. 条件基线的数学模型</h2>
 <h3>2.1 参数回归基线</h3>
-<p>对每个健康特征 (f_j) 建立工况模型：</p>
+<p>对每个健康特征 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="f_j"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>j</mi></msub></mrow>f_j</math></span></span> 建立工况模型：</p>
 <pre><code class="language-text">f_j(t) = g_j(c(t)) + r_j(t)
 g_j(c) = beta_0 + beta_1 * speed + beta_2 * load + beta_3 * ambient
 </code></pre>
-<p>残差 (r_j(t)) 表示工况解释不了的部分。工程实现建议：</p>
+<p>残差 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="r_j(t)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow>r_j(t)</math></span></span> 表示工况解释不了的部分。工程实现建议：</p>
 <ul>
 <li>对特征与工况关系先做散点/分箱检查，确认线性和交互项假设是否合理；</li>
 <li>对明显非线性关系加入多项式、样条或分箱回归，但要限制外推；</li>
@@ -96,7 +96,7 @@ g_j(c) = beta_0 + beta_1 * speed + beta_2 * load + beta_3 * ambient
 <li>每个模式的样本量与覆盖范围要满足阈值标定需求。</li>
 </ul>
 <h3>2.3 外推与杠杆检查</h3>
-<p>线性回归在训练工况覆盖范围外外推可能产生离谱预测。可计算工况点的杠杆值 (h_t)：</p>
+<p>线性回归在训练工况覆盖范围外外推可能产生离谱预测。可计算工况点的杠杆值 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="h_t"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>h</mi><mi>t</mi></msub></mrow>h_t</math></span></span>：</p>
 <pre><code class="language-text">h_t = c_t^T (C^T C)^{-1} c_t
 </code></pre>
 <p>若 <code>h_t</code> 显著超出训练分布（或马氏距离超限），应降低该点健康评估置信度并标记为“基线未覆盖”，而不是盲目报故障或报健康。</p>

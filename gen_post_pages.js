@@ -200,6 +200,8 @@ function createRenderer() {
   if (typeof parseRaw !== 'function') throw new Error('vendor/marked.min.js 不可用');
 
   const ContentLinks = require('./js/content-links.js');
+  const MathMarkdown = require('./js/math-markdown.js');
+  const katex = require('katex');
   const { JSDOM } = require('jsdom');
   const createDOMPurify = require('dompurify');
   const purify = createDOMPurify(new JSDOM('').window);
@@ -212,7 +214,11 @@ function createRenderer() {
 
   return function render(md, resolveFn) {
     resolver = resolveFn || null;
-    const raw = parseRaw(escapeWikiLinkPipesInTables(md));
+    const pre = MathMarkdown.protectMath(escapeWikiLinkPipesInTables(md));
+    const raw = MathMarkdown.restoreMath(parseRaw(pre.text), pre.tokens, {
+      prerenderMathML: true,
+      katex: katex
+    });
     return purify.sanitize(raw, SANITIZE_CONFIG);
   };
 }

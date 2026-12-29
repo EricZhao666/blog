@@ -150,7 +150,7 @@ GROUPS = {
         'content-links', 'robot-learning-content', 'robot-motion-control-content',
         'robot-software-simulation-content', 'industrial-robotics-manufacturing-content',
         'wikilink-version-consistency',
-        'static-posts-check', 'maintenance-governance', 'governance-freeze-contracts',
+        'static-posts-check', 'math-markdown', 'maintenance-governance', 'governance-freeze-contracts',
     ],
     'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade', 'initial-load-performance', 'runtime-scalability'],
     'browser': [
@@ -161,7 +161,7 @@ GROUPS = {
         'oee-analysis', 'spc-analysis', 'kalman-filter', 'path-planning', 'motion-profile', 'agv-scheduling',
         'hand-eye-calibration', 'graph-experience', 'robot-learning-content',
         'robot-motion-control-content', 'robot-software-simulation-content',
-        'industrial-robotics-manufacturing-content', 'wikilink-version-consistency', 'static-posts-seo',
+        'industrial-robotics-manufacturing-content', 'wikilink-version-consistency', 'static-posts-seo', 'math-rendering',
     ],
     'lab': ['robot-math', 'robot-kinematics', 'pid-math', 'pid-control', 'oee-math', 'oee-analysis',
             'spc-math', 'spc-analysis', 'kalman-math', 'kalman-filter',
@@ -412,6 +412,10 @@ TESTS = [
      'desc': 'G3：全站质量修复独立回归（技术导航 R1–R9/引用容错/知识库 toggleFlag/图谱交互/app.js 竞态与防御）'},
     {'name': 'governance-freeze-contracts', 'file': 'tests/test70_governance_freeze_contracts.py', 'kind': 'python',
      'desc': 'Governance-Q1：L1–L4 冻结契约与 G1–G15 反向故障注入/合法演进专项验证'},
+    {'name': 'math-markdown', 'file': 'tests/test71_math_markdown.js', 'kind': 'jsdom',
+     'desc': 'Math-Q1：四种数学分隔符/CommonMark 转义保护/货币与代码防误渲染/XSS 与宏炸弹防护/全站 150 篇 850 条公式静态 MathML 完整性'},
+    {'name': 'math-rendering', 'file': 'tests/browser/math-rendering.spec.js', 'kind': 'browser',
+     'desc': 'Math-Q1：真实浏览器数学渲染（无公式 0 请求/SPA 与静态页一致/严格 CSP 0 违规/路由与快速切换/深浅主题/390px 横向滚动/编辑器预览/无 JS MathML/SW 离线与升级）'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')

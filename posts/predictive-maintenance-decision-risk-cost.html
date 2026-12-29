@@ -119,7 +119,7 @@
 <p>McCall（1965）、Cho 与 Parlar（1991）分别对随机失效设备与多部件系统的维护模型进行了综述性梳理；Alaswad 与 Xiang（2017）综述了随机退化系统的基于状态维护优化；de Jonge 与 Scarf（2020）对维护优化模型进行了更广泛的回顾。这些工作说明维护决策需要显式建模代价、时间与随机性，而不是只设定一个健康阈值。</p>
 <h2>3. 决策模型：代价、风险与约束</h2>
 <h3>3.1 期望代价最小化</h3>
-<p>在离散决策时刻，给定预测退化状态/剩余寿命分布 (p(T_fail | data))，可在“继续运行”“安排检查”“计划维护”“立即停机”之间选择使期望代价最小的动作：</p>
+<p>在离散决策时刻，给定预测退化状态/剩余寿命分布 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="p(T_fail | data)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mi>f</mi></msub><mi>a</mi><mi>i</mi><mi>l</mi><mi mathvariant="normal">∣</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi><mo stretchy="false">)</mo></mrow>p(T_fail | data)</math></span></span>，可在“继续运行”“安排检查”“计划维护”“立即停机”之间选择使期望代价最小的动作：</p>
 <pre><code class="language-text">Cost(action) = 维护成本 + 停机损失
              + P(失效 before action) * 失效后果
              + 检查/误报成本 * 误报概率

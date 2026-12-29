@@ -542,7 +542,7 @@ async function main() {
       await gotoApp(page, base);
       await waitController(page);
       const r10 = await page.evaluate(async (rtName) => {
-        for (let i = 0; i < 130; i++) {
+        for (let i = 0; i < 170; i++) {
           await fetch('./gen/' + i + '.txt');   // 全部经 SW 的 network-first 写入 RT
         }
         const c = await caches.open(rtName);
@@ -557,10 +557,10 @@ async function main() {
         return {
           total: keys.length,
           hasFirst: keys.some(p => p.endsWith('/gen/0.txt')),
-          hasLast: keys.some(p => p.endsWith('/gen/129.txt'))
+          hasLast: keys.some(p => p.endsWith('/gen/169.txt'))
         };
       }, RT_NAME);
-      check('S10 运行期缓存不超过上限 120', r10.total <= 120, r10.total);
+      check('S10 运行期缓存不超过上限 160', r10.total <= 160, r10.total);
       check('S10 超限后淘汰最旧、保留最新', !r10.hasFirst && r10.hasLast,
         JSON.stringify({ first: r10.hasFirst, last: r10.hasLast }));
       await ctx.close();

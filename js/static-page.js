@@ -80,3 +80,19 @@
     try { hljs.highlightElement(el); } catch (e) {}
   }
 })();
+(function () {
+  // Math-Q1：静态页按需渐进增强（仅含公式页面触发，无公式页面 0 额外请求）。
+  var root = document.getElementById('app') || document.body;
+  if (!root || !root.querySelector('[data-math-tex]')) return;
+  function run() {
+    if (window.MathRender && typeof window.MathRender.renderIn === 'function') {
+      window.MathRender.renderIn(root, { basePath: '../' });
+    }
+  }
+  if (window.MathRender) { run(); return; }
+  var s = document.createElement('script');
+  s.src = '../js/math-render.js';
+  s.async = true;
+  s.onload = run;
+  document.head.appendChild(s);
+})();
