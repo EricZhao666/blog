@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "id": "governance-q1-legacy-117-suites-baseline",
+  "sourceCommit": "8543c3417164104fb7c57bcd6c7679ae13d659a3",
+  "legacySuiteCount": 117,
+  "suitesDigest": "0e2b3ec025e9b6065e7b5358324a03913eaea896fbfbdd3de113b23796fb2b75",
+  "historicalAcceptedPins": {
+    "scripts/run_tests.py": {
+      "sha256": "f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42",
+      "recordedAtCommit": "8543c3417164104fb7c57bcd6c7679ae13d659a3",
+      "role": "Historical R11-R1/R11-R2 acceptance record (L3 evolving file; enforced via semantic contract)"
+    },
+    "tests/test68_maintenance_governance.py": {
+      "sha256": "369c797973ccbae80f9d492b14c9c5abf55202fb52ea1b2a2c764c93f257f458",
+      "recordedAtCommit": "8543c3417164104fb7c57bcd6c7679ae13d659a3",
+      "role": "Historical R11-R1/R11-R2 acceptance record (L3 evolving file; enforced via semantic contract)"
+    },
+    "scripts/pages_publish_policy.json@m5c": {
+      "sha256": "93ade4859b4e49f9f674c1a5f32206e39f6ac721f4671afdf85c64b3f341d276",
+      "recordedAtCommit": "3dee18d",
+      "role": "Historical M5C publish policy snapshot (L1 historical receipt anchor)"
+    }
+  },
+  "suites": [
+    {
+      "name": "audit",
+      "file": "tests/audit.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": "未发现问题"
+    },
+    {
+      "name": "test6",
+      "file": "tests/test6.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test7",
+      "file": "tests/test7.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test8",
+      "file": "tests/test8.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test9",
+      "file": "tests/test9.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test10",
+      "file": "tests/test10.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test11",
+      "file": "tests/test11.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test12",
+      "file": "tests/test12.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test13",
+      "file": "tests/test13.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test14",
+      "file": "tests/test14.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test15",
+      "file": "tests/test15.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test16",
+      "file": "tests/test16.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test17",
+      "file": "tests/test17.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test18",
+      "file": "tests/test18.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "split-check",
+      "file": "scripts/split_posts.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": "OK:"
+    },
+    {
+      "name": "test19",
+      "file": "tests/test19_data_lifecycle.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test20",
+      "file": "tests/test20_publish_search.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test21",
+      "file": "tests/test21_papers_id_registry.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test22",
+      "file": "tests/test22_registry_consistency.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test23",
+      "file": "tests/test23_content_build.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test24",
+      "file": "tests/test24_publish_queue.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test25",
+      "file": "tests/test25_release_pipeline.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test26",
+      "file": "tests/test26_queue_processor.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test27",
+      "file": "tests/test27_content_workflow.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test28",
+      "file": "tests/test28_candidate_state.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test29",
+      "file": "tests/test29_workflow_activation.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test30",
+      "file": "tests/test30_workflow_gating.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test31",
+      "file": "tests/test31_gate_contract.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test32",
+      "file": "tests/test32_editor_export.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test33",
+      "file": "tests/test33_import_post.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test34",
+      "file": "tests/test34_post_update.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test35",
+      "file": "tests/test35_editor_update.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test36",
+      "file": "tests/test36_editor_toolbar.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test37",
+      "file": "tests/test37_editor_images.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test38",
+      "file": "tests/test38_draft_history.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test39",
+      "file": "tests/test39_search_ranking.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test40",
+      "file": "tests/test40_search_sources.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test41",
+      "file": "tests/test41_search_filters.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test42",
+      "file": "tests/test42_search_history.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test43",
+      "file": "tests/test43_reading_tools.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test44",
+      "file": "tests/test44_image_lightbox.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "test45",
+      "file": "tests/test45_image_assets.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "inline-handlers",
+      "file": "tests/test46_inline_handlers.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "runner-infrastructure",
+      "file": "tests/test47_runner_infrastructure.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "port-isolation",
+      "file": "tests/test48_port_isolation.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "build-lock",
+      "file": "tests/test49_content_build_lock.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "parallel-scheduler",
+      "file": "tests/test50_parallel_scheduler.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "knowledge-store",
+      "file": "tests/test51_knowledge_store.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "image-check",
+      "file": "scripts/check_images.py",
+      "kind": "python",
+      "args": [
+        "--check"
+      ],
+      "pass_marker": "OK:"
+    },
+    {
+      "name": "content-check",
+      "file": "scripts/build_content.py",
+      "kind": "python",
+      "args": [
+        "--check"
+      ],
+      "pass_marker": "OK:"
+    },
+    {
+      "name": "feed-check",
+      "file": "gen_feed.py",
+      "kind": "python",
+      "args": [
+        "--check"
+      ],
+      "pass_marker": "OK:"
+    },
+    {
+      "name": "static-posts-check",
+      "file": "scripts/check_static_posts.py",
+      "kind": "python",
+      "args": [
+        "--check"
+      ],
+      "pass_marker": "OK:"
+    },
+    {
+      "name": "browser",
+      "file": "tests/browser/sw.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "sw-consistency",
+      "file": "tests/browser/sw-consistency.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "sw-upgrade",
+      "file": "tests/browser/sw-upgrade.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "runtime-reliability",
+      "file": "tests/browser/runtime-reliability.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "csp-security",
+      "file": "tests/browser/csp-security.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "version-handoff",
+      "file": "tests/browser/version-handoff.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "publishing-boundary",
+      "file": "tests/browser/publishing-boundary.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "mobile-notes",
+      "file": "tests/browser/mobile-notes.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "course-seo",
+      "file": "tests/browser/course-seo.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "papers-deeplink",
+      "file": "tests/browser/papers-deeplink.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "editor-ux",
+      "file": "tests/browser/editor-ux.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "editor-history",
+      "file": "tests/browser/editor-history.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "search-ux",
+      "file": "tests/browser/search-ux.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "search-interaction",
+      "file": "tests/browser/search-interaction.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "search-discovery",
+      "file": "tests/browser/search-discovery.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "search-best-match",
+      "file": "tests/browser/search-best-match.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "learning-connections",
+      "file": "tests/browser/learning-connections.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "learning-progress",
+      "file": "tests/browser/learning-progress.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "reading-experience",
+      "file": "tests/browser/reading-experience.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "image-lightbox",
+      "file": "tests/browser/image-lightbox.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "ui-refresh",
+      "file": "tests/browser/ui-refresh.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "performance-accessibility",
+      "file": "tests/browser/performance-accessibility.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "knowledge-center",
+      "file": "tests/browser/knowledge-center.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "related-content",
+      "file": "tests/test52_related_content.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "related-reading",
+      "file": "tests/browser/related-content.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "project-detail",
+      "file": "tests/browser/project-detail.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "knowledge-import",
+      "file": "tests/test53_knowledge_management.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "knowledge-management",
+      "file": "tests/browser/knowledge-management.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "learning-stats",
+      "file": "tests/test54_learning_stats.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "learning-analytics",
+      "file": "tests/browser/learning-analytics.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "personalized-home",
+      "file": "tests/test55_personalized_home.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "home-experience",
+      "file": "tests/browser/home-experience.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "robot-math",
+      "file": "tests/test56_robot_kinematics.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "robot-kinematics",
+      "file": "tests/browser/robot-kinematics.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "pid-math",
+      "file": "tests/test57_pid_control.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "pid-control",
+      "file": "tests/browser/pid-control.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "oee-math",
+      "file": "tests/test58_oee_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "oee-analysis",
+      "file": "tests/browser/oee-analysis.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "spc-math",
+      "file": "tests/test61_spc_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "spc-analysis",
+      "file": "tests/browser/spc-analysis.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "kalman-math",
+      "file": "tests/test62_kalman_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "kalman-filter",
+      "file": "tests/browser/kalman-filter.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "path-planning-math",
+      "file": "tests/test63_path_planning_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "path-planning",
+      "file": "tests/browser/path-planning.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "motion-profile-math",
+      "file": "tests/test64_motion_profile_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "motion-profile",
+      "file": "tests/browser/motion-profile.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "agv-scheduling-math",
+      "file": "tests/test65_agv_scheduling_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "agv-scheduling",
+      "file": "tests/browser/agv-scheduling.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "hand-eye-calibration-math",
+      "file": "tests/test66_hand_eye_calibration_math.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "hand-eye-calibration",
+      "file": "tests/browser/hand-eye-calibration.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "content-links",
+      "file": "tests/test59_content_links.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "knowledge-graph",
+      "file": "tests/test60_knowledge_graph.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "graph-experience",
+      "file": "tests/browser/graph-experience.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "robot-learning-content",
+      "file": "tests/browser/robot-learning-content.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "robot-motion-control-content",
+      "file": "tests/browser/robot-motion-control-content.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "robot-software-simulation-content",
+      "file": "tests/browser/robot-software-simulation-content.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "industrial-robotics-manufacturing-content",
+      "file": "tests/browser/industrial-robotics-manufacturing-content.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "wikilink-version-consistency",
+      "file": "tests/browser/wikilink-version-consistency.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "tech-navigation",
+      "file": "tests/browser/tech-navigation.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "static-posts-seo",
+      "file": "tests/browser/static-posts-seo.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "ci-shard-gate",
+      "file": "tests/test67_ci_shard_gate.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "initial-load-performance",
+      "file": "tests/browser/initial-load-performance.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "runtime-scalability",
+      "file": "tests/browser/runtime-scalability.spec.js",
+      "kind": "browser",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "maintenance-governance",
+      "file": "tests/test68_maintenance_governance.py",
+      "kind": "python",
+      "args": [],
+      "pass_marker": null
+    },
+    {
+      "name": "g3-quality-regression",
+      "file": "tests/test69_g3_quality_regression.js",
+      "kind": "jsdom",
+      "args": [],
+      "pass_marker": null
+    }
+  ]
+}

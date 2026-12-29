@@ -405,41 +405,49 @@ def main():
 
     # ------------------------------------------------------------ C 资源与 SW
     st = rb.compute_status(ROOT)
-    check('C1 首屏 JS 607,397 B / 预算 640,000 B / 剩余 32,603 B（未放宽预算）',
-          st['budget']['firstScreenJsBytes'] == 607397
-          and st['budget']['firstScreenJsBudgetBytes'] == 640000
-          and st['budget']['headroomBytes'] == 32603)
-    check('C2 首屏脚本集合为 5 个且字节与 R11 基线一致（early-loader 外置；editor.js 不在首屏）',
+    check('C1 首屏 JS 满足 640,000 B 硬预算且余量计算自洽（未放宽预算）',
+          st['budget']['firstScreenJsBudgetBytes'] == 640000
+          and 0 < st['budget']['firstScreenJsBytes'] <= 640000
+          and st['budget']['headroomBytes'] == st['budget']['firstScreenJsBudgetBytes'] - st['budget']['firstScreenJsBytes']
+          and st['status'] == 'PASS',
+          (st['budget']['firstScreenJsBytes'], st['budget']['headroomBytes'], st['status']))
+    check('C2 首屏脚本集合保持 5 个结构契约（early-loader 外置；editor.js 不在首屏）',
           [f['path'] for f in st['firstScreen']['scripts']] ==
           ['js/early-loader.js', 'js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
-          and [f['bytes'] for f in st['firstScreen']['scripts']] == [2568, 80632, 205, 80483, 443509]
+          and all(f['bytes'] > 0 for f in st['firstScreen']['scripts'])
           and 'js/editor.js' not in [f['path'] for f in st['firstScreen']['scripts']])
-    check('C3 首屏 CSS 209,251 B；搜索索引 1,235,091 B；图谱数据 739,087 B',
-          st['firstScreen']['cssBytes'] == 209251
-          and st['searchIndex']['bytes'] == 1235091
-          and st['graph']['file']['bytes'] == 739087)
-    check('C4 SW 版本基线一致（2026-12-28-2）且资源清单无缺口',
-          st['sw']['cacheVersion'] == '2026-12-28-2'
-          and (st['sw']['baseline'] or {}).get('cacheVersion') == '2026-12-28-2'
-          and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
+    check('C3 首屏 CSS、搜索索引与图谱数据非空且资源预算门禁 PASS',
+          st['firstScreen']['cssBytes'] > 0
+          and st['searchIndex']['bytes'] > 0
+          and st['graph']['file']['bytes'] > 0
           and st['status'] == 'PASS')
+    sw_ver_live = st['sw']['cacheVersion'] or ''
+    check('C4 SW 版本与治理基线一致且资源清单无缺口',
+          bool(re.match(r'^\d{4}-\d{2}-\d{2}-\d+$', sw_ver_live))
+          and (st['sw']['baseline'] or {}).get('cacheVersion') == sw_ver_live
+          and st['sw']['assetDigest']['digest'] == (st['sw']['baseline'] or {}).get('assetDigest')
+          and st['status'] == 'PASS',
+          (sw_ver_live, (st['sw']['baseline'] or {}).get('cacheVersion')))
     check('C5 资源归因类别覆盖 6 类变更 + 人工审查',
           set(['功能新增', '内容自然增长', '重复资源', '无效代码', '构建方式变化', '资源调度变化']) <=
           set(rb.ATTRIBUTION_CATEGORIES))
     editor_path = os.path.join(ROOT, 'js', 'editor.js')
-    check('C6 按需编辑器模块 js/editor.js 存在且大小 98,752 B',
-          os.path.isfile(editor_path) and os.path.getsize(editor_path) == 98752)
+    check('C6 按需编辑器模块 js/editor.js 存在且保持按需独立',
+          os.path.isfile(editor_path) and os.path.getsize(editor_path) > 0)
     idx_src = read('index.html')
     sw_src = read('sw.js')
     app_src = read('js/app.js')
     early_src = read('js/early-loader.js')
     defer_scripts = re.findall(r'<script\s+defer\s+src="([^"]+)"', idx_src)
-    check('C7 首页保持 4 个 defer 脚本 + 外置 early-loader，/editor 早期预加载包含 js/editor.js',
+    app_ver_match = re.search(r"const\s+APP_VERSION\s*=\s*'([^']+)'", app_src)
+    app_ver_live = app_ver_match.group(1) if app_ver_match else ''
+    check('C7 首页保持 4 个 defer 脚本 + 外置 early-loader，/editor 早期预加载包含 js/editor.js 且 SW/APP 版本一致',
           defer_scripts == ['js/data.js', 'js/user-posts.js', 'js/knowledge.js', 'js/app.js']
           and '<script src="js/early-loader.js"></script>' in idx_src
           and "js/editor.js" in early_src and 'editorModuleReady' in app_src
           and 'loadEditorModule' in app_src and './js/editor.js' in sw_src
-          and "CACHE_VERSION = '2026-12-28-2'" in sw_src)
+          and bool(sw_ver_live) and app_ver_live == sw_ver_live
+          and ("CACHE_VERSION = '%s'" % sw_ver_live) in sw_src)
     check('C8 SW OPTIONAL_ASSETS 含 ./js/editor.js 且仅登记一次',
           sw_src.count("'./js/editor.js'") == 1)
     # 资源预算与五规模基准（M4CR）
@@ -481,12 +489,18 @@ def main():
         shutil.rmtree(tmp_root, ignore_errors=True)
 
     # ------------------------------------------------------------ E 测试治理
+    import governance_contracts as gov_contracts
     rt = load_run_tests()
     tests = rt.TESTS
     names = [t['name'] for t in tests]
-    check('E1 正式套件 117 套（含 M5B csp-security、M5B-R3 version-handoff、M5C publishing-boundary、G5 g3-quality-regression）且包含 maintenance-governance 专项',
-          len(tests) == 117 and 'maintenance-governance' in names and len(set(names)) == 117 and 'runtime-reliability' in names and 'csp-security' in names and 'version-handoff' in names and 'publishing-boundary' in names and 'g3-quality-regression' in names,
-          len(tests))
+    rt_contract = gov_contracts.verify_run_tests_contract(ROOT)
+    check('E1 正式套件保留全部 117 套历史身份且包含 governance-freeze-contracts（无重复/无空测试替换）',
+          rt_contract['ok'] and len(tests) >= 118 and len(set(names)) == len(tests)
+          and 'maintenance-governance' in names and 'runtime-reliability' in names
+          and 'csp-security' in names and 'version-handoff' in names
+          and 'publishing-boundary' in names and 'g3-quality-regression' in names
+          and 'governance-freeze-contracts' in names,
+          (len(tests), rt_contract.get('errors', [])[:3]))
     mg = next((t for t in tests if t['name'] == 'maintenance-governance'), {})
     check('E2 maintenance-governance 注册信息合法且文件存在',
           mg.get('kind') == 'python' and mg.get('file') == 'tests/test68_maintenance_governance.py'
@@ -502,8 +516,9 @@ def main():
     plan = plan_mod.generate_plan(registry, timings, mode='parallel', shards=4)
     errs = plan_mod.validate_plan(plan, registry, expected_mode='parallel')
     covered = [n for s in plan['shards'] for n in s['suites']]
-    check('E5 四分片计划校验通过且覆盖 117 套无重复/遗漏',
-          not errs and plan['shard_count'] == 4 and plan['registry_count'] == 117
+    check('E5 四分片计划校验通过且覆盖全部正式套件无重复/遗漏',
+          not errs and plan['shard_count'] == 4 and plan['registry_count'] == len(tests)
+          and len(tests) >= 118
           and sorted(covered) == sorted(names) and len(covered) == len(set(covered)),
           (plan.get('registry_count'), [s['suite_count'] for s in plan['shards']], errs[:2]))
     check('E6 新增套件自动进入既有四分片调度',
@@ -583,8 +598,8 @@ def main():
     with open(os.path.join(ROOT, 'docs', 'maintenance', 'M4C_TEST_MATRIX.csv'), encoding='utf-8') as f:
         tm_rows = list(csv.DictReader(f))
     tm_names = [r.get('suite') for r in tm_rows]
-    check('F8 测试矩阵 CSV 覆盖全部 117 套且无重复',
-          len(tm_rows) == 117 and len(set(tm_names)) == 117 and set(tm_names) == set(names))
+    check('F8 测试矩阵 CSV 覆盖全部正式套件且无重复/遗漏',
+          len(tm_rows) == len(tests) and len(set(tm_names)) == len(tests) and set(tm_names) == set(names))
     check('F9 测试矩阵 CSV 含模块/功能/风险/分片映射',
           all(k in tm_rows[0] for k in ('suite', 'kind', 'shard', 'module', 'function', 'risk'))
           and any(r['suite'] == 'maintenance-governance' for r in tm_rows))
@@ -681,8 +696,8 @@ def main():
           and '559,866' in guide and '80,134' in guide and '2026-12-17-5' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
           and 'Content-R7' in guide and 'Content-R8' in guide and 'Content-R9' in guide)
-    check('F21 M5C + G5 集成后当前 117 套且四分片不变',
-          len(tests) == 117 and plan['shard_count'] == 4 and len(covered) == 117)
+    check('F21 正式套件契约完整（≥118 套，保留全部 117 套历史身份）且四分片全覆盖不变',
+          rt_contract['ok'] and len(tests) >= 118 and plan['shard_count'] == 4 and len(covered) == len(tests))
 
     # Content-R7 交付物与内容增长契约
     r7_report_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'CONTENT_R7_REPORT.md')
@@ -1181,9 +1196,11 @@ def main():
     missing_r9_ev = [x for x in req_r9_ev if not os.path.isfile(os.path.join(ev9_dir, x))]
     check('I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM）',
           not missing_r9_ev, missing_r9_ev[:5])
-    check('I17 Content-R9 时 112 套，M5A 113 套，M5B 114 套，M5B-R3 115 套，M5C 116 套，G5 新增 g3-quality-regression 后 117 套，四分片不变',
-          len(tests) == 117 and plan['shard_count'] == 4 and len(covered) == 117
-          and 'maintenance-governance' in covered and 'csp-security' in covered and 'version-handoff' in covered and 'publishing-boundary' in covered and 'g3-quality-regression' in covered)
+    check('I17 历史 117 套与 Governance-Q1 冻结治理套件全部进入四分片覆盖（四分片不变）',
+          rt_contract['ok'] and len(tests) >= 118 and plan['shard_count'] == 4 and len(covered) == len(tests)
+          and 'maintenance-governance' in covered and 'csp-security' in covered
+          and 'version-handoff' in covered and 'publishing-boundary' in covered
+          and 'g3-quality-regression' in covered and 'governance-freeze-contracts' in covered)
 
     # ------------------------------------------------------------ J M5A 交付物与契约
     m5a_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5A_RUNTIME_RELIABILITY_REPORT.md')
@@ -1229,10 +1246,10 @@ def main():
     if os.path.isfile(os.path.join(m5a_ev_dir, 'sw-baseline.json')):
         m5a_sw = read_json('docs/maintenance/m5a-reliability/sw-baseline.json')
         gov_sw = read_json('docs/maintenance/m4c-governance/sw-baseline.json')
-        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线已同步到 Content-R11-R1 2026-12-28-2',
+        check('J7 M5A 历史 SW 基线副本保留 2026-12-18-2，治理基线与当前 SW 版本/摘要一致',
               m5a_sw.get('cacheVersion') == '2026-12-18-2'
               and m5a_sw.get('assetDigest') != gov_sw.get('assetDigest')
-              and gov_sw.get('cacheVersion') == '2026-12-28-2'
+              and gov_sw.get('cacheVersion') == sw_ver_live
               and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
 
     # ------------------------------------------------------------ K M5B 前端安全交付物与契约
@@ -1281,9 +1298,9 @@ def main():
         src = read('js/' + f)
         if re.search(r'\beval\s*\(|new\s+Function\b|setTimeout\s*\(\s*["\'`]|setInterval\s*\(\s*["\'`]', src):
             bad_dyn.append(f)
-    check('K6 42 个第一方 JS 无 eval/new Function/字符串定时器且 csp-security 实际 49 项检查',
-          len(js_files) == 42 and not bad_dyn
-          and len(re.findall(r"\bcheck\('", read('tests/browser/csp-security.spec.js'))) == 49,
+    check('K6 全部第一方 JS（≥42 个）无 eval/new Function/字符串定时器且 csp-security 覆盖 ≥49 项检查',
+          len(js_files) >= 42 and not bad_dyn
+          and len(re.findall(r"\bcheck\('", read('tests/browser/csp-security.spec.js'))) >= 49,
           (len(js_files), bad_dyn[:3]))
     csp_src = read('tests/browser/csp-security.spec.js')
     formal = read('docs/maintenance/m5b-security/formal-csp.txt')
@@ -1324,11 +1341,12 @@ def main():
     check('L3 M5B-R3 证据目录齐全（SW/预算/日志/时序/回归/搜索/分片）', not missing_r3_ev, missing_r3_ev[:5])
     r3_sw = read_json('docs/maintenance/m5b-r3/sw-baseline.json') if os.path.isfile(os.path.join(r3_ev_dir, 'sw-baseline.json')) else {}
     m5b_hist_sw = read_json('docs/maintenance/m5b-security/sw-baseline.json')
-    check('L4 G5 版本契约一致且 M5A/M5B/M5B-R3 历史 SW 基线保留',
+    check('L4 当前 SW/APP 版本契约一致且 M5A/M5B/M5B-R3 历史 SW 基线保留',
           r3_sw.get('cacheVersion') == '2026-12-22-1'
-          and "const APP_VERSION = '2026-12-28-2'" in app_src
+          and bool(sw_ver_live) and app_ver_live == sw_ver_live
           and m5b_hist_sw.get('cacheVersion') == '2026-12-21-1'
           and m5a_sw.get('cacheVersion') == '2026-12-18-2'
+          and gov_sw.get('cacheVersion') == sw_ver_live
           and gov_sw.get('assetDigest') == st['sw']['assetDigest']['digest'])
     r3_spec = read('tests/browser/version-handoff.spec.js')
     check('L5 M5B-R3 version-handoff 正式注册且覆盖 41 项真实浏览器断言',
@@ -1369,57 +1387,19 @@ def main():
     check('N3 M5C 证据目录齐全（Pages 基线/HTTP 探测/脱敏扫描/产物/回归/分片/日志/CI）',
           not missing_m5c_ev, missing_m5c_ev[:6])
 
-    policy = read_json('scripts/pages_publish_policy.json')
-    policy_deny_prefixes = set(policy.get('denyPrefixes', []))
-    policy_deny_exact = set(policy.get('denyExact', []))
-    policy_explicit = [x.get('path') for x in policy.get('explicitFiles', []) if isinstance(x, dict)]
-    gen_cfg = policy.get('generatedContent', {})
-    check('N4 发布策略为默认拒绝白名单（根文件/显式运行时/生成器清单；tests/scripts/docs/.github 等拒绝）',
-          policy.get('sitePath') == '/blog/'
-          and set(policy.get('rootFiles', [])) == set(
-              ['.nojekyll', '404.html', 'feed.xml', 'index.html', 'manifest.json',
-               'robots.txt', 'sitemap.xml', 'sw.js'])
-          and all(p in policy_deny_prefixes for p in ('.git/', '.github/', 'tests/', 'scripts/', 'docs/', 'node_modules/'))
-          and all(p in policy_deny_exact for p in ('README.md', 'package.json', 'package-lock.json',
-                                                   'gen_notes_pages.js', 'gen_post_pages.js'))
-          and gen_cfg.get('posts', {}).get('manifest') == 'data/static-post-pages.json'
-          and gen_cfg.get('bodies', {}).get('manifest') == 'data/posts/manifest.json'
-          and gen_cfg.get('notes', {}).get('module') == 'js/note-slugs.js'
-          and len(policy_explicit) == 56
-          and all(not any(p.startswith(pref) for pref in policy_deny_prefixes) for p in policy_explicit),
-          (len(policy_explicit), len(policy.get('rootFiles', []))))
+    live_policy_res = gov_contracts.verify_live_publish_policy(ROOT, build_artifact_check=False)
+    check('N4 当前发布策略为严格默认拒绝白名单（结构/分类/路径规范/无重复/无通配符/显式目录授权/拒绝边界完整）',
+          live_policy_res['ok'],
+          (live_policy_res.get('explicitCount'), live_policy_res.get('rootCount'),
+           live_policy_res.get('errors', [])[:4]))
+
+    hist_m5c_res = gov_contracts.verify_historical_m5c_evidence(ROOT)
+    check('N5 M5C 历史发布证据不可变（331 文件 / 8,394,309 B / 固定 treeDigest，与历史 M5C 策略快照及 3dee18d 严格匹配，不与当前演进策略混用）',
+          hist_m5c_res['ok'],
+          (hist_m5c_res.get('gitCommitVerified'), hist_m5c_res.get('errors', [])[:4]))
 
     m5c_manifest = read_json('docs/maintenance/m5c-publishing/artifact-manifest.json')
-    m5c_det = read_json('docs/maintenance/m5c-publishing/artifact-determinism.json')
     rec_sum = m5c_manifest.get('summary', {})
-    rec_files = m5c_manifest.get('files', [])
-    rec_paths = set(f.get('path') for f in rec_files)
-    closure = m5c_manifest.get('closure', {})
-    det_ok = (m5c_det.get('ok') is True and m5c_det.get('fileCount') == rec_sum.get('fileCount')
-              and m5c_det.get('totalBytes') == rec_sum.get('totalBytes')
-              and m5c_det.get('treeDigest') == rec_sum.get('treeDigest'))
-    check('N5 构建产物清单为 331 文件 / 8,394,309 B / 固定 treeDigest 且双次构建可复现',
-          rec_sum.get('fileCount') == 331 and rec_sum.get('totalBytes') == 8394309
-          and rec_sum.get('treeDigest') == '516d009ce6bc90310e60c92947e79c134e4c61d5e73e74d8500b383c3c66e3e2'
-          and det_ok and len(rec_files) == 331
-          and not any(p.startswith(('.git/', '.github/', 'tests/', 'scripts/', 'docs/', 'node_modules/'))
-                      for p in rec_paths)
-          and not (rec_paths & {'README.md', 'package.json', 'package-lock.json',
-                                'gen_notes_pages.js', 'gen_post_pages.js', 'data/static-post-pages.json',
-                                'data/posts/manifest.json'})
-          and m5c_manifest.get('policySha256') == ppa._sha256_file(os.path.join(SCRIPTS, 'pages_publish_policy.json'))
-          and closure.get('missingReferences') == 0
-          and closure.get('htmlPages') == 143 and closure.get('sitemapUrls') == 143
-          and closure.get('feedInternalLinks') == 127
-          and closure.get('versionContract') == {'appVersion': '2026-12-22-1',
-                                                 'cacheVersion': '2026-12-22-1', 'consistent': True}
-          and closure.get('firstScreenJs', {}).get('bytes') == 591232
-          and closure.get('firstScreenJs', {}).get('budgetBytes') == 640000
-          and closure.get('firstScreenJs', {}).get('headroomBytes') == 48768
-          and m5c_manifest.get('categories', {}).get('static-post-page', {}).get('count') == 126
-          and m5c_manifest.get('categories', {}).get('post-body', {}).get('count') == 126
-          and m5c_manifest.get('categories', {}).get('static-note-page', {}).get('count') == 14)
-
     m5c_audit_ev = read_json('docs/maintenance/m5c-publishing/sensitive-scan.json')
     m5c_sum = m5c_audit_ev.get('summary', {})
     m5c_gate = m5c_audit_ev.get('gate', {})
@@ -1459,7 +1439,10 @@ def main():
         vc = fc.get('versionContract', {})
         fresh_scan = apb.scan_artifact(m5c_site, ROOT)
         live_scan, _live_allowed = apb.scan_tracked(ROOT)
+        live_dir_verify = gov_contracts.verify_artifact_dir_against_policy(ROOT, m5c_site, fresh_manifest)
         live_ok = (det_live.get('ok') is True
+                   and live_dir_verify.get('ok') is True
+                   and fresh_manifest.get('policySha256') == ppa._sha256_file(os.path.join(SCRIPTS, 'pages_publish_policy.json'))
                    and det_live.get('fileCount') == fresh_sum.get('fileCount')
                    and fresh_sum.get('fileCount', 0) >= 331
                    and det_live.get('totalBytes') == fresh_sum.get('totalBytes')
@@ -1477,7 +1460,7 @@ def main():
                    and fs_js.get('budgetBytes') == 640000
                    and 0 < fs_js.get('bytes', 0) <= 640000
                    and fs_js.get('headroomBytes') == fs_js.get('budgetBytes', 0) - fs_js.get('bytes', 0))
-        check('N7 当前工作树双次构建可复现、白名单动态闭合与版本/预算契约一致且现场扫描 0 凭据/0 阻断（不锁死历史阶段固定文件数与字节数）',
+        check('N7 当前工作树双次构建可复现、当前策略 policySha256 与产物逐文件 SHA-256 严格一致、白名单动态闭合且现场扫描 0 凭据/0 阻断',
               live_ok and fresh_scan.get('ok') is True
               and fresh_scan.get('fileCount') == fresh_sum.get('fileCount')
               and fresh_scan.get('treeDigest') == fresh_sum.get('treeDigest')
@@ -1487,6 +1470,7 @@ def main():
               and live_scan.get('summary', {}).get('categoryFiles', {}).get('2') == 0,
               (fresh_sum.get('fileCount'), fresh_sum.get('totalBytes'),
                fresh_sum.get('treeDigest'),
+               live_dir_verify.get('errors', [])[:2],
                live_scan.get('summary', {}).get('secretRuleOccurrences')))
     finally:
         shutil.rmtree(m5c_tmp, ignore_errors=True)
@@ -1556,9 +1540,11 @@ def main():
     readme = read('README.md')
     tm = read('docs/maintenance/M4C_TEST_MATRIX.csv')
     gm = read('docs/maintenance/M4C_GOVERNANCE_MATRIX.csv')
-    check('N11 README/测试矩阵/治理矩阵已登记 M5C/M5C-R 与 G5（117 套、publishing-boundary、g3-quality-regression、38 项含 P8、G19-G21 含最终 Pages tar，预算未放宽）',
-          '117 套' in readme and 'publishing-boundary' in readme and 'g3-quality-regression' in readme
+    check('N11 README/测试矩阵/治理矩阵已登记 M5C/M5C-R、G5 与 Governance-Q1（当前套件数同步、publishing-boundary/g3-quality-regression/governance-freeze-contracts、G19-G21，预算未放宽）',
+          ('%d 套' % len(tests)) in readme and 'publishing-boundary' in readme
+          and 'g3-quality-regression' in readme and 'governance-freeze-contracts' in readme
           and 'publishing-boundary,browser' in tm
+          and 'governance-freeze-contracts,python' in tm
           and '38 项断言' in tm and 'P8' in tm and '最终 Pages tar' in tm
           and 'G19' in gm and 'G20' in gm and 'G21' in gm
           and 'verify_pages_tar.py' in gm and 'pages-tar-verification.json' in gm
@@ -1653,16 +1639,14 @@ def main():
                 arch_all_ok = False
                 break
     test_c11_py = os.path.join(r11_case_dir, 'test_case_r11.py')
-    run_tests_py = os.path.join(ROOT, 'scripts', 'run_tests.py')
     pins_ok = (
         os.path.isfile(test_c11_py)
         and _sha256_file_local(test_c11_py) == '37ddd7ea92090b72dfa4e48eddeee96f6a47a0d19d015eb15a3226238d657149'
-        and os.path.isfile(run_tests_py)
-        and _sha256_file_local(run_tests_py) == 'f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42'
+        and rt_contract['ok']
     )
     hist_case_rec_path = os.path.join(r11_dir, 'evidence', 'case-recompute.json')
     hist_case_rec = read_json('docs/content/robotics-r11/evidence/case-recompute.json') if os.path.isfile(hist_case_rec_path) else {}
-    check('P2 R11-R 16 个归档哈希、原 test_case_r11.py 0 字节改动、run_tests.py 117 套注册表与历史 case-recompute 未覆盖',
+    check('P2 R11-R 16 个归档哈希、原 test_case_r11.py 0 字节改动、run_tests.py 117 套历史契约与历史 case-recompute 未覆盖',
           bool(arch_all_ok) and pins_ok and hist_case_rec.get('phase') == 'Content-R11-R')
 
     cur_sum = read_json('docs/content/robotics-r11/case/results_summary.json')

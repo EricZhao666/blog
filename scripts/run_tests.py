@@ -150,7 +150,7 @@ GROUPS = {
         'content-links', 'robot-learning-content', 'robot-motion-control-content',
         'robot-software-simulation-content', 'industrial-robotics-manufacturing-content',
         'wikilink-version-consistency',
-        'static-posts-check', 'maintenance-governance',
+        'static-posts-check', 'maintenance-governance', 'governance-freeze-contracts',
     ],
     'sw': ['test7', 'browser', 'sw-consistency', 'sw-upgrade', 'initial-load-performance', 'runtime-scalability'],
     'browser': [
@@ -410,6 +410,8 @@ TESTS = [
      'desc': 'M4C：统一内容审计/资源预算与 SW 版本基线/治理文档交付/隔离故障注入/测试四分片覆盖契约'},
     {'name': 'g3-quality-regression', 'file': 'tests/test69_g3_quality_regression.js', 'kind': 'jsdom',
      'desc': 'G3：全站质量修复独立回归（技术导航 R1–R9/引用容错/知识库 toggleFlag/图谱交互/app.js 竞态与防御）'},
+    {'name': 'governance-freeze-contracts', 'file': 'tests/test70_governance_freeze_contracts.py', 'kind': 'python',
+     'desc': 'Governance-Q1：L1–L4 冻结契约与 G1–G15 反向故障注入/合法演进专项验证'},
 ]
 
 COUNT_RE = re.compile(r'共\s*(\d+)\s*项[，,]\s*PASS\s*(\d+)[，,]\s*FAIL\s*(\d+)')
