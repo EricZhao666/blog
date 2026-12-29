@@ -1,0 +1,813 @@
+{
+  "phase": "Content-R11-R2",
+  "allScenariosPassed": true,
+  "frozenConfig": {
+    "trainSeeds": [
+      10001,
+      10002
+    ],
+    "calibrationSeeds": [
+      20001,
+      20002
+    ],
+    "testSeeds": [
+      30001,
+      30002,
+      30003,
+      30004,
+      30005
+    ],
+    "persist_duration_s": 3.0,
+    "calibMarginFactor": 1.06,
+    "maxGapFactor": 1.5,
+    "data_timeout_s": 3.0,
+    "tick_period_s": 0.25
+  },
+  "honesty": {
+    "scope": "in-process Python simulation software watchdog with deterministic virtual clock and real-time worker thread",
+    "PLC": "本证据只验证仿真/进程内软件看门狗，不等同于真实 PLC 已部署通信看门狗、硬件看门狗或现场安全认证；不宣称真实 PLC 通信链路已完成任何 watchog 部署验证。"
+  },
+  "scenarios": {
+    "A": {
+      "name": "normal_continuous_frames",
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 1,
+          "event_kind": "data",
+          "rx_now_s": 0.0,
+          "t_raw": 0.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 6,
+          "event_kind": "data",
+          "rx_now_s": 1.0,
+          "t_raw": 1.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 1.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 11,
+          "event_kind": "data",
+          "rx_now_s": 2.0,
+          "t_raw": 2.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 2.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 16,
+          "event_kind": "data",
+          "rx_now_s": 3.0,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 21,
+          "event_kind": "data",
+          "rx_now_s": 4.0,
+          "t_raw": 4.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 4.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 1.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 26,
+          "event_kind": "data",
+          "rx_now_s": 5.0,
+          "t_raw": 5.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 5.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 2.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 31,
+          "event_kind": "data",
+          "rx_now_s": 6.0,
+          "t_raw": 6.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 6.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 3.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 36,
+          "event_kind": "data",
+          "rx_now_s": 7.0,
+          "t_raw": 7.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 7.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 4.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "B": {
+      "name": "complete_data_stop_3s_plus",
+      "pass": true,
+      "release_rx_s": 6.25,
+      "trajectory": [
+        {
+          "snap_seq": 16,
+          "event_kind": "data",
+          "rx_now_s": 3.0,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 29,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 30,
+          "event_kind": "tick",
+          "rx_now_s": 6.5,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "C": {
+      "name": "complete_data_stop_30s_plus",
+      "pass": true,
+      "outage_observed_s": 35.0,
+      "post_release_snapshots": 115,
+      "trajectory": [
+        {
+          "snap_seq": 16,
+          "event_kind": "data",
+          "rx_now_s": 3.0,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 29,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 44,
+          "event_kind": "tick",
+          "rx_now_s": 10.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 124,
+          "event_kind": "tick",
+          "rx_now_s": 30.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 144,
+          "event_kind": "tick",
+          "rx_now_s": 35.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "D": {
+      "name": "device_timestamp_frozen_rx_keeps_arriving",
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 56,
+          "event_kind": "data",
+          "rx_now_s": 8.0,
+          "t_raw": 3.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 24,
+          "event_kind": "data",
+          "rx_now_s": 4.0,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 0.0,
+          "data_quality": "ts_invalid",
+          "release_reason": "",
+          "event_elapsed_rx_s": 1.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 41,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 56,
+          "event_kind": "data",
+          "rx_now_s": 8.0,
+          "t_raw": 3.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "E": {
+      "name": "watchdog_tick_and_fresh_recovery_same_rx",
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 37,
+          "event_kind": "data",
+          "rx_now_s": 7.0,
+          "t_raw": 7.0,
+          "alarm": 1,
+          "event_id": 2,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 17,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 31,
+          "event_kind": "data",
+          "rx_now_s": 6.25,
+          "t_raw": 4.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 37,
+          "event_kind": "data",
+          "rx_now_s": 7.0,
+          "t_raw": 7.0,
+          "alarm": 1,
+          "event_id": 2,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "F": {
+      "name": "watchdog_check_with_regime_exit",
+      "pass": true,
+      "trajectory": [
+        {
+          "subcase": "F1_disable_before_timeout",
+          "snap_seq": 17,
+          "event_kind": "regime",
+          "rx_now_s": 4.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "dp:regime_exit",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "subcase": "F1_final",
+          "snap_seq": 37,
+          "event_kind": "tick",
+          "rx_now_s": 8.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "subcase": "F2_same_key_timeout_tie",
+          "snap_seq": 17,
+          "event_kind": "regime",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "dp:regime_exit",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "subcase": "F2_final",
+          "snap_seq": 31,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    }
+  },
+  "additionalScenarios": {
+    "real_sleep_3s_outage": {
+      "pass": true,
+      "observedReleaseDelayS": 3.0065,
+      "trajectory": [
+        {
+          "snap_seq": 4,
+          "event_kind": "data",
+          "rx_now_s": 28100.0278633,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 16,
+          "event_kind": "tick",
+          "rx_now_s": 28103.0419723,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 16,
+          "event_kind": "tick",
+          "rx_now_s": 28103.0419723,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        }
+      ]
+    },
+    "outage_300s": {
+      "pass": true,
+      "outage_observed_s": 300.0,
+      "trajectory": [
+        {
+          "snap_seq": 29,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 1204,
+          "event_kind": "tick",
+          "rx_now_s": 300.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "acquisition_thread_exception_exit": {
+      "pass": true,
+      "threadError": "simulated acquisition crash",
+      "trajectory": [
+        {
+          "snap_seq": 4,
+          "event_kind": "data",
+          "rx_now_s": 28103.278625,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 17,
+          "event_kind": "tick",
+          "rx_now_s": 28106.5065035,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 17,
+          "event_kind": "tick",
+          "rx_now_s": 28106.5065035,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        }
+      ]
+    },
+    "acquisition_thread_silent_return": {
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 4,
+          "event_kind": "data",
+          "rx_now_s": 28106.5435245,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 17,
+          "event_kind": "tick",
+          "rx_now_s": 28109.7762527,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 17,
+          "event_kind": "tick",
+          "rx_now_s": 28109.7762527,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        }
+      ]
+    },
+    "watchdog_recovery_interleave": {
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 37,
+          "event_kind": "data",
+          "rx_now_s": 7.0,
+          "t_raw": 7.0,
+          "alarm": 1,
+          "event_id": 2,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 17,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 31,
+          "event_kind": "data",
+          "rx_now_s": 6.25,
+          "t_raw": 4.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 37,
+          "event_kind": "data",
+          "rx_now_s": 7.0,
+          "t_raw": 7.0,
+          "alarm": 1,
+          "event_id": 2,
+          "dur_s": 3.0,
+          "data_quality": "ok",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "watchdog_regime_exit_interleave": {
+      "pass": true,
+      "trajectory": [
+        {
+          "subcase": "F1_disable_before_timeout",
+          "snap_seq": 17,
+          "event_kind": "regime",
+          "rx_now_s": 4.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "dp:regime_exit",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "subcase": "F1_final",
+          "snap_seq": 37,
+          "event_kind": "tick",
+          "rx_now_s": 8.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "subcase": "F2_same_key_timeout_tie",
+          "snap_seq": 17,
+          "event_kind": "regime",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "dp:regime_exit",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "subcase": "F2_final",
+          "snap_seq": 31,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "enabled_false_no_frame_exit": {
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 17,
+          "event_kind": "regime",
+          "rx_now_s": 4.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "dp:regime_exit",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 53,
+          "event_kind": "tick",
+          "rx_now_s": 12.0,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "regime_inactive",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    },
+    "frozen_timestamp_continuous_arrival": {
+      "pass": true,
+      "trajectory": [
+        {
+          "snap_seq": 56,
+          "event_kind": "data",
+          "rx_now_s": 8.0,
+          "t_raw": 3.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 24,
+          "event_kind": "data",
+          "rx_now_s": 4.0,
+          "t_raw": 3.0,
+          "alarm": 1,
+          "event_id": 1,
+          "dur_s": 0.0,
+          "data_quality": "ts_invalid",
+          "release_reason": "",
+          "event_elapsed_rx_s": 1.0,
+          "is_data_invalidation_release": 0
+        },
+        {
+          "snap_seq": 41,
+          "event_kind": "tick",
+          "rx_now_s": 6.25,
+          "t_raw": null,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "dp:data_invalid_timeout",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 1
+        },
+        {
+          "snap_seq": 56,
+          "event_kind": "data",
+          "rx_now_s": 8.0,
+          "t_raw": 3.0,
+          "alarm": 0,
+          "event_id": 0,
+          "dur_s": 0.0,
+          "data_quality": "data_timeout",
+          "release_reason": "",
+          "event_elapsed_rx_s": 0.0,
+          "is_data_invalidation_release": 0
+        }
+      ]
+    }
+  }
+}

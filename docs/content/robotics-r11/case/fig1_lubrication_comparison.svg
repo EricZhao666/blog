@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="冲压机润滑诊断四类方法5种子独立测试对比">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="R11-R1 冲压机润滑诊断四类方法5种子独立测试对比">
 <rect width="100%" height="100%" fill="#0f172a" rx="10"/>
-<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">冲压机润滑系统多变量时序诊断（1 Hz · 5 独立测试种子均值对照）</text>
-<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：正常工况点级误报率均值 (S1–S3) ｜ 右：典型故障条件确认延迟均值 (S4–S7，仅统计已检出事件，附 检出/总事件数)</text>
+<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Content-R11-R1 冲压机润滑系统诊断（1 Hz · 5 独立测试种子 · 三层状态机口径）</text>
+<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：正常工况点级 FAR 均值 (S1–S3，辅助指标) ｜ 右：典型故障新事件确认延迟均值 (S4–S7，附 检出/总试验数)</text>
 <text x="24" y="101" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">M1 固定阈值</text>
-<rect x="218" y="86" width="80.2" height="20" fill="#ef4444" rx="4"/>
-<text x="304.2" y="100" fill="#cbd5e1" font-size="11" font-family="monospace">12.16%</text>
+<rect x="218" y="86" width="102.2" height="20" fill="#ef4444" rx="4"/>
+<text x="326.2" y="100" fill="#cbd5e1" font-size="11" font-family="monospace">15.49%</text>
 <text x="24" y="155" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">M2 正则化Mahalanobis+EWMA</text>
 <rect x="218" y="140" width="3.0" height="20" fill="#f59e0b" rx="4"/>
 <text x="227.0" y="154" fill="#cbd5e1" font-size="11" font-family="monospace">0.00%</text>
@@ -18,11 +18,11 @@
 <rect x="495" y="86" width="145.2" height="20" fill="#ef4444" rx="4"/>
 <text x="647.2" y="100" fill="#cbd5e1" font-size="11" font-family="monospace">87.1s (15/20)</text>
 <text x="455" y="155" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">M2</text>
-<rect x="495" y="140" width="172.1" height="20" fill="#f59e0b" rx="4"/>
-<text x="674.1" y="154" fill="#cbd5e1" font-size="11" font-family="monospace">103.2s (20/20)</text>
+<rect x="495" y="140" width="172.3" height="20" fill="#f59e0b" rx="4"/>
+<text x="674.3" y="154" fill="#cbd5e1" font-size="11" font-family="monospace">103.4s (20/20)</text>
 <text x="455" y="209" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">M3</text>
-<rect x="495" y="194" width="127.8" height="20" fill="#3b82f6" rx="4"/>
-<text x="629.8" y="208" fill="#cbd5e1" font-size="11" font-family="monospace">76.7s (20/20)</text>
+<rect x="495" y="194" width="127.9" height="20" fill="#3b82f6" rx="4"/>
+<text x="629.9" y="208" fill="#cbd5e1" font-size="11" font-family="monospace">76.8s (20/20)</text>
 <text x="455" y="263" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">M4</text>
 <rect x="495" y="248" width="52.0" height="20" fill="#10b981" rx="4"/>
 <text x="554.0" y="262" fill="#cbd5e1" font-size="11" font-family="monospace">31.2s (20/20)</text>

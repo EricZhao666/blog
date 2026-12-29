@@ -1,0 +1,869 @@
+{
+  "phase": "Content-R11-R1 Stage A (read-only audit)",
+  "codeModified": false,
+  "baseCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+  "frozenThresholdsFromCalibOnly": {
+    "m1": {
+      "dp_max": 2.15,
+      "tb_max": 68.0,
+      "flow_min_running": 9.5,
+      "ppost_min_running": 1.2
+    },
+    "m2_t2_thresh": 12.0,
+    "m3": {
+      "dp_thresh": 2.6,
+      "q_thresh": 2.8,
+      "tb_thresh": 2.6
+    },
+    "m4": {
+      "r_thresh": 2.8,
+      "q_thresh": 3.0,
+      "tb_thresh": 3.0
+    },
+    "persist_duration_s": 3.0,
+    "ewma_tau_s": 4.0
+  },
+  "functionLineRanges": {
+    "sim.oil_dynamic_viscosity_mpas": {
+      "start": 108,
+      "end": 113
+    },
+    "sim.simulate_latent_10hz": {
+      "start": 125,
+      "end": 320
+    },
+    "sim.sample_from_latent": {
+      "start": 323,
+      "end": 400
+    },
+    "sim.fit_and_calibrate_models": {
+      "start": 429,
+      "end": 632
+    },
+    "sim.apply_timestamp_persistence": {
+      "start": 635,
+      "end": 650
+    },
+    "sim.compute_run_metrics": {
+      "start": 653,
+      "end": 737
+    },
+    "sim.evaluate_methods": {
+      "start": 740,
+      "end": 908
+    },
+    "sim.aggregate_seed_runs": {
+      "start": 911,
+      "end": 987
+    },
+    "sim.write_svg_comparison": {
+      "start": 990,
+      "end": 1051
+    },
+    "sim.write_svg_sampling": {
+      "start": 1054,
+      "end": 1092
+    },
+    "sim.run_all": {
+      "start": 1095,
+      "end": 1270
+    },
+    "audit.audit_pointwise_evidence": {
+      "start": 34,
+      "end": 196
+    }
+  },
+  "savedArtifactConsistency": {
+    "resultsSummaryEqualsFreshRunAll": true,
+    "pointwiseAlarmEqualsPersistenceOfPointwiseRawMismatches": {
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0
+    },
+    "baselineIndependentAudit": {
+      "ok": true,
+      "independentOfSimulator": true,
+      "pointwiseRowsAudited": 33000,
+      "perSeedMethodChecks": 220,
+      "aggregatedMethodChecks": 44,
+      "mismatchCount": 0,
+      "mismatches": []
+    }
+  },
+  "defectA": {
+    "functionSignature": "(timestamps: list, raw_seq: list, persist_duration_s: float = 3.0) -> list",
+    "validMaskKwargTypeError": "apply_timestamp_persistence() got an unexpected keyword argument 'valid_mask'",
+    "unitFlagsAllTrueThroughMissing": {
+      "timestamps": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "confirmed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "e2eMinimalOneValidExceedThenThreeMissing": [
+      {
+        "idx": 0,
+        "t": 0.0,
+        "bearingTempPresent": true,
+        "m4Raw": 0,
+        "m4Alarm": 0
+      },
+      {
+        "idx": 1,
+        "t": 1.0,
+        "bearingTempPresent": true,
+        "m4Raw": 0,
+        "m4Alarm": 0
+      },
+      {
+        "idx": 2,
+        "t": 2.0,
+        "bearingTempPresent": true,
+        "m4Raw": 1,
+        "m4Alarm": 0
+      },
+      {
+        "idx": 3,
+        "t": 3.0,
+        "bearingTempPresent": false,
+        "m4Raw": 1,
+        "m4Alarm": 0
+      },
+      {
+        "idx": 4,
+        "t": 4.0,
+        "bearingTempPresent": false,
+        "m4Raw": 1,
+        "m4Alarm": 0
+      },
+      {
+        "idx": 5,
+        "t": 5.0,
+        "bearingTempPresent": false,
+        "m4Raw": 1,
+        "m4Alarm": 1
+      },
+      {
+        "idx": 6,
+        "t": 6.0,
+        "bearingTempPresent": false,
+        "m4Raw": 1,
+        "m4Alarm": 1
+      },
+      {
+        "idx": 7,
+        "t": 7.0,
+        "bearingTempPresent": true,
+        "m4Raw": 1,
+        "m4Alarm": 1
+      },
+      {
+        "idx": 8,
+        "t": 8.0,
+        "bearingTempPresent": true,
+        "m4Raw": 1,
+        "m4Alarm": 1
+      },
+      {
+        "idx": 9,
+        "t": 9.0,
+        "bearingTempPresent": true,
+        "m4Raw": 1,
+        "m4Alarm": 1
+      }
+    ],
+    "e2eFirstConfirmTimestamp": 5.0,
+    "spikeFollowedByMissingCarryForward": [
+      {
+        "idx": 0,
+        "t": 0.0,
+        "bearingTempPresent": true,
+        "m1Raw": 1,
+        "m1Alarm": 0,
+        "m2Raw": 1,
+        "m2Alarm": 0,
+        "m3Raw": 1,
+        "m3Alarm": 0,
+        "m4Raw": 0
+      },
+      {
+        "idx": 1,
+        "t": 1.0,
+        "bearingTempPresent": false,
+        "m1Raw": 1,
+        "m1Alarm": 0,
+        "m2Raw": 1,
+        "m2Alarm": 0,
+        "m3Raw": 1,
+        "m3Alarm": 0,
+        "m4Raw": 0
+      },
+      {
+        "idx": 2,
+        "t": 2.0,
+        "bearingTempPresent": false,
+        "m1Raw": 1,
+        "m1Alarm": 0,
+        "m2Raw": 1,
+        "m2Alarm": 0,
+        "m3Raw": 1,
+        "m3Alarm": 0,
+        "m4Raw": 0
+      },
+      {
+        "idx": 3,
+        "t": 3.0,
+        "bearingTempPresent": false,
+        "m1Raw": 1,
+        "m1Alarm": 1,
+        "m2Raw": 1,
+        "m2Alarm": 1,
+        "m3Raw": 1,
+        "m3Alarm": 1,
+        "m4Raw": 0
+      },
+      {
+        "idx": 4,
+        "t": 4.0,
+        "bearingTempPresent": false,
+        "m1Raw": 1,
+        "m1Alarm": 1,
+        "m2Raw": 1,
+        "m2Alarm": 1,
+        "m3Raw": 1,
+        "m3Alarm": 1,
+        "m4Raw": 0
+      },
+      {
+        "idx": 5,
+        "t": 5.0,
+        "bearingTempPresent": false,
+        "m1Raw": 1,
+        "m1Alarm": 1,
+        "m2Raw": 1,
+        "m2Alarm": 1,
+        "m3Raw": 1,
+        "m3Alarm": 1,
+        "m4Raw": 0
+      },
+      {
+        "idx": 6,
+        "t": 6.0,
+        "bearingTempPresent": true,
+        "m1Raw": 1,
+        "m1Alarm": 1,
+        "m2Raw": 1,
+        "m2Alarm": 1,
+        "m3Raw": 1,
+        "m3Alarm": 1,
+        "m4Raw": 1
+      },
+      {
+        "idx": 7,
+        "t": 7.0,
+        "bearingTempPresent": true,
+        "m1Raw": 1,
+        "m1Alarm": 1,
+        "m2Raw": 1,
+        "m2Alarm": 1,
+        "m3Raw": 1,
+        "m3Alarm": 1,
+        "m4Raw": 1
+      }
+    ],
+    "s6MissingSampleContamination": [
+      {
+        "scenarioSeed": 3000105,
+        "missingBearingTempRows": 54,
+        "m4Raw1OnMissingRows": 34,
+        "m4Alarm1OnMissingRows": 34
+      },
+      {
+        "scenarioSeed": 3000205,
+        "missingBearingTempRows": 47,
+        "m4Raw1OnMissingRows": 28,
+        "m4Alarm1OnMissingRows": 28
+      },
+      {
+        "scenarioSeed": 3000305,
+        "missingBearingTempRows": 43,
+        "m4Raw1OnMissingRows": 27,
+        "m4Alarm1OnMissingRows": 27
+      },
+      {
+        "scenarioSeed": 3000405,
+        "missingBearingTempRows": 58,
+        "m4Raw1OnMissingRows": 33,
+        "m4Alarm1OnMissingRows": 33
+      },
+      {
+        "scenarioSeed": 3000505,
+        "missingBearingTempRows": 54,
+        "m4Raw1OnMissingRows": 28,
+        "m4Alarm1OnMissingRows": 28
+      }
+    ],
+    "s6Totals": {
+      "missingRows": 256,
+      "m4Raw1OnMissingRows": 150,
+      "m4Alarm1OnMissingRows": 150
+    }
+  },
+  "defectB": {
+    "unitAlternatingEverySecond": {
+      "timestamps": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "thermalExceed": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "flowExceed": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "orRaw": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "confirmed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "unitTwoBlocksTwoSecondsEach": {
+      "timestamps": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "thermalExceed": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "flowExceed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "confirmed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    "e2eActionSequence": [
+      "flow_xlow",
+      "tb_neg",
+      "tb_pos",
+      "flow_high",
+      "flow_xlow",
+      "neutral",
+      "tb_neg",
+      "flow_high"
+    ],
+    "e2eActionDefinition": "tb_pos/tb_neg: bearing_temp +/-40C; flow_xlow: flow*0.15 and delta_p*0.15; flow_high: flow*1.6 and delta_p*1.6; neutral: unchanged. delta_p scales with flow so R_eff=delta_p/(mu*flow) is unchanged.",
+    "e2eRows": [
+      {
+        "idx": 0,
+        "t": 0.0,
+        "ewma_m4_r": -0.07694341183831353,
+        "ewma_m4_q": -13.004123479900091,
+        "ewma_m4_tb": -0.09812810081303014,
+        "clogAlarm": false,
+        "flowAlarm": true,
+        "thermalAlarm": false,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 0,
+        "m4AttrPointwise": "none",
+        "action": "flow_xlow"
+      },
+      {
+        "idx": 1,
+        "t": 1.0,
+        "ewma_m4_r": -0.031515200297401465,
+        "ewma_m4_q": -10.409330298966346,
+        "ewma_m4_tb": -22.198678148701458,
+        "clogAlarm": false,
+        "flowAlarm": true,
+        "thermalAlarm": true,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 0,
+        "m4AttrPointwise": "none",
+        "action": "tb_neg"
+      },
+      {
+        "idx": 2,
+        "t": 2.0,
+        "ewma_m4_r": -0.02634512052126291,
+        "ewma_m4_q": -8.114825612052883,
+        "ewma_m4_tb": 4.828286081242382,
+        "clogAlarm": false,
+        "flowAlarm": true,
+        "thermalAlarm": true,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 0,
+        "m4AttrPointwise": "none",
+        "action": "tb_pos"
+      },
+      {
+        "idx": 3,
+        "t": 3.0,
+        "ewma_m4_r": -0.029650117618301202,
+        "ewma_m4_q": 2.8749408304051576,
+        "ewma_m4_tb": 3.669365109990074,
+        "clogAlarm": false,
+        "flowAlarm": false,
+        "thermalAlarm": true,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 1,
+        "m4AttrPointwise": "thermal_residual_ambiguous",
+        "action": "flow_high"
+      },
+      {
+        "idx": 4,
+        "t": 4.0,
+        "ewma_m4_r": 0.017587265952648402,
+        "ewma_m4_q": -10.757350201029446,
+        "ewma_m4_tb": 2.902435509027441,
+        "clogAlarm": false,
+        "flowAlarm": true,
+        "thermalAlarm": false,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 1,
+        "m4AttrPointwise": "flow_anomaly",
+        "action": "flow_xlow"
+      },
+      {
+        "idx": 5,
+        "t": 5.0,
+        "ewma_m4_r": -0.055797425845842824,
+        "ewma_m4_q": -8.068798837660582,
+        "ewma_m4_tb": 2.175879330735893,
+        "clogAlarm": false,
+        "flowAlarm": true,
+        "thermalAlarm": false,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 1,
+        "m4AttrPointwise": "flow_anomaly",
+        "action": "neutral"
+      },
+      {
+        "idx": 6,
+        "t": 6.0,
+        "ewma_m4_r": -0.08100050105987358,
+        "ewma_m4_q": -6.126934890688911,
+        "ewma_m4_tb": -20.590408964523586,
+        "clogAlarm": false,
+        "flowAlarm": true,
+        "thermalAlarm": true,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 1,
+        "m4AttrPointwise": "flow_anomaly",
+        "action": "tb_neg"
+      },
+      {
+        "idx": 7,
+        "t": 7.0,
+        "ewma_m4_r": -0.056584947052454704,
+        "ewma_m4_q": 4.443699295253931,
+        "ewma_m4_tb": -16.080715159107434,
+        "clogAlarm": false,
+        "flowAlarm": false,
+        "thermalAlarm": true,
+        "a4Or": true,
+        "m4Raw": 1,
+        "m4Alarm": 1,
+        "m4AttrPointwise": "thermal_residual_ambiguous",
+        "action": "flow_high"
+      }
+    ],
+    "e2eMaxSingleChannelContinuousSpanS": {
+      "clog": 0.0,
+      "flow": 2.0,
+      "thermal": 2.0
+    },
+    "e2eFirstConfirmTimestamp": 3.0,
+    "channelVerificationMethod": "sys.settrace on evaluate_methods line 849 reading exact simulator local variables ewma_m4_r, ewma_m4_q, ewma_m4_tb, clog_alarm, flow_alarm, tb_alarm, a4",
+    "attributionPriorityOrder": "if a4: (clog and flow)->hydraulic_compound_ambiguous; elif clog->filter_clogging; elif flow->flow_anomaly; elif tb->thermal_residual_ambiguous; else unknown_ambiguous"
+  },
+  "timestampAndMetricDefects": {
+    "timestampAnomalies": [
+      {
+        "name": "large_gap_0_to_100s",
+        "timestamps": [
+          0.0,
+          100.0
+        ],
+        "raw": [
+          true,
+          true
+        ],
+        "confirmed": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "skip_3_missing_slots_0_then_4_5_6",
+        "timestamps": [
+          0.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "raw": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "confirmed": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "out_of_order_rollback",
+        "timestamps": [
+          0.0,
+          1.0,
+          2.0,
+          0.2,
+          3.0
+        ],
+        "raw": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "confirmed": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "name": "out_of_order_start_high",
+        "timestamps": [
+          10.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "raw": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "confirmed": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "name": "duplicate_timestamps",
+        "timestamps": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          3.0,
+          3.0,
+          4.0
+        ],
+        "raw": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "confirmed": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "fixedDtNormalDurationExample": {
+      "timestamps": [
+        0.0,
+        1.0,
+        100.0
+      ],
+      "dt": 1.0,
+      "computedFaEventsPerHour": 1200.0,
+      "impliedNormalDurationS": 3.0
+    },
+    "preFaultAlarmCreditedAsZeroDelayDetection": {
+      "point_far_pct": 100.0,
+      "false_alarm_events": 1,
+      "false_alarm_events_per_hour": 1200.0,
+      "first_exceed_delay_s": 0.0,
+      "confirm_delay_s": 0.0,
+      "point_mdr_pct": 0.0,
+      "event_mdr_pct": 0.0,
+      "detected": true,
+      "pre_fault_alarm_active": true
+    },
+    "savedPreFaultAlarmActiveTrueCountAcross220Runs": 0,
+    "s9M4PerSeedSaved": [
+      {
+        "seed": 3000108,
+        "pointFarPct": 0.33,
+        "falseAlarmEvents": 2,
+        "falseAlarmEventsPerHour": 12.0
+      },
+      {
+        "seed": 3000208,
+        "pointFarPct": 2.67,
+        "falseAlarmEvents": 6,
+        "falseAlarmEventsPerHour": 36.0
+      },
+      {
+        "seed": 3000308,
+        "pointFarPct": 0.0,
+        "falseAlarmEvents": 0,
+        "falseAlarmEventsPerHour": 0.0
+      },
+      {
+        "seed": 3000408,
+        "pointFarPct": 0.67,
+        "falseAlarmEvents": 1,
+        "falseAlarmEventsPerHour": 6.0
+      },
+      {
+        "seed": 3000508,
+        "pointFarPct": 0.0,
+        "falseAlarmEvents": 0,
+        "falseAlarmEventsPerHour": 0.0
+      }
+    ],
+    "s9M4PerSeedEpisodeBurden": [
+      {
+        "seed": 3000108,
+        "episodeCount": 2,
+        "episodeFirstToLastSpanS": [
+          0.0,
+          0.0
+        ],
+        "episodeSampleWidthS": [
+          1.0,
+          1.0
+        ],
+        "zeroSpanEpisodeCount": 2,
+        "sumSampleWidthS": 2.0
+      },
+      {
+        "seed": 3000208,
+        "episodeCount": 6,
+        "episodeFirstToLastSpanS": [
+          1.0,
+          0.0,
+          0.0,
+          4.0,
+          4.0,
+          1.0
+        ],
+        "episodeSampleWidthS": [
+          2.0,
+          1.0,
+          1.0,
+          5.0,
+          5.0,
+          2.0
+        ],
+        "zeroSpanEpisodeCount": 2,
+        "sumSampleWidthS": 16.0
+      },
+      {
+        "seed": 3000308,
+        "episodeCount": 0,
+        "episodeFirstToLastSpanS": [],
+        "episodeSampleWidthS": [],
+        "zeroSpanEpisodeCount": 0,
+        "sumSampleWidthS": 0
+      },
+      {
+        "seed": 3000408,
+        "episodeCount": 1,
+        "episodeFirstToLastSpanS": [
+          3.0
+        ],
+        "episodeSampleWidthS": [
+          4.0
+        ],
+        "zeroSpanEpisodeCount": 0,
+        "sumSampleWidthS": 4.0
+      },
+      {
+        "seed": 3000508,
+        "episodeCount": 0,
+        "episodeFirstToLastSpanS": [],
+        "episodeSampleWidthS": [],
+        "zeroSpanEpisodeCount": 0,
+        "sumSampleWidthS": 0
+      }
+    ]
+  },
+  "normalScenariosBaseline": [
+    {
+      "scenario": "S1_normal_thermal_ramp",
+      "methods": {
+        "M1": {
+          "pointFarPctMean": 4.67,
+          "faEventsPerHourMean": 7.2,
+          "faEventsPerHourWorst": 12.0
+        },
+        "M2": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        },
+        "M3": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        },
+        "M4": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "S2_intermittent_cooling",
+      "methods": {
+        "M1": {
+          "pointFarPctMean": 6.07,
+          "faEventsPerHourMean": 6.0,
+          "faEventsPerHourWorst": 6.0
+        },
+        "M2": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        },
+        "M3": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        },
+        "M4": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "S3_rpm_viscosity_shift",
+      "methods": {
+        "M1": {
+          "pointFarPctMean": 25.73,
+          "faEventsPerHourMean": 16.8,
+          "faEventsPerHourWorst": 24.0
+        },
+        "M2": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        },
+        "M3": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        },
+        "M4": {
+          "pointFarPctMean": 0.0,
+          "faEventsPerHourMean": 0.0,
+          "faEventsPerHourWorst": 0.0
+        }
+      }
+    }
+  ]
+}

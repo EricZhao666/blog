@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 315" width="820" height="315" role="img" aria-label="同潜过程不同采样率对M4确认延迟的影响">
 <rect width="100%" height="100%" fill="#0f172a" rx="10"/>
-<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">采样率公平对比（同 10 Hz 潜过程抽取 · 统一 EWMA τ=4.0s · 时间戳持续 3.0s）</text>
+<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Content-R11-R1 采样率公平对比（同 10 Hz 潜过程抽取 · τ=4.0s · 通道独立真实时间 3.0s 持续）</text>
 <text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">M4 多变量物理残差在 5 独立测试种子下的条件报警确认延迟均值（秒，附 检出/总事件数）</text>
 <text x="24" y="108" fill="#e2e8f0" font-size="12" font-family="system-ui,sans-serif">S4 过滤器阻塞</text>
 <rect x="165" y="82" width="161.7" height="13" fill="#38bdf8" rx="3"/>

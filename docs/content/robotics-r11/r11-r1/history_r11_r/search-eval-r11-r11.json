@@ -1,0 +1,586 @@
+{
+  "label": "run",
+  "root": "D:\\win_MCP\\workspaces\\blog-m5c-p",
+  "generatedAt": "2026-12-25T08:32:48.166Z",
+  "evalVersion": "R11-SEARCH-EVAL-1",
+  "contract": "M3BR-EVAL-1",
+  "dataReady": true,
+  "techNavigationLoaded": true,
+  "discoverySupported": true,
+  "overall": {
+    "internal": {
+      "count": 12,
+      "top1": 1,
+      "top3": 1,
+      "top5": 1
+    },
+    "ui": {
+      "count": 12,
+      "top1": 1,
+      "top3": 1,
+      "top5": 1
+    },
+    "legacy": {
+      "count": 12,
+      "top1": 1,
+      "top3": 1,
+      "top5": 1
+    }
+  },
+  "byCategory": {
+    "mixed": {
+      "count": 9,
+      "internal": {
+        "count": 9,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 9,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 9,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    },
+    "chinese": {
+      "count": 3,
+      "internal": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "ui": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      },
+      "legacy": {
+        "count": 3,
+        "top1": 1,
+        "top3": 1,
+        "top5": 1
+      }
+    }
+  },
+  "recall": {
+    "recalled": 12,
+    "unrecalled": 0,
+    "rankedLow": 0
+  },
+  "noResult": {
+    "count": 0,
+    "passed": 0,
+    "rows": []
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "r11-01",
+      "category": "mixed",
+      "query": "PTP NTP 时钟同步 边缘缓冲",
+      "expect": [
+        "post:industrial-timeseries-acquisition-time-sync",
+        "series:industrial-time-series"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-timeseries-acquisition-time-sync"
+      ],
+      "uiTop": [
+        "post:industrial-timeseries-acquisition-time-sync"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-timeseries-acquisition-time-sync",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-02",
+      "category": "chinese",
+      "query": "多采样率信号对齐 抗混叠滤波 重采样",
+      "expect": [
+        "post:multirate-signal-alignment-resampling",
+        "series:industrial-time-series"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:multirate-signal-alignment-resampling"
+      ],
+      "uiTop": [
+        "post:multirate-signal-alignment-resampling"
+      ],
+      "scores": [
+        {
+          "id": "post:multirate-signal-alignment-resampling",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-03",
+      "category": "mixed",
+      "query": "零相位滤波 Hampel 异常值识别",
+      "expect": [
+        "post:industrial-signal-preprocessing-filtering-outliers"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-signal-preprocessing-filtering-outliers"
+      ],
+      "uiTop": [
+        "post:industrial-signal-preprocessing-filtering-outliers"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-signal-preprocessing-filtering-outliers",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-04",
+      "category": "mixed",
+      "query": "STFT 窗函数泄漏 同步压缩谱",
+      "expect": [
+        "post:fft-stft-time-frequency-analysis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:fft-stft-time-frequency-analysis"
+      ],
+      "uiTop": [
+        "post:fft-stft-time-frequency-analysis"
+      ],
+      "scores": [
+        {
+          "id": "post:fft-stft-time-frequency-analysis",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-05",
+      "category": "mixed",
+      "query": "Savitzky-Golay 轨迹微分 振动特征",
+      "expect": [
+        "post:motion-trajectory-differentiation-vibration-features"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 2,
+      "discoveryCount": 0,
+      "top": [
+        "post:motion-trajectory-differentiation-vibration-features",
+        "post:industrial-signal-preprocessing-filtering-outliers"
+      ],
+      "uiTop": [
+        "post:motion-trajectory-differentiation-vibration-features",
+        "post:industrial-signal-preprocessing-filtering-outliers"
+      ],
+      "scores": [
+        {
+          "id": "post:motion-trajectory-differentiation-vibration-features",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        },
+        {
+          "id": "post:industrial-signal-preprocessing-filtering-outliers",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-06",
+      "category": "chinese",
+      "query": "工业过程稳态识别 工况分割 方差比",
+      "expect": [
+        "post:industrial-steady-state-detection-regime-segmentation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-steady-state-detection-regime-segmentation"
+      ],
+      "uiTop": [
+        "post:industrial-steady-state-detection-regime-segmentation"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-steady-state-detection-regime-segmentation",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-07",
+      "category": "mixed",
+      "query": "PELT BOCPD 变化点检测 过程漂移",
+      "expect": [
+        "post:changepoint-detection-process-drift-analysis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:changepoint-detection-process-drift-analysis"
+      ],
+      "uiTop": [
+        "post:changepoint-detection-process-drift-analysis"
+      ],
+      "scores": [
+        {
+          "id": "post:changepoint-detection-process-drift-analysis",
+          "score": 4573,
+          "fields": [
+            "title",
+            "tags",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-08",
+      "category": "mixed",
+      "query": "预白化 Granger 因果 传递熵 时滞",
+      "expect": [
+        "post:multivariate-timeseries-correlation-lag-analysis"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:multivariate-timeseries-correlation-lag-analysis"
+      ],
+      "uiTop": [
+        "post:multivariate-timeseries-correlation-lag-analysis"
+      ],
+      "scores": [
+        {
+          "id": "post:multivariate-timeseries-correlation-lag-analysis",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-09",
+      "category": "mixed",
+      "query": "工业软测量 偏最小二乘 UKF 状态估计",
+      "expect": [
+        "post:industrial-soft-sensing-state-estimation"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-soft-sensing-state-estimation"
+      ],
+      "uiTop": [
+        "post:industrial-soft-sensing-state-estimation"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-soft-sensing-state-estimation",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-10",
+      "category": "mixed",
+      "query": "时序预测 共形预测 CQR 预测区间",
+      "expect": [
+        "post:timeseries-forecasting-predictive-uncertainty"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:timeseries-forecasting-predictive-uncertainty"
+      ],
+      "uiTop": [
+        "post:timeseries-forecasting-predictive-uncertainty"
+      ],
+      "scores": [
+        {
+          "id": "post:timeseries-forecasting-predictive-uncertainty",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-11",
+      "category": "mixed",
+      "query": "Gorilla TSM 压缩 水位线 时序数据库",
+      "expect": [
+        "post:industrial-tsdb-realtime-streaming-architecture"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:industrial-tsdb-realtime-streaming-architecture"
+      ],
+      "uiTop": [
+        "post:industrial-tsdb-realtime-streaming-architecture"
+      ],
+      "scores": [
+        {
+          "id": "post:industrial-tsdb-realtime-streaming-architecture",
+          "score": 4511,
+          "fields": [
+            "title",
+            "content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r11-12",
+      "category": "chinese",
+      "query": "冲压机润滑系统 多变量时序诊断 滤芯堵塞",
+      "expect": [
+        "post:stamping-press-lubrication-multivariate-diagnosis-case"
+      ],
+      "status": "top1",
+      "internalRank": 1,
+      "internalPresent": true,
+      "uiRank": 1,
+      "uiPresent": true,
+      "legacyRank": 1,
+      "hit1": true,
+      "hit3": true,
+      "hit5": true,
+      "uiHit1": true,
+      "uiHit3": true,
+      "uiHit5": true,
+      "legacyHit1": true,
+      "legacyHit3": true,
+      "legacyHit5": true,
+      "total": 1,
+      "discoveryCount": 0,
+      "top": [
+        "post:stamping-press-lubrication-multivariate-diagnosis-case"
+      ],
+      "uiTop": [
+        "post:stamping-press-lubrication-multivariate-diagnosis-case"
+      ],
+      "scores": [
+        {
+          "id": "post:stamping-press-lubrication-multivariate-diagnosis-case",
+          "score": 1211,
+          "fields": [
+            "content"
+          ]
+        }
+      ]
+    }
+  ]
+}

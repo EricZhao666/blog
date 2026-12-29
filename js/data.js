@@ -1482,7 +1482,7 @@ const POSTS = [
     excerpt: '基于可复现冲压机润滑系统合成仿真，在 11 类工况与 3 采样率下以独立多种子对照四类方法，并呈现参数失配与耦合反例边界。',
     series: '工业时序数据分析与过程诊断系列',
     seriesOrder: 12,
-    readingMinutes: 13
+    readingMinutes: 31
   }
 ];
 

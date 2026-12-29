@@ -1,0 +1,176 @@
+{
+  "revision": "Content-R11-R1-StageA",
+  "purpose": "Byte-identical archive of Content-R11-R original experiment results, post text/page, and historical frozen evidence from merged PR #84; never overwritten by R11-R1.",
+  "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+  "prNumber": 84,
+  "prState": "MERGED",
+  "prMergedAt": "2026-12-26T14:08:04Z",
+  "archivedFiles": [
+    {
+      "originalPath": "docs/content/robotics-r11/case/results_summary.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/results_summary.json",
+      "bytes": 193733,
+      "sha256": "96b530e070d304dc106fa0345f25214c3deb2b11c5d4033aec2cac6fb8f38af5",
+      "gitBlobSha1": "335bcedc80585c44c86a477e043294b2082ea2ee",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/case/results_summary.csv",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/results_summary.csv",
+      "bytes": 5384,
+      "sha256": "0f0c86262e6f2d8425b8320fa219defaf55a2fbe149068c1bf84b1bb768eb5aa",
+      "gitBlobSha1": "991dda3d551e0d5b2745b362850c9da2bedae4c3",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/case/pointwise_alarms_1hz.csv.gz",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/pointwise_alarms_1hz.csv.gz",
+      "bytes": 90141,
+      "sha256": "a6a3818b222a586b06b459dd24b9edc9215cc8f30c6c63fea778407ab6c5013f",
+      "gitBlobSha1": "a79d28f0610f92c48f556150dae5c9bf8bccf547",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/case/s7_timeseries_sample.csv",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/s7_timeseries_sample.csv",
+      "bytes": 28652,
+      "sha256": "e8971d3fcae84a74c4ea57fff102a60ace3ec38e4e012087ea2bce70401277f1",
+      "gitBlobSha1": "7824ea60a287760642d37773bee8efd03b798fa4",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/case/fig1_lubrication_comparison.svg",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/fig1_lubrication_comparison.svg",
+      "bytes": 3385,
+      "sha256": "7c40ef971ae895de994ef9a4a53c89ac36794fdac3aa7251b11db53590217e03",
+      "gitBlobSha1": "297ddae1127e93392193951bd50c33640e2158a6",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/case/fig2_sampling_tradeoff.svg",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/fig2_sampling_tradeoff.svg",
+      "bytes": 2819,
+      "sha256": "e2f2986e42ec6a401f9234623cd4fba5c8394e442dfa1568982fd69f0be80fb2",
+      "gitBlobSha1": "34026a4a30b4ba0a718d1430b718000b933ae804",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/R11_CONTENT_REPORT.md",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/R11_CONTENT_REPORT.md",
+      "bytes": 10446,
+      "sha256": "fc7d2634a9e78b5f47f42950febd7556d8af68262e3eb5526656436a2c71f559",
+      "gitBlobSha1": "92bc2cb96047c61863aa69ca24ba416b3e12fa17",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/baseline.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/baseline.json",
+      "bytes": 1013,
+      "sha256": "fbc5772ecc3161f4ad7c485951197d9eecd5ab373fd98ded8b6d1b8fa715c711",
+      "gitBlobSha1": "c2df2a41ced403dcd8240faeccfee19b45f0e226",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/evidence/case-recompute.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/case-recompute.json",
+      "bytes": 869,
+      "sha256": "a2d856145bcdf13b9ce1fb4d82e6f73c0f2992df810313635eb1ed67f1fa04bd",
+      "gitBlobSha1": "be7c21443bf1bb755a5ad90b38e7b4f9d4861dfb",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/evidence/content-audit-after.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/content-audit-after.json",
+      "bytes": 50786,
+      "sha256": "3e2d161c6c1ed2abc867fa1f20914597365feb8ff28ed05ee9bc509f5ab896d9",
+      "gitBlobSha1": "c72c0a78bc0d459e4be0df70044d9474f6c86a5c",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/evidence/resource-budget-after.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/resource-budget-after.json",
+      "bytes": 12158,
+      "sha256": "78ec4abd22291ddd1a8575ff3e22a80fcf4f2b24a64d42caa7c8bd1ee82bb089",
+      "gitBlobSha1": "f2a287d5d2908ae83b74ed5b75cfb94befb9c832",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/evidence/pages-artifact-check.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/pages-artifact-check.json",
+      "bytes": 2208,
+      "sha256": "3c5726d7f311c0c3f85972b82feb49a24e0222d0769f10dbce0904ab3d8aa423",
+      "gitBlobSha1": "0c24c5a8c3d37a1ab9fd066ddb76967ee8b3de5a",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/evidence/search-eval-58-r11.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/search-eval-58-r11.json",
+      "bytes": 103361,
+      "sha256": "c275e143a9df9d33d5e5d7e684fb7b365c1161dedfcf02dd86031da4f6aff3c2",
+      "gitBlobSha1": "203237d383b316883f390ae339c3ed273679006c",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "docs/content/robotics-r11/evidence/search-eval-r11-r11.json",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/search-eval-r11-r11.json",
+      "bytes": 13764,
+      "sha256": "6a7de816a9ee0812273133429670a2210d718e83f279125d5f7917207eb7aaa6",
+      "gitBlobSha1": "b0ffda06718c7a5e5ca93560e8cb8d70397a002d",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/stamping-press-lubrication-multivariate-diagnosis-case.md",
+      "bytes": 15414,
+      "sha256": "5e41a05979793abd7358271047318159ab247641b8291a4482dc3fe4b5c5ffac",
+      "gitBlobSha1": "a9aa86bcc6bee3de258274e905a12b39e6a9684f",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    },
+    {
+      "originalPath": "posts/stamping-press-lubrication-multivariate-diagnosis-case.html",
+      "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/stamping-press-lubrication-multivariate-diagnosis-case.html",
+      "bytes": 27081,
+      "sha256": "4b4855c5cf070278abd2efbb81fb3c2901e3b43315d8259fff6a0b255d1752fb",
+      "gitBlobSha1": "4daf27077178ddea5fb4d321534e08c1e1c41410",
+      "sourceCommit": "86b1984fc8876682794f7adc3aae9a389ee6f9b6",
+      "workingTreeMatchedAtArchiveTime": true
+    }
+  ],
+  "sourceScriptPins": {
+    "docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py": {
+      "bytes": 59043,
+      "sha256": "a94c31e1dbd2db0acbb05332419727fc6e451ddacc5c3b2e652871da48f71fe7",
+      "gitBlobSha1": "82cd4f0f49cc302095df924a5d46a4451ab6bc1a"
+    },
+    "docs/content/robotics-r11/case/independent_metrics_audit.py": {
+      "bytes": 9287,
+      "sha256": "6513ef3ef65487935a4fc6863fdb66ff3a62b0d5e4f1d462f57aeb7e85436db3",
+      "gitBlobSha1": "7aae74ac761fda494065728d219d95a06396e1d4"
+    },
+    "docs/content/robotics-r11/case/verify_recompute.py": {
+      "bytes": 4434,
+      "sha256": "618103653d6a3c4e0ddea9ea5298bc23e9a88ddf50bb2a772a437167543c24f5",
+      "gitBlobSha1": "e53c6d66a441ab00d948f94a8d197043ab68e620"
+    },
+    "docs/content/robotics-r11/case/test_case_r11.py": {
+      "bytes": 6538,
+      "sha256": "37ddd7ea92090b72dfa4e48eddeee96f6a47a0d19d015eb15a3226238d657149",
+      "gitBlobSha1": "198ba31b80debbf494223947983070b88d94d87a"
+    }
+  }
+}

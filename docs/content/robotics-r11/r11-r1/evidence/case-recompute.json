@@ -1,0 +1,192 @@
+{
+  "ok": true,
+  "phase": "Content-R11-R1",
+  "schemaVersion": 3,
+  "stageA_deterministicRerun": {
+    "ok": true,
+    "checks": {
+      "exact_json_recompute_match": true,
+      "schema_v3_r11_r1": true,
+      "exact_preserved_train_seeds": true,
+      "exact_preserved_calibration_seeds": true,
+      "exact_preserved_five_test_seeds": true,
+      "disjoint_train_calib_test_splits": true,
+      "persist_duration_3s_and_margin_1_06_unchanged": true,
+      "synthetic_label_explicit": true,
+      "viscosity_kinematic_dynamic_distinguished": true,
+      "scenarios_count_11_including_mismatch_and_overheat": true,
+      "every_scenario_evaluated_on_all_5_test_seeds": true,
+      "sampling_rates_3_from_same_latent": true,
+      "s1_s2_s3_m4_zero_false_alarm_events": true,
+      "s9_5seed_mean_std_worst_and_event_frequency_complete": true,
+      "s6_and_s10_honest_ambiguous_thermal_attribution": true,
+      "s8_honest_counterexample_none_delay": true,
+      "svg_figures_and_pointwise_gz_present": true,
+      "r11_r_frozen_evidence_path_not_overwritten": true
+    }
+  },
+  "stageB_independentPointwiseMetricsAudit": {
+    "ok": true,
+    "independentOfSimulator": true,
+    "phase": "Content-R11-R1",
+    "pointwiseRowsAudited": 33000,
+    "perSeedMethodChecks": 220,
+    "aggregatedMethodChecks": 44,
+    "eventsCsvRowsAudited": 152,
+    "mismatchCount": 0,
+    "mismatches": [],
+    "categoryCounts": {
+      "config_integrity": 0,
+      "pointwise_structure": 0,
+      "channel_score": 0,
+      "channel_state": 0,
+      "channel_duration": 0,
+      "channel_flags": 0,
+      "fusion_output": 0,
+      "attribution": 0,
+      "point_metrics": 0,
+      "event_evidence": 0,
+      "aggregate_metrics": 0,
+      "summary_csv": 0
+    },
+    "categorySamples": {},
+    "checksPerformed": {
+      "configThresholdsAndSeedGuardPassed": true,
+      "channelScoresRecomputedFromRawSensors": true,
+      "channelStateMachinesIndependentlyRecomputed": true,
+      "fusionEventIdsAndMasksIndependentlyRecomputed": true,
+      "eventSlicingNeverSplitByFaultBoundary": true,
+      "s6S10UncertainAttributionIndependentlyVerified": true,
+      "independentS9FiveSeedSummaryComplete": true
+    },
+    "independentS9M4Summary": {
+      "false_alarm_events_per_hour_mean": 8.4,
+      "false_alarm_events_per_hour_std": 8.98,
+      "false_alarm_events_per_hour_worst": 24.0,
+      "false_alarm_events_per_hour_per_seed": [
+        12.0,
+        24.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "point_far_pct_mean": 2.33,
+      "point_far_pct_std": 3.17,
+      "point_far_pct_worst": 8.5,
+      "point_far_pct_per_seed": [
+        1.33,
+        8.5,
+        0.0,
+        1.83,
+        0.0
+      ],
+      "false_alarm_duration_s_per_seed": [
+        8.0,
+        51.0,
+        0,
+        11.0,
+        0
+      ]
+    }
+  },
+  "stageH_historicalFrozenEvidenceIntegrity": {
+    "ok": true,
+    "checks": {
+      "archive_manifest_present": true,
+      "all_16_archived_files_sha256_match_manifest": true,
+      "online_frozen_r11_r_reports_baselines_evidence_unchanged": true,
+      "search_eval_r11_frozen_json_unchanged": true,
+      "original_test_case_r11_py_0_byte_change": true,
+      "run_tests_registry_0_byte_change_117_suites": true
+    },
+    "archivedFilesVerified": [
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/results_summary.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/results_summary.csv",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/pointwise_alarms_1hz.csv.gz",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/s7_timeseries_sample.csv",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/fig1_lubrication_comparison.svg",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/fig2_sampling_tradeoff.svg",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/R11_CONTENT_REPORT.md",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/baseline.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/case-recompute.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/content-audit-after.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/resource-budget-after.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/pages-artifact-check.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/search-eval-58-r11.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/search-eval-r11-r11.json",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/stamping-press-lubrication-multivariate-diagnosis-case.md",
+        "sha256Matches": true
+      },
+      {
+        "archivedPath": "docs/content/robotics-r11/r11-r1/history_r11_r/stamping-press-lubrication-multivariate-diagnosis-case.html",
+        "sha256Matches": true
+      }
+    ],
+    "onlineFrozenFilesVerified": [
+      "docs/content/robotics-r11/R11_CONTENT_REPORT.md",
+      "docs/content/robotics-r11/baseline.json",
+      "docs/content/robotics-r11/evidence/case-recompute.json",
+      "docs/content/robotics-r11/evidence/content-audit-after.json",
+      "docs/content/robotics-r11/evidence/resource-budget-after.json",
+      "docs/content/robotics-r11/evidence/pages-artifact-check.json",
+      "docs/content/robotics-r11/evidence/search-eval-58-r11.json",
+      "docs/content/robotics-r11/evidence/search-eval-r11-r11.json"
+    ],
+    "mismatches": []
+  },
+  "stageC_redteamRound2Regression": {
+    "ok": true,
+    "testsRun": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "checks": {
+      "round2_suite_exact_20_tests_present_and_passing": true,
+      "original_r11_r1_35_test_file_sha_untouched": true,
+      "test68_governance_sha_untouched": true
+    }
+  }
+}

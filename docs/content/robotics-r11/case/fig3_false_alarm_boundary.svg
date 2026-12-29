@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="Content-R11-R1 S9误报警事件频率与M4检出延迟证据">
+<rect width="100%" height="100%" fill="#0f172a" rx="10"/>
+<text x="24" y="30" fill="#f8fafc" font-size="15" font-weight="700" font-family="system-ui,sans-serif">Content-R11-R1 工程误报边界（S9 逐种子误报警事件频率与确认延迟/漏检对照）</text>
+<text x="24" y="52" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">左：S9 参数失配正常工况 M4 每小时误报警事件数（5 独立种子，附点级 FAR% 与误报秒数） ｜ 右：M4 各故障场景条件确认延迟</text>
+<text x="24" y="106" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">种子 30001</text>
+<rect x="98" y="92" width="76.0" height="20" fill="#38bdf8" rx="4"/>
+<text x="182.0" y="106" fill="#cbd5e1" font-size="10.5" font-family="monospace">12.0/h | FAR 1.33% | 8s</text>
+<text x="24" y="144" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">种子 30002</text>
+<rect x="98" y="130" width="152.0" height="20" fill="#38bdf8" rx="4"/>
+<text x="258.0" y="144" fill="#cbd5e1" font-size="10.5" font-family="monospace">24.0/h | FAR 8.50% | 51s</text>
+<text x="24" y="182" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">种子 30003</text>
+<rect x="98" y="168" width="2.0" height="20" fill="#38bdf8" rx="4"/>
+<text x="108.0" y="182" fill="#cbd5e1" font-size="10.5" font-family="monospace">0.0/h | FAR 0.00% | 0s</text>
+<text x="24" y="220" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">种子 30004</text>
+<rect x="98" y="206" width="38.0" height="20" fill="#38bdf8" rx="4"/>
+<text x="144.0" y="220" fill="#cbd5e1" font-size="10.5" font-family="monospace">6.0/h | FAR 1.83% | 11s</text>
+<text x="24" y="258" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">种子 30005</text>
+<rect x="98" y="244" width="2.0" height="20" fill="#38bdf8" rx="4"/>
+<text x="108.0" y="258" fill="#cbd5e1" font-size="10.5" font-family="monospace">0.0/h | FAR 0.00% | 0s</text>
+<line x1="151.2" y1="82" x2="151.2" y2="272" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="155.2" y="82" fill="#f59e0b" font-size="10" font-family="monospace">mean 8.4/h</text>
+<text x="500" y="101" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S4</text>
+<rect x="534" y="88" width="110.8" height="16" fill="#10b981" rx="3"/>
+<text x="650.8" y="100" fill="#cbd5e1" font-size="10.5" font-family="monospace">35.0s (5/5) exact</text>
+<text x="500" y="129" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S5</text>
+<rect x="534" y="116" width="39.9" height="16" fill="#10b981" rx="3"/>
+<text x="579.9" y="128" fill="#cbd5e1" font-size="10.5" font-family="monospace">12.6s (5/5) exact</text>
+<text x="500" y="157" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S6</text>
+<rect x="534" y="144" width="140.6" height="16" fill="#10b981" rx="3"/>
+<text x="680.6" y="156" fill="#cbd5e1" font-size="10.5" font-family="monospace">44.4s (5/5) unc</text>
+<text x="500" y="185" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S7</text>
+<rect x="534" y="172" width="103.9" height="16" fill="#10b981" rx="3"/>
+<text x="643.9" y="184" fill="#cbd5e1" font-size="10.5" font-family="monospace">32.8s (5/5) exact</text>
+<text x="500" y="213" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S8</text>
+<rect x="534" y="200" width="5" height="16" fill="#475569" rx="2"/>
+<text x="545" y="212" fill="#fca5a5" font-size="10.5" font-family="monospace">未检出 (0/5) MDR=100%</text>
+<text x="500" y="241" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S10</text>
+<rect x="534" y="228" width="125.4" height="16" fill="#10b981" rx="3"/>
+<text x="665.4" y="240" fill="#cbd5e1" font-size="10.5" font-family="monospace">39.6s (5/5) unc</text>
+<text x="500" y="269" fill="#e2e8f0" font-size="11" font-family="system-ui,sans-serif">S11</text>
+<rect x="534" y="256" width="102.6" height="16" fill="#10b981" rx="3"/>
+<text x="642.6" y="268" fill="#cbd5e1" font-size="10.5" font-family="monospace">32.4s (5/5) exact</text>
+<text x="24" y="326" fill="#94a3b8" font-size="10" font-family="system-ui,sans-serif">口径说明：每小时误报警事件数为主指标之一；点级 FAR 与误报持续秒数为并列约束披露，不以事后合并事件压低头数。</text>
+<text x="24" y="343" fill="#64748b" font-size="10" font-family="system-ui,sans-serif">unc = thermal_residual_ambiguous（S6/S10 不确定归因保留）；来源：R11-R1 simulate_lubrication_diagnosis.py（纯合成仿真）</text>
+</svg>
