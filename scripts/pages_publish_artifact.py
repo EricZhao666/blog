@@ -77,10 +77,15 @@ def git_tracked_files(root):
     return [x for x in raw.decode('utf-8', 'replace').split('\0') if x]
 
 
+WILDCARD_CHARS = ('*', '?', '[', ']', '{', '}')
+
+
 def _norm_rel(rel):
     rel = str(rel).replace('\\', '/').strip()
     if not rel or rel.startswith('/') or rel.startswith('./'):
         raise ArtifactError('非法相对路径: %r' % rel)
+    if any(ch in rel for ch in WILDCARD_CHARS):
+        raise ArtifactError('发布白名单路径禁止使用通配符: %r' % rel)
     norm = posixpath.normpath(rel)
     if norm != rel or norm.startswith('../') or norm == '..' or '/../' in '/' + norm + '/':
         raise ArtifactError('路径包含越界/未归一化片段: %r' % rel)
@@ -127,9 +132,12 @@ def resolve_allowlist(root, policy_path=DEFAULT_POLICY):
 
     posts_cfg = gen.get('posts')
     if posts_cfg:
+        pat_str = str(posts_cfg.get('pattern', ''))
+        if not (pat_str.startswith('^posts/') and pat_str.endswith('$')) or '.*' in pat_str or '.+' in pat_str:
+            raise ArtifactError('静态文章页授权正则不安全: %r' % pat_str)
         data = json.loads(_read_text(os.path.join(root, posts_cfg['manifest'])))
         rows = data.get(posts_cfg.get('listKey', 'posts'), [])
-        pattern = re.compile(posts_cfg['pattern'])
+        pattern = re.compile(pat_str)
         ids = []
         for row in rows:
             rel = row.get(posts_cfg.get('field', 'rel'), '')
@@ -141,9 +149,12 @@ def resolve_allowlist(root, policy_path=DEFAULT_POLICY):
 
     bodies_cfg = gen.get('bodies')
     if bodies_cfg:
+        pat_str = str(bodies_cfg.get('pattern', ''))
+        if not (pat_str.startswith('^data/posts/') and pat_str.endswith('$')) or '.*' in pat_str or '.+' in pat_str:
+            raise ArtifactError('文章正文授权正则不安全: %r' % pat_str)
         data = json.loads(_read_text(os.path.join(root, bodies_cfg['manifest'])))
         rows = data.get(bodies_cfg.get('listKey', 'posts'), [])
-        pattern = re.compile(bodies_cfg['pattern'])
+        pattern = re.compile(pat_str)
         count = 0
         for row in rows:
             rel = row.get(bodies_cfg.get('field', 'file'), '')
@@ -158,12 +169,15 @@ def resolve_allowlist(root, policy_path=DEFAULT_POLICY):
 
     notes_cfg = gen.get('notes')
     if notes_cfg:
+        pat_str = str(notes_cfg.get('pattern', ''))
+        if not (pat_str.startswith('^notes/') and pat_str.endswith('$')) or '.*' in pat_str or '.+' in pat_str:
+            raise ArtifactError('笔记静态页授权正则不安全: %r' % pat_str)
         index_rel = notes_cfg.get('index', 'notes/index.html')
         add(index_rel, 'notes-index')
         module_path = os.path.join(root, notes_cfg['module'])
         module_text = _read_text(module_path)
         refs = sorted(set(re.findall(notes_cfg['regex'], module_text)))
-        pattern = re.compile(notes_cfg['pattern'])
+        pattern = re.compile(pat_str)
         for rel in refs:
             if not pattern.match(rel):
                 raise ArtifactError('笔记静态页不符合授权模式: %r' % rel)

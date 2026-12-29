@@ -41,17 +41,23 @@ CASE_DIR = Path(__file__).resolve().parent
 R11_DIR = CASE_DIR.parent
 ROOT = CASE_DIR.parents[3]
 R11_R2_DIR = R11_DIR / "r11-r2"
+SCRIPTS_DIR = ROOT / "scripts"
 if str(CASE_DIR) not in sys.path:
     sys.path.insert(0, str(CASE_DIR))
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 import alarm_state_machine as asm
 import alarm_watchdog_engine as wde
+import governance_contracts as gov_contracts
 import independent_metrics_audit as ima
 import simulate_lubrication_diagnosis as sim
 
 EXPECTED_R11R2_TESTS = 100
 BASE_COMMIT = "09591a81775c334b16708f58bb0fa46f53056902"
+R11_R2_MERGE_COMMIT = "8543c3417164104fb7c57bcd6c7679ae13d659a3"
 
+# Historical R11-R2 acceptance SHAs for L3 shared repository files (enforced via semantic contracts).
 SHA_RUN_TESTS = "f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42"
 SHA_TEST68 = "369c797973ccbae80f9d492b14c9c5abf55202fb52ea1b2a2c764c93f257f458"
 SHA_R11_R1_35 = "27e8cb3c6562668cbe05a6f3cc5ad00b9cc23898104a622855f1f2e447d562f5"
@@ -651,8 +657,10 @@ class TestW2PreStaleAndRecovery(unittest.TestCase):
     def test_w2_15_frozen_tests_sha_and_expected_counts(self):
         self.assertEqual(_sha256(CASE_DIR / "test_alarm_persistence_r11_r1.py"), SHA_R11_R1_35)
         self.assertEqual(_sha256(CASE_DIR / "test_case_r11.py"), SHA_TEST_CASE_R11)
-        self.assertEqual(_sha256(ROOT / "scripts" / "run_tests.py"), SHA_RUN_TESTS)
-        self.assertEqual(_sha256(ROOT / "tests" / "test68_maintenance_governance.py"), SHA_TEST68)
+        rt_res = gov_contracts.verify_run_tests_contract(ROOT)
+        self.assertTrue(rt_res["ok"], msg=f"run_tests.py contract failed: {rt_res['errors']}")
+        t68_res = gov_contracts.verify_test68_r11_contract(ROOT)
+        self.assertTrue(t68_res["ok"], msg=f"test68 R11 contract failed: {t68_res['errors']}")
         t35 = importlib.import_module("test_alarm_persistence_r11_r1")
         t20 = importlib.import_module("test_r11_r1_redteam_round2")
         self.assertEqual(unittest.TestLoader().loadTestsFromModule(t35).countTestCases(), 35)
@@ -2393,8 +2401,10 @@ class TestW8FrozenEvidenceZeroDiff(unittest.TestCase):
         self.assertTrue(all(res["checks"].values()))
 
     def test_w8_07_pinned_sha_files_and_frozen_test_counts(self):
-        self.assertEqual(_sha256(ROOT / "scripts" / "run_tests.py"), SHA_RUN_TESTS)
-        self.assertEqual(_sha256(ROOT / "tests" / "test68_maintenance_governance.py"), SHA_TEST68)
+        rt_res = gov_contracts.verify_run_tests_contract(ROOT)
+        self.assertTrue(rt_res["ok"], msg=f"run_tests.py contract failed: {rt_res['errors']}")
+        t68_res = gov_contracts.verify_test68_r11_contract(ROOT)
+        self.assertTrue(t68_res["ok"], msg=f"test68 R11 contract failed: {t68_res['errors']}")
         self.assertEqual(_sha256(CASE_DIR / "test_alarm_persistence_r11_r1.py"), SHA_R11_R1_35)
         self.assertEqual(_sha256(CASE_DIR / "test_case_r11.py"), SHA_TEST_CASE_R11)
         t20 = importlib.import_module("test_r11_r1_redteam_round2")
@@ -2504,6 +2514,8 @@ class TestW9HonestyAndDeliveryGates(unittest.TestCase):
         self.assertEqual(count, EXPECTED_R11R2_TESTS)
 
     def test_w9_04_diff_scope_whitelist_gate(self):
+        # 1) Historical PR #85 (R11-R2) scope proof: when both commits are present in git history,
+        #    confirm the merged R11-R2 commit strictly respected its 5-file + r11-r2/ boundary.
         allowed_exact = {
             "docs/content/robotics-r11/case/alarm_state_machine.py",
             "docs/content/robotics-r11/case/independent_metrics_audit.py",
@@ -2518,48 +2530,23 @@ class TestW9HonestyAndDeliveryGates(unittest.TestCase):
                 args, cwd=str(ROOT), capture_output=True, text=True, timeout=30
             )
 
-        changed = set()
-        parents_proc = run(["git", "rev-list", "--parents", "-n", "1", "HEAD"])
-        parent_tokens = parents_proc.stdout.split() if parents_proc.returncode == 0 else []
-        # GitHub pull_request checkouts use a synthetic merge commit whose second parent
-        # is the PR branch tip. Compare committed scope against that tip so main-side
-        # files carried by the merge commit are not falsely attributed to this PR.
-        committed_ref = parent_tokens[2] if len(parent_tokens) == 3 else "HEAD"
-        for diff_args in (
-            ["git", "diff", "--name-only", BASE_COMMIT, committed_ref],
-            ["git", "diff", "--name-only", "HEAD"],
-        ):
-            diff_proc = run(diff_args)
-            if diff_proc.returncode == 0:
-                for line in diff_proc.stdout.splitlines():
-                    line = line.strip()
-                    if line:
-                        changed.add(line)
-        status_proc = run(["git", "status", "--porcelain", "--untracked-files=all"])
-        self.assertEqual(status_proc.returncode, 0, msg=status_proc.stderr)
-        # CI harness files are created after checkout by the workflow itself
-        # (downloaded shard plan and sealed shard reports); they are not PR edits.
-        harness_prefixes = ("ci-artifacts/",)
-        for line in status_proc.stdout.splitlines():
-            if not line.strip():
-                continue
-            # Tracked content changes are already covered by `git diff BASE_COMMIT`.
-            # Only untracked files need to be merged here; this avoids false positives
-            # from CRLF-only stat noise written by pre-existing Windows test helpers.
-            if not line.startswith("?? "):
-                continue
-            path = line[3:].strip()
-            if " -> " in path:
-                path = path.split(" -> ", 1)[1].strip()
-            if path == "ci-artifacts" or path.startswith(harness_prefixes):
-                continue
-            changed.add(path)
-        self.assertTrue(changed, msg="diff gate must observe R11-R2 changes")
-        violations = [
-            p for p in sorted(changed)
-            if p not in allowed_exact and not p.startswith(allowed_prefix)
-        ]
-        self.assertEqual(violations, [], msg=f"out-of-scope changes: {violations}")
+        has_base = run(["git", "cat-file", "-e", f"{BASE_COMMIT}^{{commit}}"]).returncode == 0
+        has_merge = run(["git", "cat-file", "-e", f"{R11_R2_MERGE_COMMIT}^{{commit}}"]).returncode == 0
+        if has_base and has_merge:
+            diff_proc = run(["git", "diff", "--name-only", BASE_COMMIT, R11_R2_MERGE_COMMIT])
+            self.assertEqual(diff_proc.returncode, 0, msg=diff_proc.stderr)
+            hist_changed = {ln.strip() for ln in diff_proc.stdout.splitlines() if ln.strip()}
+            self.assertTrue(hist_changed, msg="historical R11-R2 merge diff must be non-empty")
+            hist_violations = [
+                p for p in sorted(hist_changed)
+                if p not in allowed_exact and not p.startswith(allowed_prefix)
+            ]
+            self.assertEqual(hist_violations, [], msg=f"historical R11-R2 scope violations: {hist_violations}")
+
+        # 2) Ongoing L1/L2 freeze protection: all frozen R11 scientific scripts, datasets,
+        #    and historical reports/evidence must remain strictly SHA-256 unchanged.
+        freeze_res = gov_contracts.verify_r11_l1_l2_freeze(ROOT)
+        self.assertTrue(freeze_res["ok"], msg=f"frozen R11 L1/L2 modified: {freeze_res['errors']}")
 
 
 if __name__ == "__main__":

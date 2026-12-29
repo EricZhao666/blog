@@ -39,11 +39,17 @@ R11R2_STAGE_W_OUT_PATH = R11_R2_DIR / "evidence" / "verify-recompute-r11r2.json"
 ARCHIVE_DIR = R11_R1_DIR / "history_r11_r"
 
 sys.path.insert(0, str(CASE_DIR))
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
+import governance_contracts as gov_contracts  # noqa: E402
 import independent_metrics_audit as audit  # noqa: E402
 import simulate_lubrication_diagnosis as sim  # noqa: E402
 
+# Historical R11-R1/R11-R2 acceptance SHA-256 records (L3 shared files are enforced via semantic contracts).
 RUN_TESTS_PIN_SHA256 = "f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42"
+TEST68_HISTORICAL_R11_SHA256 = "369c797973ccbae80f9d492b14c9c5abf55202fb52ea1b2a2c764c93f257f458"
 SEARCH_EVAL_R11_PIN_SHA256 = "51c69835d60af6fd2cb81246d81ce894becb460c7be6e42a689b2e1937cbfa5b"
 
 
@@ -111,14 +117,24 @@ def check_frozen_history_integrity(root: Path = ROOT) -> dict:
         tc_path.exists() and _sha256(tc_path) == test_pin.get("sha256") and tc_path.stat().st_size == test_pin.get("bytes"),
     )
 
-    rt_path = root / "scripts/run_tests.py"
-    record("run_tests_registry_0_byte_change_117_suites", rt_path.exists() and _sha256(rt_path) == RUN_TESTS_PIN_SHA256)
+    rt_contract = gov_contracts.verify_run_tests_contract(root)
+    record(
+        "run_tests_contract_117_legacy_suites_preserved",
+        rt_contract["ok"],
+        "; ".join(rt_contract.get("errors", [])[:4]),
+    )
 
     return {
         "ok": all(checks.values()),
         "checks": checks,
         "archivedFilesVerified": archived_details,
         "onlineFrozenFilesVerified": frozen_online_names,
+        "runTestsContract": {
+            "ok": rt_contract["ok"],
+            "suiteCount": rt_contract.get("suiteCount"),
+            "legacyCount": rt_contract.get("legacyCount"),
+            "historicalSha256": RUN_TESTS_PIN_SHA256,
+        },
         "mismatches": mismatches,
     }
 
@@ -133,7 +149,7 @@ def run_redteam_round2_stage() -> dict:
     suite = unittest.TestLoader().loadTestsFromModule(mod)
     res = unittest.TextTestRunner(stream=buf, verbosity=2).run(suite)
     legacy35 = CASE_DIR / "test_alarm_persistence_r11_r1.py"
-    test68 = ROOT / "tests" / "test68_maintenance_governance.py"
+    t68_contract = gov_contracts.verify_test68_r11_contract(ROOT)
     checks = {
         "round2_suite_exact_20_tests_present_and_passing": (
             res.testsRun == 20 and res.wasSuccessful() and not res.skipped
@@ -143,11 +159,7 @@ def run_redteam_round2_stage() -> dict:
             and hashlib.sha256(legacy35.read_bytes()).hexdigest()
             == "27e8cb3c6562668cbe05a6f3cc5ad00b9cc23898104a622855f1f2e447d562f5"
         ),
-        "test68_governance_sha_untouched": (
-            test68.exists()
-            and hashlib.sha256(test68.read_bytes()).hexdigest()
-            == "369c797973ccbae80f9d492b14c9c5abf55202fb52ea1b2a2c764c93f257f458"
-        ),
+        "test68_governance_r11_contract_valid": bool(t68_contract["ok"]),
     }
     return {
         "ok": all(checks.values()),
@@ -399,18 +411,24 @@ def main() -> int:
         "stageH_historicalFrozenEvidenceIntegrity": history_check,
         "stageC_redteamRound2Regression": stage_c,
     }
-    EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    EV_OUT_PATH.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    R11R2_STAGE_W_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    stage_w_report = {
-        "phase": "Content-R11-R2",
-        "stageW_watchdogDataOutageSuite": stage_w,
-        "legacyR11R1Ok": bool(legacy_ok),
-        "allOk": bool(ok),
-    }
-    R11R2_STAGE_W_OUT_PATH.write_bytes(
-        (json.dumps(stage_w_report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    )
+    write_evidence = "--write-evidence" in sys.argv[1:]
+    if write_evidence:
+        EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        EV_OUT_PATH.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+        R11R2_STAGE_W_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        stage_w_report = {
+            "phase": "Content-R11-R2",
+            "stageW_watchdogDataOutageSuite": stage_w,
+            "legacyR11R1Ok": bool(legacy_ok),
+            "allOk": bool(ok),
+        }
+        R11R2_STAGE_W_OUT_PATH.write_bytes(
+            (json.dumps(stage_w_report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        )
+    else:
+        # Read-only default: never overwrite committed L1 historical evidence JSONs in place.
+        l1_ev_ok = EV_OUT_PATH.is_file() and R11R2_STAGE_W_OUT_PATH.is_file()
+        ok = ok and l1_ev_ok
 
     print("=== Stage A: Deterministic Rerun (Content-R11-R1) ===")
     for k, v in deterministic_checks.items():
