@@ -8,7 +8,7 @@ Stage B: Independent pointwise & state-machine recomputation via standalone
 Stage H: Frozen R11-R historical evidence, archive hashes, original test_case_r11.py (0-byte
          change) and run_tests.py registry integrity verification.
 Stage W: R11-R2 independent watchdog & complete data-outage protection suite (test_r11_r2_watchdog,
-         expected 98 tests, zero failures/errors/skips). Stage W result is written separately to
+         expected 100 tests, zero failures/errors/skips). Stage W result is written separately to
          docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json so the legacy
          R11-R1 evidence JSON stays byte-identical.
 
@@ -223,7 +223,7 @@ def _run_stagew_batch(batch: tuple) -> dict:
 
 
 def run_watchdog_r11r2_stage() -> dict:
-    """Stage W (R11-R2): run all 98 watchdog/data-outage tests across 3 isolated workers."""
+    """Stage W (R11-R2): run all 100 watchdog/data-outage tests across 3 isolated workers."""
     if "test_r11_r2_watchdog" in sys.modules:
         mod = importlib.reload(sys.modules["test_r11_r2_watchdog"])
     else:
@@ -236,8 +236,8 @@ def run_watchdog_r11r2_stage() -> dict:
     errors = sum(b["errors"] for b in batches)
     skipped = sum(b["skipped"] for b in batches)
     checks = {
-        "r11r2_expected_98_tests_present_and_passing": (
-            expected == 98
+        "r11r2_expected_100_tests_present_and_passing": (
+            expected == 100
             and tests_run == expected
             and failures == 0
             and errors == 0
@@ -373,7 +373,7 @@ def main() -> int:
     if stage_w is None:
         stage_w = {
             "ok": False,
-            "expectedTests": 98,
+            "expectedTests": 100,
             "testsRun": 0,
             "failures": 0,
             "errors": 1,

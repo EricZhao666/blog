@@ -1,0 +1,52 @@
+{
+  "phase": "Content-R11-R2-FINAL",
+  "scope": "default_tick_period_realtime_observation",
+  "config": {
+    "data_timeout_s": 3.0,
+    "tick_period_s_default": 0.25,
+    "tick_period_formula": "data_timeout_s / 12",
+    "default_tick_period_divisor": 12.0,
+    "explicit_tick_period_override_preserved": true
+  },
+  "method": "In-process Python worker thread with time.monotonic() and real sleeps; three separate zero-new-frame timeout trials using default tick_period_s (no explicit override).",
+  "observations": [
+    {
+      "trial": 1,
+      "periodic_ticks_observed": 12,
+      "release_delay_s": 3.004844,
+      "release_overrun_s": 0.004844,
+      "tick_schedule_lateness_mean_s": 0.008575,
+      "tick_schedule_lateness_max_s": 0.013203,
+      "tick_period_max_abs_deviation_s": 0.003217
+    },
+    {
+      "trial": 2,
+      "periodic_ticks_observed": 12,
+      "release_delay_s": 3.014349,
+      "release_overrun_s": 0.014349,
+      "tick_schedule_lateness_mean_s": 0.007817,
+      "tick_schedule_lateness_max_s": 0.014392,
+      "tick_period_max_abs_deviation_s": 0.013655
+    },
+    {
+      "trial": 3,
+      "periodic_ticks_observed": 12,
+      "release_delay_s": 3.014437,
+      "release_overrun_s": 0.014437,
+      "tick_schedule_lateness_mean_s": 0.008447,
+      "tick_schedule_lateness_max_s": 0.014597,
+      "tick_period_max_abs_deviation_s": 0.01306
+    }
+  ],
+  "summary": {
+    "trials": 3,
+    "release_delay_s_min": 3.004844,
+    "release_delay_s_mean": 3.01121,
+    "release_delay_s_max": 3.014437,
+    "release_overrun_s_max": 0.014437,
+    "tick_schedule_lateness_max_s": 0.014597,
+    "tick_period_max_abs_deviation_s": 0.013655
+  },
+  "host_note": "Observed in a local isolated worktree; thread-scheduling latency and jitter are host-dependent observations, not fixed guarantees, and vary across runs and CI runners.",
+  "soft_realtime_and_health_boundary": "These are soft real-time software-watchdog observations, not a hard real-time guarantee and not evidence of a real PLC deployment. After worker stop or unexpected exit, get_snapshot() is historical state and must not be interpreted as current live diagnostic status; get_health_status() provides a minimal read-only liveness qualifier."
+}

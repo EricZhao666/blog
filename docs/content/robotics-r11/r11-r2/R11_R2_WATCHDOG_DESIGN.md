@@ -35,8 +35,9 @@
 - 事件类型：`RegimeEvent`、`WatchdogTick`、`DataEvent`。
 - 堆键：`(key_rx, priority_rank, seq)`；同一时刻优先级 `RegimeEvent(0) < WatchdogTick(1) < DataEvent(2)`。
 - 入口：`submit_data()`、`submit_regime()`、`submit_watchdog_tick()`、`start()`、`stop()`、`get_snapshot()`；手动确定性模式另提供 `advance_to()`、`pump_once()`、`drain()`。
-- 唯一消费者线程使用 `Condition.wait(timeout)` 按 `tick_period_s = data_timeout_s / 4` 自唤醒，在零新帧时持续读取本地单调时钟并生成周期 `WatchdogTick`；因此完全断流时仍可自主解除过期报警。
+- 唯一消费者线程使用 `Condition.wait(timeout)` 按 `tick_period_s = data_timeout_s / 12` 自唤醒（批准的默认 `data_timeout_s = 3.0s` 对应 `tick_period_s = 0.25s`；显式传入 `tick_period_s` 时保持调用方值不变），在零新帧时持续读取本地单调时钟并生成周期 `WatchdogTick`；因此完全断流时仍可自主解除过期报警。
 - 单写者线程亲和性断言阻止跨线程直接驱动状态机；快照返回深拷贝，监听器异常被捕获不杀死看门狗线程。
+- **软实时与快照健康边界：**线程唤醒与超时释放是软实时观测，实际延迟与调度抖动受宿主和线程调度影响，不构成严格实时保证；实测观测值记录在实施报告与 `evidence/watchdog-default-tick-realtime-r11r2.json`。新增最小只读 `get_health_status()`（`worker_state`、`worker_alive`、`snapshot_is_live_diagnostic` 等）；Worker 停止或异常退出后，`get_snapshot()` 只是最后历史快照，**不得被解释为当前实时诊断状态**，该健康接口不扩展为完整服务监控重构。
 
 ### 3.3 独立审计器（`docs/content/robotics-r11/case/independent_metrics_audit.py`）
 
@@ -70,8 +71,8 @@ heap key order: (rx, rank, seq)
 
 ## 6. 测试矩阵摘要
 
-- W1–W2：`tick` 非破坏、前置 stale、时间戳异常、五态恢复防继承、regime 边界（30 项）。
-- W3：真实时间等待、后台自唤醒、采集线程停止、启动停止与监听顺序（10 项）。
+- W1–W2：`tick` 非破坏、前置 stale、时间戳异常、五态恢复防继承、regime 边界、默认周期契约与报告公式守卫（31 项）。
+- W3：真实时间等待、后台自唤醒、采集线程停止、启动停止与监听顺序、默认周期真实释放延迟/调度抖动观测（11 项）。
 - W4：可控时钟 A–F、3s/30s/3600s 断流、同刻全排列、方法族隔离、非均匀积分对齐（16 项）。
 - W5：并发提交、快照原子性、单写者越权拒绝、监听器故障、冻结时间戳洪泛（10 项）。
 - W6：融合分区、事件切片与工程指标契约（10 项）。
@@ -79,8 +80,8 @@ heap key order: (rx, rank, seq)
 - W8：33,000 行 / 152 事件 / 44 聚合 / SHA 冻结证据零差异（10 项）。
 - W9：报告诚实声明、故障注入证据 Schema、测试计数与改动范围白名单（4 项）。
 
-合计 98 项新增测试，通过 `verify_recompute.py` Stage W 接入正式 117 套 CI 的 `maintenance-governance` 套件。
+合计 100 项新增测试，通过 `verify_recompute.py` Stage W 接入正式 117 套 CI 的 `maintenance-governance` 套件。
 
 ## 7. 非目标与诚实边界
 
-本设计不修改任何训练/校准/测试种子，不放宽任何冻结阈值，不修改原始 R11-R 或 R11-R1 证据与报告，不声称仿真看门狗等于真实 PLC 通信系统已部署 watchdog，也不启动 Content-R12 或 M5E。
+本设计不修改任何训练/校准/测试种子，不放宽任何冻结阈值，不修改原始 R11-R 或 R11-R1 证据与报告，不声称仿真看门狗等于真实 PLC 通信系统已部署 watchdog，不声称线程调度具备严格实时保证；Worker 停止或异常退出后历史报警快照不得被解释为当前实时诊断状态；也不启动 Content-R12 或 M5E。

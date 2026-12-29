@@ -49,7 +49,7 @@ import alarm_watchdog_engine as wde
 import independent_metrics_audit as ima
 import simulate_lubrication_diagnosis as sim
 
-EXPECTED_R11R2_TESTS = 98
+EXPECTED_R11R2_TESTS = 100
 BASE_COMMIT = "09591a81775c334b16708f58bb0fa46f53056902"
 
 SHA_RUN_TESTS = "f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42"
@@ -429,6 +429,39 @@ class TestW1TickReadOnly(unittest.TestCase):
             sm.step(0.0, True, True, 20.0)
             self.assertEqual(m2.call_count, 1)
 
+    def test_w1_15_default_tick_period_contract_matches_approved_defaults(self):
+        engine = wde.SingleWriterWatchdogEngine([_spec()], threaded=False)
+        self.assertEqual(engine.data_timeout_s, 3.0)
+        self.assertEqual(engine.tick_period_s, 0.25)
+        self.assertEqual(wde.DEFAULT_TICK_PERIOD_DIVISOR, 12.0)
+        self.assertAlmostEqual(
+            engine.tick_period_s, engine.data_timeout_s / 12.0, places=12
+        )
+        explicit = wde.SingleWriterWatchdogEngine(
+            [_spec()], threaded=False, tick_period_s=0.4
+        )
+        self.assertEqual(explicit.tick_period_s, 0.4)
+        self.assertEqual(explicit.data_timeout_s, 3.0)
+        self.assertIn("data_timeout_s / 12", wde.__doc__ or "")
+        self.assertNotIn("data_timeout_s / 4", wde.__doc__ or "")
+        for name in (
+            "R11_R2_WATCHDOG_DESIGN.md",
+            "R11_R2_IMPLEMENTATION_REPORT.md",
+        ):
+            text = (R11_R2_DIR / name).read_text(encoding="utf-8")
+            self.assertIn("tick_period_s = data_timeout_s / 12", text, msg=name)
+            self.assertIn("0.25", text, msg=name)
+            self.assertNotIn("data_timeout_s / 4", text, msg=name)
+            self.assertIn("get_health_status", text, msg=name)
+            self.assertIn("不得被解释为当前实时诊断状态", text, msg=name)
+        self.assertTrue(
+            (
+                R11_R2_DIR
+                / "evidence"
+                / "watchdog-default-tick-realtime-r11r2.json"
+            ).is_file()
+        )
+
 
 # ====================================================================== W2
 class TestW2PreStaleAndRecovery(unittest.TestCase):
@@ -655,10 +688,10 @@ class TestW3RealTimeThreaded(unittest.TestCase):
             [_spec()],
             threaded=True,
             data_timeout_s=3.0,
-            tick_period_s=0.75,
             listener=cap,
         ).start()
         try:
+            self.assertEqual(eng.tick_period_s, 0.25)
             for i in range(4):
                 eng.submit_data(float(i), [(True, True, 20.0)])
             active = cap.wait_for(
@@ -917,6 +950,115 @@ class TestW3RealTimeThreaded(unittest.TestCase):
             self.assertEqual(rel["event_kind"], "tick")
         finally:
             self.assertTrue(eng.stop(drain=True, timeout=2.0))
+
+    def test_w3_11_default_tick_period_realtime_latency_and_jitter(self):
+        trials = []
+        for trial in range(3):
+            cap = _Capture()
+            eng = wde.SingleWriterWatchdogEngine(
+                [_spec(persist=3.0, dt=1.0)],
+                threaded=True,
+                data_timeout_s=3.0,
+                listener=cap,
+            ).start()
+            try:
+                self.assertEqual(eng.tick_period_s, 0.25)
+                health = eng.get_health_status()
+                self.assertEqual(health["worker_state"], "running")
+                self.assertTrue(health["snapshot_is_live_diagnostic"])
+                for i in range(4):
+                    eng.submit_data(float(i), [(True, True, 20.0)])
+                cap.wait_for(
+                    lambda s: s["alarm"] == 1
+                    and s["event_id"] == 1
+                    and _ch(s)["state"] == 2,
+                    timeout=2.0,
+                )
+                data_snaps = [
+                    s for s in cap.copy_snaps() if s["event_kind"] == "data"
+                ]
+                self.assertTrue(data_snaps)
+                last_data_rx = float(data_snaps[-1]["rx_now_s"])
+                rel = cap.wait_for(
+                    lambda s: s["alarm"] == 0
+                    and "data_invalid_timeout" in s["release_reason"],
+                    timeout=8.0,
+                )
+                snaps = cap.copy_snaps()
+                ticks = [
+                    s
+                    for s in snaps
+                    if s["event_kind"] == "tick"
+                    and s.get("tick_source") == "periodic"
+                ]
+                self.assertGreaterEqual(len(ticks), 3)
+                tick_rx = [float(s["rx_now_s"]) for s in ticks]
+                lateness = [
+                    max(0.0, float(s["rx_now_s"]) - float(s["scheduled_rx_s"]))
+                    for s in ticks
+                ]
+                intervals = [
+                    b - a for a, b in zip(tick_rx, tick_rx[1:])
+                ]
+                period_devs = [
+                    abs(dt - eng.tick_period_s) for dt in intervals
+                ]
+                release_delay = float(rel["rx_now_s"]) - last_data_rx
+                release_overrun = release_delay - eng.data_timeout_s
+                self.assertGreaterEqual(
+                    release_delay, eng.data_timeout_s - 1e-6
+                )
+                self.assertLessEqual(release_delay, 8.0)
+                self.assertGreaterEqual(release_overrun, -1e-6)
+                self.assertLessEqual(release_overrun, 5.0)
+                self.assertLessEqual(max(lateness), 5.0)
+                self.assertEqual(rel["event_id"], 0)
+                self.assertEqual(rel["dur_s"], 0.0)
+                self.assertEqual(_ch(rel)["data_quality"], "data_timeout")
+                self.assertEqual(rel["event_kind"], "tick")
+                self.assertEqual(rel["is_data_invalidation_release"], 1)
+                trials.append(
+                    {
+                        "trial": trial + 1,
+                        "release_delay_s": round(release_delay, 6),
+                        "release_overrun_s": round(release_overrun, 6),
+                        "tick_schedule_lateness_mean_s": round(
+                            sum(lateness) / len(lateness), 6
+                        ),
+                        "tick_schedule_lateness_max_s": round(
+                            max(lateness), 6
+                        ),
+                        "tick_period_max_abs_deviation_s": round(
+                            max(period_devs) if period_devs else 0.0, 6
+                        ),
+                        "periodic_ticks_observed": len(ticks),
+                    }
+                )
+            finally:
+                self.assertTrue(eng.stop(drain=True, timeout=2.0))
+                health = eng.get_health_status()
+                self.assertEqual(health["worker_state"], "stopped")
+                self.assertFalse(health["snapshot_is_live_diagnostic"])
+        summary = {
+            "trials": len(trials),
+            "release_delay_s_min": min(x["release_delay_s"] for x in trials),
+            "release_delay_s_mean": round(
+                sum(x["release_delay_s"] for x in trials) / len(trials), 6
+            ),
+            "release_delay_s_max": max(x["release_delay_s"] for x in trials),
+            "release_overrun_s_max": max(
+                x["release_overrun_s"] for x in trials
+            ),
+            "tick_schedule_lateness_max_s": max(
+                x["tick_schedule_lateness_max_s"] for x in trials
+            ),
+        }
+        print(
+            "R11R2_REALTIME_METRICS="
+            + json.dumps(
+                {"trials": trials, "summary": summary}, sort_keys=True
+            )
+        )
 
 
 # ====================================================================== W4
@@ -2356,7 +2498,7 @@ class TestW9HonestyAndDeliveryGates(unittest.TestCase):
                     self.assertIn(field, point, msg=f"{key}:{field}")
 
     def test_w9_03_r11r2_test_count_constant_matches_loader(self):
-        self.assertEqual(EXPECTED_R11R2_TESTS, 98)
+        self.assertEqual(EXPECTED_R11R2_TESTS, 100)
         mod = sys.modules[__name__]
         count = unittest.TestLoader().loadTestsFromModule(mod).countTestCases()
         self.assertEqual(count, EXPECTED_R11R2_TESTS)

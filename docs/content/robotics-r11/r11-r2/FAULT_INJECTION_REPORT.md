@@ -4,7 +4,7 @@
 
 本报告汇总 `SingleWriterWatchdogEngine` 在受控虚拟单调时钟与真实线程两种驱动方式下的故障注入结果。**诚实边界声明：** 所有场景均为仿真/进程内软件看门狗验证，不等同于真实 PLC 已部署硬件看门狗或通信链路看门狗；不宣称真实 PLC 通信系统已经部署 watchdog，也不代表任何现场安全认证。
 
-证据文件：`docs/content/robotics-r11/r11-r2/evidence/watchdog-fault-injection-r11r2.json`（`phase = Content-R11-R2`，`allScenariosPassed = true`，每个轨迹点包含 `alarm`、`event_id`、`dur_s`、`data_quality`、`release_reason`）。运行时配置保持冻结值：`persist_s = 3.0`、`data_timeout_s = 3.0`、`tick_period_s = 0.25`、`expected_dt_s = 1.0`，训练/校准/测试种子与 R11-R1 完全一致。
+证据文件：`docs/content/robotics-r11/r11-r2/evidence/watchdog-fault-injection-r11r2.json`（`phase = Content-R11-R2`，`allScenariosPassed = true`，每个轨迹点包含 `alarm`、`event_id`、`dur_s`、`data_quality`、`release_reason`）。运行时配置保持冻结值：`persist_s = 3.0`、`data_timeout_s = 3.0`、默认 `tick_period_s = data_timeout_s / 12 = 0.25`（显式传入时仍可覆盖）、`expected_dt_s = 1.0`，训练/校准/测试种子与 R11-R1 完全一致。
 
 ## 2. 场景 A–F 结果
 
@@ -37,3 +37,9 @@
 3. **释放原因不变量：** 数据失效只输出 `data_invalid_timeout` / `evidence_expired` / `time_gap_reset`，停用输出 `regime_exit`，任何超时/watchdog 路径均不输出 `recovered`。
 4. **单写者与顺序不变量：** 同刻优先级 `RegimeEvent(0) < WatchdogTick(1) < DataEvent(2)`；状态机只由 engine 消费者线程或手动模式所有者驱动；快照为原子深拷贝。
 5. **非部署声明：** 证据 JSON 的 `honesty` 字段与各报告均明确本结果不等同于真实 PLC 部署 watchdog。
+
+## 5. R11-R2-FINAL 默认周期软实时观测与快照健康边界
+
+- 默认 `tick_period_s = data_timeout_s / 12` 在 `data_timeout_s = 3.0` 下为 `0.25`，显式传入自定义 `tick_period_s` 的调用契约保持不变。
+- W3-11 以默认周期执行 3 次真实时间无新帧断流试验：实际超时释放延迟 `3.004844s / 3.011210s / 3.014437s`（最小/均值/最大），相对 3.0s 预算最大 overrun `0.014437s`，periodic tick 调度 lateness 最大 `0.014597s`，tick 周期绝对偏差最大 `0.013655s`；观测记录见 `evidence/watchdog-default-tick-realtime-r11r2.json`。这些数值是宿主与调度相关的软实时观测，**不构成严格实时保证**。
+- Worker 停止或异常退出后，`get_snapshot()` 仅代表最后历史报警快照，不得被解释为当前实时诊断状态；只读 `get_health_status()` 以 `worker_state`、`worker_alive`、`snapshot_is_live_diagnostic` 提供最小健康限定，不扩大为完整服务监控重构。
