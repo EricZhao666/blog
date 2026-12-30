@@ -8,7 +8,6 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { chromium } = require('playwright');
 const { createSwitchServer, listen } = require('./helpers/switch-server');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -74,9 +73,16 @@ async function poll(fn, predicate, timeout = 10000, interval = 100) {
   return { ok: false, value: last };
 }
 
-// F3 场景稳态判定：与 F3 最终断言保持一致，等待 V2 SW 完成激活且双缓存（核心 + 运行期）齐全、
-// 无旧版本或其他不允许缓存；仅作用于当前场景，不改变生产 SW 按需创建运行期缓存的契约。
-function isF3Settled(s, expectedVersion, expectedDraft) {
+const CONC_PER_REQUEST_TIMEOUT_MS = 10000;
+const CONC_GROUP_TIMEOUT_MS = 15000;
+const CONC_DIAG_TIMEOUT_MS = 3000;
+const CONC_CLEANUP_TIMEOUT_MS = 5000;
+
+// 终态稳态判定（适用于 A / B2 / C2 / D2 / E2 / F3）：与最终断言严格对齐，
+// 等待 V2 SW 完成激活（activeState=activated）、版本一致、草稿完整恢复且精确双缓存
+// （blog-<ver> 与 blog-rt-<ver>，无旧版本或其他不允许缓存）。
+// 仅作用于明确要求双缓存终态的测试检查点，不改变生产 SW 按需创建运行期缓存的契约。
+function isFinalHandoffSettled(s, expectedVersion, expectedDraft) {
   if (!s || s.error || !Array.isArray(s.caches)) return false;
   const coreCache = 'blog-' + expectedVersion;
   const runtimeCache = 'blog-rt-' + expectedVersion;
@@ -94,6 +100,360 @@ function isF3Settled(s, expectedVersion, expectedDraft) {
     s.editorValue === expectedDraft &&
     s.draftContent === expectedDraft &&
     cachesExact;
+}
+
+// 兼容导出别名：保留 F3 已验收函数名
+function isF3Settled(s, expectedVersion, expectedDraft) {
+  return isFinalHandoffSettled(s, expectedVersion, expectedDraft);
+}
+
+// 过渡期同步信号（适用于 C1 与 D 阶段一）：确认页面已进入目标版本、草稿已恢复、
+// 新 SW 已接管控制权且旧版本缓存已清理，但刻意不等待 activeState=activated 或完整预热双缓存，
+// 以保留首次刷新后 activating / warmOptionalAssets 期间的真实并发测试窗口。
+function isTransitionHandoffReady(s, expectedVersion, expectedDraft, oldVersion = M5A_VERSION) {
+  if (!s || s.error || !Array.isArray(s.caches)) return false;
+  const coreCache = 'blog-' + expectedVersion;
+  const activeOk = s.activeState === 'activating' || s.activeState === 'activated';
+  const hasCore = s.caches.indexOf(coreCache) !== -1;
+  const hasOld = !!(oldVersion && s.caches.some(name => name.indexOf(oldVersion) !== -1));
+  return s.appVersion === expectedVersion &&
+    s.controller === expectedVersion &&
+    s.active === expectedVersion &&
+    activeOk &&
+    s.waiting === null &&
+    !s.installing &&
+    s.hasEditor === true &&
+    s.editorValue === expectedDraft &&
+    s.draftContent === expectedDraft &&
+    hasCore &&
+    !hasOld;
+}
+
+// 页面内有界并发请求执行器（可被 page.evaluate 序列化执行，也可在无浏览器单测中通过 _fetchImpl 直接调用）：
+// 第一层保护：每个请求独立 AbortController + 独立超时，完整消费响应体，记录阶段与耗时并清理定时器/流资源。
+async function inPageConcurrentFetch(cfg) {
+  const urls = Array.isArray(cfg && cfg.urls) ? cfg.urls : [];
+  const timeoutMs = Math.max(1, Number(cfg && cfg.perRequestTimeoutMs) || 10000);
+  const fetchFn = (cfg && typeof cfg._fetchImpl === 'function') ? cfg._fetchImpl : fetch;
+  const globalObj = (typeof window !== 'undefined' && window) ? window : null;
+  const tracker = urls.map(u => ({
+    url: u,
+    stage: 'init',
+    elapsedMs: 0,
+    headersAtMs: null,
+    bodyDoneAtMs: null,
+    status: null,
+    mismatch: '',
+    bodyBytes: 0,
+    timedOut: false,
+    errorType: null,
+    error: null
+  }));
+  if (globalObj) {
+    globalObj.__VH_CONC_PROGRESS__ = {
+      scenario: (cfg && cfg.scenario) || 'D-slow-network',
+      startedAt: Date.now(),
+      requests: tracker
+    };
+  }
+  const runOne = async (u, idx) => {
+    const rec = tracker[idx];
+    const t0 = Date.now();
+    const ac = typeof AbortController === 'function' ? new AbortController() : null;
+    let timer = null;
+    let abortReject = null;
+    let aborted = false;
+    const abortPromise = new Promise((_, reject) => { abortReject = reject; });
+    abortPromise.catch(() => {});
+    const triggerTimeout = () => {
+      if (aborted) return;
+      aborted = true;
+      rec.timedOut = true;
+      const prevStage = rec.stage;
+      rec.stage = 'timeout-at-' + prevStage;
+      rec.errorType = 'TimeoutAbortError';
+      rec.error = 'request timeout after ' + timeoutMs + 'ms at ' + prevStage;
+      if (ac) { try { ac.abort(); } catch (e) {} }
+      const err = new Error(rec.error);
+      err.name = 'TimeoutAbortError';
+      if (abortReject) abortReject(err);
+    };
+    timer = setTimeout(triggerTimeout, timeoutMs);
+    let resp = null;
+    try {
+      rec.stage = 'fetching';
+      resp = await Promise.race([
+        fetchFn(u, ac ? { signal: ac.signal } : undefined),
+        abortPromise
+      ]);
+      rec.headersAtMs = Date.now() - t0;
+      rec.status = resp && typeof resp.status === 'number' ? resp.status : null;
+      rec.mismatch = (resp && resp.headers && typeof resp.headers.get === 'function')
+        ? (resp.headers.get('X-App-Version-Mismatch') || '') : '';
+      rec.stage = 'headers-received';
+      if (aborted) {
+        const err = new Error(rec.error || 'aborted');
+        err.name = 'TimeoutAbortError';
+        throw err;
+      }
+      rec.stage = 'reading-body';
+      const text = await Promise.race([
+        resp && typeof resp.text === 'function' ? resp.text() : Promise.resolve(''),
+        abortPromise
+      ]);
+      rec.bodyBytes = typeof text === 'string' ? text.length : 0;
+      rec.bodyDoneAtMs = Date.now() - t0;
+      rec.stage = 'done';
+    } catch (e) {
+      if (resp && resp.body && typeof resp.body.cancel === 'function') {
+        try { resp.body.cancel().catch(() => {}); } catch (ce) {}
+      }
+      if (!rec.timedOut) {
+        const prevStage = rec.stage;
+        rec.stage = 'error-at-' + prevStage;
+        rec.errorType = (e && e.name) ? String(e.name) : 'Error';
+        rec.error = String((e && e.message) || e);
+      }
+    } finally {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      rec.elapsedMs = Date.now() - t0;
+    }
+    return rec;
+  };
+  const results = await Promise.all(urls.map((u, idx) => runOne(u, idx)));
+  return { results };
+}
+
+// 第二层保护：Node 侧并发组总超时 + 有界诊断采集 + 有界上下文清理，永不吞错或无限等待。
+async function runBoundedConcurrentFetch(page, urls, opts) {
+  const options = opts || {};
+  const perRequestTimeoutMs = Math.max(1, Number(options.perRequestTimeoutMs) || CONC_PER_REQUEST_TIMEOUT_MS);
+  const groupTimeoutMs = Math.max(1, Number(options.groupTimeoutMs) || CONC_GROUP_TIMEOUT_MS);
+  const diagTimeoutMs = Math.max(1, Number(options.diagTimeoutMs) || CONC_DIAG_TIMEOUT_MS);
+  const cleanupTimeoutMs = Math.max(1, Number(options.cleanupTimeoutMs) || CONC_CLEANUP_TIMEOUT_MS);
+  const scenario = options.scenario || 'D-slow-network';
+  const browserName = options.browserName || CHANNEL;
+  const evaluateFn = options.evaluateFn || (cfg => page.evaluate(inPageConcurrentFetch, cfg));
+  const diagFn = options.diagFn || (async () => {
+    const info = await swInfo(page);
+    let progress = null;
+    try {
+      progress = await page.evaluate(() => window.__VH_CONC_PROGRESS__ || null);
+    } catch (e) {}
+    return { info, progress };
+  });
+  const cleanupFn = typeof options.cleanupFn === 'function' ? options.cleanupFn : null;
+
+  const t0 = Date.now();
+  let groupTimer = null;
+  let outerTimedOut = false;
+  let evaluateError = null;
+  let payload = null;
+
+  const groupTimeoutPromise = new Promise(resolve => {
+    groupTimer = setTimeout(() => {
+      outerTimedOut = true;
+      resolve({ __outerTimeout: true });
+    }, groupTimeoutMs);
+  });
+
+  const evalPromise = Promise.resolve()
+    .then(() => evaluateFn({ urls, perRequestTimeoutMs, scenario, browser: browserName }))
+    .catch(err => ({ __evalError: err }));
+
+  const raceResult = await Promise.race([evalPromise, groupTimeoutPromise]);
+  if (groupTimer !== null) {
+    clearTimeout(groupTimer);
+    groupTimer = null;
+  }
+
+  if (raceResult && raceResult.__outerTimeout) {
+    outerTimedOut = true;
+  } else if (raceResult && raceResult.__evalError) {
+    evaluateError = raceResult.__evalError;
+  } else {
+    payload = raceResult;
+  }
+
+  const elapsedMs = Date.now() - t0;
+  const results = (payload && Array.isArray(payload.results)) ? payload.results : [];
+  const allRequestsOk = !outerTimedOut && !evaluateError &&
+    results.length === urls.length &&
+    results.every(r => r && r.status === 200 && !r.mismatch && !r.timedOut && !r.error && r.stage === 'done');
+
+  let errorType = null;
+  let errorMsg = null;
+  if (outerTimedOut) {
+    errorType = 'OuterGroupTimeout';
+    errorMsg = 'concurrent fetch group timed out after ' + groupTimeoutMs + 'ms (in-page evaluate did not return)';
+  } else if (evaluateError) {
+    errorType = (evaluateError && evaluateError.name) || 'EvaluateError';
+    errorMsg = String((evaluateError && evaluateError.message) || evaluateError);
+  } else if (!allRequestsOk) {
+    const timedOutReq = results.find(r => r && r.timedOut);
+    const errReq = results.find(r => r && r.error);
+    const mismatchReq = results.find(r => r && r.mismatch);
+    const bad = timedOutReq || errReq || mismatchReq ||
+      results.find(r => !r || r.status !== 200 || r.stage !== 'done');
+    if (bad && bad.timedOut) {
+      errorType = 'RequestTimeout';
+      errorMsg = bad.url + ': ' + (bad.error || 'timeout');
+    } else if (bad && bad.error) {
+      errorType = bad.errorType || 'RequestError';
+      errorMsg = bad.url + ': ' + bad.error;
+    } else if (bad && bad.mismatch) {
+      errorType = 'VersionMismatch';
+      errorMsg = bad.url + ': mismatch=' + bad.mismatch + ' status=' + bad.status;
+    } else if (bad) {
+      errorType = 'UnexpectedStatus';
+      errorMsg = bad.url + ': status=' + bad.status + ' stage=' + bad.stage;
+    } else {
+      errorType = 'IncompleteResults';
+      errorMsg = 'expected ' + urls.length + ' results, got ' + results.length;
+    }
+  }
+
+  let diagnostics = null;
+  if (!allRequestsOk) {
+    let diagTimer = null;
+    let diagTimedOut = false;
+    let diagError = null;
+    let diagData = null;
+    const diagTimeoutPromise = new Promise(resolve => {
+      diagTimer = setTimeout(() => { diagTimedOut = true; resolve({ __diagTimeout: true }); }, diagTimeoutMs);
+    });
+    const diagAttempt = Promise.resolve().then(() => diagFn()).catch(err => ({ __diagError: err }));
+    const diagRes = await Promise.race([diagAttempt, diagTimeoutPromise]);
+    if (diagTimer !== null) { clearTimeout(diagTimer); diagTimer = null; }
+    if (diagRes && diagRes.__diagTimeout) {
+      diagTimedOut = true;
+    } else if (diagRes && diagRes.__diagError) {
+      diagError = String((diagRes.__diagError && diagRes.__diagError.message) || diagRes.__diagError);
+    } else {
+      diagData = diagRes;
+    }
+
+    const info = (diagData && diagData.info) || (diagData && diagData.appVersion !== undefined ? diagData : {}) || {};
+    const liveProgress = diagData && diagData.progress && Array.isArray(diagData.progress.requests)
+      ? diagData.progress.requests : null;
+    const reqSnapshots = results.length > 0
+      ? results
+      : (liveProgress || urls.map(u => ({
+          url: u,
+          stage: outerTimedOut ? 'outer-timeout-unknown' : 'unknown',
+          elapsedMs,
+          headersAtMs: null,
+          bodyDoneAtMs: null,
+          status: null,
+          mismatch: '',
+          bodyBytes: 0,
+          timedOut: outerTimedOut,
+          errorType,
+          error: errorMsg
+        })));
+
+    const completedUrls = reqSnapshots
+      .filter(r => r && r.stage === 'done' && r.status === 200 && !r.mismatch && !r.error && !r.timedOut)
+      .map(r => r.url);
+    const pendingUrls = reqSnapshots
+      .filter(r => !(r && r.stage === 'done' && r.status === 200 && !r.mismatch && !r.error && !r.timedOut))
+      .map(r => r.url);
+
+    let cleanupResult = null;
+    if (cleanupFn && (outerTimedOut || options.cleanupOnAnyError)) {
+      let cTimer = null;
+      let cTimedOut = false;
+      let cError = null;
+      const cTimeout = new Promise(resolve => {
+        cTimer = setTimeout(() => { cTimedOut = true; resolve({ __cTimeout: true }); }, cleanupTimeoutMs);
+      });
+      const cAttempt = Promise.resolve().then(() => cleanupFn()).catch(err => ({ __cError: err }));
+      const cRes = await Promise.race([cAttempt, cTimeout]);
+      if (cTimer !== null) { clearTimeout(cTimer); cTimer = null; }
+      if (cRes && cRes.__cTimeout) cTimedOut = true;
+      else if (cRes && cRes.__cError) cError = String((cRes.__cError && cRes.__cError.message) || cRes.__cError);
+      cleanupResult = { attempted: true, ok: !cTimedOut && !cError, timedOut: cTimedOut, error: cError };
+    }
+
+    diagnostics = {
+      scenario,
+      browser: browserName,
+      elapsedMs,
+      errorType,
+      error: errorMsg,
+      outerTimedOut,
+      appVersion: info.appVersion != null ? info.appVersion : null,
+      controller: info.controller != null ? info.controller : null,
+      active: info.active != null ? info.active : null,
+      waiting: info.waiting != null ? info.waiting : null,
+      installing: typeof info.installing === 'boolean' ? info.installing : null,
+      activeState: info.activeState != null ? info.activeState : null,
+      caches: Array.isArray(info.caches) ? info.caches : null,
+      completedUrls,
+      pendingUrls,
+      requests: reqSnapshots.map(r => ({
+        url: r.url,
+        stage: r.stage,
+        elapsedMs: r.elapsedMs,
+        headersAtMs: r.headersAtMs != null ? r.headersAtMs : null,
+        bodyDoneAtMs: r.bodyDoneAtMs != null ? r.bodyDoneAtMs : null,
+        status: r.status != null ? r.status : null,
+        mismatch: r.mismatch || '',
+        bodyBytes: r.bodyBytes != null ? r.bodyBytes : 0,
+        timedOut: !!r.timedOut,
+        errorType: r.errorType || null,
+        error: r.error || null
+      })),
+      diagTimedOut,
+      diagError,
+      cleanupResult
+    };
+  }
+
+  const completedUrls = results
+    .filter(r => r && r.stage === 'done' && r.status === 200 && !r.mismatch && !r.error && !r.timedOut)
+    .map(r => r.url);
+  const pendingUrls = urls.filter(u => completedUrls.indexOf(u) === -1);
+
+  return {
+    ok: allRequestsOk,
+    outerTimedOut,
+    elapsedMs,
+    scenario,
+    browser: browserName,
+    results,
+    completedUrls,
+    pendingUrls,
+    errorType,
+    error: errorMsg,
+    diagnostics
+  };
+}
+
+// 前置确定性专项门禁：在启动真实浏览器前执行 V1–V13 状态机与有界并发单测，
+// 任何失败直接以非零退出码阻断 version-handoff 正式套件（保持 120 套注册表与 41 项浏览器断言身份不变）。
+function runDeterministicPreflight(unitSpecPath) {
+  const target = unitSpecPath || path.join(__dirname, 'version-handoff-settled-unit.spec.js');
+  try {
+    const out = execFileSync(process.execPath, [target, '--preflight'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 30000
+    });
+    const line = (out || '').trim().split(/\r?\n/).filter(Boolean).pop() || 'PREFLIGHT_UNIT PASS';
+    console.log('[PREFLIGHT] ' + line);
+    return { ok: true, output: out };
+  } catch (err) {
+    const stdout = (err && err.stdout) ? String(err.stdout) : '';
+    const stderr = (err && err.stderr) ? String(err.stderr) : '';
+    const detail = (stdout + '\n' + stderr).trim();
+    console.error('FAIL [PREFLIGHT] version-handoff-settled-unit 确定性专项失败 (exit=' + (err && err.status != null ? err.status : 1) + ')');
+    if (detail) console.error(detail);
+    return { ok: false, status: (err && err.status) || 1, output: detail };
+  }
 }
 
 async function swInfo(page) {
@@ -250,6 +610,11 @@ function attachRecorder(page, base) {
 
 if (require.main === module) {
 (async () => {
+  const preflight = runDeterministicPreflight();
+  if (!preflight.ok) {
+    process.exit(preflight.status || 1);
+  }
+  const { chromium } = require('playwright');
   // 静态预检：V1 必须是真实 M5A 提交，V2 必须是当前工作树。
   const gitSw = execFileSync('git', ['-C', ROOT, 'show', M5A_COMMIT + ':sw.js'], { encoding: 'utf8' });
   const gitApp = execFileSync('git', ['-C', ROOT, 'show', M5A_COMMIT + ':js/app.js'], { encoding: 'utf8' });
@@ -310,11 +675,9 @@ if (require.main === module) {
       await triggerUpdate(page);
       await navP;
       await page.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-      const settled = await poll(() => swInfo(page), s =>
-        s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-        s.waiting === null && !s.installing && s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        12000, 150);
-      const after = settled.value;
+      const settled = await poll(() => swInfo(page), s => isFinalHandoffSettled(s, SW_VERSION, mark), 12000, 150);
+      const after = settled.value || {};
+      const afterCaches = Array.isArray(after.caches) ? after.caches : [];
       await sleep(700);
       const afterStable = await swInfo(page);
       const statuses = rec.responses;
@@ -329,20 +692,21 @@ if (require.main === module) {
         JSON.stringify({ installedClick: rec.installedClick, navCount, navUrls: rec.navRequests.map(r => r.url) }));
       check('A3 首次刷新后进入 V2 且编辑器正文加载成功',
         after.appVersion === SW_VERSION && after.hasEditor && after.editorValue === mark,
-        JSON.stringify({ ver: after.appVersion, hasEditor: after.hasEditor, val: after.editorValue.slice(0, 30) }));
+        JSON.stringify({ settledOk: settled.ok, ver: after.appVersion, hasEditor: after.hasEditor, val: String(after.editorValue || '').slice(0, 30) }));
       check('A4 首次刷新正文请求 200 且未出现 503 版本不匹配',
         !!bodyResp && bodyResp.status === 200 && bodyBad.length === 0 && any503.length === 0,
         JSON.stringify({ bodyResp, any503: any503.slice(0, 3) }));
       check('A5 未保存草稿准确恢复（编辑器正文与 localStorage 一致）',
-        after.draftContent === mark && after.editorValue === mark && after.draftRaw.indexOf(mark) !== -1,
-        JSON.stringify({ draft: after.draftContent.slice(0, 30), val: after.editorValue.slice(0, 30) }));
+        after.draftContent === mark && after.editorValue === mark && String(after.draftRaw || '').indexOf(mark) !== -1,
+        JSON.stringify({ draft: String(after.draftContent || '').slice(0, 30), val: String(after.editorValue || '').slice(0, 30) }));
       check('A6 首刷后 V2 SW 完成接管（active/controller 均为 V2，无 waiting）',
-        after.active === SW_VERSION && after.controller === SW_VERSION && after.waiting === null && !after.installing,
-        JSON.stringify({ active: after.active, ctrl: after.controller, waiting: after.waiting }));
+        after.active === SW_VERSION && after.controller === SW_VERSION && after.activeState === 'activated' &&
+        after.waiting === null && !after.installing,
+        JSON.stringify({ active: after.active, activeState: after.activeState, ctrl: after.controller, waiting: after.waiting }));
       check('A7 新旧缓存清理：仅保留 V2 的 CACHE 与 CACHE_RT',
-        after.caches.length === 2 && after.caches.every(n => n.indexOf(SW_VERSION) !== -1) &&
-        !after.caches.some(n => n.indexOf(M5A_VERSION) !== -1),
-        after.caches.join(','));
+        afterCaches.length === 2 && afterCaches.every(n => n.indexOf(SW_VERSION) !== -1) &&
+        !afterCaches.some(n => n.indexOf(M5A_VERSION) !== -1),
+        afterCaches.join(','));
       check('A8 横幅在兼容版本接管后不残留，页面持续稳定无额外导航',
         afterStable.bannerVisible === false && rec.navRequests.length === 1,
         JSON.stringify({ banner: afterStable.bannerVisible, nav: rec.navRequests.length }));
@@ -398,19 +762,18 @@ if (require.main === module) {
       await page.click('#appUpdateReload');
       await navP;
       await page.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-      const settled = await poll(() => swInfo(page), s =>
-        s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-        s.hasEditor && s.editorValue === mark && s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        12000, 150);
-      const after = settled.value;
+      const settled = await poll(() => swInfo(page), s => isFinalHandoffSettled(s, SW_VERSION, mark), 12000, 150);
+      const after = settled.value || {};
+      const afterCaches = Array.isArray(after.caches) ? after.caches : [];
       check('B4 旧页面手动点击刷新后首次进入 V2 并恢复草稿',
         after.appVersion === SW_VERSION && after.hasEditor && after.editorValue === mark && after.draftContent === mark,
-        JSON.stringify({ ver: after.appVersion, hasEditor: after.hasEditor, val: after.editorValue.slice(0, 30) }));
+        JSON.stringify({ settledOk: settled.ok, ver: after.appVersion, activeState: after.activeState, hasEditor: after.hasEditor, val: String(after.editorValue || '').slice(0, 30) }));
       check('B5 刷新仅一次导航、无 503、无未捕获异常',
         rec.navRequests.length === 1 && !rec.responses.some(r => r.status >= 400) && rec.errors.length === 0,
         JSON.stringify({ nav: rec.navRequests.length, bad: rec.responses.filter(r => r.status >= 400).slice(0, 3), errs: rec.errors.slice(0, 2) }));
       check('B6 刷新后仅保留 V2 缓存',
-        after.caches.length === 2 && after.caches.every(n => n.indexOf(SW_VERSION) !== -1), after.caches.join(','));
+        after.activeState === 'activated' && afterCaches.length === 2 && afterCaches.every(n => n.indexOf(SW_VERSION) !== -1),
+        afterCaches.join(','));
       allTimelines.push({ scenario: 'B-old-page-isolation', isolatedFetch: iso, navRequests: rec.navRequests, responses: rec.responses });
       await ctx.close();
     }
@@ -441,11 +804,8 @@ if (require.main === module) {
       await triggerUpdate(p1);
       await navP;
       await p1.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-      const p1Settled = await poll(() => swInfo(p1), s =>
-        s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-        s.hasEditor && s.editorValue === mark1 && s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        12000, 150);
-      const p1After = p1Settled.value;
+      const p1Settled = await poll(() => swInfo(p1), s => isTransitionHandoffReady(s, SW_VERSION, mark1), 12000, 150);
+      const p1After = p1Settled.value || {};
       const p2Old = await swInfo(p2);
       {
         const p2Iso = await p2.evaluate(async () => {
@@ -464,20 +824,18 @@ if (require.main === module) {
         await p2.click('#appUpdateReload');
         await nav2;
         await p2.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-        const p2Settled = await poll(() => swInfo(p2), s =>
-          s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-          s.hasEditor && s.editorValue === mark2 && s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-          12000, 150);
-        const p2After = p2Settled.value;
+        const p2Settled = await poll(() => swInfo(p2), s => isFinalHandoffSettled(s, SW_VERSION, mark2), 12000, 150);
+        const p2After = p2Settled.value || {};
+        const p2Caches = Array.isArray(p2After.caches) ? p2After.caches : [];
         const p1Again = await swInfo(p1);
         check('C4 第二个标签页刷新后也进入 V2 并恢复各自草稿',
           p2After.appVersion === SW_VERSION && p2After.editorValue === mark2 && p2After.draftContent === mark2,
-          JSON.stringify({ ver: p2After.appVersion, val: p2After.editorValue.slice(0, 25) }));
+          JSON.stringify({ settledOk: p2Settled.ok, ver: p2After.appVersion, activeState: p2After.activeState, val: String(p2After.editorValue || '').slice(0, 25) }));
         check('C5 两标签页各自仅一次导航且缓存清理为 V2',
           rec1.navRequests.length === 1 && rec2.navRequests.length === 1 &&
-          p2After.caches.length === 2 && p2After.caches.every(n => n.indexOf(SW_VERSION) !== -1) &&
+          p2After.activeState === 'activated' && p2Caches.length === 2 && p2Caches.every(n => n.indexOf(SW_VERSION) !== -1) &&
           p1Again.appVersion === SW_VERSION,
-          JSON.stringify({ nav1: rec1.navRequests.length, nav2: rec2.navRequests.length, caches: p2After.caches }));
+          JSON.stringify({ nav1: rec1.navRequests.length, nav2: rec2.navRequests.length, activeState: p2After.activeState, caches: p2After.caches }));
         check('C6 多标签页流程无未捕获异常', errs1.length === 0 && errs2.length === 0 && rec1.errors.length === 0 && rec2.errors.length === 0,
           errs1.concat(errs2, rec1.errors, rec2.errors).slice(0, 3).join(' | '));
         allTimelines.push({ scenario: 'C-multitab', p1Nav: rec1.navRequests, p2Nav: rec2.navRequests });
@@ -511,14 +869,14 @@ if (require.main === module) {
       await triggerUpdate(page);
       await navP;
       await page.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-      const settled = await poll(() => swInfo(page), s =>
-        s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-        s.waiting === null && !s.installing && s.hasEditor && s.editorValue === mark &&
-        s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
+      // 阶段一（过渡期同步）：确认 V2 页面与草稿已就绪、V2 SW 已接管且正文已返回，
+      // 刻意不等待 activeState=activated 或完整预热双缓存，保留首次刷新后过渡期并发请求窗口。
+      const transition = await poll(() => swInfo(page), s =>
+        isTransitionHandoffReady(s, SW_VERSION, mark) &&
+        rec.responses.some(r => r.url.indexOf('/data/posts/' + P1 + '.md') === 0),
         15000, 150);
-      const after = settled.value;
-      const slowMs = Date.now() - t0;
-      await sleep(500);
+      const transitionInfo = transition.value || {};
+      const transitionMs = Date.now() - t0;
 
       const reqs = [];
       for (const [req, start] of rec.reqStarts.entries()) {
@@ -536,31 +894,83 @@ if (require.main === module) {
         }
       }
       const bodyResp = rec.responses.find(r => r.url.indexOf('/data/posts/' + P1 + '.md') === 0);
+
+      // 过渡期有界并发请求（单请求 10s AbortController + Node 外层 15s 总超时 + 完整消费响应体）
+      let ctxClosed = false;
+      const closeCtxBounded = async () => {
+        if (ctxClosed) return;
+        ctxClosed = true;
+        let t = null;
+        try {
+          await Promise.race([
+            ctx.close().catch(() => {}),
+            new Promise(resolve => { t = setTimeout(resolve, CONC_CLEANUP_TIMEOUT_MS); })
+          ]);
+        } finally {
+          if (t !== null) clearTimeout(t);
+        }
+      };
+      const concUrls = ['js/tech-navigation.js', 'js/courses.js', 'data/posts/' + P2 + '.md'];
+      const conc = await runBoundedConcurrentFetch(page, concUrls, {
+        perRequestTimeoutMs: CONC_PER_REQUEST_TIMEOUT_MS,
+        groupTimeoutMs: CONC_GROUP_TIMEOUT_MS,
+        diagTimeoutMs: CONC_DIAG_TIMEOUT_MS,
+        cleanupTimeoutMs: CONC_CLEANUP_TIMEOUT_MS,
+        scenario: 'D-slow-network',
+        browserName: CHANNEL,
+        cleanupFn: closeCtxBounded
+      });
+      if (!conc.ok && conc.diagnostics) {
+        console.error('SCENARIO_D_CONC_DIAG ' + JSON.stringify(conc.diagnostics));
+      }
+
+      // 阶段二（稳定终态同步）：在过渡期并发完成后等待 V2 SW 完成激活与精确双缓存终态
+      let settled = { ok: false, value: transitionInfo };
+      if (!conc.outerTimedOut && !ctxClosed) {
+        settled = await poll(() => swInfo(page), s => isFinalHandoffSettled(s, SW_VERSION, mark), 15000, 150);
+      } else if (conc.diagnostics) {
+        settled = { ok: false, value: conc.diagnostics };
+      }
+      const after = settled.value || {};
+      const afterCaches = Array.isArray(after.caches) ? after.caches : [];
+      const slowMs = Date.now() - t0;
       const badResponses = rec.responses.filter(r => r.status >= 400);
-      const conc = await page.evaluate(async id => {
-        const urls = ['js/tech-navigation.js', 'js/courses.js', 'data/posts/' + 'industrial-production-scheduling-system-architecture' + '.md'];
-        const out = await Promise.all(urls.map(u => fetch(u).then(r => ({ u, status: r.status, mismatch: r.headers.get('X-App-Version-Mismatch') || '' })).catch(e => ({ u, error: String(e && e.message || e) }))));
-        return out;
-      }, P1);
+
       check('D1 弱网首次刷新后进入 V2 且正文/草稿恢复成功（无 503）',
         after.appVersion === SW_VERSION && after.hasEditor && after.editorValue === mark &&
         after.draftContent === mark && !!bodyResp && bodyResp.status === 200 && badResponses.length === 0,
-        JSON.stringify({ ver: after.appVersion, ms: slowMs, body: bodyResp, bad: badResponses.slice(0, 3) }));
+        JSON.stringify({ ver: after.appVersion, transitionMs, ms: slowMs, transitionState: transitionInfo.activeState, body: bodyResp, bad: badResponses.slice(0, 3) }));
       check('D2 首次刷新期间并发首屏请求重叠发生（延迟注入生效）',
         overlapped && firstScreen.length >= 3,
         JSON.stringify(firstScreen.map(r => [r.url, r.end - r.start])));
       check('D3 刷新后 V2 接管且仅保留 V2 缓存、仅一次导航',
-        after.active === SW_VERSION && after.controller === SW_VERSION && after.waiting === null &&
-        after.caches.length === 2 && after.caches.every(n => n.indexOf(SW_VERSION) !== -1) && rec.navRequests.length === 1,
-        JSON.stringify({ active: after.active, ctrl: after.controller, waiting: after.waiting, caches: after.caches, nav: rec.navRequests.length }));
+        after.active === SW_VERSION && after.controller === SW_VERSION && after.activeState === 'activated' &&
+        after.waiting === null && !after.installing &&
+        afterCaches.length === 2 && afterCaches.every(n => n.indexOf(SW_VERSION) !== -1) && rec.navRequests.length === 1,
+        JSON.stringify({ settledOk: settled.ok, active: after.active, activeState: after.activeState, ctrl: after.controller, waiting: after.waiting, caches: after.caches, nav: rec.navRequests.length }));
       check('D4 刷新后并发获取延迟资源/正文均正常返回 200 无版本不匹配',
-        conc.every(x => x.status === 200 && !x.mismatch),
-        JSON.stringify(conc));
+        conc.ok && conc.results.length === concUrls.length &&
+        conc.results.every(x => x.status === 200 && !x.mismatch && !x.timedOut && !x.error && x.stage === 'done'),
+        JSON.stringify(conc.ok
+          ? conc.results.map(x => ({ u: x.url, status: x.status, stage: x.stage, bytes: x.bodyBytes, ms: x.elapsedMs }))
+          : conc.diagnostics));
       check('D5 弱网首刷无未捕获异常且无横幅残留',
         rec.errors.length === 0 && after.bannerVisible === false,
         JSON.stringify({ errs: rec.errors.slice(0, 2), banner: after.bannerVisible }));
-      allTimelines.push({ scenario: 'D-slow-network', slowMs, navRequests: rec.navRequests, slowResponses: rec.responses.filter(r => /\.md$|app\.js|editor\.js|knowledge\.js/.test(r.url)) });
-      await ctx.close();
+      allTimelines.push({
+        scenario: 'D-slow-network',
+        transitionMs,
+        transitionState: transitionInfo.activeState || null,
+        transitionCaches: transitionInfo.caches || [],
+        slowMs,
+        finalState: after.activeState || null,
+        concOk: conc.ok,
+        concElapsedMs: conc.elapsedMs,
+        concDiagnostics: conc.diagnostics,
+        navRequests: rec.navRequests,
+        slowResponses: rec.responses.filter(r => /\.md$|app\.js|editor\.js|knowledge\.js/.test(r.url))
+      });
+      await closeCtxBounded();
       state.delay = {};
     }
 
@@ -615,15 +1025,14 @@ if (require.main === module) {
         await page.reload({ waitUntil: 'load', timeout: 30000 });
       }
       await page.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-      const settled = await poll(() => swInfo(page), s =>
-        s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-        s.hasEditor && s.editorValue === mark && s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        12000, 150);
-      const after = settled.value;
+      const settled = await poll(() => swInfo(page), s => isFinalHandoffSettled(s, SW_VERSION, mark), 12000, 150);
+      const after = settled.value || {};
+      const afterCaches = Array.isArray(after.caches) ? after.caches : [];
       check('E4 恢复联网后首次刷新进入 V2 并恢复草稿，仅保留 V2 缓存',
-        banner.ok && after.appVersion === SW_VERSION && after.editorValue === mark &&
-        after.draftContent === mark && after.caches.length === 2 && after.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        JSON.stringify({ banner: banner.value, ver: after.appVersion, caches: after.caches }));
+        banner.ok && after.appVersion === SW_VERSION && after.activeState === 'activated' &&
+        after.editorValue === mark && after.draftContent === mark &&
+        afterCaches.length === 2 && afterCaches.every(n => n.indexOf(SW_VERSION) !== -1),
+        JSON.stringify({ settledOk: settled.ok, banner: banner.value, ver: after.appVersion, activeState: after.activeState, caches: after.caches }));
       check('E5 离线恢复流程无未捕获异常且首次刷新无 503',
         rec.errors.length === 0 && !rec.responses.some(r => r.status === 503),
         JSON.stringify({ errs: rec.errors.slice(0, 2), bad: rec.responses.filter(r => r.status >= 400).slice(0, 3) }));
@@ -730,5 +1139,19 @@ if (require.main === module) {
   }
 })().catch(e => { console.error('FATAL', e && e.stack || e); process.exit(1); });
 } else {
-  module.exports = { isF3Settled, poll, SW_VERSION, M5A_VERSION };
+  module.exports = {
+    isFinalHandoffSettled,
+    isF3Settled,
+    isTransitionHandoffReady,
+    inPageConcurrentFetch,
+    runBoundedConcurrentFetch,
+    runDeterministicPreflight,
+    poll,
+    SW_VERSION,
+    M5A_VERSION,
+    CONC_PER_REQUEST_TIMEOUT_MS,
+    CONC_GROUP_TIMEOUT_MS,
+    CONC_DIAG_TIMEOUT_MS,
+    CONC_CLEANUP_TIMEOUT_MS
+  };
 }
