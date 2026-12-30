@@ -1,0 +1,60 @@
+{
+  "comparison": {
+    "fileHashesExactlyMatchManifest": true,
+    "hashMismatches": [],
+    "missingPaths": [],
+    "pathsExactlyMatchManifest": true,
+    "unexpectedPaths": []
+  },
+  "errors": [],
+  "extracted": {
+    "directories": 10,
+    "excludedPathsPresent": [],
+    "fileCount": 397,
+    "hiddenFiles": [
+      ".nojekyll"
+    ],
+    "nojekyll": {
+      "contentBase64": "",
+      "contentText": "",
+      "empty": true,
+      "isRegularFile": true,
+      "present": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "specialFiles": [],
+    "symlinks": [],
+    "totalBytes": 10356177,
+    "treeDigest": "e1ca0e95d9a667525e82bd041f6544eac7ebc5681e6852c12e2a654cea124f0e"
+  },
+  "generatedAt": "2026-12-30T02:47:54+00:00",
+  "generator": "scripts/verify_pages_tar.py",
+  "manifest": {
+    "fileCount": 397,
+    "policySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2",
+    "sourceRef": "f81dc5da1a5d33f6de8759548e5091f4fdaa0005",
+    "totalBytes": 10356177,
+    "treeDigest": "e1ca0e95d9a667525e82bd041f6544eac7ebc5681e6852c12e2a654cea124f0e"
+  },
+  "manifestPath": "artifact-manifest.json",
+  "manifestSha256": "79a0f837b204db26ea6c4e2bb162ac4216380655b7f3dd55012abe2dcd33cbb0",
+  "mode": "verify-tar",
+  "ok": true,
+  "schemaVersion": 1,
+  "tar": {
+    "abnormalPaths": [],
+    "duplicatePaths": [],
+    "forbiddenEntries": [],
+    "forbiddenTypes": [],
+    "hiddenFileEntries": [
+      ".nojekyll"
+    ],
+    "tarBytes": 10670080,
+    "tarDirMemberCount": 11,
+    "tarFileMemberCount": 397,
+    "tarMemberCount": 408,
+    "tarSha256": "e553bcbece36653fc90ab0cf25d37518d2fec0c28530c3699b80176b5da816dc"
+  },
+  "task": "M5C-P"
+}

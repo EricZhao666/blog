@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-P-SW-Upgrade",
+  "oldSwVersion": "2026-12-28-2",
+  "newSwVersion": "2026-12-30-1",
+  "swRequests": 2,
+  "oldState": {
+    "keys": [
+      "blog-2026-12-28-2",
+      "blog-rt-2026-12-28-2"
+    ],
+    "csp": 0
+  },
+  "newState": {
+    "keys": [
+      "blog-2026-12-30-1",
+      "blog-rt-2026-12-30-1"
+    ],
+    "preCachedKatex": 0,
+    "csp": 0
+  },
+  "mathState": {
+    "katex": 43,
+    "math": 43,
+    "csp": 0
+  },
+  "pageErrors": [],
+  "oldCacheCleaned": true,
+  "ok": true
+}

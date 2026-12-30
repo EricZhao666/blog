@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-P-Math-Features",
+  "generatedAt": "2026-12-30T03:04:08.136Z",
+  "articles": {
+    "robotKinematic": {
+      "text": {
+        "sectionPresent": true,
+        "svdTextPresent": true,
+        "lmTextPresent": true,
+        "identifiableTextPresent": true,
+        "formulasWithSubOrSup": 31,
+        "mathSubSupCount": 94,
+        "totalFormulas": 43,
+        "csp": 0
+      },
+      "features": {
+        "\\Delta\\mathbf{P} = \\boldsymbol{\\Phi}\\Delta\\boldsymbol{\\xi}": [
+          {
+            "tex": "\\Delta\\mathbf{P} = \\boldsymbol{\\Phi}\\Delta\\boldsymbol{\\xi} + \\mathbf{E}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 0,
+            "mtableAny": false
+          }
+        ],
+        "\\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^T": [
+          {
+            "tex": "\\boldsymbol{\\Phi} = \\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^T",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 1,
+            "mtableAny": false
+          }
+        ],
+        "\\sigma_j < \\tau_{\\text{svd}}": [
+          {
+            "tex": "\\sigma_j < \\tau_{\\text{svd}}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 2,
+            "mtableAny": false
+          }
+        ],
+        "\\boldsymbol{\\Phi}^T \\mathbf{W} \\boldsymbol{\\Phi} + \\lambda \\mathbf{I}": [
+          {
+            "tex": "\\Delta\\boldsymbol{\\xi}^{(t+1)} = \\left(\\boldsymbol{\\Phi}^T \\mathbf{W} \\boldsymbol{\\Phi} + \\lambda \\mathbf{I}\\right)^{-1} \\boldsymbol{\\Phi}^T \\mathbf{W} \\Delta\\mathbf{P}^{(t)}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 38.796875,
+            "msubsup": 5,
+            "mtableAny": false
+          }
+        ],
+        "O_1 =": [
+          {
+            "tex": "O_1 = \\frac{(\\sigma_1 \\sigma_2 \\cdots \\sigma_r)^{1/r}}{\\sqrt{N}}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 5,
+            "mtableAny": false
+          }
+        ],
+        "O_2 =": [
+          {
+            "tex": "O_2 = \\sigma_r / \\sigma_1",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 3,
+            "mtableAny": false
+          }
+        ]
+      },
+      "cases": [
+        {
+          "tex": "\\dot{\\mathbf{q}} = \\mathbf{J}^T \\left(\\mathbf{J}\\mathbf{J}^T + \\lambda^2 \\mathbf{I}\\right)^{-1} \\mathbf{v}_d, \\qquad \\lambda^2(\\sigma_{\\min}) = \\begin{cases} 0, & \\sigma_{\\min} \\ge \\epsilon \\\\ \\lambda_{\\max}^2 \\left(1 - \\left(\\frac{\\sigma_{\\min}}{\\epsilon}\\right)^2\\right), & \\sigma_{\\min} < \\epsilon \\end{cases}",
+          "katex": true,
+          "math": true,
+          "mtable": true,
+          "katexMtable": true,
+          "error": false,
+          "height": 62.71875,
+          "msubsup": 12,
+          "mtableAny": true
+        }
+      ]
+    },
+    "matrixTrajectory": {
+      "matrixFormulas": [
+        {
+          "tex": "\\mathbf{x}_{k+1} = \\begin{bmatrix} 1 & \\Delta t & \\frac{1}{2}\\Delta t^2 \\\\ 0 & 1 & \\Delta t \\\\ 0 & 0 & 1 \\end{bmatrix}\\mathbf{x}_k + \\mathbf{w}_k, \\qquad y_k = \\begin{bmatrix} 1 & 0 & 0 \\end{bmatrix}\\mathbf{x}_k + v_k",
+          "katex": true,
+          "math": true,
+          "mtable": true,
+          "katexMtable": true,
+          "error": false,
+          "height": 69.78125,
+          "msubsup": 7,
+          "mtableAny": true
+        }
+      ],
+      "general": {
+        "katex": 35,
+        "math": 35,
+        "mtableCount": 2,
+        "csp": 0
+      }
+    },
+    "dynamicMotionCases": {
+      "cases": [
+        {
+          "tex": "\\mathbf{u}^* = \\arg\\min_{\\mathbf{u}} \\;\\; \\frac{1}{2}\\|\\mathbf{u} - \\mathbf{u}_{\\text{nom}}\\|_2^2 \\qquad \\text{s.t.} \\;\\; \\begin{cases} L_f h_j(\\mathbf{x}) + L_g h_j(\\mathbf{x})\\mathbf{u} \\ge -\\gamma_j h_j(\\mathbf{x}), \\;\\; \\forall j=1,\\dots,M \\\\ \\mathbf{u}_{\\min} \\le \\mathbf{u} \\le \\mathbf{u}_{\\max} \\end{cases}",
+          "katex": true,
+          "math": true,
+          "mtable": true,
+          "katexMtable": true,
+          "error": false,
+          "height": 58.078125,
+          "msubsup": 11,
+          "mtableAny": true
+        }
+      ],
+      "general": {
+        "katex": 28,
+        "math": 28,
+        "csp": 0
+      }
+    }
+  },
+  "subSuperscript": {
+    "robotFormulasWithSubOrSup": 31,
+    "robotMathSubSupCount": 94
+  },
+  "pageErrors": [],
+  "cspViolations": 0,
+  "ok": true
+}
