@@ -76,7 +76,7 @@
 <li>清楚故障特征频率与轴频、啮合频率、叶片通过频率等的对应关系。</li>
 </ul>
 <h2>2. 基本信号量与时域指标</h2>
-<p>对离散振动序列 (x[n])，常用指标包括：</p>
+<p>对离散振动序列 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="x[n]"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo></mrow>x[n]</math></span></span>，常用指标包括：</p>
 <pre><code class="language-text">均值       mu = (1/N) * sum x[n]
 RMS        = sqrt((1/N) * sum x[n]^2)
 峰值       peak = max |x[n]|
@@ -93,7 +93,7 @@ RMS        = sqrt((1/N) * sum x[n]^2)
 <h2>3. 频谱、功率谱密度与包络解调</h2>
 <p>FFT 给出频率成分，但工程上更应关注：</p>
 <ul>
-<li><strong>频率分辨率</strong>：(\Delta f = f_s / N)，窗长不足会把相近特征频率混在一起；</li>
+<li><strong>频率分辨率</strong>：<span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="\Delta f = f_s / N"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>=</mo><msub><mi>f</mi><mi>s</mi></msub><mi mathvariant="normal">/</mi><mi>N</mi></mrow>\Delta f = f_s / N</math></span></span>，窗长不足会把相近特征频率混在一起；</li>
 <li><strong>平均方式</strong>：周期图、Welch 分段平均、阶次平均等，影响方差与瞬态保留；</li>
 <li><strong>抗混叠</strong>：采样前模拟低通与数字滤波配置必须核实；若采样率不足，高频成分会折叠到低频形成假峰；</li>
 <li><strong>传感器安装与传递路径</strong>：不同安装位置对轴承、齿轮、电磁激励的敏感度不同，不能假设“换一个测点结果一样”。</li>
@@ -114,8 +114,8 @@ RMS        = sqrt((1/N) * sum x[n]^2)
 </code></pre>
 <p>直接对整段时域信号做 FFT 会把能量涂抹到宽频带，峰值被噪声淹没。计算阶次跟踪（COT）通过角域重采样把等时间间隔信号转换为等角度间隔信号：</p>
 <ol>
-<li>由键相/编码器/转速估计得到瞬时相位 (\theta(t))；</li>
-<li>在均匀角栅格 (\theta_k = 2\pi k / N_{rev}) 上插值重采样；</li>
+<li>由键相/编码器/转速估计得到瞬时相位 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="\theta(t)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>θ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow>\theta(t)</math></span></span>；</li>
+<li>在均匀角栅格 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="\theta_k = 2\pi k / N_{rev}"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>θ</mi><mi>k</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>k</mi><mi mathvariant="normal">/</mi><msub><mi>N</mi><mrow><mi>r</mi><mi>e</mi><mi>v</mi></mrow></msub></mrow>\theta_k = 2\pi k / N_{rev}</math></span></span> 上插值重采样；</li>
 <li>对角域信号做 FFT，得到以“阶次”为横轴的阶次谱；</li>
 <li>检查阶次 1、2、3 与故障阶次是否清晰。</li>
 </ol>

@@ -81,6 +81,8 @@ jobs:
         run: |
           set -euo pipefail
           node tests/browser/cross-browser-m5d.spec.js --engines=${{ matrix.engine }}
+          node tests/browser/math-rendering.spec.js --engines=${{ matrix.engine }}
+          node tests/browser/math-rendering.spec.js --engines=${{ matrix.engine }}
 
       - name: 上传跨浏览器测试证据 (${{ matrix.engine }})
         if: always()

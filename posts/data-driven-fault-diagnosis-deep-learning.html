@@ -76,12 +76,12 @@
 <li>模型上线后工况/部件变化使性能退化，需要监控和再训练。</li>
 </ul>
 <h2>2. 卷积网络与 TCN 的基本形式</h2>
-<p>一维卷积层对输入序列 (x) 做局部特征提取：</p>
+<p>一维卷积层对输入序列 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="x"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow>x</math></span></span> 做局部特征提取：</p>
 <pre><code class="language-text">y_c(t) = activation( sum_{k=0}^{K-1} w_c[k] * x(t - d*k) + b_c )
 </code></pre>
 <ul>
 <li><strong>CNN</strong>：通过多层局部卷积 + 池化学习平移不变的局部波形模式，适合冲击/调制等局部结构；</li>
-<li><strong>TCN（时间卷积网络）</strong>：使用因果卷积与扩张率 (d=2^l)，以较小层数获得大感受野，适合时序退化/分类；</li>
+<li><strong>TCN（时间卷积网络）</strong>：使用因果卷积与扩张率 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="d=2^l"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi><mo>=</mo><msup><mn>2</mn><mi>l</mi></msup></mrow>d=2^l</math></span></span>，以较小层数获得大感受野，适合时序退化/分类；</li>
 <li><strong>循环网络/LSTM</strong>：适合长序列依赖，但训练与部署成本、并行性需权衡。</li>
 </ul>
 <p>端到端模型并不自动解决工况变化。若训练集包含工况与故障类别的相关性（例如某故障只在高负载下采集），模型可能学习工况捷径。常见改进是工况补偿残差输入、工况分层采样、域适应/迁移学习以及多设备验证。</p>

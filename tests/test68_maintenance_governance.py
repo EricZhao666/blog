@@ -12,7 +12,7 @@
   - Content-R9 契约：12 篇工业智能调度与生产系统优化文章 / 30 篇 OpenAlex/DOI 核验论文、126/302/573/126/143 规模、12 条 R9 领域评测、生产物流调度综合案例（A–D、7 场景×5 种子、17 项独立边界测试、独立复算）、567,196B 首屏与 SW 2026-12-18-1；
   - 10 类故障注入（隔离临时副本）：重复 ID、无效内部引用、缺失正文、重复论文、无效学习路线目标、
     静态页遗漏、sitemap 不一致、SW 版本不一致、合成数据污染、首屏预算超限，均需给出 code + location；
-  - 测试治理：117 套注册表（M5B 新增 csp-security，M5B-R3 新增 version-handoff，M5C 新增 publishing-boundary，G5 新增 g3-quality-regression）、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
+  - 测试治理：117 套历史注册表 + Governance-Q1 冻结治理套件 + Math-Q1 数学渲染套件（当前 120 套；M5B csp-security、M5B-R3 version-handoff、M5C publishing-boundary、G5 g3-quality-regression、Governance-Q1 governance-freeze-contracts、Math-Q1 math-markdown/math-rendering）、四分片计划覆盖全集且无重复/遗漏、新增套件自动入片、核心功能有覆盖；
   - M5B 前端安全契约：动态执行消除、严格 CSP meta、Report-Only 基线、真实浏览器安全专项、离线兜底 CSP；
   - 维护文档与交付物：MAINTENANCE_GUIDE / M4C 报告 / 治理矩阵 / 资源预算 / 测试矩阵 / 证据目录，
     演练记录验证 12 文章 + 30 论文 + 10/10 故障注入 + 正式内容不变。
@@ -494,12 +494,13 @@ def main():
     tests = rt.TESTS
     names = [t['name'] for t in tests]
     rt_contract = gov_contracts.verify_run_tests_contract(ROOT)
-    check('E1 正式套件保留全部 117 套历史身份且包含 governance-freeze-contracts（无重复/无空测试替换）',
-          rt_contract['ok'] and len(tests) >= 118 and len(set(names)) == len(tests)
+    check('E1 正式套件保留全部 117 套历史身份且包含 governance-freeze-contracts 与 Math-Q1 数学渲染套件（≥120 套，无重复/无空测试替换）',
+          rt_contract['ok'] and len(tests) >= 120 and len(set(names)) == len(tests)
           and 'maintenance-governance' in names and 'runtime-reliability' in names
           and 'csp-security' in names and 'version-handoff' in names
           and 'publishing-boundary' in names and 'g3-quality-regression' in names
-          and 'governance-freeze-contracts' in names,
+          and 'governance-freeze-contracts' in names
+          and 'math-markdown' in names and 'math-rendering' in names,
           (len(tests), rt_contract.get('errors', [])[:3]))
     mg = next((t for t in tests if t['name'] == 'maintenance-governance'), {})
     check('E2 maintenance-governance 注册信息合法且文件存在',
@@ -518,7 +519,7 @@ def main():
     covered = [n for s in plan['shards'] for n in s['suites']]
     check('E5 四分片计划校验通过且覆盖全部正式套件无重复/遗漏',
           not errs and plan['shard_count'] == 4 and plan['registry_count'] == len(tests)
-          and len(tests) >= 118
+          and len(tests) >= 120
           and sorted(covered) == sorted(names) and len(covered) == len(set(covered)),
           (plan.get('registry_count'), [s['suite_count'] for s in plan['shards']], errs[:2]))
     check('E6 新增套件自动进入既有四分片调度',
@@ -696,8 +697,8 @@ def main():
           and '559,866' in guide and '80,134' in guide and '2026-12-17-5' in guide
           and 'js/editor.js' in guide and 'M4CR_CONTENT_GROWTH_REPORT.md' in guide
           and 'Content-R7' in guide and 'Content-R8' in guide and 'Content-R9' in guide)
-    check('F21 正式套件契约完整（≥118 套，保留全部 117 套历史身份）且四分片全覆盖不变',
-          rt_contract['ok'] and len(tests) >= 118 and plan['shard_count'] == 4 and len(covered) == len(tests))
+    check('F21 正式套件契约完整（≥120 套，保留全部 117 套历史身份与 Governance/Math 套件）且四分片全覆盖不变',
+          rt_contract['ok'] and len(tests) >= 120 and plan['shard_count'] == 4 and len(covered) == len(tests))
 
     # Content-R7 交付物与内容增长契约
     r7_report_path = os.path.join(ROOT, 'docs', 'content', 'robotics-r7', 'CONTENT_R7_REPORT.md')
@@ -1196,11 +1197,12 @@ def main():
     missing_r9_ev = [x for x in req_r9_ev if not os.path.isfile(os.path.join(ev9_dir, x))]
     check('I16 R9 交付证据文件齐全（审计/预算/演练/性能/论文核验/独立复算/搜索/浏览器 DOM）',
           not missing_r9_ev, missing_r9_ev[:5])
-    check('I17 历史 117 套与 Governance-Q1 冻结治理套件全部进入四分片覆盖（四分片不变）',
-          rt_contract['ok'] and len(tests) >= 118 and plan['shard_count'] == 4 and len(covered) == len(tests)
+    check('I17 历史 117 套、Governance-Q1 冻结治理套件与 Math-Q1 数学渲染套件全部进入四分片覆盖（四分片不变）',
+          rt_contract['ok'] and len(tests) >= 120 and plan['shard_count'] == 4 and len(covered) == len(tests)
           and 'maintenance-governance' in covered and 'csp-security' in covered
           and 'version-handoff' in covered and 'publishing-boundary' in covered
-          and 'g3-quality-regression' in covered and 'governance-freeze-contracts' in covered)
+          and 'g3-quality-regression' in covered and 'governance-freeze-contracts' in covered
+          and 'math-markdown' in covered and 'math-rendering' in covered)
 
     # ------------------------------------------------------------ J M5A 交付物与契约
     m5a_report_path = os.path.join(ROOT, 'docs', 'maintenance', 'M5A_RUNTIME_RELIABILITY_REPORT.md')
@@ -1540,11 +1542,13 @@ def main():
     readme = read('README.md')
     tm = read('docs/maintenance/M4C_TEST_MATRIX.csv')
     gm = read('docs/maintenance/M4C_GOVERNANCE_MATRIX.csv')
-    check('N11 README/测试矩阵/治理矩阵已登记 M5C/M5C-R、G5 与 Governance-Q1（当前套件数同步、publishing-boundary/g3-quality-regression/governance-freeze-contracts、G19-G21，预算未放宽）',
+    check('N11 README/测试矩阵/治理矩阵已登记 M5C/M5C-R、G5、Governance-Q1 与 Math-Q1（当前套件数同步、publishing-boundary/g3-quality-regression/governance-freeze-contracts/math-markdown/math-rendering、G19-G21，预算未放宽）',
           ('%d 套' % len(tests)) in readme and 'publishing-boundary' in readme
           and 'g3-quality-regression' in readme and 'governance-freeze-contracts' in readme
+          and 'math-markdown' in readme and 'math-rendering' in readme
           and 'publishing-boundary,browser' in tm
           and 'governance-freeze-contracts,python' in tm
+          and 'math-markdown,jsdom' in tm and 'math-rendering,browser' in tm
           and '38 项断言' in tm and 'P8' in tm and '最终 Pages tar' in tm
           and 'G19' in gm and 'G20' in gm and 'G21' in gm
           and 'verify_pages_tar.py' in gm and 'pages-tar-verification.json' in gm

@@ -75,7 +75,7 @@
 <li>把维护工单文本中泄漏未来信息的字段（如“已更换轴承”）直接当特征。</li>
 </ul>
 <h2>2. 多源数据对齐与质量检查</h2>
-<p>设第 (s) 个传感器的采样序列为 (x_s[n_s])，采样时刻为 (t_s[n_s])。工程上常用统一时间栅格 (\tau_k=k\Delta t) 做重采样，但必须先检查：</p>
+<p>设第 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="s"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi></mrow>s</math></span></span> 个传感器的采样序列为 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="x_s[n_s]"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>x</mi><mi>s</mi></msub><mo stretchy="false">[</mo><msub><mi>n</mi><mi>s</mi></msub><mo stretchy="false">]</mo></mrow>x_s[n_s]</math></span></span>，采样时刻为 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="t_s[n_s]"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>t</mi><mi>s</mi></msub><mo stretchy="false">[</mo><msub><mi>n</mi><mi>s</mi></msub><mo stretchy="false">]</mo></mrow>t_s[n_s]</math></span></span>。工程上常用统一时间栅格 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="\tau_k=k\Delta t"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>τ</mi><mi>k</mi></msub><mo>=</mo><mi>k</mi><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow>\tau_k=k\Delta t</math></span></span> 做重采样，但必须先检查：</p>
 <ol>
 <li><strong>时钟偏差</strong>：设备控制器、振动采集卡与数据库时间戳的偏差应可测且受控；</li>
 <li><strong>采样率与抗混叠</strong>：关注频率应低于奈奎斯特频率，且模拟/数字抗混叠滤波配置可查；</li>
@@ -123,13 +123,13 @@
 <p>RMS 与峭度只能说明“能量/冲击性变化”，不能单独定位故障。比如负载升高会同时抬高振动 RMS 与温度；齿轮断齿会产生周期冲击；传感器松动可能出现宽带异常。因此特征工程应保留工况变量，并确保模型能区分“工况解释的变化”与“残差中的退化”。</p>
 <h2>4. 工况补偿、标准化与特征选择</h2>
 <h3>4.1 条件基线建模</h3>
-<p>对健康训练数据，可对每个特征 (f_j) 建立工况回归：</p>
+<p>对健康训练数据，可对每个特征 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="f_j"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>j</mi></msub></mrow>f_j</math></span></span> 建立工况回归：</p>
 <pre><code class="language-text">f_j(t) = beta_j0 + beta_j1 * speed(t) + beta_j2 * load(t) + beta_j3 * ambient(t) + r_j(t)
 </code></pre>
-<p>用残差 (r_j(t)) 做标准化：</p>
+<p>用残差 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="r_j(t)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow>r_j(t)</math></span></span> 做标准化：</p>
 <pre><code class="language-text">z_j(t) = (r_j(t) - mu_j) / sigma_j
 </code></pre>
-<p>残差 (z_j) 才更接近“工况无关的设备状态变化”。注意：若回归模型在训练工况范围外外推，残差可能失真，应同时记录工况覆盖度与杠杆值，超界时降低置信度而不是强行补偿。</p>
+<p>残差 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="z_j"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>z</mi><mi>j</mi></msub></mrow>z_j</math></span></span> 才更接近“工况无关的设备状态变化”。注意：若回归模型在训练工况范围外外推，残差可能失真，应同时记录工况覆盖度与杠杆值，超界时降低置信度而不是强行补偿。</p>
 <h3>4.2 缺失、异常与稳健标准化</h3>
 <ul>
 <li>标准化参数只能由训练集（更严格地说是训练设备/训练时间段）估计；</li>

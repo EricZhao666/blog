@@ -7,7 +7,7 @@
 // ============================================
 // M5A：页面运行版本，必须与 sw.js 的 CACHE_VERSION 一致（治理测试守护）。
 // 旧页面通过它向 SW 声明自己的版本，避免跨版本混用延迟加载资源。
-const APP_VERSION = '2026-12-28-2';
+const APP_VERSION = '2026-12-30-1';
 window.__APP_VERSION__ = APP_VERSION;
 
 // M5B-R3：等待中的新版 SW 首次激活必须避开页面初始加载中的在途请求。
@@ -211,7 +211,13 @@ function renderMarkdown(src) {
     // M4B-1：marked 改为按需加载；若路由尚未等到脚本就绪，先按转义纯文本降级，绝不抛错
     html = '<pre class="markdown-fallback">' + escapeHtml(source) + '</pre>';
   } else {
-    const raw = marked.parse(escapeWikiLinkPipesInTables(source));
+    let raw;
+    if (typeof MathMarkdown !== 'undefined') {
+      const pre = MathMarkdown.protectMath(escapeWikiLinkPipesInTables(source));
+      raw = MathMarkdown.restoreMath(marked.parse(pre.text), pre.tokens, { prerenderMathML: false });
+    } else {
+      raw = marked.parse(escapeWikiLinkPipesInTables(source));
+    }
     if (typeof DOMPurify === 'undefined') {
       // 净化库没加载时不冒险渲染原始 HTML（宁可显示转义文本）
       console.warn('[security] DOMPurify 未加载，Markdown 输出已降级为纯文本');
@@ -953,7 +959,7 @@ function loadScriptOnce(src) {
 // M4B-1：按需资源装载（同一资源并发加载复用同一个 Promise；失败清除 Promise 允许有界重试）
 let _markdownLibsPromise = null;
 function loadMarkdownLibs() {
-  if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+  if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined' && typeof MathMarkdown !== 'undefined') {
     installPurifyHooks();
     return Promise.resolve(true);
   }
@@ -971,10 +977,22 @@ function loadMarkdownLibs() {
       return null;
     }));
   }
+  if (typeof MathMarkdown === 'undefined') {
+    jobs.push(loadScriptOnce('js/math-markdown.js').catch(function (err) {
+      console.warn('数学分词模块加载失败:', err && err.message);
+      return null;
+    }));
+  }
   _markdownLibsPromise = Promise.all(jobs).then(function () {
     const ok = typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined';
-    if (ok) installPurifyHooks();
-    else _markdownLibsPromise = null;
+    if (ok) {
+      try { marked.setOptions({ gfm: true, breaks: false }); } catch (e) {}
+      installPurifyHooks();
+      _renderEpoch++;
+      _renderMarkdownCache.clear();
+    } else {
+      _markdownLibsPromise = null;
+    }
     return ok;
   });
   return _markdownLibsPromise;
@@ -2677,6 +2695,32 @@ function highlightIn(root) {
       if (i < blocks.length) whenIdle(step);
     };
     step();
+  });
+}
+
+let _mathRenderPromise = null;
+function ensureMathRender() {
+  if (typeof MathRender !== 'undefined') return Promise.resolve(true);
+  if (!_mathRenderPromise) {
+    _mathRenderPromise = loadScriptOnce('js/math-render.js').then(function () {
+      return typeof MathRender !== 'undefined';
+    }).catch(function (err) {
+      console.warn('数学渲染模块加载失败:', err && err.message);
+      _mathRenderPromise = null;
+      return false;
+    });
+  }
+  return _mathRenderPromise;
+}
+
+function renderMathIn(root, routeToken) {
+  if (!root || !root.querySelector('[data-math-tex]')) return;
+  const isCurrent = function () {
+    return (routeToken == null || routeToken === _routeToken) && root.isConnected;
+  };
+  ensureMathRender().then(function (ok) {
+    if (!ok || !isCurrent() || typeof MathRender === 'undefined') return;
+    MathRender.renderIn(root, { basePath: '', isCurrent: isCurrent });
   });
 }
 
@@ -8958,6 +9002,7 @@ async function router() {
           enhanceTables(app);
           enhanceImages(app);
           highlightIn(app);
+          renderMathIn(app, token);
           buildReadingTools();
           // 整页重绘后相关阅读的挂载点被替换，需要重新填充（路由 token 已在上面校验）
           relatedApply(hash);
@@ -9244,6 +9289,7 @@ async function router() {
     enhanceImages(app);
     buildReadingTools();
     highlightIn(app);
+    renderMathIn(app, token);
     perfMark('art:post-end');
   }, token, app);
 

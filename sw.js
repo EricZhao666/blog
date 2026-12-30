@@ -14,12 +14,12 @@
 //     不允许再静默拉取新版本的 JS/CSS/数据（返回受控 503 + 通知页面刷新），
 //     避免 V1 页面 + V2 延迟模块混版。旧缓存随激活清理，不无限保留。
 // 每次发布请递增 CACHE_VERSION。
-const CACHE_VERSION = '2026-12-28-2';
+const CACHE_VERSION = '2026-12-30-1';
 // CACHE：安装期预缓存的核心资源（只随版本整体替换）
 // CACHE_RT：运行期按需缓存（页面/数据/静态笔记页），带条数上限防止无限增长
 const CACHE = 'blog-' + CACHE_VERSION;
 const CACHE_RT = 'blog-rt-' + CACHE_VERSION;
-const RUNTIME_CACHE_CAP = 120;
+const RUNTIME_CACHE_CAP = 160;
 
 // 首屏资源必须"网络优先"的超时阈值：低于它在快速网络下仍然拿到最新版本，
 // 高于它则先用缓存保证可交互（移动整形链路上，首页外壳约 170 ms、首屏脚本 300~1400 ms）。

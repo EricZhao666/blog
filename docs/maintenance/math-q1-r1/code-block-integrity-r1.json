@@ -1,0 +1,1226 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-R1-Final",
+  "baseCommit": "7230025a292770f7bc9a4d670a644fc068b8ca0f",
+  "generatedAt": "2026-12-30T00:57:51.073Z",
+  "summary": {
+    "totalPosts": 150,
+    "postsWithCode": 143,
+    "totalCodeBlocks": 516,
+    "codeBlockMismatches": 0,
+    "totalMathInCode": 0,
+    "codeBlocksContainingMathLikeSyntax": 1,
+    "notesChecked": 14,
+    "notesCodeBlocks": 3,
+    "notesMathInCode": 0
+  },
+  "codeMathSamples": [
+    {
+      "postId": "urdf-xacro-srdf-tf2-model",
+      "codeBlockStyle": "fenced",
+      "rawSnippet": "```xml\\n<xacro:property name=\"arm_len\" value=\"0.4\"/>\\n<xacro:macro name=\"arm_link\" params=\"name length\">\\n  <link name=\"${name}\">\\n    <visual><geometry><cylind"
+    }
+  ],
+  "posts": [
+    {
+      "id": "smart-manufacturing-joint-simulation-case",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-ai-closed-loop-process-optimization",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "equipment-health-fault-diagnosis-predictive-maintenance",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-digital-twin-discrete-event-simulation",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "production-scheduling-resource-allocation",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "agv-amr-factory-logistics",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-ai-defect-detection-quality-prediction",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-machine-vision-calibration-inspection",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-protocols-it-ot-convergence",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "plc-state-machine-industrial-control",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-workstation-end-effector-line-integration",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-robot-smart-manufacturing-panorama",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-software-engineering-case",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-testing-rosbag2-diagnostics",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-realtime-deployment",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "nav2-behavior-tree-navigation",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-simulation-physics-engines",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "gazebo-mujoco-isaac-sim-comparison",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "ros2-control-hardware-interface",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "moveit2-planning-scene-execution",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "urdf-xacro-srdf-tf2-model",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 1
+    },
+    {
+      "id": "ros2-executor-lifecycle-concurrency",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "ros2-dds-qos-communication",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-software-engineering-panorama",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-trajectory-time-parameterization",
+      "preCodeBlocks": 9,
+      "referencePreCodeBlocks": 9,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-sampling-based-motion-planning",
+      "preCodeBlocks": 8,
+      "referencePreCodeBlocks": 8,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-rigid-body-dynamics-algorithms",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-optimization-based-motion-planning",
+      "preCodeBlocks": 7,
+      "referencePreCodeBlocks": 7,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-operational-space-impedance-control",
+      "preCodeBlocks": 11,
+      "referencePreCodeBlocks": 11,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-motion-planning-control-panorama",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-motion-planning-control-case",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-lqr-ilqr-ddp-mpc",
+      "preCodeBlocks": 10,
+      "referencePreCodeBlocks": 10,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-lie-groups-se3-kinematics",
+      "preCodeBlocks": 7,
+      "referencePreCodeBlocks": 7,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-joint-servo-disturbance-compensation",
+      "preCodeBlocks": 11,
+      "referencePreCodeBlocks": 11,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-inverse-kinematics-jacobian-singularity",
+      "preCodeBlocks": 10,
+      "referencePreCodeBlocks": 10,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-collision-detection-realtime-planning",
+      "preCodeBlocks": 8,
+      "referencePreCodeBlocks": 8,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-policy-learning-roadmap",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "behavior-cloning-dagger-imitation",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "act-cvae-action-chunking",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "diffusion-policy-training",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "flow-matching-robot-actions",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "ppo-sac-robot-reinforcement-learning",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "iql-cql-offline-robot-rl",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "vla-pretraining-posttraining-finetuning",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-teleoperation-demonstration-pipeline",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "sim-to-real-randomization-system-identification",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-policy-inference-deployment",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-learning-end-to-end-case",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-visual-grasping-ur5-system-design",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "open-vocabulary-robotic-manipulation",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "6d-grasp-detection-contact-graspnet-anygrasp",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "planar-grasp-detection-ggcnn-grconvnet",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "object-6d-pose-estimation-foundationpose",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "3d-reconstruction-dust3r-mast3r-vggt",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "rgbd-pointcloud-open3d-processing",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "depth-anything-metric-depth-estimation",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "segment-anything-sam-to-sam3",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "object-detection-yolo-to-grounding-dino",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "camera-model-calibration-geometry",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-perception-manipulation-panorama",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robotics-embodied-ai-panorama",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "vla-evolution-rt1-to-pi07",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "action-generation-act-diffusion-flow",
+      "preCodeBlocks": 7,
+      "referencePreCodeBlocks": 7,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "vla-architecture-vision-llm-action-head",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-training-data-oxe-droid-lerobot",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "evaluating-vla-benchmarks-generalization-real-robot",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "world-models-and-world-action-models",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "orb-slam3-vins-mono-visual-inertial",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "fast-lio2-vs-lio-sam-math-architecture",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "lvi-sam-and-fast-livo2-tightly-coupled",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "droid-slam-to-vggt-slam-learned-3d",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "visual-grasping-graspnet-anygrasp-hand-eye",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "embodied-ai-notes",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "vla-model-intro",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "arm-trajectory-planning",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "smart-production-line",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "shenzhen-weekend",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robotics-textbook-notes",
+      "preCodeBlocks": 11,
+      "referencePreCodeBlocks": 11,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "sim-to-real-gap",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "vla-industrial-challenges",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-grasping-survey",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-protocols-notes",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "force-compliance-control",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "digital-twin-manufacturing",
+      "preCodeBlocks": 7,
+      "referencePreCodeBlocks": 7,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "ml-fundamentals-overview",
+      "preCodeBlocks": 11,
+      "referencePreCodeBlocks": 11,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "rl-from-mdp-to-ppo",
+      "preCodeBlocks": 10,
+      "referencePreCodeBlocks": 10,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "slam-overview-filtering-to-graph",
+      "preCodeBlocks": 12,
+      "referencePreCodeBlocks": 12,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "rl-robot-control",
+      "preCodeBlocks": 10,
+      "referencePreCodeBlocks": 10,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "visual-slam-frontend",
+      "preCodeBlocks": 12,
+      "referencePreCodeBlocks": 12,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "deep-learning-in-slam",
+      "preCodeBlocks": 10,
+      "referencePreCodeBlocks": 10,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-closed-loop-control-architecture-engineering",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-process-system-identification-dynamic-modeling",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "pid-anti-windup-bumpless-transfer-engineering",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "adaptive-control-online-parameter-estimation",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-mpc-multi-constraint-optimization",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "data-driven-control-local-gain-estimation",
+      "preCodeBlocks": 7,
+      "referencePreCodeBlocks": 7,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multivariable-decoupling-rga-control",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-process-drift-detection-online-compensation",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "safety-supervisory-control-fault-degradation",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "iterative-learning-run-to-run-control",
+      "preCodeBlocks": 7,
+      "referencePreCodeBlocks": 7,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "soft-sensor-quality-prediction-closed-loop-control",
+      "preCodeBlocks": 6,
+      "referencePreCodeBlocks": 6,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "long-term-autonomous-industrial-control-architecture",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-equipment-health-management-architecture",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multi-sensor-condition-monitoring-health-features",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "rotating-machinery-vibration-envelope-order-analysis",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "equipment-health-index-construction-validation",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-time-series-anomaly-detection-unsupervised",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multi-condition-equipment-health-assessment-baseline",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "physics-residual-model-fault-diagnosis",
+      "preCodeBlocks": 4,
+      "referencePreCodeBlocks": 4,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "data-driven-fault-diagnosis-deep-learning",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "equipment-degradation-modeling-stochastic-process",
+      "preCodeBlocks": 5,
+      "referencePreCodeBlocks": 5,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "remaining-useful-life-prediction-uncertainty",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "predictive-maintenance-decision-risk-cost",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "long-term-autonomous-equipment-health-management-case",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-production-scheduling-system-architecture",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "job-shop-flexible-job-shop-modeling",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "mixed-integer-programming-production-scheduling",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "cp-sat-constraint-programming-scheduling",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "real-time-heuristic-production-dispatching",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "agv-rgv-multi-vehicle-coordination",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "finite-buffer-production-logistics-optimization",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "rolling-horizon-dynamic-rescheduling",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "discrete-event-simulation-production-digital-twin",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "production-bottleneck-identification-capacity",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "reinforcement-learning-hybrid-production-scheduling",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multi-equipment-production-logistics-scheduling-case",
+      "preCodeBlocks": 2,
+      "referencePreCodeBlocks": 2,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-kinematic-calibration-qp-ik",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-dynamics-identification-friction-feedforward",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "path-blending-constrained-time-parameterization",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "jerk-limited-online-trajectory-generation",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-servo-cascade-zpetc-dob",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multiaxis-synchronization-contour-error-control",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-vibration-analysis-input-shaping",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "passivity-impedance-admittance-energy-tank",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "realtime-mpc-motion-control-solvers",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "dynamic-motion-planning-cbf-collision-avoidance",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "robot-execution-monitoring-collision-fault-recovery",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multiaxis-flexible-servo-motion-vibration-case",
+      "preCodeBlocks": 0,
+      "referencePreCodeBlocks": 0,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-timeseries-acquisition-time-sync",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multirate-signal-alignment-resampling",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-signal-preprocessing-filtering-outliers",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "fft-stft-time-frequency-analysis",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "motion-trajectory-differentiation-vibration-features",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-steady-state-detection-regime-segmentation",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "changepoint-detection-process-drift-analysis",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "multivariate-timeseries-correlation-lag-analysis",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-soft-sensing-state-estimation",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "timeseries-forecasting-predictive-uncertainty",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "industrial-tsdb-realtime-streaming-architecture",
+      "preCodeBlocks": 1,
+      "referencePreCodeBlocks": 1,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    },
+    {
+      "id": "stamping-press-lubrication-multivariate-diagnosis-case",
+      "preCodeBlocks": 3,
+      "referencePreCodeBlocks": 3,
+      "codeTextMatchesCommonMark": true,
+      "mathInCode": 0,
+      "mathLikeCodeBlocks": 0
+    }
+  ]
+}

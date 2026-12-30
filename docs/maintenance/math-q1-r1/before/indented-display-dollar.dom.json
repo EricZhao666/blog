@@ -1,0 +1,30 @@
+{
+  "bodyHtml": "<p>Example:</p>\n<pre><code><div class=\"math-block\" data-math-display=\"true\" data-math-delim=\"$$\" data-math-tex=\"E=mc^2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow>E=mc^2</math></span></div>\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+  "bodyText": "Example:\nE=mc2E=mc^2\n\nActual y=2y=2.\n",
+  "preCodeCount": 1,
+  "preBlocks": [
+    {
+      "textContent": "E=mc2E=mc^2\n",
+      "html": "<code><div class=\"math-block\" data-math-display=\"true\" data-math-delim=\"$$\" data-math-tex=\"E=mc^2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow>E=mc^2</math></span></div>\n</code>",
+      "mathNodes": 3
+    }
+  ],
+  "mathNodeCount": 2,
+  "mathNodes": [
+    {
+      "tex": "E=mc^2",
+      "delim": "$$",
+      "insidePre": true,
+      "insideCode": true,
+      "html": "<div class=\"math-block\" data-math-display=\"true\" data-math-delim=\"$$\" data-math-tex=\"E=mc^2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup>"
+    },
+    {
+      "tex": "y=2",
+      "delim": "$",
+      "insidePre": false,
+      "insideCode": false,
+      "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span"
+    }
+  ],
+  "mathNodesInsidePreOrCode": 3
+}

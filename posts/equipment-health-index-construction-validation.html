@@ -76,7 +76,7 @@
 </ul>
 <h2>2. 构建流程与数学模型</h2>
 <h3>2.1 特征归一化</h3>
-<p>对工况补偿后的特征残差 (z_j(t))，需要统一方向与尺度：</p>
+<p>对工况补偿后的特征残差 <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="z_j(t)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>z</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow>z_j(t)</math></span></span>，需要统一方向与尺度：</p>
 <pre><code class="language-text">方向统一：s_j(t) = dir_j * z_j(t)       （dir_j = +1 表示升高代表退化）
 稳健缩放：u_j(t) = clip((s_j(t) - med_j) / IQR_j, -3, 6)
 </code></pre>

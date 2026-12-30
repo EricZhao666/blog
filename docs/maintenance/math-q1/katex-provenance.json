@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1",
+  "package": "katex",
+  "version": "0.19.4",
+  "license": "MIT",
+  "tarball": "https://registry.npmjs.org/katex/-/katex-0.19.4.tgz",
+  "npmIntegrity": "sha512-A6BFAST8DIJsneMOcyX59AYfUi7CMul1Mr37YVBLGtXNaSvhY0LBLZPffzlrLtWz2eAtV2DYrR6RkK1rvq2aXw==",
+  "fontStrategy": "WOFF2-only, 13 verified core math fonts (Main x4, Math x2, AMS x1, Caligraphic x2, Size1-4 x4); pruned .ttf/.woff and unused Fraktur/SansSerif/Script/Typewriter families",
+  "totalVendorMathBytes": 474261,
+  "woff2Count": 13,
+  "woff2TotalBytes": 179328,
+  "files": [
+    {
+      "path": "vendor/katex.min.js",
+      "bytes": 273267,
+      "sha256": "62413c6678a2796f27d776f60e3d596d2421b6b511b26ae533415a1f39ef8a35",
+      "source": "dist/katex.min.js (verbatim)"
+    },
+    {
+      "path": "vendor/katex.min.css",
+      "bytes": 21666,
+      "sha256": "22a362d5c0cdee9226d610e6b07327b3f2cc9355ad6afd2df12ff5ad5e719a83",
+      "source": "dist/katex-swap.min.css (WOFF2-only, 13 verified @font-face rules, font path rewritten to katex-fonts/)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_AMS-Regular.woff2",
+      "bytes": 28076,
+      "sha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+      "source": "dist/fonts/KaTeX_AMS-Regular.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Caligraphic-Bold.woff2",
+      "bytes": 6912,
+      "sha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+      "source": "dist/fonts/KaTeX_Caligraphic-Bold.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Caligraphic-Regular.woff2",
+      "bytes": 6908,
+      "sha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+      "source": "dist/fonts/KaTeX_Caligraphic-Regular.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Main-Bold.woff2",
+      "bytes": 25324,
+      "sha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+      "source": "dist/fonts/KaTeX_Main-Bold.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Main-BoldItalic.woff2",
+      "bytes": 16780,
+      "sha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+      "source": "dist/fonts/KaTeX_Main-BoldItalic.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Main-Italic.woff2",
+      "bytes": 16988,
+      "sha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+      "source": "dist/fonts/KaTeX_Main-Italic.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Main-Regular.woff2",
+      "bytes": 26272,
+      "sha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+      "source": "dist/fonts/KaTeX_Main-Regular.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Math-BoldItalic.woff2",
+      "bytes": 16400,
+      "sha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+      "source": "dist/fonts/KaTeX_Math-BoldItalic.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Math-Italic.woff2",
+      "bytes": 16440,
+      "sha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+      "source": "dist/fonts/KaTeX_Math-Italic.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Size1-Regular.woff2",
+      "bytes": 5468,
+      "sha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+      "source": "dist/fonts/KaTeX_Size1-Regular.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Size2-Regular.woff2",
+      "bytes": 5208,
+      "sha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+      "source": "dist/fonts/KaTeX_Size2-Regular.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Size3-Regular.woff2",
+      "bytes": 3624,
+      "sha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+      "source": "dist/fonts/KaTeX_Size3-Regular.woff2 (verbatim)"
+    },
+    {
+      "path": "vendor/katex-fonts/KaTeX_Size4-Regular.woff2",
+      "bytes": 4928,
+      "sha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+      "source": "dist/fonts/KaTeX_Size4-Regular.woff2 (verbatim)"
+    }
+  ]
+}

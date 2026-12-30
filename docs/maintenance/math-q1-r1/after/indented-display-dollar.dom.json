@@ -1,0 +1,23 @@
+{
+  "bodyHtml": "<p>Example:</p>\n<pre><code>$$E=mc^2$$\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+  "bodyText": "Example:\n$$E=mc^2$$\n\nActual y=2y=2.\n",
+  "preCodeCount": 1,
+  "preBlocks": [
+    {
+      "textContent": "$$E=mc^2$$\n",
+      "html": "<code>$$E=mc^2$$\n</code>",
+      "mathNodes": 0
+    }
+  ],
+  "mathNodeCount": 1,
+  "mathNodes": [
+    {
+      "tex": "y=2",
+      "delim": "$",
+      "insidePre": false,
+      "insideCode": false,
+      "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span"
+    }
+  ],
+  "mathNodesInsidePreOrCode": 0
+}

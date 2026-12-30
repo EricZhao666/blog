@@ -172,9 +172,18 @@ function safeJsonLd(data) {
 
 function main() {
   const marked = require('./vendor/marked.min.js');
+  const MathMarkdown = require('./js/math-markdown.js');
+  const katex = require('katex');
   const parseRaw = typeof marked === 'function' ? marked : (marked.parse || marked.marked.parse);
   const sanitize = createSanitizer();
-  const parse = function (md) { return sanitize(parseRaw(md || '')); };
+  const parse = function (md) {
+    const pre = MathMarkdown.protectMath(md || '');
+    const raw = MathMarkdown.restoreMath(parseRaw(pre.text), pre.tokens, {
+      prerenderMathML: true,
+      katex: katex
+    });
+    return sanitize(raw);
+  };
 
   const { notes, courses } = loadGlobals();
   const notesDir = path.join(OUT_DIR, 'notes');

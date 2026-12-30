@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-Phase5-Final",
+  "baseCommit": "dcb094ca4205383f449e4887aa4e56086e240ae0",
+  "policySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2",
+  "explicitFileCount": 74,
+  "rootFileCount": 8,
+  "vendorMathAssetCount": 16,
+  "manifestSummary": {
+    "fileCount": 397,
+    "totalBytes": 10346315,
+    "treeDigest": "a4e0061b05fad4b57390e47737489321e4149da1ab8dd2b54a75fe2109bb21d3",
+    "treeDigestAlgorithm": "sha256(sorted(path + NUL + file_sha256 + LF))"
+  },
+  "artifactVerification": {
+    "ok": true,
+    "errors": [],
+    "actualFileCount": 397,
+    "actualTreeDigest": "a4e0061b05fad4b57390e47737489321e4149da1ab8dd2b54a75fe2109bb21d3",
+    "livePolicySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2"
+  },
+  "livePublishPolicy": {
+    "ok": true,
+    "errors": [],
+    "explicitCount": 74,
+    "rootCount": 8,
+    "livePolicySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2"
+  }
+}

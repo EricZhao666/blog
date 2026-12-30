@@ -191,7 +191,7 @@
       "source": "data/posts/changepoint-detection-process-drift-analysis.md",
       "sourceSha256": "a6d26eb9d03800690d62d5404f11ad3a92131a6aa057b65d285edea7be0c5d06",
       "metaSha256": "70166c2ca90923b66d4d58358fd93d579c039fe46c2bcd54b725e600c2dab696",
-      "htmlSha256": "0bd8ffbeeee43508aa44ebd1f1d63048d58e4b6cd6badcc788322a7138fbdd6f"
+      "htmlSha256": "fbcba2282edd98052d4131c65ac4ea2cd6da6c03c77dc4a72ce0796888dc06b0"
     },
     {
       "id": "cp-sat-constraint-programming-scheduling",
@@ -248,7 +248,7 @@
       "source": "data/posts/data-driven-fault-diagnosis-deep-learning.md",
       "sourceSha256": "82f316ff8d50916a4534eb099bb7e7809b9bd9ac2f5b4179ea7c71c63771d827",
       "metaSha256": "11a37a453d1a6665fb5885d0aa3d642bff873b70ae2fe43cfdc75fdeb2d33546",
-      "htmlSha256": "bc6608c92bf3647e49c36c6576d1070f3f4f9ff8be80b9558e76d8d034ee3fc6"
+      "htmlSha256": "45c060eb801cb0433080ce7db356fed50a982e8806a0f03abc705d4561aa83c9"
     },
     {
       "id": "deep-learning-in-slam",
@@ -367,7 +367,7 @@
       "source": "data/posts/dynamic-motion-planning-cbf-collision-avoidance.md",
       "sourceSha256": "6539836408a9b3478155d57977762c29b082a3d55b5f3fb750942a6fdac25f88",
       "metaSha256": "774e080075d71b048060e91d82893037b4929046f72ba81cc5aa87c8a31e8c07",
-      "htmlSha256": "935d316c65177ceddd84fb183e8c43b2dc8ff1c41158d95890885b64532386a9"
+      "htmlSha256": "43c82ada6d43c460e768e7c3e7b9b3c682f3151fd78ec49b343f3e30b5b058d9"
     },
     {
       "id": "embodied-ai-notes",
@@ -439,7 +439,7 @@
       "source": "data/posts/equipment-health-index-construction-validation.md",
       "sourceSha256": "3d6901f5e28ddb69241e228c1abf86152352ffb503270dfdd274b409101e7fb8",
       "metaSha256": "63f3a0dc1c0f247369ce108816496e6121c647c7750040d748a43105e3b13733",
-      "htmlSha256": "928ba3754bc81bf63c0d1db83a2d155dcf1f67fe102036c20aff738265587f1a"
+      "htmlSha256": "8d2d18cb12c3fdc64533c4c49d45a6e49cbbd6b5b4c193d67cce0b0e6248421a"
     },
     {
       "id": "evaluating-vla-benchmarks-generalization-real-robot",
@@ -491,7 +491,7 @@
       "source": "data/posts/fft-stft-time-frequency-analysis.md",
       "sourceSha256": "d1158ad63e6179038dc5df8bbeab67defbcfd85c92de0da8432302df176bf8fc",
       "metaSha256": "09325ee7e786da4841ade323d01b6d9f42767a702d8605c9e1236f862e2743b0",
-      "htmlSha256": "5adadfc59b21ae8d3a7c7c56374d7f3aa402bc3a3e803a9e20d9d48ba20c050e"
+      "htmlSha256": "3a41445ea260b110c8cba0c73a7dc9690bd39939699d7ed2387c2806897a7800"
     },
     {
       "id": "finite-buffer-production-logistics-optimization",
@@ -816,7 +816,7 @@
       "source": "data/posts/industrial-servo-cascade-zpetc-dob.md",
       "sourceSha256": "03310d23f365567820a2a4b85a2e16a28507f1203c4b05be986a0d6dd45e9abf",
       "metaSha256": "1176f2302dc7dcfca18f8353128a485d3e93f749f9edc7dd8a177924453e450e",
-      "htmlSha256": "56d5381653ba9988b56bbefbee81415a8e2794e3acaf64be68565ff46c08494d"
+      "htmlSha256": "e1fe827f1003e5acd87d5ad81a93277642b1c846675b40b487450609bdab3694"
     },
     {
       "id": "industrial-signal-preprocessing-filtering-outliers",
@@ -834,7 +834,7 @@
       "source": "data/posts/industrial-signal-preprocessing-filtering-outliers.md",
       "sourceSha256": "e3f09b9cf674a50e64a791257d09d3fb6689d0e8a6563472448a277a0ac4ce0c",
       "metaSha256": "d1fd7801c6fa24d1aaf7a1a54f866a948aa4a03862d5aa67f706cf87a7d1d0dc",
-      "htmlSha256": "83bf2e7ef2fd301eab4f72c4648bda214385a90bac992b74ed1ec4d0a9304cf3"
+      "htmlSha256": "a9214107f396a0eaae023515654b0a0cdefcc75047d217a7d6cb0794dacba721"
     },
     {
       "id": "industrial-soft-sensing-state-estimation",
@@ -852,7 +852,7 @@
       "source": "data/posts/industrial-soft-sensing-state-estimation.md",
       "sourceSha256": "a3927f77a83fd04ec4ff462fdb09fb16858322535ae0631ccf55e63f22990362",
       "metaSha256": "6876e954f34d3f251a5ec2c3098e1159398691205f33f076075ff66f3d4ad1b2",
-      "htmlSha256": "05a84130aa5662da7a472c51dc431925dde1e85f14c1c5f35019c9fde8f8a34c"
+      "htmlSha256": "88872984766dcf85fa5949e012d9480c3bc13c260d67309711afe751d87dfc9d"
     },
     {
       "id": "industrial-steady-state-detection-regime-segmentation",
@@ -870,7 +870,7 @@
       "source": "data/posts/industrial-steady-state-detection-regime-segmentation.md",
       "sourceSha256": "4836f011ab8357352170dd57e83dda3594eb8f686674acf8a8cd8867256b3ac9",
       "metaSha256": "c8591e161ec60d7e5a65ad94b19e44bb240b1e51d4a51e1cdf968bd26e103e8b",
-      "htmlSha256": "4f0e0b4bce64c845cab75c382129eb80c9c619f0c22631ba0ae95d7287caa8eb"
+      "htmlSha256": "1fe354083af6004ef907b00412e66a34ae738d2a6224573f567425af2883a533"
     },
     {
       "id": "industrial-time-series-anomaly-detection-unsupervised",
@@ -889,7 +889,7 @@
       "source": "data/posts/industrial-time-series-anomaly-detection-unsupervised.md",
       "sourceSha256": "c02eb5a16a1fcd564c2e325bd56c043a82e669fb072fa125248f149606b60bca",
       "metaSha256": "fb08923a14f63b359ce4f5471f71dc796f18f6e10da6e268857864f29496fc7e",
-      "htmlSha256": "d8b632c1962cb7d5e9e0165c6cb4e470eb37f854483e5a6a0bebc02c812d7621"
+      "htmlSha256": "2849d7243b5e87c2d9888ffaa66190eb5d3a6b27e48e5c3de10411d58a598f9b"
     },
     {
       "id": "industrial-timeseries-acquisition-time-sync",
@@ -907,7 +907,7 @@
       "source": "data/posts/industrial-timeseries-acquisition-time-sync.md",
       "sourceSha256": "0c6922500d8e1ebe1077025c5d339cdccb850d48fea1889e86cc687082f9aa74",
       "metaSha256": "d9f36a62c60135f669618b158818c39bd6e44d6c4b9255121ebc660604c76b75",
-      "htmlSha256": "ed4a486e632dbecd559a41cb88e5951df6ca2df5e86e73204cde60be77b5e374"
+      "htmlSha256": "bb93bdd78fd53c3b4d2c9715a138c2849802de27baebd389b802ce665e397d6a"
     },
     {
       "id": "industrial-tsdb-realtime-streaming-architecture",
@@ -925,7 +925,7 @@
       "source": "data/posts/industrial-tsdb-realtime-streaming-architecture.md",
       "sourceSha256": "b45bf0b3949458a9539f7ad8179ffe7eb31912c078141f51a0b5ed1c9895b343",
       "metaSha256": "0b61af1114139e9b07e2c5fb747535742c5cb26fdaaf1d887bf31fa03d987c13",
-      "htmlSha256": "b634d67c74c7580c93ab21d798e146f256ac76489628e905772ce154ac1e7fc3"
+      "htmlSha256": "0567b6541d97a32f005c80b8d330714c459bea0ea78ad4ca4e3126250ff48f81"
     },
     {
       "id": "iql-cql-offline-robot-rl",
@@ -978,7 +978,7 @@
       "source": "data/posts/jerk-limited-online-trajectory-generation.md",
       "sourceSha256": "6f427c40dc6b7b16f68f614a5bcf1dec6dc382bff3ede4d006fad0f5fb3cd597",
       "metaSha256": "3dd19c5630bddbf5dc5d1c9181a655ef8492d56da20cdb6ba506762de584c929",
-      "htmlSha256": "8ee2a38fa9757baa7518cf4ec37890769009fe3a0dbc9e63036fe0e792f25335"
+      "htmlSha256": "b17fc50d155ecbee0d54f247e0de13f161bd24a17251e40829e68887c36b925d"
     },
     {
       "id": "job-shop-flexible-job-shop-modeling",
@@ -1104,7 +1104,7 @@
       "source": "data/posts/motion-trajectory-differentiation-vibration-features.md",
       "sourceSha256": "7414784159c58b9e02472de87f736cbaf1a76cd840bbe9cd2ef52ad17a491b69",
       "metaSha256": "6324ac443f3104fbb9d30ad5ddf70c86e3b71a8e69639153a6fb521610d0209f",
-      "htmlSha256": "35d269cd56b6b343427b3cb793898621d42570f5d4477ac05f1e5f82c0a80fe6"
+      "htmlSha256": "5dc4d51410683d138d0711de46bfb1c6e43f8b577b907e305cd5aefef910f7ec"
     },
     {
       "id": "moveit2-planning-scene-execution",
@@ -1140,7 +1140,7 @@
       "source": "data/posts/multi-condition-equipment-health-assessment-baseline.md",
       "sourceSha256": "3593a806d8ac0bdd0ce09aa175e553da6f07e5d7b9f198adcd19af555734f966",
       "metaSha256": "4ab551b0ea04d2690cf7904944da0aa35951ee367727be7204f1b03582b24fda",
-      "htmlSha256": "58c445a0567389233436c3b80120eee286130c1fd71e8b5c01e74b8fb07720ca"
+      "htmlSha256": "03e4a492774a60c549de457a77001af94e2dbe3cfe23aeeaace81e9d0a27c12e"
     },
     {
       "id": "multi-equipment-production-logistics-scheduling-case",
@@ -1178,7 +1178,7 @@
       "source": "data/posts/multi-sensor-condition-monitoring-health-features.md",
       "sourceSha256": "8db59d3be142bce173e3f5a128436ad724e2e93ad4b486dfcb529fed1a9a8c1b",
       "metaSha256": "b12145893f31c0b5c7469200ede071c3e7995a02b484b292b86f2caa85a9121b",
-      "htmlSha256": "7b7ce499619b79088be68c017f4a4841e2437c07c8adb3f75db9e9813a4510ef"
+      "htmlSha256": "5c5cec57a54f980a7c2389326db27484d9c918f755e5cfdcb499fd407ca792c6"
     },
     {
       "id": "multiaxis-flexible-servo-motion-vibration-case",
@@ -1197,7 +1197,7 @@
       "source": "data/posts/multiaxis-flexible-servo-motion-vibration-case.md",
       "sourceSha256": "4833c5f1e763f4eb357c723ba91ee4755ae64d67d1bfcb384216ce95eee14598",
       "metaSha256": "ea4e61e4974d0ace72094a47543db858905e18f1ae15649477bbebbfa15c1f48",
-      "htmlSha256": "97a30b8e3236d43593a8585636859f6fdca7d939a1b2e41f173c30872cc552a5"
+      "htmlSha256": "b56a8239bbe50c4438223babd85bfa74f13b5dbe369c86c24f985f5e3940c49a"
     },
     {
       "id": "multiaxis-synchronization-contour-error-control",
@@ -1215,7 +1215,7 @@
       "source": "data/posts/multiaxis-synchronization-contour-error-control.md",
       "sourceSha256": "b4b8252bf4284554ce7d1604bc2c172cbb21d42dd0994cf2b4947ccce04840a4",
       "metaSha256": "8c1b91aa9b00a7d194d49ac3124e3ebd44a46b99a66b535023d12a9c42401706",
-      "htmlSha256": "6f8f0e1214413ae33cc1fc49015cf24f5776c133648a6506df1074e30be9b858"
+      "htmlSha256": "d781f4648d910c84c8381563a62c61319e261478159934b98d4a590ad5001b72"
     },
     {
       "id": "multirate-signal-alignment-resampling",
@@ -1233,7 +1233,7 @@
       "source": "data/posts/multirate-signal-alignment-resampling.md",
       "sourceSha256": "1361dd8580c9ff4f7a97b036cc43420795206ec3b7367e6de8b5dea57ca61139",
       "metaSha256": "ad363710fe7411b6d23a87cd77c2aecae9eed0b307f03ec8017fe14d101f380d",
-      "htmlSha256": "9577676417475ad8d12a434f881f8148aba3fd39b7b2cd07283bfb132950c9c8"
+      "htmlSha256": "91218d84b49a788adbfcf4c7a3b60183f18452182a865d0c786ea81c013bde50"
     },
     {
       "id": "multivariable-decoupling-rga-control",
@@ -1271,7 +1271,7 @@
       "source": "data/posts/multivariate-timeseries-correlation-lag-analysis.md",
       "sourceSha256": "dfebc2e62baac64cca9556400a12d70897c237de47e9498a97f6ad46a2bf40ed",
       "metaSha256": "9f9572327926affdf77afa0d1ab57e041cbac1a5ddf62974ebc0c53782d8b62a",
-      "htmlSha256": "41bb502079020457c7630f0c423dbf036f10aa7d63f7183351ab629352124224"
+      "htmlSha256": "efbe3db6574e0a51966dc454d9c7f01198b2f647bd6204eeab9965b4f582f0af"
     },
     {
       "id": "nav2-behavior-tree-navigation",
@@ -1373,7 +1373,7 @@
       "source": "data/posts/passivity-impedance-admittance-energy-tank.md",
       "sourceSha256": "38f4aa710b119441834c1debafdb5a9b54f1a3d9e86444197d3cef348be46591",
       "metaSha256": "59ea1dd5fc2dee302fa2896ca31892d95452003bf135a81b8dbc66fa2f0f575f",
-      "htmlSha256": "905b28c950939a67afada172b0c0ccda8f5f3b74799555bb49656571f48f0191"
+      "htmlSha256": "7b70d444aae8c13363ebea3c1e6028bdf9c20c8dda834bb371e5b93fbe80c82d"
     },
     {
       "id": "path-blending-constrained-time-parameterization",
@@ -1391,7 +1391,7 @@
       "source": "data/posts/path-blending-constrained-time-parameterization.md",
       "sourceSha256": "d94e35f89857624e817824d3812c4db99912c39907713f97ff68af77bb7eb3a1",
       "metaSha256": "2819fca7d7088bf95d196f0efb1b7715b31c1a7b252aab1b1b51b97ee6ce1c3f",
-      "htmlSha256": "b9a223b33e680b37e400a44a14ca5fd138b34b2b5b5c7c7b37a8dd68536a4abe"
+      "htmlSha256": "c152355cc0cc8c3fbbb9e556eecebb0786f149bfd89faefde8fda9f7cbab89f1"
     },
     {
       "id": "physics-residual-model-fault-diagnosis",
@@ -1499,7 +1499,7 @@
       "source": "data/posts/predictive-maintenance-decision-risk-cost.md",
       "sourceSha256": "e310c676703a527a0ef6415743056a4ccaa591bf4ac81c9091da4ca5906fc4b4",
       "metaSha256": "c26bf9031d610db9bb87266c109bbc23bed425711bbcd5098539314524d81094",
-      "htmlSha256": "f5e19e4c74f736dde2075f84380d24a57488ce10fd15fad8401df17d4447adbb"
+      "htmlSha256": "5239f21bd32c0cb748b62fc4b9a1e96c8a6d2c858359c887c2653c14973c547c"
     },
     {
       "id": "production-bottleneck-identification-capacity",
@@ -1573,7 +1573,7 @@
       "source": "data/posts/realtime-mpc-motion-control-solvers.md",
       "sourceSha256": "cc92b82d3abb87594769739bb8b15caecc83d299eff1b68b8faec78c94e8fe37",
       "metaSha256": "e169286905ef1230a5430384f0342d20fd6feaf470917c5efdca7f76fca6c129",
-      "htmlSha256": "c6039528c4a65adff632dac5e24aba858e81241dcdef06ad1834820718b6877f"
+      "htmlSha256": "f12d9cff7e160fa31819dd2b692983eee18bf9a8ab4ad185f35c3075118328d1"
     },
     {
       "id": "reinforcement-learning-hybrid-production-scheduling",
@@ -1694,7 +1694,7 @@
       "source": "data/posts/robot-dynamics-identification-friction-feedforward.md",
       "sourceSha256": "6e069d0b00d091139ca423536e1e486c2501df27caa93e61dc22a27317586433",
       "metaSha256": "33ed8a24a94cf5b6768eb290a0dd6051a97fce689d6394a9c66b11a40e5c4d35",
-      "htmlSha256": "e75f36325638b0d56d64dad8652cb3667968834caf85c61eb97e7338f4cfd968"
+      "htmlSha256": "fab38c6c3588b5e436434aa861079c7823673be7d8a6d0d60410ac8d78675c86"
     },
     {
       "id": "robot-execution-monitoring-collision-fault-recovery",
@@ -1712,7 +1712,7 @@
       "source": "data/posts/robot-execution-monitoring-collision-fault-recovery.md",
       "sourceSha256": "60c477268520f74744a015074e996139ca23aa0565abc56ed56b70e7fd2cf6ef",
       "metaSha256": "ba7ebe9bbe4d579b723c8660fcaf438701cba335d8371f4aa9f813e512e44084",
-      "htmlSha256": "24ca7179b66c2fd9192fe23a3a21d520ebc625d12145c23f9e078b8d886ff2d5"
+      "htmlSha256": "0066b05a50a1bd5fd3d182b6fa39c2456054be7ce0a6329464813c6a775eb8db"
     },
     {
       "id": "robot-grasping-survey",
@@ -1780,7 +1780,7 @@
       "source": "data/posts/robot-kinematic-calibration-qp-ik.md",
       "sourceSha256": "e6877f3540860035f01f51766a9946e79cec6fe8e2bdd6a2e0c00e981733c731",
       "metaSha256": "e66fc8df0afceb97063cc9499ca98ad99768281ae7e3dbeba6b152b19f2152b0",
-      "htmlSha256": "359c8e93c29365b951b0e17d31d846c2dd3cf5d592af95f13c2ea1d446e40b74"
+      "htmlSha256": "2b724962da67df491d8cc55c38cfea40911c42fdc0f343465ca48f61aadb3816"
     },
     {
       "id": "robot-learning-end-to-end-case",
@@ -2140,7 +2140,7 @@
       "source": "data/posts/robot-vibration-analysis-input-shaping.md",
       "sourceSha256": "fa4c4d2b4c57c887c789d409658a1350db836cbe1bf56239576d1062879144b8",
       "metaSha256": "697643fddfb80c20ac28d70b026ab3c57d878ac3c2e2ef0e13cb30c1171931da",
-      "htmlSha256": "00185fa76fb93f5082a369473fe0a0f90bb1502dac79511cea853ef75e6d8205"
+      "htmlSha256": "f239b1fbbe17e817b82df9e8bde41fb83ebfa900d963c4a91212bc4e5723c4b1"
     },
     {
       "id": "robot-visual-grasping-ur5-system-design",
@@ -2209,7 +2209,7 @@
       "source": "data/posts/robotics-textbook-notes.md",
       "sourceSha256": "8b8eb69d6f476a1aad9088e44cd8293068369d42551dbd93d4ce7d572b1abef7",
       "metaSha256": "5e78d57bcfbf4ae6cd565a42d564296e52dba0f505cc6e1dada5fc69fb2f9cda",
-      "htmlSha256": "28e0ac3215e58e7c89de8244ff23049e197ad0773908765c74b37fd649930a3f"
+      "htmlSha256": "18a3f32679fe635074b533ab2f09b3d29ad5eb7df3efcee60aaecb2bc063079a"
     },
     {
       "id": "rolling-horizon-dynamic-rescheduling",
@@ -2298,7 +2298,7 @@
       "source": "data/posts/rotating-machinery-vibration-envelope-order-analysis.md",
       "sourceSha256": "c9e751b089db6cff700bce2d9fef8b13eeeeed5f0c225ef2b7223a2ba423603f",
       "metaSha256": "11f747561d13aedef05a0978257d80a2bf6b5808321c55bee85718875d31de85",
-      "htmlSha256": "ba66274a6f457f919206c2c317405cb37eeeabc59a9d2ba29a154edce8ea52f7"
+      "htmlSha256": "2bca7f7acfca1326290677850408607d7f7737b32790bcea7dee0cdc7732a90a"
     },
     {
       "id": "safety-supervisory-control-fault-degradation",
@@ -2469,7 +2469,7 @@
       "source": "data/posts/stamping-press-lubrication-multivariate-diagnosis-case.md",
       "sourceSha256": "73ec7a675aa53e362f085106aa73a0aeae679b901384cb6f721439a982c6c2d0",
       "metaSha256": "da410fd44a1c57af3c07a47fe21393a36c55701f014c635cc9103bf51542f47e",
-      "htmlSha256": "9e7d56468994c1474d8cc84a2b6079d6a4a23f9f1f5c0f99377b387f4c8e17fb"
+      "htmlSha256": "44746dae104d08e00e6ed50f139f146c1748106db93f56643a66de2c2e2b6d13"
     },
     {
       "id": "timeseries-forecasting-predictive-uncertainty",
@@ -2487,7 +2487,7 @@
       "source": "data/posts/timeseries-forecasting-predictive-uncertainty.md",
       "sourceSha256": "aa5217e1edcafc39dc6b982ebbde77524024871793ebd520871a6b052985e2cc",
       "metaSha256": "ba10038525a276ba7564b46cff7b0d9140bfd0c38e3871e4e50a71ee0adc7eb1",
-      "htmlSha256": "103a365b6aeebd77e2dab6e079fc5a1dcce3526ac9460d8c91efe69d2154d28a"
+      "htmlSha256": "107c9c2e02dc09786515506cfff8bf40ecf4e14188c5cdbe97bc33189a28bb35"
     },
     {
       "id": "urdf-xacro-srdf-tf2-model",

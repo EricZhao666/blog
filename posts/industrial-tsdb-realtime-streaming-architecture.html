@@ -64,8 +64,8 @@
 <h2>1. 时序存储引擎核心：为什么 TSDB 能把存储压小一个数量级？</h2>
 <p>工业时序具备极强的<strong>写多读少、按时间顺序追加、相邻数值缓慢变化</strong>特征。<a href="../#/papers?kind=paper&amp;target=pub-pelkonen-gorilla-tsdb-2015">Pelkonen 等，2015</a> 在 Facebook <strong>Gorilla</strong> 论文中提出了两项奠定现代 TSDB（如 InfluxDB TSM、Prometheus TSDB、VictoriaMetrics、TDengine）基础的编码算法：</p>
 <ol>
-<li><strong>时间戳 Delta-of-Delta 编码</strong>：周期采样的二阶时间差 $D = (t_n - t_{n-1}) - (t_{n-1} - t_{n-2})$ 绝大多数情况下为 $0$，仅用 <code>1 bit</code> 即可表示一个 64 位时间戳！</li>
-<li><strong>浮点值 XOR 压缩</strong>：对相邻 IEEE-754 双精度浮点数做异或 $v_n \oplus v_{n-1}$；若结果全零（传感器读数不变），仅记 <code>1 bit</code>；若高位与低位存在大量公共零位，仅存储有意义比特段。实测工业温压与监控指标通常可从 <code>16 B/点</code> 压缩至 <code>1.3–2.5 B/点</code>。</li>
+<li><strong>时间戳 Delta-of-Delta 编码</strong>：周期采样的二阶时间差 <span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="D = (t_n - t_{n-1}) - (t_{n-1} - t_{n-2})"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>D</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow>D = (t_n - t_{n-1}) - (t_{n-1} - t_{n-2})</math></span></span> 绝大多数情况下为 <span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow>0</math></span></span>，仅用 <code>1 bit</code> 即可表示一个 64 位时间戳！</li>
+<li><strong>浮点值 XOR 压缩</strong>：对相邻 IEEE-754 双精度浮点数做异或 <span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="v_n \oplus v_{n-1}"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>⊕</mo><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow>v_n \oplus v_{n-1}</math></span></span>；若结果全零（传感器读数不变），仅记 <code>1 bit</code>；若高位与低位存在大量公共零位，仅存储有意义比特段。实测工业温压与监控指标通常可从 <code>16 B/点</code> 压缩至 <code>1.3–2.5 B/点</code>。</li>
 </ol>
 <p>存储组织上普遍采用 <strong>Time-Structured Merge Tree（TSM / 分片 LSM）</strong>：</p>
 <ul>
@@ -78,10 +78,10 @@
 <ul>
 <li><strong>What（算什么）</strong>：聚合指标、多变量残差或特征提取；</li>
 <li><strong>Where（时间窗口）</strong>：滚动窗口（Tumbling）、滑动窗口（Sliding）或基于工况段的会话窗口（Session）；</li>
-<li><strong>When（何时触发）</strong>：由<strong>水位线</strong> $W(t) = \max(\text{event_ts}) - \Delta_{\text{out-of-order}}$ 驱动窗口关闭，支持早期推测输出（Early Firing）与迟到修正（Allowed Lateness）；</li>
+<li><strong>When（何时触发）</strong>：由<strong>水位线</strong> <span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="W(t) = \max(\text{event\_ts}) - \Delta_{\text{out-of-order}}"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mtext>event_ts</mtext><mo stretchy="false">)</mo><mo>−</mo><msub><mi mathvariant="normal">Δ</mi><mtext>out-of-order</mtext></msub></mrow>W(t) = \max(\text{event\_ts}) - \Delta_{\text{out-of-order}}</math></span></span> 驱动窗口关闭，支持早期推测输出（Early Firing）与迟到修正（Allowed Lateness）；</li>
 <li><strong>How（修正语义）</strong>：丢弃、累加或撤回重算（Retraction）。</li>
 </ul>
-<p>对于工业断网 10 分钟后补传的迟到数据，最佳实践是将<strong>实时告警通道</strong>（小允许延迟，如 $5\text{--}15,\text{s}$，确保低延迟响应）与<strong>历史回填修复通道</strong>（侧输出旁路落盘，异步重算历史报表与模型训练集）分离，避免迟到数据拖垮实时内存状态。</p>
+<p>对于工业断网 10 分钟后补传的迟到数据，最佳实践是将<strong>实时告警通道</strong>（小允许延迟，如 <span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="5\text{--}15\,\text{s}"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn><mtext>–</mtext><mn>15</mn><mtext> </mtext><mtext>s</mtext></mrow>5\text{--}15\,\text{s}</math></span></span>，确保低延迟响应）与<strong>历史回填修复通道</strong>（侧输出旁路落盘，异步重算历史报表与模型训练集）分离，避免迟到数据拖垮实时内存状态。</p>
 <h2>3. 在线多变量异常检测推理的工程边界</h2>
 <p>将重型深度时序模型（如 <a href="../#/papers?kind=paper&amp;target=pub-su-omnianomaly-2019">Su 等，2019</a> 提出的随机循环网络 OmniAnomaly）部署到实时流式管道时，必须正视<strong>状态大小、P99 推理延迟与冷启动重启</strong>约束：</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table>
@@ -95,13 +95,13 @@
 </thead>
 <tbody><tr>
 <td>边缘 PLC / 网关</td>
-<td>$1\text{--}50,\text{ms}$</td>
+<td><span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="1\text{--}50\,\text{ms}"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mtext>–</mtext><mn>50</mn><mtext> </mtext><mtext>ms</mtext></mrow>1\text{--}50\,\text{ms}</math></span></span></td>
 <td>物理硬联锁、Hampel、EWMA、简单残差</td>
 <td>极轻（本地环形缓冲）</td>
 </tr>
 <tr>
 <td>流式引擎（Flink/Kafka Streams）</td>
-<td>$0.2\text{--}5,\text{s}$</td>
+<td><span class="math-inline" data-math-display="false" data-math-delim="$" data-math-tex="0.2\text{--}5\,\text{s}"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.2</mn><mtext>–</mtext><mn>5</mn><mtext> </mtext><mtext>s</mtext></mrow>0.2\text{--}5\,\text{s}</math></span></span></td>
 <td>多测点对齐、工况分割、PCA/物理观测器</td>
 <td>RocksDB 增量 Checkpoint</td>
 </tr>

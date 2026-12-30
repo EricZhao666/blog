@@ -1356,7 +1356,7 @@ function updateEditorPreview() {
   var preview = document.getElementById('editorPreview');
   if (!content || !preview) return;
   var text = content.value || '';
-  if (typeof marked === 'undefined' || typeof DOMPurify === 'undefined') {
+  if (typeof marked === 'undefined' || typeof DOMPurify === 'undefined' || typeof MathMarkdown === 'undefined') {
     loadMarkdownLibs().then(function (ok) {
       if (ok && preview.isConnected) updateEditorPreview();
     });
@@ -1375,6 +1375,7 @@ function updateEditorPreview() {
     enhanceCodeBlocks(preview);
     enhanceTables(preview);
     highlightIn(preview);
+    if (typeof renderMathIn === 'function') renderMathIn(preview);
   } catch (e) {
     preview.innerHTML = '<p class="editor-preview-error">\u9884\u89C8\u9519\u8BEF</p>';
   }

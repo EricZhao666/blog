@@ -3,17 +3,17 @@
   try {
     var raw = location.hash.slice(1) || '/';
     var lists = [
-      ['/post/', ['vendor/marked.min.js', 'vendor/purify.min.js', 'js/content-links.js', 'js/post-slugs.js']],
-      ['/course/', ['vendor/marked.min.js', 'vendor/purify.min.js', 'js/content-links.js', 'js/courses.js']],
+      ['/post/', ['vendor/marked.min.js', 'vendor/purify.min.js', 'js/math-markdown.js', 'js/content-links.js', 'js/post-slugs.js']],
+      ['/course/', ['vendor/marked.min.js', 'vendor/purify.min.js', 'js/math-markdown.js', 'js/content-links.js', 'js/courses.js']],
       ['/courses', ['js/courses.js', 'js/course-notes.js', 'js/note-slugs.js']],
       ['/project/', ['js/projects.js']],
       ['/projects', ['js/projects.js']],
       ['/tech', ['js/tech-navigation.js']],
       ['/graph', ['js/knowledge-graph.js', 'js/graph-demo.js', 'js/related.js']],
       ['/papers', ['js/papers.js']],
-      ['/codelib/', ['js/codefiles.js', 'vendor/marked.min.js', 'vendor/purify.min.js']],
+      ['/codelib/', ['js/codefiles.js', 'vendor/marked.min.js', 'vendor/purify.min.js', 'js/math-markdown.js']],
       ['/code', ['js/codefiles.js']],
-      ['/editor', ['js/editor.js', 'vendor/marked.min.js', 'vendor/purify.min.js']],
+      ['/editor', ['js/editor.js', 'vendor/marked.min.js', 'vendor/purify.min.js', 'js/math-markdown.js']],
       ['/lab/robot-2r', ['js/robot-kinematics.js', 'js/robot-demo.js']],
       ['/lab/pid-control', ['js/pid-simulation.js', 'js/pid-demo.js']],
       ['/lab/oee-analysis', ['js/oee-calculation.js', 'js/oee-demo.js']],

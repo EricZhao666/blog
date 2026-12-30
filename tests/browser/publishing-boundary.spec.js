@@ -14,7 +14,7 @@
  *   P7 真实 M5A 提交导出 V1 → 当前白名单产物 V2：旧页隔离、首次手动刷新成功、
  *      编辑器正文与草稿恢复、仅一次导航、无 503、无未捕获异常、缓存清理；
  *   P8 M5C-R 最终 Pages tar：按 actions/upload-pages-artifact@v5 官方 tar 语义，
- *      负例默认参数遗漏 .nojekyll，正例 include-hidden-files=true 解包 331 文件强一致，
+ *      负例默认参数遗漏 .nojekyll，正例 include-hidden-files=true 解包全部白名单文件强一致，
  *      新增未知隐藏文件不得绕过默认拒绝白名单，workflow 部署保护不变。
  */
 const fs = require('fs');
@@ -32,7 +32,7 @@ const PREFIX = '/blog';
 const SITE_ROOT = 'https://ericzhao666.github.io/blog/';
 const CHANNEL = process.env.PW_CHANNEL || 'chrome';
 const EXECUTABLE = process.env.PW_EXECUTABLE || '';
-const PYTHON = process.env.PYTHON || 'python3';
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const M5A_COMMIT = 'b65c962ff111f59ec42c7ba28b56e776657d773e';
 const M5A_VERSION = '2026-12-18-2';
 const P1 = 'smart-manufacturing-joint-simulation-case';
@@ -410,7 +410,7 @@ async function swInfo(page) {
     const indexEntry = manifest.files.find(f => f.path === 'index.html');
     const notesResp = await httpGet(artifactBase + PREFIX + '/notes/');
     const notesEntry = manifest.files.find(f => f.path === 'notes/index.html');
-    check('P4.1 全部 331 个白名单 URL 返回 200 且字节/哈希与 manifest 一致',
+    check('P4.1 全部 ' + manifest.files.length + ' 个白名单 URL 返回 200 且字节/哈希与 manifest 一致',
       httpFailures.length === 0 && rootResp.status === 200 && rootResp.sha256 === indexEntry.sha256 &&
       notesResp.status === 200 && notesResp.sha256 === notesEntry.sha256,
       JSON.stringify({ files: manifest.files.length, failures: httpFailures.slice(0, 3) }));
@@ -804,7 +804,7 @@ async function swInfo(page) {
     const p8ScriptOut = runPython(['scripts/verify_pages_tar.py', '--root', ROOT, '--json', p8TarJsonPath]);
     const p8Script = readJson(p8TarJsonPath);
     const p8ScriptFiles = (p8Script.positiveCase && Array.isArray(p8Script.positiveCase.files)) ? p8Script.positiveCase.files : [];
-    const p8ScriptFilesOk = p8ScriptFiles.length === 379 &&
+    const p8ScriptFilesOk = p8ScriptFiles.length === manifestPaths.length &&
       JSON.stringify(p8ScriptFiles.map(f => f.path)) === JSON.stringify(manifestPaths.slice().sort()) &&
       p8ScriptFiles.every(f => /^[0-9a-f]{64}$/.test(f.sha256) &&
         manifestHashes[f.path] && manifestHashes[f.path].size === f.size && manifestHashes[f.path].sha256 === f.sha256);
@@ -826,13 +826,13 @@ async function swInfo(page) {
       p8Script.workflow.uploadPagesArtifactStep.includeHiddenFiles === true,
       JSON.stringify({ direct: p8WorkflowDirectOk, step: p8Script.workflow && p8Script.workflow.uploadPagesArtifactStep,
         errors: p8Script.workflow && p8Script.workflow.errors }));
-    check('P8.1 默认 include-hidden-files=false 官方 tar 负例复现：仅 .nojekyll 被排除，378 文件且 digest 与白名单不一致',
-      !p8Neg.nojekyll.present && p8Neg.files.length === 378 && p8Neg.totalBytes === manifest.summary.totalBytes &&
+    check('P8.1 默认 include-hidden-files=false 官方 tar 负例复现：仅 .nojekyll 被排除，文件数为白名单-1 且 digest 与白名单不一致',
+      !p8Neg.nojekyll.present && p8Neg.files.length === manifestPaths.length - 1 && p8Neg.totalBytes === manifest.summary.totalBytes &&
       p8NegMissing.length === 1 && p8NegMissing[0] === '.nojekyll' && p8NegExtra.length === 0 &&
       p8Neg.hiddenFiles.length === 0 && p8Neg.treeDigest !== manifest.summary.treeDigest,
       JSON.stringify({ files: p8Neg.files.length, missing: p8NegMissing, digest: p8Neg.treeDigest, expected: manifest.summary.treeDigest }));
-    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后 379 文件 / 实时总字节 / treeDigest 及逐文件 SHA-256 与白名单完全一致',
-      p8Pos.files.length === 379 && p8Pos.totalBytes === manifest.summary.totalBytes &&
+    check('P8.2 显式 include-hidden-files=true 真实 tar 解包后白名单全部文件 / 实时总字节 / treeDigest 及逐文件 SHA-256 与白名单完全一致',
+      p8Pos.files.length === manifestPaths.length && p8Pos.totalBytes === manifest.summary.totalBytes &&
       p8Pos.treeDigest === manifest.summary.treeDigest &&
       p8PosMatchesManifest,
       JSON.stringify({ files: p8Pos.files.length, bytes: p8Pos.totalBytes, digest: p8Pos.treeDigest, manifestMatch: p8PosMatchesManifest }));
@@ -854,13 +854,13 @@ async function swInfo(page) {
       p8Script.positiveCase.totalBytes === p8Pos.totalBytes &&
       p8ScriptFilesOk,
       JSON.stringify({ out: p8ScriptOut.trim().slice(0, 180), errors: p8Script.errors, files: p8ScriptFiles.length }));
-    check('P8.5 新增未知隐藏文件 .m5c-unknown-hidden 不绕过默认拒绝白名单；显式 include-hidden-files=true 后 tar 仍为 379/固定 digest 且不含未知文件',
+    check('P8.5 新增未知隐藏文件 .m5c-unknown-hidden 不绕过默认拒绝白名单；显式 include-hidden-files=true 后 tar 仍为白名单全部文件/固定 digest 且不含未知文件',
       p8Script.unknownHiddenFileCase.builderExcludesUnknownHidden === true &&
       p8Script.unknownHiddenFileCase.tarExcludesUnknownHidden === true &&
       p8Script.unknownHiddenFileCase.builderMatchesExpected === true &&
       p8Script.unknownHiddenFileCase.tarMatchesExpected === true &&
-      p8Script.unknownHiddenFileCase.builderFileCount === 379 &&
-      p8Script.unknownHiddenFileCase.tarFileCount === 379 &&
+      p8Script.unknownHiddenFileCase.builderFileCount === manifestPaths.length &&
+      p8Script.unknownHiddenFileCase.tarFileCount === manifestPaths.length &&
       p8Script.unknownHiddenFileCase.tarTotalBytes === manifest.summary.totalBytes &&
       p8Script.unknownHiddenFileCase.tarTreeDigest === manifest.summary.treeDigest &&
       p8Script.unknownHiddenFileCase.tarNojekyllPresent === true &&

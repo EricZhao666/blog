@@ -1,0 +1,195 @@
+{
+  "A_home_cold": {
+    "label": "A1_home_cold",
+    "elapsedMs": 722,
+    "totalRequests": 8,
+    "totalBytes": 826656,
+    "jsCount": 5,
+    "jsBytes": 609151,
+    "cssCount": 2,
+    "cssBytes": 210834,
+    "fontCount": 0,
+    "fontBytes": 0,
+    "katexRequestCount": 0,
+    "katexBytes": 0,
+    "swHits": 0,
+    "katexFiles": [],
+    "detail": {
+      "cards": 150
+    }
+  },
+  "A_nonmath_static_cold": {
+    "label": "A2_nonmath_static_cold",
+    "elapsedMs": 828,
+    "totalRequests": 6,
+    "totalBytes": 280631,
+    "jsCount": 3,
+    "jsBytes": 60423,
+    "cssCount": 2,
+    "cssBytes": 210834,
+    "fontCount": 0,
+    "fontBytes": 0,
+    "katexRequestCount": 0,
+    "katexBytes": 0,
+    "swHits": 0,
+    "katexFiles": [],
+    "detail": {
+      "katexNodes": 0
+    }
+  },
+  "A_nonmath_spa_cold": {
+    "label": "A3_nonmath_spa_cold",
+    "elapsedMs": 1009,
+    "totalRequests": 20,
+    "totalBytes": 1857904,
+    "jsCount": 15,
+    "jsBytes": 898833,
+    "cssCount": 2,
+    "cssBytes": 210834,
+    "fontCount": 0,
+    "fontBytes": 0,
+    "katexRequestCount": 0,
+    "katexBytes": 0,
+    "swHits": 0,
+    "katexFiles": [],
+    "detail": {
+      "katexNodes": 0
+    }
+  },
+  "B_math_static_cold": {
+    "label": "B1_math_static_cold",
+    "elapsedMs": 1205,
+    "totalRequests": 17,
+    "totalBytes": 741701,
+    "jsCount": 5,
+    "jsBytes": 340492,
+    "cssCount": 3,
+    "cssBytes": 232500,
+    "fontCount": 8,
+    "fontBytes": 128116,
+    "katexRequestCount": 11,
+    "katexBytes": 429851,
+    "swHits": 0,
+    "katexFiles": [
+      "js/math-render.js",
+      "vendor/katex.min.css",
+      "vendor/katex.min.js",
+      "vendor/katex-fonts/KaTeX_Main-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-Italic.woff2",
+      "vendor/katex-fonts/KaTeX_Main-Bold.woff2",
+      "vendor/katex-fonts/KaTeX_Size1-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size4-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size2-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_AMS-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-BoldItalic.woff2"
+    ],
+    "detail": {
+      "rendered": 43
+    }
+  },
+  "B_math_spa_cold": {
+    "label": "B2_math_spa_cold",
+    "elapsedMs": 1435,
+    "totalRequests": 32,
+    "totalBytes": 2306760,
+    "jsCount": 18,
+    "jsBytes": 1190057,
+    "cssCount": 3,
+    "cssBytes": 232500,
+    "fontCount": 8,
+    "fontBytes": 128116,
+    "katexRequestCount": 11,
+    "katexBytes": 429851,
+    "swHits": 0,
+    "katexFiles": [
+      "js/math-render.js",
+      "vendor/katex.min.css",
+      "vendor/katex.min.js",
+      "vendor/katex-fonts/KaTeX_Main-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-Italic.woff2",
+      "vendor/katex-fonts/KaTeX_Main-Bold.woff2",
+      "vendor/katex-fonts/KaTeX_Size1-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size4-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size2-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_AMS-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-BoldItalic.woff2"
+    ],
+    "detail": {
+      "rendered": 43
+    }
+  },
+  "C_math_cached_and_offline": {
+    "label": "C_math_cached_reload",
+    "elapsedMs": 1235,
+    "totalRequests": 64,
+    "totalBytes": 4613520,
+    "jsCount": 36,
+    "jsBytes": 2380114,
+    "cssCount": 6,
+    "cssBytes": 465000,
+    "fontCount": 16,
+    "fontBytes": 256232,
+    "katexRequestCount": 22,
+    "katexBytes": 859702,
+    "swHits": 64,
+    "katexFiles": [
+      "js/math-render.js",
+      "vendor/katex.min.css",
+      "vendor/katex.min.js",
+      "vendor/katex-fonts/KaTeX_Main-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-Italic.woff2",
+      "vendor/katex-fonts/KaTeX_Main-Bold.woff2",
+      "vendor/katex-fonts/KaTeX_Size1-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size4-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size2-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_AMS-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-BoldItalic.woff2",
+      "js/math-render.js",
+      "vendor/katex.min.css",
+      "vendor/katex.min.js",
+      "vendor/katex-fonts/KaTeX_Main-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-Italic.woff2",
+      "vendor/katex-fonts/KaTeX_Main-Bold.woff2",
+      "vendor/katex-fonts/KaTeX_Size1-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size4-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size2-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_AMS-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-BoldItalic.woff2"
+    ],
+    "detail": {
+      "cachedCount": 43,
+      "offlineCount": 43
+    }
+  },
+  "D_spa_nonmath_to_math": {
+    "label": "D_spa_switch_nonmath_to_math",
+    "elapsedMs": 609,
+    "totalRequests": 13,
+    "totalBytes": 451335,
+    "jsCount": 3,
+    "jsBytes": 291224,
+    "cssCount": 1,
+    "cssBytes": 21666,
+    "fontCount": 8,
+    "fontBytes": 128116,
+    "katexRequestCount": 11,
+    "katexBytes": 429851,
+    "swHits": 13,
+    "katexFiles": [
+      "js/math-render.js",
+      "vendor/katex.min.css",
+      "vendor/katex.min.js",
+      "vendor/katex-fonts/KaTeX_Main-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-Italic.woff2",
+      "vendor/katex-fonts/KaTeX_Main-Bold.woff2",
+      "vendor/katex-fonts/KaTeX_Size1-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size4-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Size2-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_AMS-Regular.woff2",
+      "vendor/katex-fonts/KaTeX_Math-BoldItalic.woff2"
+    ],
+    "detail": {
+      "rendered": 43
+    }
+  }
+}

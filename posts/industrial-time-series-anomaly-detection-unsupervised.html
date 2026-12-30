@@ -182,7 +182,7 @@ UCL = mu_0 + L * sigma_0 * sqrt(lambda / (2 - lambda))
 C-(t) = max(0, C-(t-1) - (x(t) - mu_0) - K)
 </code></pre>
 <p>当 <code>C+</code> 或 <code>C-</code> 超过决策限 <code>H</code> 报警。它们适合检测条件残差中的微小持续偏移，但需要对时间相关性与多重比较做阈值校准。</p>
-<p>PCA 模型保留主成分，定义 Hotelling (T^2) 与 SPE（Q 统计量）：</p>
+<p>PCA 模型保留主成分，定义 Hotelling <span class="math-inline" data-math-display="false" data-math-delim="\(" data-math-tex="T^2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow>T^2</math></span></span> 与 SPE（Q 统计量）：</p>
 <pre><code class="language-text">T^2(t) = z(t)^T Lambda^{-1} z(t)
 SPE(t) = || (I - P P^T) z(t) ||^2
 </code></pre>
