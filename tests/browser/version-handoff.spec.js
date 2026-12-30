@@ -74,6 +74,28 @@ async function poll(fn, predicate, timeout = 10000, interval = 100) {
   return { ok: false, value: last };
 }
 
+// F3 场景稳态判定：与 F3 最终断言保持一致，等待 V2 SW 完成激活且双缓存（核心 + 运行期）齐全、
+// 无旧版本或其他不允许缓存；仅作用于当前场景，不改变生产 SW 按需创建运行期缓存的契约。
+function isF3Settled(s, expectedVersion, expectedDraft) {
+  if (!s || s.error || !Array.isArray(s.caches)) return false;
+  const coreCache = 'blog-' + expectedVersion;
+  const runtimeCache = 'blog-rt-' + expectedVersion;
+  const expectedCaches = [coreCache, runtimeCache];
+  const cachesExact = s.caches.length === expectedCaches.length &&
+    expectedCaches.every(name => s.caches.indexOf(name) !== -1) &&
+    s.caches.every(name => expectedCaches.indexOf(name) !== -1);
+  return s.appVersion === expectedVersion &&
+    s.controller === expectedVersion &&
+    s.active === expectedVersion &&
+    s.activeState === 'activated' &&
+    s.waiting === null &&
+    !s.installing &&
+    s.hasEditor === true &&
+    s.editorValue === expectedDraft &&
+    s.draftContent === expectedDraft &&
+    cachesExact;
+}
+
 async function swInfo(page) {
   return page.evaluate(async () => {
     const queryVersion = w => new Promise(resolve => {
@@ -226,6 +248,7 @@ function attachRecorder(page, base) {
   return rec;
 }
 
+if (require.main === module) {
 (async () => {
   // 静态预检：V1 必须是真实 M5A 提交，V2 必须是当前工作树。
   const gitSw = execFileSync('git', ['-C', ROOT, 'show', M5A_COMMIT + ':sw.js'], { encoding: 'utf8' });
@@ -655,16 +678,23 @@ function attachRecorder(page, base) {
         await page.reload({ waitUntil: 'load', timeout: 30000 });
       }
       await page.waitForFunction(() => !!document.getElementById('editorContent'), null, { timeout: 20000 }).catch(() => {});
-      const settled = await poll(() => swInfo(page), s =>
-        s.appVersion === SW_VERSION && s.controller === SW_VERSION && s.active === SW_VERSION &&
-        s.hasEditor && s.editorValue === mark && s.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        12000, 150);
-      const after = settled.value;
+      const settled = await poll(() => swInfo(page), s => isF3Settled(s, SW_VERSION, mark), 12000, 150);
+      const after = settled.value || {};
+      const afterCaches = Array.isArray(after.caches) ? after.caches : [];
       check('F3 故障恢复后重试首次刷新成功进入 V2 并恢复草稿',
         after.appVersion === SW_VERSION && after.hasEditor && after.editorValue === mark &&
-        after.draftContent === mark && after.caches.length === 2 &&
-        after.caches.every(n => n.indexOf(SW_VERSION) !== -1),
-        JSON.stringify({ ver: after.appVersion, val: after.editorValue.slice(0, 25), caches: after.caches }));
+        after.draftContent === mark && afterCaches.length === 2 &&
+        afterCaches.every(n => n.indexOf(SW_VERSION) !== -1),
+        JSON.stringify({
+          settledOk: settled.ok,
+          ver: after.appVersion,
+          val: String(after.editorValue || '').slice(0, 25),
+          activeState: after.activeState,
+          controller: after.controller,
+          active: after.active,
+          caches: after.caches,
+          error: after.error || null
+        }));
       check('F4 重试首刷仅一次导航、无 503、无未捕获异常',
         rec.navRequests.length === 1 && !rec.responses.some(r => r.status >= 400) && rec.errors.length === 0,
         JSON.stringify({ nav: rec.navRequests.length, bad: rec.responses.filter(r => r.status >= 400).slice(0, 3), errs: rec.errors.slice(0, 2) }));
@@ -699,3 +729,6 @@ function attachRecorder(page, base) {
     process.exit(1);
   }
 })().catch(e => { console.error('FATAL', e && e.stack || e); process.exit(1); });
+} else {
+  module.exports = { isF3Settled, poll, SW_VERSION, M5A_VERSION };
+}
