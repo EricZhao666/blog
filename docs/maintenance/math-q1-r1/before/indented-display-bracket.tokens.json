@@ -1,0 +1,16 @@
+[
+  {
+    "index": 0,
+    "tex": "E=mc^2",
+    "displayMode": true,
+    "delim": "\\[",
+    "standalone": true
+  },
+  {
+    "index": 1,
+    "tex": "y=2",
+    "displayMode": false,
+    "delim": "$",
+    "standalone": false
+  }
+]

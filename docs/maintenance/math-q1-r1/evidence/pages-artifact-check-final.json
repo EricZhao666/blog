@@ -1,0 +1,108 @@
+{
+  "categories": {
+    "icon": {
+      "bytes": 533303,
+      "count": 4
+    },
+    "notes-index": {
+      "bytes": 7674,
+      "count": 1
+    },
+    "post-body": {
+      "bytes": 1206922,
+      "count": 150
+    },
+    "root-public": {
+      "bytes": 177762,
+      "count": 8
+    },
+    "runtime-data": {
+      "bytes": 2246803,
+      "count": 3
+    },
+    "runtime-js": {
+      "bytes": 2358336,
+      "count": 44
+    },
+    "static-note-page": {
+      "bytes": 194559,
+      "count": 14
+    },
+    "static-post-page": {
+      "bytes": 2817943,
+      "count": 150
+    },
+    "stylesheet": {
+      "bytes": 210807,
+      "count": 3
+    },
+    "vendor": {
+      "bytes": 422740,
+      "count": 7
+    },
+    "vendor-font": {
+      "bytes": 179328,
+      "count": 13
+    }
+  },
+  "closure": {
+    "cssReferences": 13,
+    "feedInternalLinks": 151,
+    "firstScreenJs": {
+      "budgetBytes": 640000,
+      "bytes": 609151,
+      "files": [
+        "js/early-loader.js",
+        "js/data.js",
+        "js/user-posts.js",
+        "js/knowledge.js",
+        "js/app.js"
+      ],
+      "headroomBytes": 30849,
+      "method": "scripts/resource_budget.py:first_screen_manifest(index.html)"
+    },
+    "htmlPages": 167,
+    "htmlReferences": 5227,
+    "manifestIcons": 3,
+    "missingReferences": 0,
+    "sitemapUrls": 167,
+    "swAssetLists": {
+      "FIRST_SCREEN_ASSETS": 9,
+      "OPTIONAL_ASSETS": 31,
+      "OPTIONAL_CORE": 9,
+      "REQUIRED_ASSETS": 10
+    },
+    "versionContract": {
+      "appVersion": "2026-12-30-1",
+      "cacheVersion": "2026-12-30-1",
+      "consistent": true
+    }
+  },
+  "fileCount": 397,
+  "generatedContent": {
+    "bodies": {
+      "count": 150,
+      "manifest": "data/posts/manifest.json"
+    },
+    "notes": {
+      "count": 15,
+      "module": "js/note-slugs.js"
+    },
+    "posts": {
+      "count": 150,
+      "manifest": "data/static-post-pages.json"
+    }
+  },
+  "ok": true,
+  "policySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2",
+  "reproducible": {
+    "sameBytes": true,
+    "sameCount": true,
+    "sameDigest": true,
+    "sameFileHashes": true,
+    "sameOutputListing": true
+  },
+  "totalBytes": 10356177,
+  "treeDigest": "e1ca0e95d9a667525e82bd041f6544eac7ebc5681e6852c12e2a654cea124f0e",
+  "warnings": []
+}

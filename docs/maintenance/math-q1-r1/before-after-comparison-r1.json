@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-R1",
+  "baseCommitBeforeFix": "7230025a292770f7bc9a4d670a644fc068b8ca0f",
+  "cases": [
+    {
+      "case": "indented-display-dollar",
+      "markdown": "Example:\n\n    $$E=mc^2$$\n\nActual $y=2$.\n",
+      "before": {
+        "tokens": [
+          {
+            "tex": "E=mc^2",
+            "delimiter": "$$",
+            "displayMode": true,
+            "standalone": true
+          },
+          {
+            "tex": "y=2",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "E=mc2E=mc^2\n"
+        ],
+        "preCodeHtml": [
+          "<code><div class=\"math-block\" data-math-display=\"true\" data-math-delim=\"$$\" data-math-tex=\"E=mc^2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow>E=mc^2</math></span></div>\n</code>"
+        ],
+        "mathNodeCount": 2,
+        "mathNodesInsidePreOrCode": 3
+      },
+      "after": {
+        "tokens": [
+          {
+            "tex": "y=2",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "$$E=mc^2$$\n"
+        ],
+        "preCodeHtml": [
+          "<code>$$E=mc^2$$\n</code>"
+        ],
+        "mathNodeCount": 1,
+        "mathNodesInsidePreOrCode": 0
+      },
+      "expectedCommonMarkPreCode": [
+        "$$E=mc^2$$\n"
+      ]
+    },
+    {
+      "case": "indented-display-bracket",
+      "markdown": "Example:\n\n    \\[E=mc^2\\]\n\nActual $y=2$.\n",
+      "before": {
+        "tokens": [
+          {
+            "tex": "E=mc^2",
+            "delimiter": "\\[",
+            "displayMode": true,
+            "standalone": true
+          },
+          {
+            "tex": "y=2",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "E=mc2E=mc^2\n"
+        ],
+        "preCodeHtml": [
+          "<code><div class=\"math-block\" data-math-display=\"true\" data-math-delim=\"\\[\" data-math-tex=\"E=mc^2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow>E=mc^2</math></span></div>\n</code>"
+        ],
+        "mathNodeCount": 2,
+        "mathNodesInsidePreOrCode": 3
+      },
+      "after": {
+        "tokens": [
+          {
+            "tex": "y=2",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "\\[E=mc^2\\]\n"
+        ],
+        "preCodeHtml": [
+          "<code>\\[E=mc^2\\]\n</code>"
+        ],
+        "mathNodeCount": 1,
+        "mathNodesInsidePreOrCode": 0
+      },
+      "expectedCommonMarkPreCode": [
+        "\\[E=mc^2\\]\n"
+      ]
+    },
+    {
+      "case": "indented-inline-dollar-paren",
+      "markdown": "Code:\n\n    inline $a+b$ and \\(c=d\\)\n\nNext $x$.\n",
+      "before": {
+        "tokens": [
+          {
+            "tex": "x",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "inline $a+b$ and \\(c=d\\)\n"
+        ],
+        "preCodeHtml": [
+          "<code>inline $a+b$ and \\(c=d\\)\n</code>"
+        ],
+        "mathNodeCount": 1,
+        "mathNodesInsidePreOrCode": 0
+      },
+      "after": {
+        "tokens": [
+          {
+            "tex": "x",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "inline $a+b$ and \\(c=d\\)\n"
+        ],
+        "preCodeHtml": [
+          "<code>inline $a+b$ and \\(c=d\\)\n</code>"
+        ],
+        "mathNodeCount": 1,
+        "mathNodesInsidePreOrCode": 0
+      },
+      "expectedCommonMarkPreCode": [
+        "inline $a+b$ and \\(c=d\\)\n"
+      ]
+    },
+    {
+      "case": "fenced-control",
+      "markdown": "Example:\n\n```latex\n$$E=mc^2$$\n```\n\nActual $y=2$.\n",
+      "before": {
+        "tokens": [
+          {
+            "tex": "y=2",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "$$E=mc^2$$\n"
+        ],
+        "preCodeHtml": [
+          "<code class=\"language-latex\">$$E=mc^2$$\n</code>"
+        ],
+        "mathNodeCount": 1,
+        "mathNodesInsidePreOrCode": 0
+      },
+      "after": {
+        "tokens": [
+          {
+            "tex": "y=2",
+            "delimiter": "$",
+            "displayMode": false,
+            "standalone": false
+          }
+        ],
+        "preCodeBlocks": [
+          "$$E=mc^2$$\n"
+        ],
+        "preCodeHtml": [
+          "<code class=\"language-latex\">$$E=mc^2$$\n</code>"
+        ],
+        "mathNodeCount": 1,
+        "mathNodesInsidePreOrCode": 0
+      },
+      "expectedCommonMarkPreCode": [
+        "$$E=mc^2$$\n"
+      ]
+    }
+  ]
+}

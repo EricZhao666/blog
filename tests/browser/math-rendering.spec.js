@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const pw = require('playwright');
+const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const PREFIX = '/blog';
@@ -254,6 +255,91 @@ async function runForEngine(engineName, base, port, overrides) {
         edEval.katex === 1 && edEval.err === 1 && edEval.codeKatex === 0 &&
         edEval.text.includes('$100') && edEval.text.includes('$200') && edEval.mathCspDelta === 0,
         JSON.stringify(edEval));
+
+      // Math-Q1-R1：缩进/围栏代码块、列表/引用块、编辑器预览与静态/SPA 解析一致性
+      const r1Fixture = [
+        'Example:',
+        '',
+        '    $$E=mc^2$$',
+        '',
+        'Actual $y=2$.',
+        '',
+        '- 列表公式 $a=1$',
+        '',
+        '  $$b=2$$',
+        '',
+        '> 引用公式 $c=3$',
+        '>',
+        '>     \\[notmath\\]'
+      ].join('\n');
+      await page.fill('#editorContent', r1Fixture);
+      await page.waitForFunction(() => {
+        const p = document.getElementById('editorPreview');
+        return p && p.querySelectorAll('.katex').length === 4;
+      }, null, { timeout: 15000 });
+      const r1Ed = await page.evaluate(({ fixture, before }) => {
+        const p = document.getElementById('editorPreview');
+        const preCodes = Array.from(p.querySelectorAll('pre code')).map(el => el.textContent);
+        const pre = MathMarkdown.protectMath(fixture);
+        const html = DOMPurify.sanitize(MathMarkdown.restoreMath(marked.parse(pre.text), pre.tokens, { prerenderMathML: false }));
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        return {
+          katex: p.querySelectorAll('.katex').length,
+          mathInCode: p.querySelectorAll('pre [data-math-tex], pre math, pre .katex, code [data-math-tex], code math, code .katex').length,
+          preCodes,
+          hasRawDisplay: preCodes.some(t => t.includes('$$E=mc^2$$')),
+          hasRawBracket: preCodes.some(t => t.includes('\\[notmath\\]')),
+          tokens: pre.tokens.map(t => t.tex),
+          pipelinePreCodes: Array.from(div.querySelectorAll('pre code')).map(el => el.textContent),
+          pipelineMathInCode: div.querySelectorAll('pre [data-math-tex], pre math, pre .katex, code [data-math-tex], code math, code .katex').length,
+          cspDelta: (window.__csp || []).length - before
+        };
+      }, { fixture: r1Fixture, before: cspBeforeEditorMath });
+      check(tag + 'B16 Math-Q1-R1 编辑器预览缩进/引用代码块保留原文、合法公式渲染且与 SPA 分词一致',
+        r1Ed.katex === 4 && r1Ed.mathInCode === 0 &&
+        r1Ed.hasRawDisplay && r1Ed.hasRawBracket &&
+        JSON.stringify(r1Ed.preCodes) === JSON.stringify(r1Ed.pipelinePreCodes) &&
+        r1Ed.pipelineMathInCode === 0 &&
+        JSON.stringify(r1Ed.tokens) === JSON.stringify(['y=2', 'a=1', 'b=2', 'c=3']) &&
+        r1Ed.cspDelta === 0,
+        JSON.stringify(r1Ed));
+
+      const r1PostId = 'stamping-press-lubrication-multivariate-diagnosis-case';
+      const markedRef = require(path.join(ROOT, 'vendor', 'marked.min.js'));
+      const r1Md = fs.readFileSync(path.join(ROOT, 'data/posts', r1PostId + '.md'), 'utf8').replace(/\r\n/g, '\n');
+      const r1RefDoc = new JSDOM('<body>' + markedRef.parse(r1Md) + '</body>').window.document;
+      const r1RefPreCodes = Array.from(r1RefDoc.querySelectorAll('pre code')).map(el => el.textContent);
+      await page.goto(base + '/posts/' + r1PostId + '.html', { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => document.querySelectorAll('.article-detail-body [data-math-rendered="1"]').length === 55, null, { timeout: 20000 });
+      const r1Static = await page.evaluate(() => {
+        const body = document.querySelector('.article-detail-body');
+        return {
+          preCodes: Array.from(body.querySelectorAll('pre code')).map(el => el.textContent),
+          math: body.querySelectorAll('[data-math-tex]').length,
+          mathInCode: body.querySelectorAll('pre [data-math-tex], pre math, pre .katex, code [data-math-tex], code math, code .katex').length,
+          csp: (window.__csp || []).length
+        };
+      });
+      await page.goto(base + '/#/post/' + r1PostId, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => document.querySelectorAll('.article-detail-body [data-math-rendered="1"]').length === 55, null, { timeout: 20000 });
+      const r1Spa = await page.evaluate(() => {
+        const body = document.querySelector('.article-detail-body');
+        return {
+          preCodes: Array.from(body.querySelectorAll('pre code')).map(el => el.textContent),
+          math: body.querySelectorAll('[data-math-tex]').length,
+          mathInCode: body.querySelectorAll('pre [data-math-tex], pre math, pre .katex, code [data-math-tex], code math, code .katex').length,
+          csp: (window.__csp || []).length
+        };
+      });
+      check(tag + 'B17 Math-Q1-R1 静态页与 SPA 代码块与 CommonMark 一致、代码内零数学节点且 55 条公式完整',
+        r1Static.math === 55 && r1Spa.math === 55 &&
+        r1Static.preCodes.length === 3 &&
+        JSON.stringify(r1Static.preCodes) === JSON.stringify(r1RefPreCodes) &&
+        JSON.stringify(r1Static.preCodes) === JSON.stringify(r1Spa.preCodes) &&
+        r1Static.mathInCode === 0 && r1Spa.mathInCode === 0 &&
+        r1Static.csp === 0 && r1Spa.csp === 0,
+        JSON.stringify({ staticMath: r1Static.math, spaMath: r1Spa.math, staticInCode: r1Static.mathInCode, spaInCode: r1Spa.mathInCode, preCount: r1Static.preCodes.length, refPreCount: r1RefPreCodes.length, csp: [r1Static.csp, r1Spa.csp] }));
 
       check(tag + 'B10 全流程零未捕获 pageerror', pageErrors.length === 0, pageErrors.join('; '));
       await ctx.close();

@@ -1,0 +1,851 @@
+postId,formulaIndex,delimiter,displayMode,rawLatex,rawSha256Prefix,parseStatus,staticRenderStatus,spaRenderStatus,browserVerified
+robotics-textbook-notes,1,$,false,"R^{-1} = R^T",7dcee06b6c38b6c0,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,1,\(,false,"s",043a718774c572bd,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,2,\(,false,"x_s[n_s]",14b6339ae99302d6,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,3,\(,false,"t_s[n_s]",0499d5492f4a334e,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,4,\(,false,"\tau_k=k\Delta t",cd2891b07019d440,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,5,\(,false,"f_j",d4479d142c3b63e5,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,6,\(,false,"r_j(t)",99446981898c077c,ok,katex_and_mathml_ok,katex_ok,true
+multi-sensor-condition-monitoring-health-features,7,\(,false,"z_j",ae33ff0c9a9cfbb4,ok,katex_and_mathml_ok,katex_ok,true
+rotating-machinery-vibration-envelope-order-analysis,1,\(,false,"x[n]",d53662e3f33b2274,ok,katex_and_mathml_ok,katex_ok,true
+rotating-machinery-vibration-envelope-order-analysis,2,\(,false,"\Delta f = f_s / N",f25d0aad0f9e359a,ok,katex_and_mathml_ok,katex_ok,true
+rotating-machinery-vibration-envelope-order-analysis,3,\(,false,"\theta(t)",11e8c10c3b615163,ok,katex_and_mathml_ok,katex_ok,true
+rotating-machinery-vibration-envelope-order-analysis,4,\(,false,"\theta_k = 2\pi k / N_{rev}",045664e2be4f188a,ok,katex_and_mathml_ok,katex_ok,true
+equipment-health-index-construction-validation,1,\(,false,"z_j(t)",f3a0146fed849910,ok,katex_and_mathml_ok,katex_ok,true
+industrial-time-series-anomaly-detection-unsupervised,1,\(,false,"T^2",c0614079049a7773,ok,katex_and_mathml_ok,katex_ok,true
+multi-condition-equipment-health-assessment-baseline,1,\(,false,"f_j",d4479d142c3b63e5,ok,katex_and_mathml_ok,katex_ok,true
+multi-condition-equipment-health-assessment-baseline,2,\(,false,"r_j(t)",99446981898c077c,ok,katex_and_mathml_ok,katex_ok,true
+multi-condition-equipment-health-assessment-baseline,3,\(,false,"h_t",480c877d455d2c2b,ok,katex_and_mathml_ok,katex_ok,true
+data-driven-fault-diagnosis-deep-learning,1,\(,false,"x",2d711642b726b044,ok,katex_and_mathml_ok,katex_ok,true
+data-driven-fault-diagnosis-deep-learning,2,\(,false,"d=2^l",774c0c360f2cb874,ok,katex_and_mathml_ok,katex_ok,true
+predictive-maintenance-decision-risk-cost,1,\(,false,"p(T_fail | data)",4a09d633828a13f8,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,1,$,false,"\pm 0.02\text{--}0.05\,\text{mm}",b8279c02826b2fb8,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,2,$,false,"0.5\text{--}2.0\,\text{mm}",e8095c0d7a61f0ac,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,3,$,false,"\Delta \theta_i",ae8f9bcbda98dfca,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,4,$,false,"y",a1fce4363854ff88,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,5,$,false,"\beta_i",6cb4d369799123ce,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,6,$,false,"\boldsymbol{\xi}_0 \in \mathbb{R}^{m}",3a0bcb72027d5671,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,7,$,false,"\boldsymbol{\xi} = \boldsymbol{\xi}_0 + \Delta\boldsymbol{\xi}",17ac957711acdd28,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,8,$,false,"\mathbf{q}_k \in \mathbb{R}^n",ea1cdaed6c46e814,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,9,$,false,"\mathbf{p}_k^{\text{meas}} \in \mathbb{R}^3",e9c109ea32684615,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,10,$,false,"\mathbf{p}(\mathbf{q}_k, \boldsymbol{\xi}_0)",37326a4c9cc90c1d,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,11,$$,true,"\Delta \mathbf{p}_k = \mathbf{p}_k^{\text{meas}} - \mathbf{p}(\mathbf{q}_k, \boldsymbol{\xi}_0) \approx \mathbf{J}_{\xi}(\mathbf{q}_k, \boldsymbol{\xi}_0)\,\Delta\boldsymbol{\xi} + \boldsymbol{\varepsilon}_k",1670cc4b11e0fdd2,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,12,$,false,"\mathbf{J}_{\xi}(\mathbf{q}_k, \boldsymbol{\xi}_0) = \frac{\partial \mathbf{p}}{\partial \boldsymbol{\xi}}\big|_{\boldsymbol{\xi}_0} \in \mathbb{R}^{3 \times m}",1ead9a3bfc6b8314,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,13,$,false,"\mathbf{q}_k",3b20d0162a43b190,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,14,$,false,"\boldsymbol{\varepsilon}_k \in \mathbb{R}^3",98cf822205229835,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,15,$,false,"N",8ce86a6ae65d3692,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,16,$,false,"\Delta\mathbf{P} = \boldsymbol{\Phi}\Delta\boldsymbol{\xi} + \mathbf{E}",0d8a12497399c045,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,17,$,false,"\boldsymbol{\Phi} \in \mathbb{R}^{3N \times m}",676c999ea785ae01,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,18,$,false,"\boldsymbol{\Phi}",82f9b13b5fa85746,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,19,$,false,"\boldsymbol{\Phi} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^T",0355f36b5ddc3b08,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,20,$,false,"\sigma_j < \tau_{\text{svd}}",a7b2d61843504d76,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,21,$$,true,"\Delta\boldsymbol{\xi}^{(t+1)} = \left(\boldsymbol{\Phi}^T \mathbf{W} \boldsymbol{\Phi} + \lambda \mathbf{I}\right)^{-1} \boldsymbol{\Phi}^T \mathbf{W} \Delta\mathbf{P}^{(t)}",12845f03622553e1,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,22,$,false,"O_1 = \frac{(\sigma_1 \sigma_2 \cdots \sigma_r)^{1/r}}{\sqrt{N}}",9a76e380a35dd2b4,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,23,$,false,"O_2 = \sigma_r / \sigma_1",1cd15f5900543353,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,24,$,false,"1\,\text{ms}",8e01c75b4bbb9716,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,25,$,false,"4\,\text{ms}",54343249e8b5b489,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,26,$,false,"\mathbf{v}_d \in \mathbb{R}^6",7b629cdda77e60c2,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,27,$,false,"\mathbf{v}_d = \dot{\mathbf{x}}_d + \mathbf{K}_p \mathbf{e}_x",38b3db9b93fb42c4,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,28,$,false,"\dot{\mathbf{q}} \in \mathbb{R}^n",d3a5c5a65b86c7c7,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,29,$,false,"\dot{\mathbf{q}} = \mathbf{J}^+ \mathbf{v}_d",8ed3a93b2e2f847b,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,30,$,false,"\sigma_{\min}(\mathbf{J}) \to 0",189481f6006ed8e9,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,31,$$,true,"\dot{\mathbf{q}} = \mathbf{J}^T \left(\mathbf{J}\mathbf{J}^T + \lambda^2 \mathbf{I}\right)^{-1} \mathbf{v}_d, \qquad \lambda^2(\sigma_{\min}) = \begin{cases} 0, & \sigma_{\min} \ge \epsilon \\ \lambda_{\max}^2 \left(1 - \left(\frac{\sigma_{\min}}{\epsilon}\right)^2\right), & \sigma_{\min} < \epsilon \end{cases}",f3ffb3efa72e6227,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,32,$$,true,"\min_{\dot{\mathbf{q}},\, \mathbf{s}} \;\; \frac{1}{2}\left\|\mathbf{W}_t\left(\mathbf{J}(\mathbf{q})\dot{\mathbf{q}} - \mathbf{v}_d\right)\right\|_2^2 + \frac{1}{2}\lambda^2 \|\dot{\mathbf{q}}\|_2^2 + \frac{1}{2}w_n \|\dot{\mathbf{q}} - \dot{\mathbf{q}}_{\text{null}}\|_2^2 + \frac{1}{2}w_s \|\mathbf{s}\|_2^2",1f5e52bc61cb9eea,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,33,$,false,"\max\left(\dot{\mathbf{q}}_{\min},\, \dot{\mathbf{q}}_{k-1} + \ddot{\mathbf{q}}_{\min}\Delta t\right) \le \dot{\mathbf{q}} \le \min\left(\dot{\mathbf{q}}_{\max},\, \dot{\mathbf{q}}_{k-1} + \ddot{\mathbf{q}}_{\max}\Delta t\right)",5bfa0b5675d2adb0,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,34,$,false,"\frac{\mathbf{q}_{\min} - \mathbf{q}}{\Delta t_h} \le \dot{\mathbf{q}} \le \frac{\mathbf{q}_{\max} - \mathbf{q}}{\Delta t_h}",b80e9e166097b893,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,35,$,false,"\Delta t_h \in [5\Delta t, 20\Delta t]",d3c3793102b15b9a,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,36,$,false,"\mathbf{s}",e84ad67c99a1edc3,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,37,$,false,"(\Delta l_1, \Delta l_2)",23080a7002454298,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,38,$,false,"(\Delta\theta_1, \Delta\theta_2)",76d7fbc510a2dd2b,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,39,$,false,">50\,\text{kg}",b9af9f165a6a5b1b,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,40,$,false,"0.3\text{--}1.0\,\text{mm}",04f75147d0c2f09f,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,41,$,false,"c_i",55a47c61b9403260,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,42,$,false,"\epsilon",8bc4bfc2bdebfaac,ok,katex_and_mathml_ok,katex_ok,true
+robot-kinematic-calibration-qp-ik,43,$,false,"\lambda_{\max}",22452671e06f3b7f,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,1,$,false,"n",1b16b1df538ba12d,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,2,$$,true,"\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) + \boldsymbol{\tau}_f(\dot{\mathbf{q}}, \mathbf{z}) = \boldsymbol{\tau}",777b6d500d179175,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,3,$,false,"\mathbf{M}(\mathbf{q}) \in \mathbb{R}^{n\times n}",8ca99c3e5551f225,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,4,$,false,"\mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}}",719d5b226eb09c10,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,5,$,false,"\mathbf{g}(\mathbf{q})",d69bb023203615d9,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,6,$,false,"\boldsymbol{\tau}_f",70c5287f9960f8c5,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,7,$,false,"\boldsymbol{\pi}",e3c5336c4afba254,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,8,$$,true,"\boldsymbol{\tau}_{\text{rb}} = \mathbf{Y}(\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}})\,\boldsymbol{\pi}",8ebf78436360dd94,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,9,$,false,"\boldsymbol{\pi}_b",c39612579cbbd2a2,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,10,$,false,"\boldsymbol{\tau} = \mathbf{Y}_b(\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}})\,\boldsymbol{\pi}_b",c0e7ba6fc607ff7d,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,11,$$,true,"q_i(t) = q_{i,0} + \sum_{l=1}^{L}\left[\frac{a_{i,l}}{\omega_f l}\sin(\omega_f l t) - \frac{b_{i,l}}{\omega_f l}\cos(\omega_f l t)\right]",604b8022e08fa6aa,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,12,$,false,"\kappa(\mathbf{W}_b)",f15f1eec3be82f24,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,13,$,false,"\hat{\mathbf{M}}(\mathbf{q}) \succ 0",326a325de4b0775c,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,14,$$,true,"\tau_{f,\text{static}}(\dot{q}) = \left[f_c + (f_s - f_c)\exp\!\left(-\left|\frac{\dot{q}}{v_s}\right|^{\delta_s}\right)\right]\operatorname{sgn}(\dot{q}) + f_v \dot{q}",cb21e543979f0cb3,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,15,$,false,"\dot{q} = 0",a7df471273c8bc6e,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,16,$,false,"z",594e519ae499312b,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,17,$$,true,"\dot{z} = \dot{q} - \frac{\sigma_0 |\dot{q}|}{g(\dot{q})} z, \qquad \tau_f = \sigma_0 z + \sigma_1 \dot{z} + f_v \dot{q}",399aa8c76c7e0652,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,18,$,false,"\sigma_0",d0331456e52105eb,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,19,$,false,"\sigma_1",5048c4b9123eb530,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,20,$,false,"g(\dot{q}) = f_c + (f_s - f_c)e^{-(\dot{q}/v_s)^2}",2f56dbefe95abc6d,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,21,$,false,"\mathbf{q}",c218b7de88e8a80b,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,22,$,false,"\hat{\mathbf{M}}(\mathbf{q})",1653e26fd330c08a,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,23,$,false,"(q_d, \dot{q}_d, \ddot{q}_d)",4e281a5d96784118,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,24,$,false,"\dot{\mathbf{q}}_d",132111366a19b0b7,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,25,$,false,"\ddot{\mathbf{q}}_d",3e249adc4f03b6a9,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,26,$,false,"\hat{\mathbf{M}}",1a42bdd64d3b3b8d,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,27,$,false,"\hat{\mathbf{C}}",5f292842c70c0e13,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,28,$,false,"\hat{\mathbf{M}}",1a42bdd64d3b3b8d,ok,katex_and_mathml_ok,katex_ok,true
+robot-dynamics-identification-friction-feedforward,29,$,false,"\hat{\mathbf{g}}",0d98ef62f387b064,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,1,$,false,"\{\mathbf{q}_0, \mathbf{q}_1, \dots, \mathbf{q}_M\}",766a6c5aff09aec0,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,2,$,false,"\mathbf{q}(s)",61f76d8cf258eecc,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,3,$,false,"s \in [0, S]",b46b6cdf475784d1,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,4,$,false,"(\mathbf{q}', \mathbf{q}'', \mathbf{q}''')",655f473c7a09a22a,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,5,$$,true,"\dot{\mathbf{q}} = \mathbf{q}'(s)\dot{s}, \qquad \ddot{\mathbf{q}} = \mathbf{q}'(s)\ddot{s} + \mathbf{q}''(s)\dot{s}^2, \qquad \dddot{\mathbf{q}} = \mathbf{q}'(s)\dddot{s} + 3\mathbf{q}''(s)\dot{s}\ddot{s} + \mathbf{q}'''(s)\dot{s}^3",26c5974c60786183,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,6,$,false,"\mathbf{q}''(s)",0e09b3a264df8802,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,7,$,false,"C^0",e7e42689204088d5,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,8,$,false,"\dot{s} > 0",f3d30a70ebe9a9a7,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,9,$,false,"\mathbf{u}_1, \mathbf{u}_2",4d55761faa3411b3,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,10,$,false,"\mathbf{p}_k",a37c4f8929e52db5,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,11,$,false,"\delta_{\max}",b0e26dd7f3dec53a,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,12,$,false,"\kappa_{\max}",f841e959280ab218,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,13,$,false,"d_b",2b84d7d41efdc0b1,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,14,$,false,"\alpha = \arccos(\mathbf{u}_1 \cdot \mathbf{u}_2)",f2c7484c19f98a60,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,15,$$,true,"R = \frac{d_b}{\tan(\alpha/2)}, \qquad \delta = R\left(\frac{1}{\cos(\alpha/2)} - 1\right) \le \delta_{\max}",b2792a134e356ce2,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,16,$,false,"d_b \le \frac{1}{2}\min(L_1, L_2)",287d6fbba1a9deec,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,17,$,false,"C^2",4a31c02ba395868e,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,18,$,false,"C^2",4a31c02ba395868e,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,19,$,false,"\mathbf{q}(s)",61f76d8cf258eecc,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,20,$,false,"s(t)",fc4a9077e91544fc,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,21,$,false,"b(s) = \dot{s}^2 \ge 0",808756d56c7b54a5,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,22,$,false,"a(s) = \ddot{s} = \frac{1}{2}b'(s)",d3a0c613f42be5ee,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,23,$,false,"\boldsymbol{\tau}_{\min} \le \boldsymbol{\tau}(s) \le \boldsymbol{\tau}_{\max}",e68043ff61d564bc,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,24,$,false,"(a(s), b(s))",d1408287f9de39bd,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,25,$$,true,"\boldsymbol{\tau}(s) = \mathbf{m}(s)\,a(s) + \mathbf{c}(s)\,b(s) + \mathbf{g}(s)",df857833083d2044,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,26,$,false,"\mathbf{m}(s) = \mathbf{M}(\mathbf{q})\mathbf{q}'",e9b2d4f803532d66,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,27,$,false,"\mathbf{c}(s) = \mathbf{M}(\mathbf{q})\mathbf{q}'' + \mathbf{C}(\mathbf{q},\mathbf{q}')\mathbf{q}'",aad1f73cfa065bb4,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,28,$,false,"T = \int_0^S \frac{1}{\sqrt{b(s)}}\,ds",8231dc47e82dbc72,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,29,$,false,"s_0, \dots, s_K",bc9ecdc5aee78fc9,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,30,$,false,"\gamma \int \|\boldsymbol{\tau}(s)\|^2 ds",5a85bff6a6761032,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,31,$,false,"p",148de9c5a7a44d19,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,32,$,false,"T_i",219b7412a89e1904,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,33,$$,true,"H_i(s) = \frac{1 - e^{-s T_i}}{s T_i}",d24a6bfae887ebac,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,34,$,false,"C^1",bb4b39a0fa3e20d1,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,35,$,false,"C^2",4a31c02ba395868e,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,36,$,false,"C^3",4a4fb977dca130a2,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,37,$,false,"f = k / T_i",c540c64915c74e87,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,38,$,false,"T_i",219b7412a89e1904,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,39,$,false,"1/f_n",43da4de2a29c34f5,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,40,$,false,"O(1)",4a137b861e8d266f,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,41,$,false,"\delta_{\max}=8\,\text{mm}",462b72fdea42cecc,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,42,$,false,"d_b \le 0.5\min(L_1, L_2)",c6df3ac6e6b04305,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,43,$,false,"T_i",219b7412a89e1904,ok,katex_and_mathml_ok,katex_ok,true
+path-blending-constrained-time-parameterization,44,$,false,"T_i",219b7412a89e1904,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,1,$,false,"(p_f, v_f, a_f)",d37c722662c51532,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,2,$,false,"1\,\text{ms}",8e01c75b4bbb9716,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,3,$,false,"(p_0, v_0, a_0)",2eb0cfb81315c617,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,4,$,false,"j(t) \in \{+j_{\max}, 0, -j_{\max}\}",6c501b0d3ba46ccf,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,5,$$,true,"p(t) = p_k + v_k \tau + \frac{1}{2}a_k \tau^2 + \frac{1}{6}j_k \tau^3, \qquad \tau = t - t_k",d53653bfa197c6cb,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,6,$,false,"j=+j_{\max}",b3e2396e652f38c1,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,7,$,false,"T_{j1}",5a9ef565d493a1f1,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,8,$,false,"j=0, a=a_{\max}",58c0fb727d68cc59,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,9,$,false,"T_a - 2T_{j1}",bfa4551e9ce2ce9a,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,10,$,false,"j=-j_{\max}",ce198bc55e97c6eb,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,11,$,false,"T_{j1}",5a9ef565d493a1f1,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,12,$,false,"j=0, a=0, v=v_{\max}",e729092555c9dc3c,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,13,$,false,"T_v",1b2417ec3f1c4705,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,14,$,false,"j=-j_{\max}",ce198bc55e97c6eb,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,15,$,false,"T_{j2}",35d0ab470178cfae,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,16,$,false,"j=0, a=-a_{\max}",8f454cd6325a1040,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,17,$,false,"T_d - 2T_{j2}",d632b9be456b555a,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,18,$,false,"j=+j_{\max}",b3e2396e652f38c1,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,19,$,false,"T_{j2}",35d0ab470178cfae,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,20,$,false,"v_{\max}",1eefd73af0ad89d8,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,21,$,false,"T_v = 0",0691c7b8d7c2a126,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,22,$,false,"a_{\max}",d561679d31278b59,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,23,$,false,"T_a = 2T_{j1}",48954ba24a79e406,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,24,$,false,"(p_0, v_0, a_0)",2eb0cfb81315c617,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,25,$,false,"(p_f, v_f, a_f)",d37c722662c51532,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,26,$,false,"a_0",241d658a47ae5a64,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,27,$,false,"|a_0| > a_{\max}",1c6898ba032cfb73,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,28,$,false,"[-a_{\max}, a_{\max}]",3224cf4e58046857,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,29,$,false,"p_f",773c91a0c2fda3da,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,30,$,false,"(p, v, a, j)",7b09ecf79685441a,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,31,$,false,"n",1b16b1df538ba12d,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,32,$,false,"n",1b16b1df538ba12d,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,33,$,false,"T_{i,\min}",c3b8523eaa1481a6,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,34,$,false,"T_{\text{sync}} = \max_i T_{i,\min}",02d903b80aa000b3,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,35,$,false,"T_{\text{sync}}",2196cfbc678f2892,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,36,$,false,"T_{\text{sync}}",2196cfbc678f2892,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,37,$,false,"T_{\text{sync}}",2196cfbc678f2892,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,38,$,false,"T_{\text{sync}}",2196cfbc678f2892,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,39,$,false,"s(t) \in [0, 1]",316ed4662798e110,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,40,$,false,"j_{\max}",34ebbdbb2613671f,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,41,$,false,"T_j",b48a351441abfbe5,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,42,$,false,"1/f_n",43da4de2a29c34f5,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,43,$,false,"\Delta t",b4830d78e4de0a97,ok,katex_and_mathml_ok,katex_ok,true
+jerk-limited-online-trajectory-generation,44,$,false,"T_{\text{sync}}",2196cfbc678f2892,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,1,$,false,"d\text{-}q",730e8d11916a2527,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,2,$,false,"i_d=0",d5c6c77634dc2a65,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,3,$,false,"i_q",63bfdca1004602ec,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,4,$,false,"800\text{--}2000\,\text{Hz}",6d2182e975de8a94,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,5,$,false,"1/5\text{--}1/10",cea62fe1b985a4e6,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,6,$,false,"80\text{--}300\,\text{Hz}",211ce1e4382f65af,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,7,$,false,"K_{pp}",e34cfcbdac939fa4,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,8,$,false,"K_{\text{vff}}",e4a36d83a2588fcd,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,9,$,false,"K_{\text{aff}}",456d8ff350c18d7d,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,10,$,false,"1/4\text{--}1/5",4b8aff093ba98049,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,11,$,false,"15\text{--}60\,\text{Hz}",568bf10b8d7804b5,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,12,$$,true,"G_{\text{cl}}(z^{-1}) = \frac{z^{-d} B_a(z^{-1}) B_u(z^{-1})}{A(z^{-1})}",e3864f504cbb9564,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,13,$,false,"d",18ac3e7343f01689,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,14,$,false,"B_a(z^{-1})",13b015c6cfc7a312,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,15,$,false,"B_u(z^{-1})",22f9cfb5bb4b2091,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,16,$,false,"G_{\text{cl}}^{-1}(z^{-1})",d130aa545939e0e7,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,17,$,false,"B_u(z^{-1})",22f9cfb5bb4b2091,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,18,$,false,"B_u(z)",362d08c513f32093,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,19,$,false,"[B_u(1)]^2",a469bb0ebc08d1ae,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,20,$$,true,"G_{\text{ZPETC}}(z) = \frac{z^{d}\,A(z^{-1})\,B_u(z)}{B_a(z^{-1})\,[B_u(1)]^2}",77fb4741d7b9a504,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,21,$,false,"G_{\text{ZPETC}}(z)G_{\text{cl}}(z^{-1}) = \frac{B_u(z)B_u(z^{-1})}{[B_u(1)]^2}",7ef059da0bca6262,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,22,$,false,"d + \deg(B_u)",22a3af0cdd81fd2b,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,23,$,false,"\hat{d}",f5ef388d231e52fa,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,24,$$,true,"\hat{d}(s) = Q(s)\left[\tau_{\text{cmd}}(s) - \left(J_n s + B_n\right)\omega(s)\right]",c045dad2a5f1855f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,25,$,false,"\hat{d}",f5ef388d231e52fa,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,26,$,false,"Q(s)",1ea5d257477c1d34,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,27,$,false,"Q(s) = \frac{3\tau_q s + 1}{(\tau_q s + 1)^3}",64a2900df6a28fd1,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,28,$,false,"Q(s)P_n^{-1}(s)",5e1e75041b2b233b,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,29,$,false,"\omega_q = 1/\tau_q",bcf565f6b77ca698,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,30,$,false,"\omega_q",3a72136d8739e3a4,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,31,$,false,"S(j\omega)\approx 1-Q(j\omega)",6193b8a0bb81fe6e,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,32,$,false,"T(j\omega)\approx Q(j\omega)",bd38b6f6cbaef7c6,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,33,$,false,"t=0.4\,\text{s}",29062490a74b05eb,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,34,$,false,"u_{\text{sat}}",d530eb5a3b6a33a0,ok,katex_and_mathml_ok,katex_ok,true
+industrial-servo-cascade-zpetc-dob,35,$,false,"u_{\text{cmd}}",9a45ddb8b5bb0e0a,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,1,$,false,"0.3\,\text{mm}",106f5d3841e43e12,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,2,$,false,"(x_d(t), y_d(t))",8486d62c579b0b72,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,3,$,false,"(x(t), y(t))",1877c735cf46e81b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,4,$,false,"e_x(t) = x_d(t) - x(t)",381a5977f4761960,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,5,$,false,"e_y(t) = y_d(t) - y(t)",6ff8dfb93ff2a0e3,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,6,$,false,"\varepsilon",daec86669d42946c,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,7,$,false,"(x, y)",814095bbc622eed7,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,8,$,false,"\mathcal{C}",efe0d10c223645b6,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,9,$,false,"\theta",2b4af44cb17349bb,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,10,$$,true,"\varepsilon = -e_x \sin\theta + e_y \cos\theta",81bb1676fa3dbf0a,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,11,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,12,$,false,"\theta(t)",11e8c10c3b615163,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,13,$$,true,"\varepsilon_{\text{lin}} = -e_x \sin\theta + e_y \cos\theta, \qquad \varepsilon_{\text{arc}} = \sqrt{(x - x_c)^2 + (y - y_c)^2} - R",38037e0830699a4a,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,14,$,false,"e_x / e_y = \cos\theta / \sin\theta",52a2e5e52eb16a0d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,15,$,false,"\varepsilon",daec86669d42946c,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,16,$,false,"e_x, e_y",b4f960ff9e732543,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,17,$,false,"C_x(t), C_y(t)",774f2ec0e67f4f89,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,18,$,false,"\hat{\varepsilon} = -C_x e_x + C_y e_y",04720f3f8fda4388,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,19,$,false,"u_{\text{ccc}} = G_{\text{ccc}}(s)\,\hat{\varepsilon}",6c9fc2aacb33eed8,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,20,$,false,"u_{\text{ccc}}",61097b0023d7bb5d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,21,$$,true,"u_x = u_{x,\text{axis}} + C_x\,u_{\text{ccc}}, \qquad u_y = u_{y,\text{axis}} - C_y\,u_{\text{ccc}}",c748f644a985b763,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,22,$,false,"\theta(t)",11e8c10c3b615163,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,23,$,false,"(C_x(t), C_y(t))",48f54db1355548e2,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,24,$$,true,"C_x = \sin\theta - \frac{e_x}{2R}, \qquad C_y = \cos\theta + \frac{e_y}{2R}",58330a28af55f825,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,25,$,false,"n",1b16b1df538ba12d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,26,$,false,"\boldsymbol{\varepsilon} = \mathbf{T}\,\mathbf{e}",81940dff747ede5a,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,27,$,false,"\mathbf{e}^* = \mathbf{e} + \boldsymbol{\beta}\int \boldsymbol{\varepsilon}\,dt",3c90ed8c82eb55be,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,28,$,false,"K_{\text{ccc}}",8c143b9b78c20d32,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,29,$,false,"K_{\text{ccc}}",8c143b9b78c20d32,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,30,$,false,"\hat{\varepsilon}",767eb32906a33a23,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-synchronization-contour-error-control,31,$,false,"R=0.15\,\text{m}",2176a2a392e26947,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,1,$,false,"5\text{--}25\,\text{Hz}",df6c67465d3d0cc0,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,2,$,false,"J_m",88e96a5d290eef2b,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,3,$,false,"J_l",801fdef2c9da2f1e,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,4,$,false,"K_s",927de3cdac384ec2,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,5,$,false,"C_s",307d2c7e46d5ba73,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,6,$$,true,"\begin{cases} J_m \ddot{\theta}_m + B_m \dot{\theta}_m + K_s(\theta_m - \theta_l) + C_s(\dot{\theta}_m - \dot{\theta}_l) = u \\ J_l \ddot{\theta}_l + B_l \dot{\theta}_l - K_s(\theta_m - \theta_l) - C_s(\dot{\theta}_m - \dot{\theta}_l) = 0 \end{cases}",e8c384f79a65c2ae,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,7,$,false,"u",0bfe935e70c321c7,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,8,$,false,"\dot{\theta}_m",264ce670c7befbf5,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,9,$,false,"\omega_a = \sqrt{\frac{K_s}{J_l}}",80c26c025a19e4b5,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,10,$,false,"\omega_r = \sqrt{K_s \left(\frac{1}{J_m} + \frac{1}{J_l}\right)} = \omega_a \sqrt{1 + \frac{J_l}{J_m}}",6547fedcf77f4e4f,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,11,$,false,"R_J = J_l / J_m",47e1e2dfba3b8e72,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,12,$,false,"\omega_r",5ce5c2cb93fb1605,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,13,$,false,"\omega_a",0f43487e004c9b12,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,14,$,false,"\omega_a",0f43487e004c9b12,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,15,$,false,"\{A_i, t_i\}_{i=1}^m",b4ddd67ad2d0d3c0,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,16,$,false,"f_n",e3f4ba757b6d2cf8,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,17,$,false,"\zeta",d8696536d4d7a2d6,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,18,$,false,"T_d = \frac{1}{f_n\sqrt{1-\zeta^2}}",655d47ac440843e3,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,19,$,false,"K = \exp\!\left(\frac{-\zeta \pi}{\sqrt{1-\zeta^2}}\right)",c500e4dabf7bc7ad,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,20,$,false,"t_i",de0bad5f8f33721c,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,21,$,false,"A_i",574cc7908da88025,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,22,$,false,"\sum A_i = 1",147e71cde76e4a16,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,23,$,false,"0,\; \frac{T_d}{2}",79330b7ddb2449d9,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,24,$,false,"\frac{1}{1+K},\; \frac{K}{1+K}",37f72da1ea376aac,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,25,$,false,"0.5\,T_d",726fa428339d4c1d,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,26,$,false,"\pm 5\%",edd13677b464eb12,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,27,$,false,"0,\; \frac{T_d}{2},\; T_d",8816befdc7a7279f,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,28,$,false,"\frac{1}{(1+K)^2},\; \frac{2K}{(1+K)^2},\; \frac{K^2}{(1+K)^2}",1e5076b7afa730f9,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,29,$,false,"1.0\,T_d",f7737fe1c43f7ed0,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,30,$,false,"\pm 20\%",6ddf7a4456029e27,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,31,$,false,"0,\; \approx \frac{T_d}{2},\; T_d",d5b22a998b321cf7,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,32,$,false,"V_{\text{tol}}=5\%",9f2c875e124e1252,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,33,$,false,"1.0\,T_d",f7737fe1c43f7ed0,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,34,$,false,"\pm 40\%",41c9f7a3cd2cc5fa,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,35,$,false,"0.5\,T_d",726fa428339d4c1d,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,36,$,false,"1.0\,T_d",f7737fe1c43f7ed0,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,37,$,false,"\omega_r",5ce5c2cb93fb1605,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,38,$,false,"(\dot{\theta}_m - \dot{\theta}_l)",68fb2bd9dbdd3944,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,39,$,false,"\zeta_{\text{eff}}",300b33a5e032a6de,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,40,$,false,"-30\%",920a7513f11295ec,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,41,$,false,"+30\%",ac97d1298c9484b8,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,42,$,false,"V(\omega)",f0ed7de1f9dba9c5,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,43,$,false,"\pm 15\%",976ca9985d44bad3,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,44,$,false,"\pm 40\%",41c9f7a3cd2cc5fa,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,45,$,false,"0.3\text{--}0.4\,\text{s}",81d75472a8414624,ok,katex_and_mathml_ok,katex_ok,true
+robot-vibration-analysis-input-shaping,46,$,false,"100\text{--}120\,\text{ms}",e96c850c32ff1b5b,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,1,$$,true,"\mathbf{M}_d \ddot{\tilde{\mathbf{x}}} + \mathbf{D}_d \dot{\tilde{\mathbf{x}}} + \mathbf{K}_d \tilde{\mathbf{x}} = \mathbf{F}_{\text{ext}}, \qquad \tilde{\mathbf{x}} = \mathbf{x}_d - \mathbf{x}",4f4372634c99c97f,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,2,$,false,"\mathbf{M}_d, \mathbf{D}_d, \mathbf{K}_d",464ef40e8d6432a2,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,3,$,false,"\mathbf{F}_{\text{ext}}",48bd9174df4aa667,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,4,$,false,"\to",1e6eb42c12591791,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,5,$,false,"\boldsymbol{\tau}",65f5d07f758a179d,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,6,$,false,"\mathbf{F}_{\text{ext}}",48bd9174df4aa667,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,7,$,false,"\to",1e6eb42c12591791,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,8,$,false,"\mathbf{x}_c",a2ad3cd62f784758,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,9,$$,true,"\int_0^t \mathbf{F}_{\text{ext}}^T(\sigma)\,\dot{\mathbf{x}}(\sigma)\,d\sigma \ge -E(0)",a1646a5abe78b222,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,10,$,false,"T_s",6d6c4f072fd1f994,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,11,$,false,"K_e",6b1ed1dd4ea436f0,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,12,$,false,"K_e",6b1ed1dd4ea436f0,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,13,$,false,"M_d",207e98afc142d0de,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,14,$,false,"\zeta_{\text{contact}} = \frac{D_d}{2\sqrt{M_d(K_d + K_e)}} \ge 0.7",c520cd67c9973c70,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,15,$,false,"\mathbf{K}_d(t)",63ef13cea3fcbdf1,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,16,$,false,"\tilde{\mathbf{x}} \neq 0",2a73ff2815560798,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,17,$,false,"\dot{K}_d > 0",e1e35d1db5592e69,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,18,$,false,"\frac{1}{2}\tilde{\mathbf{x}}^T \dot{\mathbf{K}}_d \tilde{\mathbf{x}} > 0",a6710ed936f2c5af,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,19,$,false,"T(x_t) = \frac{1}{2}x_t^2 \in [T_{\min}, T_{\max}]",ae35fcb525420f3f,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,20,$,false,"P_{\text{diss}} = \dot{\tilde{\mathbf{x}}}^T \mathbf{D}_d \dot{\tilde{\mathbf{x}}} \ge 0",0cac54ef06963c30,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,21,$,false,"T_{\max}",a7439e522da8e4fc,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,22,$,false,"\dot{\mathbf{K}}_d > 0",4dab65c04e75a8f9,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,23,$,false,"P_{\text{inj}} = \frac{1}{2}\tilde{\mathbf{x}}^T \dot{\mathbf{K}}_d \tilde{\mathbf{x}}",489dfe255516f35a,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,24,$,false,"T \le T_{\min}",80df5f86359e2859,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,25,$,false,"\dot{\mathbf{K}}_d = 0",ec9d368340857be5,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,26,$,false,"x \ge 0.05\,\text{m}",e157d5b1b6d83151,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,27,$,false,"K_e = 20{,}000\,\text{N/m}",ed470c2f9d309dd1,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,28,$,false,"T_{\max}",a7439e522da8e4fc,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,29,$,false,"T_{\max}",a7439e522da8e4fc,ok,katex_and_mathml_ok,katex_ok,true
+passivity-impedance-admittance-energy-tank,30,$,false,"8\text{--}16\,\text{ms}",d558cecbb70f6790,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,1,$,false,"1\text{--}10\,\text{ms}",f9a94722365ebc38,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,2,$,false,"\mathbf{x}_k = [\mathbf{q}_k, \dot{\mathbf{q}}_k]^T",8cd964c96253cd28,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,3,$,false,"\mathbf{u}_k = \ddot{\mathbf{q}}_k",b032ff51b22cd26b,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,4,$,false,"\boldsymbol{\tau}_k",d16700d5a8af80b2,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,5,$,false,"N",8ce86a6ae65d3692,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,6,$$,true,"\min_{\mathbf{x}_{0:N}, \mathbf{u}_{0:N-1}, \boldsymbol{\epsilon}_{0:N}} \; \sum_{k=0}^{N-1} \left( \|\mathbf{x}_k - \mathbf{x}_k^{\text{ref}}\|_{\mathbf{Q}}^2 + \|\mathbf{u}_k\|_{\mathbf{R}}^2 + \|\Delta\mathbf{u}_k\|_{\mathbf{R}_d}^2 + w_1 \|\boldsymbol{\epsilon}_k\|_1 + w_2 \|\boldsymbol{\epsilon}_k\|_2^2 \right) + \|\mathbf{x}_N - \mathbf{x}_N^{\text{ref}}\|_{\mathbf{P}}^2",d0122e74ac130039,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,7,$,false,"\mathbf{x}_{k+1} = \mathbf{A}_k \mathbf{x}_k + \mathbf{B}_k \mathbf{u}_k + \mathbf{c}_k",757e68c3a231e8da,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,8,$,false,"\mathbf{u}_{\min} \le \mathbf{u}_k \le \mathbf{u}_{\max}",492c4374d2bbad34,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,9,$,false,"\mathbf{x}_{\min} - \boldsymbol{\epsilon}_k \le \mathbf{x}_k \le \mathbf{x}_{\max} + \boldsymbol{\epsilon}_k,\; \boldsymbol{\epsilon}_k \ge 0",b7daf9c7e43107b2,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,10,$,false,"\boldsymbol{\epsilon}_k",eeb09918f8bde7e9,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,11,$,false,"L_1",aacfb5e5cd28e2b2,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,12,$,false,"w_1 \|\boldsymbol{\epsilon}\|_1",a16ee7aba7cf56ed,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,13,$,false,"w_2 \|\boldsymbol{\epsilon}\|_2^2",786a151ce1500680,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,14,$,false,"w_1",438757f12dd8c3fc,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,15,$,false,"\boldsymbol{\epsilon}_k",eeb09918f8bde7e9,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,16,$,false,"L_2",b4a121d33c2f6cd4,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,17,$,false,"10^{-6}",01c970e4aa1af28e,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,18,$,false,"\hat{\mathbf{x}}_k",255bef0ddec0a5df,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,19,$,false,"\hat{\mathbf{x}}_k",255bef0ddec0a5df,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,20,$,false,"\mathbf{x}_0 = \hat{\mathbf{x}}_k",9c101f2665110294,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,21,$,false,"\mathbf{u}_0^*",782712eab9518eae,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,22,$,false,"10^{-3}\text{--}10^{-4}",c250ab9edb446786,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,23,$,false,"O(N(n_x + n_u)^3)",5635668e770a4918,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,24,$,false,"N",8ce86a6ae65d3692,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,25,$,false,"T_s",6d6c4f072fd1f994,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,26,$,false,"\mathbf{u}_{1|k-1}^*",9abdd37d80101832,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,27,$,false,"N \cdot \Delta t",894239f89e450e9a,ok,katex_and_mathml_ok,katex_ok,true
+realtime-mpc-motion-control-solvers,28,$,false,"N \cdot \Delta t \ge v_{\max}/a_{\max}",9f5e4b7d782a9237,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,1,$,false,"\rho_0",dc9b392a4945bb35,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,2,$$,true,"\mathbf{F}_{\text{rep}}(\mathbf{x}) = \eta \left(\frac{1}{\rho(\mathbf{x})} - \frac{1}{\rho_0}\right)\frac{1}{\rho^2(\mathbf{x})}\nabla \rho(\mathbf{x}), \qquad \rho(\mathbf{x}) \le \rho_0",789e3157b2c27bf7,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,3,$,false,"\mathcal{C} = \{ \mathbf{x} \in \mathbb{R}^n : h(\mathbf{x}) \ge 0 \}",3edb35e12e0f1d79,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,4,$,false,"h(\mathbf{x})",2797cc3aa705d073,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,5,$,false,"\dot{\mathbf{x}} = f(\mathbf{x}) + g(\mathbf{x})\mathbf{u}",94cf09c5c8aedc42,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,6,$,false,"\mathcal{K}_\infty",3269d737e5a63097,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,7,$,false,"\alpha(\cdot)",74f451bfee908f06,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,8,$,false,"\alpha(h) = \gamma h, \gamma > 0",1e7d0ecfe7560673,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,9,$,false,"\mathbf{u}",1802a4753c507c76,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,10,$$,true,"\dot{h}(\mathbf{x}, \mathbf{u}) = L_f h(\mathbf{x}) + L_g h(\mathbf{x})\mathbf{u} \ge -\gamma\,h(\mathbf{x})",9485b53b213ed4cc,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,11,$,false,"\mathbf{x}(0) \in \mathcal{C}",a4d79d4a67cc706d,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,12,$,false,"\mathcal{C}",efe0d10c223645b6,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,13,$,false,"h \to 0^+",9245926a71a95174,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,14,$,false,"\mathbf{u}_{\text{nom}}",8d2c4d12a6d6b26b,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,15,$$,true,"\mathbf{u}^* = \arg\min_{\mathbf{u}} \;\; \frac{1}{2}\|\mathbf{u} - \mathbf{u}_{\text{nom}}\|_2^2 \qquad \text{s.t.} \;\; \begin{cases} L_f h_j(\mathbf{x}) + L_g h_j(\mathbf{x})\mathbf{u} \ge -\gamma_j h_j(\mathbf{x}), \;\; \forall j=1,\dots,M \\ \mathbf{u}_{\min} \le \mathbf{u} \le \mathbf{u}_{\max} \end{cases}",d3220474c10080df,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,16,$,false,"\mathbf{u}^* \equiv \mathbf{u}_{\text{nom}}",911b9999f23c70a8,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,17,$,false,"r=2",0b6c19fb95ede404,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,18,$,false,"h(\mathbf{p})",c812ac8489fcc862,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,19,$,false,"\dot{h}",61ffb4d3c3ee3e89,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,20,$,false,"\mathbf{u}",1802a4753c507c76,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,21,$$,true,"\ddot{h}(\mathbf{p}, \dot{\mathbf{p}}, \mathbf{u}) + (k_1 + k_2)\dot{h} + k_1 k_2 h \ge 0",6cb09b29f239057f,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,22,$,false,"\mathbf{v}_{\text{obs}}",68c9696e18d666cf,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,23,$,false,"h(\mathbf{x}, t)",1b9ab5a98080e8d7,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,24,$,false,"\frac{\partial h}{\partial t} = -\mathbf{n}^T \mathbf{v}_{\text{obs}}",2064c3030872442f,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,25,$,false,"\mathbf{u} \in [\mathbf{u}_{\min}, \mathbf{u}_{\max}]",1c40875d90d8339f,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,26,$,false,"\hat{\mathbf{p}}_{\text{obs}}",01a8e943a1d866b8,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,27,$,false,"\tau_{\text{sens}}",d2a59cbf4214a24f,ok,katex_and_mathml_ok,katex_ok,true
+dynamic-motion-planning-cbf-collision-avoidance,28,$,false,"r_{\text{safe}} \leftarrow r_{\text{geom}} + v_{\text{rel,max}}\tau_{\text{sens}}",a21c77d5a75b5406,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,1,$,false,"\boldsymbol{\tau}",65f5d07f758a179d,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,2,$,false,"\mathbf{q}, \dot{\mathbf{q}}",1304d4b6cdaab743,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,3,$,false,"5\text{--}15\,\text{ms}",e812a0724dae41f7,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,4,$,false,"\hat{\boldsymbol{\tau}}_{\text{ext}} = \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q},\dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) + \boldsymbol{\tau}_f - \boldsymbol{\tau}",4bd25236e886692d,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,5,$,false,"\ddot{\mathbf{q}}",a28e3b1be97e1df4,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,6,$,false,"\mathbf{p} = \mathbf{M}(\mathbf{q})\dot{\mathbf{q}}",43c7c957cc9fcf1a,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,7,$,false,"\dot{\mathbf{M}} = \mathbf{C} + \mathbf{C}^T",062df8848994a6d3,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,8,$$,true,"\dot{\mathbf{p}} = \boldsymbol{\tau} + \mathbf{C}^T(\mathbf{q}, \dot{\mathbf{q}})\dot{\mathbf{q}} - \mathbf{g}(\mathbf{q}) - \boldsymbol{\tau}_f + \boldsymbol{\tau}_{\text{ext}}",75b77205f26857ff,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,9,$,false,"\mathbf{r}(t) \in \mathbb{R}^n",4bc45bda959a5a8f,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,10,$$,true,"\mathbf{r}(t) = \mathbf{K}_O \left[ \mathbf{p}(t) - \mathbf{p}(0) - \int_0^t \left( \boldsymbol{\tau} + \mathbf{C}^T\dot{\mathbf{q}} - \mathbf{g} - \boldsymbol{\tau}_f + \mathbf{r} \right) d\sigma \right]",2482a458e6632e36,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,11,$$,true,"\dot{\mathbf{r}} = \mathbf{K}_O\left(\boldsymbol{\tau}_{\text{ext}} - \mathbf{r}\right) \implies \mathbf{r}(s) = \frac{\mathbf{K}_O}{s\mathbf{I} + \mathbf{K}_O}\,\boldsymbol{\tau}_{\text{ext}}(s)",abe9366267b204d7,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,12,$,false,"\ddot{\mathbf{q}}",a28e3b1be97e1df4,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,13,$,false,"\mathbf{M}(\mathbf{q})",d1218a95380ced63,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,14,$,false,"\|\mathbf{r}(t)\|",3b2bffaa2c8fa396,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,15,$$,true,"\theta_i(\dot{q}_i, \ddot{q}_i) = \theta_{i,0} + c_{v,i}|\dot{q}_i| + c_{a,i}|\ddot{q}_i|",5b59f6fe70e8313c,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,16,$,false,"|q_d - q| > e_{\max}",4882367f8106c463,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,17,$,false,"|r_i| > \theta_i",871daee3888fc54a,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,18,$,false,"N_{\text{deb}}",10049ee8cd7df793,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,19,$,false,"\operatorname{sgn}(\mathbf{r})",b816ae3c59d302d9,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,20,$,false,"2\text{--}5\,\text{mm}",d44592da64c8033b,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,21,$,false,"2\,\text{s}",c0d05d706f1ad721,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,22,$,false,"t=0.50\,\text{s}",1d0f79dadbe4e084,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,23,$,false,"10\,\text{ms}",16b455aa172a4ab2,ok,katex_and_mathml_ok,katex_ok,true
+robot-execution-monitoring-collision-fault-recovery,24,$,false,"\mathbf{r} \in \mathbb{R}^n",5ecd238565133b82,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,1,$,false,"m_{m,i}",c5601777736eae23,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,2,$,false,"m_{l,i}",312f5c809232318c,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,3,$,false,"K_{s,i} = m_{l,i}(2\pi f_{n,i})^2",441e759d35dcf74d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,4,$,false,"C_{s,i} = 2\zeta_i m_{l,i}(2\pi f_{n,i})",35c0c979386158db,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,5,$,false,"(B_{m,i}, B_{l,i})",d06627f58c9e28f6,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,6,$,false,"u_{\max}",0cf9a776afcbae32,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,7,$,false,"m_m",a274ed06de2b6b6a,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,8,$,false,"1.10\,\text{kg}",f229cbc430c40059,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,9,$,false,"0.95\,\text{kg}",646a47ecfbac6e23,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,10,$,false,"m_l",cdb0e09cdf9269f2,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,11,$,false,"1.80\,\text{kg}",febd7e983156f0dd,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,12,$,false,"1.20\,\text{kg}",5adc46312a7eb1db,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,13,$,false,"f_n",e3f4ba757b6d2cf8,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,14,$,false,"8.5\,\text{Hz}",87d85558900692aa,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,15,$,false,"10.2\,\text{Hz}",3c0aedbe278da37b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,16,$,false,"\zeta",d8696536d4d7a2d6,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,17,$,false,"0.03",773a15ec53a8a09e,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,18,$,false,"0.03",773a15ec53a8a09e,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,19,$,false,"T_s",6d6c4f072fd1f994,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,20,$,false,"1\,\text{ms}",8e01c75b4bbb9716,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,21,$,false,"1\,\text{kHz}",abee3f7ffad2141d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,22,$,false,"1\,\text{ms}",8e01c75b4bbb9716,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,23,$,false,"1\,\text{kHz}",abee3f7ffad2141d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,24,$,false,"v_{\max}=0.80\,\text{m/s}",299e9c6a7e0f6735,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,25,$,false,"a_{\max}=3.20\,\text{m/s}^2",f2ea5d4b0f1d3457,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,26,$,false,"j_{\max}=45.0\,\text{m/s}^3",8474ce9cfac0c97e,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,27,$,false,"u_{\max}=22.0\,\text{N}",6cc9bbb8b0bd4e72,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,28,$,false,"\Delta x = 0.60\,\text{m}, \Delta y = 0.45\,\text{m}",9c944cb2cb3a7a9c,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,29,$,false,"L = 0.75\,\text{m}",26660208aea99089,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,30,$,false,"\Delta x = 0.096\,\text{m}, \Delta y = 0.072\,\text{m}",2abeed74f1bd8777,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,31,$,false,"L = 0.12\,\text{m}",e6ee7a9a2d80e688,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,32,$,false,"C^2",4a31c02ba395868e,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,33,$,false,"v_{\max}, a_{\max}, j_{\max}",9644afd5b32912b6,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,34,$,false,"f_{n,x}=8.5\,\text{Hz}, \zeta=0.03",50666ab99e60fdc4,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,35,$,false,"T_{\text{cmd}}",e445937bda6f9edf,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,36,$,false,"j_{\text{peak}}",3ee9e0ad7c0e8023,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,37,$,false,"\text{RMSE}_{\text{track}}",c61fa079185ae6f3,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,38,$,false,"e_{c,\max}",764977c82745b962,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,39,$,false,"A_{\text{res}}",31be8d7995b68113,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,40,$,false,"\pm 0.20\,\text{mm}",bf11c98664fd3ab3,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,41,$,false,"T_{\text{settle}}",5751ebd9d32d55c2,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,42,$,false,"T_{\text{cmd}}",e445937bda6f9edf,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,43,$,false,"j_{\text{peak}}",3ee9e0ad7c0e8023,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,44,$,false,"\text{m/s}^3",c1b10dfc49805fbe,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,45,$,false,"e_{c,\max}",764977c82745b962,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,46,$,false,"A_{\text{res}}",31be8d7995b68113,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,47,$,false,"0.20\,\text{mm}",5381d257c449541b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,48,$,false,"T_{\text{settle}}",5751ebd9d32d55c2,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,49,$,false,"1.000 \to 0.221\,\text{mm}",eed6e43c76f13561,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,50,$,false,"0.20\,\text{mm}",5381d257c449541b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,51,$,false,"60\,\text{ms}",eafefd6021a6c934,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,52,$,false,"T_{\text{settle}}=1.319\,\text{s}",8ebb768c640a8736,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,53,$,false,"+117\,\text{ms}",8399c3b9c619a9a8,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,54,$,false,"T_{\text{cmd}}",e445937bda6f9edf,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,55,$,false,"1.259\,\text{s}",43d36253899bce35,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,56,$,false,"1.376\,\text{s}",e7c1b4e1c06145ff,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,57,$,false,"0.221 \to 0.121\,\text{mm}",93fc8aa71549931a,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,58,$,false,"0.236\,\text{mm}",06cfea531a0def0b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,59,$,false,"0.196\,\text{mm}",35ac1bdf9cb0063b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,60,$,false,"0.20\,\text{mm}",5381d257c449541b,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,61,$,false,"1.310\,\text{s}",1ff5e20be8778419,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,62,$,false,"1.319\,\text{s}",6650052443408442,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,63,$,false,"0.047\,\text{mm}",52a523f7d94dfdc6,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,64,$,false,"0.077\,\text{mm}",bd3d63900d066129,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,65,$,false,"1.693\,\text{s}",7940aeef988a83b5,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,66,$,false,"0.583",1d1645fe778c1295,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,67,$,false,"0.465\,\text{s}",edc960bb94f1601f,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,68,$,false,"7.876\,\text{mm}",a5c5ffa628b7e78d,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,69,$,false,"2.914\,\text{mm}",407ac3f6740ab86e,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,70,$,false,"0.077\,\text{mm}, 1.693\,\text{s}",3632432ee5860d5c,ok,katex_and_mathml_ok,katex_ok,true
+multiaxis-flexible-servo-motion-vibration-case,71,$,false,">1\,\text{mm}",b4845ec355e8f6a0,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,1,$,false,"1\text{--}10\,\text{ms}",f9a94722365ebc38,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,2,$,false,"10\text{--}51.2\,\text{kHz}",5ba73744a8282ee8,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,3,$,false,"0.5\text{--}2\,\text{Hz}",6d9fdc1f19b4452c,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,4,$,false,"100\,\text{Hz}\text{--}51.2\,\text{kHz}",4440b189053d2f30,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,5,$,false,"1\,\text{Hz}\text{--}10\,\text{kHz}",071317b96e5e4c19,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,6,$,false,"t",e3b98a4da31a127d,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,7,$,false,"C(t)",46ae2cd942761edc,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,8,$$,true,"C(t) = (1 + \rho)\,t + \theta_0 + \eta(t)",33c91fbacc5487e4,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,9,$,false,"\theta_0",c32bc1bd750febf9,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,10,$,false,"\text{s}",591e442d90c8ea3a,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,11,$,false,"\rho",dabec2cdc19c3167,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,12,$,false,"\pm 20\text{--}50\,\text{ppm}",afe570c9d7c31efe,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,13,$,false,"1.7\text{--}4.3\,\text{s}",dd61f158752d54e3,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,14,$,false,"\eta(t)",4f63320cbed9e548,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,15,$,false,"t_1",be8dcefb61dddd9f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,16,$,false,"t_2",5d08324acb961fcf,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,17,$,false,"t_3",3f759f4b100ad907,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,18,$,false,"t_4",afd0f5537bb82fff,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,19,$,false,"\delta",d203ba01eef4198c,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,20,$,false,"\hat{\theta}",1068019f768f061d,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,21,$$,true,"\delta = (t_4 - t_1) - (t_3 - t_2), \qquad \hat{\theta} = \frac{(t_2 - t_1) + (t_3 - t_4)}{2}",0a0151f81dd1fa3c,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,22,$,false,"\delta_{\text{up}} \neq \delta_{\text{down}}",bf1600ca00bb7a04,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,23,$,false,"\Delta\theta = \frac{\delta_{\text{up}} - \delta_{\text{down}}}{2}",b62adc444fb1178e,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,24,$,false,"1\text{--}20\,\text{ms}",b3b0f36abeb068c6,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,25,$,false,"<1\,\mu\text{s}",459b58cc6d8fc769,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,26,$,false,"10\,\text{kHz}",30a65a6db82b7b6a,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,27,$,false,"5\,\text{ms}",bc169feaa2fcf403,ok,katex_and_mathml_ok,katex_ok,true
+industrial-timeseries-acquisition-time-sync,28,$,false,"50",1a6562590ef19d10,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,1,$,false,"10\,\text{kHz}",30a65a6db82b7b6a,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,2,$,false,"1\,\text{kHz}",abee3f7ffad2141d,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,3,$,false,"20\,\text{Hz}",0c457e529cdcc322,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,4,$,false,"1\,\text{Hz}",2003831dbbbae866,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,5,$,false,"M",08f271887ce94707,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,6,$,false,"x[n]",d53662e3f33b2274,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,7,$,false,"f_s",47567af3d7dd306d,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,8,$,false,"M",08f271887ce94707,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,9,$,false,"f_s' = f_s / M",7de1f6fcec791348,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,10,$,false,"y[m] = x[mM]",e2ad0ed9b9dd7b34,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,11,$$,true,"Y(e^{j\omega}) = \frac{1}{M}\sum_{k=0}^{M-1} X\!\left(e^{j(\omega - 2\pi k)/M}\right)",7ecd4d1f33c7de03,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,12,$,false,"|f| > f_s / (2M)",85bccadc99e89617,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,13,$,false,"\omega_c \le \pi / M",093e3eed7f588721,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,14,$,false,"0.8 \cdot \pi/M",2d8fb41f7768a47e,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,15,$,false,"h[n]",17bc59b1f541a997,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,16,$,false,"x[n]",d53662e3f33b2274,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,17,$,false,"M",08f271887ce94707,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,18,$,false,"1/M",57bc0eb6e9304d60,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,19,$,false,"10\,\text{kHz} \to 10\,\text{Hz}",2568bdd431484d55,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,20,$,false,"M=1000",59279434e0067db1,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,21,$,false,"10 \times 10 \times 10",b6f7b7de465761c2,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,22,$,false,"\ge 60\text{--}80\,\text{dB}",d084966d6b288054,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,23,$,false,"L",72dfcfb0c470ac25,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,24,$,false,"L f_s",cb986f19299a4308,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,25,$,false,"L-1",3f4d74109fa7ca3d,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,26,$,false,"L",72dfcfb0c470ac25,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,27,$,false,"\pi/L",4c7e6c1119f39f3c,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,28,$,false,"L/M",08df799234861cd7,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,29,$,false,"48\,\text{kHz} \leftrightarrow 44.1\,\text{kHz}",77dc2a0a61fcdbea,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,30,$,false,"25\,\text{Hz} \to 10\,\text{Hz}",36aacade86c751f1,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,31,$,false,"L",72dfcfb0c470ac25,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,32,$,false,"\min(\pi/L, \pi/M)",1e7026d0587f1a12,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,33,$,false,"M",08f271887ce94707,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,34,$,false,"\{t_k = k\Delta t\}",258237b5ed68eb0b,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,35,$,false,"t_k",830c9c56b4f2bf21,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,36,$,false,"t \le t_k",76e2a7aae8399765,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,37,$,false,"\Delta t_{\max}",5ff26ee6e0470aec,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,38,$,false,"30\,\text{s}",9a35165f4b292ed5,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,39,$,false,"1\,\text{Hz}",2003831dbbbae866,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,40,$,false,"1\text{--}5\,\text{kHz}",0175fda3e1071add,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,41,$,false,"1\,\text{Hz}",2003831dbbbae866,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,42,$,false,"N",8ce86a6ae65d3692,ok,katex_and_mathml_ok,katex_ok,true
+multirate-signal-alignment-resampling,43,$,false,"N / (2 f_s)",8b4e03e020f2fc04,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,1,$,false,"50/60\,\text{Hz}",31592fbcd4615475,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,2,$,false,"1\%",2b6b8c86778a5dca,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,3,$,false,"3\sigma",6995ff05063f1ce0,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,4,$,false,"1",6b86b273ff34fce1,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,5,$,false,"[-20, 150]\,^\circ\text{C}",157528ae3c06cacf,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,6,$,false,"[0, 25]\,\text{bar}",b44705a49b7d66ab,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,7,$,false,"\mu",492247e1bab15272,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,8,$,false,"\sigma",9c3245dfb4ac54c1,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,9,$,false,"0\%",a031e1c3993bc591,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,10,$,false,"\mu",492247e1bab15272,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,11,$,false,"\sigma",9c3245dfb4ac54c1,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,12,$,false,"50\%",552230819632e772,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,13,$$,true,"m_k = \operatorname{median}\!\left(x_{k-W}, \dots, x_{k+W}\right), \qquad \text{MAD}_k = \operatorname{median}_{j \in [k-W, k+W]} \left|x_j - m_k\right|",8c6dc30f3ff6d3ce,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,14,$,false,"\hat{\sigma}_k = 1.4826 \cdot \text{MAD}_k",a742a6e45695e360,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,15,$$,true,"\left|x_k - m_k\right| > n_\sigma \cdot \hat{\sigma}_k \quad (n_\sigma \in [3.0, 4.5])",c3d634156e05bb0b,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,16,$,false,"m_k",e9577d4e4232e0c8,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,17,$,false,"[k-W, k+W]",14ebff2f0def09af,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,18,$,false,"[k-2W, k]",2e67dd122eb02be9,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,19,$,false,"\text{MAD}_k = 0",f59b485276efe0f9,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,20,$,false,"\sigma_{\min}",22301d4bf1c931e5,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,21,$,false,"0.1\%",1dbf842eafd422b3,ok,katex_and_mathml_ok,katex_ok,true
+industrial-signal-preprocessing-filtering-outliers,22,$,false,"10\%",4075fa87d10cc77b,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,1,$,false,"N",8ce86a6ae65d3692,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,2,$,false,"f_s",47567af3d7dd306d,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,3,$,false,"x[n]",d53662e3f33b2274,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,4,$,false,"w[n]",afe8c467f39d0f41,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,5,$$,true,"X[k] = \sum_{n=0}^{N-1} x[n]\,w[n]\,e^{-j 2\pi k n / N}, \qquad \Delta f = \frac{f_s}{N}",04efc575fcb3c3dc,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,6,$,false,"W(\omega)",1a1616a22e2e17ec,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,7,$,false,"f_0",a75dbfeaae9c1c65,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,8,$,false,"k \Delta f",9abf3744d06352f3,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,9,$,false,"-13\,\text{dB}",a58c320dc5edad8f,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,10,$,false,"2",d4735e3a265e16ee,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,11,$,false,"-13\,\text{dB}",a58c320dc5edad8f,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,12,$,false,"4",4b227777d4dd1fc6,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,13,$,false,"-31.5\,\text{dB}",a738295f468fd70b,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,14,$,false,"8",2c624232cdd22177,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,15,$,false,"-92\,\text{dB}",ce501fb93871a7a5,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,16,$,false,"9+",db15098d6cfee572,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,17,$,false,"-93\,\text{dB}",b0f0dd7336df5352,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,18,$,false,"<0.01\,\text{dB}",a23587e796b0cb79,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,19,$,false,"CG = \frac{1}{N}\sum w[n]",0afa3da88ccb39f7,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,20,$,false,"ENBW = N \frac{\sum w[n]^2}{(\sum w[n])^2}",22171ac5fd4d5e10,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,21,$$,true,"X(m, k) = \sum_{n=0}^{N_w - 1} x[mH + n]\,w[n]\,e^{-j 2\pi k n / N_w}",03611c314ccb858e,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,22,$,false,"N_w",a794867609ad50e5,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,23,$,false,"H",44bd7ae60f478fae,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,24,$,false,"50\%\text{--}75\%",24844ad8878c2422,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,25,$,false,"H = N_w/2",85cb56ae596fac58,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,26,$,false,"N_w/4",8e23f75b518bf1b2,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,27,$$,true,"\sigma_t \cdot \sigma_f \ge \frac{1}{4\pi}",9fb11f6af824fa6f,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,28,$,false,"N_w",a794867609ad50e5,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,29,$,false,"\Delta f = f_s / N_w",0e44831a4c8327aa,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,30,$,false,"N_w",a794867609ad50e5,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,31,$,false,"W_x(a, b)",eb025fddfa817049,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,32,$$,true,"\hat{\omega}(a, b) = \frac{1}{2\pi j \, W_x(a, b)} \frac{\partial W_x(a, b)}{\partial b} \quad (W_x(a, b) \neq 0)",61e40e63d05eef6a,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,33,$,false,"\hat{\omega}",9a5b8dcc3ae5114c,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,34,$,false,"N=256",fbd6327699c636a4,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,35,$,false,"4096",8b926d75599a618e,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,36,$,false,"f_s / N",e10da5d97c570936,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,37,$,false,"T = N / f_s",e99d464ed4f88f8b,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,38,$,false,"20\,\text{bar}",5243c142ba4b38b1,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,39,$,false,"0.2\,\text{bar}",5f66ae222b19388c,ok,katex_and_mathml_ok,katex_ok,true
+fft-stft-time-frequency-analysis,40,$,false,"\text{SNR} < 0\,\text{dB}",3cb112cbb18fd8d4,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,1,$,false,"q[k]",6ed3cfbd9ffddedf,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,2,$,false,"\dot{q}",70c12d866893391c,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,3,$,false,"\ddot{q}",eb71e0a0a7585c03,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,4,$,false,"\dddot{q}",580c5dd82d498b2d,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,5,$,false,"y[k] = q(k\Delta t) + \varepsilon[k]",ae6b2261bfae9937,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,6,$,false,"\varepsilon[k] \sim \mathcal{N}(0, \sigma_q^2)",2229a9fccd1f14af,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,7,$$,true,"\operatorname{Var}\!\left(\frac{y[k] - y[k-1]}{\Delta t}\right) = \frac{2\sigma_q^2}{\Delta t^2}, \qquad \operatorname{Var}\!\left(\frac{y[k+1] - 2y[k] + y[k-1]}{\Delta t^2}\right) = \frac{6\sigma_q^2}{\Delta t^4}",6eda011a3587c1fa,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,8,$,false,"\Delta t = 1\,\text{ms}",8b8e46d07dc4b698,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,9,$,false,"f_s = 1\,\text{kHz}",59b52e04be5a043d,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,10,$,false,"\sigma_q = 10^{-4}\,\text{rad}",cc6e3d17cce33d7f,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,11,$,false,"\sqrt{6} \times 10^{-4} / 10^{-6} \approx 245\,\text{rad/s}^2",8ab19afd426bccf9,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,12,$,false,"\Delta t",b4830d78e4de0a97,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,13,$,false,"2M+1",81226106f88806e8,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,14,$,false,"p",148de9c5a7a44d19,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,15,$,false,"P(u) = \sum_{j=0}^{p} c_j u^j",bb5aa27ca09f8863,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,16,$,false,"u \in [-M, M]",2c4c836b39c8e172,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,17,$,false,"r",454349e422f05297,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,18,$,false,"r! \cdot c_r / \Delta t^r",8f275dffacaf7b0a,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,19,$,false,"M\Delta t",b5bfec76949e5c41,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,20,$,false,"\mathbf{x}_k = [q_k, \dot{q}_k, \ddot{q}_k]^T",422d2e853e7391f2,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,21,$$,true,"\mathbf{x}_{k+1} = \begin{bmatrix} 1 & \Delta t & \frac{1}{2}\Delta t^2 \\ 0 & 1 & \Delta t \\ 0 & 0 & 1 \end{bmatrix}\mathbf{x}_k + \mathbf{w}_k, \qquad y_k = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}\mathbf{x}_k + v_k",b46a786668863e55,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,22,$,false,"q_a",55d4600438de195a,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,23,$,false,"R = \sigma_q^2",3b90f9ec1c1338ee,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,24,$,false,"a[n]",0fbc563151654f9a,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,25,$,false,"a_{\text{rms}} = \sqrt{\frac{1}{N}\sum_{n=1}^{N} a[n]^2}",14bb7817590335d0,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,26,$,false,"CF = \frac{\max |a[n]|}{a_{\text{rms}}}",c94d57e44df4f6f7,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,27,$,false,"K = \frac{\frac{1}{N}\sum (a[n]-\bar{a})^4}{\left(\frac{1}{N}\sum (a[n]-\bar{a})^2\right)^2}",547dc464ffc8a33e,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,28,$,false,"3",4e07408562bedb8b,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,29,$,false,"K",86be9a55762d316a,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,30,$,false,"1\times\text{--}3\times f_r",d4bc539997fe0ef0,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,31,$,false,"8\text{--}15",ff838e74e1a61790,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,32,$,false,"3\text{--}4",5e6b7431b5e1688f,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,33,$,false,"-3\,\text{dB}",7140262a727df181,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,34,$,false,"Q/R",475a4b2397cbbbc7,ok,katex_and_mathml_ok,katex_ok,true
+motion-trajectory-differentiation-vibration-features,35,$,false,"Q",4ae81572f06e1b88,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,1,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,2,$,false,"20\%\text{--}50\%",a747eadfa3904d6e,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,3,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,4,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,5,$,false,"x_k",1581d72466c85316,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,6,$,false,"\lambda_1, \lambda_2, \lambda_3 \in (0, 1)",40ba307e0660874f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,7,$,false,"x_{f,k} = \lambda_1 x_k + (1 - \lambda_1) x_{f,k-1}",22960ce7e6216c86,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,8,$,false,"v_{f,k}^2 = \lambda_2 (x_k - x_{f,k-1})^2 + (1 - \lambda_2) v_{f,k-1}^2",edd770fdce509108,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,9,$,false,"\delta_{f,k}^2 = \lambda_3 (x_k - x_{k-1})^2 + (1 - \lambda_3) \delta_{f,k-1}^2",69b9545231e203d0,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,10,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,11,$$,true,"R_k = \frac{(2 - \lambda_1)\, v_{f,k}^2}{\delta_{f,k}^2}",9a0e82c5b4dafa25,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,12,$,false,"\sigma^2",914fbbb84366f58b,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,13,$,false,"R_k",a64e897db39c6a7f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,14,$,false,"1.0",d0ff5974b6aa52cf,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,15,$,false,"(x_k - x_{f,k-1})^2",efd1ea6b1bf68b5d,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,16,$,false,"(x_k - x_{k-1})^2",49963eeaa23b9b0e,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,17,$,false,"R_k",a64e897db39c6a7f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,18,$,false,"1",6b86b273ff34fce1,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,19,$,false,"R_k > R_{\text{crit}} \approx 2.0\text{--}3.0",921af6b55de7988a,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,20,$,false,"O(1)",4a137b861e8d266f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,21,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,22,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,23,$,false,"(x_k - x_{k-1})^2",49963eeaa23b9b0e,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,24,$,false,"R_k",a64e897db39c6a7f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,25,$,false,"1",6b86b273ff34fce1,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,26,$,false,"R",8c2574892063f995,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,27,$,false,"d",18ac3e7343f01689,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,28,$,false,"(x_k - x_{k-d})^2",074ecbce303a6413,ok,katex_and_mathml_ok,katex_ok,true
+industrial-steady-state-detection-regime-segmentation,29,$,false,"10\text{--}30\,\text{s}",90f81e9be426a603,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,1,$,false,"T",e632b7095b0bf32c,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,2,$,false,"y_{1:T}",fa204488e78c73fc,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,3,$,false,"\tau = (\tau_1, \dots, \tau_m)",27238a635edcffb4,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,4,$$,true,"\min_{m,\; \tau_{1:m}} \sum_{i=1}^{m+1} \mathcal{C}\!\left(y_{(\tau_{i-1}+1):\tau_i}\right) + \beta\, m",8b95a0bfbf4dca38,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,5,$,false,"\mathcal{C}(\cdot)",8bd8e7a0f5be65ca,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,6,$,false,"\mathcal{C} = \sum (y_t - \bar{y})^2",d9f714410fddb115,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,7,$,false,"\beta > 0",6d49baa31f16b806,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,8,$,false,"\beta = p \ln T",15ac36da7473e950,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,9,$,false,"O(T^2)",9dcd4a7bdd6a1ddf,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,10,$,false,"K",86be9a55762d316a,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,11,$,false,"t < s < T",c639062bbae6e04a,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,12,$,false,"\mathcal{C}(y_{(t+1):s}) + \mathcal{C}(y_{(s+1):T}) + K \le \mathcal{C}(y_{(t+1):T})",2f1c9256b3b170e8,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,13,$,false,"s",043a718774c572bd,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,14,$$,true,"F(t) + \mathcal{C}(y_{(t+1):s}) + K \ge F(s)",23baea65f943105d,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,15,$,false,"t",e3b98a4da31a127d,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,16,$,false,"O(T)",7088196ac8eeb47f,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,17,$,false,"r_t \in \{0, 1, \dots, t\}",61c1d8337ea2e5e6,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,18,$,false,"x_t",1029cb8ad51ed272,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,19,$,false,"P(r_t, x_{1:t})",c76c1713aefeb565,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,20,$,false,"r_t = r_{t-1} + 1",f923ee4bb6cfef51,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,21,$$,true,"P(r_t = r_{t-1}+1, x_{1:t}) = P(r_{t-1}, x_{1:t-1})\,\pi_t^{(r)}\,(1 - H(r_{t-1}))",4faf403f5c56930c,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,22,$,false,"r_t = 0",ac5c54ae6fbf644f,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,23,$$,true,"P(r_t = 0, x_{1:t}) = \sum_{r_{t-1}} P(r_{t-1}, x_{1:t-1})\,\pi_t^{(r)}\,H(r_{t-1})",c3bfb815939ecca1,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,24,$,false,"\pi_t^{(r)} = P(x_t \mid r_{t-1}, x_t^{(r)})",ab6942345dc00294,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,25,$,false,"t",e3b98a4da31a127d,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,26,$,false,"H(\tau)",e51412f12536c453,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,27,$,false,"H(\tau) = 1/\lambda_{\text{run}}",169f797914bae747,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,28,$,false,"P(r_t \le k_{\text{short}} \mid x_{1:t})",c1d73b9ad8933ef6,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,29,$,false,"\lambda",583cf6290785d72c,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,30,$,false,"\beta",f3f3804480e8551a,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,31,$,false,"T",e632b7095b0bf32c,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,32,$,false,"\beta = 2\ln T",8feb3b573972b621,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,33,$,false,"\beta",f3f3804480e8551a,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,34,$,false,"10^{-6}",01c970e4aa1af28e,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,35,$,false,"K",86be9a55762d316a,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,36,$,false,"R_{\max}",c47e6ee4ce184fda,ok,katex_and_mathml_ok,katex_ok,true
+changepoint-detection-process-drift-analysis,37,$,false,"O(1)",4a137b861e8d266f,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,1,$,false,"x_t",1029cb8ad51ed272,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,2,$,false,"y_t",1ecb58e66eedd43b,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,3,$,false,"k",8254c329a92850f6,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,4,$$,true,"\hat{\rho}_{xy}(k) = \frac{\sum_{t} (x_t - \bar{x})(y_{t+k} - \bar{y})}{\sqrt{\sum_t (x_t - \bar{x})^2 \sum_t (y_t - \bar{y})^2}}",623cbf42cbc384b9,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,5,$,false,"x_t",1029cb8ad51ed272,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,6,$,false,"y_t",1ecb58e66eedd43b,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,7,$,false,"0.7\text{--}0.9",aa066a499435c8ad,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,8,$,false,"x_t",1029cb8ad51ed272,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,9,$,false,"\phi(B) x_t = a_t",b78eabb2696937e3,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,10,$,false,"a_t",b2e272b5b4c3d27e,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,11,$,false,"\phi(B)",e1c731dfd09e8ecf,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,12,$,false,"y_t",1ecb58e66eedd43b,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,13,$,false,"b_t = \phi(B) y_t",d1f2b03befcdbc72,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,14,$,false,"(a_t, b_t)",2c68d56836c50ce9,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,15,$,false,"\hat{\rho}_{ab}(k)",a84f58940640ca48,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,16,$,false,"\mathcal{N}(0, 1/N)",856d0c3de0a92076,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,17,$,false,"k^*",9b23f26161473774,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,18,$,false,"x",2d711642b726b044,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,19,$,false,"y",a1fce4363854ff88,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,20,$$,true,"y_t = \sum_{l=1}^{p} a_l y_{t-l} + \varepsilon_{1,t} \quad \text{vs.} \quad y_t = \sum_{l=1}^{p} a_l' y_{t-l} + \sum_{l=1}^{p} b_l x_{t-l} + \varepsilon_{2,t}",5b623d7e88facb2b,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,21,$,false,"F",f67ab10ad4e4c531,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,22,$,false,"G_{x \to y} = \ln\frac{\operatorname{Var}(\varepsilon_1)}{\operatorname{Var}(\varepsilon_2)}",ec90c73b18d87093,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,23,$,false,"0",5feceb66ffc86f38,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,24,$,false,"x",2d711642b726b044,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,25,$,false,"y",a1fce4363854ff88,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,26,$,false,"\mathbf{X}(l) = [\mathbf{x}_t, \mathbf{x}_{t-1}, \dots, \mathbf{x}_{t-l}]",c43c94f206bf98ab,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,27,$$,true,"T_{X \to Y} = \sum p\!\left(y_{t+1}, \mathbf{y}_t^{(k)}, \mathbf{x}_t^{(l)}\right) \log_2 \frac{p\!\left(y_{t+1} \mid \mathbf{y}_t^{(k)}, \mathbf{x}_t^{(l)}\right)}{p\!\left(y_{t+1} \mid \mathbf{y}_t^{(k)}\right)}",abf962aa07d0efa4,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,28,$,false,"Y",18f5384d58bcb1bb,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,29,$,false,"\mathbf{y}_t^{(k)}",ea19713af1826aa5,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,30,$,false,"X",4b68ab3847feda7d,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,31,$,false,"\mathbf{x}_t^{(l)}",5b197abe80bb57fc,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,32,$,false,"y_{t+1}",a04e3a6df8caddfb,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,33,$,false,"t_{X \to Y} = T_{X \to Y} - T_{Y \to X}",599494deb7a86e6d,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,34,$,false,"1\,\text{s}",109ab3ea9c8f34d8,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,35,$,false,"25\,\text{s}",2f9e9b71505abb1a,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,36,$,false,"N \ge 1000\text{--}3000",6fbf9495b846ce9a,ok,katex_and_mathml_ok,katex_ok,true
+multivariate-timeseries-correlation-lag-analysis,37,$,false,"k",8254c329a92850f6,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,1,$,false,"\mathbf{X}^T\mathbf{X}",c9868780549d5d7f,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,2,$$,true,"\mathbf{X} = \mathbf{T}\mathbf{P}^T + \mathbf{E}, \qquad \mathbf{y} = \mathbf{T}\mathbf{q} + \mathbf{f}",b83266f7889501f2,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,3,$,false,"\mathbf{t}_h = \mathbf{X}_{h-1}\mathbf{w}_h",640ab0c7045c1596,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,4,$,false,"\operatorname{Cov}(\mathbf{t}_h, \mathbf{y})",2d64f1976002f4df,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,5,$,false,"A \ll p",eba20bf1398e3a31,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,6,$,false,"T^2",c0614079049a7773,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,7,$,false,"SPE_X",7678d067b5f1f536,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,8,$,false,"N",8ce86a6ae65d3692,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,9,$,false,"\lambda \in (0.95, 0.999)",7c0b204b4295de84,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,10,$,false,"\hat{y}_k",b6dfd59a8561073b,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,11,$,false,"\sigma^2(\mathbf{x}_k)",b971155e686ed8ff,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,12,$,false,"\mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k) + \mathbf{w}_k",1ea6fe554521030d,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,13,$,false,"\mathbf{y}_k = h(\mathbf{x}_k, \mathbf{u}_k) + \mathbf{v}_k",737f60d926e08152,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,14,$,false,"R_f",a94836df7b97d193,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,15,$,false,"\hat{\mathbf{x}}",fca700924ffa1f8c,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,16,$,false,"\mathbf{P}",b694173cd7583465,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,17,$,false,"2L+1",b6e8f9d13f2b4827,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,18,$,false,"\mathcal{X}_i",452957d330afbd79,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,19,$,false,"f(\cdot)",6e10d8d6e01c6d88,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,20,$,false,"\partial f / \partial \mathbf{x}",bba6a8a26db94e18,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,21,$,false,"\boldsymbol{\nu}_k = \mathbf{y}_k - \hat{\mathbf{y}}_{k|k-1}",c43fcd4afdf43ca5,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,22,$,false,"\mathbf{S}_k",9023eb3f0178e7f5,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,23,$,false,"\Delta P = R_f \cdot \mu \cdot Q",186752a7c2d36c43,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,24,$,false,"R_f",a94836df7b97d193,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,25,$,false,"\mu",492247e1bab15272,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,26,$,false,"\lambda < 1",57620c5a97bf9147,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,27,$,false,"P_k",d4737801d4999590,ok,katex_and_mathml_ok,katex_ok,true
+industrial-soft-sensing-state-estimation,28,$,false,"95\%",ec8e07ba9e2fac1d,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,1,$,false,"\hat{y}_{t+h}",d6c21c218e5d4d9d,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,2,$,false,"\pm 0.5\,^\circ\text{C}",5f5e3eb7a25529ee,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,3,$,false,"\pm 8\,^\circ\text{C}",b261c49e742ed6c8,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,4,$$,true,"y_t = w(\mathbf{x}_{t-1}) + r(\mathbf{x}_{t-1})\varepsilon_t, \qquad \mathbf{x}_t = f(\mathbf{x}_{t-1}) + g(\mathbf{x}_{t-1})\varepsilon_t, \qquad \varepsilon_t \sim \mathcal{N}(0, \sigma^2)",10b71e512e41793a,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,5,$,false,"h",aaa9402664f1a41f,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,6,$,false,"\mu_t",6007c7752624667b,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,7,$,false,"\sigma_t",4d66cf40a5afaf2c,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,8,$,false,"90\%",071d4531b1c7ccad,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,9,$,false,"72\%",720380365ed8528e,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,10,$,false,"[\hat{q}_{\alpha/2}(\mathbf{x}),\, \hat{q}_{1-\alpha/2}(\mathbf{x})]",7e5bb5bbeece7c9f,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,11,$$,true,"E_i = \max\!\left(\hat{q}_{\alpha/2}(\mathbf{x}_i) - y_i,\;\; y_i - \hat{q}_{1-\alpha/2}(\mathbf{x}_i)\right)",994f0ed2a3de6877,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,12,$,false,"(1-\alpha)(1 + 1/n_{\text{cal}})",b6257c5a9c5b630a,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,13,$,false,"Q_{1-\alpha}(E)",f4e1b4c3a652b3f4,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,14,$$,true,"C(\mathbf{x}_{\text{new}}) = \left[\hat{q}_{\alpha/2}(\mathbf{x}_{\text{new}}) - Q_{1-\alpha}(E),\;\; \hat{q}_{1-\alpha/2}(\mathbf{x}_{\text{new}}) + Q_{1-\alpha}(E)\right]",acc770c5d9fe48a2,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,15,$,false,"(1-\alpha)",4add4ce4596ec858,ok,katex_and_mathml_ok,katex_ok,true
+timeseries-forecasting-predictive-uncertainty,16,$,false,"1-\alpha",b8eecd85e9f88350,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,1,$,false,"D = (t_n - t_{n-1}) - (t_{n-1} - t_{n-2})",63d7450fa212a325,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,2,$,false,"0",5feceb66ffc86f38,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,3,$,false,"v_n \oplus v_{n-1}",f3b09661a39a62df,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,4,$,false,"W(t) = \max(\text{event\_ts}) - \Delta_{\text{out-of-order}}",471f3212a8ffee94,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,5,$,false,"5\text{--}15\,\text{s}",54f2f7cfd2442920,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,6,$,false,"1\text{--}50\,\text{ms}",ee9a92db0ac0603b,ok,katex_and_mathml_ok,katex_ok,true
+industrial-tsdb-realtime-streaming-architecture,7,$,false,"0.2\text{--}5\,\text{s}",51fb2039a7b06f05,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,1,$,false,"f_{\text{base}} = 10\, \text{Hz}",e8929a3472a56340,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,2,$,false,"600\, \text{s}",73c4e429bb6d5397,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,3,$,false,"1\, \text{Hz}",ce42fa6b8b010198,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,4,$,false,"\omega",11baa595827a4e0f,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,5,$,false,"\tau",55d1823545b5b4c3,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,6,$,false,"\nu",84eb2b123d1102b8,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,7,$,false,"\text{mm}^2/\text{s}",c4d6219d346138ad,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,8,$,false,"40\, ^\circ\text{C}",5c65ff7d8223aaf0,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,9,$,false,"\nu_{40} = 68.0\, \text{mm}^2/\text{s}",de306e4c08630e1d,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,10,$,false,"\rho",dabec2cdc19c3167,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,11,$,false,"\text{g/cm}^3",8ced3b2913e87ab2,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,12,$,false,"\rho(T_{\text{oil}}) = 0.875 - 0.00065\, (T_{\text{oil}} - 40)",40b961978c11a97f,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,13,$,false,"[0.80, 0.95]\, \text{g/cm}^3",68186ff99396fa12,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,14,$,false,"\mu",492247e1bab15272,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,15,$,false,"\text{mPa}\cdot \text{s}",72aa2eb63069bea3,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,16,$,false,"\mu(T_{\text{oil}}) = \rho(T_{\text{oil}}) \cdot \nu(T_{\text{oil}})",85651f54f73e6b67,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,17,$,false,"1\, \text{g/cm}^3 \times 1\, \text{mm}^2/\text{s} = 1\, \text{mPa}\cdot \text{s}",2d60c0bbe464758a,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,18,$,false,"40\, ^\circ\text{C}",5c65ff7d8223aaf0,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,19,$,false,"\mu_{40} = 59.50\, \text{mPa}\cdot \text{s}",d188eba046649b35,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,20,$$,true,"\nu(T_{\text{oil}}) = \gamma \cdot 68.0 \cdot \exp\! \left (-0.036\, (T_{\text{oil}} - 40)\right ), \qquad \mu(T_{\text{oil}}) = \rho(T_{\text{oil}})\, \nu(T_{\text{oil}})",0a88d0f39057a71d,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,21,$,false,"Q",4ae81572f06e1b88,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,22,$,false,"\Delta P = R_f(t)\, \mu(T_{\text{oil}})\, Q",7ca0a84418b2b669,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,23,$,false,"\mu_{40}=59.50\, \text{mPa}\cdot \text{s}",04cb9fd4ca01cb7c,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,24,$,false,"R_0 = 0.00166",8ccc87b20f2b1ace,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,25,$,false,"P_{\text{post}}",fc9c5054f6954ef3,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,26,$,false,"P_{\text{pump}} = \min(8.5, \, P_{\text{post}} + \Delta P)",7a2ede4561aab250,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,27,$$,true,"\dot{T}_b = k_f \omega \tau + k_v \mu \omega^2 - h(Q)\, (T_b - T_{\text{oil}}) - h_a\, (T_b - T_{\text{amb}})",792ba06acb611c8f,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,28,$,false,"\hat{\mu}(T_{\text{oil}}) = \rho(T_{\text{oil}})\hat{\nu}(T_{\text{oil}})",a05efcca169ac25e,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,29,$,false,"8\%",28d6d2a47fca9996,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,30,$,false,"99.5\%",771d70b6d823eb4f,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,31,$,false,"6\%",93f432a7d292ab6d,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,32,$,false,"\Delta P > 2.15\, \text{bar}",6923d9f7b613dcb3,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,33,$,false,"T_b > 68\, ^\circ\text{C}",d5b1e4c6d8ad225d,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,34,$,false,"Q < 9.5\, \text{L/min}",72b65ff5ea66b5cf,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,35,$,false,"P_{\text{post}} < 1.2\, \text{bar}",b4b9d10ffa55e8c5,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,36,$,false,"\lambda = 0.08",b6f32a8a09a391cd,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,37,$,false,"\hat{\Delta P}",0744218508b9500f,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,38,$,false,"\hat{Q}",7400aab8500b40da,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,39,$,false,"\hat{T}_b",1ee9f65442865a2b,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,40,$,false,"R_{\text{eff}} = \Delta P / (\hat{\mu}(T_{\text{oil}})Q)",468c19230b21059c,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,41,$,false,"+10\%",f92b3a78f3537d2a,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,42,$,false,"-8\%",02081f9a3fe1622a,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,43,$,false,"+4\, ^\circ\text{C}",f103c758233e61fb,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,44,$,false,"-8\%",02081f9a3fe1622a,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,45,$,false,"t=230\, \text{s}",c1ce3217d236a0f3,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,46,$,false,"+8\%",bc4375173271c2b6,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,47,$,false,"-6\%",331d64fafb61cacd,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,48,$,false,"+3\, ^\circ\text{C}",de4ca3917e2b7a2c,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,49,$,false,"-6\%",331d64fafb61cacd,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,50,$,false,"t=240\, \text{s}",bf674b7a01477610,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,51,$,false,"\tau=4.0",345c2509865240e4,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,52,$,false,"\alpha=1-\exp(-\Delta t/\tau)",1f9750cbeba3f560,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,53,$,false,"-18\%",3ae8289e2f5d0465,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,54,$,false,"+22\%",55f6632700390db6,ok,katex_and_mathml_ok,katex_ok,true
+stamping-press-lubrication-multivariate-diagnosis-case,55,$,false,"1.22 \times 0.82 \approx 1.0004",0e27bcf3b993ee5e,ok,katex_and_mathml_ok,katex_ok,true

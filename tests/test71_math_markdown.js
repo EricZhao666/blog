@@ -239,5 +239,308 @@ function renderPipeline(md, prerenderMathML) {
     JSON.stringify({ affectedPosts, totalFormulas, staticErrors, staticEmInMath, staticStyleInMath, nonMathMisrender, notesMisrender, urdfMisrender }));
 }
 
+// Math-Q1-R1：缩进代码块/围栏/行内代码/列表/引用块与相邻正文专项（M01-M12）
+{
+  function domFromHtml(html) {
+    return new JSDOM('<body>' + html + '</body>').window.document;
+  }
+  function preCodeTexts(doc) {
+    return Array.from(doc.querySelectorAll('pre code')).map(el => el.textContent);
+  }
+  function mathInCodeCount(doc) {
+    return doc.querySelectorAll(
+      'pre [data-math-tex], pre math, pre .katex, code [data-math-tex], code math, code .katex'
+    ).length;
+  }
+  function referencePreCodeTexts(md) {
+    const raw = markedInst.parse(escapeWikiLinkPipesInTables(md));
+    const clean = purify.sanitize(raw, SANITIZE_CONFIG);
+    return preCodeTexts(domFromHtml(clean));
+  }
+  function tokensEqual(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+  function renderPair(md) {
+    const s = renderPipeline(md, true);
+    const a = renderPipeline(md, false);
+    const sDoc = domFromHtml(s.html);
+    const aDoc = domFromHtml(a.html);
+    return {
+      s, a, sDoc, aDoc,
+      sPre: preCodeTexts(sDoc),
+      aPre: preCodeTexts(aDoc),
+      refPre: referencePreCodeTexts(md),
+      sInCode: mathInCodeCount(sDoc),
+      aInCode: mathInCodeCount(aDoc),
+      sMath: sDoc.querySelectorAll('[data-math-tex]').length,
+      aMath: aDoc.querySelectorAll('[data-math-tex]').length,
+      sMathml: Array.from(sDoc.querySelectorAll('[data-math-tex]')).filter(el => !!el.querySelector('math')).length,
+      allMathRendered: Array.from(sDoc.querySelectorAll('[data-math-tex]')).every(el =>
+        el.getAttribute('data-math-error') !== '1' && !!el.querySelector('math') && !el.querySelector('em') && !el.hasAttribute('style'))
+    };
+  }
+  function samePre(x, y) {
+    return JSON.stringify(x) === JSON.stringify(y);
+  }
+
+  // M01: 四空格缩进 $$...$$
+  {
+    const md = 'Example:\n\n    $$E=mc^2$$\n\nActual $y=2$.\n';
+    const r = renderPair(md);
+    check('M01 四空格缩进 $$...$$ 完整保留在 pre/code 且仅正文 $y=2$ 渲染',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 'y=2' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 1 && samePre(r.sPre, r.refPre) &&
+      r.sPre[0] === '$$E=mc^2$$\n' && samePre(r.aPre, r.refPre) &&
+      r.sInCode === 0 && r.aInCode === 0 &&
+      r.sMath === 1 && r.aMath === 1 && r.sMathml === 1 && r.allMathRendered,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre, sInCode: r.sInCode, aInCode: r.aInCode }));
+  }
+
+  // M02: 四空格缩进 \[...\]
+  {
+    const md = 'Example:\n\n    \\[E=mc^2\\]\n\nActual $y=2$.\n';
+    const r = renderPair(md);
+    check('M02 四空格缩进 \\[...\\] 完整保留在 pre/code 且正文公式正常渲染',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 'y=2' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 1 && samePre(r.sPre, r.refPre) &&
+      r.sPre[0] === '\\[E=mc^2\\]\n' && samePre(r.aPre, r.refPre) &&
+      r.sInCode === 0 && r.aInCode === 0 &&
+      r.sMath === 1 && r.aMath === 1 && r.sMathml === 1 && r.allMathRendered,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre, sInCode: r.sInCode }));
+  }
+
+  // M03: Tab 缩进代码块
+  {
+    const md = 'Example:\n\n\t$$E=mc^2$$\n\nActual $t=1$.\n';
+    const r = renderPair(md);
+    check('M03 Tab 缩进代码块中的 $$...$$ 保留 TeX 原文且无数学节点',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 't=1' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 1 && samePre(r.sPre, r.refPre) &&
+      r.sPre[0].includes('$$E=mc^2$$') &&
+      r.sInCode === 0 && r.aInCode === 0 && r.sMath === 1 && r.aMath === 1,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M04: 缩进代码块中的 $...$ 与 \(...\)
+  {
+    const md = 'Code:\n\n    inline $a+b$ and \\(c=d\\)\n\nNext $x$.\n';
+    const r = renderPair(md);
+    check('M04 缩进代码块中的 $...$ 与 \\(...\\) 不被识别且正文公式保留',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 'x' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 1 && samePre(r.sPre, r.refPre) &&
+      r.sPre[0].includes('$a+b$') && r.sPre[0].includes('\\(c=d\\)') &&
+      r.sInCode === 0 && r.aInCode === 0 && r.sMath === 1 && r.aMath === 1,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M05: 多行缩进代码块、空行与连续代码行
+  {
+    const md = [
+      'Intro:',
+      '',
+      '    $$a=1$$',
+      '    $b=2$',
+      '',
+      '    \\[c=3\\]',
+      '    \\(d=4\\)',
+      '',
+      'After $z=5$.'
+    ].join('\n');
+    const r = renderPair(md);
+    check('M05 多行缩进代码块（空行/连续代码行）完整保留且仅正文 $z=5$ 渲染',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 'z=5' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === r.refPre.length && r.sPre.length >= 1 &&
+      samePre(r.sPre, r.refPre) && samePre(r.aPre, r.refPre) &&
+      r.sInCode === 0 && r.aInCode === 0 && r.sMath === 1 && r.aMath === 1,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M06: 反引号及波浪号围栏代码块
+  {
+    const md = [
+      '```latex',
+      '$$backtick$$',
+      '\\[backtick2\\]',
+      '```',
+      '',
+      '~~~',
+      '$tilde$',
+      '\\(tilde2\\)',
+      '~~~',
+      '',
+      'Legal $ok=1$.'
+    ].join('\n');
+    const r = renderPair(md);
+    check('M06 反引号与波浪号围栏代码块完整保留且正文公式保留',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 'ok=1' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 2 && samePre(r.sPre, r.refPre) && samePre(r.aPre, r.refPre) &&
+      r.sPre[0].includes('$$backtick$$') && r.sPre[1].includes('$tilde$') &&
+      r.sInCode === 0 && r.aInCode === 0 && r.sMath === 1 && r.aMath === 1,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M07: 行内代码及不同长度反引号
+  {
+    const md = '单 `$a$` 与 ``$$b$$`` 与 ```\\(c\\)``` 以及 ````\\[d\\]````，正文 $y=2$。';
+    const r = renderPair(md);
+    const codes = Array.from(r.sDoc.querySelectorAll('code')).map(el => el.textContent);
+    check('M07 行内代码及不同长度反引号中的四种定界符均不渲染且正文公式保留',
+      r.s.tokens.length === 1 && r.s.tokens[0].tex === 'y=2' &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      codes.includes('$a$') && codes.includes('$$b$$') &&
+      codes.includes('\\(c\\)') && codes.includes('\\[d\\]') &&
+      r.sInCode === 0 && r.aInCode === 0 && r.sMath === 1 && r.aMath === 1,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), codes, sInCode: r.sInCode }));
+  }
+
+  // M08: 有序/无序列表中的合法数学公式（含列表续行缩进公式）
+  {
+    const md = [
+      '- 无序行内 $a_1 + b_2$ 与行间公式：',
+      '',
+      '  $$c_1 = d_2$$',
+      '',
+      '  续行公式 $e_3$。',
+      '',
+      '1. 有序行内 $p_1$ 与行间公式：',
+      '',
+      '   $$q_1 = r_2$$',
+      '',
+      '   - 嵌套列表公式 $s_1$。',
+      '',
+      '- **四空格续行列表项**：',
+      '    $$u_1 = v_2$$',
+      '    相邻正文 $w_1 = 1$。'
+    ].join('\n');
+    const r = renderPair(md);
+    const expected = ['a_1 + b_2', 'c_1 = d_2', 'e_3', 'p_1', 'q_1 = r_2', 's_1', 'u_1 = v_2', 'w_1 = 1'];
+    check('M08 有序/无序/嵌套列表合法公式全部识别且零 pre/code 误判',
+      tokensEqual(r.s.tokens.map(t => t.tex), expected) &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 0 && r.aPre.length === 0 &&
+      r.sMath === expected.length && r.aMath === expected.length && r.sMathml === expected.length &&
+      r.allMathRendered && r.sInCode === 0 && r.aInCode === 0,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, sMath: r.sMath }));
+  }
+
+  // M09: 列表内部嵌套缩进代码块
+  {
+    const md = [
+      '- 列表项',
+      '',
+      '      $$notmath$$',
+      '',
+      '  合法行内 $keep$。',
+      '',
+      '1. 有序列表项',
+      '',
+      '       \\[notmath2\\]',
+      '',
+      '   合法行内 \\(keep2\\)。'
+    ].join('\n');
+    const r = renderPair(md);
+    check('M09 列表/有序列表内部嵌套缩进代码块不误渲染，列表合法公式保留',
+      tokensEqual(r.s.tokens.map(t => t.tex), ['keep', 'keep2']) &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 2 && samePre(r.sPre, r.refPre) && samePre(r.aPre, r.refPre) &&
+      r.sPre.some(t => t.includes('$$notmath$$')) &&
+      r.sPre.some(t => t.includes('\\[notmath2\\]')) &&
+      r.sInCode === 0 && r.aInCode === 0 &&
+      r.sMath === 2 && r.aMath === 2 && r.sMathml === 2 && r.allMathRendered,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M10: 引用块内合法公式及引用块内代码块
+  {
+    const md = [
+      '> 引用行内 $q_1$ 与行间：',
+      '>',
+      '> $$b_1 = c_1$$',
+      '>',
+      '> ```',
+      '> $$notmath_fence$$',
+      '> ```',
+      '>',
+      '> 引用缩进代码：',
+      '>',
+      '>     \\[notmath_indent\\]',
+      '>',
+      '> 之后 $r_1=1$。'
+    ].join('\n');
+    const r = renderPair(md);
+    check('M10 引用块内合法公式保留、引用块内围栏与缩进代码块不误渲染',
+      tokensEqual(r.s.tokens.map(t => t.tex), ['q_1', 'b_1 = c_1', 'r_1=1']) &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 2 && samePre(r.sPre, r.refPre) && samePre(r.aPre, r.refPre) &&
+      r.sPre.some(t => t.includes('$$notmath_fence$$')) &&
+      r.sPre.some(t => t.includes('\\[notmath_indent\\]')) &&
+      r.sInCode === 0 && r.aInCode === 0 &&
+      r.sMath === 3 && r.aMath === 3 && r.sMathml === 3 && r.allMathRendered,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M11: 代码块前后相邻的正文公式
+  {
+    const md = [
+      '前文 $a=1$。',
+      '',
+      '    $$code1$$',
+      '',
+      '中段 \\(b=2\\)。',
+      '',
+      '~~~',
+      '\\[code2\\]',
+      '~~~',
+      '',
+      '后文 $c=3$。'
+    ].join('\n');
+    const r = renderPair(md);
+    check('M11 代码块前后相邻正文公式不丢失，代码块 TeX 原文保留',
+      tokensEqual(r.s.tokens.map(t => t.tex), ['a=1', 'b=2', 'c=3']) &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 2 && samePre(r.sPre, r.refPre) && samePre(r.aPre, r.refPre) &&
+      r.sInCode === 0 && r.aInCode === 0 &&
+      r.sMath === 3 && r.aMath === 3 && r.sMathml === 3 && r.allMathRendered,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre }));
+  }
+
+  // M12: SPA、静态页面、编辑器预览共享分词与解析一致性
+  {
+    const md = [
+      'Example:',
+      '',
+      '    $$E=mc^2$$',
+      '',
+      'Actual $y=2$.',
+      '',
+      '- 列表公式 $l=1$',
+      '    $$m=2$$',
+      '',
+      '> 引用公式 $q=3$',
+      '>',
+      '>     \\[notmath\\]'
+    ].join('\n');
+    const r = renderPair(md);
+    const appSrc = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8');
+    const editorSrc = fs.readFileSync(path.join(ROOT, 'js', 'editor.js'), 'utf8');
+    const sharedEditorPipeline = appSrc.includes('MathMarkdown.protectMath') &&
+      appSrc.includes('function renderMarkdown') && editorSrc.includes('renderMarkdown(text)');
+    check('M12 SPA/静态页面/编辑器预览共享一致分词规则，代码块与合法公式完全一致',
+      tokensEqual(r.s.tokens.map(t => t.tex), ['y=2', 'l=1', 'm=2', 'q=3']) &&
+      tokensEqual(r.s.tokens, r.a.tokens) &&
+      r.sPre.length === 2 && samePre(r.sPre, r.refPre) && samePre(r.aPre, r.refPre) &&
+      r.sInCode === 0 && r.aInCode === 0 &&
+      r.sMath === 4 && r.aMath === 4 && r.sMathml === 4 && r.allMathRendered &&
+      sharedEditorPipeline,
+      JSON.stringify({ tokens: r.s.tokens.map(t => t.tex), sPre: r.sPre, refPre: r.refPre, sharedEditorPipeline }));
+  }
+}
+
 console.log('\n共 ' + (pass + fail) + ' 项，PASS ' + pass + '，FAIL ' + fail);
 process.exit(fail === 0 ? 0 : 1);

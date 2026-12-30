@@ -1,0 +1,158 @@
+[
+  {
+    "name": "indented-display-dollar",
+    "markdown": "Example:\n\n    $$E=mc^2$$\n\nActual $y=2$.\n",
+    "protectedText": "Example:\n\n    $$E=mc^2$$\n\nActual MATHQ1I0END.\n",
+    "tokens": [
+      {
+        "index": 0,
+        "tex": "y=2",
+        "displayMode": false,
+        "delim": "$",
+        "standalone": false
+      }
+    ],
+    "rawHtml": "<p>Example:</p>\n<pre><code>$$E=mc^2$$\n</code></pre>\n<p>Actual MATHQ1I0END.</p>\n",
+    "sanitizedHtml": "<p>Example:</p>\n<pre><code>$$E=mc^2$$\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+    "dom": {
+      "bodyHtml": "<p>Example:</p>\n<pre><code>$$E=mc^2$$\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+      "bodyText": "Example:\n$$E=mc^2$$\n\nActual y=2y=2.\n",
+      "preCodeCount": 1,
+      "preBlocks": [
+        {
+          "textContent": "$$E=mc^2$$\n",
+          "html": "<code>$$E=mc^2$$\n</code>",
+          "mathNodes": 0
+        }
+      ],
+      "mathNodeCount": 1,
+      "mathNodes": [
+        {
+          "tex": "y=2",
+          "delim": "$",
+          "insidePre": false,
+          "insideCode": false,
+          "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span"
+        }
+      ],
+      "mathNodesInsidePreOrCode": 0
+    }
+  },
+  {
+    "name": "indented-display-bracket",
+    "markdown": "Example:\n\n    \\[E=mc^2\\]\n\nActual $y=2$.\n",
+    "protectedText": "Example:\n\n    \\[E=mc^2\\]\n\nActual MATHQ1I0END.\n",
+    "tokens": [
+      {
+        "index": 0,
+        "tex": "y=2",
+        "displayMode": false,
+        "delim": "$",
+        "standalone": false
+      }
+    ],
+    "rawHtml": "<p>Example:</p>\n<pre><code>\\[E=mc^2\\]\n</code></pre>\n<p>Actual MATHQ1I0END.</p>\n",
+    "sanitizedHtml": "<p>Example:</p>\n<pre><code>\\[E=mc^2\\]\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+    "dom": {
+      "bodyHtml": "<p>Example:</p>\n<pre><code>\\[E=mc^2\\]\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+      "bodyText": "Example:\n\\[E=mc^2\\]\n\nActual y=2y=2.\n",
+      "preCodeCount": 1,
+      "preBlocks": [
+        {
+          "textContent": "\\[E=mc^2\\]\n",
+          "html": "<code>\\[E=mc^2\\]\n</code>",
+          "mathNodes": 0
+        }
+      ],
+      "mathNodeCount": 1,
+      "mathNodes": [
+        {
+          "tex": "y=2",
+          "delim": "$",
+          "insidePre": false,
+          "insideCode": false,
+          "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span"
+        }
+      ],
+      "mathNodesInsidePreOrCode": 0
+    }
+  },
+  {
+    "name": "indented-inline-dollar-paren",
+    "markdown": "Code:\n\n    inline $a+b$ and \\(c=d\\)\n\nNext $x$.\n",
+    "protectedText": "Code:\n\n    inline $a+b$ and \\(c=d\\)\n\nNext MATHQ1I0END.\n",
+    "tokens": [
+      {
+        "index": 0,
+        "tex": "x",
+        "displayMode": false,
+        "delim": "$",
+        "standalone": false
+      }
+    ],
+    "rawHtml": "<p>Code:</p>\n<pre><code>inline $a+b$ and \\(c=d\\)\n</code></pre>\n<p>Next MATHQ1I0END.</p>\n",
+    "sanitizedHtml": "<p>Code:</p>\n<pre><code>inline $a+b$ and \\(c=d\\)\n</code></pre>\n<p>Next <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"x\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow>x</math></span></span>.</p>\n",
+    "dom": {
+      "bodyHtml": "<p>Code:</p>\n<pre><code>inline $a+b$ and \\(c=d\\)\n</code></pre>\n<p>Next <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"x\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow>x</math></span></span>.</p>\n",
+      "bodyText": "Code:\ninline $a+b$ and \\(c=d\\)\n\nNext xx.\n",
+      "preCodeCount": 1,
+      "preBlocks": [
+        {
+          "textContent": "inline $a+b$ and \\(c=d\\)\n",
+          "html": "<code>inline $a+b$ and \\(c=d\\)\n</code>",
+          "mathNodes": 0
+        }
+      ],
+      "mathNodeCount": 1,
+      "mathNodes": [
+        {
+          "tex": "x",
+          "delim": "$",
+          "insidePre": false,
+          "insideCode": false,
+          "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"x\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow>x</math></span></span>"
+        }
+      ],
+      "mathNodesInsidePreOrCode": 0
+    }
+  },
+  {
+    "name": "fenced-control",
+    "markdown": "Example:\n\n```latex\n$$E=mc^2$$\n```\n\nActual $y=2$.\n",
+    "protectedText": "Example:\n\n```latex\n$$E=mc^2$$\n```\n\nActual MATHQ1I0END.\n",
+    "tokens": [
+      {
+        "index": 0,
+        "tex": "y=2",
+        "displayMode": false,
+        "delim": "$",
+        "standalone": false
+      }
+    ],
+    "rawHtml": "<p>Example:</p>\n<pre><code class=\"language-latex\">$$E=mc^2$$\n</code></pre>\n<p>Actual MATHQ1I0END.</p>\n",
+    "sanitizedHtml": "<p>Example:</p>\n<pre><code class=\"language-latex\">$$E=mc^2$$\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+    "dom": {
+      "bodyHtml": "<p>Example:</p>\n<pre><code class=\"language-latex\">$$E=mc^2$$\n</code></pre>\n<p>Actual <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span></span>.</p>\n",
+      "bodyText": "Example:\n$$E=mc^2$$\n\nActual y=2y=2.\n",
+      "preCodeCount": 1,
+      "preBlocks": [
+        {
+          "textContent": "$$E=mc^2$$\n",
+          "html": "<code class=\"language-latex\">$$E=mc^2$$\n</code>",
+          "mathNodes": 0
+        }
+      ],
+      "mathNodeCount": 1,
+      "mathNodes": [
+        {
+          "tex": "y=2",
+          "delim": "$",
+          "insidePre": false,
+          "insideCode": false,
+          "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"y=2\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mn>2</mn></mrow>y=2</math></span"
+        }
+      ],
+      "mathNodesInsidePreOrCode": 0
+    }
+  }
+]

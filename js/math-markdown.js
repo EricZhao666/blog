@@ -100,8 +100,279 @@
     return '\uE000MATHQ1' + kind + idx + 'END\uE001';
   }
 
-  // 第一阶段：掩码所有围栏代码块、缩进代码块与行内代码，彻底杜绝数学定界符跨入代码片段
-  function maskCodeRegions(input) {
+  // Math-Q1-R1：优先使用 Markdown 解析器（marked）的块级/行内 Token 语义定位真实代码区域。
+  // 这样缩进代码块、围栏代码块、行内代码以及列表/引用块内嵌套代码块均遵循 CommonMark 规则，
+  // 同时不会误伤列表/引用块内部合法的缩进公式（如列表项续行中的 $$...$$）。
+  function resolveMarkedLexer(opts) {
+    if (opts) {
+      if (typeof opts.lexer === 'function') {
+        return function (src) { return opts.lexer(src); };
+      }
+      if (opts.marked && typeof opts.marked.lexer === 'function') {
+        return function (src) { return opts.marked.lexer(src); };
+      }
+    }
+    if (typeof globalThis !== 'undefined' && globalThis.marked && typeof globalThis.marked.lexer === 'function') {
+      return function (src) { return globalThis.marked.lexer(src); };
+    }
+    if (typeof require === 'function') {
+      try {
+        var markedMod = require('../vendor/marked.min.js');
+        if (markedMod && typeof markedMod.lexer === 'function') {
+          return function (src) { return markedMod.lexer(src); };
+        }
+        if (markedMod && markedMod.marked && typeof markedMod.marked.lexer === 'function') {
+          return function (src) { return markedMod.marked.lexer(src); };
+        }
+      } catch (err) { /* 非 Node 环境或 marked 不可用时回退到本地扫描器 */ }
+    }
+    return null;
+  }
+
+  function sliceMarkedView(view, start, end) {
+    return { text: view.text.slice(start, end), map: view.map.slice(start, end + 1) };
+  }
+
+  function stripBlockquoteMarkers(view) {
+    var s = view.text;
+    var map = view.map;
+    var out = '';
+    var outMap = [];
+    var i = 0;
+    while (i < s.length) {
+      var lineEnd = s.indexOf('\n', i);
+      if (lineEnd === -1) lineEnd = s.length;
+      var line = s.slice(i, lineEnd);
+      var m = /^ {0,3}> ?/.exec(line);
+      var prefix = m ? m[0].length : 0;
+      for (var k = prefix; k < line.length; k++) {
+        out += s[i + k];
+        outMap.push(map[i + k]);
+      }
+      if (lineEnd < s.length) {
+        out += '\n';
+        outMap.push(map[lineEnd]);
+      }
+      i = lineEnd + (lineEnd < s.length ? 1 : 0);
+    }
+    outMap.push(map[s.length]);
+    return { text: out, map: outMap };
+  }
+
+  function stripListItemMarkers(view) {
+    var s = view.text;
+    var map = view.map;
+    var out = '';
+    var outMap = [];
+    var i = 0;
+    var first = true;
+    var contentIndent = 0;
+    while (i < s.length) {
+      var lineEnd = s.indexOf('\n', i);
+      if (lineEnd === -1) lineEnd = s.length;
+      var line = s.slice(i, lineEnd);
+      var prefixLen = 0;
+      if (first) {
+        first = false;
+        var m = /^([ ]{0,3})([-+*]|\d{1,9}[.)])([ \t]*)/.exec(line);
+        if (m) {
+          var spaces = m[3].length;
+          var after = spaces >= 1 && spaces <= 4 ? spaces : 1;
+          prefixLen = m[1].length + m[2].length + after;
+          contentIndent = prefixLen;
+        }
+      } else {
+        var strip = 0;
+        while (strip < contentIndent && strip < line.length && line.charAt(strip) === ' ') strip++;
+        prefixLen = strip;
+      }
+      for (var k = prefixLen; k < line.length; k++) {
+        out += s[i + k];
+        outMap.push(map[i + k]);
+      }
+      if (lineEnd < s.length) {
+        out += '\n';
+        outMap.push(map[lineEnd]);
+      }
+      i = lineEnd + (lineEnd < s.length ? 1 : 0);
+    }
+    outMap.push(map[s.length]);
+    return { text: out, map: outMap };
+  }
+
+  function recordMappedRange(view, start, len, ranges) {
+    if (len <= 0) return;
+    var absStart = view.map[start];
+    var absLast = view.map[start + len - 1];
+    if (typeof absStart === 'number' && typeof absLast === 'number') {
+      ranges.push([absStart, absLast + 1]);
+    }
+  }
+
+  function scanInlineCodeTokens(text, map, tokens, ranges, state) {
+    var view = { text: text, map: map };
+    var cursor = state.cursor || 0;
+    for (var ti = 0; ti < (tokens || []).length; ti++) {
+      var tok = tokens[ti];
+      if (!tok || typeof tok !== 'object') continue;
+      if (tok.type === 'codespan' && typeof tok.raw === 'string' && tok.raw) {
+        var p = text.indexOf(tok.raw, cursor);
+        if (p !== -1) {
+          recordMappedRange(view, p, tok.raw.length, ranges);
+          cursor = p + tok.raw.length;
+        }
+        continue;
+      }
+      if (Array.isArray(tok.tokens)) {
+        var tokRaw = typeof tok.raw === 'string' ? tok.raw : '';
+        var pStart = tokRaw ? text.indexOf(tokRaw, cursor) : -1;
+        var childState = { cursor: pStart !== -1 ? pStart : cursor };
+        scanInlineCodeTokens(text, map, tok.tokens, ranges, childState);
+        cursor = pStart !== -1 ? Math.max(childState.cursor, pStart + tokRaw.length) : Math.max(cursor, childState.cursor);
+        continue;
+      }
+      if (typeof tok.raw === 'string' && tok.raw) {
+        var idx = text.indexOf(tok.raw, cursor);
+        if (idx !== -1) cursor = idx + tok.raw.length;
+      }
+    }
+    state.cursor = cursor;
+  }
+
+  function scanBlockCodeTokens(view, tokens, ranges) {
+    var text = view.text;
+    var cursor = 0;
+    var ti, tok, raw, p, slice, contentView;
+    for (ti = 0; ti < (tokens || []).length; ti++) {
+      tok = tokens[ti];
+      if (!tok || typeof tok !== 'object') continue;
+      raw = typeof tok.raw === 'string' ? tok.raw : '';
+      if (tok.type === 'code' || tok.type === 'codespan') {
+        if (!raw) continue;
+        p = text.indexOf(raw, cursor);
+        if (p === -1) continue;
+        recordMappedRange(view, p, raw.length, ranges);
+        cursor = p + raw.length;
+        continue;
+      }
+      if (tok.type === 'blockquote') {
+        if (!raw) continue;
+        p = text.indexOf(raw, cursor);
+        if (p === -1) continue;
+        slice = sliceMarkedView(view, p, p + raw.length);
+        contentView = stripBlockquoteMarkers(slice);
+        scanBlockCodeTokens(contentView, tok.tokens || [], ranges);
+        cursor = p + raw.length;
+        continue;
+      }
+      if (tok.type === 'list') {
+        if (!raw) continue;
+        p = text.indexOf(raw, cursor);
+        if (p === -1) continue;
+        slice = sliceMarkedView(view, p, p + raw.length);
+        var items = tok.items || [];
+        var itemCursor = 0;
+        for (var ii = 0; ii < items.length; ii++) {
+          var item = items[ii];
+          var itemRaw = item && typeof item.raw === 'string' ? item.raw : '';
+          if (!itemRaw) continue;
+          var ip = slice.text.indexOf(itemRaw, itemCursor);
+          if (ip === -1) continue;
+          var itemView = sliceMarkedView(slice, ip, ip + itemRaw.length);
+          var itemContent = stripListItemMarkers(itemView);
+          scanBlockCodeTokens(itemContent, item.tokens || [], ranges);
+          itemCursor = ip + itemRaw.length;
+        }
+        cursor = p + raw.length;
+        continue;
+      }
+      if (tok.type === 'list_item') {
+        if (!raw) continue;
+        p = text.indexOf(raw, cursor);
+        if (p === -1) continue;
+        slice = sliceMarkedView(view, p, p + raw.length);
+        contentView = stripListItemMarkers(slice);
+        scanBlockCodeTokens(contentView, tok.tokens || [], ranges);
+        cursor = p + raw.length;
+        continue;
+      }
+      if (tok.type === 'table') {
+        if (!raw) continue;
+        p = text.indexOf(raw, cursor);
+        if (p === -1) continue;
+        slice = sliceMarkedView(view, p, p + raw.length);
+        var inlineTokens = [];
+        (tok.header || []).forEach(function (cell) {
+          if (cell && Array.isArray(cell.tokens)) inlineTokens = inlineTokens.concat(cell.tokens);
+        });
+        (tok.rows || []).forEach(function (row) {
+          if (Array.isArray(row)) row.forEach(function (cell) {
+            if (cell && Array.isArray(cell.tokens)) inlineTokens = inlineTokens.concat(cell.tokens);
+          });
+        });
+        scanInlineCodeTokens(slice.text, slice.map, inlineTokens, ranges, { cursor: 0 });
+        cursor = p + raw.length;
+        continue;
+      }
+      if (Array.isArray(tok.tokens)) {
+        p = raw ? text.indexOf(raw, cursor) : -1;
+        slice = p !== -1 ? sliceMarkedView(view, p, p + raw.length) : sliceMarkedView(view, cursor, text.length);
+        if (p !== -1) cursor = p + raw.length;
+        scanInlineCodeTokens(slice.text, slice.map, tok.tokens, ranges, { cursor: 0 });
+        continue;
+      }
+      if (raw) {
+        p = text.indexOf(raw, cursor);
+        if (p !== -1) cursor = p + raw.length;
+      }
+    }
+  }
+
+  function maskCodeRegionsByTokens(input, tokens) {
+    var ranges = [];
+    var map = [];
+    for (var mi = 0; mi <= input.length; mi++) map.push(mi);
+    scanBlockCodeTokens({ text: input, map: map }, tokens, ranges);
+    ranges.sort(function (a, b) { return a[0] - b[0]; });
+    var codeSlots = [];
+    var out = '';
+    var pos = 0;
+    for (var ri = 0; ri < ranges.length; ri++) {
+      var start = ranges[ri][0];
+      var end = ranges[ri][1];
+      if (end <= pos) continue;
+      if (start < pos) start = pos;
+      if (start >= input.length || end <= start) continue;
+      var raw = input.slice(start, end);
+      var trailingMatch = /\n*$/.exec(raw);
+      var trailing = trailingMatch ? trailingMatch[0] : '';
+      var core = raw.slice(0, raw.length - trailing.length);
+      if (!core) continue;
+      out += input.slice(pos, start);
+      var idx = codeSlots.length;
+      codeSlots.push(core);
+      out += '\uE002CODE' + idx + 'END\uE003' + trailing;
+      pos = end;
+    }
+    out += input.slice(pos);
+    return { masked: out, codeSlots: codeSlots };
+  }
+
+  function maskCodeRegions(input, opts) {
+    var lexer = resolveMarkedLexer(opts);
+    if (lexer) {
+      try {
+        var tokens = lexer(input);
+        if (Array.isArray(tokens)) {
+          return maskCodeRegionsByTokens(input, tokens);
+        }
+      } catch (err) { /* 回退到本地扫描器 */ }
+    }
+    return maskCodeRegionsLegacy(input);
+  }
+
+  // 回退扫描器：仅在无法取得 Markdown 解析器 Token 时使用
+  function maskCodeRegionsLegacy(input) {
     var codeSlots = [];
     var out = '';
     var i = 0;
@@ -155,7 +426,7 @@
           }
         }
 
-        if ((prevLineBlank || inIndentedCode) && /^(?: {4}|\t)/.test(line) && !/^[ \t]*(?:\$\$|\\\[)/.test(line)) {
+        if ((prevLineBlank || inIndentedCode) && /^(?: {4}|\t)/.test(line)) {
           inIndentedCode = true;
           out += pushCode(line) + (lineEnd < len ? '\n' : '');
           i = lineEnd + (lineEnd < len ? 1 : 0);
@@ -228,13 +499,13 @@
     });
   }
 
-  function protectMath(src) {
+  function protectMath(src, opts) {
     var rawInput = String(src == null ? '' : src).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
     if (rawInput.indexOf('$') === -1 && rawInput.indexOf('\\(') === -1 && rawInput.indexOf('\\[') === -1) {
       return { text: rawInput, tokens: [] };
     }
 
-    var maskedPack = maskCodeRegions(rawInput);
+    var maskedPack = maskCodeRegions(rawInput, opts || {});
     var input = maskedPack.masked;
     var tokens = [];
     var out = '';

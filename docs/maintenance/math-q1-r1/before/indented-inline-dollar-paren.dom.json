@@ -1,0 +1,23 @@
+{
+  "bodyHtml": "<p>Code:</p>\n<pre><code>inline $a+b$ and \\(c=d\\)\n</code></pre>\n<p>Next <span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"x\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow>x</math></span></span>.</p>\n",
+  "bodyText": "Code:\ninline $a+b$ and \\(c=d\\)\n\nNext xx.\n",
+  "preCodeCount": 1,
+  "preBlocks": [
+    {
+      "textContent": "inline $a+b$ and \\(c=d\\)\n",
+      "html": "<code>inline $a+b$ and \\(c=d\\)\n</code>",
+      "mathNodes": 0
+    }
+  ],
+  "mathNodeCount": 1,
+  "mathNodes": [
+    {
+      "tex": "x",
+      "delim": "$",
+      "insidePre": false,
+      "insideCode": false,
+      "html": "<span class=\"math-inline\" data-math-display=\"false\" data-math-delim=\"$\" data-math-tex=\"x\"><span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi></mrow>x</math></span></span>"
+    }
+  ],
+  "mathNodesInsidePreOrCode": 0
+}

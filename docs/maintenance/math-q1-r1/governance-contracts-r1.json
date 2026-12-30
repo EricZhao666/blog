@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-R1-Final",
+  "baseCommit": "7230025a292770f7bc9a4d670a644fc068b8ca0f",
+  "ok": true,
+  "runTestsContract": {
+    "ok": true,
+    "checks": {
+      "legacy_117_manifest_intact": true,
+      "run_tests_file_exists": true,
+      "run_tests_module_loads": true,
+      "no_duplicate_or_empty_suite_names": true,
+      "suite_count_at_least_117": true,
+      "all_117_legacy_suite_identities_preserved": true,
+      "all_registered_suite_files_valid_and_non_stub": true,
+      "groups_reference_registered_suites": true,
+      "maintenance_governance_serial_and_grouped": true,
+      "four_shard_plan_covers_all_suites_deterministically": true
+    },
+    "errors": [],
+    "suiteCount": 120,
+    "legacyCount": 117,
+    "newSuites": [
+      "governance-freeze-contracts",
+      "math-markdown",
+      "math-rendering"
+    ],
+    "shardCounts": [
+      31,
+      29,
+      30,
+      30
+    ],
+    "historicalRunTestsSha256": "f9126c14e404b8d2b1b6fc66738afff8cb7b060f6cdd3883689d4f5ffbf2cd42",
+    "currentRunTestsSha256": "6c58f18bd123d28f9d085958733aba61c70939e8891d6880507187b4d78a5c4c"
+  },
+  "test68R11Contract": {
+    "ok": true,
+    "checks": {
+      "test68_file_exists": true,
+      "test68_ast_parses": true,
+      "check_helper_increments_FAIL": true,
+      "main_propagates_FAIL_to_nonzero_exit": true,
+      "entrypoint_calls_sys_exit_main": true,
+      "p1_to_p7_checks_present_in_main": true,
+      "run_case_subproc_enforces_returncode_zero_and_markers": true,
+      "r11_subprocesses_and_pass_markers_enforced": true,
+      "p2_archive_and_legacy_test_case_r11_pin_enforced": true,
+      "p4_independent_audit_counts_enforced": true
+    },
+    "errors": [],
+    "historicalTest68Sha256": "369c797973ccbae80f9d492b14c9c5abf55202fb52ea1b2a2c764c93f257f458",
+    "currentTest68Sha256": "6bf3b2f9c32890af5b23e35e9b64107a383c207304dd3cd51c9a0ab5fc7de786"
+  },
+  "r11L1L2Freeze": {
+    "ok": true,
+    "fileCount": 26,
+    "checks": {
+      "docs/content/robotics-r11/case/simulate_lubrication_diagnosis.py": true,
+      "docs/content/robotics-r11/case/alarm_state_machine.py": true,
+      "docs/content/robotics-r11/case/alarm_watchdog_engine.py": true,
+      "docs/content/robotics-r11/case/independent_metrics_audit.py": true,
+      "docs/content/robotics-r11/case/test_case_r11.py": true,
+      "docs/content/robotics-r11/case/test_alarm_persistence_r11_r1.py": true,
+      "docs/content/robotics-r11/case/pointwise_alarms_1hz.csv.gz": true,
+      "docs/content/robotics-r11/case/alarm_events_1hz.csv": true,
+      "docs/content/robotics-r11/case/results_summary.json": true,
+      "docs/content/robotics-r11/case/results_summary.csv": true,
+      "docs/content/robotics-r11/search-eval-r11.json": true,
+      "docs/content/robotics-r11/r11-r1/evidence/case-recompute.json": true,
+      "docs/content/robotics-r11/r11-r1/evidence/independent-metrics-audit.json": true,
+      "docs/content/robotics-r11/r11-r1/ALARM_STATE_MACHINE_DESIGN.md": true,
+      "docs/content/robotics-r11/r11-r1/BEFORE_AFTER_DIFF_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r1/FIVE_SEED_EXPERIMENT_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r1/INDEPENDENT_RECOMPUTE_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r1/R11_R1_SUMMARY.md": true,
+      "docs/content/robotics-r11/r11-r1/SPECIALIZED_TEST_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r1/STAGE_A_AUDIT_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r1/REDTEAM_ROUND2_DESIGN_REVIEW.md": true,
+      "docs/content/robotics-r11/r11-r1/REDTEAM_ROUND2_FIX_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r2/R11_R2_IMPLEMENTATION_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r2/FAULT_INJECTION_REPORT.md": true,
+      "docs/content/robotics-r11/r11-r2/evidence/watchdog-fault-injection-r11r2.json": true,
+      "docs/content/robotics-r11/r11-r2/evidence/verify-recompute-r11r2.json": true
+    },
+    "errors": []
+  },
+  "m5cHistoricalEvidence": {
+    "ok": true,
+    "checks": {
+      "historical_manifest_exists": true,
+      "historical_determinism_exists": true,
+      "historical_policy_snapshot_exists": true,
+      "historical_policy_snapshot_sha256_pinned": true,
+      "historical_policy_matches_git_3dee18d": true,
+      "historical_manifest_policy_sha256_matches_historical_policy": true,
+      "historical_manifest_totals_and_tree_digest_intact": true,
+      "historical_determinism_receipt_matches_manifest": true,
+      "historical_manifest_zero_denied_paths": true,
+      "historical_manifest_closure_snapshot_intact": true
+    },
+    "errors": [],
+    "gitCommitVerified": true,
+    "historicalPolicySha256": "93ade4859b4e49f9f674c1a5f32206e39f6ac721f4671afdf85c64b3f341d276"
+  },
+  "m5cLivePolicy": {
+    "ok": true,
+    "checks": {
+      "policy_file_exists": true,
+      "policy_json_valid": true,
+      "policy_schema_and_site_path": true,
+      "deny_boundaries_intact": true,
+      "root_files_valid_no_wildcards_no_dups": true,
+      "explicit_files_categorized_normalized_no_wildcards_no_dups": true,
+      "generated_content_rules_strictly_anchored": true,
+      "live_artifact_manifest_policy_sha256_and_files_match": true,
+      "live_artifact_closure_and_budget_valid": true
+    },
+    "errors": [],
+    "livePolicySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2",
+    "explicitCount": 74,
+    "rootCount": 8,
+    "artifactSummary": {
+      "fileCount": 397,
+      "totalBytes": 10356177,
+      "treeDigest": "e1ca0e95d9a667525e82bd041f6544eac7ebc5681e6852c12e2a654cea124f0e",
+      "treeDigestAlgorithm": "sha256(sorted(path + NUL + file_sha256 + LF))"
+    }
+  }
+}

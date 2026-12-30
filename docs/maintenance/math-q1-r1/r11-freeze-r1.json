@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-R1-Final",
+  "baseCommit": "7230025a292770f7bc9a4d670a644fc068b8ca0f",
+  "frozenR11L1L2FileCount": 26,
+  "frozenR11L1L2Ok": true,
+  "frozenR11L1L2Errors": [],
+  "gitDiffNamesAgainstBase": [],
+  "gitDiffExitCode": 0,
+  "r11ZeroDiff": true,
+  "r11RecomputeMarkers": [
+    "CASE_R11_R1_VERIFY: PASS",
+    "exact_json_recompute_match",
+    "CASE_R11_R2_WATCHDOG_VERIFY: PASS"
+  ],
+  "r11r2WatchdogTests": 100,
+  "r11r2WatchdogFailures": 0,
+  "r11r2WatchdogSkipped": 0,
+  "r11RecomputePass": true,
+  "r11OriginalCaseTests": 10,
+  "r11r1AlarmPersistenceTests": 35
+}
