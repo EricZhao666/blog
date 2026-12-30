@@ -29,6 +29,8 @@ import ci_shard_plan as plan_mod  # noqa: E402
 
 REPORT_SCHEMA_VERSION = 1
 REPORT_KIND = 'm4a2-shard-report'
+PLAN_IDENTITY_SCHEMA_VERSION = 1
+PLAN_IDENTITY_KIND = 'm4a2-plan-identity'
 
 
 class GateError(Exception):
@@ -130,6 +132,104 @@ def find_shard(plan, shard_id):
         if shard.get('id') == shard_id:
             return shard
     raise GateError('分片不存在: %r' % shard_id)
+
+
+def _parse_positive_int_str(value):
+    """严格解析正整数代次/编号字符串；拒绝空值、前导零、负数与非数字。"""
+    if not isinstance(value, str) or not value:
+        return None
+    if not value.isdigit() or value.startswith('0'):
+        return None
+    try:
+        num = int(value)
+    except (TypeError, ValueError):
+        return None
+    return num if num >= 1 else None
+
+
+def seal_plan(plan, out_path, run_id, run_attempt, head_sha,
+              workflow='tests', registry=None):
+    """生成分片计划身份封签：把计划绑定到 workflow/run_id/run_attempt/head_sha。"""
+    registry = registry if registry is not None else _registry()
+    errors = plan_mod.validate_plan(plan, registry)
+    if errors:
+        raise GateError('分片计划无效: ' + '；'.join(errors))
+    for key, val in (('run_id', run_id), ('run_attempt', run_attempt),
+                     ('head_sha', head_sha)):
+        if val is None or str(val) == '':
+            raise GateError('计划身份封签缺少字段 %s' % key)
+    if _parse_positive_int_str(str(run_attempt)) is None:
+        raise GateError('计划身份 run_attempt 必须为正整数字符串: %r' % (run_attempt,))
+    identity = {
+        'workflow': str(workflow),
+        'run_id': str(run_id),
+        'run_attempt': str(run_attempt),
+        'head_sha': str(head_sha),
+        'plan_digest': plan['plan_digest'],
+        'registry_digest': plan['registry_digest'],
+        'mode': plan['mode'],
+        'shard_count': plan['shard_count'],
+        'registry_count': plan['registry_count'],
+    }
+    payload = {
+        'schema_version': PLAN_IDENTITY_SCHEMA_VERSION,
+        'kind': PLAN_IDENTITY_KIND,
+        'identity': identity,
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or '.', exist_ok=True)
+    with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    return payload
+
+
+def validate_plan_identity(payload, plan, expected_run_id, expected_run_attempt,
+                           expected_sha, workflow='tests'):
+    """校验计划身份封签：同一 run、同一 SHA、同一计划/注册表摘要，且不超前于当前代次。"""
+    errors = []
+    if not isinstance(payload, dict):
+        return ['计划身份不是 JSON 对象']
+    if payload.get('schema_version') != PLAN_IDENTITY_SCHEMA_VERSION:
+        errors.append('计划身份 schema_version 不匹配')
+    if payload.get('kind') != PLAN_IDENTITY_KIND:
+        errors.append('计划身份 kind 不匹配')
+    ident = payload.get('identity')
+    if not isinstance(ident, dict):
+        return errors + ['计划身份缺少 identity 对象']
+    for key in ('workflow', 'run_id', 'run_attempt', 'head_sha',
+                'plan_digest', 'registry_digest', 'mode'):
+        val = ident.get(key)
+        if not isinstance(val, str) or not val:
+            errors.append('计划身份 %s 必须是非空字符串' % key)
+    for key in ('shard_count', 'registry_count'):
+        if not _is_int(ident.get(key)):
+            errors.append('计划身份 %s 必须是整数' % key)
+    if ident.get('workflow') != workflow:
+        errors.append('计划身份 workflow 不一致: %r != %r' % (ident.get('workflow'), workflow))
+    if ident.get('run_id') != str(expected_run_id):
+        errors.append('计划身份 run_id 与当前工作流不一致: %r != %r' % (
+            ident.get('run_id'), expected_run_id))
+    if ident.get('head_sha') != str(expected_sha):
+        errors.append('计划身份提交不一致: %r != %r' % (ident.get('head_sha'), expected_sha))
+    if isinstance(plan, dict):
+        for key in ('plan_digest', 'registry_digest', 'mode', 'shard_count', 'registry_count'):
+            if ident.get(key) != plan.get(key):
+                errors.append('计划身份 %s 与分片计划不一致' % key)
+    plan_attempt = _parse_positive_int_str(str(ident.get('run_attempt')))
+    expected_attempt = _parse_positive_int_str(str(expected_run_attempt))
+    if plan_attempt is None:
+        errors.append('计划身份 run_attempt 非法: %r' % (ident.get('run_attempt'),))
+    elif expected_attempt is not None and plan_attempt > expected_attempt:
+        errors.append('计划身份 run_attempt 超前/过期: %s > %s' % (
+            plan_attempt, expected_attempt))
+    return errors
+
+
+def _load_plan_identity_file(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f), None
+    except Exception as e:
+        return None, '分片计划身份文件不可读取: %s' % e
 
 
 def seal_shard(raw, plan, shard_id, run_id, run_attempt, head_sha,
@@ -459,7 +559,8 @@ def _write_failure_report(out_json, out_md, errors, wf_meta):
 def aggregate_gate(plan_path, reports_dir, out_json, out_md,
                    expected_run_id, expected_run_attempt, expected_sha,
                    shard_jobs_status='success', plan_job_status='success',
-                   registry=None, expected_mode=None, workflow='tests'):
+                   registry=None, expected_mode=None, workflow='tests',
+                   plan_identity_path=None, strict_artifact_layout=False):
     errors = []
     checks = {}
     registry = registry if registry is not None else _registry()
@@ -467,11 +568,18 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
         'workflow': workflow,
         'run_id': str(expected_run_id) if expected_run_id is not None else '',
         'run_attempt': str(expected_run_attempt) if expected_run_attempt is not None else '',
+        'plan_run_attempt': '',
         'head_sha': str(expected_sha) if expected_sha is not None else '',
         'shard_jobs_status': shard_jobs_status,
         'plan_job_status': plan_job_status,
         'plan_digest': '', 'registry_digest': '', 'mode': '', 'shard_count': 0,
+        'plan_identity_verified': False,
+        'artifact_layout_strict': bool(strict_artifact_layout),
     }
+    expected_attempt_num = (_parse_positive_int_str(str(expected_run_attempt))
+                            if expected_run_attempt is not None else None)
+    if expected_run_attempt is not None and expected_attempt_num is None:
+        errors.append('当前工作流 run_attempt 非法: %r' % (expected_run_attempt,))
     if plan_job_status != 'success':
         errors.append('计划 job 未成功: %s' % plan_job_status)
     checks['plan_job_success'] = plan_job_status == 'success'
@@ -511,19 +619,106 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
         _write_failure_report(out_json, out_md, errors, wf_meta)
         return 1, errors
 
+    # 计划身份封签（生产工作流必传）：计划绑定当前 run_id / head_sha / 计划摘要；
+    # 允许计划来自此前 attempt（局部重跑复用计划 job），但不得超前当前代次。
+    plan_identity = None
+    plan_attempt_num = None
+    checks['plan_identity_valid'] = True
+    if plan_identity_path is not None:
+        checks['plan_identity_valid'] = False
+        payload, load_err = _load_plan_identity_file(plan_identity_path)
+        if load_err:
+            errors.append(load_err)
+        else:
+            id_errors = validate_plan_identity(
+                payload, plan, expected_run_id, expected_run_attempt, expected_sha,
+                workflow=workflow)
+            if id_errors:
+                errors.extend('分片计划身份无效: ' + x for x in id_errors)
+            else:
+                checks['plan_identity_valid'] = True
+                plan_identity = payload['identity']
+                plan_attempt_num = _parse_positive_int_str(plan_identity['run_attempt'])
+                wf_meta['plan_run_attempt'] = plan_identity['run_attempt']
+                wf_meta['plan_identity_verified'] = True
+        if not checks.get('plan_identity_valid'):
+            _write_failure_report(out_json, out_md, errors, wf_meta)
+            return 1, errors
+
     expected_shards = {s['id']: s for s in plan['shards']}
     report_paths = []
+    report_topdirs = {}
+    artifact_layout_ok = True
     if os.path.isdir(reports_dir):
+        if strict_artifact_layout:
+            expected_dirs = {
+                'test-shard-%d-%s' % (sid, expected_run_id): sid
+                for sid in expected_shards
+            }
+            seen_dirs = set()
+            for name in sorted(os.listdir(reports_dir)):
+                full = os.path.join(reports_dir, name)
+                if not os.path.isdir(full):
+                    errors.append('分片产物布局非法：顶层出现非目录项 %s' % name)
+                    artifact_layout_ok = False
+                    continue
+                if name not in expected_dirs:
+                    errors.append('分片产物布局非法：未知/过期/非稳定命名产物目录 %s（期望 test-shard-<id>-%s）' % (
+                        name, expected_run_id))
+                    artifact_layout_ok = False
+                    continue
+                seen_dirs.add(name)
+                found = []
+                for dp, _dn, fs in os.walk(full):
+                    if 'shard-report.json' in fs:
+                        found.append(os.path.join(dp, 'shard-report.json'))
+                if len(found) != 1:
+                    errors.append('分片产物 %s 必须恰好包含一个 shard-report.json，实际 %d' % (
+                        name, len(found)))
+                    artifact_layout_ok = False
+            for name in sorted(expected_dirs):
+                if name not in seen_dirs:
+                    errors.append('缺少分片产物目录: %s' % name)
+                    artifact_layout_ok = False
         for dirpath, _dirnames, files in os.walk(reports_dir):
             if 'shard-report.json' in files:
-                report_paths.append(os.path.join(dirpath, 'shard-report.json'))
+                rp = os.path.join(dirpath, 'shard-report.json')
+                report_paths.append(rp)
+                rel = os.path.relpath(dirpath, reports_dir)
+                report_topdirs[rp] = '' if rel == '.' else rel.split(os.sep)[0]
     else:
-        errors.append('分片报告目录缺失: %s（部分重跑会缺少当前执行代次报告；请执行全量重跑）' % reports_dir)
+        errors.append('分片报告目录缺失: %s（请重新运行缺失分片或全量重跑）' % reports_dir)
+        if strict_artifact_layout:
+            artifact_layout_ok = False
+    checks['artifact_layout_valid'] = artifact_layout_ok
     report_paths.sort()
     reports = {}
     seen_paths = {}
+    report_identity_ok = {}
     structural_ok = True
     identity_ok = True
+
+    def _attempt_error(sid, attempt_value):
+        attempt_num = _parse_positive_int_str(str(attempt_value))
+        if attempt_num is None:
+            return '分片 %s 报告 run_attempt 非法: %r' % (sid, attempt_value)
+        if expected_attempt_num is not None and attempt_num > expected_attempt_num:
+            return '分片 %s 报告 run_attempt 超前/过期: %s > %s' % (
+                sid, attempt_value, expected_run_attempt)
+        if plan_identity is None:
+            if attempt_num != expected_attempt_num:
+                return '分片 %s 报告 run_attempt 过期/不兼容: %s != %s（如为部分重跑请执行全量重跑）' % (
+                    sid, attempt_value, expected_run_attempt)
+            return None
+        if plan_attempt_num is not None:
+            if attempt_num < plan_attempt_num:
+                return '分片 %s 报告 run_attempt 早于计划身份（过期）: %s < %s' % (
+                    sid, attempt_value, plan_attempt_num)
+            if plan_attempt_num == expected_attempt_num and attempt_num != expected_attempt_num:
+                return '分片 %s 报告 run_attempt 过期/不兼容: %s != %s（计划已在当前代次执行，分片结果必须为当前代次）' % (
+                    sid, attempt_value, expected_run_attempt)
+        return None
+
     for path in report_paths:
         try:
             rep = json.load(open(path, encoding='utf-8'))
@@ -538,6 +733,13 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
             continue
         ident = rep['identity']
         sid = ident['shard_id']
+        if strict_artifact_layout:
+            top = report_topdirs.get(path, '')
+            expected_name = 'test-shard-%d-%s' % (sid, expected_run_id)
+            if top != expected_name:
+                errors.append('分片 %s 报告所在产物目录与身份不一致: %s != %s' % (
+                    sid, top, expected_name))
+                identity_ok = False
         if sid in reports:
             errors.append('分片报告重复（同一分片多个报告）: shard %s @ %s 与 %s' % (
                 sid, seen_paths[sid], path))
@@ -548,35 +750,41 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
         if sid not in expected_shards:
             errors.append('出现计划外分片报告: shard %s @ %s' % (sid, path))
             identity_ok = False
+            report_identity_ok[sid] = False
             continue
         shard = expected_shards[sid]
+        sid_identity_ok = True
         if ident.get('run_id') != str(expected_run_id):
             errors.append('分片 %s 报告 run_id 与当前工作流不一致: %s != %s' % (
                 sid, ident.get('run_id'), expected_run_id))
-            identity_ok = False
-        if ident.get('run_attempt') != str(expected_run_attempt):
-            errors.append('分片 %s 报告 run_attempt 过期/不兼容: %s != %s（如为部分重跑请执行全量重跑）' % (
-                sid, ident.get('run_attempt'), expected_run_attempt))
-            identity_ok = False
+            sid_identity_ok = False
+        attempt_err = _attempt_error(sid, ident.get('run_attempt'))
+        if attempt_err:
+            errors.append(attempt_err)
+            sid_identity_ok = False
         if ident.get('head_sha') != str(expected_sha):
             errors.append('分片 %s 报告提交不一致: %s != %s' % (
                 sid, ident.get('head_sha'), expected_sha))
-            identity_ok = False
+            sid_identity_ok = False
         if ident.get('plan_digest') != plan['plan_digest']:
             errors.append('分片 %s 报告 plan_digest 不一致' % sid)
-            identity_ok = False
+            sid_identity_ok = False
         if ident.get('registry_digest') != plan['registry_digest']:
             errors.append('分片 %s 报告 registry_digest 不一致' % sid)
-            identity_ok = False
+            sid_identity_ok = False
         if ident.get('mode') != plan['mode']:
             errors.append('分片 %s 报告 mode 与计划不一致' % sid)
-            identity_ok = False
+            sid_identity_ok = False
         if ident.get('shard_name') != shard['name']:
             errors.append('分片 %s 报告 shard_name 不一致' % sid)
-            identity_ok = False
+            sid_identity_ok = False
         if ident.get('workflow') != workflow:
             errors.append('分片 %s 报告 workflow 不一致' % sid)
+            sid_identity_ok = False
+        report_identity_ok[sid] = sid_identity_ok
+        if not sid_identity_ok:
             identity_ok = False
+    # 严格布局下若目录内出现未知 shard 报告，report_topdir 会校验失败并计入 identity_ok
     checks['shard_job_status_success'] = shard_jobs_status == 'success'
     checks['reports_structurally_valid'] = structural_ok
     all_identity = identity_ok and bool(reports)
@@ -602,7 +810,7 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
         shard = expected_shards[sid]
         rep = reports.get(sid)
         if rep is None:
-            errors.append('缺少分片 %s 的报告（当前 run_attempt 可能为部分重跑；请全量重跑）' % sid)
+            errors.append('缺少分片 %s 的报告（请重新运行缺失分片或全量重跑）' % sid)
             valid_results = False
             shard_summaries.append({
                 'shard_id': sid, 'shard_name': shard['name'],
@@ -612,14 +820,7 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
             })
             continue
         ident = rep.get('identity') or {}
-        if any((
-            ident.get('run_id') != str(expected_run_id),
-            ident.get('run_attempt') != str(expected_run_attempt),
-            ident.get('head_sha') != str(expected_sha),
-            ident.get('plan_digest') != plan['plan_digest'],
-            ident.get('registry_digest') != plan['registry_digest'],
-            ident.get('mode') != plan['mode'],
-        )):
+        if not report_identity_ok.get(sid, False):
             # 身份已报错；不把不可信报告并入通过结果
             valid_results = False
             shard_summaries.append({
@@ -716,6 +917,7 @@ def aggregate_gate(plan_path, reports_dir, out_json, out_md,
     gate_ok = (
         not errors and checks.get('plan_job_success') and checks.get('all_shard_jobs_success')
         and checks.get('workflow_identity_present') and checks.get('plan_valid')
+        and checks.get('plan_identity_valid') and checks.get('artifact_layout_valid')
         and checks.get('all_shards_present') and checks.get('reports_structurally_valid')
         and checks.get('reports_identity_match') and checks.get('suite_set_matches_registry')
         and checks.get('each_suite_once') and valid_results
@@ -807,7 +1009,8 @@ def _remove_target_file(path):
 
 
 def run_shard(plan_path, shard_id, raw_json, raw_md, out_dir,
-              run_id=None, run_attempt=None, head_sha=None, workflow='tests'):
+              run_id=None, run_attempt=None, head_sha=None, workflow='tests',
+              plan_identity_path=None):
     registry = _registry()
     try:
         plan = json.load(open(plan_path, encoding='utf-8'))
@@ -826,6 +1029,16 @@ def run_shard(plan_path, shard_id, raw_json, raw_md, out_dir,
     run_id = run_id or os.environ.get('GITHUB_RUN_ID') or 'local'
     run_attempt = run_attempt or os.environ.get('GITHUB_RUN_ATTEMPT') or '1'
     head_sha = head_sha or os.environ.get('GITHUB_SHA') or 'local'
+    if plan_identity_path is not None:
+        payload, load_err = _load_plan_identity_file(plan_identity_path)
+        if load_err:
+            print('SHARD_RUN_FAILED: %s' % load_err)
+            return 125
+        id_errors = validate_plan_identity(
+            payload, plan, run_id, run_attempt, head_sha, workflow=workflow)
+        if id_errors:
+            print('SHARD_RUN_FAILED: 分片计划身份无效: ' + '；'.join(id_errors))
+            return 125
     report_path = os.path.join(out_dir, 'shard-report.json')
     summary_path = os.path.join(out_dir, 'shard-summary.md')
     # D4：运行 runner 前先清理本次目标路径上的旧报告，确保本次结果只来自本轮执行，
@@ -875,9 +1088,19 @@ def main(argv=None):
     rs.add_argument('--run-attempt', default=None)
     rs.add_argument('--head-sha', default=None)
     rs.add_argument('--workflow', default='tests')
+    rs.add_argument('--plan-identity', default=None)
+
+    sp = sub.add_parser('seal-plan')
+    sp.add_argument('--plan', required=True)
+    sp.add_argument('--out', required=True)
+    sp.add_argument('--run-id', default=None)
+    sp.add_argument('--run-attempt', default=None)
+    sp.add_argument('--head-sha', default=None)
+    sp.add_argument('--workflow', default='tests')
 
     ag = sub.add_parser('aggregate')
     ag.add_argument('--plan', required=True)
+    ag.add_argument('--plan-identity', default=None)
     ag.add_argument('--reports-dir', required=True)
     ag.add_argument('--out-json', required=True)
     ag.add_argument('--out-md', required=True)
@@ -887,6 +1110,7 @@ def main(argv=None):
     ag.add_argument('--shard-jobs-status', default='success')
     ag.add_argument('--plan-job-status', default='success')
     ag.add_argument('--expected-mode', choices=['parallel', 'serial'], default=None)
+    ag.add_argument('--strict-artifact-layout', action='store_true')
 
     vp = sub.add_parser('verify-plan')
     vp.add_argument('--plan', required=True)
@@ -897,7 +1121,24 @@ def main(argv=None):
         return run_shard(args.plan, args.shard_id, args.raw_json, args.raw_md,
                          args.out_dir, run_id=args.run_id,
                          run_attempt=args.run_attempt, head_sha=args.head_sha,
-                         workflow=args.workflow)
+                         workflow=args.workflow,
+                         plan_identity_path=args.plan_identity)
+    if args.cmd == 'seal-plan':
+        try:
+            plan = json.load(open(args.plan, encoding='utf-8'))
+            payload = seal_plan(
+                plan, args.out,
+                args.run_id or os.environ.get('GITHUB_RUN_ID') or 'local',
+                args.run_attempt or os.environ.get('GITHUB_RUN_ATTEMPT') or '1',
+                args.head_sha or os.environ.get('GITHUB_SHA') or 'local',
+                workflow=args.workflow)
+        except Exception as e:
+            print('PLAN_IDENTITY_FAILED: %s' % e)
+            return 2
+        print('PLAN_IDENTITY_SEALED: plan_digest=%s run_attempt=%s' % (
+            payload['identity']['plan_digest'],
+            payload['identity']['run_attempt']))
+        return 0
     if args.cmd == 'verify-plan':
         try:
             plan = json.load(open(args.plan, encoding='utf-8'))
@@ -922,7 +1163,9 @@ def main(argv=None):
             run_id, attempt, sha,
             shard_jobs_status=args.shard_jobs_status,
             plan_job_status=args.plan_job_status,
-            expected_mode=args.expected_mode)
+            expected_mode=args.expected_mode,
+            plan_identity_path=args.plan_identity,
+            strict_artifact_layout=args.strict_artifact_layout)
         print('M4A2_GATE_%s: report=%s' % ('PASS' if code == 0 else 'FAIL', args.out_md))
         for e in errors:
             print('  - ' + e)

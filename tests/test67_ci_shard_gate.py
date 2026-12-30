@@ -104,18 +104,25 @@ def make_raw(reg, plan, shard, run_id='100', attempt='1', sha='a' * 40,
 
 
 def write_reports(tmp, plan, reg, run_id='100', attempt='1', sha='a' * 40,
-                  mutate_raw=None, mutate_report=None):
+                  mutate_raw=None, mutate_report=None, attempts=None,
+                  layout='legacy', report_subpath=''):
     reports_dir = os.path.join(tmp, 'reports')
     os.makedirs(reports_dir, exist_ok=True)
     for shard in plan['shards']:
-        raw = make_raw(reg, plan, shard, run_id=run_id, attempt=attempt, sha=sha)
+        att = (attempts or {}).get(shard['id'], attempt)
+        raw = make_raw(reg, plan, shard, run_id=run_id, attempt=att, sha=sha)
         if mutate_raw:
             mutate_raw(shard, raw)
-        rep = gate_mod.seal_shard(raw, plan, shard['id'], run_id, attempt, sha,
+        rep = gate_mod.seal_shard(raw, plan, shard['id'], run_id, att, sha,
                                   runner_exit_code=0, registry=reg)
         if mutate_report:
             mutate_report(shard, rep)
-        sub = os.path.join(reports_dir, 'test-shard-%d-%s-%s' % (shard['id'], run_id, attempt))
+        if layout == 'stable':
+            sub = os.path.join(reports_dir, 'test-shard-%d-%s' % (shard['id'], run_id))
+        else:
+            sub = os.path.join(reports_dir, 'test-shard-%d-%s-%s' % (shard['id'], run_id, att))
+        if report_subpath:
+            sub = os.path.join(sub, report_subpath)
         os.makedirs(sub, exist_ok=True)
         with open(os.path.join(sub, 'shard-report.json'), 'w', encoding='utf-8') as f:
             json.dump(rep, f, ensure_ascii=False, indent=2)
@@ -124,17 +131,30 @@ def write_reports(tmp, plan, reg, run_id='100', attempt='1', sha='a' * 40,
 
 def run_aggregate(tmp, plan, reg, reports_dir, tag='out', run_id='100',
                   attempt='1', sha='a' * 40, shard_jobs_status='success',
-                  plan_job_status='success', plan_path=None):
+                  plan_job_status='success', plan_path=None,
+                  plan_identity=None, plan_identity_path=None,
+                  strict_artifact_layout=False):
     out_json = os.path.join(tmp, tag + '.json')
     out_md = os.path.join(tmp, tag + '.md')
     pp = plan_path or os.path.join(tmp, tag + '-plan.json')
     if plan is not None and plan_path is None:
         with open(pp, 'w', encoding='utf-8') as f:
             json.dump(plan, f, ensure_ascii=False)
+    if plan_identity is not None and plan_identity_path is None:
+        plan_identity_path = os.path.join(tmp, tag + '-plan-identity.json')
+        if plan_identity is True:
+            payload = gate_mod.seal_plan(plan, plan_identity_path, run_id, attempt, sha,
+                                         registry=reg)
+        else:
+            payload = plan_identity
+            with open(plan_identity_path, 'w', encoding='utf-8') as f:
+                json.dump(payload, f, ensure_ascii=False)
     code, errors = gate_mod.aggregate_gate(
         pp, reports_dir, out_json, out_md, run_id, attempt, sha,
         shard_jobs_status=shard_jobs_status, plan_job_status=plan_job_status,
-        registry=reg)
+        registry=reg,
+        plan_identity_path=plan_identity_path,
+        strict_artifact_layout=strict_artifact_layout)
     payload = json.load(open(out_json, encoding='utf-8')) if os.path.isfile(out_json) else None
     return code, errors, payload, out_json, out_md
 
@@ -501,10 +521,19 @@ def main():
           'name: node-22 / python-3.12' in summary_part
           and 'ci_shard_gate.py aggregate' in summary_part
           and 'needs:' in summary_part and 'if: always()' in summary_part)
-    check('A25 分片产物名称唯一（含 shard_id/run_id/run_attempt）且独立上传',
-          'test-shard-${{ matrix.shard_id }}-${{ github.run_id }}-${{ github.run_attempt }}'
-          in wf and 'shard-plan-${{ github.run_id }}-${{ github.run_attempt }}' in wf
-          and 'test-report-${{ github.run_id }}-${{ github.run_attempt }}' in wf
+    check('A25 分片产物名称按 run 稳定并使用显式 overwrite，plan 身份与严格布局接入汇总',
+          'test-shard-${{ matrix.shard_id }}-${{ github.run_id }}' in wf
+          and 'shard-plan-${{ github.run_id }}' in wf
+          and 'test-report-${{ github.run_id }}' in wf
+          and 'test-shard-${{ matrix.shard_id }}-${{ github.run_id }}-${{ github.run_attempt }}' not in wf
+          and 'shard-plan-${{ github.run_id }}-${{ github.run_attempt }}' not in wf
+          and 'test-report-${{ github.run_id }}-${{ github.run_attempt }}' not in wf
+          and 'overwrite: true' in wf
+          and 'ci_shard_gate.py seal-plan' in wf
+          and 'plan-identity.json' in wf
+          and '--plan-identity ci-artifacts/plan-identity.json' in wf
+          and 'pattern: test-shard-*-${{ github.run_id }}' in wf
+          and '--strict-artifact-layout' in wf
           and 'tests/browser/artifacts/' in wf)
     check('A26 workflow 提供 workflow_dispatch 串行回退模式且使用同一汇总门禁',
           'mode:' in wf and 'serial' in wf and '--mode "$MODE"' in wf
@@ -887,6 +916,419 @@ def main():
     finally:
         gate_mod._registry = orig_registry
         gate_mod.subprocess.run = orig_subprocess_run
+
+    # ================= CI-Q1：artifact 重跑兼容性专项故障注入 =================
+    orig_registry_q = gate_mod._registry
+    orig_run_q = gate_mod.subprocess.run
+    try:
+        q_root = os.path.join(tmp, 'ciq1')
+        os.makedirs(q_root, exist_ok=True)
+
+        def qdir(name):
+            d = os.path.join(q_root, name)
+            os.makedirs(d, exist_ok=True)
+            return d
+
+        def q_plan(d, plan=p1):
+            path = os.path.join(d, 'plan.json')
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump(plan, f, ensure_ascii=False)
+            return path
+
+        def q_identity(d, plan=p1, attempt='1', run_id='100', sha='a' * 40,
+                       tag='identity', mutate=None):
+            path = os.path.join(d, tag + '.json')
+            payload = gate_mod.seal_plan(plan, path, run_id, attempt, sha, registry=reg)
+            if mutate:
+                mutate(payload)
+                with open(path, 'w', encoding='utf-8') as f:
+                    json.dump(payload, f, ensure_ascii=False)
+            return path
+
+        def q_reports(d, attempts=None, mutate_raw=None, mutate_report=None,
+                      run_id='100', sha='a' * 40, skip=None, nested=True,
+                      extra_dirs=None, duplicate_sub=None,
+                      extra_dir_report=None):
+            rd = os.path.join(d, 'downloaded-shards')
+            os.makedirs(rd, exist_ok=True)
+            attempts = attempts or {}
+            skip = set(skip or [])
+            for shard in p1['shards']:
+                sid = shard['id']
+                if sid in skip:
+                    continue
+                att = str(attempts.get(sid, '1'))
+                raw = make_raw(reg, p1, shard, run_id=run_id, attempt=att, sha=sha)
+                if mutate_raw:
+                    mutate_raw(shard, raw)
+                rep = gate_mod.seal_shard(raw, p1, sid, run_id, att, sha,
+                                          runner_exit_code=0, registry=reg)
+                if mutate_report:
+                    mutate_report(shard, rep)
+                art = 'test-shard-%d-%s' % (sid, run_id)
+                sub = (os.path.join(rd, art, 'ci-artifacts', 'shard-%d' % sid)
+                       if nested else os.path.join(rd, art))
+                os.makedirs(sub, exist_ok=True)
+                with open(os.path.join(sub, 'shard-report.json'), 'w', encoding='utf-8') as f:
+                    json.dump(rep, f, ensure_ascii=False, indent=2)
+                if duplicate_sub is not None and sid == duplicate_sub:
+                    dup = os.path.join(rd, art, 'dup')
+                    os.makedirs(dup, exist_ok=True)
+                    with open(os.path.join(dup, 'shard-report.json'), 'w', encoding='utf-8') as f:
+                        json.dump(rep, f, ensure_ascii=False)
+            for name in (extra_dirs or {}):
+                full = os.path.join(rd, name)
+                os.makedirs(full, exist_ok=True)
+                with open(os.path.join(full, 'note.txt'), 'w', encoding='utf-8') as f:
+                    f.write('extra')
+            if extra_dir_report:
+                for name, rep in extra_dir_report.items():
+                    full = os.path.join(rd, name)
+                    os.makedirs(full, exist_ok=True)
+                    with open(os.path.join(full, 'shard-report.json'), 'w', encoding='utf-8') as f:
+                        json.dump(rep, f, ensure_ascii=False)
+            return rd
+
+        def q_run(d, tag, rd, pp, ip, attempt='1', run_id='100', sha='a' * 40,
+                  shard_jobs_status='success', plan_job_status='success'):
+            oj = os.path.join(d, tag + '.json')
+            om = os.path.join(d, tag + '.md')
+            code, errs = gate_mod.aggregate_gate(
+                pp, rd, oj, om, run_id, attempt, sha,
+                shard_jobs_status=shard_jobs_status,
+                plan_job_status=plan_job_status,
+                registry=reg, plan_identity_path=ip,
+                strict_artifact_layout=True)
+            payload = json.load(open(oj, encoding='utf-8')) if os.path.isfile(oj) else None
+            return code, errs, payload
+
+        # Q1 正常首次运行
+        d = qdir('normal')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip)
+        check('Q1 正常首次运行：稳定命名+计划身份+严格布局 PASS',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs
+              and payload['workflow']['plan_run_attempt'] == '1'
+              and payload['m4a2_gate']['checks'].get('plan_identity_valid') is True
+              and payload['m4a2_gate']['checks'].get('artifact_layout_valid') is True
+              and payload['pass'] == 8, (code, errs[:2]))
+
+        # Q2 第一次成功计划 + 第二次单个分片重跑（plan attempt=1，shard3=2）
+        d = qdir('single_rerun')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        rd = q_reports(d, attempts={3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q2 首次成功计划 + 第二次单分片重跑 PASS（混合可信代次）',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs
+              and payload['pass'] == 8, (code, errs[:2]))
+
+        # Q3 第三次重复重跑：多分片先后重跑（attempt 1/2/3 混合）
+        d = qdir('third_rerun')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        rd = q_reports(d, attempts={2: '2', 3: '3'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='3')
+        check('Q3 第三次重复重跑 PASS（plan=1，shards 1/2/3 混合）',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs,
+              (code, errs[:2]))
+
+        # Q3b 多个分片重跑
+        d = qdir('multi_rerun')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        rd = q_reports(d, attempts={1: '2', 3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q3b 多个分片同时重跑 PASS',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs,
+              (code, errs[:2]))
+
+        # Q3c 最终汇总 job 单独重跑（plan=1，shards=1/2，expected=3）
+        d = qdir('summary_only')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        rd = q_reports(d, attempts={2: '2', 3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='3')
+        check('Q3c 最终汇总 Job 单独重跑 PASS（不要求分片重跑）',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs,
+              (code, errs[:2]))
+
+        # Q4 全量重跑与 artifact 重名（plan attempt=2 + 全部分片 attempt=2）
+        d = qdir('full_rerun')
+        pp = q_plan(d); ip = q_identity(d, attempt='2')
+        rd = q_reports(d, attempts={0: '2', 1: '2', 2: '2', 3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q4 全量重跑（稳定 artifact 名 overwrite 覆盖）PASS',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs
+              and payload['workflow']['plan_run_attempt'] == '2', (code, errs[:2]))
+
+        # Q4b 计划在当前代次重跑时，旧代次分片结果必须拒绝（不可混用旧成功）
+        d = qdir('full_rerun_stale')
+        pp = q_plan(d); ip = q_identity(d, attempt='2')
+        rd = q_reports(d, attempts={0: '1', 1: '2', 2: '2', 3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q4b 当前代次计划 + 旧代次分片报告被拒绝（过期）',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('过期' in e for e in errs), (code, errs[:2]))
+
+        # Q5 单个分片结果覆盖：旧成功被新成功覆盖，最终按当前稳定产物 PASS
+        d = qdir('single_overwrite')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        q_reports(d, attempts={3: '1'},
+                  mutate_report=lambda sh, rep: rep.update({'runner_exit_code': 1})
+                  if sh['id'] == 3 else None)
+        rd = q_reports(d, attempts={3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q5 单个分片结果覆盖（同一稳定 artifact 仅保留最新 attempt=2）PASS',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs,
+              (code, errs[:2]))
+
+        # Q6 缺失 shard plan / 缺失计划身份
+        d = qdir('missing_plan_identity')
+        pp = q_plan(d); ip = os.path.join(d, 'not-exist-identity.json')
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q6 缺失计划身份封签直接失败关闭',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('计划身份文件不可读取' in e for e in errs), (code, errs[:2]))
+        d = qdir('missing_plan_file')
+        ip = q_identity(d)
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, os.path.join(d, 'missing-plan.json'), ip, attempt='1')
+        check('Q6b 缺失分片计划文件直接失败关闭',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('计划文件缺失' in e or '计划不可读取' in e for e in errs), (code, errs[:2]))
+
+        # Q7 缺失分片结果 / 缺失产物目录
+        d = qdir('missing_shard')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, skip={3})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q7 缺失分片结果/产物目录失败（严格布局）',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('缺少分片' in e for e in errs), (code, errs[:3]))
+
+        # Q8 错误 commit SHA（计划身份与报告两层）
+        d = qdir('wrong_sha')
+        pp = q_plan(d); ip = q_identity(d, sha='b' * 40)
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q8 计划身份错误 commit SHA 被拒绝',
+              code != 0 and payload and any('提交不一致' in e for e in errs), (code, errs[:2]))
+        d = qdir('wrong_report_sha')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, sha='b' * 40)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q8b 分片报告错误 commit SHA 被拒绝',
+              code != 0 and payload and any('提交不一致' in e for e in errs), (code, errs[:2]))
+
+        # Q9 错误 run ID（计划身份与报告）
+        d = qdir('wrong_run')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, run_id='99')
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q9 分片报告错误 run_id 被拒绝',
+              code != 0 and payload and any('run_id' in e for e in errs), (code, errs[:2]))
+        d = qdir('wrong_plan_run')
+        pp = q_plan(d); ip = q_identity(d, run_id='99')
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q9b 计划身份错误 run_id 被拒绝',
+              code != 0 and payload and any('run_id' in e for e in errs), (code, errs[:2]))
+
+        # Q10 错误计划摘要（报告 plan_digest 与计划身份 plan_digest）
+        d = qdir('wrong_plan_digest_report')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, mutate_report=lambda sh, rep: rep['identity'].update(
+            {'plan_digest': '0' * 64}) if sh['id'] == 0 else None)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q10 分片报告错误 plan_digest 被拒绝',
+              code != 0 and payload and any('plan_digest' in e for e in errs), (code, errs[:2]))
+        d = qdir('wrong_plan_digest_identity')
+        pp = q_plan(d)
+        ip = q_identity(d, mutate=lambda p: p['identity'].update({'plan_digest': '0' * 64}))
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q10b 计划身份错误 plan_digest 被拒绝',
+              code != 0 and payload and any('计划身份' in e and 'plan_digest' in e for e in errs),
+              (code, errs[:2]))
+
+        # Q11 重复分片 / 未知或过期命名产物目录
+        d = qdir('dup_shard')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, duplicate_sub=0)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q11 同一分片产物内重复 shard-report.json 被拒绝',
+              code != 0 and payload and any('必须恰好包含一个' in e or '重复' in e for e in errs),
+              (code, errs[:2]))
+        d = qdir('legacy_dir')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, extra_dirs={'test-shard-0-100-1': True})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q11b 旧 attempt 命名/未知分片产物目录被严格布局拒绝',
+              code != 0 and payload and any('布局' in e for e in errs), (code, errs[:2]))
+
+        # Q12 失败结果不能被旧成功结果掩盖
+        d = qdir('fail_not_masked')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        # 先写入全部分片 attempt=1 成功产物，再让 shard3 在 attempt=2 失败覆盖同目录
+        old_rd = q_reports(d, attempts={})
+        # 保存 shard3 旧成功报告用于尝试“历史成功”并存
+        old_rep_path = os.path.join(old_rd, 'test-shard-3-100', 'ci-artifacts', 'shard-3', 'shard-report.json')
+        old_success = json.load(open(old_rep_path, encoding='utf-8'))
+        # 读取全部 shard 旧成功报告以便构造并存旧成功目录
+        old_reports = {}
+        for sid in range(4):
+            p = os.path.join(old_rd, 'test-shard-%d-100' % sid, 'ci-artifacts', 'shard-%d' % sid, 'shard-report.json')
+            old_reports['test-shard-%d-100-1' % sid] = json.load(open(p, encoding='utf-8'))
+        rd = q_reports(d, attempts={3: '2'},
+                       mutate_raw=lambda sh, raw: raw['results'][0].update(
+                           {'ok': False, 'exit': 1, 'fails': ['FAIL CI-Q1 proof']}) if sh['id'] == 3 else None,
+                       mutate_report=lambda sh, rep: rep.update({'runner_exit_code': 1})
+                       if sh['id'] == 3 else None,
+                       extra_dir_report=old_reports)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q12 attempt=2 失败分片不得被 attempt=1 历史成功掩盖（同时旧命名目录被拒绝）',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('布局' in e or '未通过' in e or 'runner_exit_code' in e for e in errs),
+              (code, errs[:3]))
+
+        # Q13 计划身份 run_attempt 超前于当前代次
+        d = qdir('future_plan_attempt')
+        pp = q_plan(d); ip = q_identity(d, attempt='3')
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='2')
+        check('Q13 计划身份 run_attempt 超前当前代次被拒绝',
+              code != 0 and payload and any('超前' in e or '过期' in e for e in errs), (code, errs[:2]))
+
+        # Q14 计划身份封签 API 校验
+        d = qdir('seal_api')
+        good = gate_mod.seal_plan(p1, os.path.join(d, 'id.json'), '100', '1', 'a' * 40, registry=reg)
+        bad_attempt = False
+        try:
+            gate_mod.seal_plan(p1, os.path.join(d, 'bad.json'), '100', '0', 'a' * 40, registry=reg)
+        except Exception:
+            bad_attempt = True
+        check('Q14 seal_plan 生成合法身份并拒绝非法 run_attempt',
+              good['kind'] == 'm4a2-plan-identity' and good['identity']['run_attempt'] == '1'
+              and good['identity']['plan_digest'] == p1['plan_digest'] and bad_attempt,
+              good['identity'])
+
+        # Q15 run_shard：接受复用旧计划身份（attempt=1 < 当前=2），拒绝错误身份且不执行测试
+        d = qdir('run_shard_identity')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        gate_mod._registry = lambda: reg
+        raw_json = os.path.join(d, 'shard-0.raw.json')
+        raw_md = os.path.join(d, 'shard-0.raw.md')
+        out_dir = os.path.join(d, 'shard-0')
+        called = {'n': 0}
+
+        def _fake_run_q(cmd, cwd=None, **kw):
+            called['n'] += 1
+            i_json = cmd.index('--json') + 1
+            i_md = cmd.index('--report') + 1
+            raw = make_raw(reg, p1, p1['shards'][0])
+            with open(cmd[i_json], 'w', encoding='utf-8') as f:
+                json.dump(raw, f, ensure_ascii=False)
+            with open(cmd[i_md], 'w', encoding='utf-8') as f:
+                f.write('# q report\n')
+            return _Proc(0)
+
+        gate_mod.subprocess.run = _fake_run_q
+        rc_ok = gate_mod.run_shard(pp, 0, raw_json, raw_md, out_dir,
+                                   run_id='100', run_attempt='2', head_sha='a' * 40,
+                                   plan_identity_path=ip)
+        rep_ok = json.load(open(os.path.join(out_dir, 'shard-report.json'), encoding='utf-8')) \
+            if os.path.isfile(os.path.join(out_dir, 'shard-report.json')) else {}
+        check('Q15 run_shard 接受复用的旧计划身份并封签当前 attempt=2',
+              rc_ok == 0 and called['n'] == 1
+              and rep_ok.get('identity', {}).get('run_attempt') == '2'
+              and rep_ok.get('identity', {}).get('run_id') == '100',
+              (rc_ok, called, rep_ok.get('identity')))
+        # 错误身份：错误 SHA，必须在执行 runner 前失败
+        bad_ip = q_identity(d, attempt='1', sha='b' * 40, tag='bad-identity')
+        called['n'] = 0
+        rc_bad = gate_mod.run_shard(pp, 0, os.path.join(d, 'bad.raw.json'),
+                                    os.path.join(d, 'bad.raw.md'),
+                                    os.path.join(d, 'bad-out'),
+                                    run_id='100', run_attempt='2', head_sha='a' * 40,
+                                    plan_identity_path=bad_ip)
+        check('Q15b run_shard 错误计划身份在运行测试前失败关闭',
+              rc_bad == 125 and called['n'] == 0, (rc_bad, called))
+        # 缺失身份文件
+        rc_missing = gate_mod.run_shard(pp, 0, os.path.join(d, 'miss.raw.json'),
+                                        os.path.join(d, 'miss.raw.md'),
+                                        os.path.join(d, 'miss-out'),
+                                        run_id='100', run_attempt='2', head_sha='a' * 40,
+                                        plan_identity_path=os.path.join(d, 'missing-id.json'))
+        check('Q15c run_shard 缺失计划身份文件失败关闭',
+              rc_missing == 125 and called['n'] == 0, (rc_missing, called))
+
+        # Q16 重跑分片在运行/上传前异常退出：旧代次成功产物仍在，但分片 job 失败必须失败关闭
+        d = qdir('stale_success_job_failed')
+        pp = q_plan(d); ip = q_identity(d, attempt='1')
+        rd = q_reports(d)  # 仅保留 attempt=1 的旧成功产物（本轮重跑未上传新产物）
+        code, errs, payload = q_run(d, 'out_fail', rd, pp, ip, attempt='2',
+                                    shard_jobs_status='failure')
+        check('Q16 重跑分片未上传新产物、旧成功产物仍在但 job 失败 → 失败关闭',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('分片 job' in e for e in errs)
+              and payload['m4a2_gate']['checks'].get('all_shard_jobs_success') is False,
+              (code, errs[:2]))
+        code, errs, payload = q_run(d, 'out_ok', rd, pp, ip, attempt='2')
+        check('Q16b 同一旧成功产物在分片 job 全部成功时可合法复用（对照）',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs,
+              (code, errs[:2]))
+
+        # Q17 Attempt 2 重新生成计划，Attempt 3 单独重跑 aggregate
+        d = qdir('plan2_agg3')
+        pp = q_plan(d); ip = q_identity(d, attempt='2')
+        rd = q_reports(d, attempts={0: '2', 1: '2', 2: '2', 3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='3')
+        check('Q17 计划在 attempt=2 重新生成、attempt=3 单独重跑 aggregate PASS',
+              code == 0 and payload and payload['verdict'] == 'PASS' and not errs
+              and payload['workflow']['plan_run_attempt'] == '2', (code, errs[:2]))
+        d = qdir('plan2_agg3_stale')
+        pp = q_plan(d); ip = q_identity(d, attempt='2')
+        rd = q_reports(d, attempts={0: '1', 1: '2', 2: '2', 3: '2'})
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='3')
+        check('Q17b 计划在 attempt=2 重新生成后，attempt=1 旧分片在 attempt=3 被拒绝',
+              code != 0 and payload and payload['verdict'] == 'FAIL'
+              and any('早于计划身份' in e or '过期' in e for e in errs), (code, errs[:2]))
+
+        # Q18 当前有效计划与分片报告的 registry_digest 必须一致
+        d = qdir('wrong_registry_report')
+        pp = q_plan(d); ip = q_identity(d)
+        rd = q_reports(d, mutate_report=lambda sh, rep: rep['identity'].update(
+            {'registry_digest': '0' * 64}) if sh['id'] == 0 else None)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q18a 分片报告错误 registry_digest 被拒绝',
+              code != 0 and payload and any('registry_digest' in e for e in errs),
+              (code, errs[:2]))
+        d = qdir('wrong_registry_identity')
+        pp = q_plan(d)
+        ip = q_identity(d, mutate=lambda p: p['identity'].update(
+            {'registry_digest': '0' * 64}))
+        rd = q_reports(d)
+        code, errs, payload = q_run(d, 'out', rd, pp, ip, attempt='1')
+        check('Q18b 计划身份错误 registry_digest 被拒绝',
+              code != 0 and payload and any('registry_digest' in e for e in errs),
+              (code, errs[:2]))
+
+        # Q19 PR 合成 merge commit 与 push commit 共用同一事件 SHA 口径
+        wf_text = open(os.path.join(ROOT, '.github', 'workflows', 'tests.yml'),
+                       encoding='utf-8').read()
+        check('Q19 workflow 三处身份统一使用事件 GITHUB_SHA（PR merge commit / push 同口径）',
+              wf_text.count('--head-sha "$GITHUB_SHA"') == 2
+              and wf_text.count('--expected-sha "$GITHUB_SHA"') == 1
+              and wf_text.count('--run-id "$GITHUB_RUN_ID"') == 2
+              and wf_text.count('--run-attempt "$GITHUB_RUN_ATTEMPT"') == 2
+              and '--expected-run-id "$GITHUB_RUN_ID"' in wf_text
+              and '--expected-run-attempt "$GITHUB_RUN_ATTEMPT"' in wf_text
+              and 'pull_request.head.sha' not in wf_text
+              and 'github.head_ref' not in wf_text,
+              (wf_text.count('--head-sha "$GITHUB_SHA"'),
+               wf_text.count('--expected-sha "$GITHUB_SHA"')))
+    finally:
+        gate_mod._registry = orig_registry_q
+        gate_mod.subprocess.run = orig_run_q
 
     # 清理临时目录
     shutil.rmtree(tmp, ignore_errors=True)
