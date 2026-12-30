@@ -1,0 +1,9 @@
+{
+  "indexStatus": 200,
+  "csp": "default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'",
+  "hasUnsafeInline": false,
+  "hasUnsafeEval": false,
+  "policyPath": "scripts/pages_publish_policy.json",
+  "policySha256": "5a0c4d018a7b77b056016e7112083bf4c41c2d6d746eeb268661aebc3cd2c9e2",
+  "liveIndexSha256": "c887e6d6b6f348045ac446b8cbe521ed4a69e33ae36404d6db6cd42638c1aa94"
+}

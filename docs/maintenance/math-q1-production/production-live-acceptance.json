@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "phase": "Math-Q1-P-Production-Acceptance",
+  "generatedAt": "2026-12-30T03:02:21.114Z",
+  "baseUrl": "https://ericzhao666.github.io/blog/",
+  "staticPages": {
+    "robotics-textbook-notes": {
+      "status": 200,
+      "formulaCount": 1,
+      "mathml": 1,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 11,
+      "leaked": false,
+      "ok": true
+    },
+    "multi-sensor-condition-monitoring-health-features": {
+      "status": 200,
+      "formulaCount": 7,
+      "mathml": 7,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 3,
+      "leaked": false,
+      "ok": true
+    },
+    "rotating-machinery-vibration-envelope-order-analysis": {
+      "status": 200,
+      "formulaCount": 4,
+      "mathml": 4,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 3,
+      "leaked": false,
+      "ok": true
+    },
+    "equipment-health-index-construction-validation": {
+      "status": 200,
+      "formulaCount": 1,
+      "mathml": 1,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 5,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-time-series-anomaly-detection-unsupervised": {
+      "status": 200,
+      "formulaCount": 1,
+      "mathml": 1,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 3,
+      "leaked": false,
+      "ok": true
+    },
+    "multi-condition-equipment-health-assessment-baseline": {
+      "status": 200,
+      "formulaCount": 3,
+      "mathml": 3,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 4,
+      "leaked": false,
+      "ok": true
+    },
+    "data-driven-fault-diagnosis-deep-learning": {
+      "status": 200,
+      "formulaCount": 2,
+      "mathml": 2,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 2,
+      "leaked": false,
+      "ok": true
+    },
+    "predictive-maintenance-decision-risk-cost": {
+      "status": 200,
+      "formulaCount": 1,
+      "mathml": 1,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 2,
+      "leaked": false,
+      "ok": true
+    },
+    "robot-kinematic-calibration-qp-ik": {
+      "status": 200,
+      "formulaCount": 43,
+      "mathml": 43,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "robot-dynamics-identification-friction-feedforward": {
+      "status": 200,
+      "formulaCount": 29,
+      "mathml": 29,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "path-blending-constrained-time-parameterization": {
+      "status": 200,
+      "formulaCount": 44,
+      "mathml": 44,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "jerk-limited-online-trajectory-generation": {
+      "status": 200,
+      "formulaCount": 44,
+      "mathml": 44,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-servo-cascade-zpetc-dob": {
+      "status": 200,
+      "formulaCount": 35,
+      "mathml": 35,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "multiaxis-synchronization-contour-error-control": {
+      "status": 200,
+      "formulaCount": 31,
+      "mathml": 31,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "robot-vibration-analysis-input-shaping": {
+      "status": 200,
+      "formulaCount": 46,
+      "mathml": 46,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "passivity-impedance-admittance-energy-tank": {
+      "status": 200,
+      "formulaCount": 30,
+      "mathml": 30,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "realtime-mpc-motion-control-solvers": {
+      "status": 200,
+      "formulaCount": 28,
+      "mathml": 28,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "dynamic-motion-planning-cbf-collision-avoidance": {
+      "status": 200,
+      "formulaCount": 28,
+      "mathml": 28,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "robot-execution-monitoring-collision-fault-recovery": {
+      "status": 200,
+      "formulaCount": 24,
+      "mathml": 24,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "multiaxis-flexible-servo-motion-vibration-case": {
+      "status": 200,
+      "formulaCount": 71,
+      "mathml": 71,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 0,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-timeseries-acquisition-time-sync": {
+      "status": 200,
+      "formulaCount": 28,
+      "mathml": 28,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "multirate-signal-alignment-resampling": {
+      "status": 200,
+      "formulaCount": 43,
+      "mathml": 43,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-signal-preprocessing-filtering-outliers": {
+      "status": 200,
+      "formulaCount": 22,
+      "mathml": 22,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "fft-stft-time-frequency-analysis": {
+      "status": 200,
+      "formulaCount": 40,
+      "mathml": 40,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "motion-trajectory-differentiation-vibration-features": {
+      "status": 200,
+      "formulaCount": 35,
+      "mathml": 35,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-steady-state-detection-regime-segmentation": {
+      "status": 200,
+      "formulaCount": 29,
+      "mathml": 29,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "changepoint-detection-process-drift-analysis": {
+      "status": 200,
+      "formulaCount": 37,
+      "mathml": 37,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "multivariate-timeseries-correlation-lag-analysis": {
+      "status": 200,
+      "formulaCount": 37,
+      "mathml": 37,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-soft-sensing-state-estimation": {
+      "status": 200,
+      "formulaCount": 28,
+      "mathml": 28,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "timeseries-forecasting-predictive-uncertainty": {
+      "status": 200,
+      "formulaCount": 16,
+      "mathml": 16,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "industrial-tsdb-realtime-streaming-architecture": {
+      "status": 200,
+      "formulaCount": 7,
+      "mathml": 7,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 1,
+      "leaked": false,
+      "ok": true
+    },
+    "stamping-press-lubrication-multivariate-diagnosis-case": {
+      "status": 200,
+      "formulaCount": 55,
+      "mathml": 55,
+      "errors": 0,
+      "emInMath": 0,
+      "styleInMath": 0,
+      "mathInCode": 0,
+      "preCodeCount": 3,
+      "leaked": false,
+      "ok": true
+    }
+  },
+  "spaConsistency": {
+    "postsChecked": 32,
+    "failures": []
+  },
+  "representative": {
+    "R10": {
+      "id": "robot-kinematic-calibration-qp-ik",
+      "katex": 43,
+      "math": 43,
+      "rendered": 43,
+      "hasMatrix": false,
+      "hasCases": true,
+      "hasSVD": false,
+      "hasLM": false,
+      "errors": 0,
+      "zeroHeight": 0,
+      "csp": 0,
+      "visibleLeak": false
+    },
+    "R8": {
+      "id": "rotating-machinery-vibration-envelope-order-analysis",
+      "katex": 4,
+      "math": 4,
+      "rendered": 4,
+      "hasMatrix": false,
+      "hasCases": false,
+      "hasSVD": false,
+      "hasLM": false,
+      "errors": 0,
+      "zeroHeight": 0,
+      "csp": 0,
+      "visibleLeak": false
+    },
+    "R11": {
+      "id": "multivariate-timeseries-correlation-lag-analysis",
+      "katex": 37,
+      "math": 37,
+      "rendered": 37,
+      "hasMatrix": false,
+      "hasCases": false,
+      "hasSVD": false,
+      "hasLM": false,
+      "errors": 0,
+      "zeroHeight": 0,
+      "csp": 0,
+      "visibleLeak": false
+    },
+    "M5A": {
+      "id": "multiaxis-flexible-servo-motion-vibration-case",
+      "katex": 71,
+      "math": 71,
+      "rendered": 71,
+      "hasMatrix": false,
+      "hasCases": false,
+      "hasSVD": false,
+      "hasLM": false,
+      "errors": 0,
+      "zeroHeight": 0,
+      "csp": 0,
+      "visibleLeak": false
+    }
+  },
+  "editorPreview": {
+    "katex": 4,
+    "mathInCode": 0,
+    "preCodes": [
+      "$$E=mc^2$$\n",
+      "\\[notmath\\]\n"
+    ],
+    "hasRawDisplay": true,
+    "hasRawBracket": true,
+    "csp": 0
+  },
+  "theme": {
+    "colorLight": "rgb(22, 24, 29)",
+    "colorDark": "rgb(230, 232, 235)",
+    "changed": true,
+    "themeAttr": "dark"
+  },
+  "mobile": {
+    "docOverflow": false,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "mathBlocks": 4,
+    "scrollableBlocks": 3,
+    "katex": 43,
+    "csp": 0
+  },
+  "cacheSecurity": {
+    "freshAndOffline": {
+      "homeCards": 150,
+      "cacheKeys": [
+        "blog-2026-12-30-1",
+        "blog-rt-2026-12-30-1"
+      ],
+      "preCachedKatexCount": 0,
+      "homeKatexRequests": [],
+      "nonMathStaticKatexRequests": [],
+      "nonMathSpaKatexRequests": [],
+      "onlineMathKatexRequests": 11,
+      "cachedMath": {
+        "keys": [
+          "blog-2026-12-30-1",
+          "blog-rt-2026-12-30-1"
+        ],
+        "katexCached": 11
+      },
+      "offlineState": {
+        "katex": 43,
+        "math": 43,
+        "bodyLen": 7352,
+        "csp": 0
+      },
+      "csp": 0,
+      "pageErrors": []
+    },
+    "fallbackMathML": {
+      "mathml": 43,
+      "fallbackFlag": 43,
+      "bodyLen": 6742,
+      "csp": 0
+    }
+  },
+  "errors": [],
+  "staticSummary": {
+    "postsChecked": 32,
+    "totalFormulas": 850,
+    "failures": []
+  },
+  "robotKinematicArticle": {
+    "total": 43,
+    "matrixTexCount": 0,
+    "casesTexCount": 1,
+    "svdTexCount": 0,
+    "lmTexCount": 0,
+    "hasSection": true,
+    "hasSubscriptSuperscript": true
+  },
+  "stampingCodeBlocks": {
+    "formulas": 55,
+    "codeBlocks": 3,
+    "codeTextSample": "# 核心脚本（目录 docs/content/robotics-r11/case/）\n#-------------------\n#---------------",
+    "mathInCode": 0
+  },
+  "pageErrors": [],
+  "performance": {
+    "firstScreenJsFiles": [
+      "js/early-loader.js",
+      "js/data.js",
+      "js/user-posts.js",
+      "js/knowledge.js",
+      "js/app.js"
+    ],
+    "firstScreenJsMeasuredFromLiveManifestBytes": 609151,
+    "declaredBytes": 609151,
+    "budgetBytes": 640000,
+    "headroomBytes": 30849,
+    "withinBudget": true
+  },
+  "ok": true,
+  "featureVerification": {
+    "file": "math-feature-verification.json",
+    "ok": true,
+    "robotKinematic": {
+      "text": {
+        "sectionPresent": true,
+        "svdTextPresent": true,
+        "lmTextPresent": true,
+        "identifiableTextPresent": true,
+        "formulasWithSubOrSup": 31,
+        "mathSubSupCount": 94,
+        "totalFormulas": 43,
+        "csp": 0
+      },
+      "features": {
+        "\\Delta\\mathbf{P} = \\boldsymbol{\\Phi}\\Delta\\boldsymbol{\\xi}": [
+          {
+            "tex": "\\Delta\\mathbf{P} = \\boldsymbol{\\Phi}\\Delta\\boldsymbol{\\xi} + \\mathbf{E}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 0,
+            "mtableAny": false
+          }
+        ],
+        "\\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^T": [
+          {
+            "tex": "\\boldsymbol{\\Phi} = \\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^T",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 1,
+            "mtableAny": false
+          }
+        ],
+        "\\sigma_j < \\tau_{\\text{svd}}": [
+          {
+            "tex": "\\sigma_j < \\tau_{\\text{svd}}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 2,
+            "mtableAny": false
+          }
+        ],
+        "\\boldsymbol{\\Phi}^T \\mathbf{W} \\boldsymbol{\\Phi} + \\lambda \\mathbf{I}": [
+          {
+            "tex": "\\Delta\\boldsymbol{\\xi}^{(t+1)} = \\left(\\boldsymbol{\\Phi}^T \\mathbf{W} \\boldsymbol{\\Phi} + \\lambda \\mathbf{I}\\right)^{-1} \\boldsymbol{\\Phi}^T \\mathbf{W} \\Delta\\mathbf{P}^{(t)}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 38.796875,
+            "msubsup": 5,
+            "mtableAny": false
+          }
+        ],
+        "O_1 =": [
+          {
+            "tex": "O_1 = \\frac{(\\sigma_1 \\sigma_2 \\cdots \\sigma_r)^{1/r}}{\\sqrt{N}}",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 5,
+            "mtableAny": false
+          }
+        ],
+        "O_2 =": [
+          {
+            "tex": "O_2 = \\sigma_r / \\sigma_1",
+            "katex": true,
+            "math": true,
+            "mtable": false,
+            "katexMtable": false,
+            "error": false,
+            "height": 20,
+            "msubsup": 3,
+            "mtableAny": false
+          }
+        ]
+      },
+      "cases": [
+        {
+          "tex": "\\dot{\\mathbf{q}} = \\mathbf{J}^T \\left(\\mathbf{J}\\mathbf{J}^T + \\lambda^2 \\mathbf{I}\\right)^{-1} \\mathbf{v}_d, \\qquad \\lambda^2(\\sigma_{\\min}) = \\begin{cases} 0, & \\sigma_{\\min} \\ge \\epsilon \\\\ \\lambda_{\\max}^2 \\left(1 - \\left(\\frac{\\sigma_{\\min}}{\\epsilon}\\right)^2\\right), & \\sigma_{\\min} < \\epsilon \\end{cases}",
+          "katex": true,
+          "math": true,
+          "mtable": true,
+          "katexMtable": true,
+          "error": false,
+          "height": 62.71875,
+          "msubsup": 12,
+          "mtableAny": true
+        }
+      ]
+    },
+    "matrixTrajectory": {
+      "matrixFormulas": [
+        {
+          "tex": "\\mathbf{x}_{k+1} = \\begin{bmatrix} 1 & \\Delta t & \\frac{1}{2}\\Delta t^2 \\\\ 0 & 1 & \\Delta t \\\\ 0 & 0 & 1 \\end{bmatrix}\\mathbf{x}_k + \\mathbf{w}_k, \\qquad y_k = \\begin{bmatrix} 1 & 0 & 0 \\end{bmatrix}\\mathbf{x}_k + v_k",
+          "katex": true,
+          "math": true,
+          "mtable": true,
+          "katexMtable": true,
+          "error": false,
+          "height": 69.78125,
+          "msubsup": 7,
+          "mtableAny": true
+        }
+      ],
+      "general": {
+        "katex": 35,
+        "math": 35,
+        "mtableCount": 2,
+        "csp": 0
+      }
+    },
+    "dynamicMotionCases": {
+      "cases": [
+        {
+          "tex": "\\mathbf{u}^* = \\arg\\min_{\\mathbf{u}} \\;\\; \\frac{1}{2}\\|\\mathbf{u} - \\mathbf{u}_{\\text{nom}}\\|_2^2 \\qquad \\text{s.t.} \\;\\; \\begin{cases} L_f h_j(\\mathbf{x}) + L_g h_j(\\mathbf{x})\\mathbf{u} \\ge -\\gamma_j h_j(\\mathbf{x}), \\;\\; \\forall j=1,\\dots,M \\\\ \\mathbf{u}_{\\min} \\le \\mathbf{u} \\le \\mathbf{u}_{\\max} \\end{cases}",
+          "katex": true,
+          "math": true,
+          "mtable": true,
+          "katexMtable": true,
+          "error": false,
+          "height": 58.078125,
+          "msubsup": 11,
+          "mtableAny": true
+        }
+      ],
+      "general": {
+        "katex": 28,
+        "math": 28,
+        "csp": 0
+      }
+    },
+    "subSuperscript": {
+      "robotFormulasWithSubOrSup": 31,
+      "robotMathSubSupCount": 94
+    }
+  }
+}
