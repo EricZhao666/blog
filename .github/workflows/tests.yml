@@ -5,13 +5,18 @@ name: tests
 # 保留既有总门禁检查名称 `node-22 / python-3.12`，由汇总 job 承担，
 # 避免无意破坏分支保护；分片 job 单独命名且 fail-fast 关闭以保留诊断结果。
 #
-# 身份/部分重跑契约：
-# - plan 生成权威分片计划并上传 `shard-plan-<run_id>-<run_attempt>`；
-# - 每个分片上传 `test-shard-<shard_id>-<run_id>-<run_attempt>`，报告内封签
-#   run_id / run_attempt / head_sha / plan_digest / registry_digest；
-# - 汇总只下载当前 run_id+run_attempt 的分片产物，并校验所有身份/覆盖/状态。
-#   旧执行代次的成功报告不会被本次失败覆盖，也不会被混用；若只重跑部分分片，
-#   当前代次会缺少未重跑分片的报告，汇总保守失败并要求全量重跑。
+# 身份/部分重跑契约（CI-Q1）：
+# - artifact 名称按 workflow run 稳定：`shard-plan-<run_id>`、
+#   `test-shard-<shard_id>-<run_id>`、`test-report-<run_id>`，重跑时由 upload-artifact
+#   `overwrite: true` 显式覆盖同 run 的旧同行产物；不再把 run_attempt 写进 artifact 名；
+# - plan 上传 `plan-identity.json`，把计划绑定到 workflow/run_id/run_attempt/head_sha/
+#   plan_digest/registry_digest/mode；分片与汇总均校验该身份；
+# - 分片报告仍封签自身的 run_id/run_attempt/head_sha/plan_digest/registry_digest；
+#   汇总只接受同一 run_id/head_sha/plan_digest 且 `plan_attempt <= shard_attempt <= current_attempt`
+#   的报告；若计划 job 在当前代次重跑（plan_attempt == current_attempt），所有分片必须为当前代次；
+# - 汇总启用 `--strict-artifact-layout`，要求下载目录严格为稳定命名 artifact 目录、
+#   每片恰好一个报告、四分片覆盖完整、无未知/重复/过期产物；任何下载失败/缺失/失败分片
+#   都会由 aggregate 门禁失败关闭，不能被历史成功结果掩盖。
 on:
   push:
     branches-ignore:
@@ -83,13 +88,25 @@ jobs:
           echo "matrix=$(python -c "import json; print(json.dumps(json.load(open('matrix.json')), separators=(',', ':')))")" >> "$GITHUB_OUTPUT"
           python -c "import json; p=json.load(open('shard-plan.json')); print('mode=' + p['mode']); print('shard_count=' + str(p['shard_count'])); print('plan_digest=' + p['plan_digest']); print('registry_count=' + str(p['registry_count']))" >> "$GITHUB_OUTPUT"
 
+      - name: 封签分片计划身份
+        run: |
+          set -euo pipefail
+          python scripts/ci_shard_gate.py seal-plan \
+            --plan shard-plan.json \
+            --out plan-identity.json \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --head-sha "$GITHUB_SHA"
+
       - name: 上传分片计划
         uses: actions/upload-artifact@v6
         with:
-          name: shard-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: shard-plan-${{ github.run_id }}
           path: |
             shard-plan.json
             matrix.json
+            plan-identity.json
+          overwrite: true
           retention-days: 14
           if-no-files-found: error
 
@@ -141,7 +158,7 @@ jobs:
       - name: 下载分片计划
         uses: actions/download-artifact@v6
         with:
-          name: shard-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: shard-plan-${{ github.run_id }}
           path: ci-artifacts
 
       # 复用既有 runner，初始只用 --workers 1（不叠加未在 CI 实测的单机并行）；
@@ -152,6 +169,7 @@ jobs:
         run: |
           python scripts/ci_shard_gate.py run-shard \
             --plan ci-artifacts/shard-plan.json \
+            --plan-identity ci-artifacts/plan-identity.json \
             --shard-id ${{ matrix.shard_id }} \
             --raw-json tests/reports/shard-${{ matrix.shard_id }}.raw.json \
             --raw-md tests/reports/shard-${{ matrix.shard_id }}.raw.md \
@@ -164,11 +182,12 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: test-shard-${{ matrix.shard_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: test-shard-${{ matrix.shard_id }}-${{ github.run_id }}
           path: |
             ci-artifacts/shard-${{ matrix.shard_id }}/
             tests/reports/
             tests/browser/artifacts/
+          overwrite: true
           retention-days: 14
           if-no-files-found: warn
 
@@ -194,19 +213,19 @@ jobs:
         if: needs.plan.result == 'success'
         uses: actions/download-artifact@v6
         with:
-          name: shard-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: shard-plan-${{ github.run_id }}
           path: ci-artifacts
         # 仅让汇总仍能执行并输出失败原因；是否放行完全由 aggregate 门禁决定。
         continue-on-error: true
 
-      - name: 下载当前执行代次的分片报告
+      - name: 下载当前工作流的分片报告
         if: needs.plan.result == 'success'
         uses: actions/download-artifact@v6
         with:
-          pattern: test-shard-*-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: test-shard-*-${{ github.run_id }}
           path: downloaded-shards
           merge-multiple: false
-        # 缺失分片报告时仍运行 aggregate，由门禁显式失败并输出原因。
+        # 缺失分片报告时仍运行 aggregate，由 strict-artifact-layout 与身份门禁显式失败。
         continue-on-error: true
 
       - name: 统一汇总验收
@@ -215,6 +234,7 @@ jobs:
         run: |
           python scripts/ci_shard_gate.py aggregate \
             --plan ci-artifacts/shard-plan.json \
+            --plan-identity ci-artifacts/plan-identity.json \
             --reports-dir downloaded-shards \
             --out-json tests/reports/last-run.json \
             --out-md tests/reports/last-run.md \
@@ -222,15 +242,17 @@ jobs:
             --expected-run-attempt "$GITHUB_RUN_ATTEMPT" \
             --expected-sha "$GITHUB_SHA" \
             --shard-jobs-status "${{ needs.shard.result }}" \
-            --plan-job-status "${{ needs.plan.result }}"
+            --plan-job-status "${{ needs.plan.result }}" \
+            --strict-artifact-layout
 
       - name: 上传汇总测试报告
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: test-report-${{ github.run_id }}-${{ github.run_attempt }}
+          name: test-report-${{ github.run_id }}
           path: |
             tests/reports/last-run.md
             tests/reports/last-run.json
+          overwrite: true
           retention-days: 14
           if-no-files-found: warn
